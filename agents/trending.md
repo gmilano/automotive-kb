@@ -8,6 +8,45 @@ updated: 2026-11-28
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-28 (second pass) — software-update / SUMS evidence: the thinnest agent tier this KB has measured, and three strangers converged on the same refusal
+
+**Window:** 2026-11-28 ~15:40Z. **Section 14 of 14** in this append-only log; all thirteen earlier dated
+sections are preserved below, unchanged. Plane: **software update & supply-chain evidence** (virgin —
+control grep 0 for `hawkBit`, `in-toto`, `sigstore`, `CycloneDX`, `RXSWIN`, `CVE`, `OpenChain`, `trivy`).
+46 slugs probed, 46 live, every licence byte-read from `raw.githubusercontent.com`.
+
+**What is new this week in this plane**
+
+| Repo | ★ | Licence (byte-read) | First seen / pushed | Note |
+|---|---|---|---|---|
+| [in-toto/witness](https://github.com/in-toto/witness) | 622 | ✅ Apache-2.0 (11,346 B) | pushed 2026-11-23 | The **only >100★ automation in the plane**, and it is generic — knows nothing about vehicles |
+| [steven1518/vex-bench](https://github.com/steven1518/vex-bench) | 17 | ✅ MIT (1,067 B) | pushed 2026-09-25 | **EMNLP 2026.** LLM agents assessing vulnerability exploitability — the plane's only published accuracy benchmark |
+| [masahiroid/sbom-vulnerability-scanner](https://github.com/masahiroid/sbom-vulnerability-scanner) | 4 | ✅ Apache-2.0 (**9,509 B** — appendix omitted, terms intact) | pushed 2026-11-27 | CycloneDX+SPDX+EPSS+VEX in one CLI. Its licence file **breaks cycle 7's byte-length rule** — see `N44` |
+| [nirjharb/AutoCyberGraph](https://github.com/nirjharb/AutoCyberGraph) | 2 | ✅ Apache-2.0 (11,388 B) | pushed 2026-09-28 | **The only automotive-native agent-ish artefact here.** Author-declared *prototype* v0.1.0: traceability spine, Change Impact Engine, Cybersecurity Release Gate |
+| [noviqtechnologies/vexa-oss](https://github.com/noviqtechnologies/vexa-oss) | 1 | ✅ MIT (1,074 B) | pushed 2026-11-08 | "VEX with AI" |
+| [shulanpan-spec/sbom-converter](https://github.com/shulanpan-spec/sbom-converter) | 1 | ✅ MIT (1,067 B) | pushed 2026-09-22 | Automotive SBOM **Excel → SPDX 2.3**, handles **VBF part numbers**. Unglamorous and exactly the real first step |
+| [zekangl317-cyber/ota-policy-gate](https://github.com/zekangl317-cyber/ota-policy-gate) | 0 | ✅ MIT (1,086 B) | pushed 2026-07-23 | Deterministic OTA evidence gate, **7 domains, zero runtime deps**, bilingual README (`zh-CN`) |
+| [mysteryljn/ecu-release-gate](https://github.com/mysteryljn/ecu-release-gate) | 0 | ✅ MIT (1,067 B) | pushed **2026-11-13** | Per-ECU release reports → **one exit code**; fails closed |
+| [SE4CPS/releasetrain-triage-bench](https://github.com/SE4CPS/releasetrain-triage-bench) | 0 | ✅ MIT (1,063 B) | pushed **2026-11-22** | Guardrail-compliance benchmark for agentic update triage. **Best idea in the tier** |
+| [kajalhoskul/hyundai-ota-security-sim](https://github.com/kajalhoskul/hyundai-ota-security-sim) | 0 | ✅ MIT (1,071 B) | pushed **2026-11-13** | Runnable R156 SUMS crypto core + 3 attacks that must fail (rogue key, tamper, **downgrade**). ⚠️ names a real OEM; unaffiliated teaching artefact |
+
+🔴 **The signal, and it is not the star counts.** Three unrelated authors independently shipped
+**deterministic evidence gates that explicitly refuse to do the model's job**: `ota-policy-gate` states in
+bold that it *"does not verify signatures and does not implement cryptography"*; `ecu-release-gate` states
+it is *"a release evidence gate, not a safety or security certification tool"* and never re-parses the
+formats it aggregates; `releasetrain-triage-bench` refuses to score an agent against a single hard-coded
+ranking. **This is this KB's own deterministic-before-the-model house rule arriving from three strangers in
+one quarter** — the same stabilising-interface signal cycle 7 read from two independent MIT EDC-MCP
+adapters, and it says the interface is settling *before* any product exists.
+
+**Measured zeros, each from a query that ran:** `ota update agent LLM vehicle` → **0**;
+`ISO 24089 software update engineering` → **0**; `RXSWIN` → **0 relevant** (returns RxJava/Swing bindings);
+`UNECE R156 software update management` → **exactly 1** (the 0★ sim above). **`automotive SBOM
+vulnerability management` → 0 was a FALSE ABSENCE**: `sbom automotive` returns 5 (`N45`).
+
+**Dormancy, labelled:** `madpah/vexy` (26★, Apache-2.0) last pushed **2025-01-19 (~22 months)** — plain
+abandonment; use as a VEX format reference, never as a dependency.
+
 ## 2026-11-28 — the diagnostic-access / aftermarket agent plane (SOVD, warranty, ADAS triage)
 
 **Window:** 2026-11-28 ~14:40Z. **Section 13 of 13** in this append-only log; all twelve earlier dated

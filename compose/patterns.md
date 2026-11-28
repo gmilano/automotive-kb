@@ -1792,3 +1792,161 @@ exist. Pair it with the Tier-1 training programmes already funding this channel 
 MultiScan into Mexico** — as a partner motion rather than a competitive one. In EMEA the same artefact is
 the evidence base for an **MVBER impact-assessment** filing: a shop-level record of access-driven turn-aways
 is exactly the independent-operator harm the Commission's own evaluation says it lacks data on.
+
+---
+
+## P40 🆕 — The **one-pipeline software-update evidence chain** (R156 + MIIT/SAMR + CRA + CDC from a single build)
+
+**Added 2026-11-28 (second pass).** Every repo named is byte-read and `ls-remote`-verified in
+`repos/foundations.md` → *Layer P*.
+
+**The problem this solves.** Four regions demand the same five facts about a software update in four
+different tenses (see `intel/market.md` → *Global*): *what changed, against which baseline, signed by whom,
+reaching which vehicles, with what outcome.* Clients build this four times, badly, from release notes and
+spreadsheets after the fact. Evidence reconstructed afterwards is an assertion; evidence produced **by the
+build** is a record.
+
+**The wiring — deterministic end to end, and no model anywhere in it.**
+
+```
+   Yocto/OE image build
+        │
+        ├─ bootlin/meta-sbom-cve-check (MIT) ........ SBOM + CVE check AS A BUILD STEP
+        │       └─ emits CycloneDX/SPDX for the exact image, not for a guess at it
+        │
+        ├─ anchore/syft (Apache-2.0) ................ SBOM for anything the layer missed
+        │
+        ├─ CycloneDX/cyclonedx-cli diff (Apache-2.0)   BASELINE → CANDIDATE component delta
+        │       └─ `diff` is the automotive verb: an update's evidence IS a delta
+        │
+        ├─ anchore/grype (Apache-2.0) ............... delta → vulnerability findings
+        │       └─ findings land in DependencyTrack/dependency-track (Apache-2.0) for continuity
+        │
+        ├─ sigstore/cosign (Apache-2.0) ............. sign the artefact
+        ├─ sigstore/rekor (Apache-2.0) .............. append signature to a tamper-evident log
+        ├─ in-toto/witness (Apache-2.0, 622★) ....... attest the pipeline step itself
+        │       └─ in-toto/archivista (Apache-2.0) makes the chain QUERYABLE
+        │
+        └─ zekangl317-cyber/ota-policy-gate (MIT) ... RELEASE GATE: refuses the release
+                │                                     unless lineage, SBOM delta, signed-manifest
+                │                                     status, interface compatibility, authority
+                │                                     drift, rollback + artifact binding all pass
+                └─ mysteryljn/ecu-release-gate (MIT)  per-ECU reports → ONE exit code
+                        ▼
+        delivery: eclipse-hawkbit (EPL-2.0) or UpstreamDataInc/goosebit (Apache-2.0, DDI-compatible)
+                  on-device: mendersoftware/mender (Apache-2.0) | mender-mcu (Apache-2.0, MCU-class)
+                             | rauc (LGPL-2.1) | swupdate (GPL-2.0) | ostree (LGPL-2.0)
+```
+
+**The four reports that fall out of one pipeline:**
+
+| Region | Artefact the same data produces |
+|---|---|
+| EMEA | R156 SUMS evidence + **RXSWIN** before/after record; CRA technical-file evidence **for the components that are in scope** (see the Art. 2(2)(c) boundary) |
+| APAC | MIIT software-upgrade filing pack + SAMR recall-platform record + **pre-upgrade user-confirmation** capture |
+| NA | Recall-remedy completion evidence, machine-readable — the thing currently missing (see `N48`) |
+| LATAM | The **CDC** evidentiary record: what changed, who approved, what the owner was told, when |
+
+**Stated assumptions, because they decide the quote.**
+1. 🔴 **Licence line.** Everything in the CI half is **Apache-2.0/MIT**. The on-device half is
+   **copyleft** unless the client takes Mender/`mender-mcu`/`rauc-rs`. **Settle this in week one** — it
+   changes the deliverable, not just the paperwork (`N46`).
+2. **`ota-policy-gate` does no cryptography and says so.** A real signature verifier (`cosign`) runs
+   *before* it; the gate consumes the verification *status*. Do not let a demo blur this.
+3. **RXSWIN handling is build-from-scratch.** No open tooling exists (measured). Quote it as bespoke.
+4. **Regulatory dates are `ATTRIBUTED-UNVERIFIED`** in this pass — no primary register was reachable.
+   **Scope against the duty, never the date**, and re-verify before any fixed-price commitment.
+5. `spdx/tools-python` is ~8 months stale and `madpah/vexy` ~22 months. Use CycloneDX as the primary
+   format path.
+
+**Why it is sellable:** it is an **enablement** project whose business case the client has already funded —
+the recall and release process they must run regardless. Per cycle 7's reading of Catena-X, that is the
+strongest shape of engagement in this industry.
+
+---
+
+## P41 🆕 — **CVE triage agent on a platform that already holds the inventory** (the only place a model belongs in P40)
+
+**Added 2026-11-28 (second pass).**
+
+**The gap it fills.** `grype` produces findings; nobody has time to read them. The judgement call —
+*is this CVE actually exploitable in this ECU's configuration?* — is the one genuinely
+model-shaped step in the whole evidence chain, and its output format already exists: **VEX**.
+
+**The wiring.**
+
+```
+DependencyTrack/dependency-track (Apache-2.0, 4,543★)   ← continuous inventory + REST API
+        │  findings queue, per project version
+        ▼
+  triage agent (yours)
+        ├─ DETERMINISTIC FIRST, per this KB's house rule:
+        │    • is the component actually reachable in this image? (syft/SBOM relationship graph)
+        │    • NVD CVSS + EPSS exploit prediction (masahiroid/sbom-vulnerability-scanner, Apache-2.0)
+        │    • version-bump size, component criticality taxonomy
+        ├─ MODEL ONLY THEN, and only to draft a RATIONALE
+        └─ emits VEX (madpah/vexy, Apache-2.0 — format reference; it is ~22 months stale)
+                ▼
+        needs_review: MANDATORY on any "not affected" verdict
+```
+
+**Hold it to a published number, don't invent one.** Two evaluations exist and both are MIT:
+
+- [steven1518/vex-bench](https://github.com/steven1518/vex-bench) (17★, **EMNLP 2026**) — benchmarks
+  **LLM agents assessing exploitability** of supply-chain vulnerabilities. This is the accuracy number.
+- [SE4CPS/releasetrain-triage-bench](https://github.com/SE4CPS/releasetrain-triage-bench) (0★) —
+  benchmarks **guardrail compliance** of agentic update triage. **Adopt its framing, not just the repo:**
+  it refuses to score an agent against one hard-coded "correct" patch order because that "punishes it for
+  exercising judgement at all", and instead checks that output respects **pairwise constraints derived
+  from externally verifiable facts**. That is the right way to evaluate *any* agent this KB proposes.
+
+**The refusal that makes it safe to sell.** A "not affected" VEX statement is a **legal assertion to a
+regulator or a customer**. The agent may draft it; a human signs it. `needs_review` is not a setting, it is
+the product. Same discipline as **P501**'s rights/embargo gate in the education base and **P503**'s
+"the word *fraud* never appears in a generated artefact".
+
+---
+
+## P42 🆕 — The **CRA/type-approval scoping inventory** (P20's boundary method, pointed at a second regime)
+
+**Added 2026-11-28 (second pass). EMEA-first, and it resells.**
+
+**The problem, and it is structural rather than technical.** CRA **Art. 2(2)(c)** excludes products already
+covered by **Regulation (EU) 2019/2144**, so a **type-approved vehicle is generally out of CRA scope** —
+but the exclusion attaches to **the approval, not the company**. The same Tier-1 module is therefore
+**out** of scope when it ships inside an OEM's type approval and **in** scope when the same module ships as
+an aftermarket or standalone product. No org chart answers this. (`ATTRIBUTED-UNVERIFIED`: Art. 2(2)(c),
+the **11 Sep 2026** reporting date, the **11 Dec 2027** full-application date and the conflicting **June
+2026** actively-exploited-vulnerability claim all come from secondaries — `eur-lex.europa.eu` was
+unreachable.)
+
+**The deliverable** is a per-product, per-route register: for every software-bearing product, which market
+route it travels, which approval (if any) covers it, therefore which regime applies, therefore which
+evidence it owes.
+
+**The wiring — and the point is that it reuses P40's output, not new data collection.**
+
+```
+OpenChain-Project/CRA-Compliance (CC-BY-4.0, 28★)
+    └─ checklist mapped to Reg (EU) 2024/2847, aligned ISO/IEC 18974 + 5230 + BSI TR-03183
+    └─ CC-BY ⇒ YOU MAY ADAPT AND DELIVER IT WITH ATTRIBUTION  ← the licence is the enabler
+         │
+         ├─ product/route register (yours) ....... the billable artefact
+         │     • route: OEM type approval | aftermarket | standalone software
+         │     • regime: 2019/2144 + R155/R156 | CRA | both | neither
+         │     • evidence owed: per-regime, drawn from P40's pipeline
+         │
+         ├─ OpenChain-Project/Automotive-SBOM (CC-BY-4.0) ... the SBOM data fields, as a CONTRACT SCHEDULE
+         ├─ OpenChain-Project/SBOM-sg-SEPIA (CC-BY-4.0) ..... SPDX↔CycloneDX mapping (Bosch-originated)
+         └─ DependencyTrack (Apache-2.0) ................... where the per-product evidence actually lives
+```
+
+**Why it bills twice.** This is the **same boundary-inventory method as P20** (the AI Act Annex I/Annex III
+scoping artefact), on the **same evidence base**, for a **different regulation**. A studio that has built
+P20 for a client has already built most of P42. Sell the method once; apply it per regime.
+
+**Agent layer, if any:** keep it small. Classification of a product's market route is a **human legal
+determination**. An agent may pre-fill the register from the SBOM/product catalogue and flag products whose
+route is ambiguous — which is the useful 80% — and must never assert a scope conclusion.
+`nirjharb/AutoCyberGraph` (2★, Apache-2.0) is the nearest open prototype of the graph this register wants;
+it is a prototype and its author says so.

@@ -26,6 +26,76 @@ updated: 2026-11-28
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🆕 What changed on 2026-11-28 (**second pass**) — the **software-update / SUMS evidence** plane, where the agent layer is the thinnest this KB has ever measured
+
+**Window:** 2026-11-28 ~15:40Z. **Fifth plane** of this KB's automotive line and **virgin ground**: a
+control grep across all nine files returned **0 mentions** of `hawkBit`, `OSTree`, `TUF`, `in-toto`,
+`sigstore`, `cosign`, `CycloneDX`, `RXSWIN`, `secure boot`, `rollback`, `delta update`, `CVE`,
+`vulnerability`, `code signing`, `OpenChain`, `Cyber Resilience`, `trivy`, `syft` or `grype`, and
+**1** for `SBOM` / **3** for `software update`. `R155` (13), `R156` (11), `CSMS` (30) and `UNECE` (34)
+appear **only as regulatory prose** — this KB has cited the software-update mandate repeatedly and had
+**never once measured the supply that discharges it**.
+
+**Channel:** stars/SPDX/`pushed_at` from `gh api -X GET search/repositories`; **every licence byte-read**
+from `raw.githubusercontent.com` (8-filename ladder × default branch resolved by
+`git ls-remote --symref HEAD`); liveness from `git ls-remote`. **46 candidate slugs probed, 46 live,
+0 dead; control slug correctly dead.**
+
+> 🔴 **Instrument blackout, now on its fourth consecutive plane (`W2`/`T82` holding).** `unece.org`,
+> `eur-lex.europa.eu` and `www.nhtsa.gov` all return **`000`** (no connection) in this session, while
+> `raw.githubusercontent.com` returns **200** on the same command. **No primary regulatory text was
+> reachable this pass.** Every R155/R156, CRA, MIIT/SAMR, NHTSA and CONTRAN statement below is from a
+> **reachable secondary** and is labelled `ATTRIBUTED-UNVERIFIED`. Also recorded: `gh api repos/<o>/<r>/contents`
+> returns **403** for repositories not attached to this session, so the **contents API is not a
+> file-level reader here** — `raw.githubusercontent.com` is the only one.
+
+### 🆕 A-SU1. The headline: **the duty is global, the tooling is generic, and nothing automotive-specific automates it**
+
+The plane divides into three tiers and the division is the commercial finding:
+
+1. **Update transport** (get a signed image onto an ECU) — mature, high-star, and **copyleft-dominant**.
+2. **Supply-chain evidence** (SBOM, attestation, VEX, transparency log) — mature, high-star, and
+   **Apache-2.0-dominant**, but **entirely generic**: nothing in it knows what a vehicle or an RXSWIN is.
+3. **The automotive compliance join** (turn tiers 1+2 into R156/CSMS/CRA evidence) — **does not exist as
+   a product.** It is five single-author repos at **0–4★** written in the last three months.
+
+Measured absences, each one a search that ran and returned what it returned:
+
+| Query | Result | Reading |
+|---|---|---|
+| `ota update agent LLM vehicle` | **0 repos** | No agentic update tooling for vehicles exists on GitHub. |
+| `ISO 24089 software update engineering` | **0 repos** | The software-update *engineering* standard has no open implementation. |
+| `RXSWIN` | **0 relevant repos** | Top hits are `ReactiveX/RxSwing` (RxJava/Swing bindings). The type-approval software identifier has **no open management tooling**; only one 0★ unlicensed repo names it. |
+| `UNECE R156 software update management` | **exactly 1 repo** | A 0★ MIT simulator (below). That is the whole open R156 shelf. |
+| `automotive SBOM vulnerability management` | **0 repos** | **False absence** — `sbom automotive` returns 5. See `N45`. |
+
+### 🆕 A-SU2. The agent / automation tier — 11 rows, and the star column is the point
+
+Honest framing: **one** row here is above 100★, and it is not automotive. The rest are 0–26★ and most were
+first pushed between **September and November 2026**. This is a **pre-product tier**, recorded as such —
+the same shape cycle 7 found in the data-space plane, only more extreme.
+
+| Agent / tool | ★ | Licence (byte-read) | What it actually is |
+|---|---|---|---|
+| [in-toto/witness](https://github.com/in-toto/witness) | 622 | ✅ Apache-2.0 (11,346 B) | **The only >100★ automation in this plane.** Pluggable framework that *observes a build/release step and emits a signed in-toto attestation* — "this artefact was produced by this pipeline from these inputs". This is the generic engine an R156 evidence chain is built on, and it is licensed for it. Knows nothing about vehicles. |
+| [madpah/vexy](https://github.com/madpah/vexy) | 26 | ✅ Apache-2.0 (11,357 B) | Generates **VEX** (Vulnerability Exploitability eXchange) documents as CycloneDX. The artefact a supplier owes an OEM to say "this CVE is in our SBOM but not exploitable". ⚠️ **Last push 2025-01-19 (~22 months)** — plain abandonment class, usable as a format reference, not as a dependency. |
+| [steven1518/vex-bench](https://github.com/steven1518/vex-bench) | 17 | ✅ MIT (1,067 B) | **EMNLP 2026** benchmark for *LLM agents assessing exploitability* of supply-chain vulnerabilities. The only published evaluation in the plane: if you sell CVE triage, this is the number to hold yourself to, exactly as cycle 7 said of `tractusx-rag-mcp`'s 60-question eval. |
+| [masahiroid/sbom-vulnerability-scanner](https://github.com/masahiroid/sbom-vulnerability-scanner) | 4 | ✅ Apache-2.0 (9,509 B — appendix omitted, terms complete; see `N44`) | CycloneDX + SPDX generator, scanner, **EPSS** exploit predictor, VEX engine and compliance audit in one CLI. The closest thing to an end-to-end permissive evidence tool. |
+| [nirjharb/AutoCyberGraph](https://github.com/nirjharb/AutoCyberGraph) | 2 | ✅ Apache-2.0 (11,388 B) | **The only automotive-native one.** Self-described *prototype* (v0.1.0): FastAPI + graph data layer holding a traceability spine, a **Change Impact Engine** and a **Cybersecurity Release Gate** — i.e. ISO 21434/R155 evidence as a queryable graph. Python 3.11+/Node 20+, CI badge green. Prototype, named as such by its author. |
+| [noviqtechnologies/vexa-oss](https://github.com/noviqtechnologies/vexa-oss) | 1 | ✅ MIT (1,074 B) | "VEX with AI". Smallest viable shape of model-assisted exploitability triage. |
+| [shulanpan-spec/sbom-converter](https://github.com/shulanpan-spec/sbom-converter) | 1 | ✅ MIT (1,067 B) | **Automotive SBOM Excel → SPDX 2.3 JSON.** Handles **VBF part numbers** (a Volvo/Geely-family flash-file convention), `CONTAINS`/`DEPENDS_ON` relationships and multi-value cells. Unglamorous and exactly right: the real automotive SBOM arrives as a spreadsheet, and this is the hours-to-seconds step before any of the tier-2 tooling can run. |
+| [zekangl317-cyber/ota-policy-gate](https://github.com/zekangl317-cyber/ota-policy-gate) | 0 | ✅ MIT (1,086 B) | **Deterministic CI gate for OTA release evidence**, joining seven domains: release-name lineage, SBOM dependency/licence deltas, signed-manifest verification *metadata*, interface-removal/contract compatibility, authority-tuple drift, rollback status + artifact binding, and per-delta risk budgets with expiring exceptions. Python 3.11+, **zero third-party runtime deps**, emits deterministic JSON + Markdown. **Declares its own refusal in bold: "does not verify signatures and does not implement cryptography"** — run a real verifier first and feed it the status. |
+| [mysteryljn/ecu-release-gate](https://github.com/mysteryljn/ecu-release-gate) | 0 | ✅ MIT (1,067 B) | Aggregates separate **ECU** release reports (firmware image, memory budget, SBOM policy, SARIF security findings) into **one reviewable CI decision and one exit code**; JSON/Markdown/self-contained HTML. Never re-parses the underlying formats, never executes a build, rejects escaping paths, **fails closed** on an unrecognised status. States plainly it is "a release evidence gate, not a safety or security certification tool". |
+| [SE4CPS/releasetrain-triage-bench](https://github.com/SE4CPS/releasetrain-triage-bench) | 0 | ✅ MIT (1,063 B) | Benchmark for **guardrail compliance of agentic update triage**. Its framing is the most useful idea in the tier: it refuses to score an agent against one hard-coded "correct" patch order, because that "punishes it for exercising judgement at all", and instead checks whether output respects **pairwise constraints derived from externally verifiable facts** (NVD CVSS, version-bump size, a component-criticality taxonomy). **Adopt this evaluation shape, not just the repo.** |
+| [kajalhoskul/hyundai-ota-security-sim](https://github.com/kajalhoskul/hyundai-ota-security-sim) | 0 | ✅ MIT (1,071 B) | Runnable **R156 SUMS cryptographic core**: FastAPI OTA server with signed firmware campaigns, simulated fleet clients that verify before installing, and **three attack scripts that are supposed to fail** — rogue-key (Ed25519 key pinned at manufacture), tampered-firmware (signature over original bytes), and **downgrade** (valid signature is not enough; version must be strictly newer). The downgrade case is the one most in-house implementations get wrong. ⚠️ **Names a real OEM in the title and claims "60+ countries" for R156** — both are the author's framing, unverified here; treat as a teaching artefact, not an endorsement or a Hyundai artefact. |
+
+> **How to read this table commercially.** Tier 3 is empty of products but **not** empty of ideas: three
+> independent authors converged on *deterministic evidence gates that refuse to do the model's job*
+> (`ota-policy-gate` won't do crypto, `ecu-release-gate` won't re-parse or certify,
+> `releasetrain-triage-bench` won't assert one true ranking). That convergence is this KB's own
+> deterministic-before-the-model house rule arriving from three strangers at once — the same signal cycle 7
+> read from two independent MIT EDC-MCP adapters. **The interface is stabilising before the product exists.**
+
 ## 🆕 What changed on 2026-11-28 — the **diagnostic-access / aftermarket** plane, and it is the first counter-example to this KB's own N18 thesis
 
 **Window:** 2026-11-28 ~14:40Z. Fourth plane of this KB's automotive line, and **virgin ground**: a control

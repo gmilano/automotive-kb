@@ -6,8 +6,224 @@ updated: 2026-11-28
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24"). Project and vendor self-reported performance figures are labelled
+> Current trends, updated **2026-11-28 (second pass)** (prior banner: "Current trends, updated **2026-11-28** (prior banner: 'Current trends, updated 2026-11-24')"). Project and vendor self-reported performance figures are labelled
 > as such. Dates name their instrument.
+
+## 🆕 New on 2026-11-28 (**second pass**) — ten trends from the software-update / SUMS plane. **Five of them are detector bugs, and four of those are bugs in this KB's own published rules.**
+
+**Window:** 2026-11-28 ~15:40Z. Virgin plane (control grep = 0 for `hawkBit`, `OSTree`, `TUF`, `in-toto`,
+`sigstore`, `CycloneDX`, `RXSWIN`, `secure boot`, `CVE`, `code signing`, `OpenChain`, `Cyber Resilience`,
+`trivy`, `syft`, `grype`). 46 slugs probed, 46 live, every licence byte-read.
+
+> 🔴 **Honest framing before the list.** This pass produced an unusually high ratio of *method* findings to
+> *market* findings. That is not padding — it is what happens when a plane's whole value proposition is
+> "licence and evidence", because then the measuring instrument **is** the subject matter. Four of the five
+> detector findings **falsify or materially narrow a rule this KB published itself**, which is the most
+> useful thing a pass can do.
+
+### N40 — 🔴 **7th named form of the licence defect, and the first where the grant is real but lives at a filename nobody probes: `COPYING.MIT`**
+
+`uptane/meta-updater` (27★) and `rauc/meta-rauc` (230★) both report **MIT** from
+`gh api search/repositories`, and both returned **"NO LICENCE FILE"** against the ladder this KB has used
+all along (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.md`, `LICENCE`, `LICENSE-MIT`,
+`NOTICE`). The grant is real and sits at **`COPYING.MIT`** — the **Yocto/OpenEmbedded house convention**,
+confirmed a third time on `rauc/meta-rauc-community`.
+
+**Why this is worse than the earlier six forms.** Every prior form was a file that *said the wrong thing*;
+this one is a file the instrument *never opens*. It fails **silently and in the safe-looking direction** —
+"no licence" reads as caution, so it would have got two perfectly usable MIT layers struck off a shelf.
+
+> **PROCEDURE CHANGE (fleet-wide):** the ladder must include **`COPYING.<SPDX-ID>`** (`COPYING.MIT`,
+> `COPYING.BSD`, `COPYING.LGPL`, …) and, when the API names a licence that the ladder cannot find, the
+> disagreement is a **signal to widen the ladder**, never a reason to report the repo unlicensed.
+> **An API licence with no locatable file is an unfinished measurement, not a negative result.**
+
+Sub-finding that narrows the DfE attribution rule: `rauc/meta-rauc`'s `COPYING.MIT` (1,023 B,
+`89807acf2309`) **differs** from `rauc/meta-rauc-community`'s (1,035 B, `a3cf78761a26`) — same
+org, two texts — while the latter is **byte-identical to `uptane/meta-updater`'s**, a *different
+org entirely*. So for Yocto layers the MIT text travels **with the layer template, not with the estate**.
+Cycle 7's "attribution is per-repo, not per-estate" holds; the mechanism here is copy-paste lineage.
+
+### N41 — The cycle-7 "**under 2 KB and names Apache = pointer**" trigger has now fired three times: **twice benign, once fatal. It is a trigger, not a predictor.**
+
+Cycle 7 made this a fleet-wide rule after `sovity/edc-ce`'s 439-byte file named Apache-2.0 while granting
+**Elastic License 2.0**. This pass fired the same trigger twice more:
+
+| Repo | Size | Read as prose | Verdict |
+|---|---|---|---|
+| `in-toto/in-toto` (1,058★) | 560 B | Apache-2.0 **standard boilerplate notice** + URL | ✅ **valid Apache-2.0 grant** |
+| `in-toto/attestation` (399★) | 559 B | same form | ✅ **valid Apache-2.0 grant** |
+| `OpenChain-Project/Automotive-SBOM` (17★) | 207 B | "licensed under a Creative Commons Attribution 4.0 International License" + canonical URL | ✅ **valid CC-BY-4.0 grant** (CC's own prescribed marking-by-reference) |
+
+**Refinement, and keep it exactly this narrow:** a short licence file means **the grant is by reference**,
+and by-reference grants are *normal and valid* — Apache's own appendix and Creative Commons' own marking
+guidance both prescribe them. What made `sovity/edc-ce` fatal was not brevity, it was that the prose
+**named a different licence as the default**. So: **read the short file to find out which licence it points
+at, not whether it is trustworthy.** This confirms and generalises the education pass's "a short licence
+file is a trigger to read, never to reject" onto a second licence family.
+
+### N42 — 🔴 **LGPL-2.0's archaic title defeats GitHub's detector and ours in the same way, for the same reason**
+
+`ostreedev/ostree` (1,712★) reports **`NOASSERTION`**. Its `COPYING` is 25,383 B and its first line is:
+
+```
+                  GNU LIBRARY GENERAL PUBLIC LICENSE
+                       Version 2, June 1991
+```
+
+That is **LGPL-2.0** — which was *named* "Library General Public License" before the FSF renamed it
+"Lesser" at 2.1. Any detector keyed on `GNU LESSER GENERAL PUBLIC` misses it, **including the one this
+pass started with**, which reported `UNKNOWN` on a 25 KB licence file. This is the **4th detector bug** in
+the family after LGPL-contains-GPL, GPL-§13-contains-AFFERO, and short-names-Apache.
+
+> **Rule:** match **`GNU LIBRARY GENERAL PUBLIC`** as well as `GNU LESSER`. OSTree sits under
+> Uptane's reference stack and under most immutable automotive images, so this is not an obscure row.
+
+### N43 — 🔴 **Canonical GPL-2.0 contains the word "noncommercial". Every substring NC-detector false-positives on every GPL-2.0 file.**
+
+This pass's own detector flagged `sbabic/swupdate` (1,910★) as **GPL + NonCommercial**, which would have
+excluded the most-starred embedded updater in existence. Byte-read: the file is canonical GPL-2.0
+(18,007 B), and the single match is **§3(c)** of the licence itself:
+
+```
+    c) Accompany it with the information you received as to the offer
+    to distribute corresponding source code.  (This alternative is
+    allowed only for noncommercial distribution and only if you
+    received the program in object code or executable form with such
+    an offer, in accord with Subsection b above.)
+```
+
+That is a *condition on one distribution option inside GPL-2.0*, not a non-commercial restriction on the
+software. **Verdict: `sbabic/swupdate` is plain GPL-2.0, commercially usable subject to copyleft.**
+
+> **Rule:** `NonCommercial` / `NoDerivatives` substring tests are only meaningful **inside a Creative
+> Commons licence file**. Scope them to files already identified as CC, exactly as cycle 7 had to scope
+> "contains Apache" away from pointer files. **5th detector bug in the family, and the one most likely to
+> have silently cost a real row in an earlier pass.**
+
+### N44 — 🔴 **Cycle 7's byte-length rule produces false positives in BOTH directions. Length cannot adjudicate Apache-2.0 at all.**
+
+Cycle 7 established: *"compare the licence file's byte size to the canonical length of the licence it
+names"*, with Apache-2.0 measured at 10,141–11,559 B. This pass met
+`masahiroid/sbom-vulnerability-scanner` at **9,509 B** — **1,850 B under** the floor — which that rule
+would flag as a modified or truncated Apache-2.0, the `travel-p13` defect class.
+
+Read instead of measured: all nine operative sections are present and intact, the file ends at
+**`END OF TERMS AND CONDITIONS`**, and the shortfall is entirely (a) the omitted **APPENDIX** — the
+non-operative "how to apply this licence" boilerplate — and (b) **tab** rather than space indentation.
+**Verdict: valid, unmodified Apache-2.0.**
+
+Combined with the education pass's **T89** (`openaire/iis` and `allenai/papermage` both serve Apache-2.0
+at *exactly* 11,358 B with *different* hashes), the picture is now complete from both ends, and this pass
+adds a third data point: **six repos here share hash `c71d239df917`** (cosign, trivy, syft, grype,
+`goosebit`, `vexy`) while `rekor` and `mender-mcu` share **`cfc7749b96f6`** — the same hash the education pass
+recorded on `openaire/iis`, *a scholarly-infrastructure repo in a different industry*.
+
+> **SUPERSEDES the cycle-7 rule, do not re-derive it:** licence-file **length is a weak fingerprint of the
+> publisher's template and nothing else.** The only valid test for Apache-2.0 is **structural** — the nine
+> operative sections through `END OF TERMS AND CONDITIONS`. Length may *trigger* a read; it may never
+> *decide* one.
+
+### N45 — The SHORT-QUERY rule confirmed a **4th** time, and it would have published a fabricated gap again
+
+`automotive SBOM vulnerability management` (4 terms) → **0 repos**. The same shelf, probed short:
+
+- `sbom automotive` → **5 repos**, including `OpenChain-Project/Automotive-SBOM` (17★) and three of this
+  pass's agent rows;
+- `vex vulnerability exploitability` → **24 repos**;
+- `sbom license:apache-2.0` → **1,238 repos**, topped by `aquasecurity/trivy` at 39,848★.
+
+Had the 4-term zero been trusted, this pass would have reported "no automotive SBOM tooling exists" —
+false, and falsifiable in one query. **Re-probe every 0-result cell SHORT before writing it as a gap.**
+
+### N46 — 🔴 The structural finding: **in this plane the copyleft is on the vehicle and the permissive licence is in CI, which is backwards from where delivery wants it**
+
+Update transport is copyleft-dominant (`swupdate` GPL-2.0 1,910★, `rauc` LGPL-2.1 1,291★, `ostree`
+LGPL-2.0 1,712★, `hawkbit` EPL-2.0 618★, `aktualizr` MPL-2.0); supply-chain evidence is Apache-2.0 almost
+without exception (`trivy` 39,848★, `grype` 13,363★, `syft` 9,986★, `cosign` 6,487★,
+`dependency-track` 4,543★). **The copyleft half is the half that ships inside the vehicle**, where
+distribution and linking obligations actually bite; the permissive half runs in CI, where they mostly
+don't.
+
+Two consequences worth selling:
+1. **The differentiated, ownable work is the CI-side evidence join** — permissively licensed end to end.
+2. **On-device, there are exactly four permissive escape hatches** and they should be named in any
+   proposal: `mendersoftware/mender` (Apache-2.0, 1,255★), `mender-mcu` (Apache-2.0, MCU-class),
+   `UpstreamDataInc/goosebit` (Apache-2.0 — a permissive reimplementation of the EPL server's DDI
+   protocol) and `Gessler-GmbH/rauc-rs` (MIT).
+
+This **extends the layered-licence-risk finding to a 4th and 5th layer** (diagnostics = permissive
+throughout, V2X = no anchor, IDS = one repo, **update transport = copyleft**, **update evidence =
+permissive**).
+
+### N47 — 🔴 **China's mandatory national standard for vehicle software upgrades took effect 1 January 2026. It is the hardest dated duty in this plane and it is in APAC, not EMEA.**
+
+`ATTRIBUTED-UNVERIFIED` — no primary MIIT/SAMR text was reachable (see the blackout note; Chinese-language
+primary sources also needed). Reported consistently across legal analyses (CMS, King & Wood Mallesons,
+DLA Piper) and trade press:
+
+- the **national mandatory standard** on technical requirements for vehicle software upgrades is **in
+  force since 1 Jan 2026** — described as the start of a "mandatory standard era" for automotive OTA;
+- OEMs must **file OTA activity with MIIT**'s software-upgrade filing system **and** with **SAMR**'s
+  recall platform; **user confirmation must be obtained before an OTA upgrade**;
+- penalties for missing filings/recall plans: correction orders, and **RMB 50,000–200,000** for repeat
+  non-compliance;
+- **SAMR recorded 4,047 OTA campaigns covering 486 million vehicle-times through 2025** — remote update is
+  now *the primary mechanism by which safety recalls are executed* in China;
+- a **draft** MIIT rule adding **pre-filing before** OTA updates, cloud configuration changes and hardware
+  upgrades is **in public comment** (reported as following Tesla's 2.7-million-vehicle OTA recall over
+  driver monitoring) — **no final text or effective date located**;
+- early-2026 cross-border automotive **data** guidance **exempts OTA source code already filed with SAMR
+  for recall purposes** — a genuinely useful carve-out for an export-facing supplier;
+- a **draft recommended standard on software update engineering** is reported at final consultation
+  (single aggregator source — weakest item here).
+
+**This is the third consecutive industry in which APAC carries the live duty while EMEA's bites later**,
+matching the education pass's Japan finding and cycle 7's Korea AI Basic Act finding.
+
+### N48 — 🔴 **In NA the duty is real but the EVIDENCE is broken, and the broken evidence is the opportunity**
+
+`ATTRIBUTED-UNVERIFIED`. **No new 2026 NHTSA rulemaking on OTA was located.** What was found is better
+for a delivery argument:
+
+- NHTSA **accepts OTA software as a valid recall remedy**, tracks OTA remedies as **their own category** in
+  annual recall reports, and **reopens them when they fall short**;
+- Administrator **Jonathan Morrison**, at a Washington summit on **5 November**, said OTA recall fixes
+  generally reach **higher completion rates** because owners skip the dealer visit; NHTSA says it oversees
+  OTA campaigns the same way as physical ones and is **exploring owner-notice methods beyond first-class
+  mail**;
+- concrete instance, primary-shaped: **Lucid Part 573 report 26V540**, remedy *"released via over-the-air
+  (OTA) in July 2026"*; also `RCLRPT-26V400` (Hyundai);
+- 🔴 **the data-quality conflict, recorded and NOT reconciled:** one analysis of the 100 most recent
+  recalls found **three** whose remedy text describes an OTA fix and **none** carrying NHTSA's
+  **structured OTA flag**; a separate, weaker source claims the OTA flag **has been switched off since May
+  2025**. Neither was verifiable against NHTSA's own documentation here.
+
+**Reading, and it obeys this KB's standing NA rule ("never sell the deadline").** NA's gap is not a
+missing obligation, it is **missing machine-readable evidence of an obligation already being discharged**.
+That is a *pipeline* deliverable, not an advisory one — and it is the same conclusion the GM/OnStar
+consent finding produced in cycle 7, arriving now from the recall side.
+
+### N49 — **LATAM's OTA exposure arrives through CONSUMER law, not type approval — a genuinely different mechanism from every other region in this plane**
+
+`ATTRIBUTED-UNVERIFIED`. **No Brazilian OTA-specific rule was located**, and that negative is the finding:
+
+- **Resolução CONTRAN nº 1.032, de 22 October 2026** (revoking Resoluções 941 and 977) governs **vehicle
+  identification inspection**, and contains a provision that updates correcting **faults, safety or
+  compatibility** may be subject to a **simplified procedure** as defined by the national traffic
+  authority. **Whether this reaches OTA is unclear from the reachable secondary** — flagged, not claimed;
+- legal commentary (Conjur, September 2026) describes an explicit **regulatory vacuum** in which **each OTA
+  update becomes consumer-side evidence** — of *vício oculto* (hidden defect) or of a safety defect — under
+  the **Código de Defesa do Consumidor**; the proposal that manufacturers **notify the consumer before each
+  OTA** about content and impact is **an argument in that article, not law**;
+- **0 LATAM-origin repositories** were located anywhere in this plane.
+
+**Mechanism, stated as a thesis:** where a region lacks a type-approval software regime, the OTA duty does
+not disappear — it **re-enters through product-liability and consumer-protection litigation**, where the
+obligation is *retrospective and evidentiary* rather than *prospective and procedural*. For a Brazilian
+engagement the billable artefact is therefore **the update's evidentiary record** (what changed, who
+approved it, what the owner was told, and when) — which is, usefully, **the same artefact** R156 demands in
+EMEA and MIIT/SAMR demand in APAC. **One pipeline, three legal theories.**
 
 ## 🆕 New on 2026-11-28 — six trends from the diagnostic-access / aftermarket plane, and two of them bound standing claims of this KB
 

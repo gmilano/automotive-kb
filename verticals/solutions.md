@@ -15,6 +15,46 @@ updated: 2026-11-28
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🆕 2026-11-28 (**second pass**) — the **update-server & SBOM-platform** category, and the first "Odoo-shaped" base this file has found for compliance evidence
+
+Every licence byte-read today; every URL `ls-remote`-verified live.
+
+### Update servers — a running campaign system you customise, not a library you link
+
+| Platform | ★ | Licence (byte-read) | What you get out of the box | The AI layer to add |
+|---|---|---|---|---|
+| [eclipse-hawkbit/hawkbit](https://github.com/eclipse-hawkbit/hawkbit) | 618 | ⚠️ **EPL-2.0** (14,198 B) | The Eclipse **software-update server**: device registry, rollout/campaign management, staged deployment groups, and the **DDI** device API that has become the de-facto open update protocol. Pushed 2026-11-27 | Campaign *risk* reasoning: which rollout group next, which ECUs to hold back, which failures mean stop. **Note EPL-2.0** — fine to deploy and operate, a conversation if you want to redistribute a modified server |
+| [UpstreamDataInc/goosebit](https://github.com/UpstreamDataInc/goosebit) | 42 | ✅ **Apache-2.0** (11,357 B) | *"Simplistic, opinionated"* update server **implementing hawkBit's DDI API** — i.e. the same device protocol under a **permissive** licence. Pushed 2026-11-23 | 🔴 **The pragmatic pick when the client needs to own and redistribute the server.** Speak DDI, avoid EPL. Smaller feature surface — verify campaign semantics against the client's rollout policy before committing |
+| [mendersoftware/mender-server](https://github.com/mendersoftware/mender-server) | 45 | ⚠️ `NOASSERTION` — **not byte-read this pass** | Server side of the Mender fleet-update system (the **client** is confirmed Apache-2.0, 10,351 B) | ⚠️ **Do not quote the server's licence from this row.** The client/server split is a known commercial-open-source boundary; byte-read `mender-server`'s own LICENSE before proposing it |
+| [uptane/ota-community-edition](https://github.com/uptane/ota-community-edition) | 13 | ⚠️ MPL-2.0 (16,725 B) | Deployment charts/config for the **Uptane** services (director + image repository) — the automotive-specific dual-root-of-trust design. Default branch **`v2`** | The reference deployment when the client's requirement names Uptane. MPL-2.0 is file-level copyleft — usually tolerable |
+
+### SBOM / vulnerability platforms — the evidence side, and here the licence is finally on our side
+
+| Platform | ★ | Licence (byte-read) | What you get out of the box | The AI layer to add |
+|---|---|---|---|---|
+| [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track) | 4543 | ✅ **Apache-2.0** (`LICENSE.txt`, 11,357 B) | 🔴 **The strongest Odoo-shaped base in this plane.** A *running* OWASP component-analysis platform: ingests CycloneDX BOMs continuously, tracks every component across every project version, matches vulnerabilities, applies policy, exposes a full REST API; Helm charts and a GitHub Action for BOM upload are first-party. Pushed 2026-11-28 | Exactly the P41 agent: triage the finding queue with **VEX output and a mandatory `needs_review`** on anything exploitable. The platform already holds the inventory and the API — you add judgement, not plumbing |
+| [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | 39848 | ✅ Apache-2.0 (11,357 B) | Scanner + SBOM generator across images, filesystems, repos, IaC | The generator feeding the platform above |
+| [sigstore/rekor](https://github.com/sigstore/rekor) | 1238 | ✅ Apache-2.0 (11,358 B) | **Operable transparency log** — append-only, tamper-evident record of what was signed and when | The chronology half of an R156 evidence chain. Deploy as a service; agents read it, never write judgement into it |
+
+### Compliance frameworks you can adapt and deliver — **CC-BY-4.0, so adaptation is licensed**
+
+| Artefact | ★ | Licence (byte-read) | Why it belongs in this file |
+|---|---|---|---|
+| [OpenChain-Project/CRA-Compliance](https://github.com/OpenChain-Project/CRA-Compliance) | 28 | ✅ CC-BY-4.0 (18,657 B) | A **ready-made CRA self-certification checklist** mapped to **Regulation (EU) 2024/2847**, aligned to **ISO/IEC 18974**, **ISO/IEC 5230**, **BSI TR-03183**. CC-BY permits **adaptation with attribution** — a studio may brand and deliver a derived checklist. **The fastest credible start to a CRA engagement in this KB** |
+| [OpenChain-Project/Automotive-SBOM](https://github.com/OpenChain-Project/Automotive-SBOM) | 17 | ✅ CC-BY-4.0 (207 B by-reference, © 2026) | The **Automotive SBOM Framework**: the data fields and practices OEMs and suppliers should exchange, deliberately above SPDX/CycloneDX. Use it as the **contract schedule** for a supply-chain SBOM programme. Default branch **`develop`** |
+| [OpenChain-Project/SBOM-sg-SEPIA](https://github.com/OpenChain-Project/SBOM-sg-SEPIA) | 17 | ✅ CC-BY-4.0 (14,168 B) | **Bosch**-originated **SPDX ↔ CycloneDX** mapping at syntax *and* semantic level — the translation layer any multi-tier exchange hits in week two |
+
+### 🔴 Honest negatives in this category, so nobody re-searches them
+
+- **No open-source RXSWIN management system exists.** The term returns `ReactiveX/RxSwing` and relatives;
+  one 0★ unlicensed repo names it. **Quote RXSWIN handling as build-from-scratch or commercial — never as
+  "build on open source",** exactly as cycle 7 had to quote the CAN-IDS layer.
+- **No open implementation of ISO/SAE 24089** (0 repos).
+- **No automotive-specific SBOM/vulnerability platform.** The platforms above are generic; the automotive
+  knowledge lives in the **CC-BY frameworks** and must be carried in configuration, not inherited from code.
+- **`mender-server`'s licence is unresolved here** and is deliberately left unresolved rather than assumed
+  from its client.
+
 ## 🆕 2026-11-28 — the **diagnostic-access platform** category, and an honest negative on workshop management
 
 ### 🆕 Category: vehicle diagnostic access — **Eclipse OpenSOVD** (the ASAM SOVD reference implementation)

@@ -392,6 +392,32 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 🆕 2026-11-28 (second pass) — software update: **the obligation is already being discharged; the machine-readable evidence of it is missing**
+
+`ATTRIBUTED-UNVERIFIED` throughout — `www.nhtsa.gov` returns `000` in this session, so nothing below was
+read from a primary register.
+
+| Item | Status | Source quality |
+|---|---|---|
+| OTA accepted as a valid **recall remedy**; tracked as its **own category** in annual recall reports; **reopened** when remedies fall short | Established practice, no new rule | Secondary, consistent |
+| **No new 2026 NHTSA OTA rulemaking** located | Measured absence | Searched; verify on the Federal Register when reachable |
+| Administrator **Jonathan Morrison**, **5 Nov**: OTA recall fixes reach **higher completion rates**; NHTSA oversees OTA campaigns as it does physical ones; **exploring owner notice beyond first-class mail** | Agency statement | Trade press |
+| **Lucid Part 573 report 26V540** — remedy *"released via over-the-air (OTA) in July 2026"*; also `RCLRPT-26V400` (Hyundai) | Concrete instances | NHTSA-hosted PDFs (URL seen, body unreachable) |
+| 🔴 **3 of the 100 most recent recalls describe an OTA fix in remedy text; NONE carries NHTSA's structured OTA flag.** A separate weaker claim says the flag has been **off since May 2025** | **Conflict recorded, not reconciled** | One analysis + one weak source |
+
+**The opportunity, and it is delivery-shaped rather than advisory-shaped.** NA's gap is not a missing duty
+— it is that **the evidence of a duty already being discharged is not machine-readable**. An OEM that
+ships a safety fix by OTA cannot currently produce, from its own systems, an auditable chain linking
+*campaign → signed artefact → SBOM delta → affected VIN population → completion rate*. That chain is
+exactly what `sigstore/rekor` + `in-toto/witness` + `anchore/syft` + `CycloneDX/cyclonedx-cli diff`
+produce, all Apache-2.0 (see **P40**). Sell the **pipeline and the record**, never a deadline — the same
+rule the GM/OnStar consent order produced in cycle 7, arriving here from the recall side.
+
+**Also NA, and it bounds the above:** the Alliance for Automotive Innovation urged California lawmakers to
+amend requirements it called *"technically unworkable"* that take effect **1 July 2026** (secondary). Pair
+with this KB's standing note that NA AI adoption sits in the **dealer tier**, not the vehicle.
+
+
 #### 🆕 2026-11-28 — the **federal telematics mandate died in committee**, and an OEM chose to delete a feature rather than open a channel
 
 **The regulatory counter moved backwards this year, which is itself the finding.**
@@ -788,6 +814,40 @@ Confirm against the primary text before contracting.
 no attribution duty, which makes it unusually clean to lift into a client deliverable.
 
 ### EMEA
+
+#### 🆕 2026-11-28 (second pass) — software update: **the CRA splits the OEM from its own suppliers, and that boundary is the billable artefact**
+
+`ATTRIBUTED-UNVERIFIED` — `eur-lex.europa.eu` returns `000` in this session (4th consecutive plane of EU
+primary-register blackout). Every item below is from a reachable secondary.
+
+| Instrument | What it does here | Date | Source quality |
+|---|---|---|---|
+| **UNECE R156** (SUMS) | Certified **Software Update Management System** at organisation level **plus** per-vehicle-type approval; **RXSWIN** identifies type-approval-relevant software, must be **recorded before and after each update** and be **readable from the vehicle, at minimum over the OBD port**; §7.2.1.2.1 — a software change alone does not by itself establish the condition. OTA adds: vehicle **safe during** update, a **failed update must not render the vehicle inoperable**, **user must be informed** | In force | Vendor/consultancy guides, consistent |
+| **R156 transitional dates** | One 2021 presentation gives **Jan 2024** (new vehicle types) / **May 2026** (new registrations); a 2025-era delegated regulation is said to set dates running further out | 🔴 **Not established** | Weak — **do not quote a date to a client** |
+| **ISO/SAE 24089** | The software-update **engineering** standard that sits beside R156 | — | Named consistently; **0 open-source implementations** (measured) |
+| **CRA — Regulation (EU) 2024/2847** | **Art. 2(2)(c) excludes products already covered by Regulation (EU) 2019/2144** → **type-approved vehicles are generally OUT of the CRA**. But the exclusion attaches to **the approval, not the company**: suppliers placing **components, aftermarket devices or software** on the EU market independently remain **IN** scope. **L-category** excluded separately by **Delegated Regulation (EU) 2025/1535** | Reporting obligations from **11 Sep 2026**; full application **11 Dec 2027**. 🔴 One source instead cites **June 2026** for actively-exploited-vulnerability reporting — **conflict recorded, not reconciled** | Legal/vendor analyses |
+
+🔴 **THE EMEA OPPORTUNITY, AND IT IS A NEW SHAPE FOR THIS KB.** The CRA/type-approval boundary means a
+single Tier-1 can have **the same software in scope and out of scope simultaneously** — out when it ships
+into an OEM's type approval, in when it ships the same module as an aftermarket or standalone product.
+Nobody can discharge that from an org chart; it requires a **per-product scoping inventory**, which is
+precisely the **P20 boundary-inventory** deliverable this KB already sells for the AI Act, applied to a
+second regime with **the same evidence base**. Sell it once, bill it twice.
+
+**And the checklist already exists, openly licensed.** `OpenChain-Project/CRA-Compliance` (28★,
+**CC-BY-4.0**, pushed 2026-11-24) is a self-certification checklist **mapped to Regulation (EU) 2024/2847**
+and aligned to **ISO/IEC 18974**, **ISO/IEC 5230** and **BSI TR-03183**, covering governance, SBOM quality,
+vulnerability handling, regulatory reporting, technical-file evidence and security updates. CC-BY means a
+studio may **adapt and deliver it with attribution** — the fastest credible start to a CRA engagement
+located in this KB. Pair with `OpenChain-Project/Automotive-SBOM` (17★, CC-BY-4.0, © 2026) for the
+supply-chain data fields and `SBOM-sg-SEPIA` (17★, **Bosch**-originated) for SPDX↔CycloneDX mapping.
+
+**Supply note:** the **only EMEA-authored permissive repo located in this plane** is
+`bootlin/meta-sbom-cve-check` (10★, MIT, France) — a Yocto layer that generates the SBOM and runs CVE
+checks **as part of the image build**. Evidence produced by the build is the only kind that survives an
+audit; everything reconstructed afterwards is an assertion. **No 2026 EMEA OTA instrument beyond the CRA
+timeline was located** — declared as unmeasured, not as absence.
+
 
 #### 🆕 2026-11-28 — the vehicle-data entitlement is **live**, and there is an **open consultation** on the regime that replaces MVBER
 
@@ -1219,6 +1279,42 @@ wire-analysis and lab tooling is copyleft or worse (`dsV2Gshark` MIT-**and**-GPL
 
 ### APAC
 
+#### 🆕 2026-11-28 (second pass) — software update: **APAC has the live duty, the enforcement machinery AND the volume. It is the best-configured region in this plane.**
+
+`ATTRIBUTED-UNVERIFIED` — no MIIT/SAMR primary text was reachable; Chinese-language primary sources are
+needed to close this properly (recorded as a **coverage** gap, not low activity).
+
+| Item | Detail | Date |
+|---|---|---|
+| 🔴 **China's mandatory national standard** on technical requirements for **vehicle software upgrades** | **In force** — described as the start of a "mandatory standard era" for automotive OTA | **1 Jan 2026** |
+| **Dual filing** | OTA activity filed with **MIIT**'s software-upgrade filing system **and** **SAMR**'s recall platform | Established |
+| **Owner consent** | **User confirmation must be obtained before an OTA upgrade** | Established |
+| **Penalties** | Correction orders; **RMB 50,000–200,000** for repeat non-compliance | Established |
+| 🔴 **Scale** | **SAMR: 4,047 OTA campaigns covering 486 million vehicle-times through 2025** | Through 2025 |
+| **Draft pre-filing rule** | Would require filing **before** software upgrades, **cloud configuration changes** and hardware upgrades; reported as following Tesla's **2.7-million-vehicle** OTA recall over driver monitoring | **In public comment — no final text or date** |
+| **Data carve-out** | Early-2026 cross-border automotive data guidance **exempts OTA source code already filed with SAMR for recall purposes** | 2026 |
+| **Software-update engineering standard** | Draft *recommended* standard reported at final consultation | Weakest item — single aggregator |
+
+**Why this is the strongest commercial configuration in the plane.** The duty is **in force now**, the
+filing counter is **real and penalised**, and the **486 million vehicle-times** figure means OTA is already
+the primary mechanism for executing safety recalls — so the evidence pipeline is not a compliance cost
+centre, it is **load-bearing for recall execution**. This is the third consecutive industry where **APAC
+carries the live duty while EMEA's bites later** (cf. education/Japan immediate-OA, cycle 7's Korea AI
+Basic Act in effect Jan 2026).
+
+**Two ways to sell it, and the second one is the one nobody is pitching:**
+1. Domestic: MIIT/SAMR filing evidence as a product — campaign records, consent capture, version lineage.
+2. 🔴 **Export compliance.** An APAC supplier shipping into an EU OEM's type approval inherits **R156**
+   duties through its customer, and a supplier shipping an aftermarket module into the EU **independently**
+   falls under the **CRA** directly. Same pipeline, three regimes — and per cycle 7's data-space finding
+   this is the identical "APAC supplier inherits the EU duty" shape, now on a second plane.
+
+**Unprobed, written as unprobed:** Japan, South Korea, India and ASEAN OTA/software-update instruments were
+**not** researched this pass. **0 APAC-origin repositories** were located in the update-transport tier;
+`zekangl317-cyber/ota-policy-gate` ships a `README.zh-CN.md` and is the plane's one plausibly CN-origin
+artefact (0★).
+
+
 #### 🆕 2026-11-28 — APAC is where SOVD is **actually shipping**, and Korea's statute gets a material correction
 
 **⭐ The plane's deployment is here, not in EMEA where the standard was written.**
@@ -1640,6 +1736,37 @@ for how to structure it.
   permissive charging supply measured here is European and North American.
 
 ### LATAM
+
+#### 🆕 2026-11-28 (second pass) — software update: **the duty arrives through CONSUMER law, not type approval — and that changes the deliverable**
+
+`ATTRIBUTED-UNVERIFIED`. **No Brazilian OTA-specific rule was located, and the negative is the finding.**
+
+| Item | Detail | Status |
+|---|---|---|
+| **Resolução CONTRAN nº 1.032, de 22 October 2026** (revokes Resoluções **941** and **977**) | Governs **vehicle identification inspection** (*vistoria de identificação veicular*). Contains a provision that updates correcting **faults, safety or compatibility** may be subject to a **simplified procedure**, as defined by the national traffic authority | 🔴 **Whether this reaches OTA is unclear from the reachable secondary — flagged, not claimed** |
+| Legal commentary (**Conjur**, Sep 2026) | Describes an explicit **regulatory vacuum** in which each OTA update becomes consumer-side evidence of ***vício oculto*** (hidden defect) or of a safety defect under the **Código de Defesa do Consumidor** | Analysis of existing law |
+| Proposal that manufacturers **notify the consumer before each OTA** about content and impact | **An argument in that article — NOT law** | Not in force |
+| **0 LATAM-origin repositories** located anywhere in this plane | Measured | — |
+| SAE technical paper **2026-26-0621**, *Cybersecurity in Automotive OTA Update Systems and Automotive Software Stores* | Exists; paywalled and unreachable here | Noted, unread |
+
+🔴 **THE MECHANISM, AND IT IS GENUINELY DIFFERENT FROM EVERY OTHER REGION HERE.** Where a region has no
+type-approval software regime, the OTA duty does not vanish — it **re-enters through product-liability and
+consumer-protection litigation**. The difference is the *shape*: R156 and MIIT impose
+**prospective, procedural** duties (certify a system, file before you ship), whereas the CDC route imposes
+a **retrospective, evidentiary** one (prove, later, what you changed and what you told the owner). A
+Brazilian OEM or importer therefore needs **no SUMS certificate and every bit of the evidence record**.
+
+**Why this is good news commercially.** The artefact a Brazilian client needs — *what changed, who
+approved it, what the owner was told, and when* — is **the same artefact** R156 demands in EMEA and
+MIIT/SAMR demand in APAC. **One pipeline, three legal theories** (see **P40**), which makes a LATAM
+engagement a legitimate first build for a multinational rather than a local one-off. Combine with this
+KB's standing LATAM reading (the constraint is **LGPD + trade**, not AI law) and cycle 7's Universidad de
+los Andes count of **716 AI-related instruments across 23 countries** — nobody can read 716 instruments, so
+the **jurisdictional applicability map** remains the billable artefact, now with an OTA/consumer-law axis.
+
+**Unprobed, written as unprobed:** Mexico, Argentina, Chile and Colombia software-update/OTA instruments
+were **not** researched this pass. Mercosur-level vehicle software rules: **not located**.
+
 
 #### 🆕 2026-11-28 — ⭐ **LATAM leads on demand for once**, and the constraint is technicians rather than law
 
@@ -2162,6 +2289,40 @@ charging-protocol queries run this pass, which were in English.** A Spanish/Port
 (`cargador`, `electromovilidad`, `recarga`) has **not** been run on this plane and is a named follow-up.
 
 ### Global
+
+#### 🆕 2026-11-28 (second pass) — software update: **one evidence pipeline satisfies every region, because the three regimes ask for the same facts in different tenses**
+
+The central global claim of this plane, and it is the mirror image of cycle 7's data-space conclusion
+("one permissive stack serves every region; the variation is in duties, not technology"):
+
+| Region | Instrument | Tense of the duty | What it asks for |
+|---|---|---|---|
+| EMEA | R156 SUMS + RXSWIN; CRA **2024/2847** for components/aftermarket | **Prospective, procedural** | A certified system, an identifier, a record before and after |
+| APAC | China mandatory standard **1 Jan 2026**; MIIT + SAMR filing | **Prospective, procedural + consent** | A filing before the campaign, user confirmation |
+| NA | No new rule; OTA accepted as recall remedy and reopened when short | **Concurrent, operational** | Completion evidence, and a structured flag that is currently broken |
+| LATAM | No OTA rule; **CDC** product liability | **Retrospective, evidentiary** | Proof after the fact of what changed and what the owner was told |
+
+**All four reduce to the same five facts** — *what changed, against which baseline, signed by whom,
+reaching which vehicles, with what outcome*. That is why **P40** is one pipeline rather than four.
+
+**Adoption and investment figures located this pass** (all vendor/consultancy, quoted as adoption and
+never as market size, per this KB's standing rule):
+
+- **PwC:** the industry announced **>$80 bn** in AI investment **2021–2025**, with **~$30 bn more
+  committed in early 2026 alone**; AI/advanced-tech use rises from **47% of companies today to 72% by
+  2030** (this KB already held the 47→72 figure; the investment number is new).
+- **IBM:** digital- and software-related revenue is **15% of total auto industry revenue**.
+- **Capgemini** (Jul 2026, 800 senior automotive executives): AI value realisation is **strongest in
+  software-focused environments** where workflows and data are already digitalised — which is an argument
+  *for* starting a client in the CI/evidence tier rather than on the vehicle.
+- **KPMG** (via Bloomberg Línea): AI scales poorly where **data is fragmented across supply-chain
+  players** — this KB's standing quote, and the update-evidence chain is a second instance of the fix.
+- **Deloitte** 2026 *Global Auto AI Readiness Survey* and **KPMG**'s Nov-2026 ASPAC release were located
+  but not read (unreachable); **APEC** ran an autonomous-driving workshop dated **Dec 2026**. Recorded as
+  leads, not as findings.
+
+**Market sizing: still refused.** The spread remains ~10×; nothing this pass narrows it.
+
 
 #### 🆕 2026-11-28 — one permissive diagnostic-access stack serves every region, and the regional variation is **who is allowed to use it**
 

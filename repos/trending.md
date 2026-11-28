@@ -8,6 +8,68 @@ updated: 2026-11-28
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-28 (second pass) — software update: hawkBit, RAUC, SWUpdate, OSTree, Uptane, and a licence line that runs straight through the plane
+
+**Window:** 2026-11-28 ~15:40Z. **Section 14 of 14** in this append-only log; the thirteen earlier dated
+sections are preserved below, unchanged. **46 slugs probed, 46 live, 0 dead, control slug correctly dead;
+every licence byte-read.**
+
+**The shelf, by tier — and the licence character flips between them (`N46`)**
+
+| Repo | ★ | Licence (byte-read) | Pushed | Tier |
+|---|---|---|---|---|
+| [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | 39848 | ✅ Apache-2.0 (11,357 B) | 2026-11-27 | evidence |
+| [anchore/grype](https://github.com/anchore/grype) | 13363 | ✅ Apache-2.0 (11,357 B) | 2026-11-27 | evidence |
+| [anchore/syft](https://github.com/anchore/syft) | 9986 | ✅ Apache-2.0 (11,357 B) | 2026-11-27 | evidence |
+| [sigstore/cosign](https://github.com/sigstore/cosign) | 6487 | ✅ Apache-2.0 (11,357 B) | 2026-11-25 | evidence |
+| [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track) | 4543 | ✅ Apache-2.0 (11,357 B) | **2026-11-28** | evidence (platform) |
+| [sbabic/swupdate](https://github.com/sbabic/swupdate) | 1910 | ⚠️ **GPL-2.0** (18,007 B) | 2026-11-25 | transport |
+| [ostreedev/ostree](https://github.com/ostreedev/ostree) | 1712 | ⚠️ **LGPL-2.0** ("GNU **LIBRARY** GPL v2", 25,383 B) | 2026-11-24 | transport |
+| [mendersoftware/mender](https://github.com/mendersoftware/mender) | 1255 | ✅ **Apache-2.0** (10,351 B) | 2026-11-26 | transport ⭐ permissive |
+| [rauc/rauc](https://github.com/rauc/rauc) | 1291 | ⚠️ LGPL-2.1 (26,419 B) | 2026-11-25 | transport |
+| [sigstore/rekor](https://github.com/sigstore/rekor) | 1238 | ✅ Apache-2.0 (11,358 B) | 2026-11-27 | evidence |
+| [in-toto/in-toto](https://github.com/in-toto/in-toto) | 1058 | ✅ Apache-2.0 (**560 B, by-reference**) | 2026-08-27 | evidence |
+| [eclipse-hawkbit/hawkbit](https://github.com/eclipse-hawkbit/hawkbit) | 618 | ⚠️ **EPL-2.0** (14,198 B) | 2026-11-27 | transport (server) |
+| [CycloneDX/specification](https://github.com/CycloneDX/specification) | 588 | ✅ Apache-2.0 (11,341 B) | 2026-11-27 | evidence (spec) |
+| [in-toto/attestation](https://github.com/in-toto/attestation) | 399 | ✅ Apache-2.0 (559 B, by-ref) | 2026-11-25 | evidence (spec) |
+| [spdx/tools-python](https://github.com/spdx/tools-python) | 261 | ✅ Apache-2.0 (11,356 B) | ⚠️ 2026-03-13 (~8 mo) | evidence |
+| [rauc/meta-rauc](https://github.com/rauc/meta-rauc) | 230 | ✅ **MIT** (`COPYING.MIT`, 1,023 B) | 2026-11-28 | integration |
+| [in-toto/archivista](https://github.com/in-toto/archivista) | 122 | ✅ Apache-2.0 (11,357 B) | 2026-11-21 | evidence |
+| [rauc/rauc-hawkbit-updater](https://github.com/rauc/rauc-hawkbit-updater) | 78 | ⚠️ LGPL-2.1 (25,878 B) | 2026-10-23 | transport (glue) |
+| [uptane/uptane-standard](https://github.com/uptane/uptane-standard) | 44 | ✅ CC-BY-4.0 (16,129 B, no NC/ND) | 2026-07-24 | spec |
+| [UpstreamDataInc/goosebit](https://github.com/UpstreamDataInc/goosebit) | 42 | ✅ **Apache-2.0** (11,357 B) | 2026-11-23 | transport ⭐ permissive DDI server |
+| [uptane/aktualizr](https://github.com/uptane/aktualizr) | 35 | ⚠️ MPL-2.0 (16,726 B) | 2026-06-28 | transport |
+| [OpenChain-Project/CRA-Compliance](https://github.com/OpenChain-Project/CRA-Compliance) | 28 | ✅ CC-BY-4.0 (18,657 B) | 2026-11-24 | framework |
+| [uptane/meta-updater](https://github.com/uptane/meta-updater) | 27 | ✅ **MIT** (`COPYING.MIT`, 1,035 B) | 2026-11-27 | integration |
+| [mendersoftware/mender-mcu](https://github.com/mendersoftware/mender-mcu) | 25 | ✅ **Apache-2.0** (11,358 B) | 2026-11-25 | transport ⭐ MCU-class |
+| [OpenChain-Project/Automotive-SBOM](https://github.com/OpenChain-Project/Automotive-SBOM) | 17 | ✅ CC-BY-4.0 (207 B by-ref, © 2026) | 2026-10-15 | framework, branch **`develop`** |
+| [OpenChain-Project/SBOM-sg-SEPIA](https://github.com/OpenChain-Project/SBOM-sg-SEPIA) | 17 | ✅ CC-BY-4.0 (14,168 B) | 2026-10-26 | framework (Bosch) |
+| [foundriesio/aktualizr-lite](https://github.com/foundriesio/aktualizr-lite) | 18 | ⚠️ MPL-2.0 (16,726 B, byte-identical to `uptane/aktualizr`) | 2026-11-26 | transport |
+| [bootlin/meta-sbom-cve-check](https://github.com/bootlin/meta-sbom-cve-check) | 10 | ✅ **MIT** (1,064 B) | 2026-09-04 | integration ⭐ **only EMEA-authored permissive repo in the plane** |
+| [Gessler-GmbH/rauc-rs](https://github.com/Gessler-GmbH/rauc-rs) | 4 | ✅ **MIT** (`LICENSE-MIT`, 1,069 B) | 2026-11-13 | transport ⭐ permissive |
+
+**Default branches that are not `main`/`master`** — this KB's running tally continues:
+`OpenChain-Project/Automotive-SBOM` → **`develop`**, `in-toto/in-toto` → **`develop`**,
+`uptane/ota-community-edition` → **`v2`**, `mendersoftware/meta-mender-community` → **`wrynose`**.
+All four carry their grant.
+
+**Licence defects named this pass (details in `intel/trends.md`, `N40`–`N44`):**
+1. **`COPYING.MIT`** — 7th named form: a **real grant at a filename the standard ladder never opens**
+   (`uptane/meta-updater`, `rauc/meta-rauc`, `rauc/meta-rauc-community`). Fails *silently*, in the
+   safe-looking direction.
+2. **LGPL-2.0's archaic "LIBRARY" title** defeats GitHub's detector and ours alike (`ostreedev/ostree`).
+3. **Canonical GPL-2.0 §3(c) contains the word "noncommercial"** — every substring NC-detector
+   false-positives on every GPL-2.0 file; nearly cost us `swupdate` (1,910★).
+4. **Apache-2.0 at 9,509 B is valid** (appendix is non-operative) — cycle 7's byte-length rule throws
+   false positives in **both** directions.
+5. **Three by-reference grants** (560 B / 559 B / 207 B) all **valid**, against cycle 7's one fatal case.
+
+**`NOASSERTION` scorecard this pass — 4 wrong, 0 right, 1 left open.** Wrong on `mendersoftware/mender`
+(real Apache-2.0), `ostreedev/ostree` (LGPL-2.0), `in-toto/in-toto` and `in-toto/attestation` (Apache-2.0
+by reference). Open and deliberately unresolved: `mendersoftware/mender-server` (45★) — **not byte-read, so
+not claimed.** Both halves of the standing procedure hold: **never discard a `NOASSERTION` repo you need,
+never adopt one either.**
+
 ## 2026-11-28 — SOVD / diagnostic access: Eclipse OpenSOVD, ros2_medkit, OpenXC, and a fleet-wide licence exclusion
 
 **Window:** 2026-11-28 ~14:40Z. **Section 13 of 13** in this append-only log; the twelve earlier dated

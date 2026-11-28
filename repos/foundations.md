@@ -23,6 +23,83 @@ updated: 2026-11-28
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🆕 Added 2026-11-28 (**second pass**) — **Layer P: the software-update & supply-chain-evidence plane**, 31 repos, and the licence line runs straight through the middle of it
+
+**Virgin ground** (control grep 0 for `hawkBit`, `OSTree`, `TUF`, `in-toto`, `sigstore`, `CycloneDX`,
+`RXSWIN`, `trivy`, `syft`, `grype`, `OpenChain`, `Cyber Resilience`). **46 slugs probed, 46 live, 0 dead,
+control slug correctly dead. Every licence below was byte-read today** from `raw.githubusercontent.com`
+with an 8-filename ladder against the `ls-remote`-resolved default branch.
+
+> 🔴 **THE FINDING OF THIS PLANE, AND IT IS A LICENCE FINDING, NOT A CAPABILITY ONE.** The two halves of
+> an R156 evidence chain are licensed **oppositely**, and the split is almost perfectly clean:
+>
+> | Tier | What it does | Licence character | Top repo |
+> |---|---|---|---|
+> | **Update transport** | gets a signed image onto an ECU and survives a failed install | **copyleft-dominant** — GPL-2.0, LGPL-2.1, LGPL-2.0, EPL-2.0, MPL-2.0 | `sbabic/swupdate` 1,910★ **GPL-2.0** |
+> | **Supply-chain evidence** | SBOM, signing, transparency log, attestation, VEX | **Apache-2.0-dominant**, almost without exception | `aquasecurity/trivy` 39,848★ **Apache-2.0** |
+>
+> **Why this matters more than it looks.** The copyleft tier is the half that ships *inside the vehicle*,
+> where linking and distribution obligations actually bite; the permissive tier is the half that runs *in
+> CI*, where they barely do. So the licensing is almost exactly backwards from where a delivery
+> organisation would want it. **The buildable differentiated work is in CI, not on the ECU** — and that is
+> the same conclusion cycle 7 reached from the opposite direction ("adopt the platform, build the agent").
+> The exceptions are the commercially important rows: **`mendersoftware/mender` is real Apache-2.0** and
+> **`mender-mcu`, `goosebit` and `rauc-rs` are permissive**, which makes them the only on-device update
+> paths a studio can build on without a copyleft conversation.
+
+### 🆕 P-a. Update transport — on-device and server (11 repos)
+
+| Repo | ★ | Licence (byte-read) | Why it's here |
+|---|---|---|---|
+| [sbabic/swupdate](https://github.com/sbabic/swupdate) | 1910 | ⚠️ **GPL-2.0** (18,007 B, canonical) | The most-starred embedded Linux updater. **Read `N43` before quoting this licence** — canonical GPL-2.0 §3(c) contains the word *"noncommercial"*, which is licence text, **not** a restriction. |
+| [ostreedev/ostree](https://github.com/ostreedev/ostree) | 1712 | ⚠️ **LGPL-2.0** (`COPYING`, 25,383 B, titled "GNU **LIBRARY** General Public License, Version 2") | Atomic, bootable filesystem-tree deployment with rollback — the mechanism under Uptane's reference stack and most immutable automotive images. **API says `NOASSERTION`; see `N42` for why.** |
+| [rauc/rauc](https://github.com/rauc/rauc) | 1291 | ⚠️ **LGPL-2.1** (`COPYING`, 26,419 B) | The A/B update framework most German Tier-1 work lands on. Bundle signing, slot handling, D-Bus service. |
+| [mendersoftware/mender](https://github.com/mendersoftware/mender) | 1255 | ✅ **Apache-2.0** (10,351 B, canonical) | **The permissive exception on-device, and the single most useful row in this tier.** API reports `NOASSERTION`; the byte-read is unambiguous Apache-2.0. Full client with server-side fleet management. |
+| [eclipse-hawkbit/hawkbit](https://github.com/eclipse-hawkbit/hawkbit) | 618 | ⚠️ **EPL-2.0** (14,198 B) | The Eclipse **update server** — campaign/rollout management, and its **DDI** device API is the de-facto open update protocol (see `goosebit`). Pushed 2026-11-27. |
+| [rauc/rauc-hawkbit-updater](https://github.com/rauc/rauc-hawkbit-updater) | 78 | ⚠️ LGPL-2.1 (25,878 B) | The daemon that joins the two above. If you pick RAUC + hawkBit, this is the glue, and it is copyleft. |
+| [UpstreamDataInc/goosebit](https://github.com/UpstreamDataInc/goosebit) | 42 | ✅ **Apache-2.0** (11,357 B) | *"A simplistic, opinionated remote update server implementing hawkBit's DDI API."* **A permissive reimplementation of the EPL server's protocol** — the cleanest way to speak DDI without taking EPL into your own codebase. Pushed 2026-11-23. |
+| [uptane/aktualizr](https://github.com/uptane/aktualizr) | 35 | ⚠️ MPL-2.0 (16,726 B) | The C++ **Uptane** client — Uptane being the automotive-specific secure-update framework (dual-root-of-trust: director + image repo). |
+| [mendersoftware/mender-mcu](https://github.com/mendersoftware/mender-mcu) | 25 | ✅ **Apache-2.0** (11,358 B) | Update client **for MCUs**, not Linux. Matters because most ECUs in a vehicle are not application processors, and this is the only permissive MCU-class client found. Pushed 2026-11-25. |
+| [foundriesio/aktualizr-lite](https://github.com/foundriesio/aktualizr-lite) | 18 | ⚠️ MPL-2.0 (16,726 B — byte-identical to `uptane/aktualizr`) | The maintained, slimmed Uptane agent (`libaktualizr`-based). **Second maintained implementation = real optionality**, as cycle 7 said of FA³ST. |
+| [Gessler-GmbH/rauc-rs](https://github.com/Gessler-GmbH/rauc-rs) | 4 | ✅ **MIT** (`LICENSE-MIT`, 1,069 B) | Rust reimplementation of the RAUC approach. Tiny, but it is a **permissive** on-device update path, which its LGPL namesake is not. |
+
+### 🆕 P-b. Supply-chain evidence — SBOM, signing, attestation, VEX (13 repos, 12 of them Apache-2.0)
+
+| Repo | ★ | Licence (byte-read) | Why it's here |
+|---|---|---|---|
+| [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | 39848 | ✅ Apache-2.0 (11,357 B) | Scanner + SBOM generator. The default first tool in any evidence pipeline. |
+| [anchore/grype](https://github.com/anchore/grype) | 13363 | ✅ Apache-2.0 (11,357 B) | Vulnerability matching against an SBOM — the step that turns a component list into a finding list. |
+| [anchore/syft](https://github.com/anchore/syft) | 9986 | ✅ Apache-2.0 (11,357 B) | SBOM generation from images and filesystems. Pairs with `grype`. |
+| [sigstore/cosign](https://github.com/sigstore/cosign) | 6487 | ✅ Apache-2.0 (11,357 B) | **Artefact signing and verification.** The permissive answer to "prove this is the image we built". |
+| [DependencyTrack/dependency-track](https://github.com/DependencyTrack/dependency-track) | 4543 | ✅ Apache-2.0 (`LICENSE.txt`, 11,357 B) | **Continuous SBOM/component analysis platform** — the only one here that is a *running system* rather than a CLI, which is what makes it the vertical-platform candidate (see `verticals/solutions.md`). |
+| [sigstore/rekor](https://github.com/sigstore/rekor) | 1238 | ✅ Apache-2.0 (11,358 B) | **Immutable transparency log.** For R156 the valuable property is not secrecy but *tamper-evident chronology*: what was signed, when, by whom. |
+| [in-toto/in-toto](https://github.com/in-toto/in-toto) | 1058 | ✅ **Apache-2.0** (560 B, **by-reference form**) | Supply-chain integrity framework (NYU). API says `NOASSERTION`; the 560-byte file is the Apache-2.0 standard boilerplate notice — a **valid grant**. See `N41`. |
+| [in-toto/witness](https://github.com/in-toto/witness) | 622 | ✅ Apache-2.0 (11,346 B) | Also in `agents/top.md` — attestation capture during a pipeline step. |
+| [CycloneDX/specification](https://github.com/CycloneDX/specification) | 588 | ✅ Apache-2.0 (11,341 B) | OWASP **CycloneDX** BOM standard — the format automotive SBOM exchange mostly actually uses, alongside SPDX. |
+| [CycloneDX/cyclonedx-cli](https://github.com/CycloneDX/cyclonedx-cli) | 565 | ✅ Apache-2.0 (11,341 B) | Merge, diff and convert BOMs. **The `diff` is the automotive-relevant verb** — an update's evidence is a *delta*. |
+| [in-toto/attestation](https://github.com/in-toto/attestation) | 399 | ✅ Apache-2.0 (559 B, by-reference) | The attestation format spec. API `NOASSERTION`; valid grant. |
+| [spdx/tools-python](https://github.com/spdx/tools-python) | 261 | ✅ Apache-2.0 (11,356 B) | Parse/validate/create **SPDX** — the format the automotive SBOM frameworks below specify. ⚠️ last push 2026-03-13 (~8 months). |
+| [in-toto/archivista](https://github.com/in-toto/archivista) | 122 | ✅ Apache-2.0 (11,357 B) | Storage + graph service for attestations: makes a chain of evidence *queryable*, which is what an auditor actually asks for. |
+
+### 🆕 P-c. The automotive join — frameworks, Yocto layers, and the one region-authored repo (7 repos)
+
+| Repo | ★ | Licence (byte-read) | Why it's here |
+|---|---|---|---|
+| [OpenChain-Project/Automotive-SBOM](https://github.com/OpenChain-Project/Automotive-SBOM) | 17 | ✅ **CC-BY-4.0** (207 B, **by-reference**, © **2026** OpenChain Project; no NC, no ND) | 🔴 **The most on-plane institutional artefact in this KB's software-update line.** An *Automotive SBOM Framework* defining the common data fields, practices and exchange expectations **across the automotive supply chain** — explicitly sitting *above* SPDX/CycloneDX to stop every OEM inventing its own SBOM requirement. Objectives name vulnerability management, licence compliance and lifecycle management. ⚠️ **Default branch is `develop`, not `main`.** |
+| [OpenChain-Project/CRA-Compliance](https://github.com/OpenChain-Project/CRA-Compliance) | 28 | ✅ CC-BY-4.0 (18,657 B) | Community self-certification **checklist mapped to Regulation (EU) 2024/2847** (Cyber Resilience Act) and aligned to **ISO/IEC 18974**, **ISO/IEC 5230** and **BSI TR-03183**. Covers governance, SBOM quality, vulnerability handling, regulatory reporting, technical-file evidence and security updates. Pushed 2026-11-24. **This is a ready-made engagement checklist with an open licence.** |
+| [OpenChain-Project/SBOM-sg-SEPIA](https://github.com/OpenChain-Project/SBOM-sg-SEPIA) | 17 | ✅ CC-BY-4.0 (14,168 B) | A **Bosch**-originated mapping of **SPDX ↔ CycloneDX at both syntax and semantic level**. The unglamorous translation layer every multi-tier SBOM exchange needs, from a Tier-1 that has to live it. |
+| [uptane/uptane-standard](https://github.com/uptane/uptane-standard) | 44 | ✅ CC-BY-4.0 (16,129 B; no NC, no ND) | The **Uptane standard** itself — the automotive secure-update design. Spec under CC-BY is the house rule for non-code, as cycle 7 established for Tractus-X. |
+| [uptane/meta-updater](https://github.com/uptane/meta-updater) | 27 | ✅ **MIT** (`COPYING.MIT`, 1,035 B) | Yocto layer wiring **aktualizr + OSTree** into an image build. **API says MIT and the standard ladder finds nothing — see `N40`.** Pushed 2026-11-27. |
+| [rauc/meta-rauc](https://github.com/rauc/meta-rauc) | 230 | ✅ **MIT** (`COPYING.MIT`, 1,023 B) | The Yocto/OpenEmbedded layer for RAUC. **Note the licence inversion: the MIT layer integrates the LGPL tool.** Permissively licensed integration around a copyleft core is the normal shape here. |
+| [bootlin/meta-sbom-cve-check](https://github.com/bootlin/meta-sbom-cve-check) | 10 | ✅ **MIT** (1,064 B) | 🔴 **The only EMEA-authored permissive repo located in this plane** (Bootlin, France). Yocto layer generating an **SBOM and running CVE checks as part of the image build** — i.e. evidence produced by the build rather than reconstructed afterwards, which is the only version of this that survives an audit. Pushed 2026-09-04. |
+
+> **Also verified live and licensed, carried without full rows:** `rauc/meta-rauc-community` (80★, MIT via
+> `COPYING.MIT`, 1,035 B — **byte-identical to `uptane/meta-updater`'s**, see `N40`),
+> `mendersoftware/meta-mender-community` (78★, Apache-2.0, 11,358 B, default branch **`wrynose`**),
+> `uptane/ota-community-edition` (13★, MPL-2.0, 16,725 B, default branch **`v2`**),
+> `CycloneDX/bom-examples` (253★, CC0-1.0 — includes worked **VEX** examples),
+> `eclipse-leda/leda-distro` (21★, Apache-2.0, 11,358 B).
+
 ## 🆕 Added 2026-11-28 — **Layer O: the diagnostic-access plane (SOVD)**, 20 repos, and it was the gap under this KB's own beachhead
 
 **Why this layer.** Layers A–N cover the AV stack, the SDV core, charging, data spaces and digital twins.
