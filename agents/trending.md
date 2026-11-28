@@ -8,6 +8,51 @@ updated: 2026-11-28
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-28 (third pass) — the cockpit/IVI platform agent tier: three repos, 3★ on target, under a 3,379★ platform
+
+**Window:** 2026-11-28 ~16:40Z. **Section 15 of 15** in this append-only log; all fourteen earlier dated
+sections are preserved below, unchanged. Plane: **cockpit / IVI OS, compositor and app platform** (virgin
+by control grep — `AGL` 0, `AAOS` 0, `android automotive` 0, `apertis` 0, `genivi` 0, `zenoh` 0,
+`chariott` 0, `instrument cluster` 0).
+
+### New entries
+
+| Agent | Repo | Licence (byte-read) | ★ | Last push | Note |
+|---|---|---|---|---|---|
+| bubbaloop | [kornia/bubbaloop](https://github.com/kornia/bubbaloop) | **Apache-2.0**, 11,356 B, sha `43070e2d4e53` | 30 | 2026-06-26 | Adjacent — robotics edge-agent server, not automotive. Labelled, not claimed. |
+| CarToolPlayground | [autoharness/CarToolPlayground](https://github.com/autoharness/CarToolPlayground) | **MIT**, 1,067 B, sha `49928981b504` | 3 | 2026-07-26 | ✅ **On target.** LLM assistant controlling vehicle functions via a tool interface. |
+| Android-ADB-MCP | [iambiniyam/Android-ADB-MCP](https://github.com/iambiniyam/Android-ADB-MCP) | **MIT**, 1,076 B, sha `96107bf77f7a` | 0 | 2026-09-11 | Adjacent — 47 typed tools over `adb`; the nearest path an agent has to an AAOS target. |
+
+### Zero-result legs, recorded because silence looks like coverage
+
+| Leg | Result |
+|---|---|
+| `in-vehicle voice assistant open source` | **0 items** |
+| `slint embedded automotive` | **0 items** |
+| `rust automotive HMI stars:>50` | **0 items** |
+| `mcp server android automotive` | 1 item, 0★, generic `adb` — **no AAOS-specific MCP server exists** |
+| `zenoh agent MCP` | no automotive result |
+| `cockpit agent LLM vehicle` | 1 item, 0★, unlicensed, unrelated |
+
+### The trend this records
+
+**The cockpit agent tier is not merely small — it is pointed at nothing.** The cockpit agents this KB
+already carries (`cockpit-agent-sim` 98★, `omni-intent` 1★, `superdeman/cockpit-agent`) implement
+intent-routing and permission tiers but name **no platform underneath**. Measured this hour: **0 agents
+drive the AAOS Car API, 0 speak the Wayland/IVI surface-control protocol, 0 bind the Flutter embedder's
+platform channels, 0 MCP servers exist for any platform in this plane.** Meanwhile the platform layer is
+3,379★ / 470★ / 405★ / 211★ / 207★ and permissive.
+
+Two consequences, both commercial:
+
+1. **The engagement shape is fixed and it is the same one p943 found in the data-space plane** — the
+   platform decision is settled and unbillable, the agent layer does not exist. *Adopt the platform, build
+   the agent.* Second independent confirmation, different plane.
+2. **The agent's permitted scope is already drawn for us.** Google open-sourced AAOS SDV for the
+   **non-safety** parts only (2026-03-24, vendor announcement). An agent's tool schema inherits that line:
+   signals in, non-safety actuation out. The open safety side is one MPL-2.0 repo abandoned since 2020
+   (N54).
+
 ## 2026-11-28 (second pass) — software-update / SUMS evidence: the thinnest agent tier this KB has measured, and three strangers converged on the same refusal
 
 **Window:** 2026-11-28 ~15:40Z. **Section 14 of 14** in this append-only log; all thirteen earlier dated

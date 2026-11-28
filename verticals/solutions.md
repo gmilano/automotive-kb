@@ -15,6 +15,73 @@ updated: 2026-11-28
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🆕 2026-11-28 (**third pass**) — the **cockpit platform** category, and it is the first base in this file that a vendor is actively enlarging
+
+**Window:** 2026-11-28 ~16:40Z. Virgin by control grep (`AGL` 0, `AAOS` 0, `android automotive` 0,
+`apertis` 0, `genivi` 0, `zenoh` 0, `weston` 0, `chariott` 0, `instrument cluster` 0).
+
+This file's model is "start from something that already works, add the agentic layer above it". The
+cockpit is the clearest instance of that model in automotive — and unlike the DMS category, which this KB
+has now measured as a gap nine times, **the cockpit has real, permissive, customisable bases.**
+
+### The customisable bases, ranked by how much of a cockpit they actually give you
+
+| Platform | Repo | Licence (byte-read) | ★ | Last push | What you customise |
+|---|---|---|---|---|---|
+| **Flutter cockpit shell** | [toyota-connected/ivi-homescreen](https://github.com/toyota-connected/ivi-homescreen) | **Apache-2.0** — 570 B appendix notice, sha `47f4d55b7333` | **405** | 2026-11-26 | The home screen itself. Wayland/DRM-KMS embedder; you write the cockpit in Dart/Flutter and ship AOT. Default branch **`v3.0`**. Add [`ihs_wl_server`](https://github.com/toyota-connected/ihs_wl_server) (Apache-2.0) to host third-party Wayland apps **inside** your shell — the OEM-shell-plus-partner-apps problem, solved. |
+| **AAOS + Figma design pipeline** | [google/automotive-design-compose](https://github.com/google/automotive-design-compose) | **Apache-2.0** — 11,357 B, sha `58d1e17ffe51` | 211 | 2026-11-24 | Every non-safety screen, authored in **Figma** and rendered by Jetpack Compose on AAOS. The designer, not the Android engineer, owns the screen. See **P505**. |
+| **SDV edge distro** | [eclipse-leda/leda-distro](https://github.com/eclipse-leda/leda-distro) | **Apache-2.0** — 11,357 B, sha `58d1e17ffe51` | 21 | 2026-10-21 | The Yocto image: Kuksa databroker, Velocitas apps and Ankaios orchestration assembled onto a board. The "whole dataspace in one Helm chart" idea, for an ECU. |
+| **Flutter-on-Yocto build layer** | [meta-flutter/meta-flutter](https://github.com/meta-flutter/meta-flutter) | **MIT** — 1,074 B, sha `5ce286fd27db` | 207 | 2026-11-25 | How the above two meet: builds the Flutter SDK/engine inside a Yocto image. **MIT — the most permissive load-bearing piece of the stack.** |
+| **Multi-app display control** | [COVESA/wayland-ivi-extension](https://github.com/COVESA/wayland-ivi-extension) | **Apache-2.0** — 10,831 B in C-comment form, sha `e48fdf2b38e5` | 97 | 2024-03-12 | Layer/surface control: which app owns which region of which display. The cockpit's window-manager contract. ⚠️ **Dormant ~20.5 months** — adopt the *protocol*, budget for maintaining the implementation. |
+| **Transport backbone** | [eclipse-zenoh/zenoh](https://github.com/eclipse-zenoh/zenoh) | **Apache-2.0 OR EPL-2.0** — 24,369 B dual, sha `30f2154460bd` | **3,379** | 2026-11-27 | Pub/sub/query between cockpit, ECUs and cloud, with [`zenoh-plugin-ros2dds`](https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds) bridging an existing ROS 2/DDS stack and `zenoh-pico` reaching microcontrollers. |
+| **Logging/tracing plane** | [COVESA/dlt-daemon](https://github.com/COVESA/dlt-daemon) | **MPL-2.0** — 16,724 B, sha `4b89d4518bd1` | 466 | 2026-11-19 | AUTOSAR Diagnostic Log and Trace. ⚠️ **File-level copyleft** — modified DLT files go back. |
+
+### The vendor move that changes this category's economics
+
+Google announced on **2026-03-24** that it is **open-sourcing the Android Automotive OS SDV platform**,
+scoped to the **non-safety parts** of the vehicle, landing in AOSP "later this year". Named corroboration:
+**Renault** is building the **Trafic e-Tech** on it, production **late 2026**; **Qualcomm** announced at
+**CES 2026** a turnkey, pre-integrated AAOS SDV stack on **Snapdragon Digital Chassis** with
+**Snapdragon vSoC on Google Cloud**. Google also describes a **standard signal catalogue** meant to stop
+OEMs and suppliers re-engineering the same signals.
+
+⚠️ **Status: vendor announcement, corroborated only by the same vendor's channels.** The AOSP landing is
+"later this year" and was **not independently verified here**; no OEM beyond Renault is named, and no
+independent adoption figure was reachable. Quote the **dates and the named OEM**, never a market share.
+This pairs with p943's measured datum that Qualcomm reports **>75 million vehicles** running Snapdragon
+cockpit/edge AI by early 2026 — the silicon is already deployed; what is newly open is the OS layer above
+it.
+
+### ⛔ The honest negative, and it is the same one three categories in this KB now carry
+
+**There is no adoptable open base for the safety-rated part of the cockpit.** The instrument cluster,
+telltales and anything ASIL-rated have exactly **one** open artefact —
+[Luxoft/Safe-Renderer](https://github.com/Luxoft/Safe-Renderer) (MPL-2.0, 29★) — and it has not been
+pushed since **2020-08-25 (~75 months)**. Everything else in that category is either copyleft, ungranted
+or a demo:
+
+- [Omardigio/VoltaOS](https://github.com/Omardigio/VoltaOS) (**GPL-3.0**, 236★) is the most complete free
+  cockpit OS and is excluded by licence.
+- [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster) (**CC BY-NC-SA 4.0**, 204★) is
+  **non-commercial**.
+- The Qt cluster shelf is **ungranted as a class**: `cjtejada/QtDigitalInstrumentCluster` 70★,
+  `cppqtdev/Qt-HMI-Display-UI` 57★, `skrehanahamed/Apex_MidEnd_Cluster` 28★, `karthagokul/quto` 20★ —
+  **no licence file on `main` or `master`** in any of them.
+
+**So quote the safety cluster as build-from-scratch or commercial, never as "build on open source."** That
+is now the **fourth** layer in this KB with that shape, after CAN intrusion detection (one permissive
+repo), driver monitoring (no viable anchor, measured nine times) and insurance telematics (commercial-SDK
+market).
+
+### Not measurable from here, and therefore not scored
+
+**AGL** and **Apertis** are named cockpit platforms that this file cannot rank. AGL's GitHub org is a
+tombstone — a repo called `__MOVED__` pointing at gerrit, and `docs-agl` last pushed **2019-03-13** —
+while the project itself lives on `gerrit.automotivelinux.org`. **Apertis is not on GitHub at all**
+(searching the name returns an unrelated LLM project and an unrelated AI vendor). All four non-GitHub
+hosts tested return **HTTP 000**, egress refused. Their absence from the table above is an **instrument
+limit, not a verdict** (N57).
+
 ## 🆕 2026-11-28 (**second pass**) — the **update-server & SBOM-platform** category, and the first "Odoo-shaped" base this file has found for compliance evidence
 
 Every licence byte-read today; every URL `ls-remote`-verified live.

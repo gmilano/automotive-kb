@@ -1950,3 +1950,151 @@ determination**. An agent may pre-fill the register from the SBOM/product catalo
 route is ambiguous — which is the useful 80% — and must never assert a scope conclusion.
 `nirjharb/AutoCyberGraph` (2★, Apache-2.0) is the nearest open prototype of the graph this register wants;
 it is a prototype and its author says so.
+
+## P43 🆕 — **Cockpit agent on an adopted platform** (the plane's "adopt the platform, build the agent", with the safety line in the tool schema)
+
+**Why this exists.** Measured 2026-11-28: the cockpit platform layer is permissive, maintained and large
+(`eclipse-zenoh/zenoh` 3,379★, `android/car-samples` 470★, `toyota-connected/ivi-homescreen` 405★,
+`google/automotive-design-compose` 211★, `meta-flutter/meta-flutter` 207★), while the agent tier that
+targets those APIs is **three repositories, one of them on target, at 3★**. The platform decision is
+settled and unbillable; the agent does not exist. Second independent confirmation of p943's data-space
+finding on a different plane.
+
+**Wiring, named.**
+
+1. **Image and build** — [`meta-flutter/meta-flutter`](https://github.com/meta-flutter/meta-flutter)
+   (**MIT**, 1,074 B, sha `5ce286fd27db`) as the Yocto layer, optionally on
+   [`eclipse-leda/leda-distro`](https://github.com/eclipse-leda/leda-distro) (**Apache-2.0**) if the board
+   also needs Kuksa/Velocitas/Ankaios.
+2. **Cockpit shell** — [`toyota-connected/ivi-homescreen`](https://github.com/toyota-connected/ivi-homescreen)
+   (**Apache-2.0**, 570 B appendix notice, sha `47f4d55b7333`). ⚠️ **Default branch is `v3.0`** — pin it
+   explicitly; `ivi-homescreen-plugins` and `tcna-packages` default to **`v2.0`**. Use
+   [`emb_cli`](https://github.com/toyota-connected/emb_cli) (**Apache-2.0**) to provision the workspace
+   and cross-compile the AOT bundle, and
+   [`ihs_wl_server`](https://github.com/toyota-connected/ihs_wl_server) (**Apache-2.0**) to host
+   third-party Wayland apps inside the OEM shell.
+3. **Display arbitration** — the [`COVESA/wayland-ivi-extension`](https://github.com/COVESA/wayland-ivi-extension)
+   (**Apache-2.0**, 10,831 B in C-comment form) layer/surface protocol decides which app owns which screen
+   region. ⚠️ Dormant ~20.5 months: **adopt the protocol, budget to maintain the implementation.**
+4. **Transport** — [`eclipse-zenoh/zenoh`](https://github.com/eclipse-zenoh/zenoh)
+   (**Apache-2.0 OR EPL-2.0**, 24,369 B dual, sha `30f2154460bd`; elect **Apache-2.0** and record the
+   election in the BOM, because the API reports `NOASSERTION` — N50). Bridge an existing ROS 2/DDS stack
+   with [`zenoh-plugin-ros2dds`](https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds); reach MCUs with
+   `zenoh-pico` (⚠️ licence inferred from the org convention, **byte-read it before shipping**).
+5. **Signals** — `COVESA/vehicle_signal_specification` + the Kuksa databroker this KB already holds. The
+   agent's tools are **VSS-typed**, not free-text.
+6. **The agent** — modelled on [`autoharness/CarToolPlayground`](https://github.com/autoharness/CarToolPlayground)
+   (**MIT**, 1,067 B, sha `49928981b504`, 3★) as **prior art, not a dependency**. Reach an AAOS target
+   during development via [`iambiniyam/Android-ADB-MCP`](https://github.com/iambiniyam/Android-ADB-MCP)
+   (**MIT**); there is **no AAOS-specific MCP server**, so that adapter is part of the build.
+7. **Observability** — [`COVESA/dlt-daemon`](https://github.com/COVESA/dlt-daemon) (**MPL-2.0**, 16,724 B)
+   with the already-held `dlt-viewer`. Every agent action emits a DLT record; that log *is* the evidence
+   artefact.
+8. **Simulation loop** — [`toyota-connected/ihs_carla_bridge`](https://github.com/toyota-connected/ihs_carla_bridge)
+   (**Apache-2.0**) shares the embedder's headless-Vulkan surface with **CARLA/UE5**, so the cockpit can
+   be driven against scenarios from **P1** without target hardware.
+
+**Refusals, and the first one is not ours — it is Google's.**
+
+- **Non-safety actuation only.** Google scoped its open AAOS SDV platform to the **non-safety parts of the
+  vehicle** (2026-03-24). The agent's tool schema inherits that line: **VSS reads broad, actuation
+  restricted to non-safety functions**, with no tool that can write a safety-relevant signal. This is not
+  conservatism; it is the boundary the platform vendor drew, and the shelf corroborates it — the only open
+  safety-rated HMI renderer, `Luxoft/Safe-Renderer` (**MPL-2.0**, 29★), has been abandoned since
+  **2020-08-25** (N54).
+- **MPL-2.0 is file-level copyleft.** Modified `dlt-daemon` or `capicxx` files ship back. Keep
+  modifications in separate files.
+- **Never vendor a GPL head unit "for reference".** `f-io/LIVI` (1,244★), `Omardigio/VoltaOS` (236★) and
+  the rest of the top of the star ranking are GPL-3.0, and `fifthBro/mh2p-cluster` (204★) is
+  **CC BY-NC-SA 4.0**, i.e. non-commercial (N55). They are legitimate *study* material and inadmissible
+  *components*.
+- **Pin default branches.** Four of 39 repos in this plane do not default to `main`/`master`.
+
+---
+
+## P44 🆕 — **Figma-to-cockpit delivery line**: the most studio-shaped engagement in the plane
+
+**Why this exists.** [`google/automotive-design-compose`](https://github.com/google/automotive-design-compose)
+(**Apache-2.0**, 11,357 B, sha `58d1e17ffe51`, 211★, pushed 2026-11-24) renders **Figma documents as live
+AAOS screens** through Jetpack Compose. That inverts the normal cockpit delivery: the designer owns the
+screen, and the Android engineer owns the contract rather than the pixels. For a design-and-engineering
+studio this is the rare case where the **design tool is the production source**.
+
+**Wiring, named.**
+
+1. `google/automotive-design-compose` + [`automotive-design-compose-protos`](https://github.com/google/automotive-design-compose-protos)
+   (**Apache-2.0**) — the renderer and its proto contract.
+2. [`android/car-samples`](https://github.com/android/car-samples) (**Apache-2.0**, 10,771 B, 470★) and
+   [`android/car-codelabs`](https://github.com/android/car-codelabs) (**Apache-2.0**) — the app contract
+   and templates, first-party.
+3. [`alexanderwolz/android_device_whaleshark_emulator`](https://github.com/alexanderwolz/android_device_whaleshark_emulator)
+   (**Apache-2.0**, 11,347 B, 21★) — AAOS on **Apple Silicon** hosts, so designers iterate with **no
+   target hardware**. ⚠️ Default branch **`android-15`**; ~19 months stale, so expect to re-base it onto
+   the client's AAOS version.
+4. [`danybony/automotive-dashboard`](https://github.com/danybony/automotive-dashboard) (**Apache-2.0**,
+   11,356 B, 12★) — a readable Compose Multiplatform dial reference for cluster-*style* widgets that are
+   **not** in the safety path.
+5. For a Linux-based cockpit that still owes an Android app story,
+   [`android-4-linux/a4l`](https://github.com/android-4-linux/a4l) (**Apache-2.0**, 5★, pushed 2026-11-28)
+   runs unmodified APKs without an emulator. **Very young — prototype only.**
+
+**The billable artefact** is not the screens. It is the **design-token → Compose contract**: the component
+inventory, the naming and theming rules, the Figma-side lint that rejects a frame the renderer cannot
+express, and the review gate that keeps a designer's change from silently altering a vehicle function.
+That artefact is fixed-price-able and it is reusable across the client's whole cockpit programme.
+
+**Refusals and caveats.**
+
+- **Non-safety screens only.** Telltales, warnings and anything ASIL-rated are out of scope — see P43's
+  first refusal and N54.
+- **Google's AAOS SDV open-sourcing is a vendor announcement** (2026-03-24, non-safety parts, AOSP "later
+  this year"). **Not independently verified here.** Scope the SOW against the AOSP code the client can
+  actually fetch on the day of signature, never against the announcement.
+- **One named production adopter exists: Renault Trafic e-Tech, late 2026.** Quote that, not an adoption
+  rate — no independent AAOS adoption figure was reachable.
+- The Qt HMI shelf is **ungranted as a class** (N56) and must not be used as a component source, however
+  well it ranks for "automotive HMI".
+
+---
+
+## P45 🆕 — **The cockpit licence audit as a fixed-price artefact** (P19's shelf audit, specialised, with four failure modes evidenced this hour)
+
+**Why this exists.** A cockpit BOM is where this KB's licence findings concentrate: in one hour on one
+shelf, the detector was wrong in **four distinct ways**. A client assembling a cockpit from open source
+cannot see any of them from the GitHub UI. The deliverable is a **per-repository grant ledger their legal
+team can sign**.
+
+**The procedure — each step exists because it caught something here.**
+
+1. **Byte-read the grant with the full ladder; never trust the API field.** The ladder must include
+   **`COPYING.<SPDX-ID>`**, `LICENCE`, `LICENSE-MIT` and lower-case variants across `main`, `master` and
+   `develop` — 19 filenames — because a narrower ladder reports a real MIT grant as "unlicensed" and fails
+   in the *safe-looking* direction (N40). Every "ungranted" verdict in this plane was re-probed against the
+   widened ladder before publication, and all six survived. `org:eclipse-zenoh` → **32 repos, 22
+   `NOASSERTION`, 9 null, exactly 1 clean SPDX id** — while the file contains the full Apache-2.0 text,
+   the word `OR`, and the full EPL-2.0 text (N50). Conversely `NOASSERTION` was **correct** on
+   `fifthBro/mh2p-cluster` (CC BY-NC-**SA**, non-commercial). **Never discard a `NOASSERTION` repo you
+   need; never adopt one either.**
+2. **Gate length two-sided, per licence family.** `NativoML/AAOSP` serves a **truncated** Apache-2.0 at
+   6,311 B — §9 and the APPENDIX missing — which **passes** the "<2 KB = pointer" floor (N52). Meanwhile
+   570 B *is* a valid grant when it is the Apache **appendix notice** form (N53). Expected ranges measured
+   in this fleet: **GPL-3.0 = 35,148 B** (one hash across three unrelated estates), **MPL-2.0 = 16,724 or
+   16,725 B**, **Apache-2.0 = nine lengths, unusable as a check** (N51). State the pipeline's
+   trailing-newline convention, because two honest pipelines disagreed by one byte this pass.
+3. **Read the default branch, and discover it rather than assume it.** `git ls-remote --symref <url> HEAD`
+   gives liveness, default branch and renames in one call, no API and no attachment. Four of 39 repos here
+   do not default to `main`/`master` — `ivi-homescreen` → `v3.0`, `ivi-homescreen-plugins` → `v2.0`,
+   `tcna-packages` → `v2.0`, `whaleshark_emulator` → `android-15`. **Three of those were written down
+   wrong before this step ran.**
+4. **Separate GPL/AGPL/CC-NC from permissive *before* ranking by stars.** The six most-starred head units
+   in this plane are copyleft and the 204★ entry is non-commercial (N55).
+5. **Record what you could not measure.** AGL and Apertis are named cockpit platforms that are
+   **unmeasurable** from a GitHub-only instrument: AGL's org is a tombstone pointing at an egress-refused
+   gerrit, Apertis is not on GitHub, and `meta-agl`'s own licence calls the AGL layers "a mix of MIT and
+   GPLv2" (N57). A ledger that silently omits them is worse than one that names the gap.
+
+**Pricing and output.** Priced per repository in the BOM. Output is a table with, per row: resolved default
+branch, licence path, **byte count and `sha256[0:12]`**, the elected licence where a grant is dual, a
+copyleft/non-commercial verdict, a dormancy class (plain abandonment vs divergence — kept apart, per N58),
+and an explicit **"not measurable"** row for anything off GitHub. Sell it as the precondition for P43 and
+P44, because neither can be quoted fixed-price until the BOM's grants are known.

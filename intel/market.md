@@ -780,6 +780,53 @@ suits an advisory-shaped market.
   default answers the objection that kills the upsell. **MIT, so it can be shown to the client as code.**
 
 
+#### 🖥️ Cockpit platform — North America (added 2026-11-28, third pass)
+
+**NA authors this plane's supply and holds its only delivery-shaped obligation.**
+
+**The supply is overwhelmingly North American.** Google (AAOS, `automotive-design-compose`,
+`android/car-samples`), Qualcomm (Snapdragon Digital Chassis, vSoC on Google Cloud), **Toyota Connected
+North America** (`ivi-homescreen`, `emb_cli`, `ihs_wl_server`, `ihs_carla_bridge` — note the Japanese
+OEM, North American estate), Microsoft (`eclipse-chariott`, MIT) and independent US/Canadian maintainers
+(`meta-flutter`, `jwinarske/*`). **Every load-bearing permissive artefact in the cockpit plane except the
+COVESA and Eclipse middleware is NA-authored.** For a NA engagement this means the platform conversation
+is with the vendor directly, and the ecosystem events that matter are CES and Google I/O, not a
+regulatory consultation.
+
+**The obligation, and it is the most concrete dated duty in NA automotive.** The **FTC final order against
+GM and OnStar (January 2026)** requires **affirmative express consent** before collecting or sharing
+connected-vehicle data. A final order against named parties beats a consultation period. **The cockpit is
+where that consent is actually obtained** — it is a screen, a flow, a revocation path and an audit trail.
+So the **connected-vehicle consent / data-flow audit stays DELIVERY-shaped** while ADS work stays
+ADVISORY-shaped, and this plane now supplies the implementation surface for it: a permissive shell
+(`ivi-homescreen` or AAOS) plus `automotive-design-compose` for the screens, with the evidence lineage
+from P34/P35.
+
+**T86 observed a fourth consecutive time — NA softens rather than advances.** p965 recorded NA retreat
+across retail (FSMA 204 extended), technology (ADA Title II extended to 2027/2028) and education (NELSON
+memo reported in repeal). This pass adds a fourth: the **Alliance for Automotive Innovation pressed
+California lawmakers to revise requirements it called "technically unworkable"**, against a **1-Jul-2026**
+effective date. ⚠️ **ATTRIBUTED-UNVERIFIED** — the outcome of that effort was not locatable, and no
+primary text was reached. The pattern is now four industries deep: **in NA, never sell the deadline — sell
+the cost of a duty the client already carries, and sell the evidence.** The GM/OnStar order is exactly
+such a duty: it does not expire and it is not under revision.
+
+**No federal AI-in-vehicle framework was locatable** — recorded as a measured absence. NHTSA owns FMVSS
+plus the Standing General Order; states own testing; recurring filing themes remain FMVSS compliance,
+**minimal-risk behaviour on failure**, and stronger ADS safety evidence. **Canada remains unestablished**
+in this KB (only Quebec bilingualism and CASL, both surfaced in a dealership context rather than a vehicle
+one) — recorded as unestablished, **not** as coverage. Canadian bilingual cockpit requirements are an
+obvious adjacency to the pt-BR/es-419 localisation gap and were **not probed** this pass.
+
+**Adoption and sizing — the shape, not the number.** NA AI adoption remains concentrated in the **dealer
+tier rather than the vehicle**: ~52% of dealerships use AI, mostly website chatbots, with predictive AI at
+~5%; Kerrigan reports 43% deploying / 47% planning. The 52-vs-43 conflict is **recorded, not reconciled**.
+RSM notes NA suppliers prioritising near-term-payoff data projects (forecasting, predictive maintenance)
+under OEM price pressure. Sizing is incoherent across firms — MarketsandMarkets gives NA **$3.77 bn (2025)
+→ $7.23 bn (2030)** while Market Research Future gives NA **39.7%** of global revenue, which cannot be
+reconciled with the ~$5.8 bn global-2026 figure circulating elsewhere. **Quote adoption, never size.**
+Named anchors across sources: Tesla, GM, Ford, NVIDIA, Mobileye, Aptiv, Cerence AI, Geotab.
+
 ### 🔌 Charging interface — North America (added 2026-11-24, second pass)
 
 **This is the region where the duty is numeric, and that changes the engagement shape.**
@@ -1241,6 +1288,56 @@ V2X messaging, battery management, calibration, requirements traceability, SDV s
   See `repos/foundations.md` → Layer H exclusions.
 
 
+#### 🖥️ Cockpit platform — EMEA (added 2026-11-28, third pass)
+
+**EMEA owns the governance of this plane and, newly, the first named production adopter.**
+
+**The first production cockpit on an open SDV platform is European.** **Renault** is building the
+**Trafic e-Tech** on Google's newly open-sourced **AAOS SDV platform**, production **late 2026** — the
+single named OEM in Google's 2026-03-24 announcement. This is the most concrete adoption datum in the
+entire plane, and it is EMEA's. ⚠️ Vendor-announced; production date not independently verified here.
+
+**The dates are unchanged and remain assertable** (established p943, re-corroborated by this pass's
+sources): Digital Omnibus on AI = **Reg (EU) 2026/1744**, OJ **24-Jul-2026**, in force **27-Jul-2026**;
+Art. 50 **transparency applied 2-Aug-2026 and was NOT deferred**; sandboxes 2-Aug-2027; Annex III
+standalone high-risk 2-Dec-2027; **Annex I embedded products — where motor vehicles sit — 2-Aug-2028**.
+Vehicles sit in **Annex I Section B**, where **type-approval law carries the AI requirements**, so not
+every cockpit AI feature is high-risk and the **P20 boundary inventory stays the billable artefact**.
+Roles remain the right SOW basis: OEM = provider, Tier-1 = provider of its AI subsystem, fleet operator =
+deployer.
+
+**New this pass: the Commission is consulting industry on an *Apply AI Strategy*,** covering barriers to
+adoption and the practical difficulty of implementing the AI Act. **CLEPA**'s anti-duplication argument —
+that the AI Act and its guidance must not duplicate existing vehicle-approval frameworks — remains the
+most sellable deliverable in EMEA, and an open consultation is a filing counter. Demand-side, unchanged
+and still the staffing argument for a studio engagement: **compliance is the top AI concern at 49%**
+versus liability at 48%, with talent described as the most underreported constraint.
+
+**Where the cockpit duty bites, specifically.** EU **GSR** from **7-Jul-2026** requires advanced
+**driver-distraction warning** on newly registered cars and vans (secondary source — verify). A
+distraction warning is **a cockpit output**: it is rendered, prioritised against other warnings, and must
+survive a safety argument. This KB has measured the DMS supply side as a real gap across nine passes, and
+this pass adds the matching finding on the rendering side — **the only open safety-rated HMI renderer,
+`Luxoft/Safe-Renderer` (MPL-2.0, 29★), has been abandoned since 2020-08-25.** So the distraction-warning
+chain is **unserved by open source at both ends**. Per N18 that is a stronger sales position, not a
+weaker one: the client cannot adopt their way out of the duty.
+
+**EMEA lineage of the plane, and two platforms this KB cannot rank.** The logging layer is European by
+origin — `COVESA/dlt-viewer`'s licence carries a **BMW AG** copyright and licenses contributions to the
+**GENIVI Alliance** under CLAs, GENIVI being COVESA's former name. **Automotive Grade Linux** (Linux
+Foundation) and **Apertis** (Collabora lineage) are both named cockpit platforms with EMEA weight that
+**cannot be measured from here**: AGL's GitHub org is a tombstone pointing at an egress-refused gerrit,
+and Apertis is not on GitHub at all. Their absence from any ranking is an **instrument limit, not a
+verdict** (N57). An EMEA engagement that needs AGL should expect to evaluate it on
+`gerrit.automotivelinux.org` directly, and should note that `meta-agl`'s own licence file describes the
+AGL layers as **"a mix of MIT and GPLv2"** — AGL is not uniformly permissive.
+
+**Reusable capability note.** Tractus-X scope now spans Construct-X / Semiconductor-X / Chem-X under
+Manufacturing-X, so a cockpit capability built for an EMEA automotive client resells into adjacent EMEA
+industries through the same data-space plumbing. **Tractus-X Accelerator** applications close **end of
+December 2026** (implementation phase from 1-Sep-2026, BMWE-funded, targets SMEs and mid-caps) — roughly
+four weeks out from this pass.
+
 ### 🔌 Charging interface — EMEA (added 2026-11-24, second pass)
 
 **AFIR is the instrument, and its 2027 date is contested — so scope against duties, not dates.**
@@ -1696,6 +1793,44 @@ supply picture above is a **floor, not a measurement**. Next APAC pass must run 
   on 2026-05-12**, with Yinwang Intelligent Industry and Tesla participating. PwC's ASEAN snapshot
   reports **ASEAN-4 truck sales down ~3.4% in 2025** — softer freight demand in those markets.
 
+
+#### 🖥️ Cockpit platform — APAC (added 2026-11-28, third pass)
+
+**APAC has the deployed silicon and the live statute; it does not have the open platform estate.**
+
+**The statute, and it is ahead of the EU.** South Korea's **AI Basic Act is in effect from January 2026**
+with high-impact-AI obligations — so an APAC cockpit engagement scopes against a **statute today**, where
+an EMEA one scopes against **2-Aug-2028** for Annex I embedded products. China: mandatory, strict
+**registration** with substantial penalties. Japan and parts of ASEAN: voluntary guidelines.
+Australia and India: hybrid, still developing. **APEC** ran an automated-driving workshop in December
+2026.
+
+**The deployed-fleet datum is the one to quote.** Qualcomm reports >**75 million vehicles** running
+Snapdragon cockpit/edge AI by early 2026 — and the **CES 2026** Google–Qualcomm collaboration puts a
+**turnkey, pre-integrated AAOS SDV stack on Snapdragon Digital Chassis**, with **Snapdragon vSoC on Google
+Cloud** for development. **This is the single most important commercial fact in the plane for APAC:** the
+cockpit agent work is **on-device, on Snapdragon**, and the OS layer above that silicon has just become
+open. Pair with P16/P18.
+
+**Market sizing is irreconcilable and should not be quoted.** APAC automotive AI is given as ~**US$629 m
+(2024)** by one firm and ~**US$1.2 bn (2023)** by another — a later year with a smaller number. **KPMG**
+(ASPAC release, November 2026) says the region is poised to shape the next era of automotive leadership
+and notes that electrification and software adoption **differ considerably market to market** — which is
+the honest version of a regional number. Named players across the research: Toyota, Honda, Hyundai, Denso,
+Baidu, Pony.ai, with Denso on the supplier side.
+
+**Supply side — a nuance that matters for sourcing.** The plane's flagship permissive cockpit shell is
+`toyota-connected/ivi-homescreen`, and the lineage is Japanese **but the estate is not**: Toyota Connected
+**North America** maintains it, and its licence notices carry a North American holder. Likewise the
+most-starred cockpit *agent* this KB holds, `yancent-dao/cockpit-agent-sim` (MIT, 98★), is Chinese-authored
+— so **APAC's contribution to this plane is at the agent and silicon tiers, not the platform tier.**
+**Measured absence: no APAC-authored permissive cockpit platform repository was located.**
+
+**Consequence for an APAC engagement.** Because the platform is Western-authored and the statute is
+local, the work splits cleanly: adopt the platform unchanged, and build (a) the **on-device** agent inside
+Snapdragon's constraints, and (b) the **high-impact-AI evidence pack** that Korea's Act requires and that
+no repository in this plane produces. An APAC supplier shipping a cockpit into an EU OEM also inherits
+that customer's **2-Aug-2028** Annex I duty — the same export-compliance shape as P34/P35.
 
 ### 🔌 Charging interface — APAC (added 2026-11-24, second pass)
 
@@ -2236,6 +2371,52 @@ being a blocker the moment the engagement is about the plant floor.**
   review starts, and it can be shown to a Brazilian client **as working MIT code**, not as a diagram.
 
 
+#### 🖥️ Cockpit platform — LATAM (added 2026-11-28, third pass)
+
+**Supply side: zero, and this is where p965's T87 stops.** T87 held that where a region's sector never had
+a rent to defend, its infrastructure turns out permissive by default — proven on SciELO/Redalyc. In the
+cockpit plane **LATAM has no infrastructure to be permissive about**: no LATAM-authored cockpit platform,
+compositor, embedder or transport repository was located. LATAM is a **consumer** in this plane, not a
+producer. T87 is scholarly-infrastructure-specific and does **not** generalise here.
+
+**But the demand side is the strongest it has been, and it is funded.** New this pass: **Brazil's MOVER
+policy** supports automotive technological development and **qualifying domestic R&D** — a *funding
+counter*, which is exactly what this KB has repeatedly recorded LATAM as lacking (EMEA has Tractus-X
+Accelerator and INFRAEOSC; LATAM had principles and bills). An engagement that lands cockpit software
+engineering inside a Brazilian R&D qualification is a **different commercial conversation** from one that
+sells compliance.
+
+**The delivery-shaped driver remains a product date, not a statute.** Stellantis and Toyota committed that
+new Brazilian-assembled cars ship with at least **AEB by 2027**, and **Latin NCAP** 5-star protocols are
+pulling ADAS into volume segments for the first time. ADAS in a volume segment means **a cockpit that must
+display and explain it** — telltales, warnings, driver-facing state. That is cockpit work with a product
+date attached.
+
+**Regulation: unchanged in substance, and the quantitative frame is the sellable artefact.** Peru has
+Latin America's first AI law; Colombia regulates ADS to an enumerated **SAE L3** ceiling; Brazil's pending
+bill would class AVs as high-risk AI with controlled testing spaces; Chile is advancing. Baker McKenzie:
+**no LatAm country has a fully mature, harmonised AI regime**, so existing privacy, consumer-protection,
+labour and cybersecurity law already applies. Against Universidad de los Andes' **716 AI-related
+instruments across 23 countries and territories**, the billable artefact stays a **jurisdictional
+applicability map** — nobody can read 716 instruments.
+
+**The cockpit-specific LATAM opportunity, named concretely.** Two pieces of work that only exist in this
+plane:
+
+1. **Consent and data-flow surfacing in the cockpit under LGPD.** The FTC's January 2026 final order
+   against GM and OnStar requires **affirmative express consent** before collecting or sharing
+   connected-vehicle data. LGPD's lawful-basis and transparency duties point the same way. **Consent is
+   obtained in the cockpit** — it is a screen, a flow and an audit trail, not a policy document. The
+   permissive shell above (`ivi-homescreen` / AAOS + `automotive-design-compose`) is where that flow is
+   built, and the evidence lineage is the same twin/policy machinery as P34/P35.
+2. **pt-BR and es-419 cockpit localisation as a first-class deliverable.** The entire permissive cockpit
+   shelf is English-authored. Voice, intent routing and on-screen copy for Brazilian Portuguese and Latin
+   American Spanish are unserved by every repository measured in this plane.
+
+⚠️ **Not measured:** no LATAM-origin cockpit deployment, no LATAM adoption figure for in-vehicle software,
+and no Spanish- or Portuguese-language register was probed this pass. Recorded as a **coverage gap needing
+non-English sources**, not as low activity.
+
 ### 🔌 Charging interface — LATAM (added 2026-11-24, second pass)
 
 **⭐ In this plane LATAM has the hardest fact pattern of the four regions — the inverse of the usual
@@ -2615,6 +2796,46 @@ subsection at all.
   Qualcomm NPU, zero cloud dependency."* **Not automotive-labelled, which is why earlier passes missed
   it** — but Qualcomm NPUs are the dominant in-cabin compute and "works in a tunnel" is the requirement.
 
+
+#### 🖥️ Cockpit platform — Global (added 2026-11-28, third pass)
+
+**One permissive stack serves every region, again.** The cockpit platform decision is not regional:
+`eclipse-zenoh/zenoh` (Apache-2.0 OR EPL-2.0, 3,379★) for transport, `toyota-connected/ivi-homescreen`
+(Apache-2.0, 405★) or AAOS for the shell, `meta-flutter/meta-flutter` (MIT, 207★) to build it,
+`eclipse-leda/leda-distro` (Apache-2.0) to image it. **The regional variation is in duties, language and
+consent — not in technology.** That is the same conclusion p943 reached for data spaces, now reproduced on
+a second plane.
+
+**The one genuinely new global datum: the platform layer got larger by vendor action.** Google announced
+on **2026-03-24** that it is open-sourcing the **AAOS SDV platform**, scoped to the **non-safety parts**
+of the vehicle, landing in AOSP "later this year", with a **standard signal catalogue** intended to stop
+OEMs and suppliers re-engineering the same signals. ⚠️ Vendor announcement, corroborated only through the
+same vendor's channels; the AOSP landing was **not independently verified here**.
+
+**Investment and adoption — quote these, they are the defensible numbers:**
+
+- **PwC:** >**$80 bn** of automotive AI investment announced 2021–2025, with ~**$30 bn more committed in
+  early 2026**; adoption across the value chain rising from **47% today to 72% by 2030**.
+- **Capgemini** (July 2026 survey, 800 executives): **35%** using agentic AI in engineering, **33%**
+  piloting.
+- **IBM:** digital and software-related revenue is ~**15%** of total industry revenue.
+- **CES 2026** framing shifted from "software-defined" to **"AI-defined"** vehicle — relevant here because
+  it is the cockpit that the customer actually experiences as "AI-defined".
+
+**Market sizing — refuse a single number, and now there is a cleaner reason than spread.** The published
+figures are not merely wide, they are **incommensurable**: MarketsandMarkets puts **North America alone**
+at **$3.77 bn (2025) → $7.23 bn (2030)**, while a secondary summary puts the **entire global** market at
+~**$5.8 bn in 2026**, and Market Research Future puts NA at **39.7%** of global revenue — which implies a
+~$9.5 bn global 2025, above the other source's 2026 global. **Quote adoption rates and deployed-fleet
+counts, never market size.** The most useful deployed figure this KB holds remains Qualcomm's
+>**75 million vehicles** running Snapdragon cockpit/edge AI by early 2026.
+
+**Measured gap, stated because silence looks like coverage.** The mandated vertical-platform leg
+(`open source platform automotive ERP CRM MIT Apache`) returned **zero results** this pass — not thin
+results, **no result set at all**. The cockpit platform shelf above was found through register-specific
+heads (`org:eclipse-zenoh`, `user:COVESA`, `org:toyota-connected`, `org:eclipse-leda`,
+`automotive design compose`), which is now the **50th consecutive pass** in which the English-prose legs
+produced no new adoptable repository and the register heads produced all of them.
 
 ### 🔌 Charging interface — Global (added 2026-11-24, second pass)
 

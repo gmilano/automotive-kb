@@ -6,8 +6,167 @@ updated: 2026-11-28
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-11-28 (second pass)** (prior banner: "Current trends, updated **2026-11-28** (prior banner: 'Current trends, updated 2026-11-24')"). Project and vendor self-reported performance figures are labelled
+> Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')"). Project and vendor self-reported performance figures are labelled
 > as such. Dates name their instrument.
+
+## 🆕 New on 2026-11-28 (**third pass**) — nine trends from the cockpit / IVI platform plane. **One revises the education pass's T89, one bounds its T85, and one is a brand-new failure mode of the licence detector.**
+
+**Window:** 2026-11-28 ~16:40Z. Virgin plane (control grep = 0 for `AGL`, `android automotive`, `AAOS`,
+`apertis`, `genivi`, `zenoh`, `weston`, `Open1722`, `capicxx`, `CommonAPI`, `chariott`, `Franca`,
+`instrument cluster`; `infotainment` = 1 unrelated hit). Counts were **inspected, not trusted**: `IVI`
+returned 234 case-insensitive hits that are overwhelmingly the substring in "dr**ivi**ng". Running trend
+count **49 → 58**.
+
+### N50 — **Eighth** named form of the licence defect, and the widest-scale one yet: a dual grant carrying **both** complete texts reads as `NOASSERTION`, across an entire 32-repo org
+
+[`eclipse-zenoh/zenoh`](https://github.com/eclipse-zenoh/zenoh) (**3,379★**, pushed 2026-11-27) serves a
+`LICENSE` of **24,369 B** (sha `30f2154460bd`) whose line 1 is `apache-2.0`, line 2 is `epl-2.0`, followed
+by the **full Apache-2.0 text**, the literal word **`OR`**, and the **full EPL-2.0 text**. The GitHub API
+reports **`NOASSERTION`**. Measured at org scale: `org:eclipse-zenoh` → **32 repos, 22 `NOASSERTION`, 9
+null licence, exactly 1 clean SPDX id**. `zenoh-plugin-ros2dds` (312★) serves the **byte-identical** file.
+
+**Apache-2.0 is electable, so the repo is usable** — but a fleet policy keyed on the API field would have
+excluded the single largest permissive artefact in automotive cockpit infrastructure.
+
+The seven prior forms: a badge pointing at nothing (retail p9); `NOASSERTION` hiding a real licence
+(retail p8); a **modified** Apache-2.0 (travel p13); a correct-but-**partial** SPDX hiding a dual licence
+(technology p964); a file that **names** a licence instead of containing one (p897/p942); one sentence of
+institutional preamble above canonical text (education p965); and — from this KB's own 15:40Z pass, **N40**
+— a real grant at a filename the ladder never opens (`COPYING.MIT`). **This form is the exact inverse of
+p964's:** there a partial SPDX concealed a dual licence; here a dual licence with both texts complete
+produces no SPDX at all.
+
+### N51 — the education pass's T89 is **revised, not confirmed**: licence-file length is a reliable corroborator exactly when the licence body carries **no holder field**
+
+The education pass concluded that byte length "is not a usable identity check" after finding Apache-2.0 at nine lengths.
+Measured this hour on one shelf, that conclusion is **conditional on the licence family**:
+
+| Family | Lengths observed | Hash behaviour |
+|---|---|---|
+| **GPL-3.0** | **35,148 B only** | **One hash** (`8b1ba204bb69`) byte-identical across **three unrelated estates** — `f-io/LIVI`, `zombieCraig/ICSim`, `Omardigio/VoltaOS` — and matching p943's independently measured ~35,148 B |
+| **MPL-2.0** | **16,724 B and 16,725 B only** | **Two hashes.** `4b89d4518bd1` across three COVESA repos (`vsomeip`, `dlt-daemon`, `vehicle_signal_specification`); `c76f740d1521` shared by `COVESA/capicxx-core-tools` **and** `Luxoft/Safe-Renderer` — unrelated estates, identical bytes |
+| **Apache-2.0** | **nine** on this shelf: 570 / 6,311 / 10,771 / 10,831 / 11,342 / 11,347 / 11,356 / 11,357 / 11,359 | Chaotic. **Same length, different hash:** 11,356 B is both `43070e2d4e53` and `77dff60dc6fb`; 11,359 B is both `f052c913ac54` and `d1bf3c308325` *within one estate*. **Same hash, unrelated estates:** 11,357 B `58d1e17ffe51` = `google/automotive-design-compose` = `eclipse-leda/leda-distro`. And `43070e2d4e53` is shared by `kornia/bubbaloop` and `danybony/automotive-dashboard` |
+
+**Mechanism:** Apache-2.0's **APPENDIX carries the copyright holder**; the GPL-3.0 and MPL-2.0 bodies do
+not. So length is a usable *corroborating* check for holder-free families and worthless for
+holder-embedding ones. **Falsifiable:** a GPL-3.0 `LICENSE` in this fleet that is not 35,148 B, or an
+MPL-2.0 that is neither 16,724 nor 16,725 B, absent Markdown reformatting, strikes this.
+
+### N52 — **Ninth** form of the defect, and it defeats the byte-length gate **from the other side**: a truncated canonical text
+
+[`NativoML/AAOSP`](https://github.com/NativoML/AAOSP) (28★, **archived**) serves "Apache License Version
+2.0" at **6,311 B / 76 lines** against a canonical ~11.3 KB / 192 lines. Present: `TERMS AND CONDITIONS`,
+§§1–7, and `"Derivative Works" shall mean`. **Absent: §9 (Accepting Warranty) and the entire APPENDIX.**
+
+p943's standing rule — *"any licence file under ~2 KB that names Apache/GPL/LGPL/AGPL/MPL/EPL is a pointer
+and must be read as prose"* — **passes this file**, because 6,311 B clears the floor. A canonical-range
+check rejects it.
+
+**RULE: the gate must be two-sided.** Flag any licence file whose length falls *outside* its family's
+measured range, not merely one that is short. The grant sections survive here, so this is probably still a
+valid grant — but it is **not the canonical text** and must never be reported as plain "Apache-2.0".
+
+### N53 — A short licence file is a trigger to read, confirmed on a second continent; and within one estate the **holder year** changes the hash at identical length
+
+[`toyota-connected/ivi-homescreen`](https://github.com/toyota-connected/ivi-homescreen) (405★) carries the
+Apache-2.0 **APPENDIX NOTICE** form at **570 B** — the licensor's own officially prescribed boilerplate,
+therefore a **valid grant**, exactly as p965 found for `samvera/hyku` (682 B). Verified present on the
+**default branch `v3.0`** *and* on `main`, same sha `47f4d55b7333`. `ivi-homescreen-plugins` serves the
+byte-identical file.
+
+The sharp bit: `ihs_wl_server` serves **570 B with a different sha** (`6f79ae4e113e`). The only difference
+is the copyright year — **2026 instead of 2020**. Identical length, different hash, same licence, same
+estate. This is both N51's mechanism in miniature and a refinement of p965's DfE rule: **attribution
+varies per repo *and per year* within a single estate.**
+
+Also recorded: this pass measured 570 B where the 15:40Z pass reported 571 B, and 16,724 B where it
+reported 16,725 B for `vsomeip`. The difference is **trailing-newline handling** in the measuring
+pipeline. Neither is wrong; both must state their convention. That is itself N51's point — **a one-byte
+disagreement between two honest pipelines is why length can never be the test.**
+
+### N54 — THE PLANE'S STRUCTURAL FINDING: in the cockpit, the open/closed line is drawn by **safety certification** — not by p965's audit boundary (T85), and not by p943's mandate boundary (N18)
+
+Google's announcement of **2026-03-24** open-sources the **AAOS SDV platform** and scopes it explicitly to
+the **non-safety parts of the vehicle**, into AOSP "later this year", with **Renault** (Trafic e-Tech,
+production **late 2026**) the single named OEM and a **Qualcomm Snapdragon vSoC on Google Cloud** turnkey
+stack announced at **CES 2026**.
+
+The measured shelf agrees exactly. What is opened is the **plumbing**: embedder, compositor protocol, IDL
+codegen, transport, design-to-code, Yocto distro. What stays closed is **the safety-rated layer and the
+brand experience** — and the one open artefact on the safety side,
+[`Luxoft/Safe-Renderer`](https://github.com/Luxoft/Safe-Renderer) (MPL-2.0, 29★, from a Tier-1), has not
+been pushed since **2020-08-25**.
+
+**This BOUNDS T85 rather than striking it.** p965's T85 held that "an actor opens the layer it must be
+able to audit itself on, never the layer that merely connects it to someone else." In the cockpit the
+opposite holds: actors open precisely the **connective** layer and keep what they are **certified** on.
+p965's falsification condition was specific to repository-deposit agents and is **not met**, so T85 stands
+in its own domain — but it is **domain-bounded, not a general law of open-source supply.**
+
+**FALSIFIABLE:** through 2027, no permissive, maintained, >100★ repository will appear implementing an
+ISO 26262 ASIL-rated cluster/telltale renderer. If one does, strike this and re-open T85's general form.
+
+### N55 — In this plane the star count measures **consumer enthusiasm**, and it points straight at the copyleft wall
+
+The most-starred, most-active artefacts that are actual head units are all excluded:
+`f-io/LIVI` **1,244★ GPL-3.0** (pushed 2026-11-28), `zombieCraig/ICSim` 1,011★ GPL-3.0,
+`r00li/CarCluster` 290★ GPL-3.0, `fython/wheelplay` 261★ GPL-3.0, `Omardigio/VoltaOS` 236★ GPL-3.0,
+`mossyhub/openautolink` 208★ GPL-3.0, `gautch29/linux-headunit` AGPL-3.0 — and
+`fifthBro/mh2p-cluster` **204★ is CC BY-NC-SA 4.0**, i.e. **non-commercial and unbillable at any price**.
+
+The permissive supply is the **vendor/OEM SDK layer**, and apart from zenoh it is individually smaller:
+470★ / 405★ / 211★ / 207★ / 97★ / 86★ / 33★ / 15★. **RULE: in the cockpit, never rank by stars — the top
+of the list is the part you cannot ship.** Note also that `NOASSERTION` was **correct** on `mh2p-cluster`
+and **wrong** on zenoh in the same hour: never discard a `NOASSERTION` repo you need, **and never adopt
+one either.**
+
+### N56 — Qt automotive HMI is unlicensed **as a class**, and one account supplies much of the class
+
+Verified absent against **N40's widened ladder** — 19 filenames (including `COPYING.<SPDX-ID>`,
+`LICENCE`, `LICENSE-MIT`, lower-case variants) across `main`, `master` and `develop`:
+`cjtejada/QtDigitalInstrumentCluster` 70★, `cppqtdev/Qt-HMI-Display-UI` 57★,
+`skrehanahamed/Apex_MidEnd_Cluster` 28★, `zunichky/chromium_aaos` 28★, `karthagokul/quto` 20★,
+`GENIVI/ionas-hmi` 8★. Four of the Qt entries come from a single prolific account (`cppqtdev`).
+
+A sibling's grant is not a grant, and now: **an estate's habit is not a grant either.** The Qt
+cluster-demo shelf is decorative. It is also the shelf a hurried search lands on first, because it ranks
+well for "automotive HMI".
+
+### N57 — A GitHub-only census understates this plane, and one named platform is not on GitHub at all — second instance of the Crossref shape
+
+`user:automotive-grade-linux` is a **tombstone**: a repository literally named `__MOVED__` (9★) pointing
+at `gerrit.automotivelinux.org`; `meta-agl` and `AGL-repo` as 1★ "dev mirror" stubs; `docs-agl` (60★,
+Apache-2.0) last pushed **2019-03-13**. `meta-agl`'s 907 B LICENSE states the AGL layers are "a mix of MIT
+and GPLv2" — a pointer, and a warning that AGL is **not uniformly permissive**.
+
+**Apertis is not on GitHub.** Searching the name returns `CuzImSlymi/Apertis-LLM` (18★, MIT, an unrelated
+LLM project) and the `apertis-ai/*` org (an unrelated AI vendor) — p965's "a registry package name is not
+an address" in its **name-collision** form, and a near-miss that would have made a plausible table row.
+
+All four non-GitHub hosts tested — `gerrit.automotivelinux.org`, `git.automotivelinux.org`,
+`automotivelinux.org`, `gitlab.apertis.org` — return **HTTP 000**, egress refused. **T82 holds on a fifth
+plane.** AGL and Apertis are therefore **declared, not measured**: their absence from any ranking in this
+KB is an instrument limit, not a verdict.
+
+### N58 — Dormancy: the two classes kept apart, and this plane sets a new record in each — but only one may be claimed
+
+**PLAIN ABANDONMENT** (both measures agree): `Luxoft/Safe-Renderer` **2020-08-25, ~75 months** — this KB's
+**new abandonment record**, far beyond p965's `titipath/scipdf_parser` (~32 months);
+`COVESA/wayland-ivi-extension` ~20.5 months; `eclipse-chariott/chariott` ~19.5 months (an Eclipse SDV
+working-group component that simply stalled); the `COVESA/capicxx-*` family ~13.6 months, **all four
+stopping on the same day** — an estate-level stop, not four coincidences.
+
+**DIVERGENCE-SUSPECTED:** `automotive-grade-linux/docs-agl`, **~80 months** on GitHub while AGL itself is
+*reported* to ship releases on gerrit. That gerrit is egress-refused, so the second measure does not
+exist. **This must NOT be recorded as beating p964's 26-month `GSA/openacr` divergence record** until the
+gerrit side can be dated. Declared, not measured.
+
+**Default branches, 4 of 39 not `main`/`master`, and all four carry their grant:**
+`toyota-connected/ivi-homescreen` → **`v3.0`**, `ivi-homescreen-plugins` → **`v2.0`**, `tcna-packages` →
+**`v2.0`** (one estate, one convention, three misreads for a `{main,master}` ladder), and
+`alexanderwolz/android_device_whaleshark_emulator` → **`android-15`**. All four were caught by
+re-resolving every URL with `git ls-remote --symref` **after** writing — three of them had already been
+written down wrong.
 
 ## 🆕 New on 2026-11-28 (**second pass**) — ten trends from the software-update / SUMS plane. **Five of them are detector bugs, and four of those are bugs in this KB's own published rules.**
 

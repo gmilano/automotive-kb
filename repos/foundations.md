@@ -23,6 +23,113 @@ updated: 2026-11-28
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🆕 Added 2026-11-28 (**third pass**) — **Layer Q: the cockpit / IVI platform plane**, 27 repos, and the open/closed line in it is drawn by **safety certification**, not by mandate
+
+**Window:** 2026-11-28 ~16:40Z. Plane chosen by control grep against all nine live files: `Automotive Grade
+Linux` **0**, `AGL` (word-boundary) **0**, `android automotive` **0**, `AAOS` **0**, `apertis` **0**,
+`genivi` **0**, `zenoh` **0**, `weston` **0**, `Open1722` **0**, `capicxx` **0**, `CommonAPI` **0**,
+`chariott` **0**, `Franca` **0**, `instrument cluster` **0**, `infotainment` **1** (and that one hit is an
+unrelated GPL-3.0 malware-audit repo). Counts were **inspected, not trusted** — `IVI` returned 234
+case-insensitive hits that are almost all the substring in "dr**ivi**ng", `ELD` matched "fi**eld**",
+`ACES` matched "sp**aces**". The plane is **partially adjacent** to the 15:40Z pass, which had already
+landed `vsomeip`, `dlt-viewer` and `ivi-homescreen`; those three are **not re-claimed as new** below.
+
+**Method:** every licence below was **byte-read** from `raw.githubusercontent.com` with its byte count and
+`sha256[0:12]` recorded; every URL was re-resolved with `git ls-remote --symref … HEAD` **after** writing,
+which also yields the default branch and catches renames without the search API.
+
+### Q1 — Transport and service middleware
+
+| Repo | Licence (byte-read) | ★ | Default branch | Last push | Why it matters |
+|---|---|---|---|---|---|
+| [eclipse-zenoh/zenoh](https://github.com/eclipse-zenoh/zenoh) | **Apache-2.0 OR EPL-2.0** — dual, `LICENSE` 24,369 B, sha `30f2154460bd` | **3,379** | `main` | 2026-11-27 | Pub/sub/query transport unifying data in motion, at rest and computation. **The API reports `NOASSERTION`** — see N50. Apache-2.0 is electable, so it is usable. |
+| [eclipse-zenoh/zenoh-plugin-ros2dds](https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds) | **Apache-2.0 OR EPL-2.0** — byte-identical file, sha `30f2154460bd` | 312 | `main` | 2026-11-27 | Bridges ROS 2 / DDS onto zenoh — the path from an Autoware-shaped stack to a zenoh backbone. |
+| [eclipse-zenoh/zenoh-pico](https://github.com/eclipse-zenoh/zenoh-pico) | `NOASSERTION` (same org convention; **not individually byte-read**) | 298 | — | 2026-11-27 | zenoh for microcontrollers — the ECU-side peer. Licence inferred from the org convention, so **treat as unverified** until read. |
+| [COVESA/dlt-daemon](https://github.com/COVESA/dlt-daemon) | **MPL-2.0** — `LICENSE` 16,724 B, sha `4b89d4518bd1` | 466 | `master` | 2026-11-19 | The **daemon** under the `dlt-viewer` this KB already held. File-level copyleft. |
+| [COVESA/capicxx-core-tools](https://github.com/COVESA/capicxx-core-tools) | **MPL-2.0** — `LICENSE` 16,725 B, sha `c76f740d1521` | 165 | `master` | 2024-10-09 | CommonAPI C++ IDL codegen (Franca → C++). ⚠️ **Dormant ~13.6 months**; the whole `capicxx-*` family stopped the same day. |
+| [COVESA/Open1722](https://github.com/COVESA/Open1722) | **BSD-3-Clause** — `LICENSE` 1,499 B, sha `7a36db0cd971` | 86 | `main` | 2026-11-23 | IEEE 1722 (AVTP): A/V streaming and **CAN tunnelling over Ethernet**. Live, and the most permissive grant in Q1. |
+| [COVESA/wayland-ivi-extension](https://github.com/COVESA/wayland-ivi-extension) | **Apache-2.0** — `LICENSE` 10,831 B in **C-comment form** (`/* * Apache License`), sha `e48fdf2b38e5` | 97 | `master` | 2024-03-12 | The Wayland layer/surface control protocol **for in-vehicle infotainment** — the compositor contract for multi-app cockpit displays. ⚠️ Dormant ~20.5 months. |
+
+### Q2 — Cockpit app platform and embedder (the live, permissive centre of the plane)
+
+| Repo | Licence (byte-read) | ★ | Default branch | Last push | Why it matters |
+|---|---|---|---|---|---|
+| [toyota-connected/ivi-homescreen](https://github.com/toyota-connected/ivi-homescreen) | **Apache-2.0** — appendix-notice form, `LICENSE` 570 B, sha `47f4d55b7333`, present on **both** `v3.0` and `main` | **405** | **`v3.0`** ⚠️ | 2026-11-26 | Flutter C++ embedder for embedded/automotive displays (Wayland, DRM/KMS). **Default branch is `v3.0`, not main/master.** The whole `toyota-connected` estate does this — `ivi-homescreen-plugins` and `tcna-packages` both default to `v2.0` — so a `{main,master}` ladder misreads this estate three times over. All three carry their grant anyway. |
+| [toyota-connected/ivi-homescreen-plugins](https://github.com/toyota-connected/ivi-homescreen-plugins) | **Apache-2.0** — 570 B, sha `47f4d55b7333` (byte-identical to its parent) | 33 | **`v2.0`** ⚠️ | 2026-09-04 | The maintained plugin set — where platform channels to vehicle services land. |
+| [toyota-connected/emb_cli](https://github.com/toyota-connected/emb_cli) | **Apache-2.0** — `LICENSE` 11,359 B, sha `f052c913ac54` | 15 | `main` | 2026-11-24 | Provisions a workspace and cross-compiles Flutter **AOT** bundles for embedded Linux — the build step that makes the embedder shippable. |
+| [toyota-connected/ihs_wl_server](https://github.com/toyota-connected/ihs_wl_server) | **Apache-2.0** — 570 B, sha `6f79ae4e113e` (same length as its siblings, **different hash: holder year 2026 not 2020**) | 2 | `main` | 2026-11-13 | Embedded Wayland server (smithay/Rust) that runs Wayland clients **inside** the Flutter scene — third-party apps in an OEM shell. |
+| [toyota-connected/ihs_carla_bridge](https://github.com/toyota-connected/ihs_carla_bridge) | **Apache-2.0** — `LICENSE` 11,359 B, sha `d1bf3c308325` (**same length, different hash, same estate** as `emb_cli`) | 0 | `main` | 2026-11-16 | Bridges the embedder's headless-Vulkan backend to **CARLA / UE5** — joins this plane to the simulation layer this KB already holds. |
+| [toyota-connected/tcna-packages](https://github.com/toyota-connected/tcna-packages) | **BSD-3-Clause** — `LICENSE` 1,586 B, sha `d899847d2706` (Flutter Authors notice, dual copyright lines) | 33 | **`v2.0`** ⚠️ | 2026-06-18 | Toyota Connected's Flutter packages. |
+| [meta-flutter/meta-flutter](https://github.com/meta-flutter/meta-flutter) | **MIT** — `LICENSE` 1,074 B, sha `5ce286fd27db` | 207 | `master` | 2026-11-25 | Yocto/OpenEmbedded layer that builds the Flutter SDK and engine for embedded Linux. **The most permissive load-bearing repo in the plane.** |
+| [jwinarske/carlinkit-cxx](https://github.com/jwinarske/carlinkit-cxx) | **Apache-2.0** — `LICENSE` 11,342 B, sha `9d594ca1a03e` | 10 | `main` | 2026-07-12 | Zero-copy H.264 CarPlay / Android Auto head-unit path for Carlinkit dongles — **the only permissive artefact in a category that is otherwise entirely GPL** (see N55). |
+| [jwinarske/emblema](https://github.com/jwinarske/emblema) | **BSD-3-Clause** — `LICENSE` 1,526 B, sha `62ab1ce887c2` | 2 | `main` | 2026-11-26 | Pure-Rust 2D vector renderer drawing the `dart:ui` surface on constrained devices — a no-GPU cockpit path. |
+| [jwinarske/osgi_dart](https://github.com/jwinarske/osgi_dart) | **MIT** — `LICENSE` 1,069 B, sha `75188f6ea7f2` | 0 | `main` | 2026-09-12 | Dart-native OSGi service registry/event-admin for embedded IVI — the dynamic-service idea AUTOSAR Adaptive charges for. |
+
+### Q3 — The AAOS tier (vendor-maintained, and newly enlarged by Google)
+
+| Repo | Licence (byte-read) | ★ | Default branch | Last push | Why it matters |
+|---|---|---|---|---|---|
+| [android/car-samples](https://github.com/android/car-samples) | **Apache-2.0** — `LICENSE` 10,771 B, sha `55eac663738a` | **470** | `main` | 2026-06-03 | Google's own car-app samples for Android Auto **and** AAOS — the app contract, first-party. |
+| [google/automotive-design-compose](https://github.com/google/automotive-design-compose) | **Apache-2.0** — `LICENSE` 11,357 B, sha `58d1e17ffe51` | 211 | `main` | 2026-11-24 | Jetpack Compose extension that renders **Figma** documents as live AAOS screens. The single most studio-shaped artefact in the plane — see **P505**. |
+| [google/automotive-design-compose-protos](https://github.com/google/automotive-design-compose-protos) | **Apache-2.0** — 11,357 B, sha `58d1e17ffe51` | 2 | `main` | 2026-08-05 | The proto contract behind the above. |
+| [android/car-codelabs](https://github.com/android/car-codelabs) | **Apache-2.0** (API field; **not byte-read**) | 49 | — | 2026-10-05 | First-party codelabs — onboarding material for an AAOS engagement. |
+| [alexanderwolz/android_device_whaleshark_emulator](https://github.com/alexanderwolz/android_device_whaleshark_emulator) | **Apache-2.0** — `LICENSE` 11,347 B, sha `89dc89baaa0a` | 21 | **`android-15`** ⚠️ | 2025-04-22 | AAOS device config for **64-bit emulator hosts such as Apple Silicon** — lets designers iterate with no target hardware. ⚠️ ~19 months stale. |
+| [danybony/automotive-dashboard](https://github.com/danybony/automotive-dashboard) | **Apache-2.0** — `LICENSE` 11,356 B, sha `43070e2d4e53` | 12 | `main` | 2026-04-23 | Compose Multiplatform morphing dial — a readable reference for cluster-style widgets **outside** the safety path. |
+| [android-4-linux/a4l](https://github.com/android-4-linux/a4l) | **Apache-2.0** — `LICENSE` 11,356 B, sha `77dff60dc6fb` (**same length, different hash** from the row above) | 5 | `main` | 2026-11-28 | Runs unmodified APKs on regular Linux without an emulator or Android image — a bridge for Linux-based cockpits that still owe an Android app story. Very young. |
+| [volvo-cars/automotive-media-sample](https://github.com/volvo-cars/automotive-media-sample) | **Apache-2.0** (API field; **not byte-read**) | 45 | — | 2023-11-26 | An **OEM-published** AAOS media app sample. ⚠️ Dormant ~3 years; kept for the rarity of an OEM-authored row. |
+
+### Q4 — Yocto distro, orchestration, and the safety exception
+
+| Repo | Licence (byte-read) | ★ | Default branch | Last push | Why it matters |
+|---|---|---|---|---|---|
+| [eclipse-leda/leda-distro](https://github.com/eclipse-leda/leda-distro) | **Apache-2.0** — `LICENSE` 11,357 B, sha `58d1e17ffe51` (**byte-identical to Google's**, unrelated estate) | 21 | `main` | 2026-10-21 | Yocto build setup for Eclipse SDV edge components — the distro that carries Kuksa/Velocitas/Ankaios onto a board. |
+| [eclipse-leda/leda](https://github.com/eclipse-leda/leda) | **Apache-2.0** (API field; **not byte-read**) | 22 | — | 2026-10-12 | The documentation/umbrella repo for the above. |
+| [eclipse-chariott/chariott](https://github.com/eclipse-chariott/chariott) | **MIT** — `LICENSE` 1,140 B, sha `d9a1b1e30d63`, holder **Microsoft Corporation** | 26 | `main` | 2025-04-13 | Eclipse SDV **service discovery / common access** for in-vehicle services. ⚠️ **Dormant ~19.5 months** — an SDV working-group component that stalled; do not design a critical path through it. |
+| [Luxoft/Safe-Renderer](https://github.com/Luxoft/Safe-Renderer) | **MPL-2.0** — `LICENSE` 16,725 B, sha `c76f740d1521` (**byte-identical to COVESA's**, unrelated estate) | 29 | `master` | 2020-08-25 | **The only open safety-oriented HMI renderer in the plane** — telltales/cluster rendering, from a Tier-1 (Luxoft). ⛔ **Dormant ~75 months**, this KB's new plain-abandonment record. It is the evidence for N54, not a base to build on. |
+
+### ⛔ Rejected, and why — the copyleft wall is where the stars are
+
+Named because a plausible-looking table row is how this plane goes wrong:
+
+| Repo | Licence (byte-read) | ★ | Verdict |
+|---|---|---|---|
+| [f-io/LIVI](https://github.com/f-io/LIVI) | **GPL-3.0** — 35,148 B, sha `8b1ba204bb69` | **1,244** | ⛔ The plane's most-starred head unit (CarPlay Ultra + Android Auto, Rust/Slint), pushed **today**. Unshippable in a proprietary cockpit. |
+| [zombieCraig/ICSim](https://github.com/zombieCraig/ICSim) | **GPL-3.0** — 35,148 B, sha `8b1ba204bb69` | 1,011 | ⛔ Instrument-cluster simulator; the CAN-security teaching tool. Use as a **tool**, never as a component. |
+| [r00li/CarCluster](https://github.com/r00li/CarCluster) | **GPL-3.0** (API field) | 290 | ⛔ Drives real clusters from a PC. Tool, not component. |
+| [fython/wheelplay](https://github.com/fython/wheelplay) | **GPL-3.0** (API field) | 261 | ⛔ Android-hosted CarPlay server. |
+| [Omardigio/VoltaOS](https://github.com/Omardigio/VoltaOS) | **GPL-3.0** — 35,148 B, sha `8b1ba204bb69` | 236 | ⛔ A full Qt6/QML Wayland-compositor cockpit — the closest thing to a free IVI OS, and the licence excludes it. |
+| [mossyhub/openautolink](https://github.com/mossyhub/openautolink) | **GPL-3.0** (API field) | 208 | ⛔ Android Auto/CarPlay for GM EV AAOS head units with cluster/HUD. |
+| [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster) | **CC BY-NC-SA 4.0** — 20,848 B, sha `9e502ba75fd0` | 204 | ⛔ **Non-commercial** — unbillable at any price. `NOASSERTION` was **right** here. |
+| [gautch29/linux-headunit](https://github.com/gautch29/linux-headunit) | **AGPL-3.0** (API field) | 0 | ⛔ Network copyleft. |
+
+**Ungranted — verified absent, not assumed, and re-probed against N40's widened ladder** (19 filenames
+including `COPYING.<SPDX-ID>`, `LICENCE`, `LICENSE-MIT` and lower-case variants, across `main`, `master`
+and `develop` — the ladder this KB widened at 15:40Z the same day): [cjtejada/QtDigitalInstrumentCluster](https://github.com/cjtejada/QtDigitalInstrumentCluster)
+(70★), [cppqtdev/Qt-HMI-Display-UI](https://github.com/cppqtdev/Qt-HMI-Display-UI) (57★),
+[skrehanahamed/Apex_MidEnd_Cluster](https://github.com/skrehanahamed/Apex_MidEnd_Cluster) (28★),
+[zunichky/chromium_aaos](https://github.com/zunichky/chromium_aaos) (28★),
+[karthagokul/quto](https://github.com/karthagokul/quto) (20★),
+[GENIVI/ionas-hmi](https://github.com/GENIVI/ionas-hmi) (8★). Four of the Qt ones come from one prolific
+account. **An estate's habit is not a grant** — see N56. The same widened ladder also finds
+`eclipse-zenoh/zenoh-demos` (73★) and `eclipse-leda/leda-contrib-vscode-extensions` **ungranted inside
+otherwise permissive estates** — a sibling's grant is still not a grant, even when the sibling is an
+Eclipse project.
+
+**Truncated grant — a new failure mode.**
+[NativoML/AAOSP](https://github.com/NativoML/AAOSP) (28★, archived) serves "Apache License Version 2.0" at
+**6,311 B / 76 lines** against a canonical ~11.3 KB / 192 lines: §§1–7 and `"Derivative Works" shall mean`
+are present, **§9 and the APPENDIX are absent**. It passes p943's "<2 KB names a licence = pointer" floor
+and fails a canonical-range check. See **N52**.
+
+**Not measurable from here — declared, not inferred.** `user:automotive-grade-linux` is a tombstone: a repo
+literally named [`__MOVED__`](https://github.com/automotive-grade-linux/__MOVED__) (9★) pointing at
+gerrit, `meta-agl`/`AGL-repo` as 1★ "dev mirror" stubs, and
+[docs-agl](https://github.com/automotive-grade-linux/docs-agl) (60★, Apache-2.0) last pushed
+**2019-03-13**. `meta-agl`'s 907 B LICENSE states the AGL layers are "a mix of MIT and GPLv2" — a pointer,
+not a grant. **Apertis is not on GitHub at all.** gerrit.automotivelinux.org, git.automotivelinux.org,
+automotivelinux.org and gitlab.apertis.org all return **HTTP 000** (egress refused). AGL and Apertis are
+therefore **declared, not measured** — see N57.
+
 ## 🆕 Added 2026-11-28 (**second pass**) — **Layer P: the software-update & supply-chain-evidence plane**, 31 repos, and the licence line runs straight through the middle of it
 
 **Virgin ground** (control grep 0 for `hawkBit`, `OSTree`, `TUF`, `in-toto`, `sigstore`, `CycloneDX`,

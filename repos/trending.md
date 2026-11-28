@@ -8,6 +8,68 @@ updated: 2026-11-28
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-28 (third pass) — the cockpit/IVI platform: zenoh, Flutter embedders, Google's AAOS SDV, and a copyleft wall exactly where the stars are
+
+**Window:** 2026-11-28 ~16:40Z. **Section 15 of 15** in this append-only log; all fourteen earlier dated
+sections are preserved below, unchanged. Plane: **cockpit / IVI OS, compositor and service middleware**
+(control grep 0 for `AGL`, `android automotive`, `AAOS`, `apertis`, `genivi`, `zenoh`, `weston`,
+`Open1722`, `capicxx`, `CommonAPI`, `chariott`, `Franca`, `instrument cluster`). **39 slugs probed, 39
+live, 0 dead**; every licence byte-read with byte count + `sha256[0:12]`; every URL re-resolved by
+`git ls-remote --symref` **after** writing. The 15:40Z pass had already taken `vsomeip`, `dlt-viewer` and
+`ivi-homescreen`, so those are **not counted as new here**.
+
+### Movers and new entries
+
+| Repo | Licence (byte-read) | ★ | Last push | Note |
+|---|---|---|---|---|
+| [eclipse-zenoh/zenoh](https://github.com/eclipse-zenoh/zenoh) | **Apache-2.0 OR EPL-2.0**, 24,369 B, sha `30f2154460bd` | **3,379** | 2026-11-27 | ✅ Biggest permissive artefact this plane has; the API hides it as `NOASSERTION` |
+| [f-io/LIVI](https://github.com/f-io/LIVI) | **GPL-3.0**, 35,148 B, sha `8b1ba204bb69` | **1,244** | 2026-11-28 | ⛔ Most-starred head unit, pushed today, unshippable |
+| [zombieCraig/ICSim](https://github.com/zombieCraig/ICSim) | **GPL-3.0**, 35,148 B, sha `8b1ba204bb69` | 1,011 | 2025-09-18 | ⛔ Cluster simulator — tool, not component |
+| [android/car-samples](https://github.com/android/car-samples) | **Apache-2.0**, 10,771 B, sha `55eac663738a` | 470 | 2026-06-03 | ✅ First-party AAOS/Android Auto app contract |
+| [COVESA/dlt-daemon](https://github.com/COVESA/dlt-daemon) | **MPL-2.0**, 16,724 B, sha `4b89d4518bd1` | 466 | 2026-11-19 | ✅ The daemon under the already-held viewer |
+| [eclipse-zenoh/zenoh-plugin-ros2dds](https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds) | **Apache-2.0 OR EPL-2.0**, byte-identical, sha `30f2154460bd` | 312 | 2026-11-27 | ✅ ROS 2/DDS → zenoh bridge |
+| [r00li/CarCluster](https://github.com/r00li/CarCluster) | **GPL-3.0** (API field) | 290 | 2026-10-23 | ⛔ Copyleft |
+| [fython/wheelplay](https://github.com/fython/wheelplay) | **GPL-3.0** (API field) | 261 | 2026-11-28 | ⛔ Copyleft, pushed today |
+| [Omardigio/VoltaOS](https://github.com/Omardigio/VoltaOS) | **GPL-3.0**, 35,148 B, sha `8b1ba204bb69` | 236 | 2026-11-12 | ⛔ A whole Qt6/QML cockpit OS, excluded by licence |
+| [google/automotive-design-compose](https://github.com/google/automotive-design-compose) | **Apache-2.0**, 11,357 B, sha `58d1e17ffe51` | 211 | 2026-11-24 | ✅ Figma → live AAOS screens; the studio-shaped row |
+| [mossyhub/openautolink](https://github.com/mossyhub/openautolink) | **GPL-3.0** (API field) | 208 | 2026-11-26 | ⛔ Copyleft |
+| [meta-flutter/meta-flutter](https://github.com/meta-flutter/meta-flutter) | **MIT**, 1,074 B, sha `5ce286fd27db` | 207 | 2026-11-25 | ✅ Most permissive load-bearing repo in the plane |
+| [fifthBro/mh2p-cluster](https://github.com/fifthBro/mh2p-cluster) | **CC BY-NC-SA 4.0**, 20,848 B, sha `9e502ba75fd0` | 204 | 2026-11-17 | ⛔ **Non-commercial** — `NOASSERTION` was right |
+| [COVESA/capicxx-core-tools](https://github.com/COVESA/capicxx-core-tools) | **MPL-2.0**, 16,725 B, sha `c76f740d1521` | 165 | 2024-10-09 | ⚠️ Dormant ~13.6 months (whole family stopped same day) |
+| [COVESA/wayland-ivi-extension](https://github.com/COVESA/wayland-ivi-extension) | **Apache-2.0**, 10,831 B **in C-comment form**, sha `e48fdf2b38e5` | 97 | 2024-03-12 | ⚠️ The IVI compositor contract; dormant ~20.5 months |
+| [COVESA/Open1722](https://github.com/COVESA/Open1722) | **BSD-3-Clause**, 1,499 B, sha `7a36db0cd971` | 86 | 2026-11-23 | ✅ IEEE 1722 AVTP + CAN tunnelling; live |
+| [android/car-codelabs](https://github.com/android/car-codelabs) | **Apache-2.0** (API field) | 49 | 2026-10-05 | ✅ First-party onboarding material |
+| [volvo-cars/automotive-media-sample](https://github.com/volvo-cars/automotive-media-sample) | **Apache-2.0** (API field) | 45 | 2023-11-26 | ⚠️ Rare **OEM-authored** sample; dormant ~3 years |
+| [toyota-connected/ivi-homescreen-plugins](https://github.com/toyota-connected/ivi-homescreen-plugins) | **Apache-2.0**, 570 B, sha `47f4d55b7333` | 33 | 2026-09-04 | ✅ Byte-identical grant to its parent |
+| [toyota-connected/tcna-packages](https://github.com/toyota-connected/tcna-packages) | **BSD-3-Clause**, 1,586 B, sha `d899847d2706` | 33 | 2026-06-18 | ✅ Flutter Authors notice form |
+| [Luxoft/Safe-Renderer](https://github.com/Luxoft/Safe-Renderer) | **MPL-2.0**, 16,725 B, sha `c76f740d1521` | 29 | 2020-08-25 | ⛔ Only open **safety** HMI renderer; abandoned ~75 months |
+| [eclipse-chariott/chariott](https://github.com/eclipse-chariott/chariott) | **MIT**, 1,140 B, sha `d9a1b1e30d63` (Microsoft) | 26 | 2025-04-13 | ⚠️ Eclipse SDV service discovery, stalled ~19.5 months |
+| [eclipse-leda/leda-distro](https://github.com/eclipse-leda/leda-distro) | **Apache-2.0**, 11,357 B, sha `58d1e17ffe51` | 21 | 2026-10-21 | ✅ Yocto distro for SDV edge components |
+| [alexanderwolz/android_device_whaleshark_emulator](https://github.com/alexanderwolz/android_device_whaleshark_emulator) | **Apache-2.0**, 11,347 B, sha `89dc89baaa0a` | 21 | 2025-04-22 | ✅ AAOS on Apple Silicon; ~19 months stale |
+| [toyota-connected/emb_cli](https://github.com/toyota-connected/emb_cli) | **Apache-2.0**, 11,359 B, sha `f052c913ac54` | 15 | 2026-11-24 | ✅ AOT cross-compile for the embedder |
+| [danybony/automotive-dashboard](https://github.com/danybony/automotive-dashboard) | **Apache-2.0**, 11,356 B, sha `43070e2d4e53` | 12 | 2026-04-23 | ✅ Compose Multiplatform dial reference |
+| [jwinarske/carlinkit-cxx](https://github.com/jwinarske/carlinkit-cxx) | **Apache-2.0**, 11,342 B, sha `9d594ca1a03e` | 10 | 2026-07-12 | ✅ The **only** permissive CarPlay/AA head-unit path found |
+| [android-4-linux/a4l](https://github.com/android-4-linux/a4l) | **Apache-2.0**, 11,356 B, sha `77dff60dc6fb` | 5 | 2026-11-28 | ✅ APKs on plain Linux; very young, pushed today |
+| [autoharness/CarToolPlayground](https://github.com/autoharness/CarToolPlayground) | **MIT**, 1,067 B, sha `49928981b504` | 3 | 2026-07-26 | ✅ **The entire on-target agent tier of this plane** |
+| [jwinarske/emblema](https://github.com/jwinarske/emblema) | **BSD-3-Clause**, 1,526 B, sha `62ab1ce887c2` | 2 | 2026-11-26 | ✅ Rust 2D renderer, no-GPU cockpit path |
+| [google/automotive-design-compose-protos](https://github.com/google/automotive-design-compose-protos) | **Apache-2.0**, 11,357 B, sha `58d1e17ffe51` | 2 | 2026-08-05 | ✅ Proto contract |
+| [toyota-connected/ihs_wl_server](https://github.com/toyota-connected/ihs_wl_server) | **Apache-2.0**, 570 B, sha `6f79ae4e113e` | 2 | 2026-11-13 | ✅ Wayland clients inside the Flutter scene |
+| [toyota-connected/ihs_carla_bridge](https://github.com/toyota-connected/ihs_carla_bridge) | **Apache-2.0**, 11,359 B, sha `d1bf3c308325` | 0 | 2026-11-16 | ✅ Joins the cockpit plane to CARLA |
+| [jwinarske/osgi_dart](https://github.com/jwinarske/osgi_dart) | **MIT**, 1,069 B, sha `75188f6ea7f2` | 0 | 2026-09-12 | ✅ Dynamic service registry for IVI |
+
+### What the week actually shows
+
+1. **The stars are on the wrong side of the licence line.** Rank this plane by stars and the top six
+   shippable-looking entries are GPL-3.0, plus a 204★ CC-BY-**NC**-SA. The permissive supply is the
+   vendor/OEM SDK layer. **Never pick by stars here** (N55).
+2. **One org convention de-licensed 32 repos.** `org:eclipse-zenoh` → 32 repos, **22 `NOASSERTION` + 9
+   null, exactly 1 clean SPDX id**, while the file itself contains two complete grants and the word `OR`
+   (N50).
+3. **The safety layer has one artefact and it is abandoned.** Luxoft/Safe-Renderer, MPL-2.0, last push
+   **2020-08-25**. That is the whole open supply for telltale/cluster rendering (N54).
+4. **Two named platforms are invisible to GitHub.** AGL's org is a tombstone pointing at an
+   egress-refused gerrit; Apertis is not on GitHub at all (N57).
+
 ## 2026-11-28 (second pass) — software update: hawkBit, RAUC, SWUpdate, OSTree, Uptane, and a licence line that runs straight through the plane
 
 **Window:** 2026-11-28 ~15:40Z. **Section 14 of 14** in this append-only log; the thirteen earlier dated

@@ -26,6 +26,60 @@ updated: 2026-11-28
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🆕 What changed on 2026-11-28 (**third pass**) — the **cockpit / IVI platform** plane: the thinnest agent tier in this KB sits under the largest permissive platform in it
+
+**Window:** 2026-11-28 ~16:40Z. Plane: cockpit OS, compositor, service middleware and app platform —
+virgin by control grep (`AGL` 0, `android automotive` 0, `AAOS` 0, `apertis` 0, `genivi` 0, `zenoh` 0,
+`weston` 0, `chariott` 0, `instrument cluster` 0, `infotainment` 1-and-unrelated).
+
+**The finding, stated as a ratio.** The platform under the cockpit is large, permissive and actively
+maintained: `eclipse-zenoh/zenoh` **3,379★**, `android/car-samples` **470★**,
+`toyota-connected/ivi-homescreen` **405★**, `google/automotive-design-compose` **211★**,
+`meta-flutter/meta-flutter` **207★**, `eclipse-ankaios/ankaios` 146★ (already held). The agent tier that
+targets those platform APIs is **three repositories, two of which are not automotive**, and the single
+on-target one has **3★**. This is the second independent confirmation of p943's data-space conclusion on a
+different plane: **adopt the platform, build the agent.**
+
+### The measured agent tier for this plane — three real rows, and that is all there is
+
+Fewer real rows beat padding. These are byte-read and live; nothing here is a placeholder.
+
+| Agent | Repo | Licence (byte-read) | ★ | Last push | What it actually is |
+|---|---|---|---|---|---|
+| 🆕 CarToolPlayground | [autoharness/CarToolPlayground](https://github.com/autoharness/CarToolPlayground) | **MIT** — 1,067 B, sha `49928981b504` | 3 | 2026-07-26 | **The only on-target artefact in the plane.** An LLM chat assistant that controls vehicle functions through a tool interface — i.e. the cockpit-agent shape, as a demo. Prior art for **P504**, not a dependency. |
+| 🆕 bubbaloop | [kornia/bubbaloop](https://github.com/kornia/bubbaloop) | **Apache-2.0** — 11,356 B, sha `43070e2d4e53` (**byte-identical to `danybony/automotive-dashboard`**, unrelated estate) | 30 | 2026-06-26 | Single-binary Rust agent server for cameras/sensors/robots. **Robotics, not automotive** — included because it is the closest thing to an edge agent runtime that speaks to a zenoh-shaped world. Adjacent, labelled. |
+| 🆕 Android-ADB-MCP | [iambiniyam/Android-ADB-MCP](https://github.com/iambiniyam/Android-ADB-MCP) | **MIT** — 1,076 B, sha `96107bf77f7a` | 0 | 2026-09-11 | Go MCP server exposing 47 typed tools over `adb`. **Generic Android, not AAOS** — but `adb` is how an agent reaches an AAOS target, so it is the nearest usable bridge. Adjacent, labelled. |
+
+### Gaps written as gaps — what was searched and what was missing
+
+These legs ran and returned **nothing adoptable**. An informed gap is information:
+
+| Search leg | Result |
+|---|---|
+| `in-vehicle voice assistant open source` | **0 items** |
+| `cockpit agent LLM vehicle` | 1 repo, 0★, unlicensed, unrelated portfolio project |
+| `mcp server android automotive` | 1 repo, 0★ — the generic `adb` bridge above; **no AAOS-specific MCP server exists** |
+| `zenoh agent MCP` | **no automotive result**; hits are robotics/memory projects |
+| `AAOS LLM assistant` | 1 repo, 3★ — the row above |
+| `slint embedded automotive` | **0 items** |
+| `rust automotive HMI stars:>50` | **0 items** |
+
+**Measured absences worth selling against:** there is **no agent that drives the AAOS Car API**, **no
+agent that speaks the Wayland/IVI surface-control protocol**, **no agent wired to the Flutter embedder's
+platform channels**, and **no MCP server for any cockpit platform in this plane**. The cockpit agents this
+KB already holds — `yancent-dao/cockpit-agent-sim` (MIT, 98★), `neura-edit/omni-intent` (MIT, 1★),
+`superdeman/cockpit-agent` — all sit **above** an unnamed platform. This pass names the platform they
+should sit on.
+
+### The boundary that decides what an agent may do here
+
+Google's own 2026-03-24 announcement open-sources the **AAOS SDV platform** and scopes it explicitly to
+the **non-safety parts of the vehicle**. That is not merely a licensing fact, it is the **tool-schema
+boundary for any cockpit agent**: read vehicle signals freely, actuate only non-safety functions. The
+evidence that the other side of that line is closed is on the shelf — `Luxoft/Safe-Renderer` (MPL-2.0,
+29★) is the *only* open safety-rated HMI renderer in the plane and it has not been pushed since
+**2020-08-25**. See **N54** and the refusals in **P504**.
+
 ## 🆕 What changed on 2026-11-28 (**second pass**) — the **software-update / SUMS evidence** plane, where the agent layer is the thinnest this KB has ever measured
 
 **Window:** 2026-11-28 ~15:40Z. **Fifth plane** of this KB's automotive line and **virgin ground**: a
