@@ -2098,3 +2098,140 @@ branch, licence path, **byte count and `sha256[0:12]`**, the elected licence whe
 copyleft/non-commercial verdict, a dormancy class (plain abandonment vs divergence — kept apart, per N58),
 and an explicit **"not measurable"** row for anything off GitHub. Sell it as the precondition for P43 and
 P44, because neither can be quoted fixed-price until the BOM's grants are known.
+
+## P46 🆕 — **Tool-agnostic engineering-agent gateway on the FMI substrate** (the plane's "keep the tool, own the interchange")
+
+**Why this shape.** The agent layer in automotive virtual engineering already exists and is bolted to the
+tools the client pays for — MATLAB/Simulink, Ansys, CATIA/NX (N68, A-VE1). Replacing those tools is not an
+engagement anyone wins. But adapters are per-vendor, disposable, and sometimes **not redistributable at
+all** (N59). So the engagement splits in two, and only one half carries Globant's name.
+
+**Tier 1 — adapters (the client's tools, the client's contracts, disposable).** Wire each tool the client
+already licenses behind an MCP server:
+- MATLAB/Simulink → [matlab/agentic-toolkit-installer](https://github.com/matlab/agentic-toolkit-installer)
+  (MathWorks' own MCP Server + Agentic Toolkit). ⛔ **Run it against the client's seats; never vendor its
+  code** — clause 3 licenses it solely for use with MathWorks products (N59).
+- Ansys → [hongwenwang36-eng/ANSYS-Workbench-mcp](https://github.com/hongwenwang36-eng/ANSYS-Workbench-mcp)
+  (MIT, Workbench journal + MAPDL batch) and
+  [cavoiie/fluent-cfd-skill](https://github.com/cavoiie/fluent-cfd-skill) (MIT, Fluent/PyFluent).
+- CAD → [Cai-aa/CAD-Agent-Hub](https://github.com/Cai-aa/CAD-Agent-Hub) (MIT — CATIA, SolidWorks,
+  Siemens NX, Fusion).
+
+**Tier 2 — the interchange layer (BSD/MIT, portable, this is the deliverable).**
+Every model crossing a tool boundary crosses as an **FMU**, described by an **SSP** assembly:
+- run FMUs with [CATIA-Systems/FMPy](https://github.com/CATIA-Systems/FMPy) (BSD-2) in Python or
+  [NTNU-IHB/FMI4cpp](https://github.com/NTNU-IHB/FMI4cpp) (MIT) on the embedded/HIL side;
+- package the client's own code as an FMU with
+  [NTNU-IHB/PythonFMU](https://github.com/NTNU-IHB/PythonFMU) (MIT);
+- orchestrate multi-FMU runs with
+  [open-simulation-platform/libcosim](https://github.com/open-simulation-platform/libcosim) (MPL-2.0 —
+  modified MPL *files* stay MPL, your own do not);
+- cross a network/real-time boundary with [modelica/DCPLib](https://github.com/modelica/DCPLib) (BSD-3);
+- and **prove the master loop is correct against
+  [modelica/Reference-FMUs](https://github.com/modelica/Reference-FMUs)** (BSD-2) before any client model
+  is attached. That step converts "our co-simulation works" into a pass/fail you can put in a report.
+- expose the whole thing to the agent as one stable surface — the shape
+  [lasttoss/fmi-lab](https://github.com/lasttoss/fmi-lab) (MIT) demonstrates: any FMU, one unchanged
+  driver, over HTTP.
+
+**Vehicle-domain content** (so this is not a generic CAE pattern):
+[modelica/VehicleInterfaces](https://github.com/modelica/VehicleInterfaces) (BSD-3) for swappable
+powertrain/chassis interfaces, [modelica/ModelicaStandardLibrary](https://github.com/modelica/ModelicaStandardLibrary)
+(BSD-3) for the physics, [TUMFTM/Open-Car-Dynamics](https://github.com/TUMFTM/Open-Car-Dynamics)
+(Apache-2.0) for multibody dynamics, [pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM) (BSD-3)
+for the battery plant model.
+
+**⛔ Refusals, written into the SOW.**
+1. **Do not build on OpenModelica or OMSimulator** unless the client has bought **OSMC Level 2**
+   membership — a non-member's only mode is AGPL-3.0 and this is a delivered product (N60).
+2. **Do not vendor `matlab/*` code** into the deliverable (N59).
+3. **Do not paste FMI/SSP/ASAM specification prose** into client documentation — the FMI and SSP spec
+   documents are **CC-BY-SA-4.0** and ShareAlike propagates (N61). Cite by section number.
+4. **Record the required runtime beside every licence.** A BSD-3 MathWorks example is still unusable where
+   the client has no MATLAB seats (N64).
+5. `needs_review` is mandatory on any agent-authored change to a **safety-relevant parameter** or to a
+   model interface; the agent may propose, the engineer signs.
+
+**Pricing and output.** Fixed-price per tool adapter (bounded, disposable) plus a T&M interchange build.
+The artefact the client keeps is the **FMU + SSP assembly and the Reference-FMUs conformance report** —
+portable across every tool contract they will sign after this one. That portability *is* the pitch.
+
+## P47 🆕 — **Evidence-first virtual validation** (Bosch's "simulation is no longer enough" as a delivery line)
+
+**The hook, in the industry's own words.** At the ASAM International Conference 2026, **Bosch Engineering
+stated that simulation is no longer enough and that evidence is required** — and the conference theme was
+the move "from SDVs to AI-defined vehicles", with AI accelerating test generation and validation while
+standards carry interoperability and trust. That sentence is the whole business case: clients already own
+simulation; what they cannot produce is **admissible evidence**.
+
+**Wiring, end to end.**
+1. **Scenario source** — ASAM **OpenSCENARIO XML**. ⚠️ Check the gate *per standard and per version*:
+   1.3.1 states ASAM "allows unrestricted distribution of this standard", while OpenSCENARIO **DSL**
+   v2.1.0 is "free of charge for members" and the non-member price is **not established** (N67).
+2. **Plant model** — the FMI/SSP assembly from **P46** (`VehicleInterfaces` + `ModelicaStandardLibrary`,
+   or `Open-Car-Dynamics` for multibody; `PyBaMM` where the battery is in scope).
+3. **SIL/bus integration** — [vectorgrp/sil-kit](https://github.com/vectorgrp/sil-kit) (MIT, Vector
+   Informatik): connect software-in-the-loop environments at the bus level, from the vendor whose tools the
+   validation team already uses. Rare combination: **vendor-maintained *and* MIT**.
+4. **Execution + triage** — the agent selects scenarios and parameter sweeps and triages results. It does
+   **not** go inside the solver. Prior art for the shape:
+   [eust-w/agentic-embedded-lab](https://github.com/eust-w/agentic-embedded-lab) (Apache-2.0) already
+   frames itself as "evidence-driven validation";
+   [Fraunhofer-IIS/fmugym](https://github.com/Fraunhofer-IIS/fmugym) (MIT) is the RL↔FMU bridge where a
+   learned controller is in scope (⏸ 15 months idle — fork, don't depend).
+5. **Evidence bundle** — reuse the SBOM/signing/attestation chain this KB catalogued in the
+   software-update pass (**Layer P**, P40): the validation result, the model and scenario versions, the
+   tool versions and the requirement it discharges, signed together.
+
+**Which register consumes the bundle — and this is the regional variation, not the technology:**
+
+| Region | Register the evidence is built for | Date |
+|---|---|---|
+| APAC (China) | **GB 44721-2026**, mandatory L3/L4 safety standard — non-conforming products may not be produced or sold | **effective 1 Jul 2027** |
+| EMEA | EU AI Act **Annex I** embedded products (where motor vehicles sit), carried through type-approval law | **2 Aug 2028** |
+| EMEA | Euro NCAP 2026 protocols; **EU Cyber Resilience Act** oversight beyond automotive-specific rules | live |
+| NA | NHTSA FMVSS + Standing General Order; AEB rulemaking reported as standard by **2029** | live / 2029 |
+| LATAM | **INMETRO** mandatory vehicle safety certification (Brazil); **Latin NCAP** 5-star protocols; Stellantis + Toyota AEB commitment on Brazilian-assembled cars | **2027** |
+
+**Why it sells before the dates land.** The duty is dated; the *evidence capability* takes longer to build
+than the notice period. And per the NA rule this KB carries — **never sell the deadline, sell the cost of a
+duty the client already carries.**
+
+**Pricing and output.** Phase 1 fixed-price: a traceability spine from requirement → scenario → run →
+result → signature, demonstrated on one subsystem. Phase 2 T&M: coverage expansion. The billable artefact
+is the **signed evidence bundle and its traceability**, never the simulation hours.
+
+## P48 🆕 — **Requirements-to-model traceability with an MBSE agent, with the copyleft boundary drawn in the architecture**
+
+**Why it is buildable now.** The MBSE tier is permissive or weak-copyleft (never AGPL), it has a **headless
+API**, and — unusually — it has a **checker**, so an agent's edits can be *verified* instead of trusted.
+
+**Wiring.**
+- **Model store** — [eclipse-capella/capella](https://github.com/eclipse-capella/capella) (EPL-2.0) for
+  Arcadia shops, or [gaphor/gaphor](https://github.com/gaphor/gaphor) (**Apache-2.0**, 2,294★) where the
+  client has no incumbent and a fully permissive base is preferred.
+- **The agent's hands** — [dbinfrago/py-capellambse](https://github.com/dbinfrago/py-capellambse)
+  (Apache-2.0) for headless read/write of Capella models.
+- **Requirements in** — [ebroecker/pyreqif](https://github.com/ebroecker/pyreqif) (BSD-2, ⚠️ default
+  branch **`py3`**) to ingest ReqIF from the OEM, or Capella's own `capella-requirements-vp` add-on.
+- **The gate** — every agent-authored edit must pass a **SysML v2 checker** before it is committed:
+  [Systems-Modeling/SysML-v2-Pilot-Implementation](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation)
+  (EPL-2.0). The pattern of exposing the checker itself as an MCP server is published by
+  [masaki-kato-119/verifying_SysML_v2_agentic_rag](https://github.com/masaki-kato-119/verifying_SysML_v2_agentic_rag)
+  (MIT) — 0★, and it is still the right design.
+- **Skills** — [jgsystemsconsulting/jgs-se-knowledge-packs](https://github.com/jgsystemsconsulting/jgs-se-knowledge-packs)
+  (MIT, 74 knowledge packs + an `/se` orchestrator, 83 skills).
+
+**🔴 The architecture decision, stated once and designed around.** EPL-2.0 is weak copyleft **at file
+level**. Writing a Capella **add-on** means those add-on files must be published under EPL-2.0. Running a
+**separate agent process** that drives Capella over `py-capellambse` (Apache-2.0) does **not** trigger it.
+So: **the agent lives outside the workbench, always.** That is not a licence workaround — it is also the
+better design, because it keeps the agent replaceable and the model store boring.
+
+**⛔ Refusals.** The agent never commits an edit that fails the checker. It never edits a requirement —
+only the model that traces to one. Safety-relevant allocations carry mandatory `needs_review`. And the
+SysML v2 / FMI specification prose stays **cited, not pasted** (N61).
+
+**Pricing and output.** Fixed-price discovery (ReqIF ingest + traceability baseline + checker in CI),
+then per-subsystem model build. The artefact is a **requirement→model traceability matrix that regenerates
+on every commit** — which is also a direct input to P47's evidence bundle and to the P42 scoping inventory.

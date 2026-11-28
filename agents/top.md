@@ -26,6 +26,146 @@ updated: 2026-11-28
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🆕 What changed on 2026-11-28 (**fourth pass**) — the **virtual-engineering / co-simulation** plane: the agent layer here **exists**, and it formed around the tools the client already pays for
+
+**Window:** 2026-11-28 ~22:30Z. Plane chosen by control grep against all eight live files before any
+search ran: `FMI` 0, `Modelica` 0, `OpenModelica` 0, `FMPy` 0, `Capella` 0, `Simulink` 0, `CAE` 0,
+`co-simulation` 1, `virtual validation` 0, `scenario-based` 0 — while `AUTOSAR` (59) and `SysML` (15) were
+already held. So the **software-architecture** half of model-based development was covered and the
+**physics-model / co-simulation** half was empty. Two candidate planes were rejected by probe first:
+simulation-for-AV is **already held** (`CARLA` 42, `OpenDRIVE` 36, `esmini` 7, `SUMO` 6 — all real
+matches), and dealer/telematics is held (`dealership` 75, `telematics` 53, `Traccar` 17).
+
+**🔴 Substring trap caught before it chose a plane, 3rd consecutive pass.** `ACES` returned 39
+case-insensitive hits — of which **38 were `replaces` / `spaces` / `traces` / `places` / `surfaces` /
+`interfaces` / `faces`** and exactly one was the aftermarket catalogue standard. `ELV` returned 9 hits,
+**all nine** `twelve` / `shelved` / `themselves` / `shelves` / `devuelve` / `resuelven`. Both the
+aftermarket-catalogue and the end-of-life-vehicle planes are therefore **virgin ground, not covered** —
+recorded here so the next pass can take either. INSPECT THE MATCHES, NEVER THE COUNT.
+
+### 🔴 A-VE1. The plane's structural finding, and it is the **second independent sighting** of a shape this KB first measured in the data-space plane
+
+The agent tier in automotive virtual engineering is **not** missing. It is **large, MIT-dominant, and
+attached to proprietary tools** — and it is nearly absent on the open standards underneath. Measured this
+pass, stars as of 2026-11-28:
+
+| Agent surface | Stars | Licence (byte-read) | Sits on top of |
+|---|---|---|---|
+| [mixelpixx/KiCAD-MCP-Server](https://github.com/mixelpixx/KiCAD-MCP-Server) | **3,613★** | MIT | KiCad (open) |
+| [daobataotie/CAD-MCP](https://github.com/daobataotie/CAD-MCP) | 747★ | MIT | commercial CAD |
+| [U-C4N/Autocad-MCP](https://github.com/U-C4N/Autocad-MCP) | 404★ | MIT | **AutoCAD** (proprietary) |
+| [Cai-aa/CAD-Agent-Hub](https://github.com/Cai-aa/CAD-Agent-Hub) | 203★ | ✅ MIT (1,063 B, `f53e71e8302c`) | **CATIA, SolidWorks, Siemens NX, Fusion** |
+| [hongwenwang36-eng/ANSYS-Workbench-mcp](https://github.com/hongwenwang36-eng/ANSYS-Workbench-mcp) | 118★ | ✅ MIT (1,074 B, `51ca2b6f7baa`) | **Ansys Workbench + MAPDL** |
+| [cavoiie/fluent-cfd-skill](https://github.com/cavoiie/fluent-cfd-skill) | 92★ | ✅ MIT (1,065 B, `d46bfea4d6a2`) | **Ansys Fluent / PyFluent** |
+| [knewnothing-git/ansys-mcp-server](https://github.com/knewnothing-git/ansys-mcp-server) | 71★ | ✅ MIT (1,085 B, `59ed3fdd1fea`) | Ansys products — ⏸ **stale, HEAD 2025-09-14** |
+| [matlab/agentic-toolkit-installer](https://github.com/matlab/agentic-toolkit-installer) | 57★ | ⛔ **NOT open source** — see A-VE2 | **MATLAB + Simulink**, by MathWorks itself |
+
+Against the open FMI / Modelica substrate, the same measurement:
+
+| Agent surface on the **open** standards | Stars | Licence (byte-read) |
+|---|---|---|
+| [Fraunhofer-IIS/fmugym](https://github.com/Fraunhofer-IIS/fmugym) | 32★ | ✅ MIT (1,126 B, `8e542320c8dd`) — RL ↔ FMU bridge. ⏸ HEAD 2025-09-03 |
+| [odeplus/MCP](https://github.com/odeplus/MCP) | 22★ | ✅ MIT (1,080 B, `536c6785f72d`) — MCP server that runs Modelica simulations |
+| [superWorldSavior/mcp-modelica](https://github.com/superWorldSavior/mcp-modelica) | 2★ | ✅ MIT (1,065 B, `431d4e7fdea0`) — ⚠️ drives **OpenModelica**, see A-VE3 |
+| [afeefkt/agentic-sysmodel](https://github.com/afeefkt/agentic-sysmodel) | 1★ | MIT (API) — requirements → verified OpenModelica model |
+| [LasseTy/fmi-mcp](https://github.com/LasseTy/fmi-mcp) | 0★ | MIT (API) — self-described "vibe coded FMI mcp server" |
+| [lasttoss/fmi-lab](https://github.com/lasttoss/fmi-lab) | 0★ | MIT (API) — run any FMU through one driver, expose over HTTP |
+
+**The number: the most-starred agent surface on the open FMI/Modelica standards is 22★, and the median of
+the six is ≈1.5★ — while the platform beneath them is 1,505★ / 635★ / 602★ / 386★ and the agent layer on
+the *proprietary* equivalents runs to 3,613★.**
+
+**Why this is not a repeat of cycle 7.** In the data-space plane (p943) the finding was that *no
+Catena-X-native agent framework existed at all* — the layer was simply unbuilt, so "adopt the platform,
+build the agent" followed. Here the layer **is** built; it chose the other side. The decisive evidence is
+that **MathWorks ships its own MCP server and Agentic Toolkit from the official `matlab` org** — the
+proprietary incumbent productised the agent surface before the open ecosystem did. So the rule for this
+plane is sharper and it is uncomfortable:
+
+> **The engineering agent your client wants runs on the tool they already pay for.** An automotive
+> engineering-AI engagement is wiring agents into MATLAB/Simulink, Ansys and CATIA/NX seats the client
+> already owns — *not* into an open Modelica tool chain. The open BSD/MIT **FMI layer** is where the
+> *portable* work goes, because it is the only part the client can keep when the tool contract changes.
+
+That split is what P46 is built on, and it is the whole reason P46 separates the *adapter* tier (per-tool,
+disposable, often not redistributable) from the *interchange* tier (FMI/SSP, BSD-2/MIT, the deliverable).
+
+### 🔴 A-VE2. **Tenth named form of the licence defect, and the most deceptive one this KB has recorded: BSD-shaped text with an appended field-of-use clause**
+
+[matlab/agentic-toolkit-installer](https://github.com/matlab/agentic-toolkit-installer) (57★, official
+MathWorks org, HEAD 2026-11-19) carries `LICENSE.md`, 1,761 B, `sha256[0:12]=2eb513144e31`. It opens
+`Copyright 2026 The MathWorks, Inc. / All rights reserved.` and then reproduces the familiar BSD
+redistribution structure — clause 1 source notice, clause 2 binary notice, then the verbatim
+all-caps BSD warranty disclaimer. **Every byte-read grep this KB has built matches it**: the string
+`Redistribution and use in source and binary forms, with or without modification, are permitted provided
+that the following conditions are met` is present and exact.
+
+Then comes clause 3:
+
+> *"3. In all cases, the software is, and all modifications and derivatives of the software shall be,
+> licensed to you solely for use in conjunction with MathWorks products and service offerings."*
+
+That is a **field-of-use restriction**. It fails the Open Source Definition §6 (no discrimination against
+fields of endeavour), so the artefact is **not open source** despite reading as BSD for its first
+1,400 bytes. **GitHub's `NOASSERTION` is CORRECT here** — the first time this pass that the API beat the
+byte-read.
+
+**Why this is worse than cycle 7's `sovity/edc-ce` finding.** That file *named* a licence (Elastic 2.0)
+and a grep for the name would have caught it. This file **names nothing** and imitates a permissive
+licence's structure, so name-matching cannot see it and the canonical-length gate cannot either
+(1,761 B sits plausibly between MIT's ~1,050 B and BSD-3's ~1,500 B). **New fleet-wide rule: COUNT THE
+CLAUSES. BSD-2 has two, BSD-3 has three and the third is the no-endorsement clause. Any numbered clause
+beyond the family's expected count, or a third clause that is not "neither the name … may be used to
+endorse", must be read as prose.** Practically: Globant may *use* this installer against a client's own
+MathWorks seats, but **may not vendor its code into a tool-agnostic deliverable** — which is exactly the
+boundary P46 enforces.
+
+### 🔴 A-VE3. The plane's flagship is **AGPL-or-pay**, and the fee is scaled to the buyer's size
+
+[OpenModelica](https://github.com/OpenModelica/OpenModelica) is the most-starred artefact in this plane
+(1,505★, HEAD on branch **`master`**) and the only complete open Modelica tool chain. GitHub reports
+`NOASSERTION`. **There is no licence file at any of nine canonical paths.** The grant is at
+**`OSMC-License.txt`** — a project-specific filename reachable only by following the licence **badge in
+the README** — 13,296 B, `sha256[0:12]=0839c8f6294b`. It is **OSMC Public License v1.8**, and it has three
+modes:
+
+| Mode | Who | What it permits |
+|---|---|---|
+| **GNU AGPL v3** | anyone, member or not | use + redistribution under AGPL-3.0 |
+| **OSMC-Internal-EPL** | **Level 1** OSMC members | use/redistribution **only within the member's own legal entity**; annual fee **scaled to organisation size including affiliates** |
+| **OSMC-External-EPL** | **Level 2** OSMC members | redistribution **to parties outside** the member's organisation, including bundling with the member's own **proprietary** software |
+
+**For a non-member the only available mode is AGPL-3.0.** So a hosted or delivered product built on
+OpenModelica carries AGPL network-copyleft obligations unless Globant buys **Level 2** membership —
+Level 1 does not help delivery, it is internal-use only.
+
+**This propagates across the whole estate.** [OMSimulator](https://github.com/OpenModelica/OMSimulator)
+(99★) — the FMI/SSP co-simulation environment, the single most useful artefact in the plane — serves the
+**byte-identical** file: same 13,296 B, same `0839c8f6294b`. Verified, not assumed.
+
+**New class, and it is not the Elastic License shape.** Elastic 2.0 (cycle 7) *forbids* a use. OSMC-PL
+**sells** it: the permissive-equivalent grant is **purchasable and tiered by the licensee's own size**.
+This is the first artefact in this KB where the answer to *"can we ship it?"* depends on an
+**organisational subscription** rather than on text in a file. Consequence, stated plainly: **for FMI
+co-simulation, build on FMPy (BSD-2), FMI4cpp (MIT), PythonFMU (MIT) and libcosim (MPL-2.0) — not on
+OMSimulator.** That is an architecture decision, not a preference.
+
+### A-VE4. The gaps, written as gaps
+
+- **No automotive-specific engineering agent exists.** Every row in A-VE1 is tool-specific or
+  domain-neutral; none is vehicle-domain-aware. `mcp server automotive simulation` and
+  `fmi mcp server` return nothing automotive. This is open ground, and it is where P46 differentiates.
+- **No APAC-origin open agent surface on this plane.** The one Modelica MCP server from the region,
+  [ACupOfHim/mworks-mcp-server](https://github.com/ACupOfHim/mworks-mcp-server) (1★, **no licence file**),
+  drives **MWORKS.Sysplorer** — a *commercial* Chinese Modelica tool. So APAC's Modelica tooling is
+  commercial too; the pattern in A-VE1 is not Western-specific.
+- **No LATAM-origin FMI / Modelica / MBSE repository found at all.** Unmeasured supply, declared.
+- **Short-query rule confirmed a 4th time, and it would have published a fabricated gap.**
+  `reinforcement learning simulink fmu control` (5 terms) = **0 repositories**. The same cell as
+  `fmu reinforcement learning` (3 terms) = **7 repositories**, topped by Fraunhofer's `fmugym` at 32★.
+  Likewise `LLM agent simulation engineering CAE` (5 terms) = 1 repo at 0★, while `ansys mcp` = 7 repos
+  topped by 118★. **Re-probe every 0-result cell SHORT before writing it down as absence.**
+
 ## 🆕 What changed on 2026-11-28 (**third pass**) — the **cockpit / IVI platform** plane: the thinnest agent tier in this KB sits under the largest permissive platform in it
 
 **Window:** 2026-11-28 ~16:40Z. Plane: cockpit OS, compositor, service middleware and app platform —

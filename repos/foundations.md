@@ -23,6 +23,71 @@ updated: 2026-11-28
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🆕 Added 2026-11-28 (**fourth pass**) — **Layer R: the virtual-engineering / co-simulation plane**, 20 repos, and the usable substrate is **BSD, while the complete tool chain is AGPL-or-pay**
+
+**Window:** 2026-11-28 ~22:30Z. Virgin by control grep (`FMI` 0, `Modelica` 0, `OpenModelica` 0, `FMPy` 0,
+`Capella` 0, `Simulink` 0, `CAE` 0, `virtual validation` 0). Every licence below was **byte-read** from
+`raw.githubusercontent.com`; every URL re-resolved with `git ls-remote --symref` after writing. Sizes and
+`sha256[0:12]` are given because this plane produced **four** licence-detector findings (N59-N62).
+
+### R1 — The FMI interchange substrate (**this is the layer to build on**)
+
+| Repo | Stars | Licence — byte-read | HEAD | What it is |
+|---|---|---|---|---|
+| [CATIA-Systems/FMPy](https://github.com/CATIA-Systems/FMPy) | 602★ | ✅ **BSD-2-Clause** (7,701 B, `218ffc61af5c`) © **Dassault Systèmes** | 2026-11-02 | Simulate FMUs from Python. The reference Python FMU runtime. Long file because it appends third-party notices — **read the head** |
+| [modelica/Reference-FMUs](https://github.com/modelica/Reference-FMUs) | 244★ | ✅ **BSD-2-Clause** (1,550 B, `a129f1c202ea`) | 2026-11-11 | The FMUs you test your master algorithm *against*. Turns "our co-simulation works" into a pass/fail |
+| [modelica/fmi-standard](https://github.com/modelica/fmi-standard) | 386★ | ⚠️ **DUAL: BSD-2 (code/schema) + CC-BY-SA-4.0 (the spec document)** (21,943 B, `d898b99ae2c0`) — see **N61** | 2026-11-17 | FMI itself. C headers and XML schema are safe to vendor; **the prose is ShareAlike** |
+| [NTNU-IHB/FMI4cpp](https://github.com/NTNU-IHB/FMI4cpp) | 110★ | ✅ **MIT** (1,148 B, `ae862a60dfa3`) © NTNU | 2026-08-24 | FMI 2.0 in modern C++ — the embedded/HIL-side runtime |
+| [NTNU-IHB/PythonFMU](https://github.com/NTNU-IHB/PythonFMU) | 175★ | ✅ **MIT** (1,155 B, `db80b0fcc3e8`) | 2025-12-12 | Package Python code **as** an FMU. The route an agent's own model takes into a vendor tool chain |
+| [JuliaFMI/FMI.jl](https://github.com/JuliaFMI/FMI.jl) | 97★ | ✅ **MIT** (1,107 B, `f137fdb88783`) | 2026-11-27 | FMI in Julia; pairs with SciML for differentiable/surrogate work |
+| [modelica/ssp-standard](https://github.com/modelica/ssp-standard) | 34★ | ⚠️ same dual shape as `fmi-standard` (21,889 B, `fe66e9f3cb96`) | 2026-11-20 | **SSP** — System Structure & Parameterization: how you *describe* a multi-FMU assembly. The deliverable's manifest |
+| [modelica/DCPLib](https://github.com/modelica/DCPLib) | 57★ | ✅ **BSD-3-Clause** (1,570 B, `c55e99e597c3`) © Leibniz Universität Hannover | 2026-11-12 | Distributed Co-Simulation Protocol reference implementation — FMI across a network/real-time boundary |
+| [open-simulation-platform/libcosim](https://github.com/open-simulation-platform/libcosim) | 76★ | ⚠️ **MPL-2.0** (16,779 B, `16fe31eb05ab`) — weak copyleft, **file-level** | 2026-11-28 | C++ co-simulation master. Usable in a product; modified *files* must stay MPL |
+
+### R2 — The automotive-specific model libraries (BSD, and the vocabulary find of the pass)
+
+| Repo | Stars | Licence — byte-read | HEAD | Why it matters |
+|---|---|---|---|---|
+| [modelica/VehicleInterfaces](https://github.com/modelica/VehicleInterfaces) | 55★ | ✅ **BSD-3-Clause** (1,633 B, `9b354322e11f`) © Modelica Association | 2026-11-09 | 🔴 **The automotive artefact this KB had no name for.** Standard interface definitions + architectures for vehicle systems — the thing that makes powertrain/chassis models swappable between suppliers. 55★ and it is the plane's keystone |
+| [modelica/ModelicaStandardLibrary](https://github.com/modelica/ModelicaStandardLibrary) | 635★ | ✅ **BSD-3-Clause** (1,542 B, `4f708e2d4bde`) | 2026-11-26 | Mechanical 1D/3D, electrical, magnetic, thermal, fluid, control. The physics under every vehicle model |
+| [TUMFTM/Open-Car-Dynamics](https://github.com/TUMFTM/Open-Car-Dynamics) | 152★ | ✅ **Apache-2.0** canonical (11,357 B, `58d1e17ffe51`) © TU München | 2026-11-13 | C++ multibody vehicle-dynamics simulation. Permissive, current, and from a credible chair |
+| [vectorgrp/sil-kit](https://github.com/vectorgrp/sil-kit) | 219★ | ✅ **MIT** (1,079 B, `525a4efdec31`) © **Vector Informatik GmbH** | 2026-11-27 | 🔴 **Vendor-maintained MIT.** Connects software-in-the-loop environments — bus-level SIL integration from the dominant automotive tooling vendor. The rarest licence/provenance combination in this KB |
+| [CogniPilot/rumoca](https://github.com/CogniPilot/rumoca) | 175★ | ✅ **Apache-2.0** canonical (11,356 B, `a4ef2d32e824`) | **2026-11-28 21:25Z** | A **rust-native Modelica compiler**, 42 forks, pushed **within the hour** this pass ran. The first credible *permissive* answer to the OSMC-PL problem — a compiler, not yet a tool chain |
+
+### R3 — The MBSE / requirements tier (EPL-2.0 and Apache, and the copyleft boundary that matters)
+
+| Repo | Stars | Licence — byte-read | HEAD | Note |
+|---|---|---|---|---|
+| [eclipse-capella/capella](https://github.com/eclipse-capella/capella) | 355★ | ⚠️ **EPL-2.0** (14,198 B, `0becf16567be`) | 2026-11-27 | Arcadia-method MBSE workbench. Weak copyleft **at file level**: an *add-on* you write must be published; a separate process calling it over `py-capellambse` need not be. **That boundary is the architecture decision** (P48) |
+| [dbinfrago/py-capellambse](https://github.com/dbinfrago/py-capellambse) | 78★ | ✅ **Apache-2.0** at `LICENSES/Apache-2.0.txt` (11,358 B, `cfc7749b96f6`) — API says **NONE**, see N63 | 2026-11-25 | Headless Python read/write of Capella models. **This is the agent's hands on an MBSE model** |
+| [Systems-Modeling/SysML-v2-Pilot-Implementation](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation) | 272★ | ⚠️ **EPL-2.0** (14,198 B, **`0becf16567be`** — byte-identical to Capella's, different org) | 2026-11-28 | SysML v2 textual notation + visualization. The checker an agent must pass its edits through |
+| [Systems-Modeling/SysML-v2-Release](https://github.com/Systems-Modeling/SysML-v2-Release) | 988★ | ⚠️ EPL-2.0 (API) | 2026-10-30 | The SysML v2 release itself — start here for the language |
+| [gaphor/gaphor](https://github.com/gaphor/gaphor) | **2,294★** | ✅ **Apache-2.0** at `LICENSES/Apache-2.0.txt` (10,280 B, `074e6e32c86a`) — API says **NONE**, see N63 | 2026-11-27 | 🔴 **The most-starred artefact in this layer and the only fully permissive modelling tool in it.** UML/SysML desktop modeller. Its grant is invisible to every API-based census |
+| [ebroecker/pyreqif](https://github.com/ebroecker/pyreqif) | 33★ | ✅ **BSD-2-Clause** (1,320 B, `85880a15cbaf`) | 2026-11-16 | ReqIF import/export in Python — the requirements door into the tool chain. ⚠️ **default branch is `py3`**, not main/master (N65) |
+
+### R4 — Adjacent physics bases worth knowing (and one already held)
+
+| Repo | Stars | Licence — byte-read | Note |
+|---|---|---|---|
+| [Hopsan/hopsan](https://github.com/Hopsan/hopsan) | 245★ | ⚠️ **SPLIT: core + support libraries Apache-2.0 / GUI applications GPL-3.0** — **no licence file at 9 canonical paths**, the split is stated only in the README. See **N62** | Multi-domain system simulation, Linköping University. **The core is embeddable; the GUI is not** |
+| [pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM) | 1,746★ | ✅ BSD-3-Clause (1,494 B, `e32e218b9184`) | ⏸ **Already held** by this KB (8 prose hits) — re-verified, not newly claimed. Physics-based battery models; the plant model for a BMS co-simulation |
+
+### ⛔ Rejected from Layer R, with the reason
+
+| Repo | Stars | Why rejected |
+|---|---|---|
+| [OpenModelica/OpenModelica](https://github.com/OpenModelica/OpenModelica) | 1,505★ | **OSMC-PL v1.8** at non-canonical `OSMC-License.txt` (13,296 B, `0839c8f6294b`): non-members get **AGPL-3.0 only**; permissive-equivalent terms require **paid OSMC membership scaled to organisation size** (Level 2 for external redistribution). See **N60** |
+| [OpenModelica/OMSimulator](https://github.com/OpenModelica/OMSimulator) | 99★ | Same licence, **byte-identical** (13,296 B, `0839c8f6294b`). Painful, because it is the plane's best FMI/SSP co-simulation environment |
+| [OpenModelica/OMPython](https://github.com/OpenModelica/OMPython) | 156★ | Same estate, same licence family |
+| [matlab/agentic-toolkit-installer](https://github.com/matlab/agentic-toolkit-installer) | 57★ | ⛔ **Not open source.** BSD-shaped text + **clause 3 field-of-use restriction** to "MathWorks products and service offerings" (1,761 B, `2eb513144e31`). See **N59** |
+| [mathworks/EV-with-MATLAB-and-Simulink](https://github.com/mathworks/EV-with-MATLAB-and-Simulink) | 77★ | ✅ Genuine **BSD-3-Clause** (1,496 B, `d8725e115ef1`) © MathWorks — **but the code cannot run without a proprietary MATLAB/Simulink licence.** A permissive grant over a non-free runtime; see **N64**. Cite as reference, never as a base |
+| [mathworks/Simscape-Battery-Electric-Vehicle-Model](https://github.com/mathworks/Simscape-Battery-Electric-Vehicle-Model) | 163★ | Same runtime problem (`NOASSERTION` at API) |
+| [modelon-community/PyFMI](https://github.com/modelon-community/PyFMI) | 226★ | **LGPL-3.0** — the most-starred alternative to FMPy, and the copyleft one. FMPy (BSD-2) is the better default |
+| [precice/precice](https://github.com/precice/precice) | 1,002★ | **LGPL-3.0**. Excellent multiphysics coupling; wrong licence tier for a delivered product |
+| [lbl-srg/modelica-buildings](https://github.com/lbl-srg/modelica-buildings) | 368★ | **No licence file at 9 canonical paths** (branch `master`, live) — ungranted as reachable from here. Also buildings-domain, out of plane |
+| [traversaro/awesome-fmi](https://github.com/traversaro/awesome-fmi) | 184★ | No licence, HEAD **2024-11-08** (~12 months stale). Useful as a reading list, not an address |
+| [CATIA-Systems/FMIKit-Simulink](https://github.com/CATIA-Systems/FMIKit-Simulink) | 184★ | `NOASSERTION` **and** requires Simulink; HEAD 2024-12-12 |
+
 ## 🆕 Added 2026-11-28 (**third pass**) — **Layer Q: the cockpit / IVI platform plane**, 27 repos, and the open/closed line in it is drawn by **safety certification**, not by mandate
 
 **Window:** 2026-11-28 ~16:40Z. Plane chosen by control grep against all nine live files: `Automotive Grade

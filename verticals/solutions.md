@@ -15,6 +15,59 @@ updated: 2026-11-28
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🆕 2026-11-28 (**fourth pass**) — the **model-and-simulation platform** category, and it is the first category in this file whose best base is **for sale rather than forbidden**
+
+**Window:** 2026-11-28 ~22:30Z. Virgin by control grep (`Modelica` 0, `OpenModelica` 0, `Capella` 0,
+`FMI` 0, `CAE` 0). The question this file always asks — *what is the Odoo of this category, the running
+system we customise and put an AI layer on?* — has an unusually sharp answer here: **the complete tool
+chain exists, is 1,505★, and a non-member may only have it under AGPL-3.0.**
+
+### The customisable bases, ranked by what you can actually deliver
+
+| Platform | Stars | Licence (byte-read) | Deliverable? | What you get |
+|---|---|---|---|---|
+| [gaphor/gaphor](https://github.com/gaphor/gaphor) | **2,294★** | ✅ **Apache-2.0** at `LICENSES/Apache-2.0.txt` (10,280 B, `074e6e32c86a`) | ✅ **Yes — the one unambiguous answer** | A complete UML/SysML desktop modelling application, permissively licensed. Fork it, brand it, embed it. Its grant is **invisible to every API-based census** (N63), which is likely why nobody has |
+| [eclipse-capella/capella](https://github.com/eclipse-capella/capella) | 355★ | ⚠️ **EPL-2.0** (14,198 B, `0becf16567be`) | ⚠️ **Qualified** | Arcadia-method MBSE workbench with a real add-on SDK (`capella-studio`), requirements viewpoint (ReqIF) and a cybersecurity viewpoint. **EPL-2.0 is file-level weak copyleft: add-ons you write must be published; a separate agent process driving it over `py-capellambse` need not be.** That line is the engagement's architecture (P48) |
+| [Systems-Modeling/SysML-v2-Pilot-Implementation](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation) | 272★ | ⚠️ EPL-2.0 (same digest) | ⚠️ Qualified | The SysML v2 reference notation, visualization **and checker**. Not a product — but the checker is what makes an agent's model edits verifiable rather than plausible |
+| [Hopsan/hopsan](https://github.com/Hopsan/hopsan) | 245★ | ⚠️ **SPLIT: core Apache-2.0 / GUI GPL-3.0** (README only, no licence file at 9 paths) | ⚠️ **Core only** | Multi-domain system simulation from Linköping. **Embed the core in a product; do not ship the GUI** (N62) |
+| [open-simulation-platform/libcosim](https://github.com/open-simulation-platform/libcosim) | 76★ | ⚠️ MPL-2.0 (16,779 B, `16fe31eb05ab`) | ✅ Yes, with care | The co-simulation **orchestrator** to use in place of OMSimulator. File-level reciprocity: modified MPL files stay MPL, your own files do not |
+| [OpenModelica](https://github.com/OpenModelica/OpenModelica) | 1,505★ | ⛔ **OSMC-PL v1.8** (13,296 B, `0839c8f6294b`) | ⛔ **Not without buying Level 2 membership** | The only complete open Modelica compiler + IDE + co-simulation chain. Non-members get **AGPL-3.0 only**; internal-use terms need Level 1 (fee scaled to organisation size), external redistribution needs **Level 2**. See N60 |
+
+### 🔴 The honest negative that defines this category
+
+**There is no permissive, complete, open Modelica tool chain.** The category's natural "Odoo" is
+OpenModelica, and its licence makes it a procurement decision rather than a technical one. The nearest
+permissive alternatives are **partial by construction**:
+[CogniPilot/rumoca](https://github.com/CogniPilot/rumoca) (175★, Apache-2.0, pushed **2026-11-28 21:25Z**)
+is a rust-native Modelica **compiler** — no IDE, no co-simulation environment, no standard-library
+coverage guarantee — and `libcosim` is an orchestrator with no modelling front end. **So the realistic
+platform answer for a client engagement is not "adopt an open Modelica stack". It is: keep the client's
+existing commercial modelling tool, and own the FMI/SSP interchange layer around it** (P46). That is the
+same conclusion the agent census reached independently (N68), from the other direction.
+
+### Where the AI layer goes on top of these bases
+
+- **On `gaphor` / `capella`**: model-authoring and review assistance via
+  [dbinfrago/py-capellambse](https://github.com/dbinfrago/py-capellambse) (Apache-2.0) for headless
+  read/write, gated by a SysML v2 checker in the loop — the pattern
+  [masaki-kato-119/verifying_SysML_v2_agentic_rag](https://github.com/masaki-kato-119/verifying_SysML_v2_agentic_rag)
+  (MIT) publishes, and skills from
+  [jgsystemsconsulting/jgs-se-knowledge-packs](https://github.com/jgsystemsconsulting/jgs-se-knowledge-packs)
+  (MIT, 83 skills).
+- **On the simulation side**: the AI layer does **not** belong inside the solver. It belongs at
+  scenario/parameter selection and at result triage, with the plant model exported as an FMU and driven by
+  [CATIA-Systems/FMPy](https://github.com/CATIA-Systems/FMPy) (BSD-2) — so the model stays portable and
+  the agent stays replaceable.
+
+### 🔴 Not measurable from here, and therefore not scored
+
+Commercial incumbents own most of this category's installed base — **MATLAB/Simulink, Dymola, Simcenter
+Amesim, dSPACE, Ansys, CarMaker, MWORKS.Sysplorer**. None is open source and none is assessable with a
+GitHub-only instrument, so this file **does not** rank them; it only records that the agent adapters
+pointing *at* them are MIT and numerous (A-VE1), while adapters pointing at the open standards are not.
+A category census built only from GitHub systematically understates this plane — the same shape as the
+Crossref/GitLab finding (N57) and the AGL/Apertis gap.
+
 ## 🆕 2026-11-28 (**third pass**) — the **cockpit platform** category, and it is the first base in this file that a vendor is actively enlarging
 
 **Window:** 2026-11-28 ~16:40Z. Virgin by control grep (`AGL` 0, `AAOS` 0, `android automotive` 0,

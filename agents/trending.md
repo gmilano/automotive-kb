@@ -8,6 +8,63 @@ updated: 2026-11-28
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-28 (fourth pass) — virtual engineering: the agent tier is **large and MIT**, and it is bolted to MATLAB, Ansys and CATIA rather than to FMI
+
+**Window:** 2026-11-28 ~22:30Z. **Section 16 of 16** in this append-only log; all fifteen earlier dated
+sections are preserved below, unmodified.
+
+### New entries — agent surfaces on **proprietary** engineering tools (where the stars are)
+
+| Repo | Stars | Licence (byte-read) | HEAD | Note |
+|---|---|---|---|---|
+| [Cai-aa/CAD-Agent-Hub](https://github.com/Cai-aa/CAD-Agent-Hub) | 203★ | ✅ MIT (1,063 B, `f53e71e8302c`) | 2026-11-28 | MCP servers + automation bridges for **CATIA, SolidWorks, Siemens NX, Autodesk Fusion** — the four CAD systems automotive actually runs |
+| [hongwenwang36-eng/ANSYS-Workbench-mcp](https://github.com/hongwenwang36-eng/ANSYS-Workbench-mcp) | 118★ | ✅ MIT (1,074 B, `51ca2b6f7baa`) | 2026-11-25 | Workbench journal + file-queue IPC + MAPDL batch |
+| [cavoiie/fluent-cfd-skill](https://github.com/cavoiie/fluent-cfd-skill) | 92★ | ✅ MIT (1,065 B, `d46bfea4d6a2`) | 2026-09-30 | Agent skill for Ansys Fluent / PyFluent CFD workflows |
+| [knewnothing-git/ansys-mcp-server](https://github.com/knewnothing-git/ansys-mcp-server) | 71★ | ✅ MIT (1,085 B, `59ed3fdd1fea`) | ⏸ **2025-09-14** (~14 mo) | Broad Ansys product interface; dormant |
+| [matlab/agentic-toolkit-installer](https://github.com/matlab/agentic-toolkit-installer) | 57★ | ⛔ **NOT open source** (1,761 B, `2eb513144e31`) | 2026-11-19 | **MathWorks' own** MATLAB MCP Server + Agentic Toolkit installer. BSD-shaped text, **clause 3 restricts use to MathWorks products** (N59). Usable against client seats; **not vendorable** |
+
+### New entries — agent surfaces on the **open** FMI / Modelica standards (the whole measured set)
+
+| Repo | Stars | Licence (byte-read) | HEAD | Note |
+|---|---|---|---|---|
+| [Fraunhofer-IIS/fmugym](https://github.com/Fraunhofer-IIS/fmugym) | 32★ | ✅ MIT (1,126 B, `8e542320c8dd`) | ⏸ 2025-09-03 | Connects RL libraries to FMUs for control tasks. **Fraunhofer-maintained and already 15 months idle** |
+| [odeplus/MCP](https://github.com/odeplus/MCP) | 22★ | ✅ MIT (1,080 B, `536c6785f72d`) | 2026-11-25 | Public MCP server that runs Modelica simulations — the most-starred open-standard agent surface in the plane |
+| [superWorldSavior/mcp-modelica](https://github.com/superWorldSavior/mcp-modelica) | 2★ | ✅ MIT (1,065 B, `431d4e7fdea0`) © Casys AI | 2026-10-05 | "Safe, reproducible OpenModelica MCP tools" — ⚠️ **its target is AGPL-or-member** (N60) |
+| [afeefkt/agentic-sysmodel](https://github.com/afeefkt/agentic-sysmodel) | 1★ | MIT (API) | 2026-09-27 | Multi-agent workflow: engineering requirements → verified OpenModelica model |
+| [lasttoss/fmi-lab](https://github.com/lasttoss/fmi-lab) | 0★ | MIT (API) | 2026-11-27 | Run any FMU through one unchanged driver, expose over HTTP — the shape P46's interchange tier needs |
+| [LasseTy/fmi-mcp](https://github.com/LasseTy/fmi-mcp) | 0★ | MIT (API) | 2026-04-13 | Author's own description: "vibe coded FMI mcp server". Recorded for completeness, not recommended |
+
+### New entries — MBSE / systems-engineering agents
+
+| Repo | Stars | Licence (byte-read) | HEAD | Note |
+|---|---|---|---|---|
+| [jgsystemsconsulting/jgs-se-knowledge-packs](https://github.com/jgsystemsconsulting/jgs-se-knowledge-packs) | 104★ | ✅ **MIT** (1,462 B, `d493efda03a3`) — API said `NOASSERTION`, **wrong** | 2026-11-24 | 74 systems-engineering knowledge packs + 8 signposts + an `/se` orchestrator, 83 skills. The most-starred *open* agent artefact adjacent to this plane |
+| [eust-w/agentic-embedded-lab](https://github.com/eust-w/agentic-embedded-lab) | 35★ | ✅ Apache-2.0 canonical (11,363 B, `59075a188324`) | 2026-09-04 | Agent-native embedded lab: pluggable simulation + **evidence-driven validation** — the same "evidence not simulation" framing Bosch used at ASAM 2026 |
+| [LZF1111/nullflux](https://github.com/LZF1111/nullflux) | 40★ | ✅ Apache-2.0 (11,358 B, **`cfc7749b96f6`** — see N65) | 2026-11-11 | Multiphase CFD agent workbench (OpenFOAM · MFIX · LBM · DEM) |
+| [masaki-kato-119/verifying_SysML_v2_agentic_rag](https://github.com/masaki-kato-119/verifying_SysML_v2_agentic_rag) | 0★ | ✅ MIT (1,063 B, `26ed67002c0b`) | 2026-11-16 | Hybrid RAG + Graph RAG + **a SysML v2 Checker exposed as an MCP server**. 0★, and it publishes the exact gating pattern P48 needs |
+| [cosmindxu/mbse-workflow](https://github.com/cosmindxu/mbse-workflow) | 0★ | MIT (API) | 2026-11-28 | LLM-agent workflow authoring layered SysML-like models, **gating every step** on a checker |
+
+### Zero-result legs, recorded because silence looks exactly like coverage
+
+- `reinforcement learning simulink fmu control` (5 terms) → **0 repositories**. The same cell as
+  `fmu reinforcement learning` (3 terms) → **7**. **The long query manufactured the gap** (4th confirmation
+  of the short-query rule).
+- `LLM agent simulation engineering CAE` (5 terms) → 1 repo at 0★; `ansys mcp` (2 terms) → 7 repos topped
+  by 118★.
+- `fmi mcp server` → nothing automotive; the hits are Finnish Meteorological Institute weather servers.
+  **`FMI` is an acronym collision and any future pass must disambiguate it.**
+- No **automotive-specific** engineering agent found on any leg. No **APAC-origin** open agent surface
+  (the one regional Modelica MCP server drives the *commercial* MWORKS.Sysplorer and carries **no
+  licence**). No **LATAM-origin** FMI/Modelica/MBSE repository at all.
+
+### The trend this records
+
+The agent layer in this plane did not fail to appear — **it appeared on the other side of the licence
+line.** Seven proprietary-tool adapters between 57★ and 3,613★, one of them shipped by MathWorks itself,
+against a median of ≈1.5★ on the open standards. That is the second independent sighting of a
+platform/agent asymmetry in this KB and the first with a visible mechanism: **agent surfaces grow where
+billable engineering hours already are** (N68).
+
 ## 2026-11-28 (third pass) — the cockpit/IVI platform agent tier: three repos, 3★ on target, under a 3,379★ platform
 
 **Window:** 2026-11-28 ~16:40Z. **Section 15 of 15** in this append-only log; all fourteen earlier dated

@@ -8,6 +8,72 @@ updated: 2026-11-28
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-28 (fourth pass) — virtual engineering: FMI/Modelica, Capella, SysML v2, a rust Modelica compiler pushed within the hour, and a 1,505★ flagship that is AGPL-or-pay
+
+**Window:** 2026-11-28 ~22:30Z. **Section 16 of 16** in this append-only log; all fifteen earlier dated
+sections are preserved below, unmodified.
+
+### Why this plane: a measured blind spot, not a hunch
+
+Control grep over all eight live files **before** any search: `FMI` 0, `Modelica` 0, `OpenModelica` 0,
+`FMPy` 0, `Capella` 0, `Simulink` 0, `CAE` 0, `virtual validation` 0, `scenario-based` 0 — while `AUTOSAR`
+(59) and `SysML` (15) were held. The software-architecture half of model-based development was covered;
+the **physics-model and co-simulation half was empty.** AV scenario simulation was checked and **is
+already held** (`CARLA` 42, `OpenDRIVE` 36, `esmini` 7, `SUMO` 6 — real matches, inspected not counted).
+
+### 20 new addresses this pass, every licence byte-read, every URL re-resolved after writing
+
+**Movers — pushed within days of this pass**
+
+| Repo | Stars | Licence | HEAD | Why it moved |
+|---|---|---|---|---|
+| [CogniPilot/rumoca](https://github.com/CogniPilot/rumoca) | 175★ / 42f | ✅ Apache-2.0 (11,356 B, `a4ef2d32e824`) | **2026-11-28 21:25Z** | A **rust-native Modelica compiler**, pushed *within the hour* this pass ran. The first credible permissive answer to OSMC-PL — a compiler, not yet a tool chain |
+| [open-simulation-platform/libcosim](https://github.com/open-simulation-platform/libcosim) | 76★ | ⚠️ MPL-2.0 (16,779 B, `16fe31eb05ab`) | 2026-11-28 | C++ co-simulation master; the permissive-enough orchestrator to use instead of OMSimulator |
+| [Systems-Modeling/SysML-v2-Pilot-Implementation](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation) | 272★ | ⚠️ EPL-2.0 (14,198 B, `0becf16567be`) | 2026-11-28 | SysML v2 notation + checker, actively moving |
+| [vectorgrp/sil-kit](https://github.com/vectorgrp/sil-kit) | 219★ | ✅ MIT (1,079 B, `525a4efdec31`) | 2026-11-27 | **Vector Informatik** maintaining MIT-licensed SIL integration — vendor-maintained *and* permissive |
+| [gaphor/gaphor](https://github.com/gaphor/gaphor) | **2,294★** | ✅ Apache-2.0 via `LICENSES/` (10,280 B, `074e6e32c86a`) | 2026-11-27 | Most-starred artefact in the MBSE layer; **reports `NONE` at the API** (N63) |
+| [modelica/ModelicaStandardLibrary](https://github.com/modelica/ModelicaStandardLibrary) | 635★ | ✅ BSD-3 (1,542 B, `4f708e2d4bde`) | 2026-11-26 | The physics under every vehicle model |
+| [dbinfrago/py-capellambse](https://github.com/dbinfrago/py-capellambse) | 78★ | ✅ Apache-2.0 via `LICENSES/` (11,358 B, `cfc7749b96f6`) | 2026-11-25 | Headless Capella — an agent's hands on an MBSE model |
+
+**The rest of the shelf** (full detail, licence bytes and rejections in `repos/foundations.md` Layer R):
+[CATIA-Systems/FMPy](https://github.com/CATIA-Systems/FMPy) 602★ BSD-2 ·
+[modelica/fmi-standard](https://github.com/modelica/fmi-standard) 386★ **dual BSD-2 + CC-BY-SA** ·
+[eclipse-capella/capella](https://github.com/eclipse-capella/capella) 355★ EPL-2.0 ·
+[modelica/Reference-FMUs](https://github.com/modelica/Reference-FMUs) 244★ BSD-2 ·
+[Hopsan/hopsan](https://github.com/Hopsan/hopsan) 245★ **split core-Apache/GUI-GPL** ·
+[NTNU-IHB/PythonFMU](https://github.com/NTNU-IHB/PythonFMU) 175★ MIT ·
+[TUMFTM/Open-Car-Dynamics](https://github.com/TUMFTM/Open-Car-Dynamics) 152★ Apache-2.0 ·
+[NTNU-IHB/FMI4cpp](https://github.com/NTNU-IHB/FMI4cpp) 110★ MIT ·
+[JuliaFMI/FMI.jl](https://github.com/JuliaFMI/FMI.jl) 97★ MIT ·
+[modelica/DCPLib](https://github.com/modelica/DCPLib) 57★ BSD-3 ·
+[modelica/VehicleInterfaces](https://github.com/modelica/VehicleInterfaces) 55★ BSD-3 ·
+[modelica/ssp-standard](https://github.com/modelica/ssp-standard) 34★ dual ·
+[ebroecker/pyreqif](https://github.com/ebroecker/pyreqif) 33★ BSD-2 (branch **`py3`**).
+
+### 🔴 Four licence-detector facts from this pass
+
+1. **BSD-shaped text + an appended field-of-use clause** — `matlab/agentic-toolkit-installer`, 1,761 B.
+   Matches every permissive grep this KB owns; clause 3 restricts use to MathWorks products. **Not open
+   source**, and `NOASSERTION` was right (N59).
+2. **AGPL-or-paid-membership, at a filename nobody probes** — `OpenModelica` + `OMSimulator` serve the
+   byte-identical `OSMC-License.txt` (13,296 B, `0839c8f6294b`). No file at nine canonical paths; found
+   via the README's licence **badge** (N60).
+3. **`LICENSES/` (REUSE) is invisible to root-path probes** — and it was hiding `gaphor` at **2,294★**
+   and `py-capellambse`. The nine-path ladder now includes `LICENSES/<SPDX-ID>.txt` (N63).
+4. **A recurring digest clears a grant positively** — `cfc7749b96f6` (Apache-2.0, 11,358 B) now seen on
+   three repos across three industries; `0becf16567be` (EPL-2.0, 14,198 B) on two unrelated orgs. First
+   *positive* detector rule in this KB (N65).
+
+### Addresses that did **not** earn a row
+
+`modelon-community/PyFMI` 226★ (LGPL-3.0) · `precice/precice` 1,002★ (LGPL-3.0) ·
+`lbl-srg/modelica-buildings` 368★ (**no licence at 9 paths**, and out of plane) ·
+`traversaro/awesome-fmi` 184★ (no licence, HEAD 2024-11-08) ·
+`CATIA-Systems/FMIKit-Simulink` 184★ (`NOASSERTION` + needs Simulink, HEAD 2024-12-12) ·
+`mathworks/*` (genuine BSD-3 — **over a proprietary runtime**, N64) ·
+`andresmendes/Vehicle-Dynamics-Lateral` 116★ (BSD-3 but HEAD 2023-02-01) ·
+`TUMFTM/sim_vehicle_dynamics` 155★ (LGPL-3.0, HEAD 2022-06-22).
+
 ## 2026-11-28 (third pass) — the cockpit/IVI platform: zenoh, Flutter embedders, Google's AAOS SDV, and a copyleft wall exactly where the stars are
 
 **Window:** 2026-11-28 ~16:40Z. **Section 15 of 15** in this append-only log; all fourteen earlier dated

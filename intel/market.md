@@ -860,6 +860,37 @@ Confirm against the primary text before contracting.
 (**MIT-0**, 945 B, 94★) is the only hyperscaler reference architecture in this plane — and MIT-0 carries
 no attribution duty, which makes it unusually clean to lift into a client deliverable.
 
+### 🔧 Virtual engineering — North America (added 2026-11-28, fourth pass)
+
+**The adoption shape is downstream, and that is exactly where this plane lands.** Capgemini's 2026 survey
+of 800 executives reports **53% of US OEMs implementing AI initiatives but only 18% with a comprehensive
+cross-functional AI strategy**, with adoption concentrated in **component testing (26%), development (24%)
+and integration testing (23%)** — the activities "where results are easier to validate". Capgemini's own
+framing of the finding is the sales hook: **AI adoption is outpacing governance and engineering
+accountability** (October 2026).
+
+**Named programmes, this year:**
+- **GM** (Automotive Testing Expo North America 2026) described using parametric modelling, topology
+  optimisation, generative design, multidisciplinary optimisation, and both predictive and generative AI
+  in its engineering workflow.
+- **Nissan** is targeting a development-cycle cut from **55 months to 30** using AI, simulation and
+  digital engineering tools. A product-cycle number, not a spend number — the most quotable figure in this
+  plane.
+- **Waymo** published a **generative world model** for large-scale realistic driving simulation
+  (February 2026).
+
+**Regulatory posture.** NA remains lighter-touch than EMEA on AI specifically; the dated obligations are
+safety rules, not AI rules — NHTSA's AEB rulemaking is cited as requiring the technology as standard by
+**2029** (market-report citation, verify against the Federal Register before quoting in an SOW), alongside
+FMVSS and the Standing General Order. **So the NA engagement is governance-and-evidence shaped, not
+compliance-deadline shaped** — and this KB's standing NA rule applies: **never sell the deadline, sell the
+cost of a duty the client already carries.**
+
+**Opportunity, specifically.** The 53%-vs-18% gap *is* the deliverable: P48's requirement→model
+traceability and P47's evidence bundle are what turn scattered downstream AI use into something an
+engineering VP can defend. And because NA adoption already sits in *testing and integration*, P46's
+interchange layer is being bought to solve a problem the client has already admitted to.
+
 ### EMEA
 
 #### 🆕 2026-11-28 (second pass) — software update: **the CRA splits the OEM from its own suppliers, and that boundary is the billable artefact**
@@ -1374,6 +1405,44 @@ wire-analysis and lab tooling is copyleft or worse (`dsV2Gshark` MIT-**and**-GPL
 `ChargePoint/wireshark-v2g` → LGPL-3.0 by reference, `pyPLC`/`ccs32clara` GPL-3.0, `open-ocpp` LGPL-2.1).
 **Product work quotes as build-on-open-source; lab work needs the copyleft boundary drawn in the SOW.**
 
+### 🔧 Virtual engineering — EMEA (added 2026-11-28, fourth pass)
+
+**EMEA already speaks this plane's language, and that shortens the sale.** At the **ASAM International
+Conference 2026** ("From SDVs to AI-defined vehicles"), speakers agreed AI can accelerate engineering
+workflows, test generation and validation while standards remain critical for interoperability and trust —
+and **Bosch Engineering stated that simulation is no longer enough and that evidence is required.** That is
+P47's thesis, asserted by a tier-1 at the standards body's own conference. One speaker also argued for
+**partial relief from GDPR and the EU AI Act** on the grounds that regulation adds complexity to AI and
+automated-driving development: an industry *position*, not law, and worth knowing a client may hold it.
+
+**Dated and carried forward unchanged (still the scoping basis):** EU AI Act **Annex I embedded products —
+where motor vehicles sit — applies 2 August 2028**, with type-approval law carrying the AI requirements;
+**Article 50 transparency applied 2 August 2026 and was NOT deferred**. Roles stable: OEM = provider,
+Tier-1 = provider of its AI subsystem, fleet operator = deployer.
+
+**New EMEA pressure on the validation side this pass:**
+- **AutoSens Europe 2026**: **Euro NCAP 2026 protocols** require carmakers to go beyond conventional
+  sensing approaches, and the **EU Cyber Resilience Act** adds oversight beyond automotive-specific rules —
+  a second regime over the same artefacts (see P42's scoping method).
+- **dSPACE** is shipping **GenAI-powered virtual ECUs** for faster validation.
+- **Samsung** paired its image sensors with a **Synopsys/Ansys virtual-validation partnership**, claiming
+  digital-twin sensor models shorten development by **up to 12 months** — *vendor claim, labelled*.
+
+**🔴 The consortium gate is an EMEA-specific cost line nobody budgets.** Both gates over this plane are
+European: **OSMC** (Linköping — OpenModelica is AGPL for non-members; permissive-equivalent terms need
+paid membership scaled to organisation size, Level 2 for external redistribution, N60) and **ASAM**
+(membership class set by company size, fees reducible by activity credits reported at 2,500 € per
+qualifying activity). ASAM's gate is **per-standard**: OpenSCENARIO **XML 1.3.1** allows unrestricted
+distribution, OpenSCENARIO **DSL** v2.1.0 is member-free with the **non-member price not established from
+here**, and the ASAM Open Source Platform tooling is free to all (N67). **Quote membership diligence as a
+line item in any EMEA virtual-engineering SOW.**
+
+**Opportunity, specifically.** EMEA is the one region where P47 can be sold in the client's own vocabulary
+("evidence, not simulation") against a dated duty (2028) that is far enough out to build capability and
+close enough to fund it. The supply side is also EMEA-origin and permissive — Modelica Association
+(BSD-2/BSD-3), Vector's MIT `sil-kit`, TU München's Apache-2.0 `Open-Car-Dynamics`, Fraunhofer's MIT
+`fmugym` — so a European client's legal team is reviewing European licences.
+
 ### APAC
 
 #### 🆕 2026-11-28 (second pass) — software update: **APAC has the live duty, the enforcement machinery AND the volume. It is the best-configured region in this plane.**
@@ -1869,6 +1938,43 @@ for how to structure it.
   side; the charging side is blank and should be a named leg of the next APAC pass (METI / CHAdeMO).
 - **Zero APAC-origin repositories** appeared in this plane's supply across all short queries — the
   permissive charging supply measured here is European and North American.
+
+### 🔧 Virtual engineering — APAC (added 2026-11-28, fourth pass)
+
+**🔴 APAC now carries the hardest dated product mandate in this KB, and it lands before EMEA's.**
+**China's GB 44721-2026**, a **mandatory** safety standard for **L3/L4 automated driving**, was approved
+**30 July 2026** and takes effect **1 July 2027**, with a reported one-year transition; **non-conforming
+products may not be produced or sold.** Compare EMEA's AI Act Annex I date of 2 August 2028. *Secondary
+sources — verify against MIIT/SAMR before putting the date in an SOW* — but the direction is unambiguous:
+**an APAC engagement scopes against a product prohibition in 2027, where EMEA scopes against 2028.** A
+mandatory standard with a production-and-sale prohibition is precisely what forces type-approval-grade
+**virtual** validation evidence (P47), because physical fleets cannot cover an L3/L4 ODD in the time
+available.
+
+**The rest of the regional picture:**
+- **South Korea** — the **AI Basic Act entered force 22 January 2026** (cycle 7 held this as "January
+  2026"; now dated), with high-impact-AI obligations. A **PIPA special provision for AI development**
+  passed the National Assembly **20 August 2026** but is **not yet in force**.
+- **China, non-binding** — a **TC260** draft practice guide on consent for training models on **in-car
+  voice data** was out for comment to **3 September 2026**. Non-binding, but it is the first cabin-data
+  consent instrument and it points at the cockpit plane.
+- **Japan** — **sources conflict and the conflict is recorded, not resolved**: one describes a consistent
+  preference for guidance over binding law, another lists Japan's **AI Promotion Act** among instruments in
+  force. L4 deployments are tightly bounded by operating design domain.
+- **Share** — China is quoted at ~**48.3%** of regional automotive-AI share (market research, directional
+  only; this KB refuses single-number sizing).
+
+**The constraint the sources name, and it is an argument for P46.** A driving stack proven in one city,
+one sensor configuration or one OEM platform **does not automatically commercialise** across another
+jurisdiction or vehicle architecture. That is the business case for an **interchange** layer rather than a
+tool-locked one: the FMU/SSP assembly is what survives a platform change.
+
+**🔴 Measured absence, stated as such.** **No APAC-origin open agent surface on this plane was found.** The
+one regional Modelica MCP server, [ACupOfHim/mworks-mcp-server](https://github.com/ACupOfHim/mworks-mcp-server)
+(1★, **no licence file**), drives **MWORKS.Sysplorer** — a *commercial* Chinese Modelica tool. So the
+proprietary-tool asymmetry of N68 is **not** a Western artefact: APAC's Modelica tooling is commercial too,
+and its agent adapters are unlicensed. An APAC engagement therefore has **no regional open base to adopt**
+and must bring the BSD/MIT FMI substrate with it.
 
 ### LATAM
 
@@ -2469,6 +2575,48 @@ carry no licence at all). **So the correct statement is narrow: no LATAM-origin 
 charging-protocol queries run this pass, which were in English.** A Spanish/Portuguese leg
 (`cargador`, `electromovilidad`, `recarga`) has **not** been run on this plane and is a named follow-up.
 
+### 🔧 Virtual engineering — LATAM (added 2026-11-28, fourth pass)
+
+**🔴 The honest gap first, because silence looks exactly like coverage.** This pass ran the mandated LATAM
+leg and found **no 2026 reporting on AI adoption in LATAM automotive manufacturing, and no named AI
+automotive vendor or OEM AI programme in Brazil or Mexico.** Several results were off-topic motorsport
+(Formula One, D1 Grand Prix, Stock Car Pro Series) — recorded so the next pass does not re-run the same
+query expecting different output. **No LATAM-origin FMI, Modelica or MBSE repository exists on any leg
+run this pass.** That is unmeasured regional supply, declared, not absence of opportunity.
+
+**AI-law status, with the uncertainty kept visible:**
+- **Brazil** — **PL 2338/2023** passed the Senate in December 2024 and sat in Chamber of Deputies committee
+  review through mid-2026. One source reports it **did not reach a floor vote before the 4 October 2026
+  election and slides to 2027**, leaving the **ANPD** to govern AI through the **LGPD** and guidance alone.
+  **Uncorroborated by the other sources — flagged, not adopted.**
+- **Mexico** — **no comprehensive horizontal AI law.** AI-related amendments to the Federal Copyright Law,
+  the Federal Labour Law and the Federal Film/Audiovisual Law were proposed in early 2026 and are
+  **pending publication in the DOF**. Mexico's framework is described as strategic-framework-plus-sector-
+  regulators rather than a single statute.
+
+**🔴 And this is the finding that makes the plane sellable in LATAM: the region's dated obligations are
+*conformity* obligations, not AI obligations.** They are not AI-specific, and they consume exactly the
+artefact P47 produces:
+- **Brazil — INMETRO** administers **mandatory vehicle safety certification**, tyre labelling and
+  automotive **parts conformity assessment**.
+- **Mexico — SEMARNAT** sets vehicle emissions standards via **NOM**, and the **Secretaría de Economía**
+  administers automotive trade policy including **USMCA rules of origin** (which P8 already targets).
+- **Incentive programmes on uncoordinated timelines**: Brazil's **Mover**; Mexico adjusting EV tax and
+  import duties.
+
+**Carried from cycle 7, still the strongest LATAM product driver in this KB, and now with a plane to serve
+it:** **Stellantis and Toyota committed that new Brazilian-assembled cars ship with at least AEB by 2027**,
+and **Latin NCAP 5-star protocols are pulling ADAS into volume segments for the first time.** An OEM
+commitment plus a rating protocol beats a statute because it carries a **product date**, not a consultation
+period. **AEB cannot be signed off without validation evidence** — so this plane reaches LATAM through
+**INMETRO conformity assessment and Latin NCAP**, never through AI law.
+
+**Opportunity, specifically.** Two engagements that do not depend on any LATAM AI statute: (1) P47's
+evidence line pointed at **Latin NCAP + INMETRO** for the 2027 AEB commitment, run from a Brazilian or
+Mexican engineering centre; (2) P46's interchange layer for a **Bajío / ABC-region supplier** whose models
+must cross into a North American or European OEM's tool chain — the same FMU/SSP plumbing sold once and
+reused against the USMCA work in P8.
+
 ### Global
 
 #### 🆕 2026-11-28 (second pass) — software update: **one evidence pipeline satisfies every region, because the three regimes ask for the same facts in different tenses**
@@ -2892,6 +3040,50 @@ first architecture conversation, not the third.
 - **Wire analysis / lab tooling: copyleft or unresolved**, including the two new trap classes in
   **N27**. Keep outside the deliverable boundary.
 - **The specification layer itself: no grant.** `ocpi/ocpi` has no licence file (**N25**).
+
+### 🔧 Virtual engineering — Global (added 2026-11-28, fourth pass)
+
+**One BSD/MIT substrate serves every region, so the platform decision is region-independent and the
+regional variation is in *which evidence register consumes the output*.** The FMI/SSP interchange layer
+(FMPy BSD-2, FMI4cpp MIT, PythonFMU MIT, Reference-FMUs BSD-2, DCPLib BSD-3, libcosim MPL-2.0) is the same
+everywhere; what differs is the register: **China GB 44721-2026 (1 Jul 2027)**, **EU AI Act Annex I via
+type-approval (2 Aug 2028)**, **NHTSA FMVSS + AEB (2029)**, **INMETRO + Latin NCAP (2027 AEB
+commitment)**. That is the same conclusion the data-space plane reached in cycle 7 — one platform
+decision, regional variation in duties, not in technology — now confirmed on a second plane.
+
+**🔴 The structural fact a client will not volunteer: the engineering agent layer has already formed, on
+the proprietary side.** Proprietary-tool adapters run 3,613★ / 747★ / 404★ / 203★ / 118★ / 92★ / 71★, and
+**MathWorks publishes its own MCP server and Agentic Toolkit** from the official `matlab` org. Adapters on
+the open FMI/Modelica standards: 22★ / 32★ / 2★ / 1★ / 0★ / 0★, **median ≈1.5★**, under a platform of
+1,505★ / 635★ / 602★ / 386★ (N68). **So "build the agent on open standards" is not where the market is —
+"wire agents into the seats the client already pays for, and own the portable interchange layer" is.**
+
+**The access gate in this plane is often a consortium membership rather than a licence**, and it must be
+resolved **per artefact**: **OSMC** (OpenModelica — AGPL-3.0 for non-members; Level 1 internal-use and
+Level 2 external-redistribution terms are **paid and scaled to organisation size**) and **ASAM** (class by
+company size; **OpenSCENARIO XML 1.3.1 explicitly allows unrestricted distribution**, DSL v2.1.0 is
+member-free with the non-member price **not established**, and the ASAM Open Source Platform tooling is
+free to all). Licence diligence must be extended by **membership diligence** (N60, N67).
+
+**Adoption figures, carried and new — quote adoption, never size.** Perforce: **71% implementing AI in
+vehicles**. Capgemini: **35% using agentic AI in engineering / 33% piloting**, and **53% of US OEMs
+implementing with 18% holding a cross-functional strategy**, adoption concentrated in component testing
+(26%) / development (24%) / integration testing (23%). One blog reports **91% of global OEMs have moved
+generative AI beyond proof-of-concept** — *unverified against any primary source, labelled*.
+
+**Market sizing spread is unchanged and still ~10x, so this KB continues to refuse a single number.**
+Quotes seen for 2026 alone this pass: **US$6.52B** and **US$9.13B**, both at roughly **22% CAGR**; prior
+passes hold 5.80 / 27.33B for the same year and GrandView $4.29B-2024→$14.92B-2030 against Precedence
+$58.99B-2035.
+
+**Two counter-signals recorded on purpose, because a client will raise them:**
+- **Ransomware attacks on automotive and mobility systems more than doubled in 2025** (one analysis) —
+  which is why P47's evidence bundle reuses the signing/attestation chain rather than inventing one.
+- **Ford is reported to have re-hired 300+ veteran engineers after over-reliance on automated AI tooling
+  hurt its quality pipelines** — *single blog, unverified, recorded because it is the strongest
+  counter-narrative to this plane and it will come up in the room.* The honest answer is P46's refusal
+  list: the agent proposes, the engineer signs, and `needs_review` is mandatory on safety-relevant
+  parameters.
 
 ## Globant positioning
 

@@ -6,8 +6,149 @@ updated: 2026-11-28
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')"). Project and vendor self-reported performance figures are labelled
+> Current trends, updated **2026-11-28 (fourth pass)** — 68 trends (N59-N68 added this pass) (prior banner: "Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')")). Project and vendor self-reported performance figures are labelled
 > as such. Dates name their instrument.
+
+## 🆕 New on 2026-11-28 (**fourth pass**) — ten trends from the virtual-engineering / co-simulation plane. **Four are new forms of the licence defect, one is the first fleet-wide *positive* detector rule, and one says the agent layer picked the proprietary side.**
+
+**Window:** 2026-11-28 ~22:30Z. Virgin plane (control grep = 0 for `FMI`, `Modelica`, `OpenModelica`,
+`FMPy`, `Capella`, `Simulink`, `CAE`, `virtual validation`). 26 licences byte-read, 20 tabled.
+
+### N59 — 🔴 **Tenth named form of the licence defect, and the first that defeats *name-matching and length-gating at once*: BSD-shaped text with an appended field-of-use clause**
+
+`matlab/agentic-toolkit-installer` (57★, the official MathWorks org) serves `LICENSE.md`, 1,761 B,
+`2eb513144e31`. Clauses 1 and 2 are the BSD source/binary notices verbatim, the all-caps BSD warranty
+disclaimer is verbatim, and the canonical string `Redistribution and use in source and binary forms…`
+is present — so **every grep this KB has built returns a permissive verdict**. Clause **3** then reads:
+*"In all cases, the software is, and all modifications and derivatives of the software shall be, licensed
+to you solely for use in conjunction with MathWorks products and service offerings."* A field-of-use
+restriction fails OSD §6: **not open source**. Cycle 7's `sovity/edc-ce` at least *named* Elastic 2.0;
+this names nothing and imitates a family. And 1,761 B sits plausibly between MIT (~1,050 B) and BSD-3
+(~1,500 B), so the byte-length gate passes it too. **New rule: COUNT THE CLAUSES. BSD-2 has two; BSD-3 has
+three and the third is "neither the name … may be used to endorse". Any clause beyond the family's count —
+or a third clause that is not the no-endorsement clause — must be read as prose.** `NOASSERTION` was
+**right** here, for the first time this pass.
+
+### N60 — 🔴 **A new licence class: the grant is not forbidden, it is *for sale*, and the price is scaled to the buyer's own size**
+
+`OpenModelica` (1,505★, the plane's flagship and only complete open Modelica tool chain) is **OSMC Public
+License v1.8**, 13,296 B, `0839c8f6294b`, with three modes: **AGPL-3.0 for anyone**;
+**OSMC-Internal-EPL** for **Level 1** members, valid *only inside the member's own legal entity*, annual
+fee **scaled to organisation size including affiliates**; **OSMC-External-EPL** for **Level 2** members,
+permitting redistribution to outside parties and bundling with the member's own proprietary software. A
+non-member therefore has **exactly one option: AGPL-3.0.** It propagates: `OMSimulator` (99★) serves the
+**byte-identical** file. Distinguish this from Elastic 2.0, which *prohibits* providing the software as a
+managed service — **OSMC-PL sells that right by subscription tier.** First artefact in this KB where
+*"can we ship it?"* is answered by a procurement decision rather than by text. Practical consequence:
+**for FMI co-simulation use FMPy (BSD-2) / FMI4cpp (MIT) / PythonFMU (MIT) / libcosim (MPL-2.0), not
+OMSimulator.**
+
+### N61 — The dual code/non-code convention appears a second time, and **this instance is not benign, because the non-code half is ShareAlike**
+
+Cycle 7 cleared the Tractus-X convention (Apache-2.0 on code, **CC-BY-4.0** on specs/semantic models) as a
+*house rule, not a risk*. `modelica/fmi-standard` (21,943 B, `d898b99ae2c0`) and `modelica/ssp-standard`
+(21,889 B, `fe66e9f3cb96`) use the same split with a different second half: **BSD-2-Clause for the C
+headers and XML schema, CC-BY-**SA**-4.0 for the specification document.** ShareAlike **propagates to
+derivatives**, so client documentation that embeds substantial spec prose becomes a ShareAlike derivative;
+CC-BY-4.0 carries no such term. **The two conventions must be kept apart: Tractus-X's is benign, FMI's is
+not. Procedure: cite the spec by section number, never paste it into a deliverable.** The code half is
+fully safe to vendor — which is the half that matters for P46.
+
+### N62 — **Correct-but-partial SPDX, now hiding a split by *component* rather than by artefact type — and the grant lives only in the README**
+
+`Hopsan/hopsan` (245★) reports `Apache-2.0` at the API. There is **no licence file at nine canonical
+paths**. The README states: *"The Hopsan simulation core and support libraries are released under the
+permissive Apache License 2.0"* and *"The GUI applications are released under the copyleft GNU General
+Public License 3.0."* So the API is **true of the half that matters commercially** (the embeddable core)
+and **silent about the half that would contaminate a product** (the GUI). This extends p964's
+correct-but-partial-SPDX finding from *dual licence* to **per-component split**, and it is the second
+artefact this pass whose grant exists only as README prose (cf. N60's badge). **An API licence field can
+be accurate and still be the wrong answer to "what may we ship?"**
+
+### N63 — 🔴 **Eleventh form: a REUSE-compliant `LICENSES/` directory is invisible to the API, and it is hiding the most-starred artefact in the layer**
+
+`gaphor/gaphor` (**2,294★**) reports licence **`NONE`** and serves canonical Apache-2.0 at
+`LICENSES/Apache-2.0.txt`, 10,280 B, `074e6e32c86a`, terms block present. `dbinfrago/py-capellambse`
+(78★) does the same at 11,358 B. Both follow the **REUSE specification**, which puts per-licence files in
+`LICENSES/` and expresses the grant in per-file `SPDX-License-Identifier` headers — a *better* practice
+than a root `LICENSE`, and one that makes a repository look **ungranted** to every root-path probe,
+including this KB's own nine-path ladder until this pass. **Rule: before declaring a repository ungranted,
+probe `LICENSES/<SPDX-ID>.txt`.** Added to the ladder; it is what found both of these.
+
+### N64 — **A new axis entirely: a permissive licence over a runtime that is not free**
+
+`mathworks/EV-with-MATLAB-and-Simulink` (77★) serves **genuine BSD-3-Clause**, 1,496 B, `d8725e115ef1`,
+© MathWorks — a real, unrestricted grant from a commercial vendor. **And the code cannot execute without
+a proprietary MATLAB/Simulink licence.** Same for `Simscape-Battery-Electric-Vehicle-Model` (163★). Every
+prior licence finding in this KB asked *what does the file permit?*; this one asks **what does the artefact
+require?** The licence is clean and the artefact is still unusable in a deliverable the client must run
+without vendor seats. **Rule: licence diligence answers redistribution; it does not answer executability.
+Record the required runtime beside the licence.** This is why R4/A-VE1 separate "may we ship it" from
+"can the client run it".
+
+### N65 — ✅ **The first fleet-wide *positive* detector rule: canonical licence digests recur across unrelated repositories and industries**
+
+p965 established (T89) that licence-file **length is not identity** — confirmed again here, with Apache-2.0
+appearing at **10,280 / 11,356 / 11,357 / 11,358 / 11,363 B** in this single pass. But the **digests**
+repeat where the appendix is left unfilled:
+
+| Digest | Licence | Seen on |
+|---|---|---|
+| `cfc7749b96f6` (11,358 B) | Apache-2.0 | `openaire/iis` (**education** p965), `dbinfrago/py-capellambse`, `LZF1111/nullflux` — **3 repos, 3 industries** |
+| `0becf16567be` (14,198 B) | EPL-2.0 | `eclipse-capella/capella` **and** `Systems-Modeling/SysML-v2-Pilot-Implementation` — two unrelated orgs, byte-identical |
+
+So length remains a weak fingerprint of the *publisher*, while a **recurring digest is strong evidence of
+the canonical unfilled text**. Every prior detector finding in this KB has been a way to be *wrong*; this
+is the first that lets a repository be cleared **cheaply and positively**. **Build the whitelist: a digest
+match against a known-canonical hash clears a grant without re-reading the prose. A miss means read it.**
+
+### N66 — Default branches: a **fifth** non-standard value, and it carries its grant
+
+`ebroecker/pyreqif` resolves `HEAD` to **`py3`** — joining `develop`, `3.x`, `beta` and
+`maven/fixes/10.0` on the fleet's running list — and serves BSD-2-Clause normally.
+
+🔴 **And the post-write re-resolution turned up a sixth shape that no previous pass has seen: a
+*release-named* default branch.** `mathworks/Simscape-Battery-Electric-Vehicle-Model` resolves `HEAD` to
+**`R2026a`** — the MathWorks release designation. Unlike `3.x` or `maven/fixes/10.0`, which are frozen
+maintenance lines, **this one will be replaced on every product release**, so any branch this KB records
+for a `mathworks/*` repository is correct only until R2026b. `precice/precice` defaults to `develop`.
+**Rule: never hard-code a default branch for a vendor repository that names a release; resolve it per
+run.** This finding exists only because the URL re-resolution runs *after* writing rather than before —
+which is the argument for keeping that step. `OpenModelica/*`,
+`Hopsan`, `ModelicaStandardLibrary`, `VehicleInterfaces`, `DCPLib`, `libcosim`, `FMI4cpp`, `PythonFMU`,
+`capella` and `SysML-v2-Pilot-Implementation` all sit on **`master`**, not `main`. A `{main,master}`
+ladder would have missed `pyreqif` entirely. `git ls-remote --symref <url> HEAD` answers liveness,
+default branch and renames in one call, with no API and no attachment.
+
+### N67 — **In this plane the real access gate is a consortium membership, not a licence — and ASAM's gate is per-standard, so it must be checked per artefact**
+
+Two independent consortium gates sit over this plane, and only one is a licence: **OSMC** (N60, fee scaled
+to organisation size, Level 2 required for external redistribution) and **ASAM**, whose membership class is
+likewise **set by company size** with fees reducible by activity credits (reported at 2,500 € per
+qualifying activity). But ASAM's gate is **not blanket, and overstating it would be wrong**:
+**OpenSCENARIO XML 1.3.1 states that "in alteration to the regular license terms, ASAM allows unrestricted
+distribution of this standard"**; OpenSCENARIO **DSL** v2.1.0 is listed "free of charge for members" with
+the **non-member price not established from here**; the **ASAM Open Source Platform** tooling is free to
+all, independent of membership; and sublicensing to non-members is permitted for exchange of services,
+project acquisition, training and support. **Rule: in virtual engineering, licence diligence must be
+extended by *membership* diligence — and resolved per standard and per version, never per organisation.**
+
+### N68 — 🔴 **THE PLANE'S STRUCTURAL TREND: the engineering agent layer exists, and it formed around the tools that carry paying seats**
+
+Cycle 7 found no Catena-X-native agent framework at all and concluded *"adopt the platform, build the
+agent."* This plane refutes the generalisation. The agent layer **is** built — on the proprietary side:
+KiCAD-MCP **3,613★**, CAD-MCP 747★, Autocad-MCP 404★, CAD-Agent-Hub 203★ (CATIA/SolidWorks/NX/Fusion),
+ANSYS-Workbench-mcp 118★, fluent-cfd-skill 92★, ansys-mcp-server 71★ — and **MathWorks ships its own MCP
+server and Agentic Toolkit from the official `matlab` org**. On the open FMI/Modelica standards the same
+census returns 22★ / 32★ / 2★ / 1★ / 0★ / 0★, **median ≈1.5★**, beneath a platform of 1,505★ / 635★ /
+602★ / 386★. **Mechanism: an agent surface forms where the paying seats already are, because that is where
+an engineering hour is already billed.** It is a *different* mechanism from p965's audit boundary (T85) and
+from p943's mandate boundary (N18), and it predicts: through 2027 no permissive >100★ agent will appear
+driving FMI/Modelica co-simulation directly, while vendor-published agent toolkits (MathWorks, Ansys,
+Dassault, Siemens) will multiply. **Falsifier: a >100★ permissive FMI-native agent, especially from a
+university or consortium — strike this and re-open the cycle-7 version.** Commercial reading:
+**the adapter tier belongs to the client's existing tool contracts; the portable tier is FMI/SSP, and that
+is the only part Globant should put its name on.**
 
 ## 🆕 New on 2026-11-28 (**third pass**) — nine trends from the cockpit / IVI platform plane. **One revises the education pass's T89, one bounds its T85, and one is a brand-new failure mode of the licence detector.**
 
