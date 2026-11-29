@@ -1,13 +1,241 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-11-28 (fourth pass)** — 68 trends (N59-N68 added this pass) (prior banner: "Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')")). Project and vendor self-reported performance figures are labelled
+> Current trends, updated **2026-11-29 (fifth pass)** — 78 trends (N69-N78 added this pass) (prior banner: "Current trends, updated **2026-11-28 (fourth pass)** — 68 trends (N59-N68 added this pass) (prior banner: "Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')")). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument."). Project and vendor self-reported performance figures are labelled
 > as such. Dates name their instrument.
+
+## 🆕 New on 2026-11-29 (**fifth pass**) — ten trends from the **post-crash claims** plane. **The headline is a new axis for the whole fleet: the open/closed boundary is set by REFERENCE-DATA licensing, not code licensing.**
+
+**Window:** 2026-11-29 ~12:40Z. Virgin plane (control grep = 0 for `damage assess`, `insurance claim`,
+`total loss`, `salvage`, `body shop`, `subrogation`, `actuarial`, `underwrit`). 17 licences byte-read,
+16 artefacts tabled, 27/27 URLs resolved.
+
+### N69 — 🔴 **THE HEADLINE. The open/closed boundary on this plane is drawn by the licensing of the REFERENCE DATA, not the licensing of the CODE — and the star counts prove it tier by tier.**
+
+Every prior licence finding in this KB asked a question about a *file*: what does it permit (N59–N63),
+what does the artefact *require* to run (N64), what *membership* unlocks it (N67). This one asks
+**what data must be fed to the artefact for it to do its job** — and on this plane that single question
+predicts the entire supply distribution:
+
+| Tier | Supply | Reference data it needs | Gate |
+|---|---|---|---|
+| **Identity** (VIN → vehicle) | **7 permissive artefacts, 37–332★, two pushed within 14 days** | NHTSA **vPIC** | 🟢 **None — free public register** |
+| **Perception** (photo → damage located) | Code MIT/Apache, but median artefact stale/student-grade; the freshest maintained one solves **privacy** | Insurers' own claim photos | 🟡 Not redistributable (Tractable's moat) |
+| **Valuation** (damage → priced estimate) | 🔴 **Top hit for `repair estimate parts pricing` has ZERO stars. So does every other hit.** | Parts prices + labour times | 🔴 **ACES/PIES, Audatex, Mitchell, CCC — paid, revocable** |
+| **Application** (end-to-end claim) | 🔴 **None** | All of the above | 🔴 **Three-vendor oligopoly** |
+
+**Mechanism: open source reaches exactly as far as the free register reaches, and stops at the paywall.**
+`ShaggyTech/nhtsa-api-wrapper` (MIT, a maintained client for a *government* API) and the 0★ valuation
+graveyard are the same fact seen from both sides. **Falsifier pre-registered:** a jurisdiction that
+publishes parts prices or labour times as open data should grow an open estimator — if one is found and
+there is no open estimator there, N69 is wrong and the constraint is something else.
+
+**Fourth independent sighting of the platform/agent asymmetry** (after p943's data-space plane and the
+cycle-8 virtual-engineering plane), and the first where the mechanism is *data licensing* rather than
+billable engineering hours.
+
+### N70 — 🔴 **A cross-industry structural law: the reference-data gate is a consortium membership PRICED ON THE BUYER'S OWN REVENUE, and it has the same shape in four unrelated domains.**
+
+Cycle 8's N67 said *"extend licence diligence with membership diligence"* and treated it as a European
+automotive-standards quirk (OSMC, ASAM). It is not a quirk. **Same shape, four consortia, three
+industries:**
+
+| Consortium | Domain | Shape |
+|---|---|---|
+| **OSMC** | Modelica tooling | Fee **scaled to organisation size including affiliates**; AGPL for non-members (cycle 8, N60) |
+| **ASAM** | Automotive standards | Membership class **set by company size**; fees reducible by activity credits at **~2,500 EUR** (cycle 8, N67) |
+| **Auto Care Association** | **ACES / PIES parts catalogue** | Paid subscription to VCdb/Qdb/PCdb/PAdb; *"limited, **revocable**, non-exclusive, non-transferrable"*; **a third party must itself become an "Authorized Contractor" under a Limited Use License Agreement**; no public fee schedule |
+| **ACORD** | **Insurance messaging** | No published fee for core P&C/L&A standards; L&A broker/agent pricing *"based on the **total gross revenue of your organization**"*; APAC pilot **$2,500 creditable** toward membership; academic $1,300/term; EHR providers $5,000/yr; **Forms on a separate track** |
+
+**Three of the four scale the price to the buyer's own size; two of the four use a ~2,500 creditable-fee
+mechanism.** The convergence is structural, not coincidental: a register that must be *maintained* bills
+its value-capture to the party that captures value.
+
+> 🔴 **The consequence Globant must act on: a systems integrator is the "third party".** An Auto Care
+> subscription held by the *client* does not cover Globant touching that data, and the grant is
+> **revocable** — so a deliverable built on it can be switched off. **This is procurement diligence, and
+> it must happen before architecture.** See **P51**.
+
+### N71 — ✅ **The `databricks-industry-solutions` fleet-wide exclusion is independently RECONFIRMED — new repo, new vertical, new query surface, 3.7× the stars.**
+
+Not a new finding, and recorded as a confirmation rather than a discovery.
+[`smart-claims`](https://github.com/databricks-industry-solutions/smart-claims) (37★, top-5 of
+`topic:insurance claims`) serves `LICENSE` at **3,432 B** (`add559c71eba`) — **the same byte length** as
+the `parts-demand-forecasting` licence that established the org-wide rule at 10★. *"may not be used
+except in connection with the Licensee's use of the Databricks Platform Services"*, *"Databricks
+**Confidential Information**"*, **no derivative works**, and *"if you have not agreed to an Agreement …
+you may not use the Software or view, copy or compile"*.
+
+**Two things this adds:** (1) **3,432 B is a reliable negative fingerprint** — a known-bad digest entry,
+the mirror image of N65's positive whitelist; (2) the repo that will be *found first* is the
+higher-starred one in whichever vertical is being searched, so **the exclusion must be restated per
+industry, not assumed inherited.** Also, its header line is literally `[Project Name]` — **an unfilled
+template placeholder shipped inside a legal instrument**, the same defect class this KB's own QA gate
+exists to prevent, found in the wild at a vendor.
+
+### N72 — 🔴 **N64 extended: a permissive licence over a runtime that has been WITHDRAWN. The grant is clean and the artefact cannot run.**
+
+[`IBM/watson-vehicle-damage-analyzer`](https://github.com/IBM/watson-vehicle-damage-analyzer) — 62★,
+**genuine Apache-2.0**, from IBM's own org, and it posts images to **IBM Watson Visual Recognition, a
+service IBM discontinued.** HEAD **2020-11-18**. Cycle 8's N64 (MathWorks BSD-3 over a paid MATLAB
+runtime) asked *what does the artefact require?*; this asks **does that requirement still exist?**
+A licence audit returns "permissive, usable" on an artefact that cannot execute at all.
+
+**Rule: record the required runtime beside the licence — AND whether that runtime is still sold.** A
+dependency on a *vendor-hosted service* decays in a way a dependency on a library does not.
+
+### N73 — ⚠️ **Two new licence shapes that defeat this KB's own detectors, plus a trap the instrument inflicted on itself.**
+
+Both caught because the ladder falls back to a prose read; both would have been mis-filed by a tool that
+trusted the shortcut:
+
+1. **BSD-3 with BULLETED conditions defeats N59's clause-counter.** `idlesign/vininfo`
+   (1,500 B, `4495c13ae2f8`) states its three conditions as `*` bullets, so a *numbered*-clause count
+   returns **0**. It is genuine BSD-3 — third condition is the no-endorsement clause, verified by prose.
+   **But a field-of-use clause appended as a fourth bullet would be invisible to the N59 counter.**
+   **Fix: count bullets as clauses too.**
+2. **A title-less MIT defeats a family-header detector.** `mickeyl/LTSupportAutomotive`
+   (1,070 B, `cfe2fa5e02b3`) opens at `Copyright (c) 2016` with **no "MIT License" line at all**, so
+   header-string matching returns unknown. Genuine MIT by prose.
+3. 🔴 **The substring trap, 5th consecutive pass — and for the first time it was CASE-FOLDING, not word
+   fragments.** This pass's own first control grep used `grep -i` and reported `VIN` at **290 hits**;
+   case-sensitively it is **29**, of which **5 are `OpenVINO`**, leaving 24 real. `grep -i VIN` matches
+   *dri**vin**g*, *mo**vin**g*, *ser**vin**g*. The previous four instances were all fragment traps
+   (`ACES`→*interfaces/replaces/data spaces*, `ELV`→*twelve/shelved*); this one was inflicted by a flag.
+   **`ACES` itself trapped again this pass: 62 hits, essentially all *interfaces / replaces / data
+   spaces*.** INSPECT THE MATCHES, NEVER THE COUNT — and **check the case-sensitivity of your own grep.**
+
+### N74 — 🟢 **N65's digest whitelist was USED for the first time, and it cleared a grant cross-industry without a prose read.**
+
+[`adaptant-labs/vin-decoder-dart`](https://github.com/adaptant-labs/vin-decoder-dart) serves `LICENSE` at
+**11,358 B, `cfc7749b96f6`** — byte-identical to the canonical Apache-2.0 recorded by the **education**
+pass (`openaire/iis`) and the **virtual-engineering** pass (`dbinfrago/py-capellambse`, `LZF1111/nullflux`).
+**Fourth repo, fourth industry, same bytes.** The whitelist did what it was built for: *cleared a grant
+positively and cheaply*, where every earlier detector finding in this KB was a way to be wrong.
+
+A **second** canonical Apache digest joins the whitelist this pass: **11,357 B / `c71d239df917`**
+(`EashanKaushik/car-damage-detecting-MaskRCNN`). Note it is a *different byte count and a different
+digest* from the 11,358 B one — **T89 "length is not identity" confirmed again**, and the reason is the
+unfilled appendix.
+
+### N75 — ⚠️ **Vocabulary collisions, and the highest-starred false positive this plane produced.**
+
+- 🔴 [`ispras/casr`](https://github.com/ispras/casr) — **364★, Apache-2.0, top hit for `crash severity`**,
+  and it is *"collect crash (or UndefinedBehaviorSanitizer error) reports, triage, and estimate
+  severity"* — **software fuzzing crash triage from ISP RAS, nothing to do with vehicles.** A star count
+  this high on an exact-phrase match is precisely how a fabricated row enters a KB.
+- 🔴 **`CarDD` is unreachable by name.** The damage dataset's acronym returns `aws-mainframe-modernization-carddemo`
+  (304★), `Roundcube-CardDAV`, `CardDAV-PHP`, `CardDetectRotate` — **a four-way collision with CardDAV and
+  card detection.** Any future pass wanting that dataset must find it by paper, not by repo name.
+- `danderfer/Comp_Sci_Sem_2` (229★, university coursework) **reconfirmed** as the top hit for `car damage`
+  — already held in this KB, still the first thing the query returns.
+
+### N76 — ✅ **The short-query rule, 5th confirmation — and this pass it prevented TWO fabricated gaps in a single run.**
+
+| Long query | Result | Short query | Result |
+|---|---|---|---|
+| `obd2 telematics crash severity` (4 terms) | **ZERO repos** | `crash severity` (2 terms) | Real repos, incl. `SoySauceNZ/tf-crash-severity` (MIT, 8★) |
+| `subrogation liability determination` (3 terms) | **ZERO repos** | `subrogation` (1 term) | **4 real repos** — `nj-subro-ai-agent` (MIT), `subrogation-recovery-engine` (MIT), `subrogation-network` (Apache-2.0) |
+
+Both zero-cells would have been published as *"this capability does not exist in open source"*. Neither
+is true: both exist, at **1–8★**. **"Thin at 1★" and "absent" are different findings and only one of them
+is honest.** RE-PROBE EVERY 0-RESULT CELL SHORT — now five for five.
+
+### N77 — ⭐🔴 **THE REGIONAL ORDER INVERTS ON THIS PLANE, AND LATAM IS THE ADOPTION LEADER. This refutes the "LATAM = gap" generalisation three prior automotive passes recorded.**
+
+Cycle 8 concluded: *"the mandated leg found NO 2026 reporting on AI adoption in LATAM automotive and NO
+named AI automotive vendor or OEM AI programme in Brazil or Mexico."* **That is true of the
+manufacturing/engineering planes and FALSE on this one.** The correct statement is narrower and more
+useful: **LATAM is absent from automotive *engineering* AI and present — with a four-year track record —
+in automotive *claims* AI.**
+
+- **LATAM = ADOPTION.** **Mapfre Brasil adopted Solera's Qapter** visual-intelligence claims estimating
+  (Solera release **26 Jan 2026**; *"first insurer in Latin America"* is a **vendor claim** and that
+  release's dateline misprints *"january 2025"*). Independently corroborated by two Brazilian trade
+  outlets — **TI Inside (Feb 2026)** and **Revista Apólice (Jan 2026)** — with Mapfre's Brazil operations
+  director reporting improved productivity and **estimate consistency**, and TI Inside noting **Brazil is
+  Mapfre's most significant operation outside Spain.** And the history is longer than 2026: **Mapfre +
+  Tractable in Brazil dates to Jan 2022** (CollisionWeek, 10 Jan 2022), phone-photo appraisal of minor
+  damage. **Mexico:** **Crabi** raised **US$13.6M** for an AI auto-insurance platform; only **33.3% of
+  Mexican vehicles were insured in 2024**; auto premiums projected **+10–20% in 2026** as SHCP rule
+  changes end insurers' VAT crediting. **CESVI Brasil** is the regional damage/repair research register.
+- **NA = GOVERNANCE.** The **NAIC adopted the "AI Risk Evaluation Supplement"** (renamed from the AI
+  Systems Evaluation Tool, **piloted by 12 states**) at the **Fall National Meeting, Dallas, 14–17 Nov
+  2026** — by the **Big Data and AI (H) Working Group on 16 Nov 2026**, by consensus after two technical
+  edits. It requires a **model inventory**, **defines "agentic AI"**, and aligns materiality language with
+  the **Financial Condition Examiners Handbook**. Reported **voluntary use in 2027**, **GLM exclusion left
+  to the states**, no vote count published and minutes not yet posted. The **Third-Party Data and Models
+  framework is only EXPOSED for a 45-day comment period ending 31 Dec 2026 — not adopted.**
+  ⚠️ **CALIBRATION, because the trade framing is stronger than the instrument:** one trade outlet reports
+  *"regulators open first examination of insurer AI behind **total loss** decisions and claims payouts"*
+  with tools that *"set total-loss thresholds, assess damage and price parts"*. **An extended search could
+  not corroborate the total-loss specificity**, and a vote-preview source states plainly that **nothing in
+  the supplement obliges an insurer to show a policyholder which model was involved in a denial.** So:
+  **an examiner's evidence instrument, not a claimant's right.** The *"88% of auto insurers use or plan to
+  use AI to evaluate claims"* figure is a **single trade source, labelled, not adopted.**
+- **EMEA = PRODUCT LIABILITY, and its claims-conduct leg is EMPTY.** The revised **Product Liability
+  Directive (EU) 2024/2853 must be transposed by 9 DECEMBER 2026 — ten days after this pass** — and
+  **Article 4 places SOFTWARE inside the definition of "product".** Burden of proof stays with the injured
+  person, **but with rebuttable presumptions** of defectiveness and causation where proof is *"excessively
+  difficult"* because of technical complexity and a defect is *"at least likely"* — **which is exactly
+  where a neural network sits.** 🔴 **Open-source software is excluded ONLY IF it is not supplied in the
+  course of a business activity** — so an OSS-based commercial deliverable is **not** excluded. A later
+  update does not imply the earlier version was defective, but a supplier able to keep software secure
+  through updates has a duty to do so. Also: **Digital Omnibus political agreement in trilogue 7 May
+  2026** (simplifying the AI Act — cycle 8 recorded only an industry speaker *arguing* for relief; it is
+  now a legislative package); **UNECE WP.29 adopted the first international framework for fully driverless
+  ADS in June 2026**, EC incorporation planned **Q4 2026**; AI Act high-risk obligations mostly **2 Aug
+  2026**, Annex I embedded products **2 Aug 2028** (carried unchanged). Sources differ on PLD entry into
+  force (8 vs 9 Dec 2024) — recorded, immaterial to the 2026 deadline.
+- **APAC = SCALE.** A ratings agency surveyed **9 P&C + 12 life insurers across China, Hong Kong, Japan,
+  Korea and Taiwan** and found **~75% use AI for motor insurance**; **motor and health are the leading
+  lines**. **Ping An** runs AI across motor from underwriting to **automated claims settlement**.
+  **Generali China partnered Solera (May 2026)** for AI motor claims assessment **and EV battery
+  assessment** plus a battery repair partner network. **India: IRDAI estimates fraudulent claims at
+  10–15% of total claims annually** — the clearest adoption driver on the plane; PwC India reports
+  video/image damage estimation materially cutting assessment turnaround.
+  ⚠️ **Not adopted**, all from weak sources: *"70% faster processing"*, Acko *"95% automation"*,
+  *"$3.2B fraud savings"*, *"41% of global insurtech VC"*.
+- **GLOBAL = THE OLIGOPOLY, and this is where the inversion bites.** Cycle 8's plane had **one BSD/MIT
+  substrate serving every region**, so the platform decision was region-independent and only the evidence
+  register varied. **Here the open substrate stops at identity, and the SAME THREE VENDORS — CCC, Solera
+  /Qapter, Tractable — occupy the application tier in all four regions.** The platform decision on this
+  plane is **not** region-independent, and "adopt the platform, build the agent" does not apply: the
+  platform is the one thing that cannot be adopted on open terms.
+
+### N78 — 🔴 **Declared gaps: what was searched and NOT found, so nobody re-runs it expecting output.**
+
+1. **No 2026 source on AI governance of EU motor-claims *conduct*.** The mandated EMEA leg returned AI Act
+   / PLD / type-approval material — **product safety, not claims handling.** Claims triage, fraud
+   screening and automated settlement in the EU have **no dated instrument found this pass.** EMEA is the
+   *least* governed region on this specific plane, which is the opposite of its position on every other
+   automotive plane in this KB.
+2. **No LATAM AI-claims statute.** Brazil governs through a dense **SUSEP** administrative body plus
+   **LGPD/ANPD**; Mexico through the **LCS/LISF** insurance-contract framework. ⚠️ **One source rejected:**
+   a "mandate registry" page on an `onrender.com` domain asserting specific ANPD/LGPD rules for auto-claims
+   AI — unverifiable, **not adopted.**
+3. **No open valuation, total-loss, salvage, body-shop or ACORD artefact** — see `repos/foundations.md` §Q2.
+4. **No APAC-, LATAM- or EMEA-origin permissive artefact at any tier of this plane.** The single non-NA/EU
+   artefact (`SoySauceNZ/tf-crash-severity`, MIT, NZ, 8★) is stale at 2021-04-28.
+5. **Market sizing: still refuse a single number.** This pass adds PwC (**>$80B AI investment announced
+   2021–2025, ~$30B more in early 2026**; **adoption 47% → 72% by 2030**) and IBM (**digital + software =
+   15% of auto industry revenue**). A low-profile article gives **~$5.8B in 2026 growing ~10x by 2035** —
+   note **$5.80B recurs across passes** (prior logs: 5.80/27.33B, then 6.52/9.13B), so **the low end is
+   stable and the high end is not.**
+6. **Counter-signals a client will raise, recorded on purpose:** photo-only assessment misses **hidden
+   structural damage and pre-existing conditions**; fraud AI is **a screening tool, not a decision-maker**;
+   **AI-generated documents and deepfake identity submissions are fraud vectors that did not exist two
+   years ago**; bodily-injury severity **+9.2% YoY** and property-damage severity **+2.5%** (trade data,
+   labelled); **~30% of auto claims are now initiated by digital photo capture** (WEF). The honest answer
+   remains P46's refusal list: **the agent proposes, a licensed adjuster signs.** CCC's own shipping
+   product works this way — repairers set confidence thresholds and **human estimators retain final
+   approval** — which is this KB's refusal pattern **validated by the market leader**.
+
 
 ## 🆕 New on 2026-11-28 (**fourth pass**) — ten trends from the virtual-engineering / co-simulation plane. **Four are new forms of the licence defect, one is the first fleet-wide *positive* detector rule, and one says the agent layer picked the proprietary side.**
 

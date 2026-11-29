@@ -1,12 +1,56 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-11-29 (fifth pass) — VIN identity is open, fresh and permissive; the parts catalogue is a revocable subscription that binds your subcontractors
+
+**Window:** 2026-11-29 ~12:40Z. **Section 17 of 17** in this append-only log; all sixteen earlier dated
+sections are preserved below, unmodified.
+
+### New entries — Layer Q, the vehicle-identity & claims-privacy substrate
+
+Two of these were pushed **within 14 days** of this pass, which is unusual for a plane this old.
+
+| Repo | Licence (byte-read) | ★ | HEAD | Branch | Note |
+|---|---|--:|---|---|---|
+| [cardog-ai/corgi](https://github.com/cardog-ai/corgi) | **ISC** (743 B, `039f667487a3`) | 332 | 2026-04-25 | `master` | TypeScript VIN decode/validate on a customized **vPIC** database. **ISC — rarest permissive licence in this KB.** |
+| [mickeyl/LTSupportAutomotive](https://github.com/mickeyl/LTSupportAutomotive) | **MIT** (1,070 B, `cfe2fa5e02b3`) | 257 | 2024-07-05 | `master` | OBD2 + VIN decoding for Apple platforms. Licence has **no title line** (N73). |
+| [idlesign/vininfo](https://github.com/idlesign/vininfo) | **BSD-3** (1,500 B, `4495c13ae2f8`) | 155 | **2026-11-15** | `master` | Offline VIN attribute extraction. Conditions are **bulleted, not numbered** (N73). |
+| [varungupta31/dashcam_anonymizer](https://github.com/varungupta31/dashcam_anonymizer) | **MIT** (1,068 B, `d9d7d8793262`) | 102 | 2025-09-18 | `master` | **Face + licence-plate blurring (YOLOv8).** The GDPR/LGPD pre-ingest gate for claims photos. |
+| [sunrise-php/vin](https://github.com/sunrise-php/vin) | **MIT** (1,071 B, `2929c96ad95b`) | 88 | **2026-11-20** | `master` | VIN decoder **based on ISO-3779** — the only one naming the standard. |
+| [frankely/vin-decoder](https://github.com/frankely/vin-decoder) | **MIT** (1,069 B, `f12d9c8dd0ec`) | 58 | 2024-04-01 | `main` | Plain, clean permissive reference. |
+| [ShaggyTech/nhtsa-api-wrapper](https://github.com/ShaggyTech/nhtsa-api-wrapper) | **MIT** (1,090 B, `b29ee688000f`) | 40 | 2026-02-24 | `main` | Maintained client for the **free nhtsa.dot.gov vPIC API** — the mechanism made visible. |
+| [adaptant-labs/vin-decoder-dart](https://github.com/adaptant-labs/vin-decoder-dart) | **Apache-2.0** (11,358 B, `cfc7749b96f6`) | 37 | 2024-06-09 | `master` | 🟢 Cleared by **digest whitelist**, no prose read needed (N74). |
+
+### 🔴 The gate is on the DATA, and it is a new shape of gate for this KB
+
+**ACES / PIES** (Auto Care Association) — the aftermarket catalogue standard this KB has flagged as virgin
+ground for four consecutive passes — is reachable only through a **paid subscription** to the reference
+databases **VCdb, Qdb, PCdb, PAdb**. The subscription agreement grants a *"limited, **revocable**,
+non-exclusive, non-**transferrable**, non-assignable license"*, and **passing the data to a third party
+requires that third party to become an "Authorized Contractor" under its own Limited Use License
+Agreement.** No public fee schedule; member vs non-member rates; the framework was under structural
+revision as of the 2025-02-28 agreement version.
+
+> **A systems integrator IS the third party.** On this plane Globant needs its own Auto Care
+> authorisation before touching client catalogue data — that is a **procurement action, not a code
+> question.** See **P51**.
+
+**ACORD** (insurance messaging) gates the same way: no published fee for the core P&C/L&A standards
+memberships, L&A broker/agent pricing *"based on the total gross revenue of your organization"*, an APAC
+pilot at **$2,500 creditable toward full membership**, academic at **$1,300/term**, EHR solution providers
+at **$5,000/yr**, and **Forms licensing on a separate track** (Advantage Plus fees lowered June 2026;
+Big "I" members under $50M P&C revenue get a free Forms end-user licence). ACORD also gave members **free
+access to AI-driven data extraction in June 2026**.
+
+**That is four unrelated consortia with one gate shape — see N70 in `intel/trends.md`.**
+
 
 ## 2026-11-28 (fourth pass) — virtual engineering: FMI/Modelica, Capella, SysML v2, a rust Modelica compiler pushed within the hour, and a 1,505★ flagship that is AGPL-or-pay
 

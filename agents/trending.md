@@ -1,12 +1,44 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-11-29 (fifth pass) — post-crash claims: the agent tier **is** MIT and **is** six days old, and it stops exactly where the priced parts catalogue starts
+
+**Window:** 2026-11-29 ~12:40Z. **Section 17 of 17** in this append-only log; all sixteen earlier dated
+sections are preserved below, unmodified.
+
+### New entries — the post-loss claims agent tier (MIT, on-plane)
+
+| Agent | Repo | Licence | ★ | HEAD | Why it is here |
+|---|---|---|--:|---|---|
+| ⭐ **agentic-claims-adjudication-aws** | [anandapurva55/agentic-claims-adjudication-aws](https://github.com/anandapurva55/agentic-claims-adjudication-aws) | MIT (1,069 B) | 23 | **2026-11-23** | **Motor** claims adjudication, multi-agent, Bedrock + Strands + MCP + RAG + QLoRA. Six days old at this pass. The strongest on-plane agent artefact in the KB. |
+| ⭐ **claimpilot-harness** | [samarailly51-pixel/claimpilot-harness](https://github.com/samarailly51-pixel/claimpilot-harness) | MIT (1,089 B) | 22 | 2026-08-24 | *"Crash-test insurance claim AI agents before production."* A **pre-production evaluation harness** — the exact artefact the NAIC examiner supplement's model inventory consumes. |
+| **Car-Damage-Assessment-AI** | [artemxdata/Car-Damage-Assessment-AI](https://github.com/artemxdata/Car-Damage-Assessment-AI) | MIT (1,067 B) | 23 | 2026-05-19 | Freshest maintained damage-CV artefact. |
+| **fnol-ai-agent** | [mahesh7199/fnol-ai-agent](https://github.com/mahesh7199/fnol-ai-agent) | MIT (1,071 B) | 1 | 2026-08-04 | FNOL intake via LLM + structured workflow. 1★ — a shape, not a dependency. |
+| **subrogation trio** | [nj-subro-ai-agent](https://github.com/b-s-q-r/nj-subro-ai-agent) · [subrogation-recovery-engine](https://github.com/Ronith2906/subrogation-recovery-engine) · [subrogation-network](https://github.com/sanjay-saxena/subrogation-network) | MIT · MIT · Apache-2.0 | 1 · 1 · 1 | 2026 | All at 1★. Listed because the cell was **nearly published as empty** — see N76. |
+
+### 🔴 The measured absence that defines the plane
+
+**The valuation tier has no agent and no library above 0★.** `repair estimate parts pricing` returns
+`AutoEstimateAI`, `VDIP`, `automobile-intelligence`, `BayOPS-AI`, `mobile-part-iq` — **all zero stars.**
+Meanwhile the application tier is fully occupied by **three proprietary vendors in all four regions**:
+**CCC** (NA), **Solera / Qapter** (Generali China May 2026; Mapfre Brasil Jan 2026), **Tractable**
+(Mapfre Brasil since Jan 2022). This is the **fourth sighting** of the platform/agent asymmetry in this
+KB, and the first where the mechanism is **reference-data licensing** rather than billable hours.
+
+### Rejections worth recording
+
+- [databricks-industry-solutions/smart-claims](https://github.com/databricks-industry-solutions/smart-claims) — 37★, `LICENSE` **3,432 B** (`add559c71eba`): platform-tethered, Confidential Information, **no derivative works**. **Independent reconfirmation of the fleet-wide `databricks-industry-solutions` exclusion** on a new repo/vertical/query surface, at 3.7× the stars of the repo that established it. Its header reads `[Project Name]` — a placeholder shipped in a legal file.
+- [ispras/casr](https://github.com/ispras/casr) — **364★**, Apache-2.0, and a **vocabulary collision**: fuzzing/UBSan crash triage, not vehicle crashes. Highest-starred false positive this plane produced.
+- [IBM/watson-vehicle-damage-analyzer](https://github.com/IBM/watson-vehicle-damage-analyzer) — 62★, genuine Apache-2.0, **HEAD 2020-11-18**, requires **IBM Watson Visual Recognition, a withdrawn service**. Clean grant, dead artefact (N72).
+- [ThinkOffApp/CarWatch](https://github.com/ThinkOffApp/CarWatch) — 306★ **AGPL-3.0**, pushed 2026-11-27 (freshest on the plane, and network-copyleft).
+
 
 ## 2026-11-28 (fourth pass) — virtual engineering: the agent tier is **large and MIT**, and it is bolted to MATLAB, Ansys and CATIA rather than to FMI
 

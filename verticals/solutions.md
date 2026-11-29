@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -912,3 +912,50 @@ agreement with the API's SPDX field. The error was in this pass's own detector, 
 mechanism is recorded as **N26** in `intel/trends.md`. The distinction is not academic for a CSMS —
 AGPL §13 would reach network operation of a hosted charging back-office, which is exactly how a CSMS is
 used — so the wrong label would have changed a client's build-vs-buy answer. Caught before commit.
+
+---
+
+## 🧾 New on 2026-11-29 (fifth pass) — the claims & collision-repair vertical: **the repairer's platform tier does not exist in open source, and that is the finding**
+
+This file's job is real, customisable platforms — Odoo-for-ERP, OpenMRS-for-health. **On the post-crash
+claims plane there is no such platform, and padding this section would be the wrong answer.** What was
+searched and what came back:
+
+| Category searched | Result | Verdict |
+|---|---|---|
+| Body-shop / garage management | `garage management workshop auto repair` → `smart-garage-management`, `Bayflow`, `autofix_frontend`, `servicehub`, `zhuatech-autocare` | 🔴 **Every hit 0★.** No customisable repairer platform exists. |
+| Repair estimating | `repair estimate parts pricing` → `AutoEstimateAI`, `VDIP`, `automobile-intelligence`, `BayOPS-AI`, `mobile-part-iq` | 🔴 **Every hit 0★.** The valuation tier is empty, not thin. |
+| Claims administration | `topic:insurtech`, `topic:insurance claims` | 🔴 Top permissive hits are **health**-claims or generic CRM. `prolinkinfo/InsuranceProCRM` (77★) has **no licence**; `dariofinardi/CoveStudio` (31★) is **AGPL-3.0**. |
+| Insurance messaging (ACORD) | `ACORD insurance data standard` | 🔴 **One repo exists** — [api-evangelist/acord](https://github.com/api-evangelist/acord), 5★, **no licence**, and a *catalogue of API specs*, not an implementation. |
+| Microinsurance admin | `openIMIS` | ⚠️ **Real and substantial, but out of plane** — `openimis/*` is **health** microinsurance (GPL-3.0 backend modules), not motor. Recorded so the next pass does not re-probe it as a motor claims platform. |
+
+### So what does a claims engagement customise?
+
+**Not a vertical platform — a vendor estimate plus an open evidence layer around it.** The honest
+architecture on this plane is three parts, and only two of them are Globant's:
+
+1. **The estimate** — rented from **CCC**, **Solera/Qapter** or **Tractable** (the three-vendor oligopoly;
+   see `intel/market.md` §Global). Not adoptable on open terms, because the moat is the **priced parts
+   catalogue**, not the model.
+2. **The identity and privacy layer** — fully open and permissive: `corgi` (ISC) or `vininfo` (BSD-3) for
+   VIN, `nhtsa-api-wrapper` (MIT) for live vPIC, and **`dashcam_anonymizer` (MIT) as a mandatory
+   pre-ingest face/plate blur** for any GDPR or LGPD pipeline. See `repos/foundations.md` §Q1.
+3. **The evidence and reconciliation layer** — the billable gap. A model inventory for the NAIC
+   supplement, a reconciliation trail between the vendor's estimate and the repairer's invoice, and the
+   PLD-grade provenance record EMEA needs from 9 Dec 2026. See **P49** and **P51**.
+
+> 🔴 **The procurement precondition, before any of the above.** The **ACES/PIES** reference databases
+> (VCdb, Qdb, PCdb, PAdb) are a **paid, revocable, non-transferable** Auto Care Association subscription,
+> and **passing that data to a third party requires the third party to hold its own "Authorized
+> Contractor" Limited Use License Agreement. A systems integrator IS that third party.** A client's own
+> subscription does **not** cover Globant. Resolve this before architecture, not during delivery —
+> **P51**.
+
+### Held, and still the right answer for the adjacent service lane
+
+The **dealer/DMS and aftersales** question is already settled in this file (2026-11-21, fourth pass) and
+the **diagnostic-access / SOVD** plane is held elsewhere in this KB. This section does not reopen either.
+The bridge artefact between those planes and this one is
+[`mickeyl/LTSupportAutomotive`](https://github.com/mickeyl/LTSupportAutomotive) (MIT, 257★) — **OBD2 *and*
+VIN decoding in one permissive library**, which is why it appears in both `repos/foundations.md` §Q1 and
+the diagnostics layer.

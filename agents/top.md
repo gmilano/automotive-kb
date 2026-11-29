@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -1474,3 +1474,56 @@ One author (`StavrosOrf`) holds three of the four. **Single-maintainer concentra
 |---|---|---|---|
 | [nader0913/ocpp-rag](https://github.com/nader0913/ocpp-rag) | 48 | 🔴 **PolyForm Noncommercial 1.0.0** (4,712 B, `main/LICENSE`) | The **most-starred OCPP knowledge/RAG/MCP repo there is** — and it is non-commercial. API field says `NOASSERTION`, so nothing warns you. **Hard exclusion for a consultancy.** Second PolyForm-NC sighting in this fleet (first: `squid-protocol/gitgalaxy`, technology plane). |
 | [AndyShaman/BYDMate](https://github.com/AndyShaman/BYDMate) | 538 | 🔴 No licence field | Not an agent framework — a BYD DiLink head-unit app with a voice feature. Keyword collision; recorded so the next pass does not re-find it. |
+
+---
+
+## 🧾 New on 2026-11-29 (fifth pass) — the **post-crash claims plane**: the agent tier exists, it is MIT, and it stops dead where priced reference data begins
+
+**Window:** 2026-11-29 ~12:40Z. Plane chosen by control grep *before* searching: `damage assess` 0,
+`insurance claim` 0, `total loss` 0, `salvage` 0, `body shop` 0, `subrogation` 0, `actuarial` 0,
+`underwrit` 0, `appraisal` 1 — while `aftermarket` (39) and `telematics` (69) were **held**. The four
+`insurance` contexts already in this KB all say the same thing: *UBI / insurance **telematics** has no
+open-source anchor and the top hit is a commercial SDK.* That is the **pre-loss** axis. This pass works
+the **post-loss** axis — FNOL → damage perception → estimate → adjudication → total loss / salvage /
+subrogation — and the answer there is different.
+
+> 🔴 **The finding that governs this whole plane: the open/closed boundary is drawn by the licensing of
+> the REFERENCE DATA, not the licensing of the code.** Identity is open because NHTSA vPIC is a free
+> public register. Valuation is closed because parts prices and labour times are sold by subscription
+> (ACES/PIES, Audatex, Mitchell, CCC). Every star count below follows that line, not a code-licence line.
+
+### The four tiers, measured
+
+| Tier | Open-source supply | Why |
+|---|---|---|
+| **Identity** (VIN → year/make/model/trim) | **Rich, permissive, actively maintained** — 7 artefacts, 37–332★, two pushed within 14 days of this pass | NHTSA **vPIC** is a free public API. No gate. |
+| **Perception** (photo → damage located) | **Half-open** — code is MIT/Apache, but the median artefact is a stale student project; the freshest well-maintained one solves **privacy**, not valuation | Training data is insurers' own claim photos. That is Tractable's moat, and it is not redistributable. |
+| **Valuation** (damage → priced line-item estimate) | 🔴 **EMPTY. The top hit for `repair estimate parts pricing` has ZERO stars, and so does every other hit.** | ACES/PIES reference databases are a paid, **revocable**, non-transferable subscription. You cannot open-source a priced parts catalogue. |
+| **Application** (end-to-end claim) | 🔴 **A three-vendor global oligopoly**: **CCC** (NA), **Solera / Qapter** (APAC + LATAM), **Tractable** (LATAM + global) | The moat is the priced catalogue plus the claim-photo corpus, not the model. |
+
+### Agent tier — real, permissive, on-plane
+
+| Agent | Repo | Licence (byte-read) | ★ | HEAD | What it is |
+|---|---|---|--:|---|---|
+| ⭐ **Motor claims adjudication (multi-agent)** | [anandapurva55/agentic-claims-adjudication-aws](https://github.com/anandapurva55/agentic-claims-adjudication-aws) | **MIT** (1,069 B, `6948e8700df8`) | 23 | 2026-11-23 | *"Full-stack multi-agent AI for **motor claims adjudication** on AWS: Bedrock, Strands agents, QLoRA, RAG, MCP, AgentCore."* **The best on-plane agent artefact found, and it is six days old.** Motor-specific, not generic insurance. |
+| ⭐ **Claims-agent test harness** | [samarailly51-pixel/claimpilot-harness](https://github.com/samarailly51-pixel/claimpilot-harness) | **MIT** (1,089 B, `97c21a31d979`) | 22 | 2026-08-24 | *"Crash-test insurance claim AI agents before production."* **An evaluation harness for claims agents** — which is exactly the artefact the NAIC examiner supplement's model inventory consumes. See **P49**. |
+| **Damage assessment CV** | [artemxdata/Car-Damage-Assessment-AI](https://github.com/artemxdata/Car-Damage-Assessment-AI) | **MIT** (1,067 B, `3652f67f1e93`) | 23 | 2026-05-19 | *"Computer Vision system for automatic car damage detection and assessment."* Freshest of the damage-CV set. |
+| **Damage detector (YOLO11m)** | [ReverendBayes/YOLO11m-Car-Damage-Detector](https://github.com/ReverendBayes/YOLO11m-Car-Damage-Detector) | **MIT** (1,071 B, `1ef5646cf985`) | 46 | 2025-06-01 | Custom YOLO11m for car body damage classification. Self-reported *99% shattered glass / 96% flat tyre* — **vendor-style self-report, labelled, not independently verified.** |
+| **Damage detection (Mask R-CNN)** | [EashanKaushik/car-damage-detecting-MaskRCNN](https://github.com/EashanKaushik/car-damage-detecting-MaskRCNN) | **Apache-2.0** (11,357 B, `c71d239df917`) | 36 | 2021-08-13 | Mask R-CNN damage detection. ⚠️ Stale (2021). |
+| **Dent/scratch segmentation** | [nicolasmetallo/car-damage-detector](https://github.com/nicolasmetallo/car-damage-detector) | **MIT** (1,073 B, `fa36d28d63d4`) | 146 | 2018-10-18 | Most-starred permissive damage detector. ⚠️ **HEAD 2018** — Keras/TF-era. Cite for provenance, do not build on it. |
+| **FNOL intake assistant** | [mahesh7199/fnol-ai-agent](https://github.com/mahesh7199/fnol-ai-agent) | **MIT** (1,071 B, `e1c193bcf94c`) | 1 | 2026-08-04 | First Notice of Loss intake via LLM + structured workflow. 1★ — a **shape to copy, not a dependency**. |
+| **Claims automation accelerator** | [MSUSAzureAccelerators/AI-Powered-Insurance-Claims-Automation-Accelerator](https://github.com/MSUSAzureAccelerators/AI-Powered-Insurance-Claims-Automation-Accelerator) | **MIT** (1,162 B, `9906940f61b1`) | 22 | 2023-04-27 | Microsoft accelerator; cognitive-services claim processing. ⚠️ Stale (2023), pre-agentic. |
+| **Subrogation (three artefacts)** | [b-s-q-r/nj-subro-ai-agent](https://github.com/b-s-q-r/nj-subro-ai-agent) · [Ronith2906/subrogation-recovery-engine](https://github.com/Ronith2906/subrogation-recovery-engine) · [sanjay-saxena/subrogation-network](https://github.com/sanjay-saxena/subrogation-network) | MIT · MIT · Apache-2.0 | 1 · 1 · 1 | 2026 | **All three at 1★.** Recorded because the subrogation cell is *not* empty — see N76 on how nearly it was published as empty. |
+
+### 🔴 Rejected this pass, with the reason
+
+| Artefact | Verdict |
+|---|---|
+| [databricks-industry-solutions/smart-claims](https://github.com/databricks-industry-solutions/smart-claims) · 37★ | 🔴 **Platform-tethered, not open source — and this RECONFIRMS the fleet-wide exclusion already recorded in this file (§A4).** `LICENSE` is **3,432 B** (`add559c71eba`) — the *same byte length* as the `parts-demand-forecasting` licence that established the rule. *"may not be used except in connection with the Licensee's use of the Databricks Platform Services"*, *"Databricks **Confidential Information**"*, **no derivative works**, and *"If you have not agreed to an Agreement … you may not use the Software or view, copy or compile"*. **Not a new form — an independent confirmation on a new repo, a new vertical and a new query surface** (top-5 of `topic:insurance claims`, at 37★ vs the 10★ repo that established the rule, so it is *more* likely to be found). Its header line is literally `[Project Name]` — **an unfilled template placeholder shipped inside a legal instrument.** |
+| [ispras/casr](https://github.com/ispras/casr) · **364★** Apache-2.0 | 🔴 **Vocabulary collision, and the highest-starred false positive this plane produced.** Top hit for `crash severity`; it is *"Collect crash (or UndefinedBehaviorSanitizer error) reports, triage, and estimate severity"* — **software fuzzing crash triage, not vehicle crashes.** |
+| [IBM/watson-vehicle-damage-analyzer](https://github.com/IBM/watson-vehicle-damage-analyzer) · 62★ Apache-2.0 | ⚠️ **Genuine Apache-2.0 over a WITHDRAWN runtime.** HEAD **2020-11-18**; it posts images to **IBM Watson Visual Recognition**, a service IBM discontinued. The grant is clean and the artefact cannot run. See **N72**. |
+| [neokt/car-damage-detective](https://github.com/neokt/car-damage-detective) · 219★ | ❌ **No licence file.** Second-most-starred damage detector and unusable. |
+| [ThinkOffApp/CarWatch](https://github.com/ThinkOffApp/CarWatch) · 306★ | ❌ **AGPL-3.0.** Freshest dashcam artefact on the plane (2026-11-27) and network-copyleft. |
+| [api-evangelist/acord](https://github.com/api-evangelist/acord) · 5★ | ❌ **No licence**, and an API-spec *catalogue* rather than an implementation. **The only ACORD-shaped repo that exists** — see N70. |
+| [rebrowser/copart-dataset](https://github.com/rebrowser/copart-dataset) · 9★ | ❌ No licence; a **salvage-auction scraper**, not a total-loss artefact. |
+| `danderfer/Comp_Sci_Sem_2` · 229★ | ❌ **Collision reconfirmed** — already held in this KB as a university course repo. Still the top hit for `car damage`. |

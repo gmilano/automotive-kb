@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -2235,3 +2235,113 @@ SysML v2 / FMI specification prose stays **cited, not pasted** (N61).
 **Pricing and output.** Fixed-price discovery (ReqIF ingest + traceability baseline + checker in CI),
 then per-subsystem model build. The artefact is a **requirement→model traceability matrix that regenerates
 on every commit** — which is also a direct input to P47's evidence bundle and to the P42 scoping inventory.
+
+---
+
+## P49 🆕 — **The claims-agent evidence harness** (produce the NAIC model inventory, not another model)
+
+**When to use.** A North American carrier (or a carrier's TPA) already runs AI somewhere in motor claims
+and now owes an examiner a **model inventory with materiality classification** under the NAIC **AI Risk
+Evaluation Supplement** (adopted by the Big Data and AI (H) Working Group **16 Nov 2026**; 12-state pilot;
+reported **voluntary use 2027**). The client does not need a better damage model. They need **evidence
+about the models they already have** — including the ones they *bought*.
+
+**The wiring.**
+
+| Step | Artefact | Licence | Role |
+|---|---|---|---|
+| 1. Inventory the models | this KB's **P13** licence-and-provenance diligence pattern | — | Enumerate every model in the claims path, including **vendor** models, with provenance and licence. The supplement asks for an inventory; P13 already produces one. |
+| 2. Define the test set | [samarailly51-pixel/claimpilot-harness](https://github.com/samarailly51-pixel/claimpilot-harness) | **MIT** (1,089 B) | *"Crash-test insurance claim AI agents before production."* The harness is the instrument; the examiner wants its output. |
+| 3. Exercise an adjudication path | [anandapurva55/agentic-claims-adjudication-aws](https://github.com/anandapurva55/agentic-claims-adjudication-aws) | **MIT** (1,069 B) | Multi-agent **motor** claims adjudication (Bedrock, Strands, MCP, RAG). Use as the reference agent under test — **not** as the production decision-maker. |
+| 4. Localise damage for the fixtures | [artemxdata/Car-Damage-Assessment-AI](https://github.com/artemxdata/Car-Damage-Assessment-AI) or [ReverendBayes/YOLO11m-Car-Damage-Detector](https://github.com/ReverendBayes/YOLO11m-Car-Damage-Detector) | **MIT** both | Generate perception fixtures. **Stop at localisation** — see the refusals. |
+| 5. Emit the artefact | this KB's **P14** assurance-artefact factory | — | Materiality classification aligned to the **Financial Condition Examiners Handbook**, with a named human owner per model. |
+
+**Written refusals — each one is a thing this pattern will not do.**
+
+1. **It does not create a policyholder-facing model disclosure.** The supplement **does not require one**
+   ("nothing in the supplement obliges an insurer to show a policyholder which model was involved in a
+   denial"). Inventing one manufactures a duty the client never accepted, and it cannot be withdrawn once
+   shipped.
+2. **The agent proposes a reserve; a licensed adjuster signs it.** Non-negotiable, and it matches what the
+   market leader already ships — CCC keeps **human estimators in final approval** with repairer-set
+   confidence thresholds.
+3. **The inventory is parameterised by state, never global.** The **GLM exclusion was left to the states**,
+   so a single national answer is wrong by construction.
+4. **It does not claim the Third-Party Data and Models framework as law.** That framework was only
+   **exposed for comment until 31 Dec 2026**. Build the vendor-model evidence because it is prudent and
+   because the carrier cannot audit its vendor — not because a rule compels it.
+5. **It does not assert the "total loss" framing.** The trade press describes total-loss threshold review;
+   **the adopted instrument's own sources do not corroborate that specificity.** Scope to what the
+   instrument says.
+
+**Why this sells.** The application tier is a **three-vendor oligopoly** the carrier cannot audit from the
+inside. **An integrator producing evidence *about* a vendor's model fills a gap the vendor structurally
+cannot fill for itself.**
+
+---
+
+## P50 🆕 — **Identity-first claims intake on free public registers** (and the deliberate stop line)
+
+**When to use.** Any FNOL or photo-intake build, in any region — and especially EMEA/LATAM, where the
+privacy gate is load-bearing.
+
+**The wiring, in order. The order is the point.**
+
+1. **Privacy first, before storage.** [`varungupta31/dashcam_anonymizer`](https://github.com/varungupta31/dashcam_anonymizer)
+   (**MIT**, 1,068 B, 102★) blurs **human faces and vehicle licence plates** (YOLOv8) **as a pre-ingest
+   step**. Under **GDPR** and **LGPD** this runs *before* the claim photo lands in durable storage, not as
+   a later redaction job. It is the single most useful artefact on this plane for a non-US engagement.
+2. **Identity from a free register.** [`cardog-ai/corgi`](https://github.com/cardog-ai/corgi) (**ISC**,
+   743 B, 332★) or [`idlesign/vininfo`](https://github.com/idlesign/vininfo) (**BSD-3**, 1,500 B, 155★,
+   offline) for VIN → year/make/model/plant, plus
+   [`ShaggyTech/nhtsa-api-wrapper`](https://github.com/ShaggyTech/nhtsa-api-wrapper) (**MIT**, 1,090 B) for
+   live **nhtsa.dot.gov vPIC** lookups. For PHP, [`sunrise-php/vin`](https://github.com/sunrise-php/vin)
+   (**MIT**) is the only one that names **ISO-3779**. For Dart,
+   [`adaptant-labs/vin-decoder-dart`](https://github.com/adaptant-labs/vin-decoder-dart) (**Apache-2.0**).
+3. **Bridge to the service lane if the client owns it.** [`mickeyl/LTSupportAutomotive`](https://github.com/mickeyl/LTSupportAutomotive)
+   (**MIT**, 257★) carries **OBD2 *and* VIN** in one library, linking this plane to the KB's held
+   diagnostic-access plane (freeze-frame and DTC evidence alongside the photos).
+4. **Damage localisation, and then stop.** [`artemxdata/Car-Damage-Assessment-AI`](https://github.com/artemxdata/Car-Damage-Assessment-AI)
+   or [`ReverendBayes/YOLO11m-Car-Damage-Detector`](https://github.com/ReverendBayes/YOLO11m-Car-Damage-Detector)
+   (**MIT** both) locate and classify damage regions.
+
+> 🔴 **THE STOP LINE, and it is the whole architectural point of this pattern. The pipeline ends at
+> "damage located". It does not price anything.** Pricing requires **ACES/PIES** parts data and
+> **Audatex/Mitchell/CCC** labour times — licensed, **revocable**, non-transferable reference data.
+> The deliverable boundary is drawn exactly where the free register ends (**N69**). Cross it and the
+> deliverable becomes un-shippable, not merely expensive.
+
+**Refusals.** (a) No structural-damage conclusion from photos — hidden damage beneath panels and
+pre-existing conditions are documented limits of photo-only assessment, so the output is a **referral**,
+not a determination. (b) Anonymisation is **not** optional per region; one pipeline, gate always on.
+(c) `nicolasmetallo/car-damage-detector` (MIT, 146★) is cited for provenance only — **HEAD 2018**.
+(d) Do **not** use [`IBM/watson-vehicle-damage-analyzer`](https://github.com/IBM/watson-vehicle-damage-analyzer):
+genuine Apache-2.0, but it requires **IBM Watson Visual Recognition, a withdrawn service** (**N72**).
+
+---
+
+## P51 🆕 — **Reference-data procurement as a delivered artefact** (P13's licence audit, extended from code to DATA)
+
+**When to use.** Before architecture on any claims, estimating, parts or aftermarket-catalogue engagement.
+This pattern exists because **this plane's "can we ship it?" is a procurement question, not a text
+question** — the same shape cycle 8 found in OSMC-PL, now generalised (**N70**).
+
+**The deliverable is a signed matrix**, one row per data source, four columns: *what it permits* ·
+*what it forbids downstream* · *what dies if the subscription lapses* · *who must sign*.
+
+| Source | What to resolve | The trap |
+|---|---|---|
+| **ACES / PIES** (Auto Care Association) — VCdb, Qdb, PCdb, PAdb | Does the client hold a current subscription, at member or non-member rate? Which agreement version (a 2025-02-28 version exists; the framework was under structural revision)? | 🔴 The grant is *"limited, **revocable**, non-exclusive, non-transferrable, non-assignable"*, and **a third party must itself become an "Authorized Contractor" under a Limited Use License Agreement. GLOBANT IS THE THIRD PARTY** — the client's subscription does not cover the integrator. **Revocable** also means a shipped deliverable can be switched off. |
+| **ACORD** (insurance messaging) | Which membership class, and note the price is set by **the client's own gross revenue**. Is the **APAC pilot's $2,500 creditable fee** the cheaper entry? Are **Forms** needed as well (separate track; Advantage Plus fees lowered June 2026; Big "I" members under $50M P&C revenue get a free Forms EULA)? | No published fee schedule for core P&C/L&A standards — **the price is a negotiation, so it must be a project assumption with an owner, not a TBD.** |
+| **Incumbent estimating vendor** (CCC · Solera/Qapter · Tractable) | The **derived-data clause**: who owns the estimate output, and may it be used to train or evaluate anything? | The oligopoly's contract usually governs the output as well as the service. **This decides whether P49's evidence harness is even permitted** — resolve it before promising P49. |
+| **Claim-photo corpus** | Consent basis and retention, per region (GDPR / LGPD / state law) | Photos arrive with faces and plates. **P50's anonymisation gate is the control**, and it belongs in this matrix as a stated mitigation. |
+
+**Why it is billable on its own.** This is **P19's shelf audit specialised to data**, and on this plane it
+is the *first* deliverable rather than a due-diligence afterthought: a client who has not resolved the
+Authorized Contractor question has an architecture that cannot legally ship, and they usually do not know
+it. The audit is cheap, fixed-price, and it de-risks everything downstream.
+
+**Fleet-wide note.** The same gate shape sits in front of **OSMC** (Modelica), **ASAM** (automotive
+standards), **Auto Care** (parts) and **ACORD** (insurance) — four consortia, three industries, and
+**three of the four price the licence against the buyer's own size**. Run this pattern in any industry
+whose core register is maintained by a consortium.

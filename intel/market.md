@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🗺️ Market map — Automotive
@@ -891,6 +891,47 @@ traceability and P47's evidence bundle are what turn scattered downstream AI use
 engineering VP can defend. And because NA adoption already sits in *testing and integration*, P46's
 interchange layer is being bought to solve a problem the client has already admitted to.
 
+### 🧾 Post-crash claims — North America (added 2026-11-29, fifth pass)
+
+**NA is the GOVERNANCE region on this plane** — and for once it has a *dated, adopted* instrument while
+EMEA does not.
+
+**What was adopted.** The **NAIC adopted the "AI Risk Evaluation Supplement"** — renamed from the *AI
+Systems Evaluation Tool*, **piloted by 12 states** — at the **Fall National Meeting in Dallas, 14–17 Nov
+2026**, by the **Big Data and AI (H) Working Group on 16 Nov 2026**, by consensus after two technical
+edits. It requires insurers to supply a **model inventory**, it **defines "agentic AI"**, and it aligns
+materiality language with the **Financial Condition Examiners Handbook**. Reported **voluntary use in
+2027**; the **GLM exclusion is left to the states**; no vote count was published and minutes are not yet
+posted. Separately, the **Third-Party Data and Models framework is EXPOSED for a 45-day comment period
+ending 31 Dec 2026** — **not adopted**, so do not sell against it as law.
+
+> ⚠️ **Calibrate the trade framing before it reaches a client deck.** One trade outlet reports
+> *"regulators open first examination of insurer AI behind **total loss** decisions and claims payouts"*,
+> describing tools that *"set total-loss thresholds, assess damage and price parts"*. **An extended search
+> could not corroborate the total-loss specificity**, and a vote-preview source states that **nothing in
+> the supplement obliges an insurer to show a policyholder which model was involved in a denial.**
+> **It is an examiner's evidence instrument, not a claimant's right.** The *"88% of auto insurers use or
+> plan to use AI to evaluate claims"* figure is a **single trade source — labelled, not adopted.**
+
+**The opportunity.** The NA rule in this KB holds and fits this plane exactly: **never sell the deadline,
+sell the cost of a duty the client already carries.** A carrier that already runs AI in claims now owes an
+examiner a **model inventory with materiality classification** — and the artefact that produces it is a
+pre-production **evaluation harness**, not a new model. That is **P49**, and it is buildable from
+`claimpilot-harness` (MIT) + `agentic-claims-adjudication-aws` (MIT) on top of this KB's existing P13
+(licence diligence) and P14 (assurance-artefact factory).
+
+**The sharpest commercial point.** The Third-Party framework under comment would make the carrier
+answerable for **AI platforms bought from vendors**. Since the application tier here is a **three-vendor
+oligopoly (CCC, Solera/Qapter, Tractable)**, buying the incumbent does **not** discharge the duty — it
+relocates the evidence problem to a supplier the carrier cannot audit. **The integrator who can produce
+evidence *about* a vendor's model is selling into a gap the vendor structurally cannot fill.**
+
+**Also placed here:** ~**30% of US auto claims are now initiated by digital photo capture** (WEF);
+bodily-injury severity **+9.2% YoY**, property-damage severity **+2.5%** (trade data, labelled); CCC's
+shipping product keeps **human estimators in final approval** with repairer-set confidence thresholds —
+this KB's own refusal pattern, validated by the market leader.
+
+
 ### EMEA
 
 #### 🆕 2026-11-28 (second pass) — software update: **the CRA splits the OEM from its own suppliers, and that boundary is the billable artefact**
@@ -1443,6 +1484,45 @@ close enough to fund it. The supply side is also EMEA-origin and permissive — 
 (BSD-2/BSD-3), Vector's MIT `sil-kit`, TU München's Apache-2.0 `Open-Car-Dynamics`, Fraunhofer's MIT
 `fmugym` — so a European client's legal team is reviewing European licences.
 
+### 🧾 Post-crash claims — EMEA (added 2026-11-29, fifth pass)
+
+🔴 **EMEA is the LEAST governed region on this specific plane — the exact inverse of its position on every
+other automotive plane in this KB.** The mandated leg returned AI Act, PLD and type-approval material,
+i.e. **product safety, not claims conduct**. Claims triage, fraud screening and automated settlement in
+the EU have **no dated instrument found this pass.** That gap is written down deliberately (see N78).
+
+**But the liability backbone lands in ten days, and it reaches the software itself.** The revised
+**Product Liability Directive (EU) 2024/2853** must be **transposed by 9 December 2026**, and
+**Article 4 places SOFTWARE inside the definition of "product".** The burden of proof stays with the
+injured person, **but with rebuttable presumptions** of defectiveness and causation where proof is
+*"excessively difficult"* because of the product's technical complexity and a defect is *"at least
+likely"* — **which is precisely where a neural damage-assessment model sits.**
+
+> 🔴 **The clause that decides whether this is Globant's problem: open-source software is excluded from
+> the PLD ONLY IF it is not supplied in the course of a business activity.** A commercial deliverable
+> built on MIT components is **not** excluded. The permissive licence of
+> `artemxdata/Car-Damage-Assessment-AI` or `YOLO11m-Car-Damage-Detector` disclaims warranty **between
+> Globant and the upstream author** — it does nothing about Globant's own PLD exposure to an injured
+> third party. **Licence diligence and product-liability diligence are different exercises and this plane
+> needs both.**
+
+A supplier able to keep software secure and defect-free through updates **has a duty to do so**; a later
+update does **not** imply the earlier version was defective. Sources differ on PLD entry into force
+(8 vs 9 Dec 2024) — recorded, immaterial to the 2026 transposition deadline.
+
+**Carried and updated:** the **Digital Omnibus reached political agreement in trilogue on 7 May 2026**,
+aiming to simplify the AI Act and cut overlap — cycle 8 recorded only an industry speaker *arguing* for
+relief, so **an industry position has become a legislative package**; **UNECE WP.29 adopted the first
+international framework for fully driverless ADS in June 2026**, with EC incorporation planned **Q4
+2026**; AI Act high-risk obligations mostly applied **2 Aug 2026**, Annex I embedded products **2 Aug
+2028**; type approval remains Regs **2018/858** and **2019/2144**.
+
+**The opportunity.** EMEA's deliverable is **not** a claims-conduct compliance product — there is no rule
+to comply with yet. It is **PLD-grade defensibility for a software product**: versioned model provenance,
+the update duty discharged and evidenced, and the **GDPR pre-ingest gate** made non-optional with
+`dashcam_anonymizer` (MIT) before any claim photo is processed. See **P50**.
+
+
 ### APAC
 
 #### 🆕 2026-11-28 (second pass) — software update: **APAC has the live duty, the enforcement machinery AND the volume. It is the best-configured region in this plane.**
@@ -1975,6 +2055,41 @@ one regional Modelica MCP server, [ACupOfHim/mworks-mcp-server](https://github.c
 proprietary-tool asymmetry of N68 is **not** a Western artefact: APAC's Modelica tooling is commercial too,
 and its agent adapters are unlicensed. An APAC engagement therefore has **no regional open base to adopt**
 and must bring the BSD/MIT FMI substrate with it.
+
+### 🧾 Post-crash claims — APAC (added 2026-11-29, fifth pass)
+
+**APAC is the SCALE region on this plane, and it is already past the pilot stage.**
+
+- A ratings agency surveyed **9 P&C and 12 life insurers across China, Hong Kong, Japan, Korea and
+  Taiwan** and found **~75% use AI for motor insurance**. **Motor and health are the leading lines**,
+  attributed to data volume.
+- **Ping An**, China's second-largest P&C insurer, runs AI across motor operations end to end — pre-sale
+  advisory, policy issuance, underwriting, and **automated claims assessment and settlement.**
+- **Generali China partnered Solera (May 2026)** on AI-driven **motor claims assessment, EV battery
+  assessment, and access to Solera's battery repair partner network.** 🔴 **Note the vendor: Solera/Qapter
+  appears here AND in Brazil — the same oligopolist on two continents.**
+- **India** has the clearest adoption driver on the whole plane: **IRDAI estimates fraudulent claims at
+  10–15% of total claims annually.** PwC India reports video- and image-based damage estimation
+  materially cutting assessment turnaround. **Acko** and **CPIC** ship EV-specific products with battery
+  replacement support.
+- Insurtechs named: **PolicyBazaar** (India), **ZhongAn** (China).
+- China remains the region's largest motor market on vehicle base plus **enforced mandatory coverage**.
+
+⚠️ **Not adopted — weak sources, recorded so they are not re-quoted as fact:** *"70% faster processing"*,
+Acko *"95% automation"*, *"$3.2B fraud savings"*, *"41% of global insurtech VC"*, and the market-size
+figures from a HackMD page.
+
+**The gap.** AV liability in the region is explicitly unsettled — insurers are described as constrained
+by **limited data, fragmented regulation and unresolved liability questions.** And there is **no
+APAC-origin permissive artefact on this plane at any tier**, so an APAC engagement has **no regional open
+base to adopt** — the same measured absence cycle 8 found on the virtual-engineering plane, now confirmed
+on a second plane.
+
+**The opportunity.** APAC buys **throughput and fraud screening**, not governance: the volume is real, the
+fraud baseline is published (IRDAI 10–15%), and the duty to explain is weakest. The honest framing is that
+**fraud AI is a screening tool, not a decision-maker** — build the referral queue and the audit trail, and
+keep the adjuster's signature on the decision.
+
 
 ### LATAM
 
@@ -2617,6 +2732,59 @@ Mexican engineering centre; (2) P46's interchange layer for a **Bajío / ABC-reg
 must cross into a North American or European OEM's tool chain — the same FMU/SSP plumbing sold once and
 reused against the USMCA work in P8.
 
+### 🧾 Post-crash claims — LATAM (added 2026-11-29, fifth pass)
+
+> ⭐🔴 **THIS SECTION REFUTES A GENERALISATION THIS KB HAS CARRIED FOR THREE AUTOMOTIVE PASSES.**
+> Cycle 8 recorded: *"NO 2026 reporting on AI adoption in LATAM automotive and NO named AI automotive
+> vendor or OEM AI programme in Brazil or Mexico."* **That holds for the manufacturing and engineering
+> planes. It is FALSE on this one.** The correct, narrower statement: **LATAM is absent from automotive
+> *engineering* AI and present — with a four-year track record — in automotive *claims* AI.**
+> **On this plane LATAM is the ADOPTION leader, not the gap.**
+
+**Brazil — named programmes, dated, with independent corroboration.**
+
+- **Mapfre Brasil adopted Solera's Qapter** visual-intelligence claims estimating. Solera's release is
+  dated **26 Jan 2026** and claims *"first insurer in Latin America to adopt Qapter"* — ⚠️ **a vendor
+  claim**, and that release's dateline **misprints "january 2025"**.
+- **Independently corroborated by two Brazilian trade outlets**: **TI Inside (Feb 2026)** and **Revista
+  Apólice (Jan 2026)**. Mapfre's Brazil operations director reports improved productivity and
+  **consistency of damage estimates** — note *consistency*, which is an **evidence** property, not a speed
+  property. TI Inside adds that **Brazil is Mapfre's most significant operation outside Spain.**
+- **The track record predates 2026: Mapfre + Tractable in Brazil dates to January 2022** (CollisionWeek,
+  10 Jan 2022) — AI appraisal of minor damage from customer phone photos. ⚠️ No 2026 source confirms
+  whether Tractable and Qapter run side by side or one replaced the other; **recorded as unresolved.**
+- **CESVI Brasil** — the regional vehicle damage and repair research centre network (Mapfre's own
+  CESVIMAP being its counterpart) — is **the regional evidence register for repair standards**, and the
+  natural LATAM analogue to the type-approval registers this KB tracks on other planes.
+
+**Mexico — a coverage gap, not a technology gap.**
+
+- **Crabi** raised **US$13.6M** to expand an AI-powered auto-insurance platform into the underserved
+  vehicle market.
+- **Only 33.3% of Mexican vehicles were insured in 2024.** Auto premiums are projected to rise
+  **10–20% in 2026** as **SHCP** rule changes end insurers' ability to credit VAT.
+- 🔴 **Read those two facts together: two-thirds of the fleet is uninsured while premiums rise.** The
+  binding constraint on this plane in Mexico is **cost-to-serve a low-premium policy**, which is exactly
+  what photo-based FNOL and automated triage change. **That is the strongest unit-economics argument for
+  claims AI anywhere in this KB** — stronger than any compliance deadline, because it is the client's own
+  margin.
+
+**Regulation — the honest position.** **No LATAM AI-claims statute was found.** Brazil governs through an
+intensively supervised statutory framework plus a **dense body of SUSEP administrative regulation**, with
+**LGPD/ANPD** over the data; Mexico through the **Insurance Contract Law (LCS)** and **LISF**. One market
+report says Brazilian frameworks are *"beginning to adapt"* to AI underwriting and claims — **market
+research, not a legal source.** ⚠️ **One source rejected outright:** a "mandate registry" page on an
+`onrender.com` domain asserting specific ANPD/LGPD rules for auto-claims AI — **unverifiable, not
+adopted.**
+
+**The opportunity.** LATAM needs **neither** a compliance artefact (no statute) **nor** a vendor
+introduction (Solera and Tractable are already in). It needs the thing the oligopoly does not sell:
+**the integration and the evidence layer around a vendor estimate** — LGPD-safe photo ingest
+(`dashcam_anonymizer`, MIT), VIN identity on free registers (`corgi`/`vininfo`), and a reconciliation
+trail between the vendor's estimate and the repairer's invoice. **Globant's home region is this plane's
+reference customer, and that is the inverse of every other automotive plane in this KB.**
+
+
 ### Global
 
 #### 🆕 2026-11-28 (second pass) — software update: **one evidence pipeline satisfies every region, because the three regimes ask for the same facts in different tenses**
@@ -3084,6 +3252,52 @@ $58.99B-2035.
   counter-narrative to this plane and it will come up in the room.* The honest answer is P46's refusal
   list: the agent proposes, the engineer signs, and `needs_review` is mandatory on safety-relevant
   parameters.
+
+### 🧾 Post-crash claims — Global (added 2026-11-29, fifth pass)
+
+**The one-line finding: on this plane the platform decision is NOT region-independent, and that inverts
+cycle 8's conclusion.**
+
+Cycle 8's virtual-engineering plane had **one BSD/MIT substrate serving every region**, so the platform
+choice was region-independent and only the *evidence register* varied by geography. **Here the open
+substrate stops at identity**, and the **same three proprietary vendors occupy the application tier in all
+four regions**:
+
+| Vendor | Seen in | Evidence |
+|---|---|---|
+| **CCC** | North America | `CCC Estimate – STP` pre-fills line-item estimates from photos; repairers set confidence thresholds; **human estimators retain final approval** |
+| **Solera / Qapter** | APAC + LATAM | **Generali China (May 2026)** motor claims + EV battery assessment; **Mapfre Brasil (Jan 2026)** visual intelligence |
+| **Tractable** | LATAM + global | **Mapfre Brasil since Jan 2022**; phone-photo appraisal of minor damage |
+
+**Why this tier cannot be adopted on open terms** — and it is not the model. It is the **priced reference
+data** underneath: **ACES/PIES** parts data (Auto Care Association subscription: *limited, **revocable**,
+non-transferable*, and a third party must become an **Authorized Contractor** under its own Limited Use
+Licence Agreement), **Audatex / Mitchell / CCC** labour times, and the insurers' own **claim-photo
+corpora**. See **N69** and **N70**.
+
+**So "adopt the platform, build the agent" — this KB's p943 rule — does NOT apply on this plane.** The
+platform is the one thing that cannot be adopted. The rule that *does* apply:
+
+> **Own the tiers the free registers reach (identity, privacy, reconciliation, evidence). Rent the
+> valuation. Never put Globant's name on a redistribution of licensed catalogue data.**
+
+**Global adoption and investment context** (sizing deliberately not collapsed to one number):
+
+- **PwC:** **>$80B in AI investment announced across the industry 2021–2025**, with **~$30B more committed
+  in early 2026**; OEMs deploy ~**75%** of automotive AI capital; **AI adoption rising 47% → 72% by 2030.**
+- **IBM:** digital and software revenue is **15% of total auto industry revenue**, as the industry shifts
+  from selling vehicles and aftermarket parts toward recurring digital revenue.
+- **CES 2026** moved the framing from *software-defined* to **"AI-defined" vehicles** — **the second
+  independent sighting** of this phrasing, after the **ASAM International Conference 2026** theme cycle 8
+  recorded (*"From SDVs to AI-defined vehicles"*).
+- ⚠️ **Sizing:** a low-profile article gives **~$5.8B in 2026 growing ~10x by 2035**. **$5.80B recurs
+  across passes** (prior logs: 5.80/27.33B, then 6.52/9.13B) — **the low end is stable, the high end is
+  not. Refuse a single number.**
+- **Headwinds, stated by the sources and not softened:** tariffs and trade policy are the top uncertainty,
+  plus chip supply and affordability; **ROI on AI is itself named a top challenge**, with high
+  implementation cost a recognised barrier. Deloitte's **2026 Global Automotive Consumer Study** reports
+  consumers wanting advanced features while **hesitant to pay extra**, with **privacy concerns prominent**.
+
 
 ## Globant positioning
 

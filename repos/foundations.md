@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -1230,3 +1230,47 @@ The one permissive, current, policy-side asset is
 > means opening `Ecognize/openv2g` → **LGPL-3.0, 7,650 B, on the `trunk` branch**. A licence whose terms
 > live in a third repository, on a non-default branch name, in a dormant project. **New rule: a LICENSE
 > file that cites another project's licence is unresolved until that other file has been byte-read too.**
+
+---
+
+## 🧾 Layer Q — the permissive **vehicle-identity & claims-privacy** substrate (added 2026-11-29, fifth pass)
+
+The post-crash claims plane's one genuinely strong open layer. **Every row byte-read and re-resolved by
+`ls-remote`.** The reason this layer is rich while the valuation layer is empty is a single structural
+fact: **NHTSA vPIC is a free public register, and parts/labour prices are not.**
+
+### Q1 — VIN identity resolution (seven permissive artefacts)
+
+| Repo | Licence (byte-read) | ★ | HEAD | Branch | Notes |
+|---|---|--:|---|---|---|
+| [cardog-ai/corgi](https://github.com/cardog-ai/corgi) | **ISC** (743 B, `039f667487a3`) | 332 | 2026-04-25 | `master` | *"TypeScript library for decoding and validating VINs using a customized **VPIC** database."* Highest-starred permissive VIN artefact. **ISC is the rarest permissive licence in this KB** — functionally MIT-equivalent, shorter. |
+| [mickeyl/LTSupportAutomotive](https://github.com/mickeyl/LTSupportAutomotive) | **MIT** (1,070 B, `cfe2fa5e02b3`) | 257 | 2024-07-05 | `master` | iOS/watchOS/macOS library for **OBD2 + VIN decoding**. ⚠️ Licence file carries **no title line** — see N73. Bridges this plane to the KB's held diagnostic-access plane. |
+| [idlesign/vininfo](https://github.com/idlesign/vininfo) | **BSD-3-Clause** (1,500 B, `4495c13ae2f8`) | 155 | **2026-11-15** | `master` | Extracts year/plant/manufacturer/WMI from a VIN, offline. **Pushed 14 days before this pass.** ⚠️ Its three BSD conditions are **bullets, not numbers** — see N73. |
+| [varungupta31/dashcam_anonymizer](https://github.com/varungupta31/dashcam_anonymizer) | **MIT** (1,068 B, `d9d7d8793262`) | 102 | 2025-09-18 | `master` | **Blurs human faces and vehicle licence plates** in video and images (YOLOv8). Not a VIN tool — **the GDPR/LGPD pre-ingest gate for any claims photo pipeline.** The single most useful artefact on this plane for an EMEA or LATAM engagement. |
+| [sunrise-php/vin](https://github.com/sunrise-php/vin) | **MIT** (1,071 B, `2929c96ad95b`) | 88 | **2026-11-20** | `master` | VIN decoder for PHP 7.1+ **based on ISO-3779** — the only artefact here that names the ISO standard. **Pushed 9 days before this pass.** |
+| [frankely/vin-decoder](https://github.com/frankely/vin-decoder) | **MIT** (1,069 B, `f12d9c8dd0ec`) | 58 | 2024-04-01 | `main` | Plain VIN decoder. Thin, but a clean permissive reference. |
+| [ShaggyTech/nhtsa-api-wrapper](https://github.com/ShaggyTech/nhtsa-api-wrapper) | **MIT** (1,090 B, `b29ee688000f`) | 40 | 2026-02-24 | `main` | *"Decode and Validate Vehicle VINs — JS client wrapper for the **nhtsa.dot.gov vPIC** Vehicles API."* **This repo is the mechanism made visible**: a maintained client for a free government register. |
+| [adaptant-labs/vin-decoder-dart](https://github.com/adaptant-labs/vin-decoder-dart) | **Apache-2.0** (11,358 B, `cfc7749b96f6`) | 37 | 2024-06-09 | `master` | VIN decode/validate/generate for Dart. 🟢 **Grant cleared by DIGEST WHITELIST without a prose read — see N74.** |
+
+### Q2 — what is *not* here, measured
+
+- 🔴 **No open valuation artefact.** `repair estimate parts pricing` → every hit **0★** (`AutoEstimateAI`,
+  `VDIP`, `automobile-intelligence`, `BayOPS-AI`, `mobile-part-iq`). `vehicle valuation pricing used car`
+  → max 5★, all student projects. **The tier is empty, not merely thin.**
+- 🔴 **No open total-loss or salvage artefact.** `total loss salvage vehicle` returns VIN-check SEO spam
+  (`VINCheckup2026`, `vehicle-plainly`) and two unlicensed auction scrapers
+  ([rebrowser/copart-dataset](https://github.com/rebrowser/copart-dataset) 9★, `SalvageAlert-auctions-dataset`).
+- 🔴 **No open body-shop / garage management system.** `garage management workshop auto repair` → **every
+  hit 0★.** The repairer's vertical-software tier does not exist in open source. Recorded honestly rather
+  than padded — see `verticals/solutions.md`.
+- 🔴 **No ACORD implementation.** The only ACORD-shaped repo is
+  [api-evangelist/acord](https://github.com/api-evangelist/acord) (5★, **no licence**), and it is a
+  catalogue of API specs. The insurance *messaging* standard has no open implementation on this plane.
+- ⚠️ **openIMIS exists but is out of plane** — `openimis/*` is health **microinsurance** (GPL-3.0
+  backend modules), not motor. Recorded so the next pass does not re-probe it as a motor claims platform.
+- 🔴 **No regional origin at any tier.** Every artefact above originates from a North American or
+  European individual or org. The one non-NA/EU artefact the plane produced,
+  [SoySauceNZ/tf-crash-severity](https://github.com/SoySauceNZ/tf-crash-severity) (MIT, 8★, NZ, road-crash
+  severity from satellite road features), is **stale at 2021-04-28**. **There is no APAC-, LATAM- or
+  EMEA-origin permissive claims artefact to adopt** — which matters because LATAM is this plane's adoption
+  leader (see `intel/market.md`).
