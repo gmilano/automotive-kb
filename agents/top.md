@@ -1477,6 +1477,53 @@ One author (`StavrosOrf`) holds three of the four. **Single-maintainer concentra
 
 ---
 
+## ♻️ New on 2026-11-30 (seventh pass) — the **vehicle circularity** plane: the agent tier is an **LCA engine that speaks MCP**, and the dismantling agent does not exist
+
+**Window:** 2026-11-30 ~12:40Z. Plane virgin by control grep over the eight cloned files before any search
+ran (`remanufactur` 0, `dismantl` 0, `recycl` 0, `recycled content` 0, `circular economy` 0, `scrappage` 0,
+`CRMA` 0, `LCA` 0, `brightway` 0, `openLCA` 0, `ecoinvent` 0, `material flow` 0). Every licence below was
+**byte-read** from `raw.githubusercontent.com` after resolving the default branch by symref; the probe tried
+13 filename and case variants, and an invented slug returned DEAD as a negative control.
+
+**Held, and deliberately not reopened:** the battery passport and generic DPP tooling (data-space pass,
+`DPP` = 19 real hits), emissions and Euro 7 (sixth pass, this morning), post-crash claims and `salvage`
+(fifth pass), aftermarket catalogue, homologation and CO2MPAS.
+
+### ♻️ A-CIRC1. The agent tier, and the ranking is by what each artefact actually does
+
+| Agent surface | ★ | Licence (byte-read) | HEAD | What it is, and what it is not |
+|---|--:|---|---|---|
+| [ccomb/volca](https://github.com/ccomb/volca) | **12** | ✅ **Apache-2.0** (11,357 B, `7df059597099`) | **2026-11-30** | **The one to build on.** A complete LCA engine — sparse-matrix inventories, impact scores, supply-chain walk, what-if supplier swaps, named scenarios, `explain-cf` for why a flow has or lacks a characterisation factor — exposed over **CLI, HTTP, Python and MCP**. Reads EcoSpold 2/1, SimaPro CSV, ILCD, openLCA JSON-LD, Brightway Excel. **Ships no database** (N93). Pushed the day of this pass. |
+| [JonasKlimt/ie_mcp](https://github.com/JonasKlimt/ie_mcp) | 3 | ✅ **BSD-3-Clause** (1,527 B, `7570cc6a7c3a`) | 2026-11-11 | MCP server over the **installed** source and matching docs of **56 industrial-ecology packages**. Explicitly built to prevent version mismatch and hallucinated API answers. 🔴 **A developer-productivity agent, not a domain agent** — it helps an engineer write Brightway code; it does not assess a vehicle. Tabled as such. |
+| [odal-node/dpp-core](https://github.com/odal-node/dpp-core) | 2 | ✅ **Apache-2.0** (10,787 B, `3e57f4e4e07a`) | 2026-11-29 | Product-passport core. Its value to this KB is **issue #425** (N103), not its code. |
+| [greencalculus/greencalculus-mcp](https://github.com/greencalculus/greencalculus-mcp) | 0 | ✅ **MIT** (1,070 B, `6853013177d1`) | 2026-09-16 | MCP over *sourced* carbon emission factors. **Permissive wrapper over someone else's register** — the N93 shape, third sighting. |
+| [prism-lca/life-cycle-assessment-mcp](https://github.com/prism-lca/life-cycle-assessment-mcp) | 1 | ❌ **No licence file** | 2026-11-25 | "LCA engine with MCP and REST server." On-plane and fresh; **unusable as a base until licensed**, so it is a watch item, not a dependency. |
+| [fr3dyos/mcp-LCA-UFRJ](https://github.com/fr3dyos/mcp-LCA-UFRJ) | 0 | ❌ **No licence file** | 2026-08-16 | **The only LATAM-origin artefact on this plane** (UFRJ, Rio de Janeiro). Tabled at 0★ because origin is the finding: Brazil has the earliest binding deadline (N99) and one unlicensed MCP server. |
+
+### 🔴 A-CIRC2. The agent that the law actually calls for, and its measured count is zero
+
+Regulation (EU) 2026/1738 obliges a **Digital Circularity Vehicle Passport** from **1-Sep-2032** carrying
+dismantling, removal/replacement, material-composition and recycled-content information per component
+(**Art. 11**), with third-party write access constrained under **Art. 13(6)(c)**. The agent that assembles
+that record from a bill of materials, or that answers a dismantler's question from it, **does not exist at
+any licence and at any star count.** Searched: `end-of-life vehicle dismantling` (1 repo, 0★, unlicensed,
+and it is a scrap-yard's marketing site), `vehicle scrappage` (2 repos, both 0★ unlicensed),
+`recycled content compliance` (1 repo, Apache-2.0, and it is for **packaging**, not vehicles).
+
+**This is the third consecutive measurement of the same emptiness** — two earlier passes found only
+`Saalamandras/odoo-vfu-manager` (0★, unlicensed). It is a settled property of the plane. **Do not re-probe
+for an operations agent; price it as new development.**
+
+### 🔴 A-CIRC3. Declared gaps — seventh pass
+
+| Gap | What was searched | Verdict |
+|---|---|---|
+| Dismantling / depollution agent | `end-of-life vehicle dismantling`, `vehicle scrappage`, `dismantling information` | 🔴 **Empty, third measurement.** Nothing licensed, nothing above 0★. |
+| Recycled-content declaration agent | `recycled content compliance`, `topic:circular-economy` | 🔴 Nearest artefact is `eu-ppwr-compliance-tracker` (Apache-2.0) and it is **packaging**. For vehicles: nothing. |
+| IDIS integration | `IDIS dismantling information` + the regulation's own text | ⚠️ **Not established.** IDIS is the incumbent proprietary standardised dismantling-information system; **how Reg. 2026/1738 formally ties to it could not be determined**, because `.europa.eu` is unreachable from this session. Declared gap, not an absence. |
+| Dynamic vehicle-fleet material model | `org:IndEcol`, `ODYM` | ⚠️ **Partially held by adjacency:** `RECC-ODYM` (32★, MIT) is the closest existing artefact. It is a research model, not a product. |
+| LATAM supply | `mcp LCA`, Portuguese/Spanish heads | 🔴 **One artefact, unlicensed, 0★** (`mcp-LCA-UFRJ`). Widest obligation-to-tooling gap on the plane (N99). |
+
 ## 🌍 New on 2026-11-30 (sixth pass) — the **vehicle energy & emissions** plane: the agent tier is **corporate carbon accounting**, and the certification agent **does not exist**
 
 🔴 **The honest headline, stated before the table so it cannot be read off as padding: not one agent-shaped

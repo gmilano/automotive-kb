@@ -9,6 +9,175 @@ updated: 2026-11-30
 > Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90 added this pass) (prior banner: "Current trends, updated **2026-11-29 (fifth pass)** — 78 trends (N69-N78 added this pass) (prior banner: "Current trends, updated **2026-11-28 (fourth pass)** — 68 trends (N59-N68 added this pass) (prior banner: "Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')")). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument."). Project and vendor self-reported performance figures are labelled")
 > as such. Dates name their instrument.
 
+## 🆕 New on 2026-11-30 (**seventh pass**) — thirteen trends from the **vehicle circularity** plane (end-of-life, recycled content, material accounting). **The headline is a layer inversion: on this plane the open substrate is the *accounting* tier, and the *operations* tier is empty for the third consecutive measurement.**
+
+**Instrument limitation that governs every EU figure below.** `eur-lex.europa.eu` **and**
+`www.europarl.europa.eu` both fail DNS resolution in this session. The 2026-11-28 pass logged the first;
+this pass establishes that **the block covers the whole `.europa.eu` family and has persisted for two
+days short of a week.** Consequence, applied without exception: **no EU date or percentage below is
+primary-sourced.** Where secondary sources disagree, the disagreement is printed as a disagreement and no
+single number is adopted. This KB's standing rule — *do not cite a percentage, threshold or entry-into-force
+date without reading the Official Journal* — is **not satisfied for this plane**, and that is stated rather
+than papered over.
+
+### N91 — The EU's end-of-life vehicle law is no longer a proposal, and the software tier did not respond
+
+**Regulation (EU) 2026/1738** on circularity requirements for vehicle design and management of end-of-life
+vehicles **is in force.** Published **OJ L 2026/1738 on 24-Jul-2026**; **entry into force 13-Aug-2026**
+(corroborated by three mutually independent secondary sources — euromoulders, *Il Sole 24 ORE*, Obsidian
+Regulatory Intelligence; ⚠️ one further source gives 20-Sep-2026, recorded as a conflict). **General
+application 1-Sep-2028**, phasing through **2036**. It **repeals Directive 2000/53/EC** (the 2000 ELV
+Directive) **and the 3R type-approval Directive**. ⚠️ Adoption dates conflict across sources: Parliament
+plenary **18-Jun-2026**, Council **29-Jun-2026**, with one source giving **8-Jul-2026** as the date of the
+act; the trilogue provisional deal was **12-Dec-2025**. **Four months after entry into force, the measured
+number of open-source artefacts addressing it is zero** (N92).
+
+### N92 — The layer inversion, and it is this plane's defining property
+
+Every prior plane in this KB had its open substrate *underneath the product* — protocol stacks under
+charging, physics engines under emissions, VIN decoders under claims. **Here the substrate sits
+*beside* the product, in a different discipline.** The **operations** tier — dismantling, depollution,
+scrapping, parts-harvest — is **empty** (third measurement: `end-of-life vehicle dismantling` = 1 repo,
+0★, unlicensed, and it is a scrap-yard's marketing site; `vehicle scrappage` = 2 repos, both 0★
+unlicensed; two earlier passes found only `Saalamandras/odoo-vfu-manager`, 0★, unlicensed). The
+**accounting** tier — life-cycle assessment and material-flow analysis — is **large, maintained and
+permissive**: 20 artefacts tabled, BSD-3 and MIT at the engine, several pushed on the day of this pass.
+**The consequence for an engagement is concrete: there is nothing to customise and something to compute.**
+
+### N93 — Third independent sighting of **permissive tool, paid register** — and it is now the most reliable prediction this KB makes
+
+The fifth pass found it at the **priced parts catalogue** (CCC / Solera / Tractable). The sixth pass found
+it this morning at **climatiq's commercial emission-factor API**. This pass finds it at **ecoinvent** — the
+licensed life-cycle-inventory database that `premise`, `Regioinvent`, `pylcaio` and the whole Brightway
+stack are built to consume. `ccomb/volca` is Apache-2.0 and reads **EcoSpold 2, EcoSpold 1, SimaPro CSV,
+ILCD, openLCA JSON-LD and Brightway Excel** — and **ships no database.** openLCA's own vendor page notes
+users may share models *"provided the database licenses allow it."* **Three planes, three disciplines, one
+mechanism: the code is given away and the reference data is rented.** Treat it as the default expectation
+on any compliance plane and make the subscription an explicit line item, not a discovery during delivery.
+
+### N94 — The licence gradient runs **by component inside one ecosystem**, not by layer across it
+
+Earlier passes found licence gradients *between* tiers (permissive solvers over copyleft systems of
+record). The Brightway/polca ecosystem shows the gradient **inside a single stack**, and it tracks
+**function** with striking regularity:
+
+| Function | Artefact | Licence | What that implies |
+|---|---|---|---|
+| Calculation engine | `brightway2`, `brightway2-calc`, `premise`, `pathways`, `pulpo`, `Regioinvent` | ✅ **BSD-3-Clause** | Build and ship freely. |
+| Hybridisation | `pylcaio` | 🔴 **GPL-2.0** | Strong copyleft on the method. |
+| User interface | `activity-browser` | ⚠️ **LGPL-3.0** | Link, don't embed-and-close. |
+| Plugin | `ScenarioLink` | ⚠️ **LGPL-3.0** (byte-identical file to its host) | Inherits the host's terms. |
+| **Database distribution** | `unfold` | 🔴 **AGPL-3.0** | **The strongest copyleft in the stack sits precisely on the step that moves data.** |
+| Desktop application | `olca-app` | ⚠️ **MPL-2.0** | File-level copyleft. |
+
+**Rule, and it generalises the retail pass's monorepo rule one level up: resolve the licence at the
+component you will ship, not at the ecosystem you will cite.** A team that says "we built on Brightway,
+which is BSD" and then distributes scenario databases through `unfold` has shipped AGPL.
+
+### N95 — `NOASSERTION` carries no information in either direction
+
+Three of three `NOASSERTION` repos this pass carried a genuine, operative grant: `pymrio` (227★) →
+**LGPL-3.0**; `wurst` (46★) → **BSD-2-Clause**; `PV_ICE` (45★) → **BSD-3-Clause**. The retail pass's
+counter-case had `NOASSERTION` concealing a **restrictive BSL 1.1**. **The field therefore spans BSD-2 to
+BSL and means only "GitHub's classifier did not resolve this."** Byte-read it or do not claim it.
+
+### N96 — A new cause of `NOASSERTION`, and it produces a false **negative**
+
+`polca/wurst`'s LICENSE begins with the literal line **`License template`** — an unedited placeholder
+header — above a complete BSD-2 grant naming Chris Mutel and the Paul Scherrer Institut. That one line
+defeats the classifier. **A permissive-only filter keyed on GitHub's field discards a genuinely BSD-2
+repository.** This is the second defect class in the fleet that makes a repo look *less* permissive than it
+is (after the retail pass's split-licence monorepo), and the cause is different: there, directory layout;
+here, one line of prose. **Both are invisible to a filter and both lose the only usable artefact.**
+
+### N97 — `topic:lca` is a vocabulary collision
+
+The top two repositories in the topic are `shenwei356/taxonkit` (486★, NCBI taxonomy) and a
+competitive-programming template collection (443★), because in bioinformatics and computer science
+**LCA = Lowest Common Ancestor**. `activity-browser` (211★) ranks **third in its own topic**. Third
+sighting in the fleet of semantic drift as a *measurement risk* (after `workforce` → fleet-of-agents and
+`MIT` → a university), and the first where the collision is with a different academic field rather than
+with ordinary English.
+
+### N98 — A byte-length band collision inside this KB's own detector
+
+**MPL-2.0 = 16,726 B / 2,435 words**, sha1 `9744cedce099`, identical across three GreenDelta repositories.
+This KB's logged **CC-BY-4.0 band is 16,677–18,655 B**. **MPL-2.0 lands inside it.** A byte-length detector
+cannot separate a software licence from a content licence in this range — a materially different legal
+question. The title string separates them cleanly. **Byte length remains useful for *flagging* and is now
+demonstrably unsafe for *deciding*** — consistent with the sixth pass's N84 (whitespace inflation) from the
+opposite direction.
+
+### N99 — LATAM's binding circularity date **precedes** the EU's, and this reverses the usual regional order
+
+Brazil's **MOVER programme (Law 14.902/2024)** requires manufacturers to demonstrate **by 2027** that
+**80–95% of vehicle materials are recyclable or reusable** (secondary source, July-2026 commentary;
+⚠️ not read in the *Diário Oficial da União*). The EU's general application is **1-Sep-2028** and its
+recycled-content targets bite in **2032**. **A LATAM engagement is therefore the *earliest* deadline on
+this plane, not the latest** — the inverse of the EPR-packaging and labour planes, and the same inversion
+the 2026-11-28 aftermarket pass found for AI adoption. The measured LATAM *supply* is one unlicensed
+0★ MCP server from UFRJ, so the gap between obligation and tooling is widest exactly where the deadline is
+nearest.
+
+### N100 — North America's absence is **structural**, and saying so is the finding
+
+There is **no federal extended-producer-responsibility regime for end-of-life vehicles or EV batteries in
+either the United States or Canada.** 33 states and D.C. have EPR laws for *certain products*; the EPA is
+developing a battery EPR framework; used-battery transport falls under DOT hazardous-materials rules.
+Canada is provincial: **British Columbia's plan to bring EV batteries into its EPR programme is
+paused/cancelled** (reported as of 2025), Quebec runs a **2023 voluntary industry-led take-back**, Ontario
+has **no EV-specific end-of-life rules**. **No 2026 US or Canadian instrument specifically covering ELVs
+was found.** This is a measured absence, not an unsearched region — and it means a North American
+circularity engagement is driven by **customer and export requirements, not by domestic law** (see the NA
+block in `intel/market.md`).
+
+### N101 — China made the battery part of the vehicle's legal identity
+
+The **Interim Measures on recycling retired NEV power batteries** were published in **January 2026** and
+took effect **1-Apr-2026**, moving the area from policy guidance to a mandatory compliance framework. The
+mechanism is the sharpest on this plane: **"vehicle-body integration" scrapping — a missing battery means
+the vehicle is deemed incomplete.** The former "cascade utilization" concept was **removed**, tightening
+the boundary for retired batteries. In **April 2026** five agencies opened a joint enforcement campaign
+(irregular transactions, traceability failures, illegal dismantling, substandard products, unlicensed
+operators). In **November 2026** the Ministry of Commerce and eight other departments called for revising
+the **Detailed Rules** under the 2019 ELV recycling measures and for integrated NEV-plus-battery scrapping,
+targeting a complete collection and processing system **by 2030**. ⚠️ A figure of 9.8 M ELVs collected by
+end-2025 (4.7× 2020) traces only to Baidu Baike and is **not adopted**.
+
+### N102 — The **Circularity Vehicle Passport** is a different instrument from the battery passport, and conflating them would mis-date a programme
+
+This KB holds the **battery passport** (Reg. (EU) 2023/1542, Art. 77, mandatory **18-Feb-2027**, >2 kWh)
+from the data-space pass. Regulation (EU) 2026/1738 creates a **Digital Circularity Vehicle Passport**,
+mandatory for vehicles placed on the EU market from **1-Sep-2032**, carrying the information referred to in
+**Art. 11** — removal, replacement and dismantling information, material composition, recycled content per
+component — with third-party write access constrained by rules to be specified under **Art. 13(6)(c)**, so
+workshops do **not** get unrestricted editing rights. **Two passports, two scopes, five years apart.** A
+programme that treats "the DPP" as one deliverable will either over-build for 2027 or miss 2032. ⚠️ A
+manufacturer "corporate circularity strategy by 1-Sep-2029" appears in one source **without an article
+number** and is carried as unverified.
+
+### N103 — The sharpest legal question on this plane is **open, public, labelled and blocked on a lawyer**
+
+[odal-node/dpp-core](https://github.com/odal-node/dpp-core) issue **#425** — *"Does Regulation (EU)
+2026/1738 displace CRM Act Art. 28(3)-(7) for vehicles?"* — is **open**, opened **2026-10-08**, labelled
+`blocked/legal-advice`, `compliance`, `type/decision`. The question: **Art. 28(8) of Reg. (EU) 2024/1252**
+(Critical Raw Materials Act) provides that where Union harmonisation legislation sets recycling-information
+requirements for **permanent magnets**, those requirements apply *in place of* Art. 28. The issue argues the
+answer is **not a clean yes**: Annex VI point 2 of 2026/1738 covers some e-drive motor information but
+**not** everything Art. 28(4) requires (the responsible person's details, magnet chemical composition,
+coatings/glues/additives), **Recital 37 of 2026/1738 says the Art. 28 labelling obligations apply**, and
+Art. 28(8) can be read **per requirement or per product** — a choice that changes the outcome. Its stated
+completion condition is a recorded legal analysis in two instrument notes.
+
+**Three things make this a KB-grade finding rather than a curiosity.** (1) It is the **first measured
+instance on any plane in this KB of a practitioner publishing an unresolved regulatory-overlap question in
+a tracker**, with article numbers, before any vendor has modelled the product group. (2) It names the
+**exact artefact class** a client will need and nobody sells: an applicability analysis across two
+overlapping instruments. (3) 🔴 **It is recorded here as an open question with its provenance, not as a KB
+fact** — the reasoning is a practitioner's argument, the repository itself says it is blocked pending a
+lawyer's reading, and **the underlying article text could not be primary-verified because `.europa.eu` is
+unreachable.** See **P57** for the pattern and for the four refusals attached to it.
+
 ## 🆕 New on 2026-11-30 (**sixth pass**) — twelve trends from the **vehicle energy & emissions compliance** plane. **The headline is a dated regulatory inversion: the EU switched Euro 7 ON and the US switched its federal CO2 driver OFF, 24 hours apart.**
 
 **Window:** 2026-11-30 ~00:40Z. Virgin plane, control-grepped **before** searching: `CO2` 0, `WLTP` 0,

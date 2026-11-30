@@ -8,6 +8,64 @@ updated: 2026-11-30
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-30 (seventh pass) — the circularity substrate: a **BSD/MIT accounting stack** whose GUI is LGPL, whose scenario tool is AGPL, and whose data is a paid subscription
+
+**Window:** 2026-11-30 ~12:40Z. Newest dated section; all earlier sections preserved below, unmodified.
+Every licence below was **byte-read** from `raw.githubusercontent.com` after resolving the default branch
+with `git ls-remote --symref HEAD`; the probe tried 13 filename/case variants, and a deliberately invented
+slug returned **DEAD** as a negative control.
+
+### The accounting substrate — real, maintained, and permissive at the engine
+
+| Repo | ★ | Licence (bytes, sha1-12) | HEAD | Default branch | Note |
+|---|--:|---|---|---|---|
+| [GreenDelta/olca-app](https://github.com/GreenDelta/olca-app) | 273 | ⚠️ **MPL-2.0** (16,726 B, `9744cedce099`) | 2026-11-26 | `master` | openLCA itself — the desktop LCA application. **File-level copyleft:** changes to its own files must be published; a separate module calling it need not be. |
+| [IndEcol/pymrio](https://github.com/IndEcol/pymrio) | 227 | ⚠️ **LGPL-3.0** (7,375 B, `a2e428d7a0b0`) — GitHub says `NOASSERTION` | 2026-10-22 | `master` | Multi-regional input-output analysis. **The licence field is wrong, not absent.** |
+| [LCA-ActivityBrowser/activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | 211 | ⚠️ **LGPL-3.0** (7,651 B, `3b7f43ac63ac`) | **2026-11-30** | `main` | The GUI for Brightway. **The engine under it is BSD-3 and this is LGPL** — see N94. |
+| [polca/premise](https://github.com/polca/premise) | 193 | ✅ **BSD-3-Clause** (1,569 B, `9fb8038707c9`) | **2026-11-30** | `master` | Builds *prospective* LCA databases by coupling integrated-assessment-model output to an LCI database. Pushed the day of this pass. |
+| [brightway-lca/brightway2](https://github.com/brightway-lca/brightway2) | 147 | ✅ **BSD-3-Clause** (1,514 B, `00983cefb3f5`) | **2026-11-30** | `master` | The framework metapackage. **Its BSD-3 text contains no "BSD" string** — reconfirms this KB's logged detector defect #5. Copyright line now reads *Brightway Labs GmbH*. |
+| [IndEcol/ODYM](https://github.com/IndEcol/ODYM) | 106 | ✅ **MIT** (1,117 B, `e3eb94374b2a`) | 2025-09-26 | `master` | Open Dynamic Material Systems Model — **the** dynamic material-flow/stock framework. ⏸ No push in 14 months; the licence and the method are the value, not the velocity. |
+| [brightway-lca/bw_timex](https://github.com/brightway-lca/bw_timex) | 56 | ✅ **BSD-3-Clause** (1,674 B, `012dc70db4fc`) | 2026-10-29 | `main` | Time-explicit LCA — matters because a 2032 recycled-content target is a *dated* claim. |
+| [MaximeAgez/pylcaio](https://github.com/MaximeAgez/pylcaio) | 47 | 🔴 **GPL-2.0** (18,046 B, `3127907a7623`) | 2025-07-28 | `master` | Hybridises process LCA with input-output. **Strong copyleft, and the only GPL-2.0 byte-read in this KB.** CIRAIG, Montréal. |
+| [polca/wurst](https://github.com/polca/wurst) | 46 | ✅ **BSD-2-Clause** (1,330 B, `4e814b882d7f`) — GitHub says `NOASSERTION` | 2025-11-09 | `main` | Links LCA databases to other models. **Its LICENSE's first line is literally `License template`** — the defect that produced the wrong field. |
+| [NatLabRockies/PV_ICE](https://github.com/NatLabRockies/PV_ICE) | 45 | ✅ **BSD-3-Clause** (1,670 B, `11f3b75b65d1`) — GitHub says `NOASSERTION` | 2026-11-23 | `main` | **Out of plane on purpose:** energy *and mass* flows for solar PV circularity. It is the proof that this exact artefact shape is buildable and maintained — and that **nobody has built it for vehicles.** |
+| [brightway-lca/brightway2-io](https://github.com/brightway-lca/brightway2-io) | 44 | ✅ **BSD-3-Clause** (1,498 B, `76dfe4956b91`) | 2026-11-18 | `main` | Import/export — the component that actually touches the licensed databases. |
+| [flechtenberg/pulpo](https://github.com/flechtenberg/pulpo) | 37 | ✅ **BSD-3-Clause** (1,530 B, `8a3e554357f0`) | 2026-10-06 | `master` | Life-cycle **optimisation** (not just assessment) on top of Brightway. |
+| [IndEcol/RECC-ODYM](https://github.com/IndEcol/RECC-ODYM) | 32 | ✅ **MIT** (1,071 B, `f928c3957e2e`) | 2026-11-13 | `master` | The Resource Efficiency / Climate Change model built on ODYM — **the closest thing on this plane to a vehicle-fleet material model that already exists.** |
+| [CIRAIG/Regioinvent](https://github.com/CIRAIG/Regioinvent) | 28 | ✅ **BSD-3-Clause** (1,529 B, `1383731a1232`) | 2026-11-03 | `master` | Regionalises an LCI database using trade data — **the mechanism by which a global dataset is made to answer a regional question.** |
+| [IndEcol/IE_data_commons](https://github.com/IndEcol/IE_data_commons) | 28 | ✅ **MIT** (1,075 B, `73ae71edc744`) | 2026-11-25 | `master` | A commons of structured industrial-ecology data — the open counterweight to the paid register. |
+| [polca/pathways](https://github.com/polca/pathways) | 24 | ✅ **BSD-3-Clause** (1,521 B, `688048c8c34d`) | 2026-10-15 | `main` | Scenario-wide LCA. |
+| [polca/unfold](https://github.com/polca/unfold) | 15 | 🔴 **AGPL-3.0** (34,523 B, `a2f9ffbf32ee`) | 2025-11-19 | `main` | Packs/unpacks scenario LCA databases. **The strongest copyleft in the stack sits on the data-distribution step** — see N94. |
+| [matthieu-str/mescal](https://github.com/matthieu-str/mescal) | 13 | ✅ **MIT** (1,072 B, `6c57d56c383b`) | 2026-11-20 | `master` | Couples energy-system models to LCA. |
+| [polca/ScenarioLink](https://github.com/polca/ScenarioLink) | 13 | ⚠️ **LGPL-3.0** (7,651 B, `3b7f43ac63ac`) | 2025-05-23 | `main` | Activity Browser plugin. **Byte-identical LICENSE to activity-browser (same sha1)** — a plugin inheriting its host's licence file verbatim. |
+| [IndEcol/country_converter](https://github.com/IndEcol/country_converter) | 262 | 🔴 **GPL-3.0** (32,463 B, `9429abc603c8`) | 2026-10-13 | `master` | A pure utility, and a licence landmine: **2,685 B shorter than this KB's canonical GPL-3.0 (35,148 B)** because it omits the "How to Apply" appendix. A digest whitelist would miss it. |
+
+### The adjacent compliance-tooling shape — exists for packaging, not for vehicles
+
+| Repo | ★ | Licence (bytes) | HEAD | Note |
+|---|--:|---|---|---|
+| [artiso-ai/dppvalidator](https://github.com/artiso-ai/dppvalidator) | 10 | ✅ **MIT** (1,066 B, `ea20056fb4a7`) | 2026-05-10 | Validator for product-passport payloads. Bridge to the held DPP plane; **not** a vehicle artefact. |
+| [HyVoid/eu-ppwr-compliance-tracker](https://github.com/HyVoid/eu-ppwr-compliance-tracker) | 0 | ✅ **Apache-2.0** (11,346 B, `96456d5a3f6f`) | 2026-11-22 | A compliance tracker for the EU **packaging** regulation. Tabled at 0★ as a *shape* finding: somebody built the per-regulation tracker for PPWR within weeks. **For Reg. (EU) 2026/1738 nobody has.** |
+
+### Licence-length ledger updated this pass
+
+| Family | Lengths measured here | Status |
+|---|---|---|
+| **MPL-2.0** | **16,726 B / 2,435 w**, sha1 `9744cedce099` identical across 3 GreenDelta repos | 🔴 **First MPL-2.0 byte-read in this KB — and it lands *inside* the KB's logged CC-BY-4.0 band (16,677–18,655 B).** Byte length cannot separate them; the title string can. |
+| **LGPL-3.0** | 7,375 B and 7,651 B, two unrelated owners | Corroborates the retail pass's "LGPL-3.0 is a ~7.4 KB appendix to GPL-3.0" and its branch-by-version rule. |
+| **GPL-2.0** | 18,046 B | First in this KB. |
+| **GPL-3.0** | 32,463 B | **Short variant** (canonical 35,148 B) — appendix omitted. |
+| **AGPL-3.0** | 34,523 B | Inside the fleet's 34,366–35,182 B band. |
+| **Apache-2.0** | 10,787 B · 11,346 B (both **new**) · 11,357 B (already known) | Fleet now at **11 distinct Apache-2.0 lengths**. |
+| **BSD-3-Clause** | 1,496 / 1,498 / 1,499 / 1,514 / 1,521 / 1,527 / 1,529 / 1,530 / 1,569 / 1,670 / 1,674 B | Wide band; one of them contains no "BSD" string. |
+| **BSD-2-Clause** | 1,330 B / 198 w | Distinguished from BSD-3 by the **absence** of the "Neither the name… endorse or promote" clause, not by length. |
+| **MIT** | 1,066 / 1,070 / 1,071 / 1,072 / 1,075 / 1,078 / 1,117 B, 168–173 w | Band holds for an **8th plane**. |
+
+🔴 **Defect found in this KB's own file, recorded rather than compounded:** `repos/foundations.md` uses
+**`Layer R` twice** — the fourth pass's virtual-engineering layer and the sixth pass's energy-and-emissions
+layer. This pass adds **Layer S** and does not renumber anything, because renumbering would rewrite history
+in a file whose value is its history.
+
 ## 2026-11-30 (sixth pass) — the regulator's own emissions model is copyleft, unversioned or missing; the national lab's is Apache-2.0
 
 **Window:** 2026-11-30 ~00:40Z. **Section 18 of 18** in this append-only log; all seventeen earlier dated

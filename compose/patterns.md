@@ -2457,3 +2457,132 @@ conventions that commercial open source does. **This is a billable diligence art
 **Deliverable:** a signed matrix, one row per artefact — grant, version, how it was established, reciprocal
 yes/no, required runtime and whether that runtime still exists, owner's current legal identity, default
 branch. **It is the artefact that makes P52 and P53 contractable.**
+
+
+## P55 🆕 — Circularity accounting spine: **adopt the accounting, build the operations, rent the data**
+
+**Plane:** vehicle circularity (seventh pass, 2026-11-30). **Why this pattern exists:** the ELV *operations*
+tier is empty at any licence and any star count — three independent measurements — while the *accounting*
+tier is large, maintained and permissive (**N92**). So the architecture is not "customise the platform" and
+not "build everything"; it is a split, and the split line is where the open substrate stops.
+
+**Wiring, named artefacts and licences byte-read 2026-11-30:**
+
+| Step | Artefact | Licence | Role in the spine |
+|---|---|---|---|
+| 1. Engine | [ccomb/volca](https://github.com/ccomb/volca) **Apache-2.0** (11,357 B) | permissive | LCA engine with CLI/HTTP/Python/**MCP**. The agent surface and the compute in one artefact. Reads EcoSpold 2/1, SimaPro CSV, ILCD, openLCA JSON-LD, Brightway Excel. |
+| 2. Framework | [brightway2](https://github.com/brightway-lca/brightway2) + [brightway2-calc](https://github.com/brightway-lca/brightway2-calc) + [brightway2-io](https://github.com/brightway-lca/brightway2-io) **BSD-3** | permissive | Where bespoke method code lives. `brightway2-io` is the component that touches licensed data — isolate it. |
+| 3. Scenario projection | [polca/premise](https://github.com/polca/premise) **BSD-3** (pushed 2026-11-30) | permissive | Projects the inventory onto a future year. **Required**, because every target on this plane is dated (2027 Brazil, 2028 EU application, 2032 EU content). |
+| 4. Regionalisation | [CIRAIG/Regioinvent](https://github.com/CIRAIG/Regioinvent) **BSD-3** | permissive | Makes a global dataset answer a **regional** question — the NA/EMEA/APAC/LATAM split this KB is organised around. |
+| 5. Fleet material model | [IndEcol/RECC-ODYM](https://github.com/IndEcol/RECC-ODYM) **MIT** on [ODYM](https://github.com/IndEcol/ODYM) **MIT** | permissive | Dynamic stock-and-flow for a vehicle fleet. **Closest existing artefact — start here, do not start from nothing.** |
+| 6. Time-explicit claims | [bw_timex](https://github.com/brightway-lca/bw_timex) **BSD-3** | permissive | Turns "15% by 2032" into a time-explicit computation rather than a spreadsheet assertion. |
+| 7. Template for the missing piece | [NatLabRockies/PV_ICE](https://github.com/NatLabRockies/PV_ICE) **BSD-3** | permissive | The solar-PV circularity mass-flow model. **Read it before writing the vehicle one** — the stock-and-flow mathematics is not PV-specific. |
+| 8. Developer agent | [JonasKlimt/ie_mcp](https://github.com/JonasKlimt/ie_mcp) **BSD-3** | permissive | MCP over the installed source/docs of 56 industrial-ecology packages. Raises delivery speed on an unfamiliar stack; **not** a client-facing agent. |
+
+**Kept outside the product boundary, deliberately:** `olca-app` / `olca-ipc.py` (**MPL-2.0**, file-level
+copyleft → integrate across the **IPC** boundary), `activity-browser` and `pymrio` (**LGPL-3.0** → link,
+never absorb), `pylcaio` (**GPL-2.0**), `country_converter` (**GPL-3.0**, and it enters builds
+transitively — pin and review it).
+
+🔴 **Never ship `polca/unfold` (AGPL-3.0).** It packs and unpacks scenario databases, so it sits exactly on
+the data-distribution step; a hosted service that distributes databases through it triggers AGPL §13. **This
+is the single highest-risk dependency on the plane.**
+
+**Written refusals — the pattern does not do these, and each refusal has a reason:**
+
+1. **It does not ship a life-cycle inventory database.** ecoinvent is a paid subscription; **the engine is
+   Globant's and the data is the client's line item from day one** (N93). Discovering this in delivery is
+   the failure mode this refusal exists to prevent.
+2. **It does not assert a single EU recycled-content percentage.** `.europa.eu` is unreachable from this
+   session, secondary sources conflict, and this KB's standing rule forbids citing a threshold without the
+   Official Journal. The deliverable carries **the conflict**, parameterised — see **P56**.
+3. **It does not produce a dismantling or depollution operations system as an adoption.** Nothing exists to
+   adopt. If the client wants one it is **new development, scoped and priced as such.**
+4. **It does not represent `ie_mcp` as a client-facing capability.** It is a developer-productivity tool
+   over package documentation; selling it as a circularity agent would misdescribe it.
+
+---
+
+## P56 🆕 — Recycled-content and recyclability declaration harness, **parameterised by jurisdiction because the dates genuinely conflict**
+
+**Plane:** vehicle circularity. **The problem this solves:** a client with EU and Brazilian exposure faces
+**two different obligations with two different earliest dates, and the EU figures cannot currently be
+verified against primary sources from this environment.** A harness that hard-codes one percentage produces
+a confident, wrong number.
+
+**The statutory projections, each labelled with its evidential status:**
+
+| Jurisdiction | Obligation as measured | Earliest date | Evidential status |
+|---|---|---|---|
+| **EU** | Reg. (EU) 2026/1738, in force **13-Aug-2026**, general application **1-Sep-2028**, phase-in to 2036. Recycled plastic in new vehicle types; **≥20% of that recyclate from closed loop** (ELVs or parts removed in use) per the provisional text. | ⚠️ **Conflicting:** 15% from 1-Sep-2032 (one source) · 15% within 6 years of entry into force and 25% within 10 (two sources) · a separate 30% ELV plastics *recycling* target from 1-Jan-2032 | 🔴 **Secondary only.** `eur-lex.europa.eu` and `www.europarl.europa.eu` both fail DNS resolution here. **Record all three readings; adopt none.** |
+| **EU (passport)** | Digital **Circularity Vehicle Passport**, content per **Art. 11**, third-party write access under **Art. 13(6)(c)** | **1-Sep-2032** | Secondary; distinct from the battery passport at 18-Feb-2027 (**N102**) |
+| **EU (strategy)** | Manufacturer corporate **circularity strategy** | **1-Sep-2029** | ⚠️ One source, **no article number** — carried as unverified |
+| **Brazil** | **MOVER, Law 14.902/2024** — demonstrate **80–95% of vehicle materials recyclable or reusable** | **2027** | Secondary (July-2026 commentary); ⚠️ **not read in the *Diário Oficial da União*** |
+| **China** | Interim Measures on retired NEV battery recycling, effective **1-Apr-2026**; **"vehicle-body integration"** — a missing battery renders the vehicle incomplete | **in force now** | Secondary; MOFCOM revision of the 2019 ELV Detailed Rules announced Nov-2026 |
+| **US / Canada** | **No federal ELV or EV-battery EPR regime** | — | Measured absence (**N100**): obligation arrives via customer/export requirements, not domestic law |
+
+**Wiring:** P55's spine, plus a declaration layer. One bill of materials → `brightway2-io` →
+material/mass composition per component → `premise` + `bw_timex` for the dated projection → `Regioinvent`
+for the regional variant → a per-jurisdiction rule module that emits the declaration **with its evidential
+status attached to every figure**.
+
+**Deliverable:** a recycled-content and recyclability declaration, **per component, with provenance**, plus a
+**delta report**: what the same vehicle declares under each jurisdiction, and **which figures rest on
+secondary sources**.
+
+**Written refusals:**
+
+1. **It does not emit a single consolidated "compliant / non-compliant" verdict for the EU.** The thresholds
+   are not primary-verified. It emits the computation and the three candidate thresholds.
+2. **It does not treat "40% recyclable" and "recycled content" as the same quantity.** Brazil's MOVER
+   measures **recyclability/reusability of materials**; the EU measures **recycled input content**. They are
+   different physical claims and a single field for both fabricates compliance.
+3. **It does not reuse the battery-passport data model for the Circularity Vehicle Passport.** Different
+   instrument, different scope, five years apart (**N102**).
+
+---
+
+## P57 🆕 — Regulatory-overlap instrument note as the billable artefact (CRMA Art. 28 × ELV Annex VI)
+
+**Plane:** vehicle circularity. **Why this is a pattern and not a footnote:** this pass measured the first
+instance in this KB of **a practitioner publishing an unresolved regulatory-overlap question in a public
+tracker, with article numbers, before any vendor has modelled the product group** — and that question names
+exactly the artefact class nobody sells.
+
+**The question, as recorded in [odal-node/dpp-core](https://github.com/odal-node/dpp-core) issue #425**
+(open, opened 2026-10-08, labelled `blocked/legal-advice`, `compliance`, `type/decision`): **Art. 28(8) of
+Reg. (EU) 2024/1252** (Critical Raw Materials Act) provides that where Union harmonisation legislation sets
+recycling-information requirements for **permanent magnets**, those requirements apply *in place of* Art. 28.
+Does Reg. (EU) 2026/1738 therefore displace Art. 28(3)–(7) for motor vehicles? The tracker argues **not
+cleanly**: Annex VI point 2 of 2026/1738 covers some e-drive motor information but **not** everything
+Art. 28(4) requires (responsible person's details, magnet chemical composition, coatings/glues/additives);
+**Recital 37 says the Art. 28 labelling obligations apply**; and Art. 28(8) can be read **per requirement or
+per product**, a choice that changes the answer.
+
+**The pattern:** produce the **applicability analysis**, not the legal position.
+
+| Step | What is produced | Boundary |
+|---|---|---|
+| 1 | An instrument register: every instrument touching the client's product group, with its dates and its evidential status | Reads public sources and public trackers |
+| 2 | An **overlap matrix**: requirement × instrument × "displaced / additional / unresolved" | Marks unresolved as **unresolved**; does not resolve it |
+| 3 | A data-model impact note: which fields the overlap adds or removes, and the cost of each reading | Engineering consequence, not legal advice |
+| 4 | A watch list wired to the public trackers that carry the question | Monitoring, not representation |
+
+**Written refusals, and the first is the one that keeps this pattern honest:**
+
+1. **It does not answer the legal question.** The repository that raised it says it is blocked pending a
+   lawyer's reading, and **this KB could not primary-verify Art. 28(8) or Recital 37 because `.europa.eu`
+   is unreachable from this session.** The deliverable records the question, the readings and the
+   consequences; **a qualified lawyer answers it.**
+2. **It does not file, sign or submit anything on the client's behalf**, and it does not draft the client's
+   position to a regulator.
+3. **It does not present the tracker's reasoning as settled law.** It is cited as a practitioner's argument
+   with its provenance, date and labels — which is also how it is recorded in **N103**.
+4. **It does not promise that the overlap will be resolved before a programme milestone.** The honest
+   planning input is that **both readings must be survivable**, which is a design requirement.
+
+**Why a client pays for it:** the engineering cost of the two readings differs (three extra mandatory
+fields per magnet-bearing component, or none), the decision cannot be deferred past data-model freeze, and
+**the analysis is reusable across every product group the client sells into the EU.** This is the
+**"evidential capability, not time saved"** structure that the legal KB's P66 named and the retail KB's P50
+reproduced — **third appearance, third industry.**

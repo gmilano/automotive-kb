@@ -965,6 +965,42 @@ pending appeal; Senate Republicans appealed the waiver ruling **4 Nov 2026**. **
 **Gap:** no open fleet-CO2 or type-approval tooling of US origin beyond the national labs' physics
 libraries — and those are deliberately *engineering* tools, not compliance filings.
 
+### ♻️ Vehicle circularity — North America (added 2026-11-30, seventh pass)
+
+🔴 **The finding is a measured absence, and it changes how an engagement is sold here.** There is **no
+federal extended-producer-responsibility regime for end-of-life vehicles or EV batteries in either the
+United States or Canada.** What exists:
+
+| Instrument | Status as measured | Consequence |
+|---|---|---|
+| US federal EPR | **None for ELVs or EV batteries.** The EPA is *developing* a battery EPR framework; there are no federal EPR regulations today. | No federal compliance deliverable to sell. |
+| US states | **33 states + D.C.** have EPR laws covering *certain products*; battery and electronics EPR is advancing state by state. | Any US programme is **per-state**, like the fifth pass's state-parameterised model inventory. |
+| US transport of used batteries | **DOT hazardous-materials regulations.** | A logistics/handling constraint, not a circularity-reporting one. |
+| Canada federal | **None.** Battery policy is provincial. | — |
+| British Columbia | Plan to bring EV batteries into its EPR programme is **paused / cancelled** (reported as of 2025). | A programme planned against BC EPR has lost its driver. **Verify before quoting.** |
+| Québec | **2023 voluntary, industry-led** take-back programme. | Participation, not obligation. |
+| Ontario | **No EV-specific end-of-life rules.** | — |
+
+**No 2026 US or Canadian instrument specifically covering end-of-life vehicles was found.** This is a
+searched absence, recorded as such (**N100**) — not an unexamined region.
+
+**So what drives a North American circularity engagement?** **Customer and export requirements, not
+domestic law.** A North American supplier selling into the EU inherits Reg. (EU) 2026/1738 through its
+customer, exactly as the data-space pass found for the battery passport — *the same plumbing sold twice*.
+That is the pitch here, and it is an honest one.
+
+**The regional supply, and it is better than the regional law.** Two of this plane's substantive artefacts
+are North American: [CIRAIG/Regioinvent](https://github.com/CIRAIG/Regioinvent) (28★, **BSD-3-Clause**,
+pushed 2026-11-03) and [MaximeAgez/pylcaio](https://github.com/MaximeAgez/pylcaio) (47★, **GPL-2.0**), both
+from **CIRAIG at Polytechnique Montréal** — and the licence gap between them is the whole Layer S lesson in
+one institution. [NatLabRockies/PV_ICE](https://github.com/NatLabRockies/PV_ICE) (45★, BSD-3-Clause) is the
+US national-lab circularity mass-flow model **for solar, not vehicles** — the template, not the product.
+
+**Opportunity, stated as scope:** an **export-driven** circularity declaration programme (P56) for a NA
+supplier with EU customers, built on BSD-3 engines, with the per-state EPR layer kept separate because it
+answers a different question. **Declared gap:** Mexico is treated in the LATAM block; no US state ELV
+statute was identified, and no primary US or Canadian source was read this pass.
+
 ### EMEA
 
 #### 🆕 2026-11-28 (second pass) — software update: **the CRA splits the OEM from its own suppliers, and that boundary is the billable artefact**
@@ -1589,6 +1625,50 @@ emissions instrument in the world**, and the supply to serve it is missing.
 
 **Gap:** no EMEA-origin *permissive* artefact on this plane. The EU-origin supply is JRC's, and it is EUPL.
 
+### ♻️ Vehicle circularity — EMEA (added 2026-11-30, seventh pass)
+
+**This is the region with the law, and the law is now in force.** **Regulation (EU) 2026/1738** on
+circularity requirements for vehicle design and management of end-of-life vehicles: published **OJ
+L 2026/1738 on 24-Jul-2026**, **entry into force 13-Aug-2026**, **general application 1-Sep-2028**, phasing
+through **2036**. It **repeals Directive 2000/53/EC** and the **3R type-approval Directive**.
+
+🔴 **Instrument limitation that governs this entire block.** `eur-lex.europa.eu` **and**
+`www.europarl.europa.eu` both fail DNS resolution in this session — the 2026-11-28 pass logged the first,
+this pass establishes that **the block covers the whole `.europa.eu` family**. **Every figure below is
+secondary and labelled, and where sources conflict the conflict is printed rather than resolved.** This KB's
+standing rule (no threshold or entry-into-force date without the Official Journal) is **not satisfied here**.
+
+| Provision | What secondary sources say | Status |
+|---|---|---|
+| Entry into force | **13-Aug-2026** | ✅ Corroborated by **three** independent secondary sources; ⚠️ one further source says 20-Sep-2026 |
+| General application | **1-Sep-2028**, phase-in to 2036 | Secondary, consistent |
+| Adoption | Parliament plenary **18-Jun-2026**; Council **29-Jun-2026**; one source gives **8-Jul-2026** as date of the act; trilogue deal **12-Dec-2025** | ⚠️ **Conflicting** |
+| Recycled plastic in new vehicle types | **15% from 1-Sep-2032** · *or* **15% within 6 years of entry into force, 25% within 10** · plus a separate **30% ELV plastics recycling target from 1-Jan-2032** | 🔴 **Three irreconcilable readings. None adopted.** |
+| Closed-loop share | **≥20%** of the recycled plastic from closed-loop (ELVs or parts removed during use) | Secondary (provisional text) |
+| Flexibility | Commission may **delay or revise down** the plastic targets if recyclate is scarce or too expensive; bio-based materials and tyre elastomers may count after a Commission review | Secondary — **a target with a built-in escape clause is a different commercial risk from a hard one** |
+| Digital **Circularity Vehicle Passport** | Mandatory from **1-Sep-2032**; content per **Art. 11**; third-party write access constrained under **Art. 13(6)(c)**, so workshops get no unrestricted edit rights | Secondary; **distinct from the battery passport at 18-Feb-2027** (N102) |
+| Manufacturer circularity strategy | By **1-Sep-2029** | ⚠️ One source, **no article number** — unverified |
+| CRMA overlap | **Art. 28(8) of Reg. (EU) 2024/1252** vs Annex VI point 2 and Recital 37 of 2026/1738, for **permanent magnets** | 🔴 **Open, unresolved, publicly tracked** (N103, P57) |
+
+**Market structure:** recycled **polyolefins** are expected to supply roughly **75%** of recyclate volumes,
+so the supply constraint is concentrated in one material family rather than spread across the bill of
+materials. **IDIS** — the incumbent, **proprietary** standardised dismantling-information system — is the
+system of record this regulation lands on, and **how the regulation formally ties to IDIS could not be
+established** from this session. Declared gap.
+
+**Supply:** the accounting stack is substantially European — **GreenDelta** (openLCA, MPL-2.0, Germany),
+**polca/premise** (BSD-3, pushed the day of this pass), **activity-browser** (LGPL-3.0), **Paul Scherrer
+Institut** behind `wurst`. **And the compliance artefact for this regulation does not exist**: somebody
+built an Apache-2.0 per-regulation tracker for the EU *packaging* regulation within weeks
+([eu-ppwr-compliance-tracker](https://github.com/HyVoid/eu-ppwr-compliance-tracker)); for 2026/1738, in
+force since August, **nobody has**.
+
+**Opportunity, stated as scope:** the **declaration harness (P56)** plus the **overlap instrument note
+(P57)** — and the second is the one with no competitor, because it requires reading two instruments against
+each other rather than implementing one. **Sequence matters:** the data-model freeze for a 2032 passport
+happens years earlier, so the CRMA overlap must be decided as a **design requirement that survives both
+readings**, not deferred.
+
 ### APAC
 
 #### 🆕 2026-11-28 (second pass) — software update: **APAC has the live duty, the enforcement machinery AND the volume. It is the best-configured region in this plane.**
@@ -2187,6 +2267,45 @@ argument for building the engine in P53 rather than a per-client spreadsheet.**
 
 **Gap:** no APAC-origin artefact anywhere on this plane, at any tier — not in the physics layer, not in the
 regulator layer, not in the agent layer. Declared, measured, do not re-run expecting output.
+
+### ♻️ Vehicle circularity — APAC (added 2026-11-30, seventh pass)
+
+**This is the region where the obligation is already operating, and China's mechanism is the sharpest on
+the plane.**
+
+| Jurisdiction | Instrument and date | The mechanism that matters |
+|---|---|---|
+| **China** | **Interim Measures on recycling retired NEV power batteries** — published **Jan-2026**, **effective 1-Apr-2026**. A shift from policy guidance to a **mandatory compliance framework**. | 🔴 **"Vehicle-body integration" scrapping: a missing battery means the vehicle is deemed incomplete.** The battery becomes part of the vehicle's legal identity at end of life. The former **"cascade utilization"** concept was **removed**, tightening the boundary for retired batteries. |
+| **China** | **Apr-2026:** five agencies open a joint enforcement campaign. | Targets irregular battery transactions, **traceability non-compliance**, illegal dismantling, substandard products, unlicensed operators. **Traceability is enforced, not aspirational.** |
+| **China** | **Nov-2026:** Ministry of Commerce **+ eight other departments** call for revising the **Detailed Rules** under the **2019** ELV recycling measures, promoting integrated NEV-plus-battery scrapping; target of a complete collection and sound final-processing system **by 2030**. | **The rules are being rewritten right now** — a programme scoped against the 2019 Detailed Rules is scoped against a moving target. |
+| **India** | Vehicle scrappage via **Registered Vehicle Scrapping Facilities (RVSF)** and a **Certificate of Deposit (CoD)**; **only an RVSF can issue a CoD**. | The CoD is the transferable instrument the incentive hangs on — the natural data object for a system. |
+
+🔴 **India's figures all conflict, and the conflict is the finding.** Every number below comes from
+commercial blogs, **no MoRTH primary source was read**, and they disagree with each other:
+
+| Quantity | Readings found | Note |
+|---|---|---|
+| RVSF count | **80+** · **129+ across 21 states** | Coverage reported as thin outside the Delhi-NCR / Maharashtra / Gujarat / Tamil Nadu corridors |
+| Road-tax rebate | **25% private / 15% commercial** · a **proposal up to 50%** | 🔴 **Road tax is a state subject** — the actual rebate depends on each state's own notification, so a national figure is meaningless |
+| Age thresholds | **15y private / 8y commercial** · **20y private / 15y commercial** | Government vehicles over 15 years reported as mandatorily scrapped |
+| Scrap value | **4–6% of ex-showroom price** · **₹15,000–50,000** for a small car | Not reconcilable |
+| ELV volume | NITI Aayog estimate of **~15 M ELVs over 3–5 years** | ⚠️ **Not confirmed in any primary NITI Aayog document — not adopted** |
+
+**Regional context (generic AI-automotive legs, all consistent with held material):** KPMG's 2026 survey
+positions ASPAC as a key driver of the next phase of automotive transformation, with electrification and
+software adoption differing widely by market; an APEC automotive dialogue in Shanghai (May-2026) featured
+Yinwang Intelligent Industry and Tesla on expanding advanced driving adoption. Named APAC players across
+sources: Toyota, Baidu, Honda, Hyundai, Denso, Pony.ai, NVIDIA.
+
+⚠️ **Not adopted:** a figure of **9.8 M ELVs collected by end-2025 (4.7× 2020)** traces only to Baidu Baike.
+**Declared gaps:** Japan and Korea ELV/battery-recycling instruments **were not searched** this pass; no
+MIIT, MOFCOM or MoRTH primary source was read; APAC-origin open-source supply on this plane measured **zero**.
+
+**Opportunity, stated as scope:** for China, a **traceability and integrated-scrapping evidence layer** —
+the enforcement campaign makes traceability the live risk, and the Detailed-Rules rewrite makes the rule
+layer the thing that must be swappable. For India, the honest first deliverable is **not** a compliance
+engine but a **per-state applicability map** over the RVSF/CoD workflow, because the incentive is set
+state by state and no primary source has been read.
 
 ### LATAM
 
@@ -2922,6 +3041,52 @@ An informed gap: do not re-run the same query expecting output; go to DOF/SEMARN
 **Gap:** no Brazilian or Mexican *regulator-published* tool. LATAM's presence here is **academic**, not
 regulatory — the inverse of EMEA, where it is regulatory and not permissive.
 
+### ♻️ Vehicle circularity — LATAM (added 2026-11-30, seventh pass)
+
+🔴 **This region has the earliest binding circularity date measured on this plane, and the thinnest supply
+to meet it — and that combination is the finding.**
+
+| Jurisdiction | Obligation as measured | Date | Status |
+|---|---|---|---|
+| **Brazil** | **MOVER programme, Law 14.902/2024** — manufacturers must demonstrate that **80–95% of vehicle materials are recyclable or reusable** | **2027** | Secondary (July-2026 commentary); ⚠️ **not read in the *Diário Oficial da União*** |
+| **Brazil** | ~**600,000 EVs** and Chinese OEM entry reshaping automotive recycling | in progress | Trade press |
+| **Brazil / Mexico** | Developing **national ELV strategies** — data collection, licensing, industry training | not dated | ⚠️ Source ~11 months old |
+| **Mexico** | Reported discussion of a law with **traceability and recycled-content requirements** | **no details, no status** | 🔴 Recorded as **not established** |
+| **Argentina** | 🔴 **No dedicated national ELV framework.** ELVs fall under general environmental and hazardous-waste law; reported momentum toward EU-ELV-like rules | none | UNECE-hosted presentation |
+
+**Why the 2027 date matters more than the EU's 2032.** Brazil's MOVER obligation bites **before** the EU's
+general application (1-Sep-2028) and **five years before** the EU's recycled-content targets. **A LATAM
+engagement on this plane is therefore the nearest deadline, not the most distant** — the inverse of the
+usual regional ordering in this KB, and the same inversion the 2026-11-28 aftermarket pass found for AI
+adoption (**N99**).
+
+🔴 **And the two obligations are not the same physical claim.** MOVER measures **recyclability/reusability
+of materials**; Reg. (EU) 2026/1738 measures **recycled input content**. A model with one field for both
+fabricates compliance in at least one jurisdiction — written into **P56** as a refusal.
+
+**Measured supply, and it is one artefact.** [fr3dyos/mcp-LCA-UFRJ](https://github.com/fr3dyos/mcp-LCA-UFRJ)
+(Universidade Federal do Rio de Janeiro) is **the only LATAM-origin artefact on this plane**: **0★, no
+licence file** across 13 probed paths, HEAD 2026-08-16. It is tabled in `agents/top.md` because its
+existence and origin are the finding, **not because it is usable** — without a licence it cannot be built
+on.
+
+**Regional regulatory context (carried, consistent with held material):** CMS describes LATAM autonomous
+driving as promotion and incentive with regulation still under institutional study; **Colombia** regulates
+circulation of automated driving systems **up to SAE level 3**; Brazil has a pending AI bill; Baker
+McKenzie notes **no LATAM country has a fully mature, harmonised AI regime**. Brazil's **MOVER** also
+supports domestic automotive R&D, which is the funding route an engineering-led engagement attaches to.
+
+**Opportunity, stated as scope:** a **MOVER recyclability declaration** built on the BSD-3/MIT accounting
+spine (**P55**) with the EU projection alongside (**P56**) — one material model, two statutory
+projections, **the conflicting dates recorded as conflicts**, and the deliverable being the declaration plus
+a delta report. The widest obligation-to-tooling gap on the plane sits exactly where the deadline is
+nearest, which is the commercial argument for being there first.
+
+**Declared gaps:** no *Diário Oficial da União*, *Diario Oficial* or **DOF** text was read this pass — the
+fleet's standing rule, reached for a fourth consecutive compliance plane, is that **no percentage, threshold
+or entry-into-force date should be cited without reading the official gazette**, and it is **not satisfied
+for any LATAM figure above**. Chile, Colombia and Peru ELV instruments were **not searched**.
+
 ### Global
 
 #### 🆕 2026-11-28 (second pass) — software update: **one evidence pipeline satisfies every region, because the three regimes ask for the same facts in different tenses**
@@ -3476,6 +3641,61 @@ not.**
 type-approval submission. The certified path runs through a **technical service** and, for EU CO2/NEDC
 correlation, through **CO2MPAS** — which is EUPL and three years stale. **Say so in the proposal.** The
 pattern that encodes this is **P52**; the licence-triage artefact that keeps it honest is **P54**.
+
+### ♻️ Vehicle circularity — Global (added 2026-11-30, seventh pass)
+
+**The global finding is a layer inversion, and it is the most transferable thing this pass produced.**
+
+On every earlier plane in this KB the open substrate sat *underneath the product*: protocol stacks under
+charging, physics engines under emissions, VIN decoders under claims. **On the circularity plane the
+substrate sits beside the product, in a different discipline.**
+
+| Tier | Measured state | Consequence for an engagement |
+|---|---|---|
+| **ELV operations** (dismantling, depollution, scrapping, parts harvest) | 🔴 **Empty — third consecutive independent measurement.** `end-of-life vehicle dismantling` = 1 repo (0★, unlicensed, and it is a scrap-yard's marketing site); `vehicle scrappage` = 2 repos (both 0★, unlicensed); two earlier passes found only `Saalamandras/odoo-vfu-manager` (0★, unlicensed). | **Nothing to adopt. Price as new development.** Do not re-probe — this is a settled property of the plane. |
+| **Material accounting** (LCA, material-flow analysis) | ✅ **Large, maintained, permissive at the engine.** 20 artefacts tabled; BSD-3 and MIT at the core; `premise`, `brightway2`, `activity-browser` and `volca` all pushed on the day of this pass. | **Adopt it.** This is the customisable base, and it is in industrial ecology rather than automotive software. |
+| **Reference data** (life-cycle inventory) | 🔴 **Paid subscription — ecoinvent.** No permissive substitute found. openLCA conditions model sharing on *"provided the database licenses allow it."* | **Client line item from day one** (N93). |
+| **Agent layer** | ✅ **Exists, permissive, young.** `volca` (Apache-2.0, LCA engine **with MCP**, pushed 2026-11-30), `ie_mcp` (BSD-3, developer-facing), plus three 0–1★ MCP servers. | Real, but shallow. The **domain** agent the law calls for does not exist. |
+
+### 🔴 Third independent sighting of **permissive tool, paid register** — now this KB's most reliable prediction
+
+| Plane | The free part | The rented part |
+|---|---|---|
+| Post-crash claims (fifth pass) | VIN identity, damage localisation (ISC/BSD/MIT) | **Priced parts catalogue** — CCC / Solera / Tractable |
+| Energy & emissions (sixth pass) | FASTSim, RouteE, VEIN (permissive physics) | **Commercial emission-factor API** (climatiq) |
+| **Circularity (this pass)** | Brightway, premise, Regioinvent, ODYM, volca | **ecoinvent** — the life-cycle inventory database |
+
+**Three planes, three disciplines, one mechanism: the code is given away and the reference data is rented.**
+Treat it as the default expectation on any compliance plane, and make the subscription explicit in the
+proposal rather than discovering it in delivery.
+
+### The licence gradient runs **by component inside one ecosystem**
+
+Earlier passes found gradients *between* tiers. Here the gradient is *inside* one stack and tracks
+**function**: engines **BSD-3** (`brightway2`, `premise`, `pathways`, `pulpo`, `Regioinvent`), hybridisation
+**GPL-2.0** (`pylcaio`), GUI and plugin **LGPL-3.0** (`activity-browser`, `ScenarioLink` — byte-identical
+licence files), desktop application **MPL-2.0** (`olca-app`), and **database distribution AGPL-3.0**
+(`unfold`). 🔴 **The strongest copyleft sits precisely on the step that moves data.** Rule, generalising the
+retail pass's monorepo rule one level up: **resolve the licence at the component you will ship, not at the
+ecosystem you will cite.** "We built on Brightway, which is BSD" plus shipping `unfold` means you shipped
+AGPL.
+
+### Global context (generic legs, recorded as consistent with held material)
+
+The four mandated global prose legs returned **openpilot, DrivingBench, DriveZero, CarDash, Apollo,
+Alpamayo, Huly, Krayin, ERPNext** and the consultancy layer (**PwC >$80B announced 2021–2025 with ~$30B more
+in early 2026; adoption 47% → 72% by 2030; IBM digital+software = 15% of total auto revenue; CES 2026's
+"AI-defined vehicle"**) — **all already held**. **52nd consecutive pass with zero new unheld repositories
+from the English-prose web legs.** Newly noted and placed: **Capgemini (July-2026, 800 executives): 35% of
+organisations pursuing AI adoption report agentic AI in engineering, 33% starting pilots**; the Commission's
+**Apply AI Strategy** consultation; and a **California** requirement effective **1-Jul-2026** that the
+Alliance for Automotive Innovation asked lawmakers to revise as *"technically unworkable"* (⚠️ the
+requirement's substance was not confirmed — recorded as a lead, not a fact).
+
+**Globant's position on this plane, in one line:** **own the accounting and the evidence, build the
+operations because nothing exists, rent the inventory database, and never put Globant's name on a
+redistribution of licensed LCI data** — the same boundary the fifth pass drew at the parts catalogue, now
+drawn at ecoinvent.
 
 ## Globant positioning
 

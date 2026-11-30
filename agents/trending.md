@@ -8,6 +8,75 @@ updated: 2026-11-30
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-30 (seventh pass) — vehicle circularity: the **operations** tier is empty for the third consecutive measurement, and the agent tier that *does* exist is an **LCA engine that speaks MCP**
+
+**Window:** 2026-11-30 ~12:40Z. **Section 19 of 19** in this append-only log; all eighteen earlier dated
+sections are preserved below, unmodified.
+
+**Plane chosen by control grep over the eight cloned files before any search ran**, per the fleet rule:
+`remanufactur` 0, `dismantl` 0, `recycl` 0, `shredder` 0, `second life` 0, `circular economy` 0,
+`recycled content` 0, `critical raw material` 0, `CRMA` 0, `black mass` 0, `battery recycling` 0,
+`scrappage` 0, `ELV Regulation` 0, `LCA` 0, `brightway` 0, `openLCA` 0, `ecoinvent` 0, `life cycle` 0,
+`GREET` 0, `material flow` 0. This KB's own `agents/top.md` line 43 nominated the end-of-life-vehicle
+plane as *"virgin ground, not covered"*; this pass takes it.
+
+**🔴 Boundary written before writing anything else — what this pass does NOT reopen.** `DPP` has **19 real
+word-boundary hits**: the battery passport (Reg. (EU) 2023/1542, 18-Feb-2027) and generic DPP tooling are
+**held** from the 2026-11-24 data-space pass. The **Circularity Vehicle Passport** created by the new ELV
+Regulation is a **different instrument with a different date** (see N102) and is new ground. Also held and
+not re-probed: emissions/Euro 7 (sixth pass, this morning), post-crash claims and `salvage` (fifth pass —
+its 7 real hits are insurance total-loss, not dismantling), aftermarket catalogue / TecDoc, homologation
+and CO2MPAS.
+
+### What moved
+
+**The agent tier on this plane exists, it is permissive, and one artefact was pushed during this pass.**
+
+| Repo | ★ | Licence (byte-read today) | HEAD | Why it is here |
+|---|--:|---|---|---|
+| [ccomb/volca](https://github.com/ccomb/volca) | 12 | ✅ **Apache-2.0** (11,357 B, `7df059597099`) | **2026-11-30** | **The headline artefact.** A full LCA engine — sparse-matrix inventories and impact scores, supply-chain walking, what-if supplier swaps — that answers *"from the command line, over HTTP, from Python and through MCP for AI assistants."* Reads EcoSpold 2/1, SimaPro CSV, ILCD, openLCA JSON-LD and Brightway Excel. **Pushed the day of this pass.** |
+| [JonasKlimt/ie_mcp](https://github.com/JonasKlimt/ie_mcp) | 3 | ✅ **BSD-3-Clause** (1,527 B, `7570cc6a7c3a`) | 2026-11-11 | MCP server over the **installed** source and matching docs of **56 industrial-ecology packages** (the whole Brightway ecosystem). Its stated purpose is to stop version mismatch and hallucinated API answers. **A developer-productivity agent, not a domain agent** — tabled as what it is. |
+| [odal-node/dpp-core](https://github.com/odal-node/dpp-core) | 2 | ✅ **Apache-2.0** (10,787 B, `3e57f4e4e07a`) | 2026-11-29 | Product-passport core whose **public issue tracker carries the sharpest legal question on this plane** — see N103. |
+| [greencalculus/greencalculus-mcp](https://github.com/greencalculus/greencalculus-mcp) | 0 | ✅ **MIT** (1,070 B, `6853013177d1`) | 2026-09-16 | MCP server over *sourced* carbon emission factors. **Permissive wrapper, someone else's register** — the same shape as N93. |
+| [prism-lca/life-cycle-assessment-mcp](https://github.com/prism-lca/life-cycle-assessment-mcp) | 1 | ❌ **No licence file** (probed 13 paths incl. case variants) | 2026-11-25 | "LCA engine with MCP and REST server." Fresh, on-plane, and **unusable as a base** until licensed. |
+| [fr3dyos/mcp-LCA-UFRJ](https://github.com/fr3dyos/mcp-LCA-UFRJ) | 0 | ❌ **No licence file** (probed 13 paths incl. case variants) | 2026-08-16 | **The only LATAM-origin artefact measured on this plane** (UFRJ, Rio de Janeiro). Tabled at 0★ because its *existence and origin* are the finding — see the LATAM block in `intel/market.md`. |
+
+**🔴 The non-finding, and it is the third independent confirmation rather than a new measurement:** the
+**ELV operations tier does not exist.** `end-of-life vehicle dismantling` returns **one** repository —
+[timeandspacemedia160/Kw-Auto-Wreckers](https://github.com/timeandspacemedia160/Kw-Auto-Wreckers), 0★, no
+licence, and it is **a scrap-yard's marketing site, not software**. `vehicle scrappage` returns **two**,
+both 0★ and unlicensed ([AnushaaPV/ScrapNet](https://github.com/AnushaaPV/ScrapNet-A-Blockchain-Based-Vehicle-Scrappage-System),
+a student blockchain project, and [Mahsa-NHH/WeightProject](https://github.com/Mahsa-NHH/WeightProject)).
+Two earlier passes already measured `Saalamandras/odoo-vfu-manager` (0★, unlicensed) as the only ELV Odoo
+module. **Three measurements, three empties — this is now a settled property of the plane, not a thin
+search.** Do not re-probe for an operations platform.
+
+### Instrument notes from this pass (they changed what got tabled)
+
+- 🔴 **`NOASSERTION` means *unresolved*, never *unlicensed* — 3 for 3 this pass.** `IndEcol/pymrio` (227★)
+  → **LGPL-3.0** (7,375 B); `polca/wurst` (46★) → **BSD-2-Clause** (1,330 B); `NatLabRockies/PV_ICE` (45★)
+  → **BSD-3-Clause** (1,670 B). Set against the retail pass, where `NOASSERTION` at ~3.6 KB hid a
+  *restrictive* BSL, the field now spans **BSD-2 to BSL**. It carries no information in either direction;
+  only the byte-read does.
+- 🔴 **A new cause of `NOASSERTION`, and it is a false *negative*.** `polca/wurst`'s LICENSE opens with the
+  literal line **`License template`** — an unedited placeholder header — above a complete, operative BSD-2
+  grant naming Chris Mutel and the Paul Scherrer Institut. The stray line defeats GitHub's classifier.
+  **A permissive filter keyed on GitHub's licence field discards a genuinely BSD-2 repo.** Same class as
+  the retail pass's split-licence monorepo (a repo made to look *less* permissive than it is), different
+  cause: there it was directory layout, here it is one line of prose.
+- 🔴 **`topic:lca` is a vocabulary collision, not a topic.** Its top two by stars are
+  `shenwei356/taxonkit` (486★, NCBI taxonomy) and a competitive-programming template repo (443★): in
+  bioinformatics and computer science **LCA = Lowest Common Ancestor**. `activity-browser` ranks **third
+  in its own topic**. Measurement risk on this plane, and the same shape as the retail pass's finding that
+  `topic:workforce-management` already means fleet-of-agents.
+- ⚠️ **The artefact name is itself a generic phrase.** Searching `activity-browser` returns voice-activity
+  detection and browser extensions; only `org:LCA-ActivityBrowser` finds the 211★ Brightway GUI. Paired
+  with `material flow analysis industrial ecology` (4 terms) = **0 repos** against `org:IndEcol` →
+  ODYM 106★ MIT and pymrio 227★, this is the **5th and 6th confirmation of this KB's short-query rule**.
+- ⚠️ **Substring traps re-confirmed over the corpus, 7th consecutive pass.** `tire` 51 raw → **0**
+  word-boundary (all `en*tire*`); `taxi` 42 → **2** (all `*taxi*onomy`); `circular` 5 → **0** (Spanish
+  `circulares`); `ACES` 85 → 13; `PIES` 14 → 9. **Inspect the matches, never the count.**
+
 ## 2026-11-30 (sixth pass) — the emissions plane's agent tier is **corporate carbon accounting wearing automotive clothes**, and Euro 7 went live with no agent for it
 
 **Window:** 2026-11-30 ~00:40Z. **Section 18 of 18** in this append-only log; all seventeen earlier dated

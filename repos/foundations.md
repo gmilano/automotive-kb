@@ -1233,6 +1233,64 @@ The one permissive, current, policy-side asset is
 
 ---
 
+## ♻️ Layer S — the **vehicle circularity & material-accounting** substrate (added 2026-11-30, seventh pass)
+
+The seventh pass's plane: **end-of-life vehicles, recycled content and life-cycle material accounting.**
+Virgin by control grep over the eight cloned files (`remanufactur` 0, `dismantl` 0, `recycl` 0,
+`recycled content` 0, `circular economy` 0, `scrappage` 0, `CRMA` 0, `LCA` 0, `brightway` 0, `openLCA` 0,
+`ecoinvent` 0, `material flow` 0, `ELV Regulation` 0).
+
+🔴 **Layer letter note.** This file already uses **`Layer R` twice** — the fourth pass's virtual-engineering
+layer and the sixth pass's energy-and-emissions layer. That collision is recorded rather than fixed:
+renumbering would rewrite history in a file whose value *is* its history. This layer is **S**.
+
+**The structural fact that decides how to use this layer:** the **operations** tier of this plane
+(dismantling, depollution, scrapping) is **empty for the third consecutive measurement**, while the
+**accounting** tier below is substantial and permissive. There is nothing here to customise and a great
+deal here to compute — see **N92**.
+
+### S.1 — The engine tier: build freely
+
+| Repo | Licence (byte-read) | ★ | HEAD | Branch | Why it is a base |
+|---|---|--:|---|---|---|
+| [polca/premise](https://github.com/polca/premise) | ✅ **BSD-3-Clause** (1,569 B, `9fb8038707c9`) | 193 | **2026-11-30** | `master` | Builds **prospective** LCA databases by coupling integrated-assessment-model output to an LCI database. The artefact that turns "today's impact" into "impact under a 2032 scenario" — which is the shape every recycled-content target needs. |
+| [brightway-lca/brightway2](https://github.com/brightway-lca/brightway2) | ✅ **BSD-3-Clause** (1,514 B, `00983cefb3f5`) | 147 | **2026-11-30** | `master` | The framework metapackage. Copyright now reads **Brightway Labs GmbH** — a commercial entity behind the stack, which is a maintenance signal and a diligence item. |
+| [brightway-lca/brightway2-calc](https://github.com/brightway-lca/brightway2-calc) | ✅ **BSD-3-Clause** (1,499 B, `6f712099f23b`) | 28 | **2026-11-30** | `main` | The calculation engine proper. |
+| [brightway-lca/brightway2-io](https://github.com/brightway-lca/brightway2-io) | ✅ **BSD-3-Clause** (1,498 B, `76dfe4956b91`) | 44 | 2026-11-18 | `main` | Import/export — **the component that touches the licensed databases**, so the one whose terms matter most in a delivery. |
+| [brightway-lca/bw_timex](https://github.com/brightway-lca/bw_timex) | ✅ **BSD-3-Clause** (1,674 B, `012dc70db4fc`) | 56 | 2026-10-29 | `main` | Time-explicit LCA. A dated target is a time-explicit claim; this is the component that makes it one. |
+| [polca/pathways](https://github.com/polca/pathways) | ✅ **BSD-3-Clause** (1,521 B, `688048c8c34d`) | 24 | 2026-10-15 | `main` | Scenario-wide LCA across a whole pathway rather than one product. |
+| [flechtenberg/pulpo](https://github.com/flechtenberg/pulpo) | ✅ **BSD-3-Clause** (1,530 B, `8a3e554357f0`) | 37 | 2026-10-06 | `master` | Life-cycle **optimisation**: picks a configuration rather than scoring one. The nearest thing on this plane to a decision engine. |
+| [CIRAIG/Regioinvent](https://github.com/CIRAIG/Regioinvent) | ✅ **BSD-3-Clause** (1,529 B, `1383731a1232`) | 28 | 2026-11-03 | `master` | Regionalises LCI processes using trade data — **the mechanism that makes a global dataset answer a regional question**, which is exactly the NA/EMEA/APAC/LATAM problem this KB is organised around. |
+| [IndEcol/ODYM](https://github.com/IndEcol/ODYM) | ✅ **MIT** (1,117 B, `e3eb94374b2a`) | 106 | ⏸ 2025-09-26 | `master` | Open Dynamic Material Systems Model — the dynamic material stock-and-flow framework. **No push in 14 months**; the method and the MIT grant are the value. |
+| [IndEcol/RECC-ODYM](https://github.com/IndEcol/RECC-ODYM) | ✅ **MIT** (1,071 B, `f928c3957e2e`) | 32 | 2026-11-13 | `master` | The Resource-Efficiency / Climate-Change model on ODYM. **The closest existing artefact to a vehicle-fleet material model** — start here rather than from nothing. |
+| [matthieu-str/mescal](https://github.com/matthieu-str/mescal) | ✅ **MIT** (1,072 B, `6c57d56c383b`) | 13 | 2026-11-20 | `master` | Couples energy-system models to LCA. |
+| [IndEcol/IE_data_commons](https://github.com/IndEcol/IE_data_commons) | ✅ **MIT** (1,075 B, `73ae71edc744`) | 28 | 2026-11-25 | `master` | A commons of structured industrial-ecology data — the open counterweight to the paid register, and the right place to look before buying. |
+| [ccomb/volca](https://github.com/ccomb/volca) | ✅ **Apache-2.0** (11,357 B, `7df059597099`) | 12 | **2026-11-30** | `main` | Listed here as well as in the agent tier because it is **both**: an engine and an MCP surface. Reads six LCA interchange formats. |
+
+### S.2 — The tier to architect around, not to embed
+
+| Repo | Licence (byte-read) | ★ | HEAD | The constraint, stated plainly |
+|---|---|--:|---|---|
+| [GreenDelta/olca-app](https://github.com/GreenDelta/olca-app) | ⚠️ **MPL-2.0** (16,726 B, `9744cedce099`) | 273 | 2026-11-26 | **File-level copyleft.** Modify openLCA's own files and those files must be published; a separate module that calls it need not be. Mirrors the SUMO/EPL-2.0 decision the sixth pass already made — **separate module from day one**. |
+| [LCA-ActivityBrowser/activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | ⚠️ **LGPL-3.0** (7,651 B, `3b7f43ac63ac`) | 211 | **2026-11-30** | The GUI over a BSD-3 engine. **Link against it; do not fold it into a closed product.** If the client needs a bespoke UI, build it on the BSD-3 engine and leave this one alongside. |
+| [IndEcol/pymrio](https://github.com/IndEcol/pymrio) | ⚠️ **LGPL-3.0** (7,375 B, `a2e428d7a0b0`) — GitHub says `NOASSERTION` | 227 | 2026-10-22 | Multi-regional input-output analysis. **The licence field is wrong, not missing** (N95) — diligence must cite the byte-read, because a client's own scanner will flag this repo as unlicensed. |
+| [polca/unfold](https://github.com/polca/unfold) | 🔴 **AGPL-3.0** (34,523 B, `a2f9ffbf32ee`) | 15 | 2025-11-19 | Packs and unpacks scenario LCA databases. 🔴 **The strongest copyleft in the stack sits on the data-distribution step.** A hosted service that distributes databases through `unfold` triggers AGPL §13. **This is the single highest-risk line in Layer S.** |
+| [polca/ScenarioLink](https://github.com/polca/ScenarioLink) | ⚠️ **LGPL-3.0** (7,651 B, `3b7f43ac63ac`) | 13 | 2025-05-23 | Activity Browser plugin with a **byte-identical** LICENSE to its host. Inherits the host's terms. |
+| [MaximeAgez/pylcaio](https://github.com/MaximeAgez/pylcaio) | 🔴 **GPL-2.0** (18,046 B, `3127907a7623`) | 47 | 2025-07-28 | Hybridises process LCA with input-output. **Strong copyleft on the method**, and the only GPL-2.0 byte-read in this KB. CIRAIG, Montréal. |
+| [IndEcol/country_converter](https://github.com/IndEcol/country_converter) | 🔴 **GPL-3.0** (32,463 B, `9429abc603c8`) | 262 | 2026-10-13 | A trivial utility with a non-trivial licence. **2,685 B shorter than this KB's canonical GPL-3.0** because the "How to Apply" appendix is omitted — a digest whitelist would miss it. The kind of dependency that enters a build through a transitive requirement and is never reviewed. |
+
+### S.3 — The counter-example that proves the gap is supply, not feasibility
+
+| Repo | Licence (byte-read) | ★ | HEAD | Why it is in an automotive KB |
+|---|---|--:|---|---|
+| [NatLabRockies/PV_ICE](https://github.com/NatLabRockies/PV_ICE) | ✅ **BSD-3-Clause** (1,670 B, `11f3b75b65d1`) — GitHub says `NOASSERTION` | 45 | 2026-11-23 | Energy **and mass** flows for solar-PV circularity: installed stock, retirement, material recovery. **This is precisely the artefact the vehicle plane lacks**, built and maintained for another sector by a national lab. It is the proof that the shape is feasible and that nobody has built it for vehicles — and it is a usable template, since the stock-and-flow mathematics is not PV-specific. |
+| [HyVoid/eu-ppwr-compliance-tracker](https://github.com/HyVoid/eu-ppwr-compliance-tracker) | ✅ **Apache-2.0** (11,346 B, `96456d5a3f6f`) | 0 | 2026-11-22 | A per-regulation compliance tracker for the EU **packaging** regulation, stood up within weeks of it. Tabled at 0★ purely as a shape finding: **for Reg. (EU) 2026/1738, in force since 13-Aug-2026, no equivalent exists.** |
+| [artiso-ai/dppvalidator](https://github.com/artiso-ai/dppvalidator) | ✅ **MIT** (1,066 B, `ea20056fb4a7`) | 10 | 2026-05-10 | Validator for product-passport payloads — a bridge to the held DPP plane and a plausible component for an Art. 11 payload check, but **not a vehicle artefact**. |
+
+**The Layer S verdict in one line:** *compute on BSD-3 (Brightway + premise + Regioinvent), expose through
+Apache-2.0 (volca/MCP), keep MPL/LGPL tools alongside as separate processes, never ship `unfold`, and budget
+for ecoinvent because no permissive substitute was found.*
+
 ## 🌍 Layer R — the **vehicle energy & emissions** substrate (added 2026-11-30, sixth pass)
 
 The sixth pass's plane: **real-world energy/fuel consumption, tailpipe and non-exhaust emissions, and

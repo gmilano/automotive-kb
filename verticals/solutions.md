@@ -915,6 +915,63 @@ used — so the wrong label would have changed a client's build-vs-buy answer. C
 
 ---
 
+## ♻️ New on 2026-11-30 (seventh pass) — vehicle circularity: **the platform tier is empty for the third consecutive measurement, and the customisable base is in a different discipline**
+
+This file's job is real, customisable platforms — Odoo-for-ERP, OpenMRS-for-health, Moodle-for-education.
+**On the vehicle-circularity plane there is no such platform for the operations, and padding this section
+would be the wrong answer for the third time running.** What is new is that this pass found where the
+customisable base *does* live: not in a dismantling system, but in the **life-cycle and material-accounting
+stack**, which is a genuine, governed, installable platform category.
+
+### What was searched, and what came back
+
+| Category searched | Result | Verdict |
+|---|---|---|
+| ELV / dismantling / depollution management | `end-of-life vehicle dismantling` → [timeandspacemedia160/Kw-Auto-Wreckers](https://github.com/timeandspacemedia160/Kw-Auto-Wreckers) | 🔴 **One hit, 0★, no licence — and it is a scrap-yard's marketing website, not software.** |
+| Vehicle scrapping / scrappage workflow | `vehicle scrappage` → [AnushaaPV/ScrapNet](https://github.com/AnushaaPV/ScrapNet-A-Blockchain-Based-Vehicle-Scrappage-System), [Mahsa-NHH/WeightProject](https://github.com/Mahsa-NHH/WeightProject) | 🔴 **Both 0★, both unlicensed.** One is a student blockchain project. No CoD/RVSF workflow system exists. |
+| ELV module on an existing ERP | `Saalamandras/odoo-vfu-manager` (carried from two earlier passes) | 🔴 **0★, no licence.** Independently re-confirmed: **the one Odoo ELV module remains the only one, and remains unusable.** |
+| Recycled-content compliance platform | `recycled content compliance`, `topic:circular-economy` | 🔴 Nearest is `eu-ppwr-compliance-tracker` (Apache-2.0) — **packaging, not vehicles.** |
+| Dismantling-information system | `IDIS` | ⚠️ **IDIS is proprietary** (the industry's standardised dismantling-information system). No open equivalent, and the regulation's formal tie to it **could not be established** — `.europa.eu` is unreachable from this session. |
+
+**Three independent measurements, three empties.** This is now a settled property of the plane rather than
+a thin search, and this file should not be re-probed for an ELV operations platform. Price it as new
+development.
+
+### 🆕 The category that *does* exist: the LCA platform, and it is Odoo-shaped
+
+**openLCA is a genuine platform in this file's sense** — a governed, installable, extensible application
+with a plugin model, an IPC API, a vendor (GreenDelta) actively enlarging it, and a documented data-exchange
+format. It is the first base this plane has produced.
+
+| Base | Licence (byte-read) | ★ | Why it qualifies as a customisable platform | The constraint that shapes the architecture |
+|---|---|--:|---|---|
+| [GreenDelta/olca-app](https://github.com/GreenDelta/olca-app) | ⚠️ **MPL-2.0** (16,726 B, `9744cedce099`) | 273 | Desktop LCA application, 13 years old, pushed 2026-11-26; modular (`olca-modules`, 58★) with a documented **IPC** API (`olca-ipc.py`, 45★, MPL-2.0) and a Python client ecosystem. Reads and writes the industry interchange formats. | **MPL-2.0 is file-level copyleft.** Changes to openLCA's own files must be published; a **separate module** calling it over IPC need not be. **Build across the IPC boundary, not inside the tree** — the same decision the sixth pass took for SUMO/EPL-2.0. |
+| [LCA-ActivityBrowser/activity-browser](https://github.com/LCA-ActivityBrowser/activity-browser) | ⚠️ **LGPL-3.0** (7,651 B, `3b7f43ac63ac`) | 211 | The GUI over Brightway, with a **real plugin mechanism** (`ScenarioLink` is one). Pushed the day of this pass. | LGPL: link, don't absorb. If the client wants bespoke UI, build it on the **BSD-3 engine** and leave this one running alongside. |
+| [ccomb/volca](https://github.com/ccomb/volca) | ✅ **Apache-2.0** (11,357 B, `7df059597099`) | 12 | **The permissive alternative to both**, and the only one that is an engine *and* an API *and* an MCP server. Young (created 2025-11) and small, so it is a base you adopt with eyes open — but its licence imposes nothing. | No copyleft constraint at all. The risk is maturity and bus factor, not terms. |
+
+🔴 **The constraint that no licence choice removes, and it must be in the proposal, not discovered in
+delivery:** every one of these platforms is an **empty engine without a life-cycle inventory database**, and
+the dominant database — **ecoinvent** — is a **paid subscription**. openLCA's own documentation conditions
+model sharing on *"provided the database licenses allow it."* **This is the third plane in this KB where the
+tool is free and the reference data is rented** (N93: priced parts catalogue on the claims plane, a
+commercial emission-factor API on the emissions plane). `IE_data_commons` (28★, MIT) is the open
+counterweight and should be checked first, but **no permissive substitute for ecoinvent was found on this
+pass.**
+
+### Consequence for an engagement
+
+The honest pitch on this plane is **not** "we customise the industry platform", because for ELV operations
+there isn't one — and it is **not** "we build it all", because the accounting platform already exists and is
+good. It is:
+
+> **"We stand up openLCA or volca as the accounting platform, we build the vehicle-specific material model
+> on the BSD-3/MIT engines (`premise`, `Regioinvent`, `RECC-ODYM`), we build the ELV operations layer from
+> scratch because nothing exists to adopt, and the ecoinvent subscription is the client's line item from
+> day one."**
+
+That split — **adopt the accounting, build the operations, rent the data** — is the plane's architecture, and
+it is recorded as **P55**.
+
 ## 🌍 New on 2026-11-30 (sixth pass) — emissions & energy compliance: **the certification platform tier does not exist, and the regulator's own tool is the closest thing to one**
 
 Same finding shape as the repairer tier on the claims plane, but with a sharper twist: here a platform-grade
