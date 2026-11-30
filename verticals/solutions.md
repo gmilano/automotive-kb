@@ -15,6 +15,72 @@ updated: 2026-11-30
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🔎 New on 2026-11-30 (eighth pass) — the **inspection-platform** category: the first base in this file published by a **regulator**, and the first whose restricted component is restricted by **legal authority rather than price**
+
+**Window:** 2026-11-30 ~19:40–20:30Z. Plane: periodic technical inspection / roadworthiness. Virgin by
+whole-word control grep (`PTI` 0, `MOT` 0, `ITV` 0, `roadworthiness` 0, `vehicle inspection` 0,
+`verificación vehicular` 0). Licences **byte-read**; 26/26 URLs live.
+
+### The base: DVSA's Commercial Vehicle Service + MOT estate (MIT)
+
+This file's test for a vertical platform is "a real, running system that can be customised with an AI layer
+on top — the Odoo model." **DVSA's estate passes that test**, and it is the first time the station side of
+any plane in this KB has had a base at all.
+
+| Property | Finding |
+|---|---|
+| **What it is** | A decomposed, running national vehicle-inspection back end: technical records, test results, defect taxonomy, test-station register, enquiry API, tester front end, document service, logging, authoriser |
+| **Who publishes it** | **DVSA** — the UK regulator that operates the MOT. Not a vendor, not a foundation |
+| **Licence** | **MIT** on 12 of 13 repos, byte-read from `raw.githubusercontent.com` |
+| **Liveness** | `cvs-app-vtm` and `mot-application-logger` pushed **2026-11-27 / 2026-11-30**. Not an archive |
+| **Stack** | TypeScript / Node 18+, Serverless framework, AWS Lambda + API Gateway, Angular front end |
+| **Retired parts are labelled as retired** | `cvs-app-mobile-retired`, `cvs-auto-mobile-app-retired` — public deprecation is a maturity signal, not a defect |
+| **⚠️ The hole** | [`cvs-svc-doc-gen`](https://github.com/dvsa/cvs-svc-doc-gen) — produces **test certificates and Ministry plates** — has **no licence** (15 probes: 3 branches × 5 filenames, all 404; `package.json` has no `license` field) |
+
+**How to use it, concretely.** Adopt `cvs-svc-defects` (the defect taxonomy) and
+`cvs-svc-technical-records` (the vehicle record model) as **reference data and domain model** — these are
+the expensive parts and they are MIT. Adopt `cvs-svc-test-results` and `cvs-svc-enquiry` as the
+persistence and read paths. **Rewrite the document generator**, because the regulator's one carries no
+grant; this is a bounded, well-specified piece of work, not a blocker. Then put the AI layer where this
+file always puts it: above the taxonomy, not inside the certificate.
+
+**Caveat that must travel with the base.** It encodes **UK** regime semantics — MOT classes, Ministry
+plates, DVSA defect categories. It is a *shape* to reuse and a taxonomy to learn from, not a
+drop-in for ITV, verificación vehicular, ATS or shaken. Budget the regime mapping; do not assume it.
+
+### The data platform: a national inspection history as bulk open data
+
+**DVSA MOT History API** (`history.mot.api.gov.uk`) exposes `/v1/trade/vehicles/bulk-download` — a full
+file plus deltas, all vehicle types, Northern Ireland included, behind client credentials + API key.
+This is the closest thing on this plane to a *platform you can build a product on without owning stations*.
+🔴 Two conditions before it reaches a client deliverable: the **OGL v3.0** claim comes from a third-party
+listing and **was not confirmed on a DVSA page** by this pass; and **only DVSA/DVA-NI rows carry pass/fail
+results** — DVLA rows carry none, so completeness assumptions will be wrong. The previous API version is
+**deprecated as of 1 September 2025**. Permissive client SDK: `0xnu/mothistory` (**MIT**, ★3).
+
+### 🔴 The honest negative: there is no independent inspection-station platform
+
+This file has recorded the DMS gap across nine passes. **The inspection-station platform gap is the same
+shape and is being recorded here for the first time.** All three candidates found:
+
+| Candidate | ★ | Licence | Verdict |
+|---|---|---|---|
+| `thomstan/Auto-check-vehicle-inspection-system` | 0 | **none** | Rejected — ★0 and unlicensed |
+| `salman-devX/AutoNova` | 0 | **none** | Rejected — service-centre scope, not statutory testing |
+| `Mahrozr0amzan/autocheck-pakistan-pro` | 0 | **none** | Rejected — ★0 and unlicensed |
+
+A live URL with zero adoption and no licence is not a base. **Conclusion: on this plane the only viable
+customisable platform is a government one**, which is a genuinely new answer in this file — every previous
+plane either had a vendor base (cockpit), a foundation base (data spaces) or nothing at all.
+
+### 🔴 Also empty, and worth quoting to a client who assumes otherwise
+
+- **Lane test equipment**: no open interface to roller brake testers, headlamp aim or emissions benches.
+- **ADAS verification at inspection**: nothing — and per European aftermarket positions this is precisely
+  what PTI is being asked to do (verify a mandated system is *present, calibrated and functional*, rather
+  than re-run type approval). **The platform tier for the industry's own stated requirement does not
+  exist.** That is a build engagement, and the requirement is public.
+
 ## 🆕 2026-11-28 (**fourth pass**) — the **model-and-simulation platform** category, and it is the first category in this file whose best base is **for sale rather than forbidden**
 
 **Window:** 2026-11-28 ~22:30Z. Virgin by control grep (`Modelica` 0, `OpenModelica` 0, `Capella` 0,

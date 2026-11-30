@@ -26,6 +26,127 @@ updated: 2026-11-30
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🔎 New on 2026-11-30 (**eighth pass**) — the **periodic-inspection / roadworthiness (PTI)** plane: **the regulator is the open-source vendor**, and the one unlicensed component is the one that mints the certificate
+
+**Window:** 2026-11-30 ~19:40–20:30Z. **Virgin by control grep over the cloned corpus** (`grep -roEw`,
+whole-word, so the substring trap that bit the fourth, sixth and seventh passes is excluded):
+`PTI` 0, `MOT` 0, `ITV` 0, `VSOC` 0, `SGO` 0, `RAPEX` 0, `PUC` 0, and case-insensitively
+`roadworthiness` 0, `periodic technical inspection` 0, `vehicle inspection` 0, `verificación vehicular` 0,
+`revisión técnica` 0, `inspección técnica` 0, `emissions inspection` 0, `smog check` 0,
+`roadside inspection` 0, `market surveillance` 0, `in-service conformity` 0, `conformity of production` 0,
+`field action` 0, `safety gate` 0, `campaign number` 0, `shaken` 0 — **against** `OBD` 53, `NHTSA` 63,
+`VIN` 50, `R156` 35, `CSMS` 32 (and note `CSMS` here means *Charging Station* Management System from the
+second pass, **not** the R155 Cyber Security Management System — a live homonym inside this KB).
+
+**Why this plane and not another.** This KB already knows **who may read the vehicle** (Layer O, SOVD /
+diagnostic access) and **who may change its software** (Layer P, SUMS / UNECE R156). It had never measured
+**who must re-verify the vehicle after it is sold, and on what evidence** — the only moment in a vehicle's
+life when a *third party who is neither the OEM, the dealer nor the owner* is legally required to inspect
+it. That is the PTI plane, and it was at zero under every name it goes by, in four languages.
+
+### The headline: the station-side tier is **not** empty, and the publisher is a national regulator
+
+Five previous passes of this KB recorded an empty platform tier and concluded the layer did not exist. **On
+this plane that conclusion would have been wrong.** The UK's **DVSA** — the Driver & Vehicle Standards
+Agency, the regulator that runs the MOT — publishes its vehicle-testing estate on GitHub under **MIT**, and
+is still pushing to it today. All licences below were **byte-read** from `raw.githubusercontent.com`
+(HTTP 200, the method this KB uses because `github.com` returns 403 through this session's proxy), and all
+26 URLs in this pass were probed with `git ls-remote` → **26/26 live**.
+
+| 🆕 Repo | Licence (byte-read) | ★ | Last push | What it is |
+|---|---|---|---|---|
+| [dvsa/cvs-app-vtm](https://github.com/dvsa/cvs-app-vtm) | **MIT** (`master/LICENSE`) | 9 | 2026-11-30 | Angular front end for managing vehicle **and test** information — the tester's screen |
+| [dvsa/cvs-svc-defects](https://github.com/dvsa/cvs-svc-defects) | **MIT** (`master/LICENSE`) | 0 | 2025-02-21 | **The defect taxonomy used when testing vehicles.** The machine-readable fail-reason catalogue of a national regime |
+| [dvsa/cvs-svc-technical-records](https://github.com/dvsa/cvs-svc-technical-records) | **MIT** | 4 | 2025-07-18 | Vehicle technical-record microservice |
+| [dvsa/cvs-svc-test-results](https://github.com/dvsa/cvs-svc-test-results) | **MIT** (file) / `ISC` (package.json) | 2 | 2025-09-11 | Test-result management. **Licence file and metadata disagree — see N96** |
+| [dvsa/cvs-svc-enquiry](https://github.com/dvsa/cvs-svc-enquiry) | **MIT** | 0 | 2025-10-13 | Vehicle and test information enquiry service |
+| [dvsa/cvs-tsk-update-test-stations](https://github.com/dvsa/cvs-tsk-update-test-stations) | **MIT** | 2 | 2025-06-16 | Keeps the **test-station** register in sync |
+| [dvsa/mot-public-api](https://github.com/dvsa/mot-public-api) | **MIT** (`master/LICENSE`) | 7 | 2026-03-27 | The MOT public API |
+| [dvsa/hvt-assurance-acceptance-testsuite](https://github.com/dvsa/hvt-assurance-acceptance-testsuite) | **MIT** | 0 | 2026-05-07 | Assurance acceptance suite for **Heavy Vehicle Testing** |
+| [dvsa/cvs-svc-authoriser](https://github.com/dvsa/cvs-svc-authoriser) | **MIT** (file) / `ISC` (package.json) | 0 | 2026-11-27 | API-gateway custom authoriser. **Same file/metadata disagreement** |
+| ⚠️ [dvsa/cvs-svc-doc-gen](https://github.com/dvsa/cvs-svc-doc-gen) | **NONE — no licence at all** | 0 | 2026-11-27 | **Produces test certificates and Ministry plates.** See below |
+
+### The open/closed line is drawn at exactly one component, and it is not about money
+
+`cvs-svc-doc-gen` was probed for a licence grant on **three branches × five filenames** plus its package
+metadata. Every probe is a verified negative:
+
+```
+main/LICENSE 404   main/LICENSE.md 404   main/LICENCE 404   main/LICENSE.txt 404   main/COPYING 404
+master/* 404 (all five)        develop/* 404 (all five)
+master/package.json 200  →  "license": ABSENT      develop/package.json 200  →  "license": ABSENT
+```
+
+Twelve of the thirteen repos measured carry a real MIT `LICENSE` file. **The one that does not is the one
+that mints the legal document.** Everything that *measures* the vehicle is MIT; the thing that *issues the
+certificate and the Ministry plate* carries no grant. This is a **new form** of the pattern this KB has
+now recorded four times as "permissive tool, paid register" (fifth pass, sixth pass, seventh pass): here
+the boundary is not a subscription, it is **the legal authority to issue the document**. Nobody is selling
+you the certificate generator — they simply have not granted you the right to run it. **For an engagement
+this is the better news of the two:** a paid register cannot be substituted, but a document generator can
+be rewritten, and the taxonomy you need to drive it (`cvs-svc-defects`) *is* MIT.
+
+### The citizen side of the same plane is **inverted**: copyleft where the regulator is permissive
+
+The tier a private workshop, a fleet or a consumer would actually use — read the car, predict whether it
+will pass — exists, is busy, and is **majority copyleft**. Of nine repos measured, **six are GPL and three
+are MIT**:
+
+| 🆕 Repo | Licence (byte-read) | ★ | Last push | What it does on this plane |
+|---|---|---|---|---|
+| [barracuda-fsh/pyobd](https://github.com/barracuda-fsh/pyobd) | **GPL-2.0** | 1,291 | 2026-11-27 | The flagship of the tier. OBD-II diagnostic tool, actively maintained |
+| [provrb/obdium](https://github.com/provrb/obdium) | **GPL-3.0** | 508 | 2026-11-30 | Rust/ELM327. Readiness for both compression- and spark-ignition, offline VIN decode. **Pushed today** |
+| [Foadsf/OpenOBD](https://github.com/Foadsf/OpenOBD) | **GPL-3.0** | 39 | 2026-11-01 | Android/ELM327, **no network permission**. Readiness since-clear *and* this-drive-cycle |
+| [SenseiIssei/Caruspex](https://github.com/SenseiIssei/Caruspex) | **MIT** | 10 | 2026-11-25 | C++20/Qt6, OBD-II **and OBD-on-UDS**. Plain-language readiness + PDF workshop report |
+| [speed785/open-mechanic](https://github.com/speed785/open-mechanic) | **MIT** | 61 | 2026-08-29 | OBD-II adapter + Claude API → plain-English diagnosis. **The agent row of this tier** |
+| 🎯 [Garcy99/OpenOBD](https://github.com/Garcy99/OpenOBD) | **MIT** | **0** | 2026-11-27 | **The only repo in the tier that names the regimes:** emission-readiness verdict for **smog check / ITV / MOT**, Mode 06, PDF pre-inspection report, **odometer and VIN consistency across modules** |
+| [alexfare/pyobd](https://github.com/alexfare/pyobd) | **GPL-2.0** | 0 | 2026-11-29 | Readiness monitors + Mode 06, cross-platform rework |
+| [jeffcaldwellca/elm327-obd](https://github.com/jeffcaldwellca/elm327-obd) | **GPL-2.0** | 1 | 2026-10-01 | Python TUI; readiness monitors, Mode 22 PIDs |
+| [liviu-hariton/obdaryn](https://github.com/liviu-hariton/obdaryn) | **GPL-3.0** | 0 | 2026-11-15 | **Read-only by design**; estimates likelihood of passing the emissions check |
+
+**The constraint this puts on an engagement, stated plainly:** on the citizen side of this plane
+**permissive-and-proven does not exist.** You choose between *permissive and unproven*
+(`Garcy99/OpenOBD`, ★0, three days old — the only repo that models the actual inspection regimes) and
+*proven and copyleft* (`barracuda-fsh/pyobd` ★1,291, `provrb/obdium` ★508). This is the mirror image of
+the regulator side, in the same week, on the same plane — and it is the first time this KB has measured
+both sides of one plane and found the licence gradient running in **opposite** directions.
+
+### The recall tier appeared in the last eight weeks, in MCP form, exactly as the EU moves to require it
+
+The European Parliament's position on the roadworthiness revision lists **airbag checks and mandatory
+recall checks** among the changes (see `intel/market.md`, EMEA). An agent tier for precisely that check
+materialised in the last two months and is **MIT across the board** — but every row is ★0, so this is a
+real tier of unproven parts, labelled as such:
+
+| 🆕 Repo | Licence (byte-read) | ★ | Last push | Role |
+|---|---|---|---|---|
+| [theluckystrike/nhtsa-vehicle-recalls-vin-mcp](https://github.com/theluckystrike/nhtsa-vehicle-recalls-vin-mcp) | **MIT** | 0 | 2026-11-27 | **MCP server**: VIN → NHTSA recalls, VIN decode, safety ratings. The agent-facing contract for the recall check |
+| [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine) | **MIT** | 0 | 2026-11-24 | **EU Safety Gate / RAPEX / GPSR** screening — the EMEA counterpart register |
+| [CrispPointStudio/nhtsa-recalls-api](https://github.com/CrispPointStudio/nhtsa-recalls-api) | **MIT** | 0 | 2026-10-13 | JSON REST API over NHTSA recalls by year/make/model |
+| [suncal/recall-radar](https://github.com/suncal/recall-radar) | **MIT** | 0 | 2026-10-07 | Recall intelligence over six free government APIs (CPSC, NHTSA, FDA…) |
+| ⛔ [amattu2/NHTSA-wrapper](https://github.com/amattu2/NHTSA-wrapper) | **AGPL-3.0** | 2 | 2025-03-02 | PHP NHTSA/VIN wrapper. **AGPL — do not put it in a hosted deliverable** |
+
+### Honest negatives this pass — searched, found nothing usable, written down
+
+- **An independent (non-regulator) inspection-station platform does not exist in open source.** Three
+  candidates were probed and all three fail the bar: `thomstan/Auto-check-vehicle-inspection-system`
+  (★0, **no licence**), `salman-devX/AutoNova` (★0, **no licence**),
+  `Mahrozr0amzan/autocheck-pakistan-pro` (★0, **no licence**). Live URLs, but ★0 *and* unlicensed is not
+  a foundation. **The only credible station-side estate on this plane is the regulator's own** — which is
+  the headline, arrived at from the opposite direction.
+- **No open source for inspection-lane test equipment.** Roller brake testers, headlamp aim, emissions
+  benches: no repository found that speaks to the hardware or to a national lane protocol. The ANPR layer
+  exists but is adjacent, not statutory — `marvinraichur/ANPR` (**MIT**, ★0, 2026-10-15) does YOLO plate
+  detection plus Tesseract OCR aimed at **vehicle-age and PUC compliance** checking, which is the India
+  enforcement workflow, not the lane.
+- **No agent for the thing the industry is actually asking for.** Aftermarket suppliers argue PTI should
+  verify that a mandated ADAS system is *present, calibrated and able to perform its function* rather than
+  re-run type approval. **No repository implements that check.** It is the clearest build-not-buy gap on
+  this plane.
+- **China's annual inspection (年检 / nianjian) reform: not found.** Searched; English-language results
+  returned nothing on a 2026 reform. Recorded as an **informed gap**, not as coverage. A Chinese-language
+  leg is the next step and should not be skipped — APAC regulation on this plane is where the volume is.
+
 ## 🆕 What changed on 2026-11-28 (**fourth pass**) — the **virtual-engineering / co-simulation** plane: the agent layer here **exists**, and it formed around the tools the client already pays for
 
 **Window:** 2026-11-28 ~22:30Z. Plane chosen by control grep against all eight live files before any

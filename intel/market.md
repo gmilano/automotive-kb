@@ -10,6 +10,68 @@ updated: 2026-11-30
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🔎 What changed on 2026-11-30 — eighth pass (**periodic inspection / roadworthiness** plane)
+
+**Eighth pass of today.** All earlier passes are preserved below unchanged.
+**Plane:** periodic technical inspection — PTI (EU), MOT (UK), ITV (Spain), verificación vehicular
+(Mexico), revisión técnica (Chile), ATS/fitness certificate (India), shaken (Japan). Virgin by whole-word
+control grep: `PTI` 0, `MOT` 0, `ITV` 0, `roadworthiness` 0, `periodic technical inspection` 0,
+`vehicle inspection` 0, `verificación vehicular` 0, `market surveillance` 0, `in-service conformity` 0.
+
+**The commercially urgent item first: the EMEA scope boundary moves in 48 hours.** The EU roadworthiness
+package (**2025/0097(COD)**, amending Directives **2014/45/EU** and **2014/47/EU** plus the registration
+directive) is in trilogue. The 20 October 2026 trilogue confirmed compromises at technical level, and the
+**Irish Presidency stated that the next trilogue — 2 December 2026 — should be conclusive** (Agence Europe,
+reported 21 October 2026). **This pass is dated 2026-11-30: the file is two days from political
+agreement.** The points still open going in are **the digitalisation of vehicle registration certificates**
+and **shorter test intervals for vehicles over 10 years old**, with **the odometer question** also expected
+to be settled there. Those open points are *software* questions, which is why the timing matters rather
+than being trivia.
+
+**The structural finding of this pass, and it reverses a conclusion this KB has drawn five times.** The
+station-side platform tier is **not** empty on this plane. **The UK regulator publishes its own vehicle
+inspection estate on GitHub under MIT** — 12 of 13 repos with byte-read MIT licence files, two pushed
+within the last three days. Every previous pass that found an empty platform tier concluded the layer did
+not exist; here it exists and the publisher is a government body. **The lesson for the fleet is a search
+lesson: this KB has been looking for vendors and foundations, and has never once searched regulator
+GitHub organisations.**
+
+**And the licence gradient runs in opposite directions on the two halves of one plane** — the first time
+this KB has measured both halves:
+
+| Half of the plane | Licence shape | Adoption |
+|---|---|---|
+| **Regulator side** (DVSA estate) | **MIT**, 12 of 13 repos | Live; pushed 2026-11-30 |
+| **Citizen/workshop side** (OBD pre-inspection) | **6 of 9 GPL-2.0/3.0**, 3 MIT | The two ★-heavy repos (★1,291 and ★508) are **both GPL** |
+
+So "prefer permissive" yields **opposite** recommendations on the two halves, and on the citizen half there
+is **no permissive-and-proven option at all**: the only MIT repo that models the statutory regimes
+(`Garcy99/OpenOBD` — smog/ITV/MOT readiness verdict, odometer+VIN cross-module consistency) has **★0 and
+is three days old**.
+
+**Fourth sighting of "permissive tool, restricted register" — first time the restriction is not money.**
+Inside DVSA's MIT estate, exactly one component carries **no licence grant of any kind**:
+`cvs-svc-doc-gen`, which *"produces various Test Certificates, Ministry plates"*. Probed 15 ways (3
+branches × 5 filenames, all 404) plus `package.json` with no `license` field. Everything that **measures**
+the vehicle is MIT; the thing that **mints the legal document** is unlicensed. Commercially this is the
+*better* version of the pattern: a paid register cannot be substituted, but a document generator can be
+rewritten — and the costly reference data (`cvs-svc-defects`, the national **defect taxonomy**) is MIT.
+
+**A method correction this pass made on itself.** An early probe of `dvsa/cvs-svc-defects` checked only
+`main/LICENSE`, got 404, saw the API report `MIT`, and nearly published it as the "MIT declared out-of-band
+in package.json" defect the technology KB catalogued. **A three-branch probe found a real MIT LICENSE file
+on `master`.** New fleet rule: **a 404 on `main` is not an absent licence.** The genuine metadata
+disagreements here are the reverse: `cvs-svc-test-results` and `cvs-svc-authoriser` each carry an **MIT
+LICENSE file** while `package.json` declares **ISC**.
+
+🔴 **Sources this pass could not read, declared rather than paraphrased from memory.** Three hosts do not
+resolve from this session and must be allowed in the environment's network settings before their content
+can be used: **`www.europarl.europa.eu`** (the EPRS briefing on the roadworthiness package),
+**`etsc.eu`** (the ETSC roadworthiness position paper) and **`theicct.org`** (the ICCT April 2026 technical
+brief on vehicle maintenance in Latin America — the one primary-quality LATAM source located). Regional
+detail below therefore rests on search-result text and secondary reporting, and **is labelled as such row
+by row.** No date below is stated more firmly than its source supports.
+
 ## 🆕 What changed on 2026-11-24 — third pass (data-space plane)
 
 **Third pass of today.** The 00:56Z and 01:56Z passes are preserved below unchanged.
@@ -1001,6 +1063,45 @@ supplier with EU customers, built on BSD-3 engines, with the per-state EPR layer
 answers a different question. **Declared gap:** Mexico is treated in the LATAM block; no US state ELV
 statute was identified, and no primary US or Canadian source was read this pass.
 
+### 🔎 Periodic inspection — North America (added 2026-11-30, eighth pass)
+
+**The regional anomaly: North America is moving in the opposite direction to every other region on this
+plane.** EMEA, APAC and LATAM are all *tightening* in-service verification. The US is *dismantling* it.
+That inversion is the opportunity, because it relocates the demand from the station to the private party.
+
+- **New Hampshire repealed annual inspections, and the repeal was then blocked in federal court.** The
+  2025 state budget ended annual inspections covering **both the safety check and the emissions
+  component**. On **27 January 2026** District Court Judge **Landya McCafferty granted a preliminary
+  injunction** blocking the end of the programme until **EPA approves a revised State Implementation Plan
+  under the Clean Air Act**. 🔴 **Conflict shown, not resolved:** a separate report states the state
+  **suspended the programme in February 2026** with nobody authorised to issue stickers. Both accounts are
+  in the record; this pass could not establish which is operative. Emissions testing was separately set to
+  end by **late September 2026, pending an EPA waiver**.
+  **The transferable point:** a state cannot unilaterally exit emissions inspection, because the federal
+  Clean Air Act SIP mechanism holds it in. **Inspection is an air-quality instrument wearing a road-safety
+  costume** — which is also why the EU revision adds PM and NOx measurement.
+- **Other states, secondary sourcing only.** One 2026 listing states **Texas eliminated most vehicle safety
+  inspections in 2025–2026** and **Virginia eliminated its annual safety inspection**. 🔴 Blog-grade source;
+  verify against state statutes before quoting to a client.
+- **ADAS calibration is being federalised instead.** **H.R.6688, the "ADAS Functionality and Integrity
+  Act"** (119th Congress), introduced **12 December 2025**, would direct **NHTSA** to issue guidelines for
+  **proper calibration of ADAS and other vehicle dynamic systems following repair, modification or
+  component replacement**. Industry is split: some argue calibration should be mandated as routine
+  maintenance; the **Independent Glass Association** opposes. **Read together with the New Hampshire story,
+  the US pattern is clear: the periodic state check is being withdrawn while the post-repair ADAS check is
+  being created.** The verification duty is moving from the state to the repairer.
+- **California:** the Alliance for Automotive Innovation urged the legislature and Governor Newsom to pass
+  a Senate bill updating requirements it called **"technically unworkable"**, set to take effect
+  **1 July 2026**. 🔴 Advocacy source; the bill is not identified in the material available to this pass.
+
+**Opportunity — North America.** Build the **private** verification layer the state is vacating: a
+post-repair ADAS calibration evidence pipeline aimed at H.R.6688's direction of travel (see `P41`), and a
+**recall-and-readiness check for fleets and used-car retail** using the MIT recall substrate
+(`theluckystrike/nhtsa-vehicle-recalls-vin-mcp`, `CrispPointStudio/nhtsa-recalls-api`) over NHTSA's free
+API. Where the sticker disappears, the **buyer's and the insurer's** need for evidence does not — and
+`Garcy99/OpenOBD`'s odometer-and-VIN-consistency-across-modules check is aimed squarely at used-car fraud,
+which is the commercial form that demand takes.
+
 ### EMEA
 
 #### 🆕 2026-11-28 (second pass) — software update: **the CRA splits the OEM from its own suppliers, and that boundary is the billable artefact**
@@ -1669,6 +1770,62 @@ each other rather than implementing one. **Sequence matters:** the data-model fr
 happens years earlier, so the CRMA overlap must be decided as a **design requirement that survives both
 readings**, not deferred.
 
+### 🔎 Periodic inspection — EMEA (added 2026-11-30, eighth pass)
+
+**EMEA is the centre of this plane, and the text is two days from being settled.**
+
+- **The instrument.** The **roadworthiness package, 2025/0097(COD)**, amending **Directive 2014/45/EU**
+  (periodic roadworthiness tests) and **Directive 2014/47/EU** (technical roadside inspection), plus the
+  vehicle registration directive. Commission proposal **24 April 2025**.
+- **The dates, each attributed.** Council position: **4 December 2025** (per the European Parliament's
+  January 2026 briefing, as reported — the EPRS PDF itself is on a host this session cannot resolve).
+  Parliament **TRAN committee** adopted its negotiating position **5 May 2026, by 30 votes to 11 with 2
+  abstentions**. Trilogue **20 October 2026** confirmed technical-level compromises. **The Irish Presidency
+  indicated the 2 December 2026 trilogue should be conclusive** (Agence Europe, 21 October 2026).
+  🔴 Nothing in the material available to this pass confirms a provisional agreement **as of 2026-11-30**;
+  a political agreement still requires formal adoption afterwards.
+- **What Parliament's position actually does** (per the Parliament summary and contemporaneous reporting):
+  - **Kept test frequency unchanged**, reasoning that there is *"insufficient data to establish a link
+    between increasing the frequency of technical inspections and reducing the number of road accidents."*
+    **This is the single most important sentence on this plane for a software vendor:** the legislature has
+    declined to buy more frequency and is therefore buying **better evidence per test** instead.
+  - **Adopted the Commission's proposal to measure particulate matter (PM) and nitrogen oxides (NOx)** at
+    periodic inspection.
+  - **Added a temporary certificate, valid six months, for an inspection carried out in another Member
+    State** — cross-border recognition, which is a data-exchange problem.
+  - Lists **airbag checks** and **mandatory recall checks** among the changes. ⇒ **The recall check becomes
+    part of the test**, which is why the MIT recall substrate in `agents/top.md` matters now.
+- **Still open going into 2 December:** **digitalisation of vehicle registration certificates**, **shorter
+  intervals for vehicles over 10 years old**, and **the odometer question**. All three are software scope.
+- **What the safety lobby says.** ETSC called the committee vote a missed opportunity: PTI was **not**
+  extended to all powered two-wheelers, and a **derogation for vans** was objected to. ETSC welcomed that
+  **eCall checks were retained** but says the revised text dropped earlier points on **audio components and
+  power source**, and it supports PTI covering **more than 60 electronic safety systems**. 🔴 Taken from
+  search-result text; `etsc.eu` does not resolve from this session.
+- **What the aftermarket says, and it is the build spec.** European aftermarket leaders (incl. MAHLE, TEXA
+  positions reported) argue inspection **should not replicate type approval** but should **verify that a
+  mandated system is still present, properly calibrated and capable of performing its intended function**,
+  and that this requires **standardised access to diagnostic data rather than relying solely on the
+  vehicle's own self-diagnosis**. ⇒ **This is Layer O (SOVD) and Layer T meeting**, and it is the strongest
+  argument this KB has yet recorded for the SOVD beachhead: PTI is about to become a *consumer* of
+  standardised diagnostic access.
+- **eCall:** an industry summary lists **mandatory PTI-readiness compliance for new types from 1 January
+  2028**, tied to 2G/3G shutdown backup-power test procedures. 🔴 Industry summary, not a primary register.
+- **AI Act interaction:** the **2028 deadline for high-risk AI embedded in regulated products** lands on the
+  same systems PTI will be checking, with obligations on risk management, data governance, documentation,
+  logging, transparency, human oversight, accuracy, robustness and cybersecurity. CLEPA argues the AI Act
+  must avoid duplicating existing vehicle regulation. **UNECE R155** has been mandatory since July 2024.
+
+**Opportunity — EMEA.** Three, in priority order. **(1) A 2 December readiness note**: an inventory of
+which of a client's systems fall inside the revised PTI scope under each of the three open points, sellable
+*now* precisely because the text is not final (the pattern `P20` established for the AI Act boundary).
+**(2) The cross-border six-month certificate** is a recognition-and-data-exchange build with a named legal
+basis. **(3) The ADAS present/calibrated/functional check** — the aftermarket has published the
+requirement, **no repository implements it**, and `dvsa/cvs-svc-defects` supplies a worked example of how a
+regime encodes fail reasons machine-readably. Spain's **ITV** is the natural first market: `Garcy99/OpenOBD`
+is MIT and already models ITV semantics, and the ITV network is concession-operated, so the buyer is
+identifiable.
+
 ### APAC
 
 #### 🆕 2026-11-28 (second pass) — software update: **APAC has the live duty, the enforcement machinery AND the volume. It is the best-configured region in this plane.**
@@ -2306,6 +2463,55 @@ the enforcement campaign makes traceability the live risk, and the Detailed-Rule
 layer the thing that must be swappable. For India, the honest first deliverable is **not** a compliance
 engine but a **per-state applicability map** over the RVSF/CoD workflow, because the incentive is set
 state by state and no primary source has been read.
+
+### 🔎 Periodic inspection — APAC (added 2026-11-30, eighth pass)
+
+**APAC is where this plane is being built from scratch and at volume — and it is the region where this
+pass has the largest declared gap.**
+
+- **India is mandating automated inspection, and the mandate is dated.** The **Central Motor Vehicles
+  (Sixth Amendment) Rules, 2026** amend the CMVR 1989 on fitness certification and testing. Gazette
+  notification reference **CG-DL-E-12052026-272469**, dated **12 May 2026**. The operative provision:
+  *"the fitness of the vehicle of the category of light motor vehicle shall be done only through such
+  automated testing station"* from commencement. ⇒ **Fitness testing for LMVs moves to Automated Testing
+  Stations (ATS), by rule.**
+  🔴 **Secondary-source detail, labelled:** a tax/compliance summary reports the rules were issued
+  **8 May 2026** (conflicting with the 12 May gazette date) and adds that fitness tests require a
+  **10-second geo-tagged video captured via a central mobile app**, that **slot booking requires real-time
+  validation of insurance, permits and PUC certificate**, that non-transport vehicles move to a
+  **five-year fitness renewal cycle**, and that ATS must **preserve all test logs, photos and videos for
+  six months for audit**. Verify against the MoRTH gazette before quoting.
+  **Why this is the most software-shaped inspection regime on earth right now:** geo-tagged video, a central
+  booking app, real-time cross-validation against three other registers, and a six-month evidence retention
+  duty are **an application, not a garage**. This is the clearest greenfield on the plane.
+- **India, rollout evidence.** **Delhi** (September 2026 reporting): cameras to be installed at **every PUC
+  centre**, with ATS for commercial vehicles opened at **Tehkhand** and **Nand Nagri**, joining an existing
+  station at **Jhuljhuli**. **Karnataka/Bengaluru**: fitness-certificate renewal **only at ATS from
+  October** (Deccan Herald). **Punjab**: ATS for heavy vehicles reported as coming.
+- **Japan — OBD inspection is already live, phased by origin.** OBD testing phased in for **new domestic
+  vehicles from October 2024** and **new imported vehicles from October 2025**; contemporaneous reporting
+  noted concern that OBD testing could make vehicles **harder to pass**. Cycle unchanged: **first
+  inspection at 3 years from registration, then every 2 years** for private cars. MLIT designates
+  **September–October** as its intensive inspection-and-maintenance campaign period. 🔴 Secondary analysis
+  and guide-grade sources; dates not confirmed against an MLIT instrument by this pass.
+  **The significant part:** Japan has already done what the EU is still negotiating — **put the vehicle's
+  own electronic self-test inside the statutory inspection**. Japan is therefore the reference
+  implementation to study, and the aftermarket's EMEA objection (don't rely *solely* on vehicle
+  self-diagnosis) is a critique of exactly the Japanese design.
+- 🔴 **China: not found, and this is a real gap, not a quiet one.** Searches for the **年检 / nianjian**
+  annual-inspection reform returned nothing usable in English. China is the largest vehicle fleet on the
+  plane and its inspection regime is unmeasured by this KB. **A Chinese-language search leg is the single
+  highest-value next action on this plane** and should not be deferred again. Recorded as an informed gap.
+- 🔴 **No regulator estate found for any APAC regime.** No public code for India's ATS platform, Japan's
+  shaken system, or Korean/ASEAN equivalents. Unmeasured rather than absent — the DVSA find proves this
+  class of source exists and that this KB had not been searching for it.
+
+**Opportunity — APAC.** **India first, and it is a build.** The ATS regime's requirements — geo-tagged
+video capture, central slot booking with real-time validation against insurance/permit/PUC registers,
+six-month tamper-evident evidence retention — compose directly into `P43`. The DVSA estate is the shape to
+borrow (defect taxonomy + technical records + test results, all MIT) with **CMVR semantics substituted for
+MOT semantics**; the regime mapping is the billable work and the architecture is free. **Japan second**, as
+the place to learn what OBD-in-inspection does to pass rates before an EMEA client meets the same question.
 
 ### LATAM
 
@@ -3087,6 +3293,61 @@ fleet's standing rule, reached for a fourth consecutive compliance plane, is tha
 or entry-into-force date should be cited without reading the official gazette**, and it is **not satisfied
 for any LATAM figure above**. Chile, Colombia and Peru ELV instruments were **not searched**.
 
+### 🔎 Periodic inspection — LATAM (added 2026-11-30, eighth pass)
+
+**LATAM is rewriting this plane in 2026 in at least two countries, and in both cases the change is a
+*software* change dressed as a regulatory one.**
+
+- **Chile — the exemption is now certificate-driven, and that is an integration problem.** A decree
+  published in the **Diario Oficial on 18 June 2026** (publication ref. 2824604) provides that vehicles
+  holding a valid **electronic Certificado de Homologación Individual (C.H.I.e)** are **released from the
+  revisión técnica and the gas test** for the purpose of obtaining the **permiso de circulación**, for the
+  validity period of the certificate. ⇒ **An electronic certificate now substitutes for a physical
+  inspection.** That is precisely the "digitalisation of registration certificates" question the EU is
+  fighting over — **already in force in Chile**, which makes Chile a reference the EMEA conversation does
+  not know it has.
+- 🔴 **Chile — first-inspection interval: three sources, three answers. Shown, not resolved.**
+  **ChileAtiende** (official guidance): the first revision falls **between 24 and 36 months** from
+  inscription. Separate reporting: the Ministerio de Transportes **widened the first revision for new cars
+  to an interval of 3 to 4 years**. **El Mostrador** (2026-08-02): a **5-year** term for owners who keep up
+  scheduled maintenance. These cannot all be simultaneously true; the maintenance-conditional variant would
+  be the most consequential, because **it makes the inspection interval a function of service history** —
+  i.e. of data a connected-vehicle or DMS platform holds. Confirm against the MTT instrument before any
+  client-facing claim.
+- **Chile — the buyer is identifiable and the tender is live.** A new concessions process covers
+  **53 concessions equating to 155 plantas de revisión técnica** (Emol, June 2026). **This is the most
+  concretely addressable buyer on this entire plane in any region:** a known, bounded set of
+  concession-operated stations, re-tendered, in a market that has just made electronic certificates
+  load-bearing.
+- **Mexico — a new verification rulebook, published and in force.** **Ciudad de México** published a new
+  **Reglamento de la Ley Ambiental en materia de verificación vehicular** in the **Gaceta Oficial of
+  19 May 2026**, replacing the previous regulation. **SEDEMA** published the **obligatory verification
+  programme for the second half of 2026** on **1 July 2026**. Separately, a new **NOM** on verification of
+  **condiciones físico-mecánicas** has been issued (El Universal). 🔴 The NOM's content and entry into
+  force were **not** confirmed by this pass — note that this would extend Mexican verification from an
+  *emissions* check toward a *mechanical roadworthiness* check, which is a materially larger scope and
+  should be verified in the DOF before it is relied on.
+- ⚠️ **Source hygiene, recorded because it will recur.** Several Spanish-language results on Mexican
+  verification (Cronista's "verificación gratuita de por vida", "el gobierno revisará coche por coche")
+  are **sensationalist aggregator content and must not be used as a normative source.** For this plane the
+  usable registers are the **DOF**, the **Gaceta Oficial de la CDMX**, **SEDEMA**, the **Diario Oficial de
+  Chile** and **MTT/ChileAtiende**. This KB has now been burned by vendor pages twice; aggregator pages are
+  the next failure mode.
+- 🔴 **The one primary-quality LATAM source on this plane could not be read.** The **ICCT technical brief
+  on vehicle maintenance in Latin America (April 2026)** was located but `theicct.org` does not resolve
+  from this session. **It is the best available regional source and it remains unread** — allow the host in
+  the environment's network settings and read it on the next pass. Declared, not paraphrased from memory.
+- 🔴 **No regulator estate found** for verificación (Mexico) or revisión técnica (Chile). Unmeasured.
+
+**Opportunity — LATAM.** **Chile is the engagement, and the window is the concession round.** Two
+deliverables compose immediately: (1) the **C.H.I.e exemption integration** — if an electronic certificate
+can replace an inspection, something must verify certificate validity at the point of issuing the permiso
+de circulación, and that is an API and an audit trail, not a garage; (2) a **planta de revisión técnica
+platform** built on the DVSA shape with Chilean regime semantics, aimed at the 53-concession/155-plant
+re-tender. **Mexico is the second move**, contingent on the NOM: if the físico-mecánica NOM genuinely
+extends CDMX verification beyond emissions, the verificentro network needs a defect taxonomy it does not
+have — and `dvsa/cvs-svc-defects` is MIT and is a worked example of exactly that artefact.
+
 ### Global
 
 #### 🆕 2026-11-28 (second pass) — software update: **one evidence pipeline satisfies every region, because the three regimes ask for the same facts in different tenses**
@@ -3656,6 +3917,46 @@ substrate sits beside the product, in a different discipline.**
 | **Material accounting** (LCA, material-flow analysis) | ✅ **Large, maintained, permissive at the engine.** 20 artefacts tabled; BSD-3 and MIT at the core; `premise`, `brightway2`, `activity-browser` and `volca` all pushed on the day of this pass. | **Adopt it.** This is the customisable base, and it is in industrial ecology rather than automotive software. |
 | **Reference data** (life-cycle inventory) | 🔴 **Paid subscription — ecoinvent.** No permissive substitute found. openLCA conditions model sharing on *"provided the database licenses allow it."* | **Client line item from day one** (N93). |
 | **Agent layer** | ✅ **Exists, permissive, young.** `volca` (Apache-2.0, LCA engine **with MCP**, pushed 2026-11-30), `ie_mcp` (BSD-3, developer-facing), plus three 0–1★ MCP servers. | Real, but shallow. The **domain** agent the law calls for does not exist. |
+
+### 🔎 Periodic inspection — Global (added 2026-11-30, eighth pass)
+
+- **The plane's global shape is a divergence, and naming it is the consulting value.** Three regions are
+  **tightening** in-service verification (EU adding PM/NOx, recall and airbag checks; India mandating ATS
+  for light vehicles; Japan already running OBD inspection) while **North America is dismantling the
+  state-run periodic check** and simultaneously **creating a post-repair ADAS calibration duty**. A client
+  operating across regions does not face "a trend" on this plane; it faces **opposite trends**, and the
+  only portable asset across them is **the evidence model**, not the workflow.
+- **The one durable cross-region fact: inspection is an air-quality instrument.** New Hampshire could not
+  exit emissions testing because the **Clean Air Act SIP** mechanism holds it in, and the EU is adding
+  **PM and NOx** measurement at the test. Mexican verificación has always been emissions-first. **Whoever
+  owns the emissions-evidence chain owns this plane**, which connects Layer T directly to the sixth pass's
+  energy-and-emissions layer rather than to the diagnostics layers.
+- **The regulator-as-publisher finding is a fleet-wide search correction.** This KB found an MIT national
+  inspection estate only because it searched a **government GitHub organisation**. It has never done that
+  before, across any industry, in 20+ passes. **Recommended as a standing leg for every KB in the fleet:**
+  search the regulator's own org (`org:dvsa`, and the equivalent for whichever regulator owns the plane)
+  before concluding that a platform tier is empty. Five previous "the platform tier is empty" conclusions
+  in this KB alone were reached without that leg having been run.
+- **Licence rule confirmed and refined.** `raw.githubusercontent.com` byte-reads remain the only reliable
+  method (`github.com` 403s through this session's proxy). **New refinement, learned by nearly publishing a
+  wrong row this pass: probe `main`, `master` *and* `develop`, and all five conventional filenames, before
+  recording an absent licence.** A 404 on `main/LICENSE` is not evidence of anything. Conversely, a repo
+  can carry **two** grants that disagree — an MIT `LICENSE` file with `ISC` in `package.json`
+  (`dvsa/cvs-svc-test-results`, `dvsa/cvs-svc-authoriser`) — and an automated scanner reports whichever it
+  reads first.
+- **Name-collision rule, third industry.** `OpenOBD` resolves to three unrelated repos under three
+  different licences (MIT / GPL-3.0 / none); `pyobd` resolves to five, spanning 2014 to 2026-11-29, all
+  GPL-2.0 but with wildly different liveness; `mothistory` resolves to three (MIT / none / NOASSERTION).
+  **A table row carrying a bare repository name is not a finding.** Pin `owner/name`.
+- **Homonym warning inside this KB.** `CSMS` appears 32 times meaning **Charging Station Management
+  System** (second pass). On this plane and in UNECE R155 it means **Cyber Security Management System**.
+  Two referents, one acronym, same corpus — flagged so a future pass does not merge them.
+- **Market numbers remain untrustworthy; adoption numbers remain usable.** This pass's generic legs
+  reproduced the standing conflict (regional dollar figures that contradict the share percentages in the
+  same reports). The reusable figures are adoption-shaped: **PwC projects automotive AI/advanced-technology
+  use rising from 47% of companies today to 72% by 2030** (release dated 24 September 2026); **Capgemini**,
+  surveying 800 senior automotive executives in **July 2026**, reports **35% using agentic AI in
+  engineering processes with a further 33% piloting**. Both labelled as vendor research.
 
 ### 🔴 Third independent sighting of **permissive tool, paid register** — now this KB's most reliable prediction
 

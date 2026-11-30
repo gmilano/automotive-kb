@@ -8,6 +8,79 @@ updated: 2026-11-30
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-30 (eighth pass) — the inspection substrate: a **national regulator's MIT microservice estate**, one unlicensed certificate printer, and a citizen-side tier that is two-thirds GPL
+
+**Plane:** periodic technical inspection / roadworthiness. **26/26 URLs live** (`git ls-remote`); all
+licences **byte-read** from `raw.githubusercontent.com` (HTTP 200 — `github.com` is 403 through this
+session's proxy), metadata from `gh api -X GET search/repositories`.
+
+### What is genuinely new on the shelf: a regulator's estate, not a vendor's or a foundation's
+
+`github.com/dvsa` — the UK Driver & Vehicle Standards Agency — carries the **Commercial Vehicle Service
+(CVS)** and **MOT** estates in the open under MIT. This is the first time this KB has found the
+station-side tier of any plane occupied, and the occupant is a government body:
+
+| Repo | Licence | ★ | Pushed | Note |
+|---|---|---|---|---|
+| `dvsa/cvs-app-vtm` | MIT | 9 | **2026-11-30** | Angular tester application — pushed the day of this pass |
+| `dvsa/cvs-svc-defects` | MIT (`master`) | 0 | 2025-02-21 | **The defect taxonomy** — the fail-reason catalogue |
+| `dvsa/mot-public-api` | MIT (`master`) | 7 | 2026-03-27 | MOT public API |
+| `dvsa/cvs-svc-technical-records` | MIT | 4 | 2025-07-18 | Vehicle technical records |
+| `dvsa/cvs-svc-test-results` | MIT file / **ISC** metadata | 2 | 2025-09-11 | Test results |
+| `dvsa/cvs-tsk-update-test-stations` | MIT | 2 | 2025-06-16 | Test-station register sync |
+| `dvsa/cvs-svc-enquiry` | MIT | 0 | 2025-10-13 | Vehicle/test enquiry |
+| `dvsa/cvs-svc-authoriser` | MIT file / **ISC** metadata | 0 | 2026-11-27 | API-gateway authoriser |
+| `dvsa/hvt-assurance-acceptance-testsuite` | MIT | 0 | 2026-05-07 | Heavy Vehicle Testing assurance |
+| `dvsa/mot-history-api-documentation` | **NONE** | 3 | 2025-09-24 | Docs for the **deprecated** history API |
+| ⚠️ `dvsa/cvs-svc-doc-gen` | **NONE (probed 15 ways)** | 0 | 2026-11-27 | **Test certificates and Ministry plates** |
+
+Also live but *retired by their own names*, so labelled rather than recommended:
+`dvsa/cvs-app-mobile-retired` (MIT, ★2, 2023) and `dvsa/cvs-auto-mobile-app-retired` (MIT, ★3, 2024) —
+the Ionic/Cordova tester app and its Appium suite. **An estate that retires components in public is a
+healthier base than one that goes quiet**, and that is a point in DVSA's favour, not against it.
+
+### The data layer: open, bulk, and the old endpoint is already dead
+
+The DVSA **MOT History API** moved and the previous version is **deprecated as of 1 September 2025**
+(stated on DVSA's own documentation site). The current service at `history.mot.api.gov.uk` combines all
+vehicle types into one API, adds Northern Ireland data, and exposes
+**`/v1/trade/vehicles/bulk-download`** for a full file plus delta files — i.e. a national inspection
+history is available as bulk open data, behind client-credentials plus an API key. **Two cautions worth
+carrying:** a third-party listing claims Open Government Licence v3.0 and **this pass could not confirm
+that on a DVSA page** — verify the terms before building on it; and only DVSA/DVA-NI records carry
+pass/fail results, while DVLA records carry none. A community Go SDK exists:
+`0xnu/mothistory` (**MIT**, ★3, 2025-07-19) — small and unproven, but permissive and real. Two same-named
+repos (`ampthillsoftware/mothistory` ★0 no licence; `silverskyvi/mothistory` ★0 `NOASSERTION`) are
+**not** it; the name collides, so pin the owner.
+
+### Citizen side: busy, and two-thirds copyleft
+
+`barracuda-fsh/pyobd` **GPL-2.0** ★1,291 (2026-11-27) · `provrb/obdium` **GPL-3.0** ★508 (**2026-11-30**,
+Rust, offline VIN decode) · `Foadsf/OpenOBD` **GPL-3.0** ★39 (Android, *no network permission*) ·
+`speed785/open-mechanic` **MIT** ★61 · `SenseiIssei/Caruspex` **MIT** ★10 (OBD-II **and** OBD-on-UDS) ·
+`Garcy99/OpenOBD` **MIT** ★0 (**the only one that names smog check / ITV / MOT**, plus odometer+VIN
+cross-module consistency) · `alexfare/pyobd` **GPL-2.0** ★0 · `jeffcaldwellca/elm327-obd` **GPL-2.0** ★1 ·
+`liviu-hariton/obdaryn` **GPL-3.0** ★0 (read-only by design).
+
+**Note the shape:** the two repos with real adoption are both GPL; the permissive ones are ★0, ★10, ★61.
+Beware the name `OpenOBD` — **three unrelated repos** carry it (`Garcy99` MIT, `Foadsf` GPL-3.0,
+`isaiahthiessen` ★70 **no licence**) with three different licences. A row that says only "OpenOBD" is not
+a finding.
+
+### Recall substrate, all MIT, all unproven
+
+`theluckystrike/nhtsa-vehicle-recalls-vin-mcp` MIT ★0 (2026-11-27, **MCP**) ·
+`thartmannsgruber-ai/eu-product-safety-engine` MIT ★0 (EU Safety Gate / RAPEX / GPSR) ·
+`CrispPointStudio/nhtsa-recalls-api` MIT ★0 · `suncal/recall-radar` MIT ★0 (six government APIs).
+Avoid `amattu2/NHTSA-wrapper` — **AGPL-3.0**, and the deliverable here is usually hosted.
+
+### Declared empty, with the evidence
+
+Independent inspection-station platform: `thomstan/Auto-check-vehicle-inspection-system` ★0 **no licence**,
+`salman-devX/AutoNova` ★0 **no licence**, `Mahrozr0amzan/autocheck-pakistan-pro` ★0 **no licence**. Lane
+test equipment (roller brake tester, headlamp aim, emissions bench): **nothing found**. ADAS
+present-calibrated-functional verification: **nothing found**, and it is what the EU revision is about.
+
 ## 2026-11-30 (seventh pass) — the circularity substrate: a **BSD/MIT accounting stack** whose GUI is LGPL, whose scenario tool is AGPL, and whose data is a paid subscription
 
 **Window:** 2026-11-30 ~12:40Z. Newest dated section; all earlier sections preserved below, unmodified.

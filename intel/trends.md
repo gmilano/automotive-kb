@@ -6,8 +6,191 @@ updated: 2026-11-30
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90 added this pass) (prior banner: "Current trends, updated **2026-11-29 (fifth pass)** — 78 trends (N69-N78 added this pass) (prior banner: "Current trends, updated **2026-11-28 (fourth pass)** — 68 trends (N59-N68 added this pass) (prior banner: "Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')")). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument."). Project and vendor self-reported performance figures are labelled")
+> Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🔎 New on 2026-11-30 (**eighth pass**) — thirteen trends from the **periodic-inspection / roadworthiness** plane (PTI, MOT, ITV, verificación, ATS, shaken). **The headline reverses a conclusion this KB has published five times: the station-side platform tier is not empty — a national regulator publishes it under MIT — and on this plane the licence gradient runs in opposite directions on the two halves.**
+
+### N91 — The platform tier this KB kept finding "empty" was never searched where it lives: the regulator's own GitHub org
+
+Five previous passes recorded an empty station/platform tier and concluded the layer did not exist. On this
+plane that conclusion would have been **wrong**: `github.com/dvsa` — the UK Driver & Vehicle Standards
+Agency — publishes a decomposed, running national vehicle-inspection back end, **12 of 13 repos under a
+byte-read MIT `LICENSE` file**, with `cvs-app-vtm` pushed **2026-11-30** and `cvs-svc-authoriser` and
+`mot-application-logger` pushed **2026-11-27**.
+**Why it was missed:** every prior pass searched for *vendors* and *foundations*. **Searching regulator
+organisations is a leg this KB has never once run, in any industry.** This trend is therefore a **method
+correction for the whole fleet**, not an automotive fact: before declaring a platform tier empty, search
+the org of the body that *operates* the regime.
+**Confidence:** high. Verified by `git ls-remote` (live) plus byte-read licences on 13 repos.
+
+### N92 — The licence gradient runs in **opposite directions** on the two halves of one plane — first measurement of its kind in this KB
+
+| Half | Licence shape | Where the adoption is |
+|---|---|---|
+| Regulator (DVSA estate) | **MIT**, 12/13 | Live, pushed this week |
+| Citizen/workshop (OBD pre-inspection) | **6 of 9 GPL-2.0/3.0**, 3 MIT | **Both** ★-heavy repos are GPL (★1,291, ★508) |
+
+"Prefer the permissive option" therefore yields **contradictory recommendations on one plane in one week**.
+Every previous licence trend in this KB assumed a single gradient per plane. **That assumption is now
+falsified**, and the correct unit of licence analysis is **the half-plane (who the software is for), not
+the plane.**
+**Confidence:** high; nine citizen-side and thirteen regulator-side licences byte-read.
+
+### N93 — On the citizen side of this plane, **permissive-and-proven does not exist** — and that is a procurement fact, not a preference
+
+The only MIT repo that models the statutory regimes — `Garcy99/OpenOBD`, which emits an emission-readiness
+verdict for **smog check / ITV / MOT**, Mode 06 results, and **odometer-and-VIN consistency across
+modules** — has **★0 and was pushed 2026-11-27**. The proven options (`barracuda-fsh/pyobd` ★1,291;
+`provrb/obdium` ★508, pushed 2026-11-30) are **GPL-2.0 and GPL-3.0**.
+**The choice is explicit: permissive-and-unproven, or proven-and-copyleft.** Tell the client at proposal
+time. This is the first plane in this KB where the permissive option is not merely weaker but **unadopted**.
+**Confidence:** high.
+
+### N94 — "Permissive tool, restricted register" — fourth sighting, and the **first where the restriction is legal authority rather than price**
+
+Inside DVSA's MIT estate, exactly one component carries **no licence grant at all**: `cvs-svc-doc-gen`,
+which *"produces various Test Certificates, Ministry plates…"*. Probed **15 ways** — `LICENSE`,
+`LICENSE.md`, `LICENCE`, `LICENSE.txt`, `COPYING` across `main`, `master`, `develop`: all 404 — plus
+`package.json` on `master` and `develop` with **no `license` field**.
+Everything that **measures** the vehicle is MIT; the thing that **mints the legal document** is
+unlicensed. The fifth, sixth and seventh passes each found a *paid* register behind a permissive tool.
+**Here nobody is selling anything — they simply have not granted the right to issue the document.**
+**Commercially this is the better variant:** a paid register cannot be substituted; a document generator
+can be rewritten, and the costly artefact (the **defect taxonomy**, `cvs-svc-defects`) is MIT.
+**Confidence:** high — a verified negative, 15 probes.
+
+### N95 — Detector bug caught before publication: **a 404 on `main` is not an absent licence**
+
+This pass probed `dvsa/cvs-svc-defects` at `main/LICENSE`, got **404**, saw the GitHub API report `MIT`,
+and was one step from publishing it as the **"MIT declared out-of-band in `package.json`"** defect that the
+technology KB catalogued. A three-branch probe then found a **real MIT `LICENSE` file on `master`**.
+**New fleet rule: probe `main`, `master` and `develop`, and all five conventional filenames, before
+recording an absent or out-of-band licence.** The error would have produced a *plausible, wrong, and
+previously-catalogued-looking* row — the most dangerous kind.
+**Confidence:** high. This is the twelfth distinct form of the licence-detection defect in this KB, and the
+first that would have been caused by **stopping a probe too early** rather than by the probe's design.
+
+### N96 — One repository, two licence grants that disagree — and the scanner reports whichever it reads first
+
+`dvsa/cvs-svc-test-results` and `dvsa/cvs-svc-authoriser` each carry an **MIT `LICENSE` file** while their
+`package.json` declares **`ISC`**. Neither grant is invalid and the two are compatible, so nothing is
+broken — but **an automated licence scan returns a different answer depending on whether it reads the file
+or the metadata**, and a diligence report that cites only one is incomplete.
+**Rule:** for npm-shaped repos, record **both** the file and the `package.json` field, and show the
+disagreement rather than collapsing it.
+**Confidence:** high; both byte-read.
+
+### N97 — The EU legislature declined to buy more frequency, so it is buying **better evidence per test**
+
+Parliament's TRAN position (**5 May 2026, 30-11-2**) **kept test frequency unchanged**, on the stated
+reasoning that there is *"insufficient data to establish a link between increasing the frequency of
+technical inspections and reducing the number of road accidents"* — while **adopting PM and NOx
+measurement**, **airbag checks** and **mandatory recall checks**.
+**This is the demand signal on this plane, stated by the buyer:** not more tests, **more measured per
+test**. Every product proposal here should be framed as evidence-depth, never as throughput.
+**Confidence:** medium-high — the quotation and vote count come from reporting and the Parliament summary;
+`www.europarl.europa.eu` does not resolve from this session, so the EPRS briefing itself is unread.
+
+### N98 — The EMEA scope boundary moves on **2 December 2026**, and the three open points are all software
+
+File **2025/0097(COD)** is in trilogue; the 20 October 2026 trilogue confirmed technical-level compromises
+and **the Irish Presidency indicated the 2 December trilogue should be conclusive** (Agence Europe,
+21 October 2026). Still open: **digitalisation of vehicle registration certificates**, **shorter intervals
+for vehicles over 10 years old**, and **the odometer question**.
+**Two days from this pass**, and all three open points are data problems. The `P20` pattern — sell the
+boundary inventory *while the text is unsettled* — applies with an unusually short fuse.
+**Confidence:** medium-high on the schedule (single-outlet reporting, dated October); **no provisional
+agreement is confirmed as of 2026-11-30.**
+
+### N99 — PTI is about to become a **consumer of standardised diagnostic access**, which retroactively strengthens this KB's SOVD beachhead
+
+European aftermarket positions (incl. MAHLE and TEXA, as reported) argue that inspection should **not**
+replicate type approval but should **verify a mandated system is present, properly calibrated and capable
+of performing its intended function**, and that doing so requires **standardised access to diagnostic data
+rather than relying solely on the vehicle's own self-diagnosis**.
+⇒ **Layer O (SOVD) and Layer T meet.** This KB chose diagnostic access as a beachhead on 2026-11-28 on
+aftermarket-economics grounds; this pass finds an **independent, regulatory** reason for the same
+conclusion. **And no repository implements that check** — the requirement is public and the tier is empty.
+**Confidence:** medium-high on the positions; **high** on the emptiness (searched and found nothing).
+
+### N100 — Japan already did what the EU is still negotiating: the vehicle's own self-test is **inside** the statutory inspection
+
+OBD testing was phased into shaken for **new domestic vehicles from October 2024** and **new imported
+vehicles from October 2025**, with contemporaneous reporting noting concern that it could make vehicles
+**harder to pass**. Cycle unchanged: first at **3 years**, then every **2 years**.
+⇒ Japan is the **reference implementation** for OBD-in-inspection, and the EMEA aftermarket's objection
+(*don't rely solely on self-diagnosis*) is precisely a critique of the Japanese design. **Study Japan
+before answering the EMEA question.**
+**Confidence:** medium — secondary analysis and guide-grade sources; not confirmed against an MLIT
+instrument.
+
+### N101 — India is building the most software-shaped inspection regime in the world, by rule
+
+**Central Motor Vehicles (Sixth Amendment) Rules, 2026** (gazette ref. **CG-DL-E-12052026-272469**, dated
+**12 May 2026**): *"the fitness of the vehicle of the category of light motor vehicle shall be done only
+through such automated testing station."* Secondary reporting adds a **10-second geo-tagged video via a
+central mobile app**, **slot booking gated on real-time validation of insurance, permit and PUC**, a
+**five-year** fitness cycle for non-transport vehicles, and **six-month retention of all logs, photos and
+videos for audit** (and gives the issue date as 8 May 2026, conflicting with the gazette date).
+**Geo-tagged video, a central booking app, three-register real-time cross-validation and a retention duty
+describe an application, not a garage.** Greenfield, dated, mandatory.
+**Confidence:** high on the rule and the LMV/ATS provision; **low-medium** on the operational detail
+(single secondary source, internally inconsistent dates).
+
+### N102 — North America is **withdrawing** the state periodic check while **creating** a post-repair ADAS duty — the verification obligation is moving from the state to the repairer
+
+New Hampshire's 2025 budget ended annual safety **and** emissions inspections; a federal judge
+(**Landya McCafferty**) granted a **preliminary injunction on 27 January 2026** blocking the end until
+**EPA approves a revised SIP under the Clean Air Act** — with a conflicting report that the state
+**suspended the programme in February 2026** regardless. Meanwhile **H.R.6688, the "ADAS Functionality and
+Integrity Act"** (introduced **12 December 2025**) would have **NHTSA** set calibration guidelines
+**following repair, modification or component replacement**.
+⇒ **The duty is not disappearing; it is relocating** — from a periodic state test to a per-event private
+one. The addressable buyer changes from the station to the **repairer, insurer and used-car retailer**.
+**Also the durable constraint:** a US state **cannot** unilaterally exit emissions inspection, because the
+SIP mechanism holds it. **Inspection is an air-quality instrument wearing a road-safety costume.**
+**Confidence:** high on H.R.6688 and the injunction; the NH operative status is **a shown conflict, not
+resolved**; the Texas/Virginia repeals rest on a blog-grade source.
+
+### N103 — Chile has already shipped the thing the EU is arguing about: an **electronic certificate that substitutes for a physical inspection**
+
+A decree published in Chile's **Diario Oficial on 18 June 2026** releases vehicles holding a valid
+**electronic Certificado de Homologación Individual (C.H.I.e)** from the **revisión técnica and gas test**
+for the purpose of the permiso de circulación, for the certificate's validity.
+⇒ That is the EU's open "digitalisation of registration certificates" question, **in force in LATAM**, and
+EMEA does not know it has a reference implementation. Chile also re-tendered **53 concessions covering 155
+plantas de revisión técnica** (Emol, June 2026) — **the most concretely addressable buyer on this plane in
+any region.**
+🔴 **A conflict to carry, not to hide:** Chile's first-inspection interval is given as **24–36 months**
+(ChileAtiende), **3–4 years** (MTT, reported) and **5 years conditional on keeping scheduled maintenance**
+(El Mostrador, 2026-08-02). The conditional variant would make **the inspection interval a function of
+service history** — i.e. of data a connected-vehicle or DMS platform holds — which is why it is worth
+resolving rather than averaging.
+**Confidence:** high on the C.H.I.e decree and the concession count; the interval is **unresolved and
+shown as such**.
+
+### 🔴 Declared gaps this pass — stated so the gap is visible instead of looking like coverage
+
+1. **China's 年检 (nianjian) reform: not found.** English-language searching returned nothing usable.
+   China is the largest fleet on this plane and its regime is **unmeasured**. A Chinese-language leg is the
+   highest-value next action here and has now been deferred once.
+2. **Three sources located and unreadable** — hosts that do not resolve from this session and need to be
+   allowed in the environment's network settings: **`www.europarl.europa.eu`** (EPRS roadworthiness
+   briefing), **`etsc.eu`** (ETSC position paper), **`theicct.org`** (ICCT April 2026 brief on vehicle
+   maintenance in Latin America — the only primary-quality LATAM source found). Their content is **not**
+   paraphrased from memory anywhere above.
+3. **No regulator estate found outside the UK** — nothing public for Germany (HU/TÜV), Spain (ITV), Mexico
+   (verificación), Chile (revisión técnica), India (ATS) or Japan (shaken). **Unmeasured, not absent**: the
+   DVSA find proves the source class exists and that this KB was not searching it (N91).
+4. **Lane test equipment: nothing.** No open interface to roller brake testers, headlamp aim or emissions
+   benches; no national lane-protocol implementation.
+5. **Independent station platform: empty and unlicensed.** All three candidates are ★0 *and* carry no
+   licence. Recorded as a rejection with evidence, not as an absence.
+6. **Mexico's físico-mecánica NOM: content and entry into force unconfirmed.** It would extend CDMX
+   verification from emissions toward mechanical roadworthiness — a materially larger scope. Verify in the
+   **DOF** before relying on it, and do **not** use the aggregator coverage (Cronista) that dominates the
+   search results for it.
 
 ## 🆕 New on 2026-11-30 (**seventh pass**) — thirteen trends from the **vehicle circularity** plane (end-of-life, recycled content, material accounting). **The headline is a layer inversion: on this plane the open substrate is the *accounting* tier, and the *operations* tier is empty for the third consecutive measurement.**
 

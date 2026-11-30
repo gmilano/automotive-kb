@@ -23,6 +23,110 @@ updated: 2026-11-30
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🔎 Added 2026-11-30 (**eighth pass**) — **Layer T: the periodic-inspection / roadworthiness substrate**, 26 repos, and the base is a **national regulator's MIT microservice estate**
+
+**Window:** 2026-11-30 ~19:40–20:30Z. Virgin by whole-word control grep (`PTI` 0, `MOT` 0, `ITV` 0,
+`roadworthiness` 0, `periodic technical inspection` 0, `vehicle inspection` 0, `verificación vehicular` 0,
+`smog check` 0, `market surveillance` 0, `in-service conformity` 0 — against `OBD` 53, `NHTSA` 63).
+**Verification:** 26/26 URLs live via `git ls-remote`; every licence **byte-read** from
+`raw.githubusercontent.com`; metadata via `gh api -X GET search/repositories`.
+**What this layer is for:** the in-service re-verification of a vehicle by a third party — the only point
+in the vehicle lifecycle that is neither the OEM's (Layer P, SUMS/R156) nor the workshop's (Layer O, SOVD).
+
+### T1 — The station-side base (the "Odoo-shaped" base of this plane, and it is governmental)
+
+Start here. This is a complete, running, MIT-licensed national inspection back end, decomposed into
+services you can adopt individually.
+
+| Repo | Licence | ★ | Pushed | Why it is foundational |
+|---|---|---|---|---|
+| [dvsa/cvs-svc-defects](https://github.com/dvsa/cvs-svc-defects) | **MIT** (`master/LICENSE`) | 0 | 2025-02-21 | **The highest-value artefact on this plane.** The defect taxonomy — a national regime's machine-readable fail-reason catalogue. Reference data you cannot otherwise obtain without licensing it |
+| [dvsa/cvs-svc-technical-records](https://github.com/dvsa/cvs-svc-technical-records) | **MIT** | 4 | 2025-07-18 | Vehicle technical record model — the entity the whole plane hangs off |
+| [dvsa/cvs-svc-test-results](https://github.com/dvsa/cvs-svc-test-results) | **MIT** file / `ISC` metadata | 2 | 2025-09-11 | Test-result persistence and lifecycle |
+| [dvsa/cvs-app-vtm](https://github.com/dvsa/cvs-app-vtm) | **MIT** | 9 | **2026-11-30** | Angular tester-facing app. Pushed the day of this measurement |
+| [dvsa/cvs-svc-enquiry](https://github.com/dvsa/cvs-svc-enquiry) | **MIT** | 0 | 2025-10-13 | Vehicle/test enquiry read path |
+| [dvsa/cvs-tsk-update-test-stations](https://github.com/dvsa/cvs-tsk-update-test-stations) | **MIT** | 2 | 2025-06-16 | Test-station register synchronisation |
+| [dvsa/cvs-svc-authoriser](https://github.com/dvsa/cvs-svc-authoriser) | **MIT** file / `ISC` metadata | 0 | 2026-11-27 | Lambda custom authoriser for the API gateway |
+| [dvsa/cvs-svc-app-logs](https://github.com/dvsa/cvs-svc-app-logs) | **MIT** | 0 | 2025-08-29 | Central diagnostic logging for the testing application |
+| [dvsa/mot-public-api](https://github.com/dvsa/mot-public-api) | **MIT** (`master`) | 7 | 2026-03-27 | The MOT public API surface |
+| [dvsa/hvt-assurance-acceptance-testsuite](https://github.com/dvsa/hvt-assurance-acceptance-testsuite) | **MIT** | 0 | 2026-05-07 | Assurance acceptance tests for Heavy Vehicle Testing |
+| [dvsa/mot-document-module](https://github.com/dvsa/mot-document-module) | **MIT** | 0 | 2026-11-18 | Document service for the MOT testing application |
+| [dvsa/mot-application-logger](https://github.com/dvsa/mot-application-logger) | **MIT** | 0 | 2026-11-27 | Logging service |
+
+**⚠️ The one hole in the estate, and it is load-bearing.**
+[dvsa/cvs-svc-doc-gen](https://github.com/dvsa/cvs-svc-doc-gen) — *"Produces various Test Certificates,
+Ministry plates…"* — has **no licence grant of any kind**. Probed on `main`, `master` and `develop` for
+`LICENSE`, `LICENSE.md`, `LICENCE`, `LICENSE.txt` and `COPYING`: **fifteen 404s**; `package.json` present
+on `master` and `develop` with **no `license` field**. Treat it as all-rights-reserved. **Plan to rewrite
+the certificate generator and keep the MIT taxonomy** — that is the correct shape of the engagement, and
+it is cheap, because the hard part (the defect taxonomy and the record model) is the part that is MIT.
+
+### T2 — The open-data layer (bulk national inspection history)
+
+- **DVSA MOT History API** — `history.mot.api.gov.uk`, with `/v1/trade/vehicles/bulk-download` serving a
+  bulk file plus deltas, all vehicle types in one API, Northern Ireland included. Access is
+  client-credentials + API key. **The previous API version is deprecated as of 1 September 2025** — do not
+  build on documentation that predates that.
+  🔴 **Licence caution:** a third-party listing claims **OGL v3.0**; this pass **could not confirm that on
+  a DVSA page**. Confirm before the data reaches a deliverable.
+  🔴 **Content caution:** only DVSA and DVA-NI records carry pass/fail results; DVLA records carry none.
+- [dvsa/mot-history-api-documentation](https://github.com/dvsa/mot-history-api-documentation) — **no
+  licence**, ★3, and it documents the **deprecated** version. Historical reference only.
+- [0xnu/mothistory](https://github.com/0xnu/mothistory) — **MIT**, ★3, 2025-07-19. Go SDK for the history
+  API. Small and unproven; permissive and real. **Pin the owner**: two other `mothistory` repos exist
+  (★0 no licence; ★0 `NOASSERTION`) and are unrelated.
+
+### T3 — The citizen/workshop pre-inspection tier (read the car, predict the verdict)
+
+**This tier is two-thirds copyleft, and the adoption sits on the copyleft side.** Verified licences:
+
+| Repo | Licence | ★ | Pushed | Role |
+|---|---|---|---|---|
+| [barracuda-fsh/pyobd](https://github.com/barracuda-fsh/pyobd) | **GPL-2.0** | 1,291 | 2026-11-27 | The tier flagship; OBD-II diagnostics |
+| [provrb/obdium](https://github.com/provrb/obdium) | **GPL-3.0** | 508 | **2026-11-30** | Rust/ELM327, readiness for compression **and** spark ignition, offline VIN decode |
+| [speed785/open-mechanic](https://github.com/speed785/open-mechanic) | **MIT** | 61 | 2026-08-29 | OBD-II + LLM → plain-English diagnosis |
+| [Foadsf/OpenOBD](https://github.com/Foadsf/OpenOBD) | **GPL-3.0** | 39 | 2026-11-01 | Android/ELM327, **no network permission** — a privacy-by-construction base |
+| [SenseiIssei/Caruspex](https://github.com/SenseiIssei/Caruspex) | **MIT** | 10 | 2026-11-25 | C++20/Qt6; OBD-II **and OBD-on-UDS**; PDF workshop report |
+| [Garcy99/OpenOBD](https://github.com/Garcy99/OpenOBD) | **MIT** | **0** | 2026-11-27 | **Models the regimes**: smog/ITV/MOT readiness verdict, Mode 06, odometer+VIN cross-module consistency |
+| [alexfare/pyobd](https://github.com/alexfare/pyobd) | **GPL-2.0** | 0 | 2026-11-29 | Readiness + Mode 06, cross-platform |
+| [jeffcaldwellca/elm327-obd](https://github.com/jeffcaldwellca/elm327-obd) | **GPL-2.0** | 1 | 2026-10-01 | Python TUI, Mode 22 PIDs |
+| [liviu-hariton/obdaryn](https://github.com/liviu-hariton/obdaryn) | **GPL-3.0** | 0 | 2026-11-15 | Read-only; pass-likelihood estimate |
+
+⚠️ **Name collision, three ways.** `OpenOBD` is `Garcy99` (**MIT**), `Foadsf` (**GPL-3.0**) and
+`isaiahthiessen` (★70, **no licence**). `pyobd` is `barracuda-fsh` (★1,291, maintained),
+`peterh` (★471, last push **2018**), `alexfare`, `AshBT`, `chethenry` (2014) — all GPL-2.0 but wildly
+different liveness. **Pin owner and commit, never the bare name.**
+
+### T4 — The recall-check substrate (new EU PTI requirement, all MIT, all unproven)
+
+[theluckystrike/nhtsa-vehicle-recalls-vin-mcp](https://github.com/theluckystrike/nhtsa-vehicle-recalls-vin-mcp)
+**MIT** ★0 2026-11-27 (**MCP server**, VIN → recalls/decode/ratings) ·
+[thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine)
+**MIT** ★0 2026-11-24 (EU **Safety Gate / RAPEX / GPSR**) ·
+[CrispPointStudio/nhtsa-recalls-api](https://github.com/CrispPointStudio/nhtsa-recalls-api) **MIT** ★0 ·
+[suncal/recall-radar](https://github.com/suncal/recall-radar) **MIT** ★0 (six free government APIs).
+⛔ [amattu2/NHTSA-wrapper](https://github.com/amattu2/NHTSA-wrapper) — **AGPL-3.0**, ★2. Excluded from
+hosted deliverables.
+
+### T5 — Adjacent, non-statutory: lane/enforcement vision
+
+[marvinraichur/ANPR](https://github.com/marvinraichur/ANPR) — **MIT**, ★0, 2026-10-15. YOLO plate
+detection + Tesseract OCR, aimed at **vehicle-age and PUC compliance** verification (the India enforcement
+workflow). Useful at the *gate*, not in the *lane*. No statutory lane-equipment repo exists.
+
+### 🔴 Layer T declared gaps — searched, nothing usable, recorded rather than padded
+
+1. **Independent inspection-station platform: empty.** All three candidates are ★0 **and** carry no
+   licence (`thomstan/Auto-check-vehicle-inspection-system`, `salman-devX/AutoNova`,
+   `Mahrozr0amzan/autocheck-pakistan-pro`). The regulator's estate is the only real base.
+2. **Lane test equipment: nothing.** No roller brake tester, headlamp aim or emissions bench interface, and
+   no national lane protocol implementation.
+3. **ADAS present/calibrated/functional verification: nothing** — the exact check the EU revision and the
+   European aftermarket are arguing about. **Build, don't buy.**
+4. **No non-UK regulator estate found.** DVSA is published; this pass found **no equivalent public estate**
+   for Germany (HU/TÜV), Spain (ITV), Mexico (verificación), Chile (revisión técnica), India (ATS) or
+   Japan (shaken). Whether they exist unindexed is unmeasured — stated as unmeasured, not as absent.
+
 ## 🆕 Added 2026-11-28 (**fourth pass**) — **Layer R: the virtual-engineering / co-simulation plane**, 20 repos, and the usable substrate is **BSD, while the complete tool chain is AGPL-or-pay**
 
 **Window:** 2026-11-28 ~22:30Z. Virgin by control grep (`FMI` 0, `Modelica` 0, `OpenModelica` 0, `FMPy` 0,

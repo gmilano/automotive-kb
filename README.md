@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-28
+updated: 2026-11-30
 ---
 
 # 🚗 Automotive KB
@@ -9,7 +9,7 @@ updated: 2026-11-28
 > Knowledge base de la industria **Automotive** para Globant AI Studios.
 > Connected vehicles, predictive maintenance, dealer agents, EV ecosistema
 
-## Estado (2026-11-28)
+## Estado (2026-11-30 — octavo pase)
 
 | Métrica | Valor |
 |---|---|
@@ -18,6 +18,60 @@ updated: 2026-11-28
 | Patterns componibles | **P1–P39** |
 | Tendencias registradas | **N1–N39** |
 | Licencias verificadas | byte-read desde `raw.githubusercontent.com`, con la **rama por defecto resuelta vía `git ls-remote --symref HEAD`**; control: un slug inventado devuelve DEAD |
+
+## 🔎 Pass del 2026-11-30 (octavo) — plano de la **inspección técnica periódica** (PTI / MOT / ITV / verificación / ATS / shaken)
+
+**Plano virgen** verificado por grep de control de palabra completa sobre el corpus clonado: `PTI` 0,
+`MOT` 0, `ITV` 0, `roadworthiness` 0, `periodic technical inspection` 0, `vehicle inspection` 0,
+`verificación vehicular` 0, `market surveillance` 0, frente a `OBD` 53 y `NHTSA` 63. La KB ya sabía
+**quién puede leer** el vehículo (capa O, SOVD) y **quién puede cambiarle el software** (capa P, SUMS/R156),
+pero nunca había medido **quién debe re-verificarlo** en servicio.
+
+**Hallazgo principal — y revierte una conclusión publicada cinco veces:** la capa de plataforma del lado de
+la estación **no está vacía**. El regulador británico (**DVSA**) publica su propio sistema nacional de
+inspección en GitHub con licencia **MIT** — 12 de 13 repos con fichero `LICENSE` leído byte a byte, dos de
+ellos con push el **2026-11-30**. Los cinco pases anteriores que declararon vacía esa capa nunca buscaron
+en la organización GitHub **del organismo que opera el régimen**.
+
+**El límite abierto/cerrado está en un solo componente, y no es por dinero:** `cvs-svc-doc-gen` — el que
+**emite los certificados de inspección y las placas ministeriales** — **no tiene licencia alguna** (15
+sondas: 3 ramas × 5 nombres de fichero, todas 404; `package.json` sin campo `license`). Todo lo que **mide**
+el vehículo es MIT; lo que **emite el documento legal** no está licenciado. Cuarta aparición del patrón
+"herramienta permisiva, registro restringido" y **la primera en que la restricción es autoridad legal y no
+precio** — comercialmente la mejor versión: un registro de pago no se sustituye, un generador de documentos
+se reescribe, y la taxonomía de defectos (`cvs-svc-defects`) es MIT.
+
+**El gradiente de licencia corre en direcciones opuestas en las dos mitades del plano** (primera medición
+de este tipo en esta KB): lado regulador **MIT** 12/13; lado ciudadano/taller **6 de 9 en GPL-2.0/3.0**, y
+los dos repos con adopción real (★1,291 y ★508) son **ambos GPL**. En la mitad ciudadana
+**no existe la opción permisiva y probada**: el único MIT que modela los regímenes reales
+(`Garcy99/OpenOBD` — veredicto de readiness para smog/ITV/MOT, consistencia de odómetro y VIN entre
+módulos) tiene **★0 y tres días de vida**.
+
+**Urgencia EMEA:** el paquete de roadworthiness (**2025/0097(COD)**, que modifica las Directivas
+**2014/45/UE** y **2014/47/UE**) llega a un trílogo el **2 de diciembre de 2026** que la Presidencia
+irlandesa espera concluyente. Puntos abiertos: **digitalización de los certificados de matriculación**,
+**intervalos más cortos para vehículos de más de 10 años** y **la cuestión del odómetro** — los tres son
+problemas de software. Este pase está fechado el 2026-11-30: **faltan dos días.**
+
+**Por región:** EMEA endurece (PM/NOx, airbag y **verificación obligatoria de recalls** dentro del test);
+**APAC** construye desde cero (India: fitness de vehículos ligeros **solo** en Automated Testing Station,
+gaceta CG-DL-E-12052026-272469; Japón ya mete el autodiagnóstico OBD dentro del shaken);
+**LATAM** reescribe (Chile: decreto del 18-06-2026, el **C.H.I.e electrónico sustituye** a la revisión
+técnica, y 53 concesiones = **155 plantas** en licitación; México: nuevo reglamento CDMX del 19-05-2026);
+**North America** va en dirección contraria y **desmantela** el control periódico estatal mientras **crea**
+un deber de calibración ADAS post-reparación (H.R.6688). La obligación no desaparece: **se traslada del
+Estado al taller.**
+
+**Patrones nuevos:** `P40` plataforma de inspección sobre el estate MIT del regulador · `P41` evidencia de
+calibración ADAS post-reparación (NA) · `P42` inventario de alcance para el 2-dic y certificado
+transfronterizo de 6 meses (EMEA) · `P43` aplicación ATS de India (APAC).
+
+🔴 **Huecos declarados:** la reforma china de 年检 (nianjian) **no se encontró** — es la mayor flota del
+plano y queda **sin medir**; y tres fuentes localizadas no se pudieron leer porque sus hosts no resuelven
+en esta sesión (`www.europarl.europa.eu`, `etsc.eu`, `theicct.org` — este último es el informe técnico del
+ICCT de abril de 2026 sobre mantenimiento vehicular en América Latina, la mejor fuente regional del plano).
+Nada de su contenido se parafrasea de memoria.
 
 ## 🔗 Pass del 2026-11-28 — plano de **acceso diagnóstico y aftermarket** (SOVD / Data Act / MVBER)
 

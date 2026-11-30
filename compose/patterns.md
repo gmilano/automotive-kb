@@ -2586,3 +2586,158 @@ fields per magnet-bearing component, or none), the decision cannot be deferred p
 **the analysis is reusable across every product group the client sells into the EU.** This is the
 **"evidential capability, not time saved"** structure that the legal KB's P66 named and the retail KB's P50
 reproduced — **third appearance, third industry.**
+
+---
+
+## P40 🆕 — The inspection-regime platform, built on a regulator's MIT estate (the certificate generator is yours to write)
+
+**Region:** EMEA-first (ITV / PTI), reusable in LATAM and APAC with regime substitution. **Plane:** Layer T.
+
+**Why this pattern exists.** This KB has recorded an empty station-side platform tier five times. On this
+plane the tier is **occupied by the regulator** (N91), so for the first time the recipe is *adopt a running
+national system* rather than *build from nothing*.
+
+**Wiring, named repo by named repo.**
+
+1. **Take the domain model and the reference data — these are the expensive parts and they are MIT.**
+   - [`dvsa/cvs-svc-technical-records`](https://github.com/dvsa/cvs-svc-technical-records) (MIT, ★4) — the
+     vehicle technical-record entity the whole plane hangs off.
+   - [`dvsa/cvs-svc-defects`](https://github.com/dvsa/cvs-svc-defects) (**MIT**, `master/LICENSE`) — **the
+     defect taxonomy.** A national regime's machine-readable fail-reason catalogue. You would otherwise
+     have to license or reconstruct this; it is the single highest-value artefact on the plane.
+2. **Take the transactional services.**
+   [`dvsa/cvs-svc-test-results`](https://github.com/dvsa/cvs-svc-test-results) (MIT file / ISC metadata —
+   record both, per N96) for result lifecycle; `dvsa/cvs-svc-enquiry` for the read path;
+   `dvsa/cvs-tsk-update-test-stations` for the station register;
+   `dvsa/cvs-svc-authoriser` for API-gateway auth; `dvsa/cvs-svc-app-logs` for diagnostics.
+3. **Take the tester UI as a shape.** [`dvsa/cvs-app-vtm`](https://github.com/dvsa/cvs-app-vtm) (MIT, ★9,
+   pushed **2026-11-30**) — Angular, and current.
+4. **⚠️ REWRITE the document generator. Do not fork it.**
+   [`dvsa/cvs-svc-doc-gen`](https://github.com/dvsa/cvs-svc-doc-gen) produces test certificates and
+   Ministry plates and carries **no licence grant** (15 probes, all negative — N94). Treat as
+   all-rights-reserved. **This is a bounded, well-specified build**: the taxonomy that drives it is MIT, so
+   you are writing a renderer against a known schema, not reverse-engineering a regime.
+5. **Substitute the regime semantics.** The estate encodes **UK** classes, Ministry plates and DVSA defect
+   categories. Map to ITV / verificación / ATS / shaken. **This mapping is the billable work; the
+   architecture is free.**
+6. **Put the AI layer above the taxonomy, never inside the certificate.** An agent that proposes a defect
+   classification from technician notes and photographs, cites the taxonomy node, and **stops at a
+   recommendation**. The certificate is issued by an authorised human — which on this plane is not a design
+   preference but the thing the missing licence is telling you.
+
+**Stated assumptions.** Node 18+/TypeScript, Serverless on AWS Lambda + API Gateway (the estate's actual
+stack). Several services were last pushed in 2025 — adopt, expect to maintain.
+**Human gate:** certificate issuance. **Non-negotiable.**
+**Why a client pays:** they acquire a working national inspection back end and a defect taxonomy for the
+cost of a regime mapping and one renderer.
+
+---
+
+## P41 🆕 — Post-repair ADAS calibration evidence pipeline (North America, aimed at the duty that is being created as the state check is withdrawn)
+
+**Region:** North America. **Plane:** Layer T × Layer O (SOVD).
+
+**The thesis, from N102:** the US is deleting the periodic state inspection and creating a **per-event
+post-repair ADAS obligation** (H.R.6688, introduced 12 December 2025, directing NHTSA to set calibration
+guidelines after **repair, modification or component replacement**). The buyer moves from the station to
+the **repairer, the insurer and the used-car retailer**.
+
+**Wiring.**
+
+1. **Trigger:** a repair order touching a sensor-bearing component. Source it from the shop system; if
+   there is none, the KB's P17 permissive-ERP route applies.
+2. **Pre/post electronic state:** read DTCs, readiness and Mode 06 before and after the repair.
+   **Licence fork, decided explicitly (N93):** for a **hosted/SaaS** deliverable use
+   [`SenseiIssei/Caruspex`](https://github.com/SenseiIssei/Caruspex) (**MIT**, OBD-II **and OBD-on-UDS** —
+   UDS matters here because ADAS ECUs are not on legislated OBD PIDs) or
+   [`speed785/open-mechanic`](https://github.com/speed785/open-mechanic) (**MIT**, ★61). Use
+   `barracuda-fsh/pyobd` (★1,291) **only** where **GPL-2.0** is acceptable in the delivery model.
+3. **Standardised access, not self-diagnosis alone:** route through the **SOVD** gateway from `P37`. This
+   is the aftermarket's own stated requirement (N99) and it is what makes the evidence defensible rather
+   than vendor-specific.
+4. **Recall cross-check at the same moment**, because the vehicle is already identified:
+   [`theluckystrike/nhtsa-vehicle-recalls-vin-mcp`](https://github.com/theluckystrike/nhtsa-vehicle-recalls-vin-mcp)
+   (**MIT**, MCP) over NHTSA's free API. ⛔ **Not** `amattu2/NHTSA-wrapper` (**AGPL-3.0**) in anything hosted.
+5. **Emit a signed evidence bundle:** VIN, component replaced, pre/post electronic state, calibration
+   procedure performed, operator identity, timestamp, open recalls at time of release. Borrow the assurance
+   artefact structure from `P14`.
+
+**Assumptions.** H.R.6688 is **introduced, not enacted** — sell the evidence bundle on insurer and
+liability grounds today, with the bill as the direction of travel. **Human gate:** the technician signs
+calibration completion; the agent assembles evidence and never attests to it.
+**Why a client pays:** when the state sticker disappears, the liability does not — and the party who can
+produce a per-event evidence trail is the party who can price the risk.
+
+---
+
+## P42 🆕 — The 2 December boundary inventory, and the cross-border six-month certificate (EMEA, and the fuse is two days)
+
+**Region:** EMEA. **Plane:** Layer T.
+
+**Why now, precisely.** File **2025/0097(COD)** reaches a trilogue on **2 December 2026** that the Irish
+Presidency expects to be conclusive, with three points still open: **digitalised vehicle registration
+certificates**, **shorter intervals for vehicles over 10 years old**, and **the odometer question** (N98).
+`P20` established that an inventory of *where a client sits relative to an unsettled boundary* is sellable
+**because** the text is unsettled. Here the window is days, not quarters.
+
+**Deliverable A — the scope inventory.** For each of the client's systems, state: is it inside revised PTI
+scope under each of the three open resolutions; what evidence would the test demand; and what changes if
+the >10-year interval tightens. Anchor every row to **Directive 2014/45/EU** as amended, plus the
+**PM/NOx**, **airbag** and **mandatory recall** checks in Parliament's position, and the **six-month
+temporary certificate** for an inspection performed in another Member State.
+
+**Deliverable B — the cross-border certificate exchange, which is a real build.** A six-month
+cross-recognised certificate requires: issuance in state A, validation in state B, revocation, and an audit
+trail. Compose:
+- `dvsa/cvs-svc-technical-records` + `dvsa/cvs-svc-defects` (MIT) for the vehicle and defect model;
+- the **DVSA MOT History API** bulk/delta endpoint (`/v1/trade/vehicles/bulk-download`) as the worked
+  example of distributing national inspection history at scale — 🔴 confirm the **OGL v3.0** claim, which
+  this KB could **not** verify on a DVSA page, and note **only DVSA/DVA-NI rows carry pass/fail results**;
+- **Chile's C.H.I.e as the reference implementation** (N103): an electronic certificate already substituting
+  for a physical inspection, in force since the **18 June 2026** decree. **Bring this to the EMEA
+  conversation — it does not know it has a precedent.**
+
+**Deliverable C — the odometer leg.** The odometer question is on the 2 December table and
+[`Garcy99/OpenOBD`](https://github.com/Garcy99/OpenOBD) (**MIT**) already implements
+**odometer-and-VIN consistency across modules** — cross-module disagreement is the detectable signature of
+tampering. ★0, so treat it as a reference implementation to harden, not a dependency to ship.
+
+**Human gate:** the inventory is advice; no filing is made by an agent.
+**Why a client pays:** the three open points are software questions, and after 2 December the inventory
+becomes a compliance project with a fixed answer instead of an option with a choice.
+
+---
+
+## P43 🆕 — India ATS: the inspection application the rules describe (APAC, greenfield and mandatory)
+
+**Region:** APAC (India). **Plane:** Layer T.
+
+**The requirement is written in a gazette, not inferred.** The **Central Motor Vehicles (Sixth Amendment)
+Rules, 2026** (gazette ref. **CG-DL-E-12052026-272469**, 12 May 2026) require that **light-motor-vehicle
+fitness be done only through an Automated Testing Station**. Secondary reporting (labelled; internally
+inconsistent on the issue date) adds: **10-second geo-tagged video via a central mobile app**, **slot
+booking gated on real-time validation of insurance, permit and PUC**, **five-year** fitness cycle for
+non-transport vehicles, **six-month retention of all logs, photos and videos for audit** (N101).
+
+**Wiring.**
+
+1. **Back end: `P40`, with CMVR semantics substituted for MOT semantics.** `dvsa/cvs-svc-technical-records`
+   + `dvsa/cvs-svc-defects` + `dvsa/cvs-svc-test-results` (all MIT) give the record, taxonomy and result
+   model. Rewrite the certificate renderer (N94).
+2. **Capture app:** geo-tagged 10-second video with device attestation and a tamper-evident hash chain,
+   because the retention duty is an **audit** duty — the artefact must be defensible six months later.
+3. **Booking gate:** real-time validation against insurance, permit and PUC registers. This is three
+   integrations and a policy decision about what happens when a register is down; that decision is where
+   the client's risk lives, so surface it rather than defaulting it.
+4. **Gate-side identification:** [`marvinraichur/ANPR`](https://github.com/marvinraichur/ANPR) (**MIT**,
+   ★0) — YOLO plate detection + Tesseract OCR, already aimed at **vehicle-age and PUC compliance**, which
+   is the Indian enforcement workflow. ★0: a starting point, not a dependency.
+5. **The agent layer, where it is defensible:** classify a defect from technician notes plus the captured
+   video frame, cite the taxonomy node, and **recommend**. The six-month audit duty makes the citation the
+   product — an unexplainable verdict is a liability, not a feature.
+
+**Assumptions.** Operational detail rests on one secondary source with conflicting dates — **verify against
+the MoRTH gazette before build**. No open ATS platform exists to fork (declared gap 3).
+**Human gate:** the fitness determination. **Why a client pays:** the regime is mandatory, dated, and
+describes an application — geo-tagged video, a central booking app, three-register cross-validation and an
+evidence-retention duty — rather than a garage. It is the clearest greenfield on this plane in any region.

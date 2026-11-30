@@ -8,6 +8,64 @@ updated: 2026-11-30
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-11-30 (eighth pass) — periodic inspection: **the regulator ships MIT, the citizen side ships GPL**, and the only unlicensed component in the regulator's estate is the one that prints the certificate
+
+**Plane:** periodic technical inspection / roadworthiness (PTI, MOT, ITV, verificación vehicular, shaken).
+Virgin by whole-word control grep — `PTI` 0, `MOT` 0, `ITV` 0, `roadworthiness` 0,
+`vehicle inspection` 0, `verificación vehicular` 0, `smog check` 0, `market surveillance` 0 — against
+`OBD` 53 and `NHTSA` 63. **26/26 URLs live** (`git ls-remote`); every licence **byte-read** from
+`raw.githubusercontent.com`.
+
+**What moved this week, specifically.** Four of the nine citizen-side repos were pushed inside the last
+five days, which is why this tier reads as live rather than archival:
+
+- `provrb/obdium` (**GPL-3.0**, ★508) — pushed **2026-11-30**, the day of this pass.
+- `alexfare/pyobd` (**GPL-2.0**, ★0) — pushed 2026-11-29.
+- `barracuda-fsh/pyobd` (**GPL-2.0**, ★1,291) — pushed 2026-11-27. The tier's flagship.
+- `Garcy99/OpenOBD` (**MIT**, ★0) — pushed 2026-11-27, and it is the **only** repo on this plane that
+  names the statutory regimes directly: emission-readiness verdict for **smog check / ITV / MOT**, plus
+  **odometer and VIN consistency across modules** — i.e. it models inspection fraud, not just diagnostics.
+- `theluckystrike/nhtsa-vehicle-recalls-vin-mcp` (**MIT**, ★0) — pushed 2026-11-27. An **MCP server**
+  for VIN → recall lookup, appearing in the same month the EU moves to put recall checks inside PTI.
+- `dvsa/cvs-app-vtm` (**MIT**, ★9) — pushed **2026-11-30**. A national regulator's tester-facing
+  application, updated the same day as this measurement.
+
+**The finding that is new to the whole fleet, not just to automotive.** This is the first plane on which
+this KB has measured *both* the regulator's side and the private side and found **the licence gradient
+running in opposite directions**:
+
+- **Regulator side (DVSA, UK):** 12 of 13 repos carry a byte-read **MIT** `LICENSE` file. Permissive.
+- **Citizen side:** 6 of 9 repos are **GPL-2.0/GPL-3.0**; the 3 MIT ones are ★0, ★10 and ★61 against GPL
+  flagships at ★1,291 and ★508. Copyleft, and that is where the users are.
+
+So the usual advice ("prefer the permissive option") produces **opposite recommendations on the two halves
+of one plane**, and on the citizen half it forces a real trade: permissive-and-unproven (`Garcy99/OpenOBD`,
+★0) or proven-and-copyleft (`barracuda-fsh/pyobd`, ★1,291). **There is no permissive, proven option. Say
+so to the client rather than discovering it at integration.**
+
+**The licence boundary inside the regulator's estate, probed rather than assumed.**
+`dvsa/cvs-svc-doc-gen` — *"Produces various Test Certificates, Ministry plates…"* — returned **404 on
+LICENSE, LICENSE.md, LICENCE, LICENSE.txt and COPYING across `main`, `master` and `develop`**, and its
+`package.json` has **no `license` field**. Its eleven sibling services all carry MIT. The one component
+without a grant is the one with legal authority to issue the document. **Fourth sighting of this KB's
+"permissive tool, restricted register" pattern — but the first where the restriction is not a price.**
+
+**A detector correction this pass made on itself, recorded because the method matters more than the row.**
+An early probe of `dvsa/cvs-svc-defects` checked only `main/LICENSE`, got 404, and the GitHub search API
+reported `MIT` — which looked exactly like the "MIT declared out-of-band in package.json" defect the
+technology KB catalogued. **It was not.** A three-branch probe found a real MIT `LICENSE` file on
+`master`. **Rule: a 404 on `main` is not an absent licence — probe `master` and `develop` before
+concluding, and probe all five conventional filenames.** The genuine out-of-band cases on this plane are
+the reverse pair: `cvs-svc-test-results` and `cvs-svc-authoriser` both carry an **MIT `LICENSE` file**
+while their `package.json` declares **`ISC`**. Two grants, one repo, neither wrong — and an automated
+scanner will report whichever it happens to read first.
+
+**Negative results, so the gap is visible instead of silent.** No agent exists for the check the aftermarket
+is lobbying for — *is the mandated ADAS system present, calibrated and functional* — despite that being the
+substance of the EU revision. No open source for lane test equipment (roller brake testers, headlamp aim,
+emissions benches). No independent station platform: three candidates, all ★0 **and** all unlicensed.
+China's 年检 reform returned nothing in English and is logged as an **informed gap**, not as coverage.
+
 ## 2026-11-30 (seventh pass) — vehicle circularity: the **operations** tier is empty for the third consecutive measurement, and the agent tier that *does* exist is an **LCA engine that speaks MCP**
 
 **Window:** 2026-11-30 ~12:40Z. **Section 19 of 19** in this append-only log; all eighteen earlier dated
