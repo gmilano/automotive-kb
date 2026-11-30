@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -1476,6 +1476,47 @@ One author (`StavrosOrf`) holds three of the four. **Single-maintainer concentra
 | [AndyShaman/BYDMate](https://github.com/AndyShaman/BYDMate) | 538 | 🔴 No licence field | Not an agent framework — a BYD DiLink head-unit app with a voice feature. Keyword collision; recorded so the next pass does not re-find it. |
 
 ---
+
+## 🌍 New on 2026-11-30 (sixth pass) — the **vehicle energy & emissions** plane: the agent tier is **corporate carbon accounting**, and the certification agent **does not exist**
+
+🔴 **The honest headline, stated before the table so it cannot be read off as padding: not one agent-shaped
+artefact on this plane touches type approval, WLTP, RDE, a fleet-CO2 filing or a homologation dossier.**
+Five MIT agent artefacts exist and all five are **Scope-1/2/3 corporate GHG accounting** — the same axis as
+the single `scope3-*` skill this KB already held. The vehicle-certification agent is not thin; it is
+**absent**, while the physics layer (Layer R in `repos/foundations.md`) is permissive and maintained.
+
+**This is the 5th independent sighting of the platform/agent asymmetry**, and the mechanism is the one the
+claims plane established: the best-shaped agent here, `climatiq-mcp-server`, is **MIT code wrapped around a
+commercial emission-factor API**. Permissive wrapper, paid register. The free register reaches exactly as
+far as it reaches.
+
+| Repo | ★ | Licence (byte-read) | HEAD | Branch | What it actually does — and its limit |
+|---|--:|---|---|---|---|
+| [Wal33D/OBD-Droid](https://github.com/Wal33D/OBD-Droid) | 32 | ✅ **MIT** (1,074 B, `c4d54de7dd2b`) | **2026-11-27** | `main` | Android OBD-II diagnostics with live data, fault codes, **emissions-readiness / I-M testing** and vehicle history. **The only artefact bridging the held diagnostics plane to this one** — I-M readiness monitors are the one emissions datum a vehicle will volunteer over a $20 dongle. Pushed 3 days before this pass. |
+| [jagan-shanmugam/climatiq-mcp-server](https://github.com/jagan-shanmugam/climatiq-mcp-server) | 12 | ✅ **MIT** (1,157 B, `6d1bbc204601`) | 2025-03-28 | `main` | **MCP server** exposing the Climatiq emission-factor API as agent tools. The best *shape* on the plane — and 🔴 **the register behind it is commercial**, so the artefact is a client, not a capability. ⚠️ Its MIT is **1,157 B against this KB's 1,066–1,074 B cluster**; the 90-byte excess is **four-space indentation**, not an added clause (169 words vs 168). See **N84**. |
+| [AIAnytime/Your-Carbon-Footprint](https://github.com/AIAnytime/Your-Carbon-Footprint) | 11 | ✅ **MIT** (1,067 B, `08ce1d580483`) | 2025-07-04 | `main` | "Carbon accounting with AI agents." Corporate GHG, **not vehicle**. Stale by 17 months. |
+| [lxzxl/carbonink](https://github.com/lxzxl/carbonink) | 4 | ✅ **MIT** (1,066 B, `ab72560f3bb7`) | **2026-11-29** | `main` | Local-first, SQLite-backed GHG accounting desktop app (macOS/Windows). **Freshest artefact in this table — pushed the day before this pass** — and still corporate-scope, not vehicle. Useful as an *offline evidence store* pattern, which is why it is tabled at 4★. |
+| [carbonstop/skills](https://github.com/carbonstop/skills) | 3 | ✅ **MIT** (1,067 B, `87ed218b3df9`) | 2026-09-09 | `main` | Open **agent skills** for emission factors and carbon accounting. Shape is right — packaged skills, not a monolith — scope is corporate. |
+| [Nikeandocean/carbon-accounting-specs](https://github.com/Nikeandocean/carbon-accounting-specs) | 1 | ✅ **MIT** (1,069 B, `12a2b4333990`) | 2026-06-25 | `master` | **A machine-readable GHG Protocol Scope-2 compliance spec written *for* AI agents.** 1★, and tabled anyway because it is the only artefact on the plane that treats *the regulation itself* as the deliverable — which is exactly the shape a Euro 7 or CAFE-3 obligation needs. **"Thin at 1★" and "absent" are different findings.** |
+
+### ❌ Verified but NOT usable on this plane
+
+| Artefact | Verdict |
+|---|---|
+| `starrybodies/ghg-calculator` · 14★ **and** `gaiaaiagent/ghg-calculator` · 3★ | ❌ **No licence**, both. Same "967 embedded factors + CLI + MCP server + Claude Code skill" project published twice under different owners — so the star count is split across duplicates and neither is grantable. |
+| `gprathiba776-ops/CarbonGuard` · 1★ · `shreebharathick/agentic-esg-platform` · 0★ | ❌ No licence; ESG copilots, no vehicle content. |
+| `mlco2/codecarbon` · 1,956★ · `hubblo-org/scaphandre` · 2,018★ | ❌ **The collision that defines this plane** — *compute* carbon, not vehicles, and they outstar every genuine artefact here. See **N87**. |
+| `someone1644/greenfleet-ai` · 0★ | ❌ No licence. Named "Intelligent Fleet Decarbonization & Route Optimization… Quantum-Inspired Annealing" — the 0★/no-licence/buzzword signature this KB rejects on sight. |
+
+### 🔴 Declared gaps — sixth pass
+
+- **No type-approval or homologation agent exists**, in any region, under any licence. Searched:
+  `vehicle certification compliance` (6 repos total, all 0★ and unlicensed), `emission factor`,
+  `emissions MCP server`, `carbon accounting agent`, `fleet decarbonization`.
+- **No agent for Euro 7's new legs** (brake particulates, tyre abrasion, battery durability) — a regulation
+  that applied to new type approvals **the day before this pass**.
+- **No LATAM- or APAC-origin agent artefact on this plane.** The LATAM presence here is in the *physics*
+  layer (`atmoschem/*`, Brazil — Layer R), and it is academic rather than regulatory.
 
 ## 🧾 New on 2026-11-29 (fifth pass) — the **post-crash claims plane**: the agent tier exists, it is MIT, and it stops dead where priced reference data begins
 

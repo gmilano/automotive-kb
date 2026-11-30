@@ -1,12 +1,65 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-11-30 (sixth pass) — the regulator's own emissions model is copyleft, unversioned or missing; the national lab's is Apache-2.0
+
+**Window:** 2026-11-30 ~00:40Z. **Section 18 of 18** in this append-only log; all seventeen earlier dated
+sections are preserved below, unmodified.
+
+**Measurement-window note:** ran just after midnight UTC. This heading and the frontmatter say
+**2026-11-30**; several `pushed_at` dates below read **2026-11-29** and the Euro 7 hinge fell on 2026-11-29.
+Both are correct.
+
+### Fresh on the plane (all byte-read, `ls-remote` re-resolved, default branch resolved by symref)
+
+| Repo | ★ | Licence | HEAD | Branch | Note |
+|---|--:|---|---|---|---|
+| [eclipse-sumo/sumo](https://github.com/eclipse-sumo/sumo) | 4,296 | ⚠️ EPL-2.0 (14,197 B, `8c349f80764d`) | **2026-11-29** | `main` | Highest-activity artefact on the plane; carries the **HBEFA/PHEMlight emission modules**. File-level copyleft. |
+| [atmoschem/vein](https://github.com/atmoschem/vein) | 51 | ✅ MIT *via `DESCRIPTION`* | **2026-11-27** | `master` | **VEIN** vehicular emissions inventories, **Brazilian-authored, actively maintained.** Its `LICENSE` is a 62-byte stub — see N83. |
+| [NatLabRockies/routee-compass](https://github.com/NatLabRockies/routee-compass) | 31 | ✅ BSD-3 (1,483 B, `e0fa93332ba6`) | **2026-11-26** | `main` | Energy-aware routing engine. Licence has **no family title line** — genuine BSD-3 by prose. |
+| [NatLabRockies/fastsim](https://github.com/NatLabRockies/fastsim) | 68 | ✅ Apache-2.0 (11,357 B, `c71d239df917`) | 2026-11-17 | **`fastsim-3`** | FASTSim powertrain energy simulator. Digest **cleared by the whitelist, no prose read needed**. |
+| [USEPA/EPA_MOVES_Model](https://github.com/USEPA/EPA_MOVES_Model) | 109 | 🔴 **GPL by unversioned reference** (183 B, `26da4aa53fb7`) | 2026-11-17 | `master` | EPA's official mobile-source model, and the licence is a **183-byte pointer to gnu.org with no version**. |
+
+### 🔴 The headline — N82: **the publisher's arm of the state predicts the licence better than the domain does**
+
+Measured on one plane in one week:
+
+| Publisher class | Artefact | Licence outcome |
+|---|---|---|
+| **Regulator (EU)** | JRC `CO2MPAS-TA` — *the* EU type-approval CO2 simulator | ⚠️ **EUPL-1.1**, reciprocal — and **stale since 2023** |
+| **Regulator (US)** | EPA `MOVES` (109★) | 🔴 **GPL by unversioned reference**, 183 bytes, obligation undetermined |
+| **Regulator (US)** | EPA `OMEGA` (22★) | ❌ **No licence and no README** on its `developer` default branch |
+| **National lab (US)** | NLR `fastsim`, `routee-compass`, `routee-powertrain`; INL `PyEmission` | ✅ **Apache-2.0 / BSD-3**, two labs, same canonical Apache digest |
+| **Academic (BR)** | `atmoschem/vein`, `atmoschem/EmissV` | ✅ **MIT** — but declared in a **CRAN manifest**, invisible to GitHub |
+| **Agency data team (US)** | EPA `camd-eia-crosswalk` 51★, `flowsa` 35★, `egrid` 34★ | ✅ **MIT** |
+
+**The sharpening that makes it a rule rather than a slogan:** it is **not** "EPA doesn't do licences" — EPA's
+*data* repositories are plainly MIT. It is that **the two artefacts which encode regulatory policy** carry
+copyleft-by-reference or nothing. **The artefact that *is* the regulation is the one you cannot build on.**
+
+### ⚠️ N90 — a default branch that is **neither `main` nor `master`**
+
+`NatLabRockies/fastsim` → **`fastsim-3`**. `USEPA/EPA_OMEGA_Model` → **`developer`**. This extends the KB's
+held `master`-vs-`main` finding to a new sub-form: a **version-named** and a **lifecycle-named** default
+branch. Concretely, any hardcoded `raw.githubusercontent.com/.../main/...` or `/master/...` path **404s** on
+these two. Resolve the default branch with `git ls-remote --symref … HEAD` before composing a raw URL.
+(FASTSim's licence is byte-identical on `fastsim-3` and `master`, so the earlier read stood — by luck.)
+
+### ⚠️ N86 — `ls-remote` is **blind to an org rename**, and this pass found one
+
+**NREL's GitHub org is now `NatLabRockies`**; FASTSim's own README names the publisher the **"National
+Laboratory of the Rockies (NLR)"**, and the BSD-3 copyright holder on `routee-*` reads **"Alliance for Energy
+Innovation, LLC"**. `git ls-remote https://github.com/NREL/fastsim` returns **LIVE** — GitHub redirects
+silently — while `search/repositories` only ever returns the new name. **A URL can be live and wrong at the
+same time**, so a liveness check will pass a stale owner name forever. **Record owner identity from the
+artefact's own README/LICENSE, not from the URL that resolves.**
 
 ## 2026-11-29 (fifth pass) — VIN identity is open, fresh and permissive; the parts catalogue is a revocable subscription that binds your subcontractors
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -2345,3 +2345,115 @@ it. The audit is cheap, fixed-price, and it de-risks everything downstream.
 standards), **Auto Care** (parts) and **ACORD** (insurance) — four consortia, three industries, and
 **three of the four price the licence against the buyer's own size**. Run this pattern in any industry
 whose core register is maintained by a consortium.
+
+
+## P52 🆕 — **The Euro 7 energy & emissions evidence pipeline** (permissive physics, copyleft kept behind a process boundary, and a stop line before the dossier)
+
+**Why it sells, and why now:** **Euro 7 — Regulation (EU) 2024/1257 — applied to new EU M1/N1 type approvals
+on 29 November 2026.** It covers **brake particulates, tyre abrasion and battery durability**, so it binds
+battery-electric programmes too (N80). There is **no open artefact for any of those three legs** (Layer R4),
+and the EU's own type-approval simulator is **EUPL-1.1 and unmaintained since 2023**. The client has a live
+obligation and the market has no product.
+
+**The wiring, named:**
+
+| Step | Artefact | Licence | Role |
+|---|---|---|---|
+| 1. Vehicle energy model | [NatLabRockies/fastsim](https://github.com/NatLabRockies/fastsim) | ✅ Apache-2.0 | Powertrain energy & efficiency over a duty cycle, ICE→HEV→PHEV→BEV. Default branch **`fastsim-3`** (N90). |
+| 2. Link-level energy | [NatLabRockies/routee-powertrain](https://github.com/NatLabRockies/routee-powertrain) | ✅ BSD-3 | Turns a vehicle model into per-road-link energy. |
+| 3. Network / duty-cycle context | [NatLabRockies/routee-compass](https://github.com/NatLabRockies/routee-compass) | ✅ BSD-3 | Energy-aware routing — generates realistic duty cycles instead of assuming WLTP. |
+| 4. Traffic & emission factors | [eclipse-sumo/sumo](https://github.com/eclipse-sumo/sumo) | ⚠️ **EPL-2.0** | HBEFA/PHEMlight emission modules. 🔴 **Runs as a separate process behind an interface — see the boundary rule below.** |
+| 5. Inventory roll-up | [atmoschem/vein](https://github.com/atmoschem/vein) | ✅ MIT *(via `DESCRIPTION`, N83)* | Fleet/region emissions inventory. Brazilian-authored, maintained. |
+| 6. Evidence artefact | this KB's **P14** assurance pattern + **P13** inventory | — | Dated, instrument-named evidence the client's technical service can read. |
+
+🔴 **The architectural decision that is the pattern, not a footnote: EPL-2.0 is file-level copyleft.**
+Modifications to SUMO's **own files** must be released; a **separate module that calls it** need not be. So
+SUMO runs **as its own process behind a stable interface** (TraCI/libsumo), and no Globant or client code is
+ever vendored into SUMO's tree. Decide this on day one — retrofitting a copyleft boundary after the fact is
+the expensive version of this engagement. The same rule, more strictly, applies to **CO2MPAS (EUPL-1.1)**:
+reciprocal licence, so it sits with the GPL, not with MIT (N85).
+
+**Written refusals — five, and each exists because omitting it would manufacture a duty or a capability:**
+
+1. **Does not claim WLTP or RDE equivalence.** The pipeline produces **engineering estimates**. The
+   certified path runs through a **technical service**, and for EU CO2/NEDC correlation through **CO2MPAS**.
+2. **Does not produce brake-particulate or tyre-abrasion numbers.** Euro 7's new legs have **no open
+   measurement artefact at all** — this is a declared gap, and inventing a number here would be the worst
+   possible failure on this plane. The pipeline **ends at energy and exhaust**.
+3. **Does not redistribute CO2MPAS output, or CO2MPAS-derived code, under a permissive licence.**
+4. **Does not assert a battery-durability result** from a consumption model; durability is a measured
+   property, and the KB's held charging/EV estate is where that data lives.
+5. **Does not sign the dossier.** The agent proposes; a **technical service and the approval authority**
+   decide. (Same refusal shape as the claims plane's "a licensed adjuster signs".)
+
+## P53 🆕 — **The four-of-five fleet-CO2 compliance engine** (and the region it deliberately omits, with the reason in the proposal)
+
+**The insight that makes it a product rather than four spreadsheets:** EU 2019/631, China CAFC, India CAFE-3
+and Brazil PROCONVE L8 all compute a **sales-weighted corporate fleet average**. It is the **same arithmetic
+with different coefficients, credits and dates** — so one engine with the rule set **as data** serves four
+regimes. The US federal regime is the odd one out: GHG standards **repealed 12 Feb 2026**, CAFE weakened with
+**EVs excluded from the baseline** and **credit trading eliminated** (N81).
+
+**Parameterise, never hardcode — every one of these has a scheduled change:**
+
+| Regime | Rule-set parameters | Dated change to carry |
+|---|---|---|
+| **EU** | 2019/631 targets + Euro 7 type-approval gate | New types **29 Nov 2026**; all new **29 Nov 2027** |
+| **China** | CAFC + NEV dual credit; NEV credit **48% (2026)**, **58% (2027)** | Proposal to **remove the multiplier** and require equivalent fuel consumption in electric driving from **2028.01** |
+| **India** | CAFE-3, **3.0× EV super-credit**, **no NEV mandate** | In force **Apr 2027**, window closes **Mar 2032**; ~113 → ~77 g/km by FY2031-32 |
+| **Brazil** | PROCONVE L8, sales-weighted corporate averaging | RDE limit **2× lab → 1.5× in 2027**; full phase-in **2029** PV / **2031** LCV |
+| **US federal** | — **module deliberately absent** | No federal fleet-average obligation to compute |
+| **US / California** | **CARB slot: present, empty, dated** | Waiver litigation unresolved — stay denied 5 Oct 2026, district stay 20 Oct 2026, Senate appeal 4 Nov 2026 |
+
+**Why the omission is a selling point, not a gap:** stating in the proposal *why* there is no US federal CO2
+module — with the instrument and the date — demonstrates exactly the regulatory literacy the client is
+buying. Shipping a US module that computes a repealed obligation is the failure mode.
+
+**Written refusals:** (1) does not forecast litigation outcomes — the CARB slot is built empty and dated;
+(2) does not treat the China figures as primary (they are DieselNet-sourced, finalised 2025.11 — verify
+against MIIT before contracting); (3) does not resolve the India 77 vs 78.90 g/km conflict — **both are
+carried, with sources**; (4) does not file anything: the engine computes and evidences, a regulated entity
+submits.
+
+## P54 🆕 — **Licence triage for scientific & regulatory code, as a delivered artefact** (P13's audit extended to ecosystem conventions and publisher class)
+
+**Why this is a separate pattern:** on this plane a licence audit run with the KB's previous method would
+have produced **three wrong answers in one pass** — rejecting two genuinely MIT artefacts, and publishing a
+false "unlicensed" against a 109★ government model. Scientific and regulatory code does not follow the
+conventions that commercial open source does. **This is a billable diligence artefact, and it is cheap.**
+
+**The step list, each step earned by a specific failure this pass:**
+
+1. **If it is an R package, read `DESCRIPTION:License`.** The `LICENSE` file may be a **62-byte copyright
+   stub** — `atmoschem/vein` declares `License: MIT + file LICENSE` in the manifest while GitHub reports
+   **NOASSERTION** (N83). Generalises to the whole R ecosystem, which dominates emissions modelling.
+2. **Probe licence paths case-insensitively.** `USEPA/EPA_MOVES_Model` serves its licence at **`License.txt`**;
+   an uppercase-only probe returns a **false "no licence"** (N89). `raw.githubusercontent.com` is
+   case-sensitive.
+3. **Cross-check two independent instruments and treat disagreement as your own error.** GitHub's
+   `NOASSERTION` contradicting a "no licence" byte probe is what caught step 2. **The probe is wrong until
+   proven otherwise.**
+4. **Compare word count, not byte length.** Standard MIT ≈ **168 words**; `climatiq-mcp-server` is 1,157 B
+   (vs a 1,066–1,074 B cluster) purely from **indentation**, at 169 words (N84). Digest = exact clearance;
+   word count = family identity; byte length = neither.
+5. **Do not require a family title line.** `routee-compass` is a genuine **BSD-3** opening at
+   `Copyright 2023` with no title; verify by **clause structure and prose** (3 numbered clauses +
+   no-endorsement), and count **bullets as well as numbers**.
+6. **Check for a licence that is only a *reference*.** MOVES is *"licensed pursuant to the GNU General Public
+   License (GPL)"* with **no version and no body** — GPL-2 and GPL-3 are incompatible, so the obligation is
+   **undetermined** and the artefact cannot be cleared without counsel (N89).
+7. **Resolve the owner's current identity from the README, not the URL.** NREL is now **`NatLabRockies` /
+   "National Laboratory of the Rockies"**, with copyright held by **"Alliance for Energy Innovation, LLC"**;
+   `ls-remote` on the old path returns **LIVE** because GitHub redirects silently (N86). **A URL can be live
+   and wrong at once.**
+8. **Resolve the default branch by symref** before composing any raw URL — `fastsim-3` and `developer` are
+   real default branches on this plane (N90).
+9. **Record the publisher's class, because it predicts the outcome** (N82): regulator (EUPL / GPL-by-reference
+   / nothing) vs national lab (permissive) vs academic (permissive, manifest-declared) vs agency data team
+   (MIT).
+10. **Record whether the grant is reciprocal.** **EUPL and EPL-2.0 both are**, and both sit on this plane's
+    critical path — so this is an architecture input (P52), not a paperwork step.
+
+**Deliverable:** a signed matrix, one row per artefact — grant, version, how it was established, reciprocal
+yes/no, required runtime and whether that runtime still exists, owner's current legal identity, default
+branch. **It is the artefact that makes P52 and P53 contractable.**

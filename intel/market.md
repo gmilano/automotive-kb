@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🗺️ Market map — Automotive
@@ -932,6 +932,39 @@ shipping product keeps **human estimators in final approval** with repairer-set 
 this KB's own refusal pattern, validated by the market leader.
 
 
+### 🌍 Vehicle energy & emissions compliance — North America (added 2026-11-30, sixth pass)
+
+**The regime just went into reverse, and that is the engagement.** EPA **rescinded the 2009 Endangerment
+Finding and repealed the motor-vehicle GHG standards** (final rule signed **12 Feb 2026**, covering light-,
+medium- and heavy-duty). NHTSA finalised the **SAFE III** CAFE rollback (published **30 Sep 2026**) for
+MY2022–2031, **excluding EVs from the baseline** and **eliminating credit trading**, reported effective
+**30 Nov 2026** — the date this pass ran.
+
+⚠️ **Two limits to carry into any client conversation.** (1) The repeal **does not touch** CAFE itself,
+fuel-economy labelling, or criteria-pollutant and air-toxics standards — "US vehicle emissions regulation is
+gone" is false. (2) This pass **could not confirm** that SAFE III actually took effect on 30 Nov 2026; that
+date comes from secondary trackers. Check the Federal Register before quoting it to a client.
+
+🔴 **Litigation is live, so the correct product posture is "built empty and dated", not "removed".**
+D.C. Circuit **denied** a stay of the rescission **5 Oct 2026**; a coalition petition is docketed
+(**USCA No. 26-1083**); California sued **19 Mar 2026**; California's waiver suit was **stayed 20 Oct 2026**
+pending appeal; Senate Republicans appealed the waiver ruling **4 Nov 2026**. **No final merits ruling.**
+
+**Opportunities, in priority order:**
+
+1. **Compliance-regime regression testing.** An OEM or supplier whose reporting stack encodes the repealed
+   federal GHG regime now has **dead code paths that still produce numbers**. Auditing which obligations a
+   system computes, against which instrument, and dating each — a small, concrete, defensible engagement.
+2. **The CARB slot.** Build the fleet-CO2 engine (**P53**) with a California/CARB module **present but
+   empty and dated**, because the waiver litigation is unresolved. Selling certainty here would be
+   malpractice; selling an architecture that survives either outcome is the product.
+3. **MOVES-adjacent work, with the licence read first.** EPA's `MOVES` (109★) is the reference model for
+   state and MPO air-quality work and it is **GPL by unversioned reference** (N89) — so it belongs behind a
+   process boundary, never linked into a client's proprietary stack.
+
+**Gap:** no open fleet-CO2 or type-approval tooling of US origin beyond the national labs' physics
+libraries — and those are deliberately *engineering* tools, not compliance filings.
+
 ### EMEA
 
 #### 🆕 2026-11-28 (second pass) — software update: **the CRA splits the OEM from its own suppliers, and that boundary is the billable artefact**
@@ -1523,6 +1556,39 @@ the update duty discharged and evidenced, and the **GDPR pre-ingest gate** made 
 `dashcam_anonymizer` (MIT) before any claim photo is processed. See **P50**.
 
 
+### 🌍 Vehicle energy & emissions compliance — EMEA (added 2026-11-30, sixth pass)
+
+🔴 **The sharpest-dated opportunity in this KB: Euro 7 applied to new EU type approvals on 29 November 2026
+— the day before this pass — and three of its legs have no open tooling at all.**
+
+**Regulation (EU) 2024/1257**: new M1/N1 type approvals **29 Nov 2026**; all new M1/N1 sold/registered
+**29 Nov 2027** (Euro 6 approvals saleable until 28 Nov 2027); heavy-duty new types **29 May 2028**, all new
+**29 May 2029**. *Euro 7B (1 Jan 2030) and 7C (1 Jan 2035) come from a single secondary source — labelled.*
+⚠️ `eur-lex.europa.eu` does not resolve from this session, so these dates are corroborated across multiple
+secondary sources quoting Article 21 rather than read from the primary register; one Spanish-language source
+gave 26 Nov, and **29 Nov is consistent everywhere else**. Verify against EUR-Lex before contracting.
+
+**Why it is bigger than a tightening of limits (N80):** Euro 7 covers **brake particulates, tyre abrasion and
+battery durability**. A BEV has no tailpipe but has all three — so **an emissions type approval now binds a
+battery-electric programme**, and the compliance data model can no longer be keyed on the powertrain. This is
+where EMEA's leg on this plane **inverts** the pattern the KB recorded on the claims plane: there, EMEA had
+product-liability law and no claims-conduct instrument. Here EMEA has **the one live, dated, adopted
+emissions instrument in the world**, and the supply to serve it is missing.
+
+**Opportunities, in priority order:**
+
+1. **The Euro 7 non-exhaust evidence gap.** Brake-particulate and tyre-abrasion measurement, data capture
+   and dossier evidence have **no open artefact whatsoever** (Layer R4). First-mover work, against a
+   deadline that has already passed for new types.
+2. **Battery-durability evidence**, which connects this plane to the KB's held charging/EV estate — the
+   same battery state data serves both.
+3. **CO2MPAS modernisation, scoped as a licence problem first.** The EU's own type-approving simulator
+   (`JRCSTU/CO2MPAS-TA`, 27★) is **EUPL-1.1 and unmaintained since 2023-11-15** while Euro 7 went live.
+   Any work touching it is **reciprocal-licensed**: the EUPL sits with the GPL, not with MIT (N85). Draw
+   that boundary in the architecture before writing code — **P52**.
+
+**Gap:** no EMEA-origin *permissive* artefact on this plane. The EU-origin supply is JRC's, and it is EUPL.
+
 ### APAC
 
 #### 🆕 2026-11-28 (second pass) — software update: **APAC has the live duty, the enforcement machinery AND the volume. It is the best-configured region in this plane.**
@@ -2090,6 +2156,37 @@ fraud baseline is published (IRDAI 10–15%), and the duty to explain is weakest
 **fraud AI is a screening tool, not a decision-maker** — build the referral queue and the audit trail, and
 keep the adjuster's signature on the decision.
 
+
+### 🌍 Vehicle energy & emissions compliance — APAC (added 2026-11-30, sixth pass)
+
+**APAC is where the fleet-average obligation is largest and most mechanical — and it is the strongest
+argument for building the engine in P53 rather than a per-client spreadsheet.**
+
+- **China — CAFC + NEV dual credit.** NEV credit requirement **48% (2026)** and **58% (2027)**.
+  *Source is DieselNet, finalised 2025.11 — labelled secondary; verify against MIIT before contracting.* A
+  2026 proposal would **remove the multiplier** and require equivalent fuel consumption to be used during
+  electric driving, effective **2028.01** — i.e. the arithmetic itself is scheduled to change.
+- **India — CAFE-3, notified by the Ministry of Power 30 Sep 2026**, in force **Apr 2027 – Mar 2032**.
+  Fleet CO2 from ~**113** to ~**77 g/km** by FY2031-32 (one source gives 78.90 — conflict recorded, not
+  resolved). **3.0× EV super-credits retained**; the proposed small-car CO2 concession was **dropped**.
+  India has **no separate NEV mandate**, and commentary notes the 3.0× super-credit is more generous than
+  the EU's peak — so EV incentive strength is contested.
+  ⚠️ Earlier July-2026 sources describe CAFE-3 as a *draft*; the 30 Sep 2026 notification is the later and
+  controlling fact.
+
+**Opportunities, in priority order:**
+
+1. **A dual-regime credit engine (China CAFC/NEV + India CAFE-3) with the rule set as data, not code** —
+   because both regimes have **scheduled changes** (China's multiplier removal 2028.01; India's window
+   closing Mar-2032). A hardcoded engine is obsolete before delivery.
+2. **Super-credit and multiplier optimisation**, which is genuine quantitative work: at 3.0× super-credits
+   with no NEV mandate, an Indian manufacturer's compliance path is a portfolio decision, not a
+   certification exercise.
+3. **Fuel-consumption model validation on local duty cycles**, using the permissive stack (FASTSim +
+   RouteE + VEIN) — APAC duty cycles differ sharply from WLTP, and that delta is the consulting value.
+
+**Gap:** no APAC-origin artefact anywhere on this plane, at any tier — not in the physics layer, not in the
+regulator layer, not in the agent layer. Declared, measured, do not re-run expecting output.
 
 ### LATAM
 
@@ -2785,6 +2882,46 @@ trail between the vendor's estimate and the repairer's invoice. **Globant's home
 reference customer, and that is the inverse of every other automotive plane in this KB.**
 
 
+### 🌍 Vehicle energy & emissions compliance — LATAM (added 2026-11-30, sixth pass)
+
+🔴 **The regional order inverts again, and in LATAM's favour: this is the one plane in this KB where a
+LATAM-origin, permissive, actively-maintained artefact is a *foundation*, not a gap.**
+
+**`atmoschem/vein` (VEIN — Vehicular Emissions INventories, 51★, MIT, pushed 2026-11-27) and
+`atmoschem/EmissV` (46★, MIT) are Brazilian-authored and maintained** — Sergio Alejandro Ibarra Espinosa and
+Daniel Andrade Schuch. The previous pass recorded "**no APAC-, LATAM- or EMEA-origin permissive artefact at
+any tier**" on the claims plane. On this plane that is **false**, and the reason it looked true is a
+packaging artefact: their grant is declared in a **CRAN `DESCRIPTION` manifest**, not in the LICENSE file, so
+GitHub reports NOASSERTION and every automated licence audit rejects them (**N83**).
+
+**Regulation — Brazil is live and tightening, with the same arithmetic as the big regimes:**
+**PROCONVE L8** (Conama Resolution 492/2018) took effect **1 Jan 2025**, fully phased in for light passenger
+vehicles by **1 Jan 2029** and light commercial by **1 Jan 2031**. Real-driving limits for CO and NMOG+NOx
+start at **2× the laboratory limit in 2025 and drop to 1.5× in 2027**. Compliance is measured as a
+**sales-weighted corporate fleet average** — structurally the same computation as EU 2019/631, China CAFC and
+India CAFE-3, which is exactly why one engine serves four regimes (**N81**, **P53**).
+⚠️ One source (transportpolicy.net) lists an L8 date of 1 Jan 2019; that conflicts with the 2025 date given
+by the others and looks like a typo. **2025 adopted.**
+
+**Mexico — declared gap, searched and empty.** An extended search for Mexican **NOM** vehicle-emissions
+norms and any 2026 CO2 rule returned **nothing usable**. This KB holds one prior line (SEMARNAT sets vehicle
+emissions standards via NOM, with the Secretaría de Economía involved) and this pass **could not extend it**.
+An informed gap: do not re-run the same query expecting output; go to DOF/SEMARNAT primary sources.
+
+**Opportunities, in priority order:**
+
+1. **Build the Brazil L8 fleet-average engine on VEIN**, with the **1.5× RDE step in 2027** as the dated
+   driver — a deadline 13 months out, with a maintained local open-source base and local authorship to
+   anchor credibility. **The strongest supply/demand alignment on this plane in any region.**
+2. **Upstream the licence fix.** VEIN and EmissV are invisible to automated audits for a packaging reason.
+   Contributing a proper `LICENSE`/SPDX declaration is a genuinely small PR with outsized effect on
+   enterprise adoptability — and it is the kind of contribution that earns standing with a maintainer.
+3. **Air-quality/inventory work for municipalities**, where VEIN+EmissV are already the regional tooling —
+   adjacent to automotive but the same substrate, and a realistic first engagement.
+
+**Gap:** no Brazilian or Mexican *regulator-published* tool. LATAM's presence here is **academic**, not
+regulatory — the inverse of EMEA, where it is regulatory and not permissive.
+
 ### Global
 
 #### 🆕 2026-11-28 (second pass) — software update: **one evidence pipeline satisfies every region, because the three regimes ask for the same facts in different tenses**
@@ -3298,6 +3435,47 @@ platform is the one thing that cannot be adopted. The rule that *does* apply:
   implementation cost a recognised barrier. Deloitte's **2026 Global Automotive Consumer Study** reports
   consumers wanting advanced features while **hesitant to pay extra**, with **privacy concerns prominent**.
 
+
+### 🌍 Vehicle energy & emissions compliance — Global (added 2026-11-30, sixth pass)
+
+**The one-line read:** *own the physics, keep the regulator's tool behind a process boundary, and build the
+fleet-CO2 engine for the four regimes that still have one.*
+
+**The structural fact that organises this whole plane (N82):** the licence is predicted by **which arm of the
+state** published the artefact. Regulator → **EUPL-1.1** (EU JRC CO2MPAS) / **GPL by unversioned reference**
+(US EPA MOVES) / **nothing** (US EPA OMEGA). National lab → **Apache-2.0 / BSD-3** (NLR FASTSim, RouteE; INL
+PyEmission). Academic → **MIT**, hidden in a package manifest (Brazil's VEIN). Agency data team → **MIT**
+(EPA's own data repos). **So the artefact that *is* the regulation is the one you cannot build on, and the
+artefact you *can* build on makes no regulatory claim.** That is the gap a systems integrator is paid to
+close — and it is a *licensing* gap before it is a technical one.
+
+**Where the open substrate reaches, and where it stops:**
+
+| Tier | Open supply | Verdict |
+|---|---|---|
+| **Vehicle energy/consumption physics** | FASTSim (Apache-2.0), RouteE ×2 (BSD-3), PyEmission (Apache-2.0) | ✅ **Permissive, maintained, buildable** |
+| **Emissions inventory & air quality** | VEIN, EmissV (MIT via manifest), SUMO's HBEFA/PHEMlight (EPL-2.0) | ✅ Usable, ⚠️ copyleft boundary on SUMO |
+| **Eco-driving / agent benchmarks** | IntersectionZoo (MIT) | ✅ Thin but real |
+| **Certified type-approval computation** | CO2MPAS (EUPL-1.1, stale 2023), MOVES (GPL-by-reference), OMEGA (none) | 🔴 **Copyleft or ungrantable** |
+| **Euro 7 non-exhaust (brake / tyre / battery)** | — | 🔴 **EMPTY, against a deadline already passed for new types** |
+| **Fleet-CO2 compliance filing** | — | 🔴 **EMPTY in all five regimes** |
+| **Certification platform / workflow** | — | 🔴 **EMPTY** — 6 repos total, all 0★ and unlicensed |
+| **Agents** | 5 MIT artefacts, **all corporate GHG accounting** | 🔴 **No certification agent exists** (N88) |
+
+**Market context, carried and labelled.** PwC: **>$80B AI investment announced 2021–2025, ~$30B more in
+early 2026 alone**, adoption **47% → 72% by 2030**. IBM: **digital + software = 15% of total auto revenue**.
+Deloitte's 2026 consumer study: buyers want advanced features but are **hesitant to pay extra**, with privacy
+prominent. Capgemini (July-2026 survey, 800 executives): **35% report agentic AI in engineering processes,
+33% piloting**. Headwinds unchanged: tariffs/trade the top uncertainty, chips, affordability, and **ROI on AI
+itself** named a top challenge. All consultancy estimates, not audited figures.
+**Market sizing: still refuse a single number** — this KB's prior passes recorded 5.80/27.33B, then
+6.52/9.13B, then ~$5.8B-growing-10x-by-2035. **The low end recurs at ~$5.8B and is stable; the high end is
+not.**
+
+**The deliberate stop line for any deliverable on this plane:** an engineering estimate is not a
+type-approval submission. The certified path runs through a **technical service** and, for EU CO2/NEDC
+correlation, through **CO2MPAS** — which is EUPL and three years stale. **Say so in the proposal.** The
+pattern that encodes this is **P52**; the licence-triage artefact that keeps it honest is **P54**.
 
 ## Globant positioning
 

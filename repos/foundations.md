@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -1232,6 +1232,72 @@ The one permissive, current, policy-side asset is
 > file that cites another project's licence is unresolved until that other file has been byte-read too.**
 
 ---
+
+## 🌍 Layer R — the **vehicle energy & emissions** substrate (added 2026-11-30, sixth pass)
+
+The sixth pass's plane: **real-world energy/fuel consumption, tailpipe and non-exhaust emissions, and
+fleet-CO2 regulatory accounting.** Control-grepped virgin before searching — `CO2` 0, `WLTP` 0, `RDE` 0,
+`pollut*` 0, `NOx` 0, `particulate*` 0, `tailpipe` 0, `fuel economy` 0, `driving cycle` 0, `Euro 7` 0.
+The 7 pre-existing `emission*` hits were **one** Scope-3 supply-chain carbon repo plus one line on
+Mexico's NOM — i.e. corporate carbon accounting, never the vehicle. `homologat*` 13 and `type-approval` 35
+were **held, but entirely on the safety/ADAS/AI-Act axis**: this layer is the *environmental* axis of the
+same word. Per the rule established on the claims plane, **a prior presence on one axis is not coverage of
+the other.**
+
+🔴 **The structural finding of this layer (N82): the licence is predicted by WHICH ARM OF THE STATE
+published the artefact, not by the domain.** The regulator's own certified model is copyleft, or
+copyleft-by-reference, or absent. The national research lab's model is permissive. The academic's model is
+permissive but hides its grant in a package manifest. **The artefact you most need — the one that *is* the
+regulation — is the least usable.**
+
+### R1 — Permissive & usable (byte-read, `ls-remote` re-resolved, default branch resolved by symref)
+
+| Repo | Licence (byte-read) | ★ | HEAD | Branch | Notes |
+|---|---|--:|---|---|---|
+| [eclipse-sumo/sumo](https://github.com/eclipse-sumo/sumo) | ⚠️ **EPL-2.0** (14,197 B, `8c349f80764d`) | 4,296 | **2026-11-29** | `main` | Microscopic traffic simulation carrying the **HBEFA / PHEMlight emission modules** — the only high-activity artefact on this plane. **EPL-2.0 is file-level copyleft**: modifications to SUMO's own files must be released, a separate module calling it need not be. Pushed the day before this pass. |
+| [gsoh/VED](https://github.com/gsoh/VED) | ✅ **Apache-2.0** (11,346 B, `9856fba48097`) | 145 | 2022-01-26 | `master` | **Vehicle Energy Dataset** (IEEE T-ITS) — large-scale real-world fuel/energy traces. A **dataset, not a library**: cite it and train on it, do not expect maintenance. Its 11,346 B Apache differs from the two canonical lengths this KB holds — see N84. |
+| [NatLabRockies/fastsim](https://github.com/NatLabRockies/fastsim) | ✅ **Apache-2.0** (11,357 B, `c71d239df917`) | 68 | 2026-11-17 | **`fastsim-3`** | **FASTSim** — powertrain energy & efficiency simulation across ICE / HEV / PHEV / BEV, light-duty through heavy-duty. The best-maintained permissive consumption model on the plane. ⚠️ Default branch is **neither `main` nor `master`** (N90). Digest **cleared by this KB's whitelist without a prose read** — identical on `fastsim-3` and `master`. |
+| [atmoschem/vein](https://github.com/atmoschem/vein) | ✅ **MIT** — *declared in `DESCRIPTION`, **not** in `LICENSE`* | 51 | **2026-11-27** | `master` | **VEIN — Vehicular Emissions INventories** (R + Fortran + OpenMP). 🔴 Its `LICENSE` is a **62-byte copyright stub**; the grant is `License: MIT + file LICENSE` in `DESCRIPTION` — see **N83**. **Brazilian-authored and actively maintained** — the LATAM-origin permissive artefact this KB recorded as missing on the previous plane. |
+| [atmoschem/EmissV](https://github.com/atmoschem/EmissV) | ✅ **MIT** — *declared in `DESCRIPTION`* | 46 | 2026-04-08 | `master` | Builds emissions inputs for air-quality models; the companion to VEIN. `LICENSE` is a **51-byte stub** (N83). Brazilian-authored. |
+| [NatLabRockies/routee-compass](https://github.com/NatLabRockies/routee-compass) | ✅ **BSD-3-Clause** (1,483 B, `e0fa93332ba6`) | 31 | **2026-11-26** | `main` | **Energy-aware vehicle routing engine** — routes on energy cost, not time or distance. ⚠️ Licence file has **no family title line**, opening straight at `Copyright 2023`; verified BSD-3 by prose (3 numbered clauses, no-endorsement present). Generalises N73(b) from MIT to BSD-3. |
+| [NatLabRockies/routee-powertrain](https://github.com/NatLabRockies/routee-powertrain) | ✅ **BSD-3-Clause** (1,528 B, `0fc1a605eed2`) | 18 | 2026-09-11 | `main` | Predicts energy use **per road link** — the layer that turns a FASTSim vehicle model into a network-scale estimate. Pairs directly with `routee-compass`. |
+| [IdahoLabResearch/PyEmission](https://github.com/IdahoLabResearch/PyEmission) | ✅ **Apache-2.0** (11,357 B, `c71d239df917`) | 7 | 2026-06-18 | `main` | Python estimation of **vehicular emissions and fuel consumption**. Low stars, but a **second national lab publishing permissive on the same digest as FASTSim** — the evidence for N82. |
+| [mit-wu-lab/IntersectionZoo](https://github.com/mit-wu-lab/IntersectionZoo) | ✅ **MIT** (1,141 B, `f71b6a6f8e49`) | 76 | 2025-05-11 | `main` | **Eco-driving benchmark** for multi-agent contextual RL at signalised intersections. The only artefact on this plane shaped as an *agent* benchmark rather than a physics model. |
+
+### R2 — ⚠️ The artefacts that **are** the regulation, and why none of them is a dependency
+
+These are the tools a type-approval or compliance filing actually runs through. **Not one is permissive.**
+
+| Repo | Licence (byte-read) | ★ | HEAD | Branch | Why it is not a dependency |
+|---|---|--:|---|---|---|
+| [USEPA/EPA_MOVES_Model](https://github.com/USEPA/EPA_MOVES_Model) | 🔴 **GPL — by unversioned reference** (183 B, `26da4aa53fb7`) | 109 | 2026-11-17 | `master` | EPA's official mobile-source emissions model. Its `License.txt` is a **183-byte pointer**: *"Licensed for use pursuant to the GNU General Public License (GPL)"* + a gnu.org URL. **No version, no licence body** — and GPL-2 and GPL-3 are mutually incompatible, so the downstream obligation is **undetermined**. Copyleft, not public domain. See **N89**. |
+| [JRCSTU/CO2MPAS-TA](https://github.com/JRCSTU/CO2MPAS-TA) | ⚠️ **EUPL-1.1** (13,141 B, `ea41d0dab8c7`) | 27 | 2023-11-15 | `master` | **The EU's own type-approving simulator** — predicts NEDC CO2 from WLTP. Reciprocal (copyleft) licence, and **stale since 2023** while Euro 7 went live on 2026-11-29. The single clearest instance of N82. |
+| [JRCSTU/gearshift_calculation_tool](https://github.com/JRCSTU/gearshift_calculation_tool) | ⚠️ **EUPL-1.2** (13,827 B, `6fc9e709ccbf`) | 8 | 2022-07-15 | `main` | JRC's **JR-Shift** gearshift calculation for WLTP. Different EUPL version *and* digest from CO2MPAS — see N85. |
+| [ankostis/rdechecker](https://github.com/ankostis/rdechecker) | ⚠️ **EUPL-1.1** (13,141 B, `ea41d0dab8c7`) | 2 | 2017-12-24 | `master` | Validates & archives **Real-Driving-Emissions** files. Tiny and stale, but **byte-identical EUPL to CO2MPAS across an unrelated estate** — which is what makes `ea41d0dab8c7` a usable whitelist entry. |
+| [USEPA/EPA_OMEGA_Model](https://github.com/USEPA/EPA_OMEGA_Model) | ❌ **No licence, and no README** | 22 | 2025-11-07 | **`developer`** | EPA's light-duty GHG policy model. Probed at every common path **and every case variant** on its default branch: nothing. Unusable. ⚠️ Default branch is `developer` (N90). |
+| [JRCSTU/wltp](https://github.com/JRCSTU/wltp) | ⚠️ EUPL (14,837 B, `ee72a7de63b9`) | 15 | 2021-10-08 | `master` | **Author-declared dead**: the description reads *"UNFINISHED: use this instead: …/gearshift_calculation_tool"*. Recorded so no later pass tables it as the WLTP artefact. |
+
+### R3 — ❌ Rejected on this plane, with the evidence so nobody re-probes
+
+| Artefact | Verdict |
+|---|---|
+| [GIScience/openfuelservice](https://github.com/GIScience/openfuelservice) · 19★ | ❌ **GPL-3.0** (35,149 B, `3972dc9744f6`). Note: **one byte off** this KB's held GPL-3.0 length of 35,148 B — a trailing-newline difference, and further proof that length is not identity (N84). |
+| [ziranw/MOVESTAR-Fuel-and-Emission-Model](https://github.com/ziranw/MOVESTAR-Fuel-and-Emission-Model) · 17★ | ❌ **No licence** at any probed path or case variant. A MOVES-derived simplified model — so it would inherit MOVES' unresolved GPL anyway. |
+| `mlco2/codecarbon` · 1,956★ · `hubblo-org/scaphandre` · 2,018★ · `cloud-carbon-footprint` · 1,053★ | ❌ **Vocabulary collision, and it dominates the plane** — all three are **software/datacentre** carbon, not vehicles. `topic:carbon-footprint` is led by compute tooling by ~20× the stars of the real work. See **N87**. |
+| [TUMFTM/laptime-simulation](https://github.com/TUMFTM/laptime-simulation) · 170★ | ⚠️ **LGPL-3.0** and **motorsport lap-time**, not emissions. Noted because `motorsport` was virgin ground (1 hit) — it has real supply, but it is copyleft and a different plane. |
+| `Saalamandras/odoo-vfu-manager` · 0★ | ❌ No licence, 0★ — an **Odoo ELV/depollution module**. Independently **confirms the previous pass's ELV verdict**: the circularity plane's supply really is empty. Do not re-probe. |
+
+### R4 — 🔴 Measured absences on this plane (recorded so they are not re-run)
+
+- **No open artefact for Euro 7's new legs.** Brake particulates, tyre abrasion and battery durability are
+  now in scope as of 2026-11-29, and there is **no open measurement or estimation artefact for any of the
+  three**. This is the largest single gap this KB has recorded on a *live* regulatory deadline.
+- **No open fleet-CO2 compliance engine** for any regime — EU 2019/631, China CAFC, India CAFE-3 or Brazil
+  PROCONVE L8. The accounting is spreadsheet-and-consultant work everywhere.
+- **No open type-approval dossier or homologation workflow tool.** `vehicle certification compliance`
+  returns six repositories in total, **every one at 0★ and unlicensed**.
+- **No LATAM or APAC artefact in R2** — the regulator tier is EU and US only. R1's LATAM presence
+  (`atmoschem/*`, Brazil) is **academic**, not regulatory.
 
 ## 🧾 Layer Q — the permissive **vehicle-identity & claims-privacy** substrate (added 2026-11-29, fifth pass)
 

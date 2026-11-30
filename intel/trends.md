@@ -1,13 +1,183 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-11-29 (fifth pass)** — 78 trends (N69-N78 added this pass) (prior banner: "Current trends, updated **2026-11-28 (fourth pass)** — 68 trends (N59-N68 added this pass) (prior banner: "Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')")). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument."). Project and vendor self-reported performance figures are labelled
+> Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90 added this pass) (prior banner: "Current trends, updated **2026-11-29 (fifth pass)** — 78 trends (N69-N78 added this pass) (prior banner: "Current trends, updated **2026-11-28 (fourth pass)** — 68 trends (N59-N68 added this pass) (prior banner: "Current trends, updated **2026-11-28 (third pass)** — 58 trends (N50-N58 added this pass) (prior banner: "Current trends, updated **2026-11-28 (second pass)** (prior banner: 'Current trends, updated **2026-11-28** (prior banner: "Current trends, updated 2026-11-24")')")). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument."). Project and vendor self-reported performance figures are labelled")
 > as such. Dates name their instrument.
+
+## 🆕 New on 2026-11-30 (**sixth pass**) — twelve trends from the **vehicle energy & emissions compliance** plane. **The headline is a dated regulatory inversion: the EU switched Euro 7 ON and the US switched its federal CO2 driver OFF, 24 hours apart.**
+
+**Window:** 2026-11-30 ~00:40Z. Virgin plane, control-grepped **before** searching: `CO2` 0, `WLTP` 0,
+`RDE` 0, `pollut*` 0, `NOx` 0, `particulate*` 0, `tailpipe` 0, `decarboni*` 0, `fuel economy` 0,
+`driving cycle` 0, **`Euro 7` 0**. The 7 pre-existing `emission*` hits were one Scope-3 supply-chain repo
+plus one line on Mexico's NOM. `homologat*` 13 / `type-approval` 35 were held **on the safety/ADAS/AI-Act
+axis only** — this plane is the *environmental* axis of the same vocabulary.
+
+### N79 — 🔴 **THE TWO LARGEST VEHICLE-CO2 REGIMES MOVED IN OPPOSITE DIRECTIONS WITHIN 24 HOURS, AND THIS PASS RAN ON THE HINGE**
+
+- **EU, switched ON:** **Euro 7 — Regulation (EU) 2024/1257** applies to **new M1/N1 type approvals from
+  29 November 2026** (Article 21; entry into force 28 May 2024). All new M1/N1 sold/registered from
+  **29 November 2027**; Euro 6 approvals saleable until 28 November 2027. Heavy-duty: new types
+  **29 May 2028**, all new **29 May 2029**. *Later stages (Euro 7B 1 Jan 2030, Euro 7C 1 Jan 2035,
+  distinguished mainly by brake-particulate limits) come from a single secondary source — labelled.*
+- **US, switched OFF:** EPA **rescinded the 2009 Endangerment Finding and repealed the motor-vehicle GHG
+  standards**, final rule signed **12 February 2026**, covering light-, medium- and heavy-duty. Separately,
+  NHTSA finalised a CAFE rollback (**SAFE III**, published **30 September 2026**) for MY2022–2031 that
+  **excludes EVs from the baseline** and **eliminates credit trading**, reported to take effect
+  **30 November 2026**.
+- ⚠️ **Two honest limits on the US half.** (1) The searches **could not confirm** that the CAFE rule actually
+  took effect on 30 Nov 2026 — the "effective 30 November 2026" date comes from secondary trackers, and this
+  pass ran on that very date. (2) The EPA repeal **does not touch** CAFE, fuel-economy labelling, or criteria
+  pollutant and air-toxics standards. Do not sell "US vehicle emissions regulation is gone."
+- 🔴 **Litigation is live and unresolved, so this is a moving instrument, not a settled one:** D.C. Circuit
+  **denied** youth petitioners' stay of the rescission **5 Oct 2026**; a coalition petition is docketed
+  (**USCA No. 26-1083**); California sued over the repeal **19 Mar 2026**; California's waiver-reclassification
+  suit was **stayed 20 Oct 2026** pending appeal; Senate Republicans asked an appeals court to overturn the
+  waiver ruling **4 Nov 2026**. **No final merits ruling found on either action.**
+- **Falsifier, pre-registered:** if SAFE III's effective date slipped or is enjoined, N79 narrows to the EU
+  half and the "same weekend" framing must be withdrawn. Re-check the Federal Register before quoting it.
+- ⚠️ **`eur-lex.europa.eu` does not resolve from this session** (outside the allowed network domains), so the
+  Euro 7 dates are corroborated across multiple secondary sources quoting Article 21 rather than read from
+  the primary register. One Spanish-language source gave 26 Nov 2026; **29 Nov is consistent everywhere
+  else** and is the date adopted here.
+
+### N80 — **EURO 7 ENDS "BEVs ARE OUT OF EMISSIONS SCOPE", AND THAT IS THE PART WITH NO OPEN TOOLING**
+
+Euro 7 regulates **brake particulate emissions, tyre abrasion and battery durability** alongside exhaust. A
+battery-electric vehicle has no tailpipe but has **brakes, tyres and a battery** — so for the first time an
+emissions type approval binds a BEV programme. **Consequence for the data model: emissions compliance can no
+longer be keyed on the powertrain.** And see Layer R4 — **there is no open measurement or estimation artefact
+for any of the three new legs.** The largest gap this KB has recorded against a *live* deadline.
+
+### N81 — **THE US IS NOW THE ONLY ONE OF THE FIVE MAJOR REGIMES WITHOUT A FEDERAL FLEET-AVERAGE CO2 DRIVER — SO A FLEET-CO2 PRODUCT IS A 4-OF-5-REGION PRODUCT**
+
+| Regime | Fleet-average CO2 / fuel-economy obligation | Status |
+|---|---|---|
+| **EU** | Reg. 2019/631 CO2 targets + Euro 7 type approval | **Live**, Euro 7 new types from 29 Nov 2026 |
+| **China** | **CAFC + NEV dual-credit**; NEV credit requirement **48% (2026)**, **58% (2027)** | Live. *DieselNet-sourced figures, finalised 2025.11 — labelled secondary.* A 2026 proposal would remove the multiplier and require equivalent fuel consumption during electric driving from **2028.01** |
+| **India** | **CAFE-3**, notified by the Ministry of Power **30 Sep 2026**, in force **Apr 2027 – Mar 2032**; fleet CO2 ~**113 → ~77 g/km** by FY2031-32 (one source says 78.90); **3.0× EV super-credits retained**, small-car concession dropped; **no separate NEV mandate** | Notified, applies 2027 |
+| **Brazil** | **PROCONVE L8** (Conama Res. 492/2018), effective **1 Jan 2025**, phase-in to **2029** (PV) / **2031** (LCV); **corporate sales-weighted fleet averaging**; RDE limit **2× lab (2025) → 1.5× (2027)** | Live and tightening |
+| **US federal** | GHG standards **repealed**; CAFE weakened, EVs out of the baseline, credit trading eliminated | **No federal fleet-average CO2 obligation to compute** |
+
+🔴 **This inverts the default build order.** The usual instinct — build for the US regime first, port to
+others — produces a product with **no regulatory driver in its home market** and four live ones elsewhere.
+Note also that **Brazil's L8 uses sales-weighted corporate averaging**, i.e. structurally the same
+arithmetic as CAFC/CAFE-3/2019/631, so one engine genuinely serves four regimes. See **P53**.
+
+### N82 — 🔴 **THE PUBLISHER'S ARM OF THE STATE PREDICTS THE LICENCE BETTER THAN THE DOMAIN DOES** (N69 extended to a new axis)
+
+N69 asked *what data must be fed to the artefact*. This asks **who inside government published it**, and the
+answer is sharply predictive. **Regulator** → EU JRC `CO2MPAS-TA` is **EUPL-1.1** (reciprocal) and stale
+since 2023; US EPA `MOVES` (109★) is **GPL by unversioned reference**; US EPA `OMEGA` (22★) has **no licence
+and no README**. **National research lab** → NLR `fastsim` **Apache-2.0**, `routee-compass`/`routee-powertrain`
+**BSD-3**, INL `PyEmission` **Apache-2.0** — two labs, same canonical Apache digest. **Academic** → Brazilian
+`atmoschem/vein` and `EmissV` are **MIT**, declared in a CRAN manifest. **The sharpening that makes this a
+rule and not a slogan: EPA's *data* repos ARE MIT** (`camd-eia-crosswalk` 51★, `flowsa` 35★, `egrid` 34★). So
+it is not that the agency avoids licences — it is that **the two artefacts encoding regulatory policy** carry
+copyleft-by-reference or nothing. **The artefact that *is* the regulation is the one you cannot build on.**
+
+### N83 — 🔴 **NEW LICENCE SHAPE, AND IT IS A WHOLE-ECOSYSTEM FALSE NEGATIVE: THE CRAN MANIFEST STUB**
+
+`atmoschem/vein` serves `LICENSE` at **62 bytes**, containing only:
+
+```
+YEAR: 2018
+COPYRIGHT HOLDER: SERGIO ALEJANDRO IBARRA ESPINOSA
+```
+
+`atmoschem/EmissV` the same at **51 bytes**. **Neither file is a licence.** The grant lives in `DESCRIPTION`:
+**`License: MIT + file LICENSE`** — the standard CRAN convention, where the LICENSE file supplies only the
+year and copyright holder that the MIT template needs. Consequences, all of them bad for an automated audit:
+GitHub reports **NOASSERTION**, so a licence-field audit **rejects a genuinely MIT artefact**; every
+byte-length and digest detector this KB owns matches **nothing**. **This generalises to the entire R
+ecosystem**, which matters disproportionately here because emissions and air-quality modelling is R-heavy.
+**RULE: for an R package, read `DESCRIPTION:License`. Never trust the LICENSE file alone.**
+And the payoff: these two are the **LATAM-origin permissive artefacts** the previous pass recorded as
+absent at every tier — they were there all along, invisible for a packaging reason.
+
+### N84 — **BYTE LENGTH CAN BE INFLATED BY PURE WHITESPACE, SO USE WORD COUNT FOR FAMILY IDENTITY**
+
+`jagan-shanmugam/climatiq-mcp-server` serves MIT at **1,157 B** against this KB's **1,066–1,074 B** MIT
+cluster — a 90-byte excess with exactly the signature of an appended field-of-use clause. It is
+**four-space indentation on every line**. Word count: **169 vs 168** for a standard MIT; no non-standard
+sentence present. A third Apache-2.0 length also appeared this pass: `gsoh/VED` at **11,346 B /
+`9856fba48097`**, beside the held 11,357 and 11,358. And `GIScience/openfuelservice` serves GPL-3.0 at
+**35,149 B** — **one byte** off this KB's held 35,148 B GPL hash (a trailing newline). **Settled practice:
+digest = exact clearance; word count = family identity; byte length = neither.**
+
+### N85 — **THE EUPL ENTERS THIS KB'S WHITELIST, AND IT IS ONE FAMILY WITH THREE DIGESTS**
+
+**EUPL-1.1 = 13,141 B / `ea41d0dab8c7`**, confirmed byte-identical across **two unrelated estates**
+(`JRCSTU/CO2MPAS-TA` and `ankostis/rdechecker`) — the KB's **first EUPL whitelist entry**. But
+`JRCSTU/gearshift_calculation_tool` is **EUPL-1.2 at 13,827 B / `6fc9e709ccbf`** and `JRCSTU/wltp` is
+**14,837 B / `ee72a7de63b9`**: three EUPL files, three digests, one family. **For Globant the EUPL sits with
+the GPL, not with MIT** — it is reciprocal — and it is the licence of the EU's own type-approval tool, which
+is precisely the artefact a compliance engagement wants to touch.
+
+### N86 — 🔴 **`ls-remote` IS BLIND TO AN ORG RENAME: A URL CAN BE LIVE AND WRONG AT THE SAME TIME**
+
+**NREL's GitHub org is now `NatLabRockies`.** FASTSim's own README names the publisher the **"National
+Laboratory of the Rockies (NLR)"**, and the BSD-3 copyright holder on `routee-*` reads **"Alliance for Energy
+Innovation, LLC"** — so the org name *and* the legal attribution both differ from the "NREL" / "Alliance for
+Sustainable Energy" names the literature uses. `git ls-remote https://github.com/NREL/fastsim` returns
+**LIVE**, because GitHub redirects silently, while `search/repositories` only ever returns the new name.
+**This KB's own liveness verifier would therefore pass a stale owner name forever.** RULE: take owner
+identity from the artefact's README/LICENSE, not from the URL that happens to resolve.
+
+### N87 — **THE COLLISION CLASS ON THIS PLANE IS COMPUTE CARBON, AND IT OUTSTARS THE REAL WORK BY ~20×; PLUS A 6TH-CONSECUTIVE SUBSTRING TRAP IN A NEW SHAPE**
+
+`topic:carbon-footprint` is led by `hubblo-org/scaphandre` (2,018★), `mlco2/codecarbon` (1,956★) and
+`cloud-carbon-footprint` (1,053★) — **all software/datacentre emissions, no vehicles.** A keyword pass on
+"emissions" inside an automotive KB returns datacentre tooling first; the highest-starred *genuine* artefact
+on this plane is a traffic simulator (SUMO 4,296★) and the regulator's own model sits at **109★**.
+🔴 **And the trap this pass inflicted on itself: `grep -oiF NREL` over this KB returned 27 hits — every one
+the "nrel" inside "u*nrel*ated" and "u*nrel*iable".** Six consecutive passes with a substring trap, and the
+first where the fragment hid inside an **ordinary English word** rather than a domain term. NREL's true count
+was **zero**. `-w` fixes it; `-F` alone does not. **Inspect the matches, never the count.**
+
+### N88 — **THE CERTIFICATION AGENT DOES NOT EXIST; THE AGENT TIER IS CORPORATE GHG ACCOUNTING ON A PAID DATA GATE**
+
+Five MIT agent-shaped artefacts exist on this plane (`climatiq-mcp-server` 12★, `Your-Carbon-Footprint` 11★,
+`carbonink` 4★ pushed 2026-11-29, `carbonstop/skills` 3★, `carbon-accounting-specs` 1★) and **not one touches
+type approval, WLTP, RDE or a fleet-CO2 filing.** All are Scope-1/2/3 corporate carbon tools. The
+best-shaped of them is **MIT code over the commercial Climatiq API** — N69's reference-data gate reproduced
+exactly on a new plane. **5th independent sighting of the platform/agent asymmetry**, and the second where
+the mechanism is data licensing rather than billable hours.
+
+### N89 — 🔴 **GPL BY UNVERSIONED REFERENCE — A 183-BYTE LICENCE — AND THE CASE-SENSITIVITY NEAR-MISS THAT ALMOST PUBLISHED A FALSE "UNLICENSED"**
+
+`USEPA/EPA_MOVES_Model` (109★, pushed 2026-11-17) serves `License.txt` at **183 B / `26da4aa53fb7`**:
+
+```
+Copyright U.S. Environmental Protection Agency
+Licensed for use pursuant to the GNU General Public License (GPL)
+For information about the GPL see http://www.gnu.org/licenses/gpl.html
+```
+
+**No version. No licence body. A URL to the GPL *list* page.** GPL-2 and GPL-3 are mutually incompatible, so
+the downstream obligation is **undetermined** — and it is **copyleft, not public domain**, which is the
+opposite of what a "US Government work" assumption predicts. This explains GitHub's `NOASSERTION`: there is
+licence-like text with nothing classifiable in it.
+
+🔴 **The instrument lesson is as important as the finding.** My first probe listed only uppercase paths
+(`LICENSE`, `LICENSE.txt`, …) and returned **"no licence file"** — `raw.githubusercontent.com` is
+**case-sensitive** and the file is `License.txt`. I was one step from publishing *"EPA ships its flagship
+emissions model unlicensed"*, which is false. **What caught it was the disagreement between two independent
+instruments** — GitHub's `NOASSERTION` said *something* was there while my probe said nothing was. **RULE:
+when the licence field and the byte probe disagree, the probe is wrong until proven otherwise; and probe
+licence paths case-insensitively.**
+
+### N90 — **A DEFAULT BRANCH THAT IS NEITHER `main` NOR `master`**
+
+`NatLabRockies/fastsim` → **`fastsim-3`** (version-named). `USEPA/EPA_OMEGA_Model` → **`developer`**
+(lifecycle-named). This extends the KB's held `master`-vs-`main` finding to a new sub-form, and it is not
+cosmetic: a hardcoded `/main/` or `/master/` raw path **404s** on both. Resolve the default branch with
+`git ls-remote --symref <url> HEAD` before composing a raw URL. FASTSim's licence happened to be
+byte-identical on `fastsim-3` and `master`, so this pass's earlier read stood **by luck, not by method**.
 
 ## 🆕 New on 2026-11-29 (**fifth pass**) — ten trends from the **post-crash claims** plane. **The headline is a new axis for the whole fleet: the open/closed boundary is set by REFERENCE-DATA licensing, not code licensing.**
 

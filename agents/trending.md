@@ -1,12 +1,58 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-11-30 (sixth pass) — the emissions plane's agent tier is **corporate carbon accounting wearing automotive clothes**, and Euro 7 went live with no agent for it
+
+**Window:** 2026-11-30 ~00:40Z. **Section 18 of 18** in this append-only log; all seventeen earlier dated
+sections are preserved below, unmodified.
+
+**Measurement-window note:** this pass ran immediately after midnight UTC. Frontmatter and this heading are
+dated **2026-11-30**; the regulatory hinge it reports (Euro 7 application, 2026-11-29) fell on the
+**previous** calendar day, and two artefacts below carry `pushed_at` of **2026-11-29**. That is correct, not
+a transcription error.
+
+### What moved
+
+🔴 **The non-finding that is the finding: Euro 7 applied to new EU type approvals on 2026-11-29 — the day
+before this pass — and there is no agent artefact for it.** Not a thin one. None. Searched
+`vehicle certification compliance` (6 repos total, all 0★, all unlicensed), `emission factor`,
+`emissions MCP server`, `carbon accounting agent`, `fleet decarbonization`.
+
+**Two artefacts were pushed within 72 hours of this pass, and neither is about vehicles:**
+
+| Repo | ★ | Licence | HEAD | Why it is here |
+|---|--:|---|---|---|
+| [lxzxl/carbonink](https://github.com/lxzxl/carbonink) | 4 | ✅ MIT (1,066 B, `ab72560f3bb7`) | **2026-11-29** | Freshest agent-shaped artefact on the plane — pushed the day before this pass. Local-first SQLite GHG accounting. **Corporate scope.** |
+| [Wal33D/OBD-Droid](https://github.com/Wal33D/OBD-Droid) | 32 | ✅ MIT (1,074 B, `c4d54de7dd2b`) | **2026-11-27** | Highest-starred fresh artefact, and **the only one touching a vehicle**: OBD-II with **emissions-readiness / I-M testing**. The bridge from the held diagnostics plane to this one. |
+
+**The structural read (N88), and it is the 5th consecutive sighting of the same asymmetry:** the best-shaped
+agent on this plane, [jagan-shanmugam/climatiq-mcp-server](https://github.com/jagan-shanmugam/climatiq-mcp-server)
+(12★, MIT), is **an MCP server over a commercial emission-factor API.** Permissive wrapper, paid register —
+the identical mechanism the claims plane found at the parts catalogue. The physics layer on this plane is
+permissive and maintained (FASTSim, RouteE, VEIN — see Layer R); the *application* layer is a wrapper around
+someone else's data.
+
+### Instrument notes from this pass (they changed what got tabled)
+
+- 🔴 **A case-sensitive licence probe nearly published a false "unlicensed".** My path list was uppercase
+  only; `USEPA/EPA_MOVES_Model` serves its licence at **`License.txt`**. `raw.githubusercontent.com` is
+  case-sensitive. What caught it was **GitHub's `NOASSERTION` contradicting my own "no licence" result** —
+  i.e. the disagreement between two independent instruments. **Rule: when the licence field and the byte
+  probe disagree, the probe is wrong until proven otherwise.** See N89.
+- ⚠️ **A licence can be byte-inflated by whitespace.** `climatiq-mcp-server` serves MIT at **1,157 B**
+  against this KB's 1,066–1,074 B cluster. The 90-byte excess is four-space indentation; **169 words vs
+  168**. Use word count for family identity, digest for exact clearance, **byte length for neither** (N84).
+- ⚠️ **Substring trap, 6th consecutive pass, and a new shape:** `grep -oiF NREL` over this KB returned **27
+  hits — every one the "nrel" inside "u*nrel*ated" and "u*nrel*iable".** The first time the fragment hid
+  inside an ordinary English word rather than a domain term. `-w` fixes it; `-F` alone does not. NREL's true
+  count in this KB was **zero**.
 
 ## 2026-11-29 (fifth pass) — post-crash claims: the agent tier **is** MIT and **is** six days old, and it stops exactly where the priced parts catalogue starts
 

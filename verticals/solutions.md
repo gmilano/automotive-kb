@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -914,6 +914,41 @@ AGPL §13 would reach network operation of a hosted charging back-office, which 
 used — so the wrong label would have changed a client's build-vs-buy answer. Caught before commit.
 
 ---
+
+## 🌍 New on 2026-11-30 (sixth pass) — emissions & energy compliance: **the certification platform tier does not exist, and the regulator's own tool is the closest thing to one**
+
+Same finding shape as the repairer tier on the claims plane, but with a sharper twist: here a platform-grade
+artefact **does** exist — it just belongs to the regulator and is licensed accordingly.
+
+**What you can actually customise (two real bases):**
+
+| Platform | Licence | ★ | What it gives you as a base | The catch |
+|---|---|--:|---|---|
+| [eclipse-sumo/sumo](https://github.com/eclipse-sumo/sumo) | ⚠️ **EPL-2.0** (byte-read, 14,197 B) | 4,296 | A genuine platform: microscopic traffic simulation with **HBEFA / PHEMlight emission modules**, GUI, TraCI/libsumo APIs, Eclipse Foundation governance, pushed **2026-11-29**. The one place on this plane where "adopt the platform, build the agent" still applies. | **EPL-2.0 is file-level copyleft.** Changes to SUMO's own files must be published; a separate module that calls it need not be. **Architect the AI layer as a separate module from day one** — this is a design decision, not a licence footnote. |
+| [NatLabRockies/fastsim](https://github.com/NatLabRockies/fastsim) | ✅ **Apache-2.0** (11,357 B) | 68 | The permissive vehicle-energy engine to build a product *around*: ICE→HEV→PHEV→BEV, light through heavy duty, built for large scenario sweeps. | A **library, not a platform** — no UI, no workflow, no multi-user state. The product surface is yours to build, which is the opportunity. |
+
+**The regulator's tool, and why it is not a base:** [JRCSTU/CO2MPAS-TA](https://github.com/JRCSTU/CO2MPAS-TA)
+(27★, **EUPL-1.1**) *is* the EU's type-approving CO2 simulator — the artefact a filing runs through. It is
+**reciprocal-licensed and unmaintained since 2023-11-15**, while Euro 7 applied to new type approvals on
+**2026-11-29**. You can run it; you cannot build a proprietary product on it, and you should not promise a
+client a dependency whose upstream has been quiet for three years on a live deadline.
+
+🔴 **The tier that is genuinely empty — stated rather than padded:**
+
+- **No open homologation / type-approval dossier platform.** `vehicle certification compliance` returns
+  **six repositories in total, every one 0★ and unlicensed.** There is no OpenMRS, no Odoo, no Moodle for
+  vehicle certification. This is a declared absence, measured, not an unsearched gap.
+- **No open fleet-CO2 compliance platform** for EU 2019/631, China CAFC, India CAFE-3 or Brazil PROCONVE L8.
+- **No open test-cell / dynamometer management system** (`dynamometer` and `dyno` were both 0 in this KB and
+  returned nothing tableable).
+- **ELV/depollution confirmed empty again:** the one Odoo module that exists for end-of-life vehicle
+  treatment (`Saalamandras/odoo-vfu-manager`) is **0★ and unlicensed** — independent confirmation of the
+  previous pass's circularity verdict.
+
+**Consequence for an engagement:** on this plane the honest pitch is **not** "we customise the industry
+platform", because there isn't one. It is **"we build the compliance product on a permissive physics engine
+(FASTSim + RouteE) and keep the copyleft simulator (SUMO) and the regulator's EUPL tool (CO2MPAS) behind a
+process boundary."** That boundary is the architecture — see **P52**.
 
 ## 🧾 New on 2026-11-29 (fifth pass) — the claims & collision-repair vertical: **the repairer's platform tier does not exist in open source, and that is the finding**
 
