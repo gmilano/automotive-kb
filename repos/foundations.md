@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,79 @@ updated: 2026-11-30
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🔎 Added 2026-12-01 (**ninth pass**) — **Layer U: the driver-hours / tachograph record**
+
+The regime that says how long a human may drive, and the file that proves it. Four regions, four
+completely different instruments — and **only one of them publishes a file format**, which turns out
+to predict the entire shape of open-source supply (see the **published-format lesson** at the end of `compose/patterns.md`).
+
+**Verification:** 28/28 URLs live via `git ls-remote` (0 dead); **24 repos' licence state established by byte-read** (19 licence files read with `sha256`; 5 absences proved over 2 branches × 9 filename variants); metadata from `gh api -X GET search/repositories`.
+**No primary regulatory text was read this pass** — every regulator domain was unreachable
+(see the network-defect note in `intel/market.md`).
+
+### U1 — `.DDD` decoding: the one layer that is both real and permissive
+
+| Repo | Licence (byte-read) | ★ | Pushed | Role in the stack |
+|---|---|---|---|---|
+| [traconiq/tachoparser](https://github.com/traconiq/tachoparser) | **AGPL-3.0** 34,260 B `00352ab19865` | 62 | 2026-11-02 | Reference completeness: VU + driver card, **Gen1 / Gen2 / Gen2 v2**. Use it to *test against*, not to ship inside a proprietary deliverable |
+| [way-platform/tachograph-go](https://github.com/way-platform/tachograph-go) | **MIT** 1,081 B `f3fe3e99f1c9` | 17 | 2026-10-14 | Go SDK — the best base for a service, and the only one with a company as copyright holder (Way Data Technologies Oy) |
+| [Syax89/DDDTachograph_Reader](https://github.com/Syax89/DDDTachograph_Reader) | **MIT** 1,063 B `dd8709ad37f8` | 18 | 2026-11-13 | Full decode **+ signature verification** — the signature path is the part that matters for evidence |
+| [assettrackhq/dddparser](https://github.com/assettrackhq/dddparser) | **MIT** 1,079 B `1c8834c1319e` | 1 | **2026-11-30** | Parse **and verify**, driver cards + vehicle units, Gen1/Gen2. Newest entrant in the plane |
+| [jugglingcats/tachograph-reader](https://github.com/jugglingcats/tachograph-reader) | **MIT — in `README.md`, not in any LICENSE file** (`Copyright (C) 2014-2020 Alfie Kirkpatrick`) | **94** | 2020-12-07 | The plane's most-starred repo and its oldest lineage: C# tooling written against **EEC 3821/85**, the predecessor of 165/2014. Dormant, but the grant is real — see `agents/top.md` |
+| [mbolaric/esm-parser](https://github.com/mbolaric/esm-parser) | **GPL-3.0** 35,149 B `3972dc9744f6` | 0 | 2026-10-23 | Copyleft alternative; pairs with `mbolaric/esm-viewer` |
+
+### U2 — the rules engines (where the hours are actually judged)
+
+| Repo | Licence (byte-read) | ★ | Pushed | Regimes implemented |
+|---|---|---|---|---|
+| [rucinpk/driver-hours](https://github.com/rucinpk/driver-hours) | **Apache-2.0** 11,358 B `cfc7749b96f6` | 0 | 2026-09-17 | **EU 561/2006 *and* Directive 2002/15/EC** — the only repo found that separates drivers' hours from *working time*, which are different duties with different arithmetic |
+| [flespi-software/TachoBox](https://github.com/flespi-software/TachoBox) | **MIT** 1,063 B `6ec1796d8b0e` | 3 | 2026-11-10 | 561/2006 compliance engine behind a `.DDD` viewer |
+| [CSOAI-ORG/meok-eu-mobility-package-mcp](https://github.com/CSOAI-ORG/meok-eu-mobility-package-mcp) | **MIT** 1,090 B `877954ab0553` | 0 | 2026-10-08 | 561/2006 hours + **the 4-week return-to-base obligation**, over MCP |
+| [Cautus76/tachograph-card-downloader](https://github.com/Cautus76/tachograph-card-downloader) | **MIT** 1,065 B `b4122c0a67a7` | 0 | 2026-09-02 | Card *acquisition* (Gen1/Gen2) — the step upstream of every engine above |
+
+### U3 — the fleet/vertical substrate it has to land in
+
+| Repo | Licence (byte-read) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| [OCA/fleet](https://github.com/OCA/fleet) | **AGPL-3.0** 34,523 B `0d96a4ff68ad` | 62 | 2026-11-28 | Odoo Community Association fleet modules — the credible vertical landing zone (see `verticals/solutions.md`) |
+| [nadirnet/nadir-core](https://github.com/nadirnet/nadir-core) | **Apache-2.0** 11,358 B `cfc7749b96f6` | 15 | 2026-11-18 | Open-core ADAS drift scoring + local dashcam mount-health agent. New to this KB |
+
+> **Already in this KB, deliberately not re-tabled:** `traccar/traccar` (Apache-2.0, 11,358 B
+> `cfc7749b96f6`) and `openremote/fleet-management` appear in seven and in six files respectively.
+> They are the telematics substrate this layer rides on; re-listing them would inflate the count
+> without adding a repo.
+
+### 🔬 Apache-2.0 cross-control holds **across two knowledge bases**
+
+`rucinpk/driver-hours`, `traccar/traccar` and `nadirnet/nadir-core` are **byte-identical**: 11,358 B,
+`sha256` prefix `cfc7749b96f6` — and that is **the same hash recorded for `traccar` and `timefold` in
+the education KB's pass 19**. The canonical-control chain now spans two industries and five repos.
+
+Three further control results from this window, all reinforcing *label ≠ bytes ≠ size*:
+
+- **GPL-3.0 byte-identical pair across continents:** `mbolaric/esm-parser` (an Italian-authored `.DDD`
+  library) and `lfeabreu/cronotacografoAPI` (a Brazilian INMETRO lookup) are both 35,149 B
+  `3972dc9744f6`.
+- **AGPL-3.0 pair that is *not* identical:** `tachoparser` 34,260 B `00352ab19865` vs `OCA/fleet`
+  34,523 B `0d96a4ff68ad` — same label, 263 bytes apart.
+- **MIT same-size / different-hash pair:** `Syax89` and `flespi-software` are both **1,063 B** with
+  different hashes (`dd8709ad37f8` / `6ec1796d8b0e`), differing only in holder and year.
+
+### 🔴 New licence-failure form: the **155 KB seven-in-one**, where the operative grant is the first 14 lines
+
+[openremote/fleet-management](https://github.com/openremote/fleet-management) is labelled
+`NOASSERTION` by the API. Its `LICENSE.txt` is **155,036 B / 2,384 lines** and contains **seven
+distinct licence texts**: AGPL-3.0, Apache-2.0, LGPL (×3), Eclipse Distribution License v1.0,
+GPL (×2) and Eclipse Public License v1.0.
+
+**The project's own grant is AGPL-3.0 and it is stated in the first 14 lines**, before any licence
+title line; everything after is bundled third-party dependency notices. Earlier passes logged a
+"three-in-one" failure form — this is the same class taken to an extreme, and it adds a precise rule:
+in a composite file the operative grant is the one **attached to the copyright holder at the top**,
+not the longest body, not the last body, and not the first `^GNU|^Apache` title line.
+Verdict for `openremote/fleet-management`: **AGPL-3.0, network copyleft — gate it.**
+
 
 ## 🔎 Added 2026-11-30 (**eighth pass**) — **Layer T: the periodic-inspection / roadworthiness substrate**, 26 repos, and the base is a **national regulator's MIT microservice estate**
 

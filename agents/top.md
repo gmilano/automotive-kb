@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,142 @@ updated: 2026-11-30
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🔎 New on 2026-12-01 (**ninth pass**) — the **driver-hours / tachograph** plane: the mature implementation is AGPL, the permissive tier is three weeks old, and two repos prove a root-file licence check is worthless
+
+**Plane:** driver hours, duty time and the tachograph record (EU `.DDD`, US ELD, BR cronotacógrafo,
+IN VLTD, JP 改善基準告示). **Virgin by whole-word control grep** before any search, over 16,748 lines:
+`tachograph` 0, `hours of service` 0, `DDD` 0, `AETR` 0, `165/2014` 0, `HOS` 0, `driver fatigue` 0,
+`cabotage` 0, `axle` 0, `weighbridge` 0, `IFTA` 0, `smart tachograph` 0, `Stoneridge` 0, `VDO` 0,
+`digital tachograph` 0, `remote.*download` 0. **Declared NOT virgin instead of resold:** `recall` 60,
+`odometer` 23 (both already have tiers — see the recall/MCP tier above and the mileage-integrity gap),
+`DMS` 78, `warranty` 34, `homologation` 19, `FMCSA` 2 (two passing mentions in AV rulemaking counts).
+**Substring traps caught and discarded:** a first census put `ELD` at 228 and `MES` at 401 — `ELD`
+matches "fi**eld**"/"w**eld**ed" and `MES` matches "ti**mes**"; with word boundaries they are **1 and 2**,
+and the single `ELD` hit is this KB's own note about that very trap. `weigh` 93 is "weight".
+
+**28/28 URLs live** (`git ls-remote`, 0 dead, cross-checked against the diff); **24 repos' licence state established by byte-read** (19 licence files read with `sha256`; 5 absences proved over 2 branches × 9 filename variants); metadata from `gh api -X GET search/repositories`.
+
+### 🔴 Two repos, mirror-image licence failures, and a root-file check scores them identically
+
+This is the sharpest instance of the licence gate this fleet has found, because the two cases fail in
+**opposite directions** and **every cheap check ranks them the same**:
+
+| Repo | What a root-file check sees | What GitHub's API label says | What the bytes say | Verdict |
+|---|---|---|---|---|
+| [jugglingcats/tachograph-reader](https://github.com/jugglingcats/tachograph-reader) | **no LICENSE** (2 branches × 9 filename variants, all 404) | `license: None` | **a complete MIT grant in `README.md` lines 60–66** — permission clause, "included in all copies", full warranty disclaimer, `Copyright (C) 2014-2020 Alfie Kirkpatrick` | ✅ **USABLE** |
+| [Yasuke2000/tachoviewer](https://github.com/Yasuke2000/tachoviewer) | `LICENSE` **present**, 3,448 B | `NOASSERTION` | **Business Source License 1.1** (`934eba2b7d87`) — Licensor David Delporte, Additional Use Grant *"non-commercial purposes"* only, **Change Date 2036-04-17**, Change License MIT | ❌ **NOT open source for ten more years** |
+
+Read that table twice. The repo with **no licence file** is the one Globant can ship. The repo with a
+licence file is **source-available, non-commercial**, and does not become MIT until **April 2036**.
+"Does a LICENSE file exist in the root?" gets both wrong. "What does the API say?" returns the same
+useless token (`None`/`NOASSERTION`) for both. Only reading the **whole repo surface as bytes**
+separates them — and it separates them into opposite verdicts. The eight-to-ten failure forms logged
+in earlier passes (absence, abbreviation, metadata-only, out-of-root, three-in-one, damaged body,
+template-without-holder, delegation-to-a-404) were all *one-directional*: the check was too generous.
+**This pair is bidirectional**, and it is why `jugglingcats` — at **94★ the most-starred repo in the
+entire plane** — would have been thrown away by every automated scan, including GitHub's own.
+
+### 🔴 `NOASSERTION` returned three different answers in one window, and none of them was open source
+
+| Repo | API label | Bytes read | Reality |
+|---|---|---|---|
+| [Yasuke2000/tachoviewer](https://github.com/Yasuke2000/tachoviewer) | `NOASSERTION` | 3,448 B `934eba2b7d87` | **BSL 1.1**, non-commercial, converts 2036-04-17 |
+| [olegbacalu-maker/tachoplan](https://github.com/olegbacalu-maker/tachoplan) | `NOASSERTION` | 830 B `3a4e8b2b14bb` | **"All rights reserved"** — a bare proprietary notice |
+| [QuecPython/AIS-140](https://github.com/QuecPython/AIS-140) | `NOASSERTION` | 610 B `d4b4d4869c66` | **Quectel Wireless Solution proprietary**, "All Rights Reserved" |
+
+Compare the education KB's pass 19, where `NOASSERTION` resolved to MIT, LGPL and LGPL-with-a-404.
+There the label was *noisy*. **Here it is noisy and the noise is all in one direction: 3 of 3 are
+not open source.** The label is not data in either KB, but it is not even reliably *mis*-leading in a
+consistent way — so it can never be used as a prior. Only the byte-read counts.
+
+### The plane's actual supply — permissive tier (what Globant can build on)
+
+| Repo | Licence (byte-read) | ★ | Pushed | What it is |
+|---|---|---|---|---|
+| [Syax89/DDDTachograph_Reader](https://github.com/Syax89/DDDTachograph_Reader) | **MIT** 1,063 B `dd8709ad37f8` | 18 | 2026-11-13 | `.DDD` analyser: full decoding **plus digital-signature verification** |
+| [way-platform/tachograph-go](https://github.com/way-platform/tachograph-go) | **MIT** 1,081 B `f3fe3e99f1c9` (Way Data Technologies Oy) | 17 | 2026-10-14 | Go SDK for `.DDD` files — the only one with a corporate copyright holder |
+| [flespi-software/TachoBox](https://github.com/flespi-software/TachoBox) | **MIT** 1,063 B `6ec1796d8b0e` | 3 | 2026-11-10 | Web `.DDD` viewer **with an EU 561/2006 drivers'-hours compliance engine** |
+| [assettrackhq/dddparser](https://github.com/assettrackhq/dddparser) | **MIT** 1,079 B `1c8834c1319e` | 1 | **2026-11-30** | Parse **and verify** `.DDD`: driver cards + vehicle units, Gen1/Gen2 — pushed yesterday |
+| [rucinpk/driver-hours](https://github.com/rucinpk/driver-hours) | **Apache-2.0** 11,358 B `cfc7749b96f6` | 0 | 2026-09-17 | Pure-Python **561/2006 *and* 2002/15/EC** engine: shifts, breaks, violations |
+| [CSOAI-ORG/meok-eu-mobility-package-mcp](https://github.com/CSOAI-ORG/meok-eu-mobility-package-mcp) | **MIT** 1,090 B `877954ab0553` | 0 | 2026-10-08 | **The only MCP server in the plane**: 561/2006 hours + the 4-week return-to-base rule |
+| [Cautus76/tachograph-card-downloader](https://github.com/Cautus76/tachograph-card-downloader) | **MIT** 1,065 B `b4122c0a67a7` | 0 | 2026-09-02 | Experimental Python **driver-card downloader**, Gen1 and Gen2 |
+| [kampkelly/ELDTripTracker](https://github.com/kampkelly/ELDTripTracker) | **MIT** 1,074 B `17ff50fccb37` | 2 | 2026-02-22 | Django/React US ELD trip planner + log sheets (see the NA note below) |
+
+Eight permissive rows, all verified. **Five of the eight were pushed in the last 90 days and four in
+the last 60** — this is a tier that did not exist when this KB was started.
+
+### 🔴 Maturity runs *opposite* to permissiveness — which inverts the shape of every earlier plane
+
+| Repo | Licence (byte-read) | ★ | Pushed | Why it matters |
+|---|---|---|---|---|
+| [traconiq/tachoparser](https://github.com/traconiq/tachoparser) | **AGPL-3.0** 34,260 B `00352ab19865` | **62** | 2026-11-02 | **The most complete implementation in the plane**: VU *and* driver-card data, **Gen1, Gen2 and Gen2 v2** |
+| [mbolaric/esm-parser](https://github.com/mbolaric/esm-parser) | **GPL-3.0** 35,149 B `3972dc9744f6` | 0 | 2026-10-23 | `.DDD` parsing library, actively pushed |
+| [OCA/fleet](https://github.com/OCA/fleet) | **AGPL-3.0** 34,523 B `0d96a4ff68ad` | 62 | 2026-11-28 | Odoo Community Association fleet modules — the vertical hook |
+
+In **healthcare c16, travel c18 and education c19** the shape was: *permissive substrate, unlicensed
+or absent domain layer.* **This plane is the reverse.** The domain layer is MIT and alive; the
+**mature, feature-complete** implementation is the one under the hardest copyleft in the fleet
+(AGPL-3.0 — network clause). So the engagement decision flips too: the cheap path is not "take the
+mature thing", it is "take the young permissive thing and pay to finish it", because
+Gen2 v2 support is exactly what `tachoparser` has and the MIT tier mostly does not.
+
+> **Note on the AGPL pair:** `tachoparser` 34,260 B and `OCA/fleet` 34,523 B carry the **same SPDX
+> label and differ by 263 bytes**. Same lesson as the Apache-2.0 control below: the label does not
+> identify the grant, and neither does the byte count.
+
+### ❌ No grant at all — and one of them is the plane's most-complete unlicensed artefact
+
+| Repo | Licence probe result | ★ | Pushed | What is locked up |
+|---|---|---|---|---|
+| [Kinglong84/TachoVision-Pro](https://github.com/Kinglong84/TachoVision-Pro) | **no file**, 2 branches × 9 names | 4 | 2026-10-20 | `.DDD` card analyser citing Reg. CE 561/2006 directly |
+| [shayanmohd/dutyclock](https://github.com/shayanmohd/dutyclock) | **no file**, 2 branches × 9 names | 0 | 2026-10-18 | Offline hours countdowns for **561/2006, AETR, van and GB rules** — the only repo naming all four regimes |
+| [reubenshaffer2/openeld](https://github.com/reubenshaffer2/openeld) | **no file**, 2 branches × 9 names | 9 | 2018-11-07 | "A fully open ELD for drivers of CMVs" — the only serious open ELD attempt, **dead eight years** |
+| [jbr121/CRONOTACOGRAFOS](https://github.com/jbr121/CRONOTACOGRAFOS) | **no file**, 2 branches × 9 names | 1 | 2026-11-29 | `CronotaScan` — **analogue** cronotacógrafo disc reader (PGI Univali, Brazil) |
+
+### 🌏 LATAM and APAC supply — it exists, and that is itself the finding
+
+| Repo | Licence (byte-read) | ★ | Pushed | Region / note |
+|---|---|---|---|---|
+| [lfeabreu/cronotacografoAPI](https://github.com/lfeabreu/cronotacografoAPI) | **GPL-3.0** 35,149 B `3972dc9744f6` | 0 | 2024-01-29 | **LATAM** — API over INMETRO's cronotacógrafo register |
+| [mcp-dir/inmetro_cronotacografo-mcp](https://github.com/mcp-dir/inmetro_cronotacografo-mcp) | **MIT** 1,081 B `a62afa7c449a` | 0 | 2026-08-30 | **LATAM** — MIT *wrapper*, but **platform-hosted, pay-per-query with prepaid credits**: the licence is free, the service is not |
+| [QuecPython/AIS-140](https://github.com/QuecPython/AIS-140) | **Quectel proprietary** 610 B `d4b4d4869c66` | 3 | 2025-04-30 | **APAC** — the only AIS-140 protocol implementation found, and it is a vendor SDK |
+
+Earlier passes recorded a "zero LATAM-origin supply" finding and then withdrew it. **This plane
+confirms the withdrawal was right**: there are three Brazil-origin artefacts, one of them pushed two
+days ago. But the shape is unflattering — **2 of 3 have no usable grant or no free service**, and the
+one GPL artefact is a register lookup, not a compliance engine.
+
+### 🃏 The collision in this plane is *semantic*, not substring — so word boundaries cannot save you
+
+`tachograph agent` returns **2 repos. Both are AI-agent dashboards.**
+
+| Repo | Licence | ★ | What it actually is |
+|---|---|---|---|
+| [kosako/tachograph](https://github.com/kosako/tachograph) | MIT | 0 | "A compact instrument cluster **for your coding agents** (Claude Code / Codex)" |
+| [Minkhanov/tacho-arkiv](https://github.com/Minkhanov/tacho-arkiv) | MIT | 0 | "A tachograph **for AI agents** on Arkiv: leased authority, sealed records" |
+| [noirebox/noirebox](https://github.com/noirebox/noirebox) | MIT | 3 | "The **flight data recorder for AI agents**" — returned by `fleet compliance agent LLM` |
+| [agentdesktop-dev/agentdesktop](https://github.com/agentdesktop-dev/agentdesktop) | Apache-2.0 | 189 | Top hit for `fleet management open source`: "management layer **for AI tools across a desktop fleet**" |
+
+> ⚠️ **The licences in this one table are GitHub API labels, not byte-reads.** These four repos
+> are listed only to document the collision — none is automotive, so none was licence-probed. Given
+> what this same pass found about `NOASSERTION`, do not rely on those four labels for anything.
+
+Four instances, one window. Travel's `IMO`/`port` and education's `508B`-inside-a-sha256 were
+**substring accidents**, killable with `\b`. **This is deliberate metaphor appropriation**: in 2026 the
+vocabulary of vehicle recorders and fleets has been borrowed wholesale by AI-agent observability
+tooling. `\btachograph\b` matches these *correctly*. The only filter that works is **reading the
+description**, which means this class of false positive cannot be automated away the way the last two
+planes' could.
+
+### The agentic layer in the actual domain is one repo
+
+`tachograph remote download` → **0 repos.** `driver card tachograph fleet compliance mcp` → **0 repos.**
+The entire agentic surface of a regime covering millions of drivers is
+[meok-eu-mobility-package-mcp](https://github.com/CSOAI-ORG/meok-eu-mobility-package-mcp) (MIT, **0★**,
+one month old). Contrast the same window: `tachograph` overall returns **155** repos. **The plane is
+not unpopulated — it is populated with parsers and empty where the judgement is.**
+
 
 ## 🔎 New on 2026-11-30 (**eighth pass**) — the **periodic-inspection / roadworthiness (PTI)** plane: **the regulator is the open-source vendor**, and the one unlicensed component is the one that mints the certificate
 

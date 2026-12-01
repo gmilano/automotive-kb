@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,47 @@ updated: 2026-11-30
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🔎 New on 2026-12-01 (ninth pass) — the **driver-hours / fleet-compliance** vertical: a real vertical exists, it has the module, and the licence is the whole decision
+
+Fourth time this KB has examined the fleet vertical, and the first time it is examined **for the
+driver-hours duty specifically**. Verdict up front: **a credible vertical exists, it ships the
+relevant module, and it is AGPL-3.0** — so the boundary, not the capability, is the engagement risk.
+
+| Platform | Licence (byte-read) | ★ | Pushed | What it covers in this plane | Verdict |
+|---|---|---|---|---|---|
+| [OCA/fleet](https://github.com/OCA/fleet) (Odoo Community Association) | **AGPL-3.0** 34,523 B `0d96a4ff68ad` | 62 | 2026-11-28 | Vehicle, driver, cost and service records on Odoo — the master data a hours-of-service engine must attach to | ⚠️ **Usable with the boundary at the module.** AGPL's network clause is stronger than the LGPL-3 boundary this KB accepted for `openeducat`: Odoo's HTTP/RPC limit does **not** cleanly save you here. Integrate **over RPC from a separate service**; do not vendor the source into a proprietary deliverable |
+| [openremote/fleet-management](https://github.com/openremote/fleet-management) | **AGPL-3.0**, declared in the first 14 lines of a **155,036 B / 2,384-line / 7-licence composite** `LICENSE.txt` (`f8487cf5436a`) | 51 | 2026-11-30 | Telematics/fleet implementation on the OpenRemote IoT platform — the ingest side | ⚠️ **Same gate, worse legibility.** Already present elsewhere in this KB; re-examined here only for the licence finding |
+| [traccar/traccar](https://github.com/traccar/traccar) | **Apache-2.0** 11,358 B `cfc7749b96f6` | — | — | GPS/telematics ingest; already documented in 7 files of this KB | ✅ **Permissive — the clean ingest choice.** Not re-tabled as a new finding |
+| [nadirnet/nadir-core](https://github.com/nadirnet/nadir-core) | **Apache-2.0** 11,358 B `cfc7749b96f6` | 15 | 2026-11-18 | Open-core ADAS drift scoring + a local dashcam mount-health agent | ✅ **Permissive**, and new to this KB. Open-**core**, so check which features are held back before sizing |
+
+### 🔴 What no vertical covers — and it is the billable half
+
+Every platform above manages the **operation**: vehicles, drivers, costs, positions, services. **None
+of them determines the duty.** Specifically, none models:
+
+- whether a given vehicle is **in scope** of a tachograph obligation at all (the EU >2.5 t
+  international/cabotage test; Brazil's CMT ≥ 19 t / PBT > 4,536 kg / >60 km/h test);
+- whether the **installed device is still a legal device** (an FMCSA-registered model that has not
+  been revoked; an INMETRO verification that has not lapsed);
+- whether the **record itself is admissible** — i.e. whether the `.DDD` **signature verifies**;
+- the **infringement arithmetic** separating drivers' hours (561/2006) from working time (2002/15/EC).
+
+This is the same split this KB found in the education vertical: the platform runs the **operation**,
+and the **determination** — who is entitled, who is compliant, what is owed — is unbuilt. See
+the **published-format lesson** and recipes **P58–P61** in `compose/patterns.md`.
+
+### ❌ Explicitly not tabled
+
+- **`sds_school_management`-style app-store modules**: several Odoo fleet/transport modules exist on
+  `apps.odoo.com` without a verifiable git address. **This shelf only tables addresses that
+  `git ls-remote` resolved.**
+- **Proprietary fleet-compliance SaaS** (the tachograph-analysis market is large and almost entirely
+  closed: VDO/Continental, Stoneridge, Frotcom, Tachogram and others). They are the incumbents to
+  displace or integrate with, not platforms to build on, and none is open source.
+- The **Odoo hackathon / student fleet modules** returned by the same probe (0★, no licence) — not a
+  supply tier.
+
 
 ## 🔎 New on 2026-11-30 (eighth pass) — the **inspection-platform** category: the first base in this file published by a **regulator**, and the first whose restricted component is restricted by **legal authority rather than price**
 

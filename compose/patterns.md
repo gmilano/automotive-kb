@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -2741,3 +2741,229 @@ the MoRTH gazette before build**. No open ATS platform exists to fork (declared 
 **Human gate:** the fitness determination. **Why a client pays:** the regime is mandatory, dated, and
 describes an application — geo-tagged video, a central booking app, three-register cross-validation and an
 evidence-retention duty — rather than a garage. It is the clearest greenfield on this plane in any region.
+
+---
+
+> ### ⚠️ Numbering-integrity defect found on 2026-12-01 (not introduced by this pass)
+>
+> This file contains **four duplicated recipe IDs**. `P40`, `P41`, `P42` and `P43` each appear
+> **twice**: once in the software-update / cockpit / FMI run (lines ~1798–1954) and again in the
+> periodic-inspection run added on 2026-11-30 (lines ~2592–2711). The numeric maximum in the file is
+> **P57**, so the 2026-11-30 pass restarted the sequence instead of continuing it.
+>
+> **This pass therefore numbered its recipes P58–P61**, continuing from the true maximum, and did
+> **not** renumber the colliding blocks. Renumbering them is not safe to do blind: existing
+> cross-references (e.g. "the P42 scoping inventory" in this file, and `P46` references in
+> `agents/top.md` and `intel/trends.md`) resolve to the **earlier** occupants of those IDs, and each
+> reference has to be read to see which recipe it means. Left as a deliberate, documented cleanup
+> for a pass that can do it reference-by-reference.
+>
+> **Rule for future passes:** take the next ID from
+> `grep -oE '^## P[0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1`.
+> A `tail -3` on the raw grep returns *file order*, not numeric order — which is exactly how the
+> collision happened, and it nearly happened again this pass.
+
+---
+
+## P58 🆕 — The `.DDD` evidence ledger (EMEA, and the signature check is the product)
+
+**Duty:** EU drivers' hours (Reg. 561/2006, as amended by 2020/1054) + the tachograph record
+(Reg. 165/2014), **plus** working time (Dir. 2002/15/EC) — which is a *separate* duty with separate
+arithmetic. Live trigger: LCVs over 2.5 t in international carriage/cabotage came into scope
+**1 July 2026**.
+
+**Wiring:**
+
+1. **Acquire** — [Cautus76/tachograph-card-downloader](https://github.com/Cautus76/tachograph-card-downloader)
+   (MIT, 1,065 B `b4122c0a67a7`) for Gen1/Gen2 driver-card pulls; vehicle-unit files arrive from the
+   operator's existing telematics (`traccar/traccar`, Apache-2.0, already in this KB).
+2. **Decode and verify** — [way-platform/tachograph-go](https://github.com/way-platform/tachograph-go)
+   (MIT, Go SDK) as the service base, with
+   [Syax89/DDDTachograph_Reader](https://github.com/Syax89/DDDTachograph_Reader) (MIT) or
+   [assettrackhq/dddparser](https://github.com/assettrackhq/dddparser) (MIT) for
+   **signature verification**.
+   🔴 **Make signature verification a HARD GATE, not a warning.** An unverified `.DDD` is not a
+   weaker record — it is **not a record**. A ledger that silently accepts unsigned files is worse
+   than no ledger, because it manufactures confidence in inadmissible evidence.
+3. **Judge** — [rucinpk/driver-hours](https://github.com/rucinpk/driver-hours) (**Apache-2.0**,
+   11,358 B `cfc7749b96f6`): the only repo found that computes **561/2006 and 2002/15/EC
+   separately**. Keep them separate in the output too; a combined "compliance score" is unappealable.
+4. **Expose to agents** — [CSOAI-ORG/meok-eu-mobility-package-mcp](https://github.com/CSOAI-ORG/meok-eu-mobility-package-mcp)
+   (MIT) for 561/2006 hours and the 4-week return-to-base obligation over MCP.
+5. **Differentially test** against [traconiq/tachoparser](https://github.com/traconiq/tachoparser)
+   — **AGPL-3.0, so run it as a separate oracle process and never link it into the deliverable.** It
+   is the only implementation with **Gen2 v2**; use it to find where your MIT path is wrong, and
+   budget for the Gen2 v2 gap you will find.
+
+**Output:** a per-driver, per-period **evidence pack** — the signed source file, its verification
+result, the two arithmetic verdicts, and the specific article cited — not a dashboard. Enforcement
+has moved to **DSRC remote screening**, so the artefact must survive being read without a human present.
+
+**Licence boundary:** MIT/Apache throughout the shipped path; AGPL strictly out-of-process.
+❌ **Do not touch [Yasuke2000/tachoviewer](https://github.com/Yasuke2000/tachoviewer)** despite its
+Belgian compliance checks and fine calculator: **BSL-1.1, non-commercial only, converts to MIT on
+2036-04-17.**
+
+---
+
+## P59 🆕 — The registered-device reconciler (North America, and it is deliberately *not* an ELD)
+
+**The gap this fills.** US ELD compliance attaches to a **vendor-self-certified, FMCSA-registered
+device**, which FMCSA can revoke. On **2026-11-12 alone, 133 devices were removed** from the
+Registered Devices List (121 revoked + 12 self-revoked), and from **2026-03-15** carriers still
+running an earlier revoked batch were "considered as operating without an ELD" — an out-of-service
+exposure created by someone else's paperwork. **No open artefact reconciles an installed fleet
+against that register** (`driver card tachograph fleet compliance mcp` → 0 repos).
+
+**Wiring:**
+
+1. **Inventory** — installed ELD **make, model and firmware** per power unit, joined from the
+   maintenance system and `traccar`-style telematics (Apache-2.0).
+2. **Watch the register** — poll the FMCSA **Registered** and **Revoked** device lists on a schedule;
+   store each snapshot **immutably with its retrieval date**, because the authoritative fact is
+   *"this model was listed as revoked on this date"*, and that is what an audit argues about.
+3. **Diff and age** — emit a worklist: unit → device → date it left the register → replacement
+   deadline → days remaining. Sort by deadline, not by severity.
+4. **Assemble the pack** — per unit, the evidence that a compliant device was fitted *before* the
+   deadline, plus the **data-transfer instruction sheet** (still required after the 2026-07-22 rule
+   rescinded the in-cab operator's manual).
+5. **Report as exceptions, not a dashboard** — the deliverable is "these 14 tractors must be
+   re-fitted by the 9th", not a compliance percentage.
+
+🔴 **State plainly in the SOW that this is not an ELD and does not become one.** An unregistered
+implementation cannot be compliant no matter how correct its arithmetic — that is the structural
+reason NA has no open supply here. This product sits *beside* the certified device and manages the
+risk the certification regime creates.
+
+⚠️ **Re-check before quoting:** the eDVIR final rule (reported February 2026, with a reported
+**2027-01-01** device/gateway sync deadline) is **vendor-blog-only** at the time of writing. If real
+it is a dated obligation and belongs in this recipe's scope.
+
+---
+
+## P60 🆕 — The VAHAN fitness-gate pre-check (APAC / India, and it joins two planes of this KB)
+
+**Duty:** CMVR **Rule 125H** — VLTD + emergency button. The enforcement instrument is **not a fine**:
+following the Supreme Court's May 2026 direction, **no public service vehicle gets a fitness
+certificate or permit unless its VLTD and emergency button are verified and reflected on VAHAN**.
+Baseline compliance was reported at **under 1%**, and on **2026-09-15** the Court ordered every state
+and UT to file a Rule 125H status report.
+
+**Why this is one engagement and not two:** the fitness certificate is the instrument this KB
+documented in **pass 18 (periodic inspection / roadworthiness)**. In India the telematics duty and
+the roadworthiness duty **settle in the same queue, in VAHAN**. Build the integration once.
+
+**Wiring:**
+
+1. **Fleet register** — vehicle → registration date (the **2018-12-21** retrofit cut-off matters) →
+   permit type → **fitness-certificate expiry**.
+2. **Device provisioning state** — per vehicle: VLTD fitted, AIS-140 conformity reference, emergency
+   button tested, **and whether that state is reflected in VAHAN** — which is the only state that
+   counts. Expect the local device layer to be a **vendor SDK**: the only implementation found,
+   [QuecPython/AIS-140](https://github.com/QuecPython/AIS-140), is **Quectel proprietary** (610 B
+   `d4b4d4869c66`) despite a `NOASSERTION` label, so **budget a commercial device-SDK dependency
+   from day one** instead of assuming an open protocol stack.
+3. **Join to the inspection calendar** from pass 18 and rank by **certificate-expiry date**, because
+   that is when non-compliance actually bites.
+4. **Output** — a dated remediation queue per depot, plus the per-vehicle evidence bundle a state
+   transport office will ask for, and a roll-up matching the state compliance report format.
+
+⚠️ **Scope caveat to settle with the client before pricing:** whether **goods carriages** are
+uniformly in scope is **unresolved** — sources conflict between "all commercial vehicles" and
+"phased and state-driven", and Kerala (all commercial vehicles) differs from Odisha (PSVs, national
+permit, hazardous goods). **Scope per state, not per country.**
+
+❌ **Do not sell a format implementation in Japan.** The 改善基準告示 limits bind hard (**annual
+3,300 h**, monthly 284 h, daily 13 h, 9 h hard rest floor) but **no mandated digital-tacho schema was
+located**. The Japanese engagement is **duty-time optimisation against those caps**, not record
+decoding.
+
+---
+
+## P61 🆕 — The cronotacógrafo conformity & retention warden (LATAM / Brazil)
+
+**Duty:** Resolução CONTRAN **938/2022** (device technical specs; revoked Res. 92/1999) + Resolução
+CONTRAN **993/2023 Annex I** technical notes (the mandatory-fitment list, replacing Res. 912/2022) +
+**INMETRO/RBMLQ metrological verification** of the device as a regulated measuring instrument.
+
+**The two independent failure modes nobody has joined up:**
+
+1. **A lapsed INMETRO verification while the device still works.** The unit records perfectly and is
+   nonetheless not a legal instrument. This is a **date problem**, not a telemetry problem, and it is
+   invisible to every fleet platform in `verticals/solutions.md`.
+2. **The post-crash evidence duty.** Under Res. 938 the **last 24 hours of vehicle operation data
+   must remain available to the authorities for one year** after a crash — a window an ordinary
+   90-day retention policy silently destroys. Seizure of the device additionally requires **written
+   justification** from the authority, which is itself a document to capture.
+
+**Wiring:**
+
+1. **Fitment determination** — evaluate the Res. 993/2023 Annex I tests **separately and show the
+   working**: **CMT ≥ 19 t**, **PBT > 4,536 kg**, **capable of > 60 km/h**. ⚠️ Confirm each threshold
+   against Annex I; they are secondary-sourced here.
+2. **Conformity table with validity intervals** — device → INMETRO verification date → expiry →
+   RBMLQ body. Use [lfeabreu/cronotacografoAPI](https://github.com/lfeabreu/cronotacografoAPI)
+   (**GPL-3.0** 35,149 B `3972dc9744f6`) as the register-lookup reference — **copyleft, so run it
+   out-of-process** — or implement the lookup fresh.
+   ⚠️ [mcp-dir/inmetro_cronotacografo-mcp](https://github.com/mcp-dir/inmetro_cronotacografo-mcp) is
+   **MIT but platform-hosted, pay-per-query with prepaid credits**: the licence is free, **the data
+   access is not**. Price it as a vendor dependency, not as open source.
+3. **Retention index with no holes** — per vehicle, prove the 24-hour pre-crash window exists and is
+   **intact for a full year**; alert on gaps **before** they are needed, since after a crash it is
+   too late to re-create them.
+4. **Crash-triggered sealing** — on an incident, freeze the window, stamp it, and attach the
+   authority's written justification if the device is seized.
+5. **Output: an exceptions report**, not a dashboard — expiring verifications, retention gaps, and
+   vehicles whose fitment determination changed.
+
+**Analogue-era note:** [jbr121/CRONOTACOGRAFOS](https://github.com/jbr121/CRONOTACOGRAFOS)
+(**no grant**, pushed 2026-11-29) is the only artefact in this plane that reads **analogue discs**.
+Brazilian fleets still hold analogue history; if a client does, that code is the only prior art — and
+it needs a licence conversation with its author before any use.
+
+---
+
+## 🧭 Cross-cutting lesson — **the published format is the moat, and only a format invites open source**
+
+Four regions, one duty, four regulatory designs — and the open-source supply tracks the **artefact
+the regulator publishes**, not the strictness of the rule:
+
+| What the regulator publishes | Region | Permissive open supply |
+|---|---|---|
+| **A file format** (`.DDD` / Annex IC, signed) | EMEA | **8 permissive repos**, 5 pushed within 90 days, 1 MCP server |
+| **A device register** (self-certified, revocable) | North America | **None shippable** — 1 abandoned attempt (2018), a bootcamp curriculum |
+| **Numeric limits only** | Japan | **Zero** |
+| **A device spec + a certificate gate** | India | **One proprietary vendor SDK** |
+| **A metrological approval regime** | Brazil | **3 local repos, 2 unusable as delivered** |
+
+**The mechanism.** A format is a *specification anyone may implement*, so volunteers implement it and
+the permissive tier appears. A **register** or a **certificate gate** makes conformity attach to an
+**accredited artefact** rather than to correct behaviour — so a correct open implementation is still
+non-compliant, and the only viable builders are accredited vendors. **Strictness is irrelevant**:
+Japan has the hardest numeric limits located anywhere in this KB and produces nothing, because there
+is no schema to write code against.
+
+**How this refines the earlier patterns.** healthcare c16 established *"whoever publishes the norm
+licenses it well"*; travel c18 narrowed it to *"only when the normaliser actually publishes"*;
+education c19 found the obliged party publishing nothing at all. **This lesson names what must be
+published for open supply to exist: not the rule, the file format.** A regulator can publish the
+entire rulebook and still produce an empty ecosystem.
+
+**How to use it when qualifying an engagement.** Ask one question first — *what artefact does the
+regulator publish?*
+
+- **A format** → the open tier exists. Your value is **evidence, verification and the appeal-proof
+  pack**, because parsing is already commodity. Check licences hard: in this plane the mature parser
+  is **AGPL** and the permissive ones are weeks old.
+- **A register** → the open tier cannot exist. Your value is **reconciliation against the register**
+  and managing the risk that someone else's certification creates. Say in writing that you are not
+  building the certified device.
+- **Limits only** → there is nothing to implement. Your value is **optimisation against the limits**.
+- **A certificate gate** → the duty settles in the **certificate queue**, so join it to whatever
+  else settles there (in India, the roadworthiness plane of pass 18) and expect a commercial device
+  SDK in the stack.
+
+**And the boundary that pattern 19 drew still holds here.** The agent **computes, assembles and
+recommends**; a transport manager, a carrier safety official or a state transport office **issues**.
+What survives a challenge is the **evidence pack** — which in this plane is also the cheapest thing
+to build and the thing nobody has licensed.

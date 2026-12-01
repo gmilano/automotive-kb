@@ -1,13 +1,41 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🔎 New on 2026-12-01 (**ninth pass**) — eleven trends from the **driver-hours / tachograph** plane
+
+Sourcing split for this pass: **licence and repo data is first-hand** (28/28 URLs verified by
+`git ls-remote`, **24 repos' licence state established by byte-read** (19 licence files read with `sha256`; 5 absences proved over 2 branches × 9 filename variants) from `raw.githubusercontent.com`);
+**all regulatory data is secondary-source grade** because every regulator domain was unreachable —
+see the sourcing warning at the top of `intel/market.md`.
+
+| # | Trend | Evidence | Confidence |
+|---|---|---|---|
+| T-U1 | **Where a regulator publishes a file format, permissive open source appears; where it publishes a device register, none does.** The strongest cross-regional regularity this KB has found | EMEA (`.DDD` format) → 8 permissive repos, 5 pushed in 90 days, 1 MCP. NA (FMCSA device register) → 1 dead attempt + bootcamp CRUD. JP (limits only) → 0. IN (device spec + certificate gate) → 1 proprietary vendor SDK | 🟢 High — 4/4 regions fit |
+| T-U2 | **Maturity now runs *opposite* to permissiveness in this plane**, inverting healthcare c16 / travel c18 / education c19 | Most complete implementation `traconiq/tachoparser` (62★, Gen1/Gen2/**Gen2 v2**) is **AGPL-3.0**; the MIT tier is 1–18★ and weeks old | 🟢 High — byte-read |
+| T-U3 | **A root-file licence check is now wrong in *both* directions**, so it cannot be used even conservatively | `jugglingcats/tachograph-reader` (94★): no LICENSE file, full **MIT grant in README** → usable. `Yasuke2000/tachoviewer`: LICENSE file present, actually **BSL-1.1 non-commercial until 2036-04-17** → unusable | 🟢 High — byte-read both |
+| T-U4 | **`NOASSERTION` resolved 3× this window and was never open source** — and in the education KB the same label resolved to MIT and LGPL. The token carries no information in either direction | BSL-1.1 (3,448 B), "All rights reserved" (830 B), Quectel proprietary (610 B) | 🟢 High — byte-read |
+| T-U5 | **Composite licence files are getting extreme**: the operative grant is the one attached to the copyright holder at the top, not the longest or last body | `openremote/fleet-management` `LICENSE.txt` = **155,036 B / 2,384 lines / 7 licence texts**; its own grant (AGPL-3.0) is in the **first 14 lines** | 🟢 High — byte-read |
+| T-U6 | **The vehicle-recorder and "fleet" vocabulary has been appropriated by AI-agent observability tooling.** Unlike substring collisions, word boundaries cannot filter this | `tachograph agent` → 2 repos, **both AI-agent dashboards**; `fleet compliance agent LLM` → "flight data recorder for AI agents"; top hit for `fleet management open source` → "AI tools across a desktop fleet" (189★) | 🟢 High — 4 instances, one window |
+| T-U7 | **Enforcement is shifting from sampling to screening.** Gen2 V2 **DSRC** lets officers read compliance data without stopping the vehicle; India moves enforcement into a **certificate gate** rather than a roadside fine | DSRC readers reported in use on German motorways; India SC May 2026 ties fitness certificate + permit to VAHAN-verified VLTD | 🟡 Medium — secondary sources |
+| T-U8 | **A regulator-controlled device register is an uninsured single point of compliance failure** for carriers | **133 devices removed 2026-11-12** (121 revoked + 12 self-revoked); from **2026-03-15** affected carriers "considered as operating without an ELD"; mirror dated 2026-10-09 lists **387** cumulative revocations | 🟡 Medium — counts from secondary mirrors, not comparable to each other |
+| T-U9 | **"Drivers' hours" and "working time" are two duties with different arithmetic, and almost nobody separates them** | Exactly 1 repo of ~155 implements both **561/2006 and 2002/15/EC** separately (`rucinpk/driver-hours`, Apache-2.0) | 🟢 High — first-hand |
+| T-U10 | **Japan is the counter-example that proves T-U1 is about formats, not about strictness.** The hardest numeric limits located anywhere produce zero open supply, because there is no schema to implement | 改善基準告示 (Apr 2024): **annual 3,300 h**, monthly 284 h, daily 13 h, 9 h hard rest floor — and **no mandated digital-tacho format located** | 🟡 Medium — limits from industry sources; the *absence* of a format is an unproven negative |
+| T-U11 | **The agentic layer in this plane is one repo**, while the parsing layer has ~155. Open source fills in where the work is mechanical and stops where judgement starts | `meok-eu-mobility-package-mcp` (MIT, 0★) is the entire agentic surface; `tachograph remote download` → **0**; `driver card tachograph fleet compliance mcp` → **0** | 🟢 High — first-hand |
+
+**Instrument defect worth not paying for twice (added to the two already logged in `repos/trending.md`):**
+`sort=stars` on the GitHub search API **buries live work**. `assettrackhq/dddparser` (1★, pushed
+**2026-11-30**, Gen1/Gen2 with verification) ranks below a repo last touched in 2019 with 21★. Probe
+**`sort=updated` as well as `sort=stars`**, or the newest tier of a plane is invisible — which in a
+weekly-cadence KB is the tier that matters most.
+
 
 ## 🔎 New on 2026-11-30 (**eighth pass**) — thirteen trends from the **periodic-inspection / roadworthiness** plane (PTI, MOT, ITV, verificación, ATS, shaken). **The headline reverses a conclusion this KB has published five times: the station-side platform tier is not empty — a national regulator publishes it under MIT — and on this plane the licence gradient runs in opposite directions on the two halves.**
 

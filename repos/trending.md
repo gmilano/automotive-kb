@@ -1,12 +1,67 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-01 (ninth pass) — the driver-hours substrate: **eight permissive repos, five pushed inside 90 days**, and a 155 KB licence file with seven grants in it
+
+**Plane:** driver hours / tachograph record (`.DDD`, ELD, cronotacógrafo, VLTD, 改善基準告示).
+**28/28 URLs live** (`git ls-remote`, 0 dead, cross-checked against the diff); every licence in the
+tables below **byte-read** from `raw.githubusercontent.com` (HTTP 200 — `github.com` itself is 403
+through this session's proxy); metadata from `gh api -X GET search/repositories`. **Zero primary regulatory text
+this pass**: every regulator domain was unreachable (see `intel/market.md`).
+
+**Newly tracked repos:**
+
+| Repo | Licence (byte-read) | ★ | Pushed | Layer |
+|---|---|---|---|---|
+| [assettrackhq/dddparser](https://github.com/assettrackhq/dddparser) | **MIT** 1,079 B `1c8834c1319e` | 1 | **2026-11-30** | U1 — `.DDD` decode + verify |
+| [jbr121/CRONOTACOGRAFOS](https://github.com/jbr121/CRONOTACOGRAFOS) | **no grant** | 1 | **2026-11-29** | LATAM — analogue disc reader (Univali, BR) |
+| [OCA/fleet](https://github.com/OCA/fleet) | **AGPL-3.0** 34,523 B `0d96a4ff68ad` | 62 | **2026-11-28** | U3 — Odoo fleet vertical |
+| [nadirnet/nadir-core](https://github.com/nadirnet/nadir-core) | **Apache-2.0** 11,358 B `cfc7749b96f6` | 15 | 2026-11-18 | U3 — open-core ADAS drift + dashcam mount-health agent |
+| [Syax89/DDDTachograph_Reader](https://github.com/Syax89/DDDTachograph_Reader) | **MIT** 1,063 B `dd8709ad37f8` | 18 | 2026-11-13 | U1 — decode + signature verification |
+| [flespi-software/TachoBox](https://github.com/flespi-software/TachoBox) | **MIT** 1,063 B `6ec1796d8b0e` | 3 | 2026-11-10 | U2 — 561/2006 engine |
+| [traconiq/tachoparser](https://github.com/traconiq/tachoparser) | **AGPL-3.0** 34,260 B `00352ab19865` | 62 | 2026-11-02 | U1 — Gen1/Gen2/**Gen2 v2**, the completeness reference |
+| [mbolaric/esm-parser](https://github.com/mbolaric/esm-parser) | **GPL-3.0** 35,149 B `3972dc9744f6` | 0 | 2026-10-23 | U1 — copyleft parser |
+| [Yasuke2000/tachoviewer](https://github.com/Yasuke2000/tachoviewer) | **BSL-1.1** 3,448 B `934eba2b7d87` — **not open source** | 3 | 2026-04-17 | ❌ non-commercial until 2036-04-17 |
+| [way-platform/tachograph-go](https://github.com/way-platform/tachograph-go) | **MIT** 1,081 B `f3fe3e99f1c9` | 17 | 2026-10-14 | U1 — Go SDK |
+| [CSOAI-ORG/meok-eu-mobility-package-mcp](https://github.com/CSOAI-ORG/meok-eu-mobility-package-mcp) | **MIT** 1,090 B `877954ab0553` | 0 | 2026-10-08 | U2 — the plane's only MCP |
+| [rucinpk/driver-hours](https://github.com/rucinpk/driver-hours) | **Apache-2.0** 11,358 B `cfc7749b96f6` | 0 | 2026-09-17 | U2 — 561/2006 **+ 2002/15/EC** |
+| [Cautus76/tachograph-card-downloader](https://github.com/Cautus76/tachograph-card-downloader) | **MIT** 1,065 B `b4122c0a67a7` | 0 | 2026-09-02 | U2 — card acquisition |
+| [kampkelly/ELDTripTracker](https://github.com/kampkelly/ELDTripTracker) | **MIT** 1,074 B `17ff50fccb37` | 2 | 2026-02-22 | NA — ELD trip planner (see the NA note) |
+| [reubenshaffer2/openeld](https://github.com/reubenshaffer2/openeld) | **no grant** | 9 | 2018-11-07 | NA — the only serious open ELD attempt, dead 8 years |
+
+**Byte-level controls from this window:**
+
+- **Apache-2.0 canonical hash now spans two KBs and five repos:** `rucinpk/driver-hours`,
+  `traccar/traccar` and `nadirnet/nadir-core` are all **11,358 B `cfc7749b96f6`** — the same hash the
+  education KB recorded for `traccar` and `timefold`.
+- **GPL-3.0 byte-identical across continents:** `mbolaric/esm-parser` and `lfeabreu/cronotacografoAPI`
+  are both **35,149 B `3972dc9744f6`**.
+- **AGPL-3.0 pair that is *not* identical:** `tachoparser` 34,260 B vs `OCA/fleet` 34,523 B — same
+  label, 263 bytes apart.
+- **MIT same-size / different-hash:** `Syax89` and `flespi-software`, both **1,063 B**, hashes
+  `dd8709ad37f8` and `6ec1796d8b0e`.
+
+**New licence-failure form — the seven-in-one.** `openremote/fleet-management`'s `LICENSE.txt` is
+**155,036 B / 2,384 lines** holding **seven** licence texts (AGPL-3.0, Apache-2.0, LGPL ×3, EDL-1.0,
+GPL ×2, EPL-1.0). The operative grant is **AGPL-3.0, declared in the first 14 lines**, above every
+licence title line; the rest is bundled dependency notices. Rule learned: in a composite file, the
+grant is the one attached to the copyright holder at the top — not the longest, last, or first-titled.
+
+**Two instrument defects worth not paying twice for:** (1) the first census of this plane put `ELD` at
+228 and `MES` at 401, which are `fi**eld**`/`w**eld**ed` and `ti**mes**` — with `\b` they are 1 and 2,
+and the single `ELD` hit is this KB's own warning about that trap. (2) `sort=stars` buries live work:
+`dddparser` (1★, pushed yesterday, Gen2-capable) ranks below a 2019 repo with 21★. **Probe
+`sort=updated` as well as `sort=stars`, or the newest tier is invisible.**
+
+---
+
 
 ## 2026-11-30 (eighth pass) — the inspection substrate: a **national regulator's MIT microservice estate**, one unlicensed certificate printer, and a citizen-side tier that is two-thirds GPL
 

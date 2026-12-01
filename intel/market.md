@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,45 @@ updated: 2026-11-30
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🔎 What changed on 2026-12-01 — ninth pass (**driver hours / tachograph record** plane)
+
+**Plane:** how long a human may legally drive, and the file that proves it. Virgin by whole-word
+census before searching (`tachograph` 0, `hours of service` 0, `DDD` 0, `AETR` 0, `165/2014` 0,
+`HOS` 0, `cabotage` 0, `driver fatigue` 0); `recall` 60 and `odometer` 23 were declared
+already-covered rather than resold.
+
+> ### 🔴 SOURCING WARNING — READ BEFORE QUOTING ANY DATE OR NUMBER IN THIS SECTION
+>
+> **No primary regulatory text was read this pass.** Every regulator domain was unreachable from this
+> session: `www.rsa.ie` returned `ENOTFOUND`, and `eld.fmcsa.dot.gov`, `www.fmcsa.dot.gov`,
+> `transport.ec.europa.eu`, `eur-lex.europa.eu` and `www.gov.uk` all returned HTTP `000` through the
+> proxy. This is the **fifth consecutive pass** with this defect (cf. `climate.ec.europa.eu` in c18,
+> `fda.gov` in c16, `eur-lex` in c19).
+>
+> Consequence: **every legal date, threshold and penalty below is secondary-source grade** — trade
+> press, compliance vendors and competent-authority pages read through search snippets rather than
+> fetched. Where sources disagree the disagreement is printed instead of resolved. **Do not put any
+> of these numbers in front of a client without pulling the instrument itself.**
+>
+> By contrast `github.com` and `raw.githubusercontent.com` **do** resolve, so **all licence,
+> star, fork and `pushed_at` data in this pass is first-hand** (28/28 URLs verified by
+> `git ls-remote`, **24 repos' licence state established by byte-read** (19 licence files read with `sha256`; 5 absences proved over 2 branches × 9 filename variants)).
+
+**The structural finding, and it is the most portable thing in this pass:** across four regions the
+only one where permissive open-source supply exists is the one where **the regulator published a file
+format**. See the **published-format lesson** at the end of `compose/patterns.md`.
+
+| Region | What the regulator publishes | Open-source supply that resulted |
+|---|---|---|
+| **EMEA** | a **file format** (`.DDD`, Annex IC) + numeric limits | 8 permissive repos, 5 pushed in 90 days, 1 MCP |
+| **North America** | a **device register** (FMCSA-registered/revoked ELDs) | effectively none — bootcamp CRUD, 1 dead attempt |
+| **APAC** | numeric **limits** (JP) / a **device spec + certificate gate** (IN) | nothing (JP); one vendor SDK (IN) |
+| **LATAM** | a **metrological approval regime** (INMETRO) | 3 Brazil-origin repos, 2 of 3 unusable |
+
+Publishing the *rule* is not enough. Publishing a *register* or a *certificate gate* actively locks
+open source out, because conformity attaches to an **accredited device**, not to correct arithmetic.
+
 
 ## 🔎 What changed on 2026-11-30 — eighth pass (**periodic inspection / roadworthiness** plane)
 
@@ -453,6 +492,69 @@ adoption figures instead — they are more consistent and more useful in a sales
 ## Opportunities by region
 
 ### North America
+
+#### 984-M-NA 🆕 2026-12-01 (ninth pass) — driver hours: **the duty is the biggest in the world and the open supply is nil, because the US regulates a device register instead of a file format**
+
+**The structural point first, because it explains everything else.** US ELD compliance does not
+attach to producing correct hours-of-service arithmetic. It attaches to using a device that the
+vendor has **self-certified and registered with FMCSA**, which FMCSA can then **revoke**. An open
+implementation can be perfectly correct and still be non-compliant by construction, because nobody
+registered it. That single design choice is why EMEA has eight permissive repos in this plane and
+North America has none worth shipping.
+
+**The open NA supply, stated honestly:**
+
+| Repo | Licence (byte-read) | ★ | Pushed | Assessment |
+|---|---|---|---|---|
+| [reubenshaffer2/openeld](https://github.com/reubenshaffer2/openeld) | **no grant** (2 branches × 9 names) | 9 | 2018-11-07 | "A fully open ELD for drivers of CMVs" — the only serious attempt, **abandoned eight years** |
+| [kampkelly/ELDTripTracker](https://github.com/kampkelly/ELDTripTracker) | **MIT** 1,074 B `17ff50fccb37` | 2 | 2026-02-22 | Django/React trip planner + log sheets. Usable licence, **not an ELD** |
+
+Beyond those, the `electronic logging device ELD` probe returns **37 repos** and the recognisable
+pattern is a **bootcamp assignment**: at least six near-identical "Django + React trip planner that
+computes routes and generates ELD log sheets" repos, 0–2★, almost all with **no licence**. That is
+not a supply tier; it is a curriculum.
+
+**The live regulatory facts (secondary-source grade — see the warning at the top of this file):**
+
+- **2026-11-12: 133 devices removed** from the FMCSA Registered Devices List — reported as **121
+  FMCSA-revoked + 12 self-revoked by their providers**.
+- A list mirror dated **2026-10-09** gives **387 total revoked entries**. ⚠️ **Not comparable** to the
+  121 figure — it is a cumulative list including self-revocations from earlier dates.
+- Earlier 2026 batches: **5 devices on 2026-08-06**, **12 on 2026-05-20**, further batches in March
+  and April.
+- Enforcement teeth: for the March batch FMCSA stated that **from 2026-03-15**, carriers still using
+  those devices **"will be considered as operating without an ELD."**
+- Grace periods for **PSS ELD, Black Bear ELD and RT ELD Plus** ended **2026-02-07**, after which
+  drivers using them were reported subject to **immediate out-of-service orders**.
+- **Final rule, effective 2026-07-22:** the requirement to keep an **ELD operator's manual in the
+  cab is rescinded**; the **data-transfer instruction sheet is still required**. (This one has a
+  Federal Register docket number in the search result — `2026-12448` — and is the best-sourced NA
+  item in this block.)
+- **Core HOS under 49 CFR Part 395 is reported unchanged for 2026**, and the ELD mandate itself stable.
+- An HOS/ELD **exemption for fertilizer transport** was granted 2026-05-26 (CVSA regulatory update).
+
+**🔴 NOT CITABLE — vendor-blog claims with no primary source located.** Several compliance vendors
+describe 2026 changes that could not be confirmed and that **conflict with the "unchanged" reading**:
+short-haul exception widening **150 → 175 air miles**; adverse-driving extension **2 → 3 hours**;
+"2026 guidance clarifying" the 8/2 and 7/3 sleeper splits; a **new 6/4 split**; and an **eDVIR final
+rule** finalised February 2026 with a **2027-01-01** deadline for devices to sync with an FMCSA data
+gateway. Treat all of these as unverified. The eDVIR item is the most plausible and the most worth
+re-checking next pass, because if real it is a dated obligation.
+
+**🟢 The opportunity, and it is the best-defined gap in this plane.** The revoked list is an
+**externally-controlled, frequently-changing list that silently destroys a carrier's compliance**:
+133 devices in a single day, with a hard replacement deadline and out-of-service consequences. A
+carrier operating a mixed fleet of leased tractors has no reliable way to know that one of its
+installed device models moved onto that list last Thursday. **No open artefact reconciles an
+installed device fleet against the regulator's register** — `tachograph remote download` and
+`driver card tachograph fleet compliance mcp` both return **0 repos**. This is the direct analogue of
+education c19's telemetry→record bridge gap, and it is *more* tractable: the input is a published
+list, the comparison is a join, and the output is a dated replacement worklist. See **P59**.
+
+**What the NA engagement is, therefore:** not building an ELD (structurally closed), but
+**register reconciliation, replacement planning and audit-pack assembly** around devices somebody
+else certified.
+
 
 #### 🆕 2026-11-28 (second pass) — software update: **the obligation is already being discharged; the machine-readable evidence of it is missing**
 
@@ -1103,6 +1205,67 @@ API. Where the sticker disappears, the **buyer's and the insurer's** need for ev
 which is the commercial form that demand takes.
 
 ### EMEA
+
+#### 984-M-EMEA 🆕 2026-12-01 (ninth pass) — driver hours: **the only region in this KB where a duty, a published file format and permissive open supply all line up** — and a live deadline that just passed
+
+**Why EMEA is the strong region here:** the EU regulates the **record**, not just the behaviour. The
+tachograph regulation defines a file format (`.DDD`, Annex IC data dictionary) with
+**cryptographically signed** records. A format can be implemented by anyone, so it was: eight
+permissive repos, five pushed within 90 days, and the plane's only MCP server. Contrast North
+America, where conformity attaches to a *registered device* and open supply is consequently nil.
+
+**The live obligation (secondary-source grade — see the warning at the top of this file):**
+
+- **1 July 2026 — the deadline that just passed.** Light commercial vehicles **over 2.5 t** used for
+  **international carriage of goods or cabotage** in the EU came into tachograph scope. Sources
+  attribute this to **Regulation (EU) 2020/1054** amending **Regulation (EC) No 561/2006**; the
+  tachograph equipment regulation itself is **Regulation (EU) No 165/2014**.
+- ⚠️ **The upper bound of that scope is genuinely disputed.** Ireland's RSA wording carries **no upper
+  limit** (">2.5 tonnes"); one compliance vendor says **2.5–3.5 t**; another gives "MAM exceeding
+  2,500 kg". Vehicles above 3.5 t were already in scope under the earlier heavy-vehicle step, so the
+  practical question is only whether the July step adds anything above 3.5 t. **Unresolved — do not
+  assert either reading.**
+- ⚠️ **The 2025 heavy-vehicle retrofit date is reported four different ways**: **18 August**,
+  **19 August**, **21 August** and **31 August 2025**, depending on source. **Do not quote a single
+  date.** The 21 August figure is the one consistent with the smart-tachograph v2 (G2V2)
+  new-vehicle date of 21 August 2023, which is the likelier anchor, but that is inference, not a read.
+- **Transitional units:** vehicles fitted with transitional v2 units **registered before
+  2025-12-24** are reported not to need a further upgrade, and RSA advises proceeding with retrofits
+  even though **fully OSNMA-activated** v2 units may not yet be available. ⚠️ Both via snippet only.
+- **Remote pre-screening is live:** G2V2 units carry **DSRC**, letting enforcement officers read
+  compliance data **without stopping the vehicle** — reported in use on German motorways. This
+  changes the enforcement model from sampling to screening.
+- **ROADPOL** ran coordinated Europe-wide truck check weeks in **May 2026**.
+
+**Penalties — wide spread, all secondary, useful only as orders of magnitude:**
+
+| Country | Reported exposure |
+|---|---|
+| Germany | **BAG up to €30,000** for serious tachograph violations, with authority to **immobilise** the vehicle; the Bußgeldkatalog separately fines **driver €150–€750** and **company up to €1,500** |
+| Czech Republic | up to **CZK 350,000 (~€13,932)** for operating without a required device — the steepest headline figure reported |
+| France | up to **€30,000** |
+| Italy | **€866–€3,464** |
+
+**🟢 The opportunity.** Two duties are routinely conflated and they have different arithmetic:
+**drivers' hours (561/2006)** and **working time (Directive 2002/15/EC)**. Exactly one repo in the
+plane separates them — [rucinpk/driver-hours](https://github.com/rucinpk/driver-hours)
+(**Apache-2.0**, 11,358 B `cfc7749b96f6`). Combine that with signature-verifying `.DDD` ingest
+([Syax89/DDDTachograph_Reader](https://github.com/Syax89/DDDTachograph_Reader) MIT,
+[assettrackhq/dddparser](https://github.com/assettrackhq/dddparser) MIT, pushed 2026-11-30) and the
+deliverable is an **evidence ledger that survives a roadside challenge**, not a dashboard. See **P58**.
+
+**🔴 The licence trap specific to this region.** The one implementation with **Gen2 v2** support —
+which is what the July 2026 step actually requires — is
+[traconiq/tachoparser](https://github.com/traconiq/tachoparser), and it is **AGPL-3.0** (34,260 B
+`00352ab19865`). The MIT tier is younger and thinner on Gen2 v2. **Permissive exits exist**
+(`way-platform/tachograph-go` MIT, `Syax89` MIT, `dddparser` MIT) but may need Gen2 v2 work paid for;
+`tachoparser` is the right thing to **differentially test against** and the wrong thing to vendor
+into a proprietary deliverable. And note the **BSL trap**:
+[Yasuke2000/tachoviewer](https://github.com/Yasuke2000/tachoviewer) ships Belgian compliance checking
+and a fine calculator, is labelled `NOASSERTION`, and is **Business Source License 1.1 —
+non-commercial only until 2036-04-17**. It is the single most tempting and most dangerous repo in
+the region.
+
 
 #### 🆕 2026-11-28 (second pass) — software update: **the CRA splits the OEM from its own suppliers, and that boundary is the billable artefact**
 
@@ -1828,6 +1991,82 @@ identifiable.
 
 ### APAC
 
+#### 984-M-APAC 🆕 2026-12-01 (ninth pass) — driver hours: **Japan has the hardest numeric limits in the world and no mandated file format; India gates the fitness certificate on telematics and reports under 1% compliance**
+
+APAC splits cleanly into two unrelated instruments, and neither produces open-source supply —
+for two *different* reasons.
+
+**🇯🇵 Japan — the strictest arithmetic, no format to implement.** The 改善基準告示 (Ministry of
+Health, Labour and Welfare "improvement standards notification") for truck drivers, as revised
+**April 2024** (令和6年), is the binding instrument. Reported limits:
+
+| Constraint | Reported value |
+|---|---|
+| Daily 拘束時間 (duty time) | **13 h** in principle |
+| Daily duty extension cap | ⚠️ **sources conflict: 15 h** (one) vs **16 h, limited to 2× per week** (another) — unresolved |
+| Annual duty time | **3,300 h**, raisable to **3,400 h** by labour-management agreement |
+| Monthly duty time | **284 h**, raisable to **310 h** with conditions |
+| Rest period | **11 h continuous** as a best-efforts duty, **9 h continuous** hard floor |
+| Continuous driving | **4 h**, broken by rests of **≥10 min each totalling ≥30 min** |
+
+**The asymmetry is the finding:** Japan has the tightest numeric limits located anywhere in this
+plane — an *annual* duty-hours cap is something neither the EU nor the US imposes — and **no
+mandated digital-tachograph data format was located**. デジタコ (digital tacho) hardware is
+widespread commercially, but it is a market convention, not a published schema. **Result: zero open
+repos.** There is nothing to implement *against*.
+
+**🇨🇳 China — a format exists and is stable, with no 2026 movement.** **GB/T 19056-2021**
+(汽车行驶记录仪, vehicle travelling data recorder) took effect **2022-07-01**, replacing GB/T
+19056-2012, which was abolished the same day. The 2021 revision **removed the RS232 serial protocol
+annex and added a storage-format annex**, and added definitions for a data storage device and a
+protected storage device. **No 2026 revision was found** — searched and came back empty, which is
+information, not silence. ⚠️ **Competent-body discrepancy unresolved:** the SAMR national standards
+platform lists **公安部 (Ministry of Public Security)**; another source lists **SAC/TC 576**.
+
+**🇮🇳 India — the enforcement design is the most aggressive in this plane, and it joins straight into
+last pass's inspection plane.** CMVR **Rule 125H** requires a **VLTD (vehicle location tracking
+device) plus emergency button** on new public service vehicles registered from **2019-01-01**, with
+states notifying dates for older vehicles. The 2026 developments:
+
+- **Supreme Court, May 2026:** noted that **fewer than 1% of public service vehicles comply** with
+  Rule 125H, and directed that **no PSV be granted a fitness certificate or permit unless its VLTD
+  and emergency button are verified and reflected on VAHAN**.
+- Retrofitting directed for vehicles registered **up to 2018-12-21**.
+- **2026-09-15:** the Court ordered **every state and union territory** to file a Rule 125H
+  compliance status report.
+- State examples: **Kerala** mandates AIS-140 devices for **all commercial vehicles** in the state;
+  **Odisha**'s portal covers PSVs, national-permit vehicles and hazardous-goods carriers.
+
+**🔗 Cross-plane join, and it is the useful part.** India does not fine non-compliance primarily —
+it **withholds the fitness certificate and the permit**. That is precisely the instrument this KB
+documented in **pass 18 (periodic inspection / roadworthiness)**. In India the telematics duty and
+the roadworthiness duty are **the same queue**, settled in **VAHAN**. An engagement that treats them
+as two projects will build the integration twice.
+
+**🔴 NOT CITABLE / gaps declared:**
+- Whether **goods carriages** are uniformly in scope is **unresolved** — vendor blogs conflict
+  directly ("all commercial vehicles, no extensions left" vs "phased and state-driven").
+- **No APAC driver-hours regime was located for India** at all; the AIS-140 searches returned
+  position-tracking duties, not duty-time limits.
+- **Korea, Australia and ASEAN:** no instrument located this pass. Not searched to exhaustion;
+  recorded as an open gap rather than as coverage.
+- The Japan 15 h vs 16 h conflict above, and the China competent-body discrepancy.
+
+**Supply:** the only AIS-140 implementation found is
+[QuecPython/AIS-140](https://github.com/QuecPython/AIS-140) — labelled `NOASSERTION`, byte-read as
+**Quectel Wireless Solution proprietary, "All Rights Reserved"** (610 B `d4b4d4869c66`). The
+`AIS-140` search itself is **mostly collision garbage**: an IPTV channel playlist (37★) and a run of
+`LevelUp-Applied-AI` classroom repos matching on the substring `14005`. **Real APAC supply in this
+plane: one vendor SDK, no open grant.**
+
+**🟢 The opportunity:** India is **greenfield, mandated, and gated on a certificate** with a
+sub-1%-compliance baseline and a Supreme Court actively collecting state-by-state reports. The
+sellable artefact is **VAHAN-reconciled provisioning evidence** tied to the fitness-renewal
+calendar. See **P60**. Japan is the opposite: do **not** sell a format implementation there, sell
+**duty-time optimisation against the 3,300/284-hour caps**, because the caps bind and the schema does
+not exist.
+
+
 #### 🆕 2026-11-28 (second pass) — software update: **APAC has the live duty, the enforcement machinery AND the volume. It is the best-configured region in this plane.**
 
 `ATTRIBUTED-UNVERIFIED` — no MIIT/SAMR primary text was reachable; Chinese-language primary sources are
@@ -2514,6 +2753,62 @@ MOT semantics**; the regime mapping is the billable work and the architecture is
 the place to learn what OBD-in-inspection does to pass rates before an EMEA client meets the same question.
 
 ### LATAM
+
+#### 984-M-LATAM 🆕 2026-12-01 (ninth pass) — driver hours: **Brazil has the device, the metrological regime and a one-year evidence-retention duty — and local open-source supply that is real but 2-of-3 unusable**
+
+**🇧🇷 Brazil — the instrument stack (secondary-source grade; see the warning at the top of this file):**
+
+- **Resolução CONTRAN nº 938/2022** sets the **minimum technical specifications** for the
+  cronotacógrafo and **revoked Resolução 92/1999**. It is reported to deal *exclusively* with the
+  equipment's technical characteristics — i.e. it is the device rule, not the fitment rule.
+- **Resolução CONTRAN nº 993/2023, Annex I technical notes** now carries the **mandatory-fitment
+  list**, reported to **completely replace** the older list in Resolução 912/2022. Thresholds cited:
+  **CMT ≥ 19 t**, **PBT > 4,536 kg**, and vehicles **capable of exceeding 60 km/h**. ⚠️ All three
+  thresholds are from one secondary summary — verify in Annex I before using.
+- **INMETRO** runs **metrological control** of cronotacógrafos through the **RBMLQ** network: the
+  device is a regulated measuring instrument with periodic verification, which means **a valid
+  verification certificate is part of compliance**, not just a working device.
+- **The evidence duty, and it is the most product-shaped fact in this region:** under Res. 938 the
+  competent authority uses the recorded information to determine **daily driving and rest periods**;
+  **after a crash, the last 24 hours of vehicle operation data must remain available to the
+  authorities for one year**; and if the device must be **seized, the authority must provide written
+  justification**.
+
+That 24-hours-retained-for-one-year rule is a **concrete, checkable, machine-verifiable obligation**
+with a named trigger (a crash) and a named window. It is the LATAM analogue of the AIS-140 retention
+index this KB built for education's APAC block, and nothing open implements it.
+
+**🔴 Declared gaps — searched and not found, which is different from absent:**
+
+- **No 2026 CONTRAN act on the cronotacógrafo was located.** The instrument stack appears to be
+  2022–2023 and stable. Recorded as "nothing new found", not as "nothing exists".
+- **Lei 13.103/2015** (the professional driver law) — **its own driving-time limits were not covered
+  by any located source.** Worth noting that the *earliest* CONTRAN driving-time rules implemented
+  **Lei 12.619/2012**, not 13.103, so the lineage in the secondary sources is muddled.
+- **Chile, Argentina, Colombia, Mexico: no driver-hours or tachograph instrument located this pass.**
+  Not searched to exhaustion. An informed gap, not coverage.
+
+**Supply — LATAM-origin and genuinely local, which earlier passes doubted:**
+
+| Repo | Licence (byte-read) | ★ | Pushed | Assessment |
+|---|---|---|---|---|
+| [jbr121/CRONOTACOGRAFOS](https://github.com/jbr121/CRONOTACOGRAFOS) | **no grant** (2 branches × 9 names) | 1 | **2026-11-29** | `CronotaScan`, an **analogue disc** reader out of PGI Univali. Two days old, and the only artefact anywhere in this plane addressing analogue discs |
+| [lfeabreu/cronotacografoAPI](https://github.com/lfeabreu/cronotacografoAPI) | **GPL-3.0** 35,149 B `3972dc9744f6` | 0 | 2024-01-29 | API over INMETRO's cronotacógrafo register. Copyleft; byte-identical licence to Italy's `esm-parser` |
+| [mcp-dir/inmetro_cronotacografo-mcp](https://github.com/mcp-dir/inmetro_cronotacografo-mcp) | **MIT** 1,081 B `a62afa7c449a` | 0 | 2026-08-30 | ⚠️ **The licence is free; the service is not.** Self-described as *platform-hosted, pay-per-query with prepaid credits*. The MIT grant covers a thin client, not the data access |
+
+**This settles an old question in this KB.** Earlier passes carried, then withdrew, a "zero
+LATAM-origin supply" finding. **The withdrawal was correct** — there are three Brazil-origin
+artefacts here and one was pushed two days ago. But the honest reading is unflattering: **2 of 3 are
+unusable as delivered** (one has no grant, one is a paid hosted service wearing an MIT badge), and
+the single clean copyleft artefact is a **register lookup, not a compliance engine**.
+
+**🟢 The opportunity.** Brazil is the one region in this plane where compliance has **two independent
+failure modes that nobody has joined up**: (a) the **device's INMETRO verification** can lapse while
+the device still works and still records, and (b) the **post-crash 24-hour / one-year availability
+duty** can be silently broken by an ordinary data-retention policy. A conformity-and-retention
+warden that checks both, and produces the written artefact an authority would ask for, is a
+fixed-scope engagement. See **P61**.
+
 
 #### 🆕 2026-11-28 (second pass) — software update: **the duty arrives through CONSUMER law, not type approval — and that changes the deliverable**
 

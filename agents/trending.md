@@ -1,12 +1,65 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-01 (ninth pass) — driver hours: **the mature parser is AGPL, the permissive tier is weeks old**, and `tachograph agent` returns two AI-agent dashboards and nothing automotive
+
+**Plane:** driver hours / duty time / the tachograph record. Virgin by whole-word control grep —
+`tachograph` 0, `hours of service` 0, `DDD` 0, `AETR` 0, `165/2014` 0, `HOS` 0, `cabotage` 0,
+`smart tachograph` 0, `digital tachograph` 0 — against `recall` 60 and `odometer` 23, both declared
+already-covered rather than resold. **28/28 URLs live** (`git ls-remote`); **24 repos' licence state established by byte-read** (19 licence files read with `sha256`; 5 absences proved over 2 branches × 9 filename variants).
+
+**What is new this week in this plane:**
+
+| Repo | Licence (byte-read) | ★ | Pushed | Why it is new |
+|---|---|---|---|---|
+| [assettrackhq/dddparser](https://github.com/assettrackhq/dddparser) | **MIT** 1,079 B `1c8834c1319e` | 1 | **2026-11-30** | Parse **and verify** `.DDD` driver cards + vehicle units, Gen1/Gen2. Pushed the day before this pass |
+| [jbr121/CRONOTACOGRAFOS](https://github.com/jbr121/CRONOTACOGRAFOS) | **no grant** (2 branches × 9 names) | 1 | **2026-11-29** | `CronotaScan`, an **analogue** cronotacógrafo disc reader out of PGI Univali, Brazil — LATAM-origin supply, two days old, unlicensed |
+| [OCA/fleet](https://github.com/OCA/fleet) | **AGPL-3.0** 34,523 B `0d96a4ff68ad` | 62 | **2026-11-28** | Odoo Community Association fleet modules — the vertical landing zone for this layer |
+| [Syax89/DDDTachograph_Reader](https://github.com/Syax89/DDDTachograph_Reader) | **MIT** 1,063 B `dd8709ad37f8` | 18 | 2026-11-13 | `.DDD` decode **plus signature verification** |
+| [flespi-software/TachoBox](https://github.com/flespi-software/TachoBox) | **MIT** 1,063 B `6ec1796d8b0e` | 3 | 2026-11-10 | Viewer with an **EU 561/2006 compliance engine** attached |
+| [traconiq/tachoparser](https://github.com/traconiq/tachoparser) | **AGPL-3.0** 34,260 B `00352ab19865` | 62 | 2026-11-02 | The plane's most complete implementation: **Gen1 / Gen2 / Gen2 v2**, VU and driver card |
+
+**The week's structural finding — maturity runs opposite to permissiveness.** In healthcare c16,
+travel c18 and education c19 the pattern was *permissive substrate, unlicensed domain layer*. Here it
+is reversed: the domain layer is MIT and alive, and the **feature-complete** implementation is under
+**AGPL-3.0**. Gen2 v2 support — the thing the 1 July 2026 van deadline actually needs — sits on the
+copyleft side of the line.
+
+**The week's licence finding — a root-file check is worthless in both directions.**
+`jugglingcats/tachograph-reader` (**94★**, the most-starred repo in the plane) has **no LICENSE file
+on 2 branches × 9 filename variants** and `license: None` from the API, but carries a **complete MIT
+grant in `README.md` lines 60–66**. `Yasuke2000/tachoviewer` has a LICENSE file and the same useless
+API token (`NOASSERTION`), and is **Business Source License 1.1 — non-commercial only, Change Date
+2036-04-17**. The repo *without* a licence file is the shippable one. Full table in `agents/top.md`.
+
+**`NOASSERTION` resolved three times this window and was never open source:** BSL-1.1
+(`tachoviewer`, 3,448 B), "All rights reserved" (`olegbacalu-maker/tachoplan`, 830 B), and Quectel
+proprietary (`QuecPython/AIS-140`, 610 B). The education KB saw the same label resolve to MIT and
+LGPL. The token carries no information in either direction.
+
+**The collision is semantic this time, and `\b` cannot fix it.** `tachograph agent` → **2 repos, both
+AI-agent dashboards** ([kosako/tachograph](https://github.com/kosako/tachograph), "instrument cluster
+for your coding agents"; [Minkhanov/tacho-arkiv](https://github.com/Minkhanov/tacho-arkiv), "a
+tachograph for AI agents"). `fleet compliance agent LLM` → [noirebox](https://github.com/noirebox/noirebox),
+"the flight data recorder for AI agents". `fleet management open source` → top hit
+[agentdesktop](https://github.com/agentdesktop-dev/agentdesktop) (189★), "AI tools across a desktop
+fleet". Travel's `IMO` and education's `508B` were substring accidents that word boundaries killed;
+**this is metaphor appropriation, and only reading descriptions filters it.**
+
+**Agentic surface in the real domain:** one repo —
+[meok-eu-mobility-package-mcp](https://github.com/CSOAI-ORG/meok-eu-mobility-package-mcp) (MIT, 0★,
+2026-10-08), covering 561/2006 hours and the 4-week return-to-base rule.
+`tachograph remote download` → **0**. `driver card tachograph fleet compliance mcp` → **0**.
+
+---
+
 
 ## 2026-11-30 (eighth pass) — periodic inspection: **the regulator ships MIT, the citizen side ships GPL**, and the only unlicensed component in the regulator's estate is the one that prints the certificate
 
