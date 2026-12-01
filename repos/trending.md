@@ -8,6 +8,50 @@ updated: 2026-12-01
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-01 (tenth pass) — the crash-record substrate: **twelve permissive repos, nine pushed inside a fortnight**, under a domain layer with zero repos in it — and a 2,979★ repo whose licence exists only in `.c` headers
+
+**The measurement that matters.** The substrate is alive: of the twelve repos in Layer V, **nine were
+pushed within the last two weeks** (`cantools`, `opendbc`, `SavvyCAN`, `python-can`, `esmini`,
+`scenariogeneration`, `vehicle_signal_specification` all on **2026-12-01**; `asammdf` 2026-11-30;
+`canmatrix` 2026-11-24). The domain layer above it — anything that reads an actual EDR record — has
+**zero repos**, in any region, under any licence.
+
+**New absence form, and it is the most expensive one this KB has catalogued.**
+[linux-can/can-utils](https://github.com/linux-can/can-utils) — **2,979★** — has **no licence file**
+(absence proved over 2 branches × 9 filenames) and **no grant in its README** (which exists, HTTP 200).
+Its grant is a **per-file SPDX tag**: `SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)`,
+identical in `candump.c` and `cansend.c`, with copyright to Volkswagen Group Electronic Research
+(2002–2009). **Dual licensed, and the permissive branch is shippable.** A root-file check discards it;
+pase 19's "read the README" fix also discards it. The new rule is **read the source headers**.
+
+**The format tier is three repos old and all MIT.** `sigmatactical-org/mdf4-rs` (2★, 2026-07-21,
+`NOASSERTION` → **MIT** 1,076 B `cb73c0858897`, filed as `LICENSE-MIT`),
+`datenwissenschaften/spark-asammdf` (1★, 2026-09-22, MIT 1,075 B `7dfe92267bdd`) and
+`PreetRanjan/spark-mf4` (0★, 2026-07-26). ASAM MDF/MF4 is where the industry actually stores vehicle
+measurement data, and the entire open tooling for it at scale is **three repos totalling three stars**
+plus `asammdf` itself (824★, LGPL-3.0, pushed yesterday).
+
+**Byte controls recorded this pass.** MPL-2.0 appeared three times at **three different sizes**
+(16,724 / 16,725 / 16,776 B, three hashes). LGPL-3.0 twice, **1,304 B apart** (7,650 vs 8,954), both
+reading `Version 3, 29 June 2007`. Apache-2.0 came in at **11,356 B** `43070e2d4e53` — **2 bytes** off
+the 11,358 B `cfc7749b96f6` canonical this KB records in seven files. GPL-3.0 at 35,148 B lands **1
+byte** off the 35,149 B `3972dc9744f6` pase 19 logged. And MIT appeared eleven times at eleven sizes,
+including **two files both 1,068 B with different hashes**. Neither the label nor the byte count
+identifies a grant.
+
+**The `sort=stars` defect from pase 19 was paid attention to and paid off again.** Sorting
+`"event data recorder" vehicle` by stars surfaces a 2026-06 repo with 1★; sorting by `pushed_at`
+surfaces six repos from Sep–Nov 2026 that stars never shows. Both views agree on the verdict here, but
+only the `updated` view shows that the namespace is **actively gaining** unlicensed coursework rather
+than lying dormant — which is the difference between "nobody cares" and "many people start and none
+finish".
+
+**Searched and genuinely empty, recorded so silence is not mistaken for coverage:**
+`crash data retrieval vehicle` 0 · `accident reconstruction vehicle open source` 0 · `J1698` 0 ·
+`crash pulse delta-v vehicle` 0 · `vehicle forensics telematics crash evidence` 0 ·
+`vehicle crash reconstruction simulation` 1 (0★, unlicensed, academic:
+`Janossss/SBI-for-Vehicular-Crash-Reconstruction-via-Ammortized-NPE`).
+
 ## 2026-12-01 (ninth pass) — the driver-hours substrate: **eight permissive repos, five pushed inside 90 days**, and a 155 KB licence file with seven grants in it
 
 **Plane:** driver hours / tachograph record (`.DDD`, ELD, cronotacógrafo, VLTD, 改善基準告示).

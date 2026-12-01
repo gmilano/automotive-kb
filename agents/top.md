@@ -26,6 +26,108 @@ updated: 2026-12-01
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🔎 New on 2026-12-01 (**tenth pass**) — the **crash-record** plane (EDR / DSSAD): the agent tier is **empty**, the acronym belongs to another industry by 8,828 to 27, and the regulated artifact has **no open-source reader anywhere on Earth**
+
+**What was measured.** This plane is the vehicle's own memory of a collision: what it must record, who
+may read it, and in what format. It was **virgin** in this KB before today — census over 17,814 lines
+of Markdown returned `R160` 0, `R169` 0, `2022/545` 0, `Part 563` 0, `GB 39732` 0, `crash data` 0,
+`Crash Data Retrieval` 0, `CDR` 0, `black box` 0, `triggering threshold` 0, `delta-v` 0, `J1698` 0,
+`asammdf` 0, `MF4` 0, `forensic` 0, `chain of custody` 0. Exactly **one** line mentioned it:
+`intel/trends.md:2379`, which lists "**EDR mandatory 7 Jan 2026**" among dated obligations and then
+never builds the plane. **This KB announced the duty eleven days ago and never read it.** Five weeks
+before it bit, nobody here had named the instrument.
+
+### 🔴 The headline, and it is a correction to this KB's own line
+
+The one line we had is **underspecified in exactly the way that makes a team build the wrong thing**.
+There is not one EDR regulation; there are **two, split by vehicle category**:
+
+| Category | UN instrument | EU route (secondary-grade) | Dates reported |
+|---|---|---|---|
+| **M1 / N1** (cars, light vans) | **UN R160** | Delegated Reg **(EU) 2022/545** | earlier phase; exact M1 dates **not established this pass** |
+| **M2 / M3 / N2 / N3** (buses, coaches, heavy trucks, tractors) | **UN R169** — *not R160* | Reg **(EU) 2024/2220**, published Oct 2024 | **new types 7 Jan 2026** · **all new vehicles 7 Jan 2029** |
+
+Both hang off Regulation (EU) **2019/2144** (GSR2). The EU heavy-vehicle act requires UN R169 **plus its
+own Articles 3, 4 and 5** on data retrieval, privacy and security of data.
+
+**Several vendor pages apply R160 to trucks. That is wrong, and it is the expensive kind of wrong** — a
+supplier who certifies a coach against R160 has certified against the light-vehicle standard. Our own
+trends line named neither the category nor the instrument, so it could not have caught this.
+
+### 🔴 The agent tier: not thin — *zero*
+
+Searches run first-hand against `search/repositories`, both `sort=stars` and `sort=updated`:
+
+| Query | Total repos | Verdict |
+|---|---|---|
+| `crash report automation insurance agent` | **0** | nothing exists |
+| `automotive compliance agent regulation LLM` | **0** | nothing exists |
+| `crash data retrieval vehicle` | **0** | nothing exists |
+| `accident reconstruction vehicle open source` | **0** | nothing exists |
+| `J1698` (the SAE EDR standard) | **0** | nothing exists |
+| `vehicle forensics telematics crash evidence` | **0** | nothing exists |
+| `crash pulse delta-v vehicle` | **0** | nothing exists |
+| `vehicle crash reconstruction simulation` | **1** | 0★, unlicensed, academic |
+| `"event data recorder" vehicle` | **27** | max **1★**; student Arduino/PIC projects |
+
+**Nine of these ten queries are the regulated artifact itself.** Seven return nothing at all.
+
+### The nearest real agent-tier artifacts — *none of them is on-plane*
+
+Every row URL-verified with `git ls-remote`; every licence **byte-read** from `raw.githubusercontent.com`
+with size and `sha256` prefix. Stars and `pushed_at` from the search API.
+
+| Repo | Licence (byte-read) | ★ | Pushed | What it is |
+|---|---|---|---|---|
+| [Haivan160001/regulation-search](https://github.com/Haivan160001/regulation-search) | **MIT** 1,068 B `d06dab238ba2` | 1 | 2026-08-31 | Local RAG over **UNECE vehicle regulations**, answering with an exact citation (Annex, paragraph, page). The only artifact found anywhere that targets the instrument *text* — and it is a 1★ side project |
+| [colecrouter/ecu-explorer](https://github.com/colecrouter/ecu-explorer) | **GPL-3.0** 32,226 B `d1f8b716e612` | 6 | 2026-11-16 | ROM analysis, real-time ECU telemetry and calibration monorepo |
+| [sparesparrow/mia](https://github.com/sparesparrow/mia) | **MIT** 1,065 B `f831d622e2ba` | 3 | 2026-11-29 | Vehicle telemetry/IoT platform (ESP32, RPi, C++17 core) that exposes **MCP tools** |
+| [Zenotech-bv/teslafi-mcp](https://github.com/Zenotech-bv/teslafi-mcp) | **MIT** 1,068 B `3e0c0a295fcf` | 2 | 2026-11-13 | MCP server over the TeslaFi API: live status, drive and charge history |
+| [Rakhi260/Agentic-Vehicle-Copilot](https://github.com/Rakhi260/Agentic-Vehicle-Copilot) | **MIT** 1,064 B `e67a817ad996` | 0 | 2026-11-11 | RAG + FAISS multi-agent vehicle **diagnostic** copilot |
+| [Poisson48/SocketSpy](https://github.com/Poisson48/SocketSpy) | **GPL-3.0** 35,148 B `8b1ba204bb69` | 0 | 2026-06-03 | Linux CAN analysis platform: live monitor, DBC decode, Lua scripting |
+| [watermj/agentic-diagnostic-assistant](https://github.com/watermj/agentic-diagnostic-assistant) | **NONE** — absence proved over 2 branches × 9 filenames | 0 | 2026-10-23 | LLM vehicle diagnostics with tool calling and human-in-the-loop |
+| [nicanornicolas/autoxpress-agent](https://github.com/nicanornicolas/autoxpress-agent) | `NOASSERTION` → **PROPRIETARY** 2,830 B `2453be727d24` | 1 | 2026-03-12 | ⛔ Service-advisor agent. Its LICENSE is titled **"# PROPRIETARY SOFTWARE LICENSE NOTICE"**, "All rights reserved" — **not open source, do not build on it** |
+
+Seven real rows plus one explicit do-not-use. **Not one of them reads an EDR record.** The genre that
+exists is the *diagnostic copilot*; the genre the regulation demands does not exist.
+
+### The only two licensed repos in the entire automotive-EDR namespace
+
+| Repo | Licence (byte-read) | ★ | Pushed | What it is |
+|---|---|---|---|---|
+| [Ganesh-645/Automotive-Black-Box-EDR](https://github.com/Ganesh-645/Automotive-Black-Box-EDR) | **MIT** 1,062 B `9189676a7e0e` | 1 | 2026-06-15 | ESP32 EDR: crash detection, SD-card logging, MQTT. **The most-starred repo in the whole plane, at one star** |
+| [SanketMahakalkar/Car-Black-box](https://github.com/SanketMahakalkar/Car-Black-box) | **MIT** 1,072 B `7878a7097c92` | 0 | 2026-02-12 | PIC16F877A recorder: speed, gear shifts, collision events |
+
+Of 27 repos matching `"event data recorder" vehicle`, **two carry a licence file.** The rest are
+unlicensed coursework. Sorted by `pushed_at` the live ones (Sep–Nov 2026) are all 0★ PIC/Arduino builds
+— so the namespace is not *abandoned*, it is **permanently a classroom**: new entrants arrive monthly
+and none of them is building the regulated artifact.
+
+### 🔴 The instrument defect of this pass: **never search the acronym**
+
+`EDR` in 2026 is **Endpoint Detection and Response**, and the security meaning owns the namespace:
+
+| Query | Total | Top of the ranking |
+|---|---|---|
+| `EDR` | **11,288** | `SnailSploit/Claude-Red` 11,776★ · `matro7sh/BypassAV` 3,495★ · `ComodoSecurity/openedr` 2,759★ · `optiv/ScareCrow` 2,893★ |
+| `EDR in:name` | **8,828** | `tsale/EDR-Telemetry` 2,008★ · `netero1010/EDRSilencer` 1,921★ · `tkmru/awesome-edr-bypass` 1,610★ · `Tsuzat/Edra` 680★ (*a Svelte rich-text editor*) |
+| `"event data recorder" vehicle` | **27** | max 1★ |
+
+**Zero automotive repos in the top ten of either sort.** The ratio against the automotive meaning is
+about **8,828 : 27**. And `DSSAD` — UNECE's acronym for the Data Storage System for Automated Driving,
+the EDR's sibling required alongside automated driving — returns **76 repos that are all keyboard
+mash**: `dssad`, `dssads`, `adsasd`, `d-sa-da-s`. **Not one is real.**
+
+This is a **third distinct collision class**, and the two earlier defences both fail against it:
+
+- `\b` word boundaries (pase 19's fix for `ELD`/`MES`) do nothing — `EDR` *is* the whole token.
+- Reading the description (pase 19's fix for metaphor appropriation, `tachograph agent`) does nothing
+  for `DSSAD`, because the description **is literally** `dssad`.
+
+The only defence is to **search the expanded phrase**. The automotive crash-record namespace is
+reachable *exclusively* through `"event data recorder"`. Any pass that searches `EDR` on this plane
+will measure the security industry and report it as automotive supply.
+
 ## 🔎 New on 2026-12-01 (**ninth pass**) — the **driver-hours / tachograph** plane: the mature implementation is AGPL, the permissive tier is three weeks old, and two repos prove a root-file licence check is worthless
 
 **Plane:** driver hours, duty time and the tachograph record (EU `.DDD`, US ELD, BR cronotacógrafo,

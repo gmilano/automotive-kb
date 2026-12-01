@@ -2967,3 +2967,153 @@ regulator publish?*
 recommends**; a transport manager, a carrier safety official or a state transport office **issues**.
 What survives a challenge is the **evidence pack** — which in this plane is also the cheapest thing
 to build and the thing nobody has licensed.
+
+---
+
+## P62 🆕 — The R169 heavy-vehicle crash-record retrieval and privacy gate (EMEA, and the gate is the product)
+
+**Numbering note.** IDs continue from the **true maximum, P61**, computed with
+`grep -oE '^## P[0-9]+' compose/patterns.md | grep -oE '[0-9]+' | sort -n | tail -1`. File order is
+**not** numeric order — that is what produced the documented P40–P43 collision in pase 18. The
+collision above is still **not renumbered**, because existing cross-references resolve to the earlier
+occupants of those IDs.
+
+**The duty.** Reg (EU) 2019/2144 via Reg (EU) **2024/2220**: new types of **M2/M3/N2/N3** since
+**7 Jan 2026**, all new vehicles from **7 Jan 2029**, technical requirements **UN R169** plus Articles
+**3, 4 and 5** on retrieval, privacy and security. *(Secondary-grade.)*
+
+**Step 0, and it is non-negotiable: the category router.** Before a single byte is parsed, resolve the
+vehicle category and bind the instrument: **M1/N1 → UN R160** (Delegated Reg (EU) 2022/545);
+**M2/M3/N2/N3 → UN R169**. Wrong branch means the wrong standard and the wrong test procedure. Vendor
+documentation gets this wrong in public, so the router must assert the category from vehicle data,
+never from a brief.
+
+**Wiring, all permissive or weak-copyleft, licences byte-read:**
+
+1. **Element vocabulary** — [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification)
+   (MPL-2.0) to name every element once, so the same code serves R160 and R169 without a second schema.
+2. **Signal definitions** — [cantools/cantools](https://github.com/cantools/cantools) (MIT) plus
+   [ebroecker/canmatrix](https://github.com/ebroecker/canmatrix) (BSD-2-Clause) to ingest `.dbc`/`.arxml`.
+3. **Retrieval transport** — [pylessard/python-udsoncan](https://github.com/pylessard/python-udsoncan)
+   (MIT) for ISO 14229 (UDS); [linux-can/can-utils](https://github.com/linux-can/can-utils) under its
+   **BSD-3-Clause** option (per-file SPDX — see `repos/foundations.md`) for the bus layer.
+4. **Container** — [danielhrisca/asammdf](https://github.com/danielhrisca/asammdf) (**LGPL-3.0**; link,
+   do not vendor) for ASAM MDF/MF4, or [sigmatactical-org/mdf4-rs](https://github.com/sigmatactical-org/mdf4-rs)
+   (MIT) where a Rust service is preferred.
+5. **The gate** — Articles 3/4/5 implemented as a **hard precondition**, not a report: authority to
+   retrieve, purpose binding, integrity of the extracted record, and a retained proof that the pull
+   itself was lawful. **A record retrieved outside this path is not a weak disclosure — it is not a
+   lawful one.**
+6. **Replay, optional and high-value in dispute work** —
+   [pyoscx/scenariogeneration](https://github.com/pyoscx/scenariogeneration) (MPL-2.0) to express the
+   recovered pre-crash window as linked OpenDRIVE/OpenSCENARIO, then
+   [esmini/esmini](https://github.com/esmini/esmini) (MPL-2.0) to replay it.
+
+**Licence posture.** Ship the MIT/BSD/Apache tier freely. MPL-2.0 is **file-level** copyleft and
+LGPL-3.0 is **weak**: link them, return modifications to *those files*, never vendor their sources into
+a proprietary binary. This is a materially easier posture than pase 19's AGPL-3.0 `OCA/fleet` base.
+
+**Boundary.** The agent **computes, assembles and recommends**; the type-approval authority or the
+responsible officer **discloses**. Do not build a decoder and call it compliance.
+
+---
+
+## P63 🆕 — The "if equipped" fleet inventory and consent reconciler (North America, and it is deliberately *not* a CDR)
+
+**Why this exists.** 49 CFR Part 563 does **not** mandate fitment — it is an "if equipped" standard —
+and **§563.12** makes the *download tool* a commercial obligation. So the two questions a US fleet
+cannot answer are **"which of my VINs even has an EDR, at which element/rate tier"** and **"what did
+this state's consent rule require on the date of this incident"**. Neither is a retrieval problem, and
+retrieval is exactly the part the regulator has handed to commercial vendors.
+
+**Build:**
+
+1. **Tier split by build date.** The **Dec 2024 final rule** (`2024-29862`) took seven elements from
+   **5 s @ 2 Hz** to **20 s @ 10 Hz**. Model the fleet as **two tiers**; never flatten them, because
+   claiming 10 Hz resolution for a 2 Hz record misrepresents evidence.
+2. **Element model** from Table I (3 mandatory) and Table II (4 conditional), expressed in **VSS**
+   names so the same model serves P62 and P64.
+3. **Consent gate as a closed, dated table per state** — owner consent or court order, with
+   emergency-medical/research/repair exceptions; **Oregon** all registered owners; **Virginia**
+   ownership surviving salvage transfer; **Connecticut** silent on salvage; **Washington** violation a
+   misdemeanour; insurer-conditioning bars; **California** Veh. Code §9951. Snapshots must be
+   **immutable and dated**, because the fact litigated is *"what did this state require on this date"*.
+   Flag the state tier as stale-grade until re-verified against current statutes.
+4. **🔴 Re-check before quoting:** FR `2026-09849` (2026-05-18), the eCFR correction at **91 FR 31368**,
+   and notice `2026-05503` describing **15 essential + up to 30 additional** elements for
+   **≤ 8,500 lbs GVWR**. If final, that element set **replaces** step 2.
+
+**Say it in the SOW:** this deliverable **is not a CDR replacement, does not perform retrieval, and
+does not certify a retrieved record.** Same discipline as pase 19's P59 ("it is not an ELD"), and for
+the same reason — the regulated artifact is someone else's accredited product.
+
+---
+
+## P64 🆕 — The GB 39732 / AIS-192 element-set conformance matrix (APAC, and one schema is guaranteed to be wrong)
+
+**The shape.** Four markets, four element sets, **one shared floor of 5 s of pre-crash data** (SAE, via
+a US FR notice: Korea, Japan, China, EU, Russia).
+
+**Build a matrix, not a schema:**
+
+- **🇨🇳 China, GB 39732-2020 (M1)** — the only market with an explicit, dated **extraction** duty
+  (all requirements including B-level elements and extraction for new type approvals from
+  **2024-01-01**). Encode the testable conditions directly: lock on airbag/curtain deployment **or
+  Δv ≥ 25 km/h within 150 ms**; non-volatile storage; independent power capability; **≥ 3 consecutive**
+  events; anti-tamper and anti-deletion. Tier elements **17 A-level / 43 B-level**, B-level conditional
+  on the vehicle having the function. Note the **GB/T 38892** video-recorder alternative path.
+- **🇯🇵 Japan** — J-EDR (**Kokujigi 278/2008**) with **UN R160 incorporated 2021-09-30**; expect the
+  R160 element set with a legacy national lineage underneath.
+- **🇰🇷 Korea** — **KMVSS 56-2** since **2015**; R160 adoption **not established**, so treat the element
+  set as nationally defined until verified.
+- **🇮🇳 India** — **AIS-192**, horizon **2029-10-01**, fitment mandate **disputed**, and reportedly an
+  **exclusion** list (no personal identification, location, date or time). Model India as
+  "**excludes**", not "includes", or the mapping inverts.
+
+**The deliverable** is the **overlap computation**: which elements satisfy two or more markets
+unchanged, which need per-market capture, and which are *forbidden* in one market while required in
+another (India's exclusions against China's B-level breadth is the live case). Budget for India
+resolving either way; scope **per market**, never per region.
+
+**Substrate:** VSS (MPL-2.0) for canonical names, `cantools` (MIT) + `canmatrix` (BSD-2-Clause) for
+definitions, `asammdf` (LGPL-3.0) for the container,
+[eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) (Apache-2.0) where
+an in-vehicle signal server is wanted.
+
+---
+
+## P65 🆕 — The "caixa preta" disambiguation gate (LATAM / Brazil, and refusing to start is the feature)
+
+**The problem is a word.** In Brazil **"caixa preta" ordinarily denotes the *cronotacógrafo***, not the
+passenger-car EDR. A client asking for "black box data" is, on the balance of probability, asking for
+the instrument of **pase 19's plane** — and a team that assumes EDR will scope against UN R160 and
+build the wrong device, under a regulation that may not even apply in Brazil, for the wrong vehicle
+category.
+
+**The gate — two questions, answered on paper before any technical work:**
+
+1. **Vehicle category?** Commercial (cited thresholds CMT ≥ 19 t, PBT > 4,536 kg, capable of exceeding
+   60 km/h) → **cronotacógrafo**. Passenger car (M1) → EDR, and go to question 2.
+2. **Which instrument, and under which act?** For the cronotacógrafo: **Res CONTRAN 938/2022** with the
+   installation list in the technical notes of **Annex I of Res CONTRAN 993/2023**, **INMETRO**
+   metrological control via **RBMLQ** (a valid verification certificate is *part of* conformity), and
+   the duty that the **last 24 hours** of operating data remain available to authorities for **one
+   year** after a crash. For the EDR: **status not established** — Res **717/2017** is a
+   future-requirements list, the Res **886** claim is **unverified** with no official text located, and
+   **ACEA 2023 records Brazil as "not adopted"** against UN R160.
+
+**If the answer is "cronotacógrafo", stop and hand over pase 19's P61** (the conformity-and-retention
+warden: expired INMETRO verification while the device still works, and the 24 h/one-year duty silently
+broken by a 90-day retention policy). **Do not start a crash-record project.**
+
+**If the answer really is the EDR**, the deliverable is an **inventory plus an evidence note** — what
+is fitted, what can be read, what the retention position is — and explicitly **not a compliance
+claim**, because the duty itself is unverified. Price it as a short assessment.
+
+**Rest of region:** no EDR instrument located for **Mexico, Argentina, Chile, Colombia or Peru**.
+**Colombia** regulates automated driving up to **SAE level 3**; **Brazil**'s pending AI bill would
+classify autonomous vehicles as **high-risk AI systems**. Declared gaps.
+
+**Boundary, unchanged across P62–P65 and consistent with pase 19 and education's pass 19:**
+**the agent computes, assembles and recommends; the accountable human issues.**
+

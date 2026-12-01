@@ -493,6 +493,53 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 985-M-NA 🆕 2026-12-01 (tenth pass) — the crash record: **the US does not mandate the recorder at all — it mandates that someone sell the download tool**, and that one design choice explains why the open supply is zero
+
+**The structural point first.** 49 CFR Part 563 is an **"if equipped"** standard. It does **not**
+require a vehicle to carry an EDR; it specifies what an EDR must record **if one is fitted**, and it
+applies to light vehicles required to have frontal air bags. Then **§563.12 requires manufacturers to
+make a download tool commercially available.**
+
+Read those two together and the whole regional picture follows. The regulation's compliance artifact
+is **a commercial product**, not a public format. There is **no standardised method to download EDR
+data**; retrieval runs through Bosch CDR and per-manufacturer **Hexadecimal Translation Tools**. An
+open implementation that decodes a record correctly is still not the artifact the rule points at — so
+nobody writes one. Open repos on this plane in this region: **zero**.
+
+**The element tiers, and why one schema cannot hold a US fleet.** Table I carries three mandatory
+elements (vehicle speed, throttle/accelerator position, service brake on/off); Table II carries four
+conditional "if recorded" elements (engine RPM, ABS activity, stability control, steering input). The
+**December 2024 final rule** (`2024-29862`) extended **seven** elements from **5 s @ 2 Hz** to
+**20 s @ 10 Hz**. A **November 2025** action (`2025-21506`) declined to add further elements.
+**So a mixed-age fleet contains two incompatible resolution tiers**, and any data model that flattens
+them is misrepresenting the record — which matters precisely when the record is evidence.
+
+🔴 **Three 2026 items exist and their status is unresolved** (and the next pass should start here): FR
+doc **`2026-09849`** (2026-05-18) titled "Event Data Recorders"; an eCFR correction at **91 FR 31368**
+(2026-05-27); and a 2026-03-20 notice **`2026-05503`** describing **15 essential data elements** plus
+up to **30 additional** for vehicles **≤ 8,500 lbs GVWR**. If that element set is final it replaces the
+Table I/II picture entirely. **Not established — all primary hosts were blocked this pass.**
+
+**Access is state law, and that is the part no software models.** The federal layer is the **Driver
+Privacy Act of 2015**; privacy of EDR data is otherwise a matter of **state** law, and NHTSA is barred
+from disclosing personally identifiable information. The pattern across states that legislate:
+**the vehicle owner owns the record**, and access requires **owner consent or a court order**, with
+exceptions for emergency medical dispatch, safety research and repair. Variations that decide cases:
+**Oregon** requires the consent of **all** registered owners; **Virginia** provides that ownership
+survives a **salvage transfer** while the EDR remains in the vehicle; **Connecticut** is silent on
+salvage transfer; **Washington** makes violation a **misdemeanour**; some statutes bar an insurer from
+requiring consent **as a condition of insurability**; **California** Veh. Code **§9951** applies.
+*(Much of the state-by-state detail traces to 2005–2009 analyses plus a 2022 survey — treat as
+stale-grade and re-verify per state before use.)*
+
+**🎯 The opportunity, and it is the same shape as pase 19's P59 but on firmer ground.** Nobody — open
+or commercial — ties together *which VINs in this fleet have an EDR*, *at which element/rate tier*,
+and *what this state's consent rule required on the date of the incident*. That is a records and
+scope-determination product, not a retrieval product, and it deliberately avoids the regulated artifact:
+**say in the SOW that the deliverable is not a CDR replacement and does not perform or certify
+retrieval.** The retrieval monopoly is the regulator's design; the inventory and consent gate around it
+is unclaimed.
+
 #### 984-M-NA 🆕 2026-12-01 (ninth pass) — driver hours: **the duty is the biggest in the world and the open supply is nil, because the US regulates a device register instead of a file format**
 
 **The structural point first, because it explains everything else.** US ELD compliance does not
@@ -1205,6 +1252,45 @@ API. Where the sticker disappears, the **buyer's and the insurer's** need for ev
 which is the commercial form that demand takes.
 
 ### EMEA
+
+#### 985-M-EMEA 🆕 2026-12-01 (tenth pass) — the crash record: **the duty bit eleven months ago, it runs on R169 and not R160, and for the first time in this KB an EMEA data duty produced *no* open supply**
+
+**The dated duty, and it has already passed.** Under Regulation (EU) **2019/2144** (GSR2), EDR fitment
+became mandatory for **new types of M2, M3, N2 and N3** vehicles — buses, coaches, heavy trucks and
+tractor units — from **7 January 2026**, and applies to **all new vehicles** in those categories from
+**7 January 2029**. The implementing act is Regulation (EU) **2024/2220**, published October 2024,
+which requires heavy-vehicle EDRs to meet **UN Regulation No 169** *plus its own Articles 3, 4 and 5*
+on **data retrieval, privacy and security of data**.
+
+🔴 **The instrument number is the trap.** **R160 is the light-vehicle standard (M1/N1**, routed through
+Delegated Regulation (EU) **2022/545**); **R169 is the heavy-vehicle one**. Several vendor pages apply
+R160 to trucks. A programme that certifies a coach against R160 has used the wrong standard and the
+wrong test procedure. **This KB's own trends line carried the date without the category or the
+instrument**, which is exactly the form in which this error propagates.
+
+**Why this region matters more than the others and still has nothing built.** EMEA is normally this
+KB's strong region, for a reason pase 19 named precisely: the EU regulates **the record**, publishes a
+**signed container format** (`.DDD`), and that format produced eight permissive repos. Here the EU
+regulates the record just as hard — and publishes **a standard and a test procedure, not a public
+container**. Open supply: **zero**. Same regulator, same rigour, opposite outcome. **The variable is
+the published artifact, and this is the cleanest evidence for it in the KB.**
+
+**Articles 3, 4 and 5 are the billable part.** The act does not stop at "record the data" — it adds
+**retrieval, privacy and security** duties. That converts the deliverable from a decoder into a
+**disclosure-control problem**: who may pull the record, under what authority, with what integrity
+guarantee, and with what retained proof that the pull itself was lawful. There is no open tooling for
+any of it. Note also that the **EU AI Act** general application date of **2 Aug 2026** has passed, and
+this KB's T5 line groups both duties in the same compliance budget — a client funding one is already
+funding the governance scaffolding the other needs.
+
+**🎯 The opportunity.** The EMEA engagement is the **R169 retrieval and privacy gate** (pattern **P62**):
+a category router that decides R160-vs-R169 *before* any technical work, a retrieval path built on
+permissive substrate (`udsoncan` MIT for ISO 14229, `asammdf` LGPL-3.0 for the MDF/MF4 container,
+`cantools` MIT + `canmatrix` BSD-2-Clause for element definitions, **VSS** MPL-2.0 to name elements
+once), and the Articles 3/4/5 obligations implemented as a **hard gate rather than a report**: a record
+retrieved outside the privacy and security path is not a weak disclosure, **it is not a lawful one**.
+Type-approval authorities and the heavy-vehicle OEM/bodybuilder tier are the buyers, and the
+**2029-01-07** all-new-vehicles date gives the programme a funded horizon.
 
 #### 984-M-EMEA 🆕 2026-12-01 (ninth pass) — driver hours: **the only region in this KB where a duty, a published file format and permissive open supply all line up** — and a live deadline that just passed
 
@@ -1991,6 +2077,54 @@ identifiable.
 
 ### APAC
 
+#### 985-M-APAC 🆕 2026-12-01 (tenth pass) — the crash record: **China wrote the most prescriptive recording rule on Earth and it produced zero open tooling**; Japan and Korea got there years before UN R160; India's instrument is dated 2029 and contradicts itself
+
+**APAC is four regimes, and three of them predate the UN standard.** This is the opposite of the usual
+APAC shape in this KB, where the region imports instruments late.
+
+**🇨🇳 China — the most data-specific regime located anywhere.** **GB 39732-2020** (汽车事件数据记录系统),
+category **M1**, in force for new passenger cars from **2022-01-01** via an amendment to **GB 7258**.
+It prescribes what others leave open: lock the record on **airbag or curtain deployment, or a speed
+change of ≥ 25 km/h within 150 ms**; store in **non-volatile** memory; carry **its own power
+capability** so recording survives loss of the main supply; retain **at least three consecutive**
+collision events; make data **extractable** and protected against **tampering or deletion**. Elements
+are tiered: **17 A-level** (always required) and **43 B-level** (where the vehicle has the function),
+per a Chinese trade summary. Phase-in: new type approvals had to satisfy **all** requirements —
+including B-level elements **and extraction** — from **2024-01-01**. A vehicle may alternatively comply
+via **GB/T 38892** with a compliant video driving recorder. **Open repos implementing any of this:
+zero.** The most prescriptive rule in the world and the supply is as empty as everywhere else — which
+is T2's point again: prescription is not publication of a format.
+
+**🇯🇵 Japan.** **J-EDR** under **Kokujigi 278/2008** — Japan was recording before UN R160 existed — and
+Japan **incorporated UN R160 into national legislation on 2021-09-30**, with the 01 series planned.
+
+**🇰🇷 Korea.** **KMVSS 56-2**, standards established and implemented since **2015**. Whether Korea has
+formally adopted UN R160 was **searched and not established** — recorded as a gap, not as coverage.
+
+**The one harmonised number.** Via a US Federal Register notice, SAE records that **Korea, Japan,
+China, the EU and Russia all require a minimum of 5 seconds of pre-crash data**. UN R160 itself was
+adopted at WP.29 in **March 2021**, 37 in favour, 0 against, 2 abstaining. **5 s is the only genuinely
+global element of this plane** — and it makes the US 20 s @ 10 Hz window the global outlier.
+
+**🇮🇳 India — dated 2029, and the sources contradict each other on the central question.**
+**AIS-192**: revised technical requirements reported to apply from **2029-10-01**. Whether fitment is
+**mandatory** is disputed in three directions: EDRs "mandatory in vehicles from October 1, 2029"; the
+notification does **not** make installation compulsory in every passenger car but requires recorders
+**that are fitted** to comply; and AIS-192 is a **draft** with full mandates pending. One report states
+the standard **excludes personal identification, location, date and time** from its crash-data
+elements — the most privacy-restrictive element set found on this plane, and simultaneously the least
+useful for reconstruction. **Printed as a conflict, not resolved.** Nothing confirming a BNVSAP-specific
+EDR requirement was found.
+
+**🎯 The opportunity.** The APAC engagement is an **element-set conformance matrix**, not a schema
+(pattern **P64**). Four markets, four element sets, one shared 5 s floor: China's A/B tiering with a
+hard extraction duty since 2024-01-01, Japan's J-EDR-plus-R160 lineage, Korea's KMVSS 56-2, and India's
+2029 horizon with an **exclusion** list rather than an inclusion list. A client selling into two of
+these markets needs a **per-market element map with the overlap computed** — build one schema and it
+will be wrong in at least two markets. China is also the one market where the **extraction** duty is
+explicit and dated, which makes it the only place on this plane where a retrieval deliverable has a
+regulation to point at. Budget for India resolving **either way**.
+
 #### 984-M-APAC 🆕 2026-12-01 (ninth pass) — driver hours: **Japan has the hardest numeric limits in the world and no mandated file format; India gates the fitness certificate on telematics and reports under 1% compliance**
 
 APAC splits cleanly into two unrelated instruments, and neither produces open-source supply —
@@ -2753,6 +2887,59 @@ MOT semantics**; the regime mapping is the billable work and the architecture is
 the place to learn what OBD-in-inspection does to pass rates before an EMEA client meets the same question.
 
 ### LATAM
+
+#### 985-M-LATAM 🆕 2026-12-01 (tenth pass) — the crash record: **the duty may not exist at all — and the word the client will use, "caixa preta", most likely means a *different device under a different regulation*, which is the trap this pass exists to flag**
+
+**🇧🇷 Brazil — status, honestly: not established, and probably not adopted.** The **ACEA Automotive
+Regulatory Guide 2023** lists Brazil's EDR status as **not adopted** against UN R160. That is a 2023
+snapshot, so it was chased in Portuguese as well, and the Portuguese-language result is a **three-way
+contradiction**:
+
+- CONTRAN Resolution **717/2017** listed a *"gravador de acidentes de trânsito"* among **future**
+  requirements for automobiles — with no explanation of the item, so even the source only **presumes**
+  it means a crash recorder.
+- One news outlet asserts Resolution **886** (in force since 2022) **requires** the device on all new
+  cars homologated in Brazil. **No official text for this was located** — unverified.
+- Another outlet states the device's presence **depends on the model and manufacturer**, i.e. no duty.
+
+**No official CONTRAN or DOU text was read** — consistent with the network defect that blocked every
+primary source this pass. **The honest entry is: no confirmed passenger-car EDR duty in Brazil.**
+
+### 🔴 The trap, and it is the most directly useful thing in this block
+
+**In Brazil, "caixa preta" ordinarily means the *cronotacógrafo* — not the EDR.** Those are two
+different devices, under two different regulations, for two different vehicle categories, with two
+different duties:
+
+| | **Cronotacógrafo** (pase 19's plane) | **EDR** (this plane) |
+|---|---|---|
+| Regulation | **Res CONTRAN 938/2022** (revoked 92/1999); install list in the technical notes of **Annex I of Res CONTRAN 993/2023** | **Not established** — 717/2017 is a future-requirements list; the 886 claim is unverified |
+| Vehicles | Commercial: cited thresholds CMT ≥ 19 t, PBT > 4,536 kg, and vehicles capable of exceeding 60 km/h | Passenger cars (M1) in the regimes that do mandate it |
+| What it records | Speed and time, continuously | A few seconds around a collision |
+| Conformity | **INMETRO metrological control via RBMLQ** — a valid verification certificate is part of compliance | n/a |
+| Retention duty | After a crash, the **last 24 hours** of operating data must remain available to the authorities for **one year** | n/a |
+
+**A client who says "we need the black box data" in Brazil is, on the balance of probability, asking
+for the cronotacógrafo** — a device with a live metrological regime, a dated retention duty and
+**three local repos** (two of them unusable, per pase 19). An engagement that hears "caixa preta",
+assumes EDR and scopes against UN R160 will **build the wrong device, against a regulation that may not
+apply, for the wrong vehicle category.** This is the first time two passes of this KB have collided on
+the same *word* rather than the same acronym, and prose is the only place the distinction lives.
+
+**Rest of the region: searched and empty.** No EDR instrument was located for **Mexico, Argentina,
+Chile, Colombia or Peru**. Regional context from a law-firm outlook: autonomous-driving regulation
+across Latin America is still being studied at institutional level, **Colombia** regulates automated
+driving systems up to **SAE level 3**, and **Brazil** has a pending AI bill that would classify
+autonomous vehicles as **high-risk AI systems** (risk management, transparency, cybersecurity, human
+supervision, controlled testing spaces). Brazil's **MOVER** policy supports qualifying domestic R&D.
+**Declared gaps, not coverage.**
+
+**🎯 The opportunity.** The LATAM engagement is a **disambiguation and inventory gate** (pattern
+**P65**), and it is deliberately small and cheap: a two-question router — *which vehicle category, and
+which instrument?* — that refuses to proceed until the answer is on paper, then produces an inventory
+and an **evidence note**, never a compliance claim. In a region where the duty itself is unverified,
+the valuable deliverable is **telling the client which duty they are actually under** — and, where that
+is the cronotacógrafo, handing them pase 19's P61 warden instead of a crash-record project.
 
 #### 984-M-LATAM 🆕 2026-12-01 (ninth pass) — driver hours: **Brazil has the device, the metrological regime and a one-year evidence-retention duty — and local open-source supply that is real but 2-of-3 unusable**
 

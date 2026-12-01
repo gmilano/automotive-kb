@@ -15,6 +15,65 @@ updated: 2026-12-01
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🔎 New on 2026-12-01 (tenth pass) — the **crash-record** category: there is **no vertical platform at all**, and the incumbent is not a product but a *regulated commercial monopoly on the download tool*
+
+**This is the first category in this file with no open base to customise.** Every other category here
+had one: Odoo/OCA for fleet, a regulator's MIT estate for inspection, a for-sale simulation suite for
+modelling. For the vehicle's crash record there is **nothing** — no platform, no community edition, no
+AGPL-or-pay base. The honest entry is the absence, and the reason is in the regulation itself.
+
+### The incumbent tier (proprietary, and one of them is proprietary *because the law says so*)
+
+| Incumbent | Status | What it holds |
+|---|---|---|
+| **Bosch CDR** (Crash Data Retrieval) | Proprietary, commercial | The de-facto tool for reading light-vehicle EDR records; the reference implementation of the retrieval side |
+| **Vetronix CDR** | Proprietary (historical) | Named in NHTSA-linked work as, at the time, **the only publicly available EDR download device** |
+| **Vendor "Hexadecimal Translation Tools" (HTT)** | Proprietary, per-manufacturer | Manufacturer-specific decoding; the reason retrieval is fragmented by brand |
+
+> **The mechanism, and it is the finding of this category.** US **49 CFR Part 563 (§563.12)** requires
+> manufacturers to make a download tool **commercially available**. The duty does not publish a format
+> — it *mandates the existence of a commercial product*. Compliance therefore flows through an
+> accredited commercial artifact, and a correct open implementation is still not the thing the
+> regulation points at. **There is currently no standardised method to download data from an EDR**;
+> retrieval is proprietary by design, not by neglect.
+
+### What can actually be customised instead — the substrate, used as a platform
+
+Since no vertical exists, the buildable "platform" is an assembly of permissive substrate. All
+URL-verified; licences byte-read (sizes and hashes in `repos/foundations.md`):
+
+| Component | Licence | Role in a crash-record deliverable |
+|---|---|---|
+| [collin80/SavvyCAN](https://github.com/collin80/SavvyCAN) | **MIT** | The nearest thing to an off-the-shelf **bus-capture workbench** a client can be handed |
+| [danielhrisca/asammdf](https://github.com/danielhrisca/asammdf) | **LGPL-3.0** (label said `NOASSERTION`) | The **container**: ASAM MDF/MF4 read + edit, where vehicle measurement data actually lives |
+| [cantools/cantools](https://github.com/cantools/cantools) + [ebroecker/canmatrix](https://github.com/ebroecker/canmatrix) | **MIT** · **BSD-2-Clause** | Signal **definitions** — DBC/ARXML in, named elements out |
+| [pylessard/python-udsoncan](https://github.com/pylessard/python-udsoncan) | **MIT** | **ISO 14229 (UDS)** retrieval transport |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) + [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | **MPL-2.0** · **Apache-2.0** | One **vocabulary** for elements across four regions, with an in-vehicle server |
+| [esmini/esmini](https://github.com/esmini/esmini) + [pyoscx/scenariogeneration](https://github.com/pyoscx/scenariogeneration) | **MPL-2.0** | Turn a recovered pre-crash window into a **replayable OpenSCENARIO** |
+
+**Licence posture for a deliverable.** Five MIT/BSD/Apache components are safe to ship. The three
+MPL-2.0 and two LGPL-3.0 components are **file-level and weak copyleft respectively** — link them,
+ship modifications of *those files* back, and do not vendor their sources into a proprietary binary.
+This is a materially easier posture than pase 19's fleet vertical, where the credible base
+(`OCA/fleet`) was **AGPL-3.0** and Odoo's HTTP/RPC boundary did not save the integrator.
+
+### What no vertical covers — and here it is *the entire billable half*
+
+The substrate moves bytes. It does not answer any of the four questions a client is actually exposed on:
+
+1. **Is this vehicle in scope, and under which instrument?** M1/N1 → UN R160; M2/M3/N2/N3 → **UN R169**.
+   Different standard, different test procedure. Nothing open routes this.
+2. **Does this vehicle even have an EDR?** In the US, Part 563 is an **"if equipped"** standard — it
+   does not mandate fitment. The fleet inventory question is unanswered and unanswerable from the
+   substrate.
+3. **May this record be read, by whom, and on whose consent?** US access is governed by **state** law —
+   owner consent or court order, with research/emergency exceptions. Nothing open models it.
+4. **Is the retrieved record admissible?** `chain of custody` and `forensic` both returned **0** across
+   this KB's 17,814 lines before today, and 0 repos exist for either.
+
+**That is the engagement.** The bytes are free and permissive; the *duty determination, the scope
+routing, the consent gate and the evidence posture* are unbuilt everywhere in the world.
+
 ## 🔎 New on 2026-12-01 (ninth pass) — the **driver-hours / fleet-compliance** vertical: a real vertical exists, it has the module, and the licence is the whole decision
 
 Fourth time this KB has examined the fleet vertical, and the first time it is examined **for the

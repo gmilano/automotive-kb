@@ -23,6 +23,96 @@ updated: 2026-12-01
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🔎 Added 2026-12-01 (**tenth pass**) — **Layer V: the crash-record substrate**, and it is the first layer in this KB where the **regulated artifact has no reader at all** — so the substrate is everything there is
+
+**The shape of this layer is new.** Every previous layer had *some* repo that read the regulated
+artifact: `.DDD` had eight (pase 19), the inspection certificate had a regulator's MIT estate
+(pase 18). Here the artifact — the EDR record defined by UN R160, UN R169, 49 CFR Part 563 and
+GB 39732-2020 — has **zero** open-source readers. What follows is therefore not "the substrate under
+the domain layer". **It is the entire available supply, and the domain layer above it is empty.**
+
+### The permissive tier — what Globant can build on
+
+All twelve rows URL-verified with `git ls-remote` (0 dead). Every licence **byte-read** from
+`raw.githubusercontent.com`: size in bytes plus `sha256` prefix, matched on the **title line and the
+copyright-holder line** (`grep -i mit` is not a licence test — it matches PERMIT and TRANSMIT).
+
+| Repo | Licence (byte-read) | ★ | Pushed | Why it matters on this plane |
+|---|---|---|---|---|
+| [commaai/opendbc](https://github.com/commaai/opendbc) | **MIT** 1,058 B `c85b7f2c55c5` | 3,612 | 2026-12-01 | Python API for the car; the largest open corpus of **production signal definitions**. Its LICENSE **opens with the copyright line, not a title line** — see the trap below |
+| [linux-can/can-utils](https://github.com/linux-can/can-utils) | **`(GPL-2.0-only OR BSD-3-Clause)`** — per-file SPDX; **no licence file exists** | 2,979 | 2026-10-14 | SocketCAN userspace: `candump`, `cansend`. The permissive option is available, and **a root-file check throws this repo away** — see below |
+| [cantools/cantools](https://github.com/cantools/cantools) | **MIT** 1,083 B `d1fb527fe17e` | 2,333 | 2026-12-01 | DBC/KCD/ARXML parsing and CAN frame encode/decode — the workhorse for naming EDR elements |
+| [collin80/SavvyCAN](https://github.com/collin80/SavvyCAN) | **MIT** 1,079 B `13463b7c2d89` | 1,962 | 2026-12-01 | Qt cross-platform CAN workbench — the closest thing to a free bus-capture GUI (note: **its own grant is MIT; Qt linkage is a separate question**) |
+| [hardbyte/python-can](https://github.com/hardbyte/python-can) | **LGPL-3.0** 7,650 B `ea8af5e789cb` | 1,628 | 2026-12-01 | CAN interface abstraction across hardware; weak copyleft, so link-don't-vendor |
+| [ebroecker/canmatrix](https://github.com/ebroecker/canmatrix) | **BSD-2-Clause** 1,307 B `4e427265fd56` | 1,095 | 2026-11-24 | Converts `.arxml`/`.dbc`/`.dbf`/`.kcd` — **the only 2-clause BSD in this layer**, and the most permissive thing here |
+| [esmini/esmini](https://github.com/esmini/esmini) | **MPL-2.0** 16,725 B `c76f740d1521` | 956 | 2026-12-01 | ASAM **OpenSCENARIO** player — replays a reconstructed pre-crash window |
+| [danielhrisca/asammdf](https://github.com/danielhrisca/asammdf) | API says `NOASSERTION` → **LGPL-3.0** 8,954 B `b6826b07fb54` (Daniel Hrisca, 2017–2023) | 824 | 2026-11-30 | Fast reader/editor for **ASAM MDF / MF4** — the measurement container the industry actually stores vehicle data in |
+| [pylessard/python-udsoncan](https://github.com/pylessard/python-udsoncan) | **MIT** 1,073 B `f853fde36524` | 749 | 2026-10-26 | **ISO 14229 (UDS)** in Python — the transport an on-board record is pulled over |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | **MPL-2.0** 16,724 B `4b89d4518bd1` | 455 | 2026-12-01 | **VSS** — a standard vocabulary for vehicle signals; the only credible way to name EDR elements once across four regions |
+| [pyoscx/scenariogeneration](https://github.com/pyoscx/scenariogeneration) | **MPL-2.0** 16,776 B `0ed72e9a9ccd` | 393 | 2026-12-01 | Generates linked **OpenDRIVE + OpenSCENARIO** — turns a recorded window into a replayable scenario |
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | **Apache-2.0** 11,356 B `43070e2d4e53` | 84 | 2026-11-18 | In-vehicle VSS server in Rust — the on-board side of the same vocabulary |
+
+**Twelve rows: 5 MIT, 1 BSD-2-Clause, 1 Apache-2.0, 3 MPL-2.0, 2 LGPL-3.0, 1 dual GPL-2.0-or-BSD-3.**
+Nine of twelve were pushed within the last fortnight. **This is a live, healthy, permissive substrate
+— sitting under an empty domain layer.** That is the whole commercial story of this plane.
+
+### The MDF4 tail — small, new, and the only format tier that exists
+
+| Repo | Licence (byte-read) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| [sigmatactical-org/mdf4-rs](https://github.com/sigmatactical-org/mdf4-rs) | API says `NOASSERTION` → **MIT** 1,076 B `cb73c0858897`, found only as **`LICENSE-MIT`** | 2 | 2026-07-21 | Rust reader/writer for ASAM MDF 4 |
+| [datenwissenschaften/spark-asammdf](https://github.com/datenwissenschaften/spark-asammdf) | **MIT** 1,075 B `7dfe92267bdd` | 1 | 2026-09-22 | Spark DataSource V2 for distributed MDF4 analysis |
+| [PreetRanjan/spark-mf4](https://github.com/PreetRanjan/spark-mf4) | **MIT** (API label; not byte-read) | 0 | 2026-07-26 | Native Spark source for MDF4/MDF3 with CAN/LIN + DBC decode |
+
+### 🔴 New absence form, and it is the costliest one yet: **the grant lives in the source headers**
+
+`linux-can/can-utils` — **2,979 stars**, the standard SocketCAN toolset, in every automotive engineer's
+muscle memory — has **no licence file**. Absence proved the hard way: 2 branches × 9 filenames
+(`LICENSE`, `LICENSE.txt`, `LICENSE.md`, `COPYING`, `COPYING.txt`, `COPYING.LESSER`, `LICENCE`,
+`license.txt`, `LICENSE-MIT`), and the search API reports no licence either. Its `README.md` exists
+(HTTP 200) and contains **no grant** — so pase 19's fix, *read the README*, also fails.
+
+The grant is in **per-file SPDX tags**:
+
+```
+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */
+/* candump.c  — Copyright (c) 2002-2009 Volkswagen Group Electronic Research */
+```
+
+Confirmed identical in `candump.c` and `cansend.c`; `Makefile` carries none. So the repo is **dual
+licensed and the permissive branch is available** — BSD-3-Clause is a licence Globant can ship in a
+proprietary deliverable. **A root-file check marks the single most useful repo in this layer as
+unusable, and a README check agrees with it. Both are wrong.** The catalogue of failure forms now
+reads: absence · abbreviation · metadata-only · outside-root · three-in-one · seven-in-one ·
+damaged-body · template-without-holder · delegation-to-a-404 · README-grant-only (pase 19) · and now
+**per-file-SPDX-only**.
+
+### 🔴 The title-line trap, caught in the same batch
+
+`commaai/opendbc`'s LICENSE **begins with** `Copyright (c) 2020, Comma.ai, Inc.` — there is no
+`MIT License` title line at the top. A check that reads only the first non-blank line grades it
+*unknown*. The body is verbatim MIT: "Permission is hereby granted, free of charge… included in all
+copies or substantial portions of the Software." **Read the body, not the first line.**
+
+### 🔴 Licence byte controls — the strongest set this KB has recorded
+
+Twenty-one repos had licence status established by byte-read this pass (19 files read with `sha256`,
+**2 absences proved** over 2 branches × 9 names). What the bytes say:
+
+| Control | Finding |
+|---|---|
+| **MPL-2.0 ×3, three different sizes** | esmini **16,725 B** `c76f740d1521` · VSS **16,724 B** `4b89d4518bd1` · scenariogeneration **16,776 B** `0ed72e9a9ccd`. Same label, no two identical |
+| **LGPL-3.0 ×2, 1,304 B apart** | python-can **7,650 B** `ea8af5e789cb` · asammdf **8,954 B** `b6826b07fb54`. Both read `Version 3, 29 June 2007` |
+| **Apache-2.0 near-miss against this KB's own canonical** | kuksa-databroker **11,356 B** `43070e2d4e53` vs the canonical **11,358 B** `cfc7749b96f6` this KB records in seven files. **2 bytes, different hash, same SPDX label** |
+| **GPL-3.0 ×2, 2,922 B apart** | ecu-explorer **32,226 B** `d1f8b716e612` · SocketSpy **35,148 B** `8b1ba204bb69`. And SocketSpy lands **1 byte** off the 35,149 B `3972dc9744f6` GPL-3.0 pase 19 recorded |
+| **MIT ×11, eleven sizes, and a same-size/different-hash pair** | 1,058 · 1,062 · 1,064 · 1,065 · **1,068 ×2** (`d06dab238ba2` ≠ `3e0c0a295fcf`) · 1,072 · 1,073 · 1,075 · 1,076 · 1,079 · 1,083 |
+| **`NOASSERTION` gave opposite answers inside one window** | asammdf → **LGPL-3.0** (usable with care) · autoxpress-agent → **explicitly proprietary**, "All rights reserved" · mdf4-rs → **MIT**, and only under the filename `LICENSE-MIT` |
+
+**The conclusion pase 19 reached survives intact and is now over-determined: neither the SPDX label nor
+the byte count identifies a grant.** The label gave MIT, LGPL and outright proprietary in a single
+pass; the byte count gave two files 2 bytes apart under one label and two files 1 byte apart under
+another. Only the byte-read of the title line *and* the holder line decides.
+
 ## 🔎 Added 2026-12-01 (**ninth pass**) — **Layer U: the driver-hours / tachograph record**
 
 The regime that says how long a human may drive, and the file that proves it. Four regions, four

@@ -9,6 +9,121 @@ updated: 2026-12-01
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🔎 New on 2026-12-01 (**tenth pass**) — nine trends from the **crash-record** plane (EDR, DSSAD). **The headline is a control experiment that confirms pase 19's central claim by its negative: four regions, four duties, and because no region publishes a container format, the open supply is zero in all four.**
+
+### 🔴 T1 — This KB's own trends line was underspecified, and the correction is the plane
+
+`intel/trends.md:2379` reads: "Dated obligations inside a 12-month window: **EDR mandatory 7 Jan
+2026**". That line names **no vehicle category and no instrument**, and the duty has two of each:
+
+| Category | UN instrument | EU route | Reported dates |
+|---|---|---|---|
+| M1 / N1 | **UN R160** | Delegated Reg (EU) **2022/545** | M1 dates **not established this pass** |
+| M2 / M3 / N2 / N3 | **UN R169** | Reg (EU) **2024/2220** (publ. Oct 2024) | new types **7 Jan 2026**; all new **7 Jan 2029** |
+
+The 7 Jan 2026 date our line carried is the **heavy-vehicle** one, and it runs on **R169, not R160**.
+Vendor pages that apply R160 to trucks are wrong. The line is not deleted — it was right about the
+date — but it is now **named**. *(Both rows are secondary-grade; see the network note below.)*
+
+### 🔴 T2 — The central finding: **a published file format, not a published rule, is what creates open supply** — and this plane is the control case
+
+Pase 19 (the tachograph) found: EMEA publishes **`.DDD`**, a signed container with a public
+specification → **eight permissive repos, five pushed inside 90 days, one MCP server**. The lesson was
+recorded as "the published format is the moat".
+
+This plane is the same industry, the same vehicles, the same engineers — and **no region publishes a
+container format for the crash record**:
+
+| Region | What the regulator publishes | Open supply |
+|---|---|---|
+| **EMEA** | A standard + test procedure (R169) and **retrieval/privacy/security articles** — no public container | **0** |
+| **NA** | An element table and a duty to make a **commercial** download tool available (§563.12) | **0** |
+| **APAC (CN)** | **Element tables** (17 A-level, 43 B-level) and an extraction requirement — no public container | **0** |
+| **APAC (IN)** | A device standard (AIS-192) with a 2029 horizon | **0** |
+| **LATAM** | Nothing located for the passenger-car EDR | **0** |
+
+**Zero in every region.** Pase 19 showed format → supply; pase 20 shows no-format → no-supply, holding
+everything else constant. That is as close to a controlled comparison as this KB can get, and it
+sharpens the rule: **publishing the obligation does not create an ecosystem. Publishing the artifact
+does.** A regulator can mandate recording down to the millisecond and get nothing built.
+
+### T3 — The US duty mandates a *commercial* artifact, and gets exactly what it asks for
+
+49 CFR Part 563 is an **"if equipped"** standard — it does **not** mandate EDR fitment; it applies to
+light vehicles required to have frontal air bags. Table I carries **three mandatory elements** (vehicle
+speed, throttle/accelerator position, service brake on/off); Table II carries **four conditional
+"if recorded"** elements (engine RPM, ABS activity, stability control, steering input). **§563.12
+requires manufacturers to make a download tool commercially available.** The regulation names a
+commercial product as the compliance path — and the open supply is nil, while Bosch CDR and
+per-manufacturer HTT tools hold the field. *Reported, not primary-read.*
+
+### T4 — The US recording window quadrupled in rate and quadrupled in length, which splits every fleet in two
+
+The **December 2024 final rule** (FR doc `2024-29862`) extended **seven** elements in Tables I and II
+from **5 seconds at 2 Hz** to **20 seconds at 10 Hz**. A **November 2025** action (`2025-21506`) states
+NHTSA is **not** mandating additional data elements at this time. Consequence for any fleet programme:
+vehicles now sit in **two element/rate tiers** depending on build date, and a single schema cannot
+represent both without lying about resolution.
+
+### T5 — 🔴 Three 2026 US items exist and none could be read; the most valuable thing to re-check
+
+A Federal Register document dated **2026-05-18** (`2026-09849`) titled "Event Data Recorders"; an eCFR
+correction cited at **91 FR 31368** (2026-05-27); and a **2026-03-20** notice (`2026-05503`) whose
+language describes a standard requiring **15 essential data elements** and up to **30 additional** for
+vehicles **at or below 8,500 lbs GVWR**. **Whether these are final, proposed or informational was not
+established** — every primary host was unreachable. If the 15+30 element set is a real final rule it
+supersedes the Table I/II picture in T3, and that is the single highest-value item for the next pass.
+
+### T6 — China is the most *data-specific* regime in the world and still produces no open tooling
+
+**GB 39732-2020** (汽车事件数据记录系统), category **M1**, effective for new passenger cars **2022-01-01**
+via a GB 7258 amendment. It is prescriptive where others are vague: lock on **airbag/curtain
+deployment or a speed change ≥ 25 km/h within 150 ms**; **non-volatile** memory; its **own power
+capability** so it records when the main supply fails; **at least three consecutive** collision events;
+data must be **extractable** and protected against tampering or deletion. Elements are tiered —
+**17 A-level** (always) and **43 B-level** (if the vehicle has the function), per a Chinese trade
+summary. Phase-in: new type approvals had to meet **all** requirements including B-level and extraction
+from **2024-01-01**. An alternative path via **GB/T 38892** (video driving recorder) is deemed
+compliant. **Open repos implementing any of it: zero.**
+
+### T7 — Japan and Korea got there first, and the 5-second floor is the one global constant
+
+Japan ran **J-EDR** (Kokujigi **278/2008**) before UN R160 existed and **incorporated R160 into
+national law on 2021-09-30**, with the 01 series planned. Korea has had **KMVSS 56-2** in force since
+**2015**. UN R160 itself was adopted by WP.29 in **March 2021** (37 in favour, 0 against, 2
+abstentions). Via a US Federal Register notice, SAE records that **Korea, Japan, China, the EU and
+Russia all require a minimum of 5 seconds of pre-crash data** — which makes 5 s the only element of
+this plane that is genuinely harmonised, and the US 20 s window now the outlier in the other direction.
+
+### T8 — India's instrument has a 2029 horizon and a contradiction at its centre
+
+**AIS-192**: revised technical requirements reported to apply from **2029-10-01**. Sources **conflict
+on whether fitment is mandatory**: one reports EDRs becoming mandatory from that date, another states
+the notification does **not** make installation compulsory in every passenger car but requires that
+recorders **which are fitted** comply, and a third calls AIS-192 a **draft** with mandates pending. One
+report states AIS-192 **excludes personal identification, location, date and time** from its
+crash-data elements — which, if accurate, makes it the most privacy-restrictive element set found and
+also the least useful for reconstruction. **The contradiction is printed, not resolved.**
+
+### T9 — DSSAD is the duty nobody has noticed, and it is already in this KB's blind spot
+
+The Data Storage System for Automated Driving is the EDR's sibling: where the EDR remembers a crash,
+DSSAD records **when the automated system was engaged and when it handed back**. UNECE runs a joint
+**EDR-DSSAD** informal working group under GRSG. This KB holds `DSSAD` 3 times, `GRSG` **0** times and
+`R169` **0** times before today. Open supply: **zero real repos** — the search returns 76 keyboard-mash
+results. As ALKS-type approvals spread, the handover log becomes the liability artifact in every
+automated-driving dispute, and there is no open tooling and no agent for it anywhere.
+
+> ### 🔴 Evidence grade for this whole section
+> **No primary regulatory text was read.** `eur-lex.europa.eu`, `www.federalregister.gov`,
+> `www.ecfr.gov`, `unece.org` and `www.govinfo.gov` all return **HTTP 000** through this session's
+> proxy, and the fetch path reports them as outside the session's allowed domains — a **policy
+> denial, not a transient failure**. This is the **sixth consecutive pass** with no primary legal
+> source (after `rsa.ie`/`fmcsa.dot.gov` in pase 19, `climate.ec.europa.eu` in c18, `fda.gov` in c16).
+> Every date, element count and threshold above is **secondary-grade**. Where sources disagree the
+> disagreement is printed rather than resolved. `github.com` and `raw.githubusercontent.com` **do**
+> resolve, so **all licences, stars, forks and `pushed_at` figures are first-hand.**
+
 ## 🔎 New on 2026-12-01 (**ninth pass**) — eleven trends from the **driver-hours / tachograph** plane
 
 Sourcing split for this pass: **licence and repo data is first-hand** (28/28 URLs verified by

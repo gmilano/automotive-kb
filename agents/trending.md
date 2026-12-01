@@ -8,6 +8,53 @@ updated: 2026-12-01
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-01 (tenth pass) — the crash record: **`EDR` is an endpoint-security acronym by 8,828 to 27**, `DSSAD` returns 76 repos of keyboard mash, and the MCP tier for "vehicle telemetry" is **Euro Truck Simulator 2**
+
+**What is new this week on this plane: nothing — and that is the measurement.** The EU heavy-vehicle
+crash-record duty took effect for new types on **7 Jan 2026**, eleven months ago, and the open-source
+agent tier for it is still **empty**. Two first-hand queries return literally zero repos:
+`crash report automation insurance agent` and `automotive compliance agent regulation LLM`.
+
+**The acronym is owned by another industry.** `EDR` = **11,288** repos, `EDR in:name` = **8,828**, and
+the top of both rankings is endpoint detection and response — `tsale/EDR-Telemetry` 2,008★,
+`netero1010/EDRSilencer` 1,921★ (MIT), `tkmru/awesome-edr-bypass` 1,610★,
+`ComodoSecurity/openedr` 2,759★ — alongside pure noise like `Tsuzat/Edra` 680★, a Svelte rich-text
+editor. Zero automotive in the top ten of either sort. The automotive meaning has **27 repos, max 1★**,
+and is reachable only through the phrase `"event data recorder"`.
+
+**`DSSAD` is worse and it is a new collision class.** UNECE's Data Storage System for Automated
+Driving returns **76 repos, every one keyboard mash** — `dssad`, `dssads`, `adsasd`, `d-sa-da-s`,
+`44454545dssada`. Word boundaries do not help (the acronym *is* the token) and reading the description
+does not help (**the description is literally `dssad`**). Both of pase 19's defences fail.
+
+**The MCP tier, sorted by `pushed_at`, is games and consumer car APIs.** `MCP vehicle telemetry` = 13
+repos; the live ones are `szkele1145/ets2-mcp` (**Euro Truck Simulator 2**), `Ananas2916/delta-suite`
+(Assetto Corsa race engineering, MIT), `Zenotech-bv/teslafi-mcp` (MIT, 2★, TeslaFi API) and
+`priyanshu3027/rov-telemetry-mcp` (an **underwater** ROV). The one MCP-shaped artifact with any
+on-plane relevance is `sparesparrow/mia` (MIT 1,065 B `f831d622e2ba`, 3★, pushed 2026-11-29), and it is
+a telemetry platform, not a record reader.
+
+**The only on-plane agent artifact found anywhere** is
+[Haivan160001/regulation-search](https://github.com/Haivan160001/regulation-search) — MIT
+(1,068 B `d06dab238ba2`), **1★**, pushed 2026-08-31: a local RAG over UNECE vehicle regulations that
+answers with an exact Annex/paragraph/page citation. A one-star side project is the state of the art
+for querying the instrument that governs every new bus and truck type in Europe.
+
+**New entrants this quarter, all off-plane.** Sorted by `pushed_at`, `"event data recorder" vehicle`
+yields `Hrishikesh-sinha/Event---Data---Recorder-For---Light-Electric-vehicle-` (2026-11-03),
+`priyanshu-6578mishra/Event-data-Recorder-for-light-electric-Vehicle-` (2026-10-25),
+`bharath398/Car_Black_Box` (2026-09-24), `JITH1/Automotive-Event-Data-Recorder-Black-Box-PIC18F4580`
+(2026-09-17), `Shaun0412/Car-Black-Box` (2026-09-12), `Pi-vardhan/CarBlackBox` (2026-09-08) — **all
+0★, all unlicensed, all PIC/Arduino coursework.** The namespace gains members monthly and never
+matures. ⛔ And `nicanornicolas/autoxpress-agent` (1★) carries `NOASSERTION` over a LICENSE titled
+**"# PROPRIETARY SOFTWARE LICENSE NOTICE"** — not open source.
+
+**The trend to watch, stated so the next pass can falsify it:** the duty bit in EMEA eleven months ago
+and produced **no** open supply. Pase 19's plane (the tachograph) produced **eight permissive repos**.
+Same industry, same engineers. The difference is that the tachograph has a **published file format**
+(`.DDD`) and the crash record has **none in any region**. If a regulator publishes an EDR container
+format, expect supply within two quarters. Until then, expect this section to say "nothing" again.
+
 ## 2026-12-01 (ninth pass) — driver hours: **the mature parser is AGPL, the permissive tier is weeks old**, and `tachograph agent` returns two AI-agent dashboards and nothing automotive
 
 **Plane:** driver hours / duty time / the tachograph record. Virgin by whole-word control grep —
