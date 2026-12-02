@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🗺️ Market map — Automotive
@@ -492,6 +492,57 @@ adoption figures instead — they are more consistent and more useful in a sales
 ## Opportunities by region
 
 ### North America
+
+#### 989-M-NA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the US has no certificate of conformity at all.** It regulates a *sticker* and a *printing standard*, and that one design choice is why the open supply is zero
+
+**The finding, from NHTSA's own words.** There is no US federal analogue of the EU certificate of
+conformity. NHTSA states that a manufacturer's certificate of origin (MCO) or statement of origin (MSO)
+*"may"* be required by **some States** to register a new vehicle, and that **"These are not federally
+required documents."** NHTSA further states it is **not responsible for titling or registering motor
+vehicles** at all. [source: NHTSA *Importation and Certification FAQs* — note that page is itself very
+old, flagged in the search result]
+
+**What the federal government does require is a label.** Under **49 CFR Part 567**, the manufacturer must
+**permanently affix** a certification label in a prescribed location identifying the manufacturer, the
+date of manufacture, and the conformity statement: *"This vehicle conforms to all applicable Federal motor
+vehicle safety standards in effect on the date of manufacture shown above."* [source: 49 CFR § 567.4 via
+Cornell LII; NHTSA *New Manufacturer's Handbook*]
+
+**And what the states require is a print job.** Colorado's rule (**1 CCR 204-10-22**) requires the MCO to
+adhere to the **printing standards specification published by AAMVA**. The instrument of conformity in
+North America is therefore **a physical artefact governed by a typography specification**, multiplied by
+fifty jurisdictions.
+
+> 🔴 **This is pase 19's rule confirmed a third time and it is now the most reliable predictor in this
+> KB.** *A published file format, not a published duty, is what creates open supply.* The EU published an
+> XML schema and got **one** repo. The US published a **printing standard** and got **zero** — there is
+> nothing to integrate against, because the deliverable is ink on paper and a riveted plate.
+
+**Where the US is genuinely ahead, and it is the only integration surface that exists:** **vPIC**, NHTSA's
+vehicle product information catalogue, is a real public API with real permissive clients —
+[`ShaggyTech/nhtsa-api-wrapper`](https://github.com/ShaggyTech/nhtsa-api-wrapper) **MIT** (40★) and
+[`cardog-ai/corgi`](https://github.com/cardog-ai/corgi) **ISC** (332★, built on a customised VPIC dataset).
+**The US published its *type* data openly and its *per-vehicle conformity* not at all.** That split is
+exactly invertible with the EU, which exposes the per-vehicle certificate and keeps the type data behind
+approval authorities.
+
+**The opportunity, stated honestly and it is the smallest of the five regions.**
+
+1. **Do not sell an eCoC product into North America.** The instrument does not exist. An engagement
+   framed that way will fail at the first conversation with a state DMV.
+2. **The real NA plane is electronic titling (ELT) at dealer onboarding** — MCO/MSO capture, VIN
+   verification against vPIC, and the 50-state variance in whether an out-of-state electronic title
+   transmission is accepted at all (one commercial source reports some states refuse them; **unverified**).
+   That variance table is a billable artefact in itself and **no open source holds it**.
+3. **The arbitrage play: a US-domiciled OEM or importer exporting to the EU is now subject to the EU duty**
+   regardless of the US position. A Detroit- or Monterrey-built vehicle destined for the EU needs a sealed
+   IVI XML. **Sell P504 to North American manufacturers as an export-compliance obligation, not a domestic
+   one.** This is the correct framing for an NA engagement on this plane and the only one with a dated duty
+   behind it.
+
+⚠️ **Gaps declared.** No current authoritative review of federal AV/AI rules was obtained. State-level ELT
+rules were **not** verified against any state DMV. The NHTSA FAQ page relied on above is old by its own
+timestamp. No primary text was readable this pass (see the network defect in `repos/foundations.md`).
 
 #### 985-M-NA 🆕 2026-12-01 (tenth pass) — the crash record: **the US does not mandate the recorder at all — it mandates that someone sell the download tool**, and that one design choice explains why the open supply is zero
 
@@ -1252,6 +1303,82 @@ API. Where the sticker disappears, the **buyer's and the insurer's** need for ev
 which is the commercial form that demand takes.
 
 ### EMEA
+
+#### 989-M-EMEA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the duty bit on 5 July 2026, the paper window shut on 29 November 2026 — three days before this pass — and the entire open-source response is one MIT repo with zero stars**
+
+**This is the best-configured engagement in this KB: a live duty, a published schema, a disintermediated
+incumbent, and essentially no competition.**
+
+**The duty.** Regulation (EU) **2018/858**, Chapter VI (Articles **36–38**), certificate of conformity and
+markings. From **5 July 2026**:
+
+- the manufacturer must make the certificate available to the approval authority that granted whole-vehicle
+  type-approval as **structured electronic data**, **free of charge** and **without undue delay** after
+  production;
+- the manufacturer is **no longer obliged to issue a paper certificate with each vehicle**, provided the
+  electronic version is made available;
+- Member States must make certificates **accessible to the public by vehicle identification number**, via
+  a **common secure exchange system**;
+- Member States must be able to **exchange** electronic certificates with each other from the same date;
+- the manufacturer must **keep a copy of each certificate for 10 years** from the date of production.
+
+[source: WebSearch quoting the EUR-Lex consolidated text **02018R0858-20260802**. ⚠️ **EUR-Lex itself was
+HTTP 000 from this session** and the article text was **not** read directly — see the network defect.]
+
+**The format and the implementing layer.** The payload is **IVI** — *Initial Vehicle Information* — XML.
+Per the **EUCARIS** knowledge base, **IVI 2.0 becomes mandatory 5 July 2026** and the format/exchange
+rules sit in Implementing Regulation **(EU) 2021/133**. The certificate's content and official DE/EN/FR
+wording are **Annex VIII of Implementing Regulation (EU) 2020/683**, as amended by **(EU) 2025/1706**
+[source: the `NOTICE` file of `dealerweb/ecoc`, which uses that wording and attributes it]. The signature
+standard is reported as Implementing Regulation **(EU) 2024/1061**, with an **Advanced Electronic Seal**
+as the minimum for most e-CoC submissions [source: **Digidentity**, a QTSP vendor — ⚠️ **not verified
+against the regulation**, and a vendor has a commercial interest in the answer].
+
+> 🔴 **THE DATE THAT MAKES THIS PASS URGENT, AND THE CONFLICT IN IT, RECORDED AS A CONFLICT.**
+> Member States agreed a **transitional arrangement allowing paper CoCs or eCoC print-outs until
+> 29 November 2026 at the latest**. **Today is 2026-12-02: that window closed three days ago.**
+> ⚠️ **The sourcing disagrees and the disagreement matters.** Several commercial CoC-resale sites state
+> flatly that paper CoCs became **"legally invalid across the entire European Union"** on that date. That
+> is a **stronger claim than the official-sounding sources support**, and those sites **sell paper CoCs**,
+> so they are not disinterested. **Do not quote the strong version to a client.** The defensible statement
+> is: *the transitional tolerance expired 29 Nov 2026; the precise consequence per Member State was not
+> verifiable from this session and is the first thing to confirm.*
+
+**Who already built the state side.** Germany's **KBA** runs a **public eCoC retrieval by VIN** at
+`kba-online.de/ivicoc_prod/public-access/webapp` — a Member State visibly discharging the
+public-accessibility duty. **HTTP 000 from this session.** The schema and message book (**IVI 2.0 XSD of
+2026-09-28**, message book **v3.1**) sit on the **EUCARIS** portal; the field dictionary comes from
+**EReg Topic Group XII**'s IVI message book **v1.11 of 2025-04-02**. **None of these three bodies has a
+public repository.** `EUCARIS`, `EReg` and `KBA` all censused **0** in this KB before this pass.
+
+**The incumbent being dissolved by statute — and this is the commercial opening.** A substantial services
+industry exists purely to **obtain and resell** paper CoCs (`eurococ.eu`, `coceurope.eu`, `321coc.eu`,
+`e-coc.eu`, `homologa.eu`). Their product is *getting you the document*; the regulation makes the document
+**retrievable by VIN from the authority, free of charge**. **An incumbent's moat removed on a published
+date, with no replacement workflow built, is the most sellable configuration in this entire knowledge
+base.**
+
+**The opportunity, by priority:**
+
+1. **P504 (eCoC reconciliation gate)** to OEMs, importers and large dealer groups — the duty is live and
+   the open-source answer is one reader with a disclaimer.
+2. **P505 (bulk disintermediation)** to fleet importers and leasing companies, whose pain is **exception
+   handling at volume**, not retrieval. ⚠️ **Phase 1 is a Member-State endpoint survey, not a build** —
+   27 authorities, 27 front doors, several with no machine interface.
+3. **The comprehension layer, which is where the money actually is.** `dealerweb/ecoc` exists because the
+   IVI data set is *"hundreds of fields and codes that nobody can read."* **The duty was digitised; the
+   comprehension was not.** Every downstream actor — dealer, registration clerk, insurer, buyer — needs the
+   XML turned into a decision, and only one unstarred MIT package attempts it.
+
+**GB has diverged and the divergence is unverified.** DVLA first registration currently needs a type
+approval number beginning **'e', 'p', 'g' or 'n'**; national **IVA/MSVA** schemes remain valid; a GB
+conversion IVA from the **VCA** costs **£100**; first registration is **£55**, V55/4 for new and V55/5 for
+used, with the **V5C** issued afterwards. One commercial source claims GB required full **GB or UKNI**
+approval for M and N categories from **February 2026** and moves to **GB certificates of conformity** after
+a transition ending **July 2026** — ⚠️ **single commercial source, not confirmed by GOV.UK, do not rely on
+it.** If true it means a **second, incompatible conformity document** for the same vehicle, which would
+double the integration surface. **Confirming this is the highest-value EMEA follow-up after the EUR-Lex
+read.**
 
 #### 985-M-EMEA 🆕 2026-12-01 (tenth pass) — the crash record: **the duty bit eleven months ago, it runs on R169 and not R160, and for the first time in this KB an EMEA data duty produced *no* open supply**
 
@@ -2077,6 +2204,105 @@ identifiable.
 
 ### APAC
 
+#### 989-M-APAC 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **China built the strictest transmission regime on Earth and a quota that bites on 1 Jan 2027; Japan's instrument lets the vehicle skip inspection entirely and was falsified at scale; Korea's instrument is the manufacturer's own word**
+
+APAC has **three of the four most interesting instruments on this plane** and **zero open-source
+artefacts**. Every search was run in-language and every result was a false positive
+(`intel/trends.md` N108).
+
+**🇨🇳 China — the duty is a *deadline*, not a document, and it is enforced at the number plate.**
+Per the joint **MIIT (工业和信息化部) / MPS (公安部)** notice, applied from **2026-06-15**:
+
+- the manufacturer issues the factory conformity certificate (**出厂合格证**) with the vehicle and must
+  **transmit its electronic information within 48 hours**;
+- the transmitted data must be **consistent with the certificate, the actual vehicle's technical
+  parameters, and the parameters in the MIIT product Announcement** (《道路机动车辆生产企业及产品公告》);
+- from that date, traffic-police registration **verifies the certificate online** against the Announcement
+  and the management system: **consistent → the vehicle is plated; inconsistent → registration is
+  refused**;
+- for domestic passenger cars in the pre-inspection programme, VIN electronic records and standard photo
+  images are uploaded in advance, so **no paper VIN rubbing film or paper photographs need accompany the
+  vehicle**.
+
+**Sanctions escalate to the right to sell.** Failure to transmit → MIIT orders rectification and may
+**suspend the enterprise's certificate electronic-information transmission** — which means its vehicles
+cannot be registered at all. Earlier rules add public censure, time-limited rectification, up to
+**revocation of the vehicle production licence**.
+
+> 🔴 **The future deadline, and it is 30 days out.** Per the **MIIT Equipment Industry Development Center**
+> notice of **2026-09-29**: an upload after 48 h counts as **late**, requiring an **online late-upload
+> application with written explanation** and completion **within 3 days** of approval. And **from
+> 1 January 2027, amendments to certificate information are subject to an annual quota, provisionally
+> 0.5% of the previous year's upload volume.**
+>
+> **Why that number reshapes the system.** A 0.5% amendment quota turns data quality from an operational
+> nuisance into a **rationed, exhaustible resource**: a plant shipping 400.000 units gets roughly **2.000
+> corrections for the entire year**. The agent's job is therefore to **prevent** amendments, not file them
+> — validate against the Announcement *before* transmitting, inside the 48-hour window, and rank by
+> amendment risk. **This is `compose/patterns.md` P506 and it is the most concrete unbuilt product in this
+> KB.**
+
+**An important nuance that stops an overclaim.** The same notice says MIIT and MPS will **jointly conduct
+research on 合格证电子化** — making the certificate *itself* electronic. So China's current regime is
+**electronic *information about* a paper certificate**, not a dematerialised certificate. **China is
+stricter than the EU on transmission and behind it on dematerialisation.** Anyone who tells a client China
+has "gone paperless on conformity" is wrong in a checkable way.
+
+**🇯🇵 Japan — the certificate that *replaces* the inspection, and the scandal that followed.** Under the
+type-designation (型式指定) system the manufacturer inspects each vehicle for standards compliance and
+issues a **完成検査終了証** (completion inspection certificate), which lets the vehicle **skip presenting
+the physical car at new registration**. That is a far stronger delegation than anything in the EU regime:
+**the manufacturer's certificate substitutes for the state's physical check.**
+
+It was falsified at scale. After the **2017 Nissan and Subaru** completion-inspection scandals, MLIT moved
+the inspector requirements into the ministerial ordinance and **barred editing of inspection records**, and
+added production-line vehicle checks and **unannounced audits** (following the 2016 fuel-economy test
+fraud). A MLIT notice (国自総第193号, revised **2023-09-25**, published Jan 2024) governs issuance and
+record-keeping and the procedure where a certificate is **issued in error — which must be reported to the
+Minister**.
+
+> **The architectural lesson, and it generalises beyond Japan:** where a manufacturer's own attestation
+> substitutes for a state inspection, **the integrity of the record is the entire control**, and Japan's
+> regulatory answer was to make records **non-editable** and errors **reportable to a minister**. That is
+> precisely an **append-only, attributed, reportable log** — a software shape. **No open artefact
+> implements it.** ⚠️ Searched for 2024–2026 enforcement actions and **found none in results**; the
+> well-publicised 2024 Japanese certification irregularities concerned **type-designation applications**,
+> which are a *different* instrument from 完成検査 — **do not conflate the two**.
+
+**🇰🇷 Korea — the instrument is self-certification, so there is no certificate to integrate with.** Korea
+operates **자기인증** (self-certification) against **KMVSS**, rather than state type approval; **KATRI** is
+the designated performance test agent. Makers wishing to self-certify must establish a **CSMS** and obtain
+certification from the **Minister of Land, Infrastructure and Transport**; where violations are found in
+sold vehicles, **sales may be ordered stopped**. [sources: ATIC, FESCARO, KATRI/UN ESCAP — all secondary]
+
+**🇮🇳 India — the instrument exists, is filed by the dealer, and has one unlicensed scraper.**
+**Form 22** under **CMVR Rule 47(1)(g)** is the manufacturer's *"Road-Worthiness Certificate For Compliance
+to Emission and Noise Standards"*, issued by the manufacturer or importer, with the manufacturer's
+signature printed on it. **Form 22-A** splits **Part I (manufacturer) / Part II (body builder)** for
+separately-bodied vehicles — a genuine two-party conformity chain. Filing runs through **dealer-point
+registration on VAHAN** (per a **MoRTH notification of 2018-12-04** mandating dealers file directly), where
+Form 22 is a **mandatory upload** alongside Forms 20 and 21. ⚠️ One secondary guide claims physical Form 20
+submission has not been accepted in most states since **March 2026** — **single non-official source,
+unverified.**
+
+**The opportunity, by priority:**
+
+1. **P506 (China pre-transmission validation + quota ledger)** — a dated duty 30 days out, a hard numeric
+   constraint, zero open supply, and a sanction that reaches the right to sell. **Build, not compose**, and
+   say so in the proposal.
+2. **Japan: the non-editable completion-inspection record.** The regulator has already specified the
+   software shape (immutable, attributed, minister-reportable). Sell the record, not the inspection.
+3. **India: the two-party Form 22 / 22-A chain** at dealer point. The only existing artefact
+   (`RevTpark/vahan-scraper`, 11★) has **no licence** and is unusable in a deliverable — so the starting
+   point is zero.
+4. **Korea: deprioritise.** With self-certification there is no third-party certificate to reconcile; the
+   billable object is CSMS evidence, which this KB already covers under the **R155/R156** software-update
+   plane (second pass).
+
+⚠️ **Every claim in this block is secondary-sourced.** `miit-eidc.org.cn` and `mlit.go.jp` were **HTTP
+000** from this session. The **0.5% / 1 Jan 2027** figures and the **48-hour** rule must be re-verified
+against the MIIT texts before they enter a contract.
+
 #### 985-M-APAC 🆕 2026-12-01 (tenth pass) — the crash record: **China wrote the most prescriptive recording rule on Earth and it produced zero open tooling**; Japan and Korea got there years before UN R160; India's instrument is dated 2029 and contradicts itself
 
 **APAC is four regimes, and three of them predate the UN standard.** This is the opposite of the usual
@@ -2887,6 +3113,76 @@ MOT semantics**; the regime mapping is the billable work and the architecture is
 the place to learn what OBD-in-inspection does to pass rates before an EMEA client meets the same question.
 
 ### LATAM
+
+#### 989-M-LATAM 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the instrument exists, is named, and is paper-and-portal in both major markets — but LATAM already runs this exact document architecture in production, for tax invoices, under Apache-2.0**
+
+**🔴 The census trap first, because it nearly cost this pass its LATAM block.** `CAT` returns **19 hits**
+in this KB, which looks like Brazil's *Certificado de Adequação à Legislação de Trânsito* is already
+covered. **It is not. All 19 are false positives**: `CATIA` (11), `CATIA-Systems`, `CATARC` (2), `CATL`
+(1), `CATION` (2) — a CAD vendor, a Chinese research institute, a battery maker and a chemistry word.
+**Zero are the Brazilian instrument.** This is p988's case-sensitivity lesson reproduced one industry
+later, and the extension of the rule is: **a case-sensitive acronym census is still not enough — each hit
+must be read.** An uppercase 3-letter query inside a technical corpus will always collide.
+
+**🇧🇷 Brazil — the CAT, and it is a 60-day human process.** Under **Portaria SENATRAN 990/2022**:
+SENATRAN homologates the vehicle, assigns the **RENAVAM** brand/model/version code, and issues the **CAT**
+in the applicant's name **within up to sixty days** of a properly documented request. Filing is through the
+**SISCAT** online system, **fully digital since 2022-08-28** (per the Ministry of Foreign Affairs, Nota
+Circular 28). Critically, **the CAT does not exempt the owner from proving, at registration, licensing and
+plating, that the vehicle meets current identification and safety rules** — so the CAT is a *precondition*,
+not a *discharge*. A waiver (*dispensa*) route exists; certain diesel utility vehicles require a
+manufacturer declaration plus a technical report with photographs. ⚠️ A fee of **R$ 266** appears in an
+older document and **may be outdated**; Portaria 190/2009 is superseded for most purposes.
+
+**🇲🇽 Mexico — REPUVE, and a decree date that three sources disagree about.** Owners of definitively
+imported vehicles must complete **REPUVE** registration under the *Ley del Registro Público Vehicular*
+(**Arts. 13 and 14**); legal stay is proven by the **pedimento**. The constancia carries an **8-character
+NCI** code and a chip sticker. Imported cars must comply with **NOM-194-SCFI-2015** (structural safety and
+emissions); ⚠️ **no source explained how NOM-194 interacts with the REPUVE constancia** — a real gap.
+
+> ⚠️ **Date conflict, recorded rather than resolved.** On the used-vehicle definitive-import decree:
+> most sources say it **expires 2026-11-30**; one says a later decree **extends it to 2027-11-30**, citing
+> a **DOF publication of 2026-11-27**; another says that extension was only an **anteproyecto published
+> 2026-11-18**. **Today is 2026-12-02, so the original expiry has passed and the status of the extension
+> decides whether a whole import channel is open or shut.** `gov.mx`/DOF was not readable from this
+> session. **This is the single most consequential unverified fact in this block** and any Mexican
+> engagement must confirm it in the DOF first.
+
+**🔴 The architectural find, and it is the most transferable thing in this pass.**
+[`OsirisRoman/sri-ecuador-go`](https://github.com/OsirisRoman/sri-ecuador-go) — **Apache-2.0**, 12★, pushed
+**2026-11-16** — is a Go SDK for **Ecuador's SRI electronic invoicing**: **typed XML, XSD validation,
+XAdES-BES digital signature**. That is the **eCoC architecture exactly** — typed structured document,
+schema-validated, electronically sealed, submitted to a state authority which returns an authorisation —
+built in LATAM, permissively, maintained, **for a tax invoice instead of a vehicle**.
+
+**So the regional asymmetry is the inverse of the usual one in this KB.** LATAM has **no** electronic
+conformity-certificate duty, but it has **a decade of production experience with precisely this document
+pattern**, because Latin American tax authorities mandated sealed structured e-invoicing long before
+Europe mandated sealed structured conformity certificates. **The skills and the permissive code exist in
+the region; the duty does not.** And this KB already recorded the adjacent proof at **N103**: *Chile has
+already shipped an electronic certificate that substitutes for a physical inspection.*
+
+**The opportunity, by priority, and the sequencing is the advice:**
+
+1. **P507 — transplant the e-invoicing pipeline onto the conformity certificate.** Use `sri-ecuador-go` as
+   the **reference implementation of the pattern**, not as a dependency.
+   🔴 **Phase 1 is the legal mapping, not the code**: does the CAT have a structured electronic
+   representation at all, and will SENATRAN accept a sealed submission? **Build the pipeline first and you
+   will own an elegant signer that nothing will accept.**
+2. **Sell the e-invoicing adjacency, which is a credential not a claim.** A LATAM systems integrator can
+   say truthfully that the region's teams have shipped sealed-XML-to-authority pipelines at national scale
+   for years. **That is a stronger EMEA pitch for P504 than most European vendors can make** — the
+   engagement is in Europe and the delivery capability is in LATAM.
+3. **Brazil: the 60-day CAT queue is the automatable object**, not the certificate. A process with a
+   statutory 60-day ceiling, a digital filing channel (SISCAT) and a documentary completeness requirement
+   is a document-assembly and completeness-checking problem — and **nothing open source touches it**.
+4. **Do not sell "Brazil's eCoC" or "Mexico's eCoC."** Neither instrument exists. Selling a European duty
+   into a region that does not have it is the scope error this block exists to prevent.
+
+⚠️ **Declared gaps.** **Nothing found for Argentina, Colombia, Chile or Peru** on this plane — not
+searched in depth beyond Brazil, Mexico and Ecuador, and declared rather than implied. No primary text was
+readable: `gov.br` **HTTP 000**. All Brazilian and Mexican claims above are secondary-sourced and several
+rest on commercial import-advisory sites, which are interested parties.
 
 #### 985-M-LATAM 🆕 2026-12-01 (tenth pass) — the crash record: **the duty may not exist at all — and the word the client will use, "caixa preta", most likely means a *different device under a different regulation*, which is the trap this pass exists to flag**
 
@@ -3831,6 +4127,67 @@ extends CDMX verification beyond emissions, the verificentro network needs a def
 have — and `dvsa/cvs-svc-defects` is MIT and is a worked example of exactly that artefact.
 
 ### Global
+
+#### 989-M-Global 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **one duty, three incompatible sovereign designs, and a 842-to-1 ratio between the substrate and the obligation**
+
+**The one-line summary of the plane.** Every vehicle sold anywhere must prove it conforms to its approved
+type before it can be registered. Four regions discharge that with four different kinds of object, and
+**only one of them is a file**:
+
+| Region | Instrument | Physical form | Integration surface for a vendor |
+|---|---|---|---|
+| **EU** | Certificate of conformity (Reg. 2018/858 Ch. VI) | **Sealed XML (IVI), retrievable by VIN** | **A published schema** — the only one |
+| **US** | 49 CFR 567 label + state MCO/MSO | **A riveted sticker** + 50 state papers to an **AAMVA print spec** | A printing standard |
+| **China** | 出厂合格证 + MIIT/MPS verification | **Paper certificate; electronic *information* within 48 h** | A transmission deadline and a matching rule |
+| **Japan** | 完成検査終了証 | **Manufacturer's certificate substituting for the state's physical check** | A non-editable record requirement |
+| **Korea** | 자기인증 self-certification | **The manufacturer's own attestation** | No third-party certificate at all |
+| **Brazil / Mexico** | CAT (Portaria 990/2022) / REPUVE constancia | **Portal filing; up to 60 days** | A government portal, no API found |
+
+**The measurement that defines the plane.** `certificate of conformity vehicle` returns **exactly one
+repository on all of GitHub**; `VIN decoder` returns **842**. The identity of the vehicle is one of open
+source's better-served niches; the **statutory document that makes that vehicle registrable** is one MIT
+repository with **zero stars**, created **2026-11-04**. Seven further queries across the plane — including
+all three MCP queries — return **zero**.
+
+> 🔴 **The structural reading, and it is this KB's fourth consecutive plane with the same shape.**
+> The incumbent systems all store the **attribute** and none model the **event**. Six EU-region platforms
+> plus the registration flows of five regions record *what the vehicle is*; **nothing records
+> "this certificate was validated, matched to this vehicle, and accepted by this authority, at this time,
+> by this person."** The attribute is a column; the obligation is a flow with a signature. p988 reached the
+> identical conclusion in education (T114), pase 19 in driver hours, pase 20 in crash records. **Four
+> planes, two industries, one result** — this is now the most robust generalisation in the knowledge base
+> and it should be stated as a thesis in any studio pitch, not discovered again each pass.
+
+**The licence topology, which decides whether an engagement is deliverable.** On this plane the permissive
+shell always sits on a copyleft core: the European Commission's own reference validator
+[`esig/dss`](https://github.com/esig/dss) is **LGPL-2.1**, and both honest MIT repos on the plane ship a
+`NOTICE` file disclosing an LGPL dependency they cannot avoid. **There is no permissive reimplementation of
+eIDAS signature validation at any star count.** The compliance is nonetheless cheap if the discipline is
+kept — **LGPL-2.1 used unmodified as a library is usable inside a proprietary deliverable; patch it and you
+publish.** See `intel/trends.md` N105 and N107, and note that **this revises p988's "European public bodies
+publish permissive" rule**, which holds for *tools* and fails for *infrastructure*.
+
+**The global opportunity, in order:**
+
+1. **EMEA first and by a wide margin** — the only region with a live dated duty, a published schema, a
+   disintermediated incumbent and one unstarred competitor (`989-M-EMEA`).
+2. **China second** — a harder duty, a 1 Jan 2027 quota, zero supply, and a sanction that reaches the right
+   to sell (`989-M-APAC`, P506).
+3. **North America as an export obligation, not a domestic one** — the instrument does not exist
+   domestically, but a US- or Mexico-built vehicle destined for the EU is squarely inside the EU duty
+   (`989-M-NA`).
+4. **LATAM as the delivery capability** — the region has shipped sealed-structured-document-to-authority
+   pipelines at national scale for a decade in e-invoicing, which is a credential for European eCoC work
+   rather than a local market (`989-M-LATAM`, P507).
+
+⚠️ **Confidence statement for the whole pass.** **Zero primary legal texts were readable** —
+`eur-lex.europa.eu`, `eucaris.net`, `kba-online.de`, `miit-eidc.org.cn`, `mlit.go.jp` and `gov.br` all
+returned **HTTP 000 / ENOTFOUND**. Ninth consecutive pass with a network defect and the **first where it is
+total**. Every regulatory claim is secondary-sourced and attributed at the point of use; the **two places
+where sources conflict** — the EU paper-validity consequence after 29 Nov 2026, and the status of Mexico's
+used-import decree — are **recorded as conflicts and left unresolved**. All **22** repository URLs
+introduced this pass were re-resolved with `git ls-remote` at publication: **0 dead**. The highest-value
+action for the next pass is a **network allowance for `eur-lex.europa.eu` and `eucaris.net`**.
 
 #### 🆕 2026-11-28 (second pass) — software update: **one evidence pipeline satisfies every region, because the three regimes ask for the same facts in different tenses**
 

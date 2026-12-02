@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,133 @@ updated: 2026-12-01
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🧩 New on 2026-12-02 (eleventh pass) — **P504–P507**, the conformity-certificate / first-registration plane
+
+> ID method per p988: taken from the **real maximum** P-id in this file (**503**), which has known
+> duplicate definitions (P13×3, P40×3, P9/P19/P20/P41/P42/P43×2) that were **not** renumbered blindly.
+> New IDs: **P504–P507**. Every repo named below was URL-probed with `git ls-remote` **at publication
+> time** (0 dead of 22) and the licence-critical ones were **byte-read** from `raw.githubusercontent.com`.
+
+### P504 — eCoC reconciliation gate at first registration (EMEA, the flagship of this plane)
+
+**The duty.** From **5 July 2026**, EU manufacturers make the certificate of conformity available as
+**structured electronic data** (IVI XML), electronically sealed; Member States expose it **by VIN** and
+exchange it; the manufacturer retains a copy for **10 years**. The transitional tolerance for paper and
+print-outs ended **29 Nov 2026**.
+
+**The gap.** Nothing in open source reconciles a certificate against a vehicle and a register. The five
+constituent steps each have a brick; the assembly does not exist.
+
+**The wiring, step by step, with the licence of each leg stated:**
+
+1. **Ingest + schema conformance** — [`sissaschool/xmlschema`](https://github.com/sissaschool/xmlschema)
+   **MIT** (475★) validates the IVI 2.0 document against the published XSD and returns **which field
+   failed**, not a boolean. Wrap it with
+   [`MichaelHallik/robotframework-xmlvalidator`](https://github.com/MichaelHallik/robotframework-xmlvalidator)
+   **Apache-2.0** so conformance is a **test suite** and each failure is a named assertion.
+2. **Seal verification** — [`esig/dss`](https://github.com/esig/dss) **LGPL-2.1**, the Commission's own
+   reference implementation. ⚠️ **Use it unmodified, as a library** — that is the LGPL safe harbour the
+   [`juraj-jumic/eidas-validator`](https://github.com/juraj-jumic/eidas-validator) **MIT** README names
+   explicitly. **Patch DSS and you must publish your changes.** Take `eidas-validator` as the plain-language
+   reporting layer and [`gmb-lib/go-validation-answer`](https://github.com/gmb-lib/go-validation-answer)
+   **MIT** to normalise reports from authorities that answer in different dialects.
+3. **Trust decision** — [`Avenged/TSLSpain.QualifiedTrustList`](https://github.com/Avenged/TSLSpain.QualifiedTrustList)
+   **MIT** parses the Trusted Service List, answering *"is this seal from an authority I am obliged to
+   accept?"* — which is a **legal** question the signature maths does not answer.
+4. **Vehicle identity match** — [`cardog-ai/corgi`](https://github.com/cardog-ai/corgi) **ISC** (332★) or
+   [`sunrise-php/vin`](https://github.com/sunrise-php/vin) **MIT** for ISO-3779 decode. Pick the PHP one
+   if step 5 is in PHP and keep the stack to one runtime.
+5. **Human-readable rendering** — [`dealerweb/ecoc`](https://github.com/dealerweb/ecoc) **MIT**, the only
+   eCoC reader in existence. ⚠️ **Render HTML or the FPDI booklet, not the dompdf PDF**, or the deliverable
+   inherits **LGPL-3.0-or-later** (`repos/foundations.md`, Layer W).
+
+**The field that must not have a default.** The output is a **reconciliation record**, not a certificate:
+`{VIN, IVI version, schema-validation verdict + failing fields, seal status, trust-list decision, trusted
+-list snapshot date, authority queried, timestamp, operator}`. **`accepted_by_authority` is a field a
+human fills.** `dealerweb/ecoc` states the frontier for you — *"not meant to be presented to registration
+authorities"* — and that sentence belongs in the statement of work verbatim.
+
+**Scope error this pattern exists to prevent:** selling "automated eCoC compliance." You are automating
+**validation and comprehension**; the **acceptance** is the authority's act. Sell the gate, not the stamp.
+
+### P505 — The disintermediation play: replace the CoC resale industry (EMEA, commercial)
+
+**The observation, from `verticals/solutions.md` Tier 2.** An entire services layer (`eurococ.eu`,
+`coceurope.eu`, `321coc.eu`, `homologa.eu`, `e-coc.eu`) exists to obtain and resell paper CoCs to
+importers and private buyers. The 2018/858 regime makes the certificate **retrievable by VIN from the
+authority, free of charge** — Germany's KBA portal already does exactly that.
+
+**The wiring.** P504's legs 1–5 behind a **bulk** workflow: a VIN list in, per-vehicle
+{retrieved · validated · sealed-verified · rendered} out, with per-VIN exceptions queued for a human. The
+margin is not in the retrieval — it is in **exception handling at volume**, because a fleet importer with
+400 vehicles gets 400 XML files and perhaps 15 problems, and the 15 are the product.
+
+**Honest costing.** The retrieval endpoints are **per-Member-State and undocumented publicly** — the KBA
+portal was **HTTP 000** from this session and was never read. **Phase 1 of any such engagement is an
+endpoint-availability survey across target Member States, not a build.** Anyone who prices the build
+first will discover that 27 authorities expose 27 different front doors, several with no machine
+interface at all.
+
+### P506 — The 48-hour transmission monitor and the quota that bites on **1 Jan 2027** (APAC / China)
+
+**The duty, which is a *deadline*, not a document.** Per the MIIT/MPS joint notice applied from
+**2026-06-15**: a manufacturer must transmit the conformity certificate's electronic information **within
+48 hours** of issuing it with the vehicle, and the data must match the certificate, the physical vehicle's
+parameters **and** the MIIT product Announcement. At registration the police verify online — **match and
+the vehicle is plated; mismatch and it is refused.** Sanctions escalate from ordered rectification to
+**suspension of the enterprise's transmission privilege** — which stops its vehicles being registrable at
+all — up to revocation of production licence.
+
+**The part that makes this urgent and that nobody has built for:** per the MIIT Equipment Industry
+Development Center notice of **2026-09-29**, a late upload (>48 h) requires an **online late-upload
+application with written explanation**, completed within 3 days of approval — and **from 1 January 2027,
+amendments to certificate information fall under an annual quota, provisionally 0.5% of the prior year's
+upload volume.**
+
+**Why that single number changes the system design.** A 0.5% amendment quota converts data quality from an
+operational nuisance into a **rationed, exhaustible resource**. A plant shipping 400.000 vehicles a year
+gets roughly **2.000 corrections for the whole year**. The agent's job is therefore **not** to file
+corrections efficiently — it is to **prevent the need for one**: validate the certificate payload against
+the Announcement parameters **before** transmission, inside the 48-hour window, and rank by amendment-risk
+so scarce quota is spent on the unavoidable cases.
+
+**The wiring.** Reuse P504 legs 1 and 4 (schema/field validation + VIN decode) against the Announcement
+parameter set as the reference; add a **quota ledger** as a first-class object — consumed, remaining, run
+rate, projected exhaustion date — because the client's real question in Q3 2027 will be *"can we afford to
+fix this one?"*
+
+⚠️ **No open-source artefact exists for any part of this.** `合格证` and `出厂合格证` return only false
+positives (`intel/trends.md` N108). This is **build, not compose** — and the honest proposal says so.
+⚠️ **All of the above is secondary-sourced**: `miit-eidc.org.cn` was **HTTP 000** from this session. The
+0.5% figure and the 1 Jan 2027 date must be re-verified against the MIIT text before they go in a
+contract.
+
+### P507 — Transplant the Ecuadorian invoice architecture onto the conformity certificate (LATAM)
+
+**The find.** [`OsirisRoman/sri-ecuador-go`](https://github.com/OsirisRoman/sri-ecuador-go) **Apache-2.0**
+(12★, pushed 2026-11-16) is a Go SDK for Ecuador's SRI electronic invoicing: **typed XML, XSD validation,
+XAdES-BES digital signature.** That is the eCoC architecture exactly — typed structured document,
+schema-validated, electronically sealed — implemented in LATAM, permissively, for a **tax invoice**.
+
+**Why this matters more than it looks.** LATAM has no eCoC duty. It has **Brazil's CAT** (Portaria
+SENATRAN 990/2022, filed through SISCAT, up to **60 days** to issue) and **Mexico's REPUVE** constancia
+with its 8-character NCI — both **paper-and-portal** instruments. But LATAM *does* have, in e-invoicing,
+**a decade of production experience with exactly this document pattern** and permissive code to show it.
+This KB already recorded the adjacent case at **N103**: *Chile has already shipped an electronic
+certificate that substitutes for a physical inspection.*
+
+**The wiring.** Take `sri-ecuador-go`'s document pipeline as the **reference implementation of the
+pattern**, not as a dependency: typed struct → XSD validation → XAdES signature → authority submission →
+authorisation record. Point it at the CAT/RENAVAM payload instead of the invoice payload. Legs 2 and 3 of
+P504 (DSS + trusted lists) substitute for the Ecuadorian certificate authority.
+
+**The honest sequencing, and it inverts the obvious order.** **Phase 1 is the legal mapping, not the
+code**: does the CAT have a structured electronic representation at all, and does SENATRAN accept a sealed
+submission? **Phase 2 is the pipeline.** Build phase 2 first and you will have an elegant signer with
+nothing that will accept its output. **Do not sell "Brazil's eCoC" — there is no such instrument.** Sell
+the pattern, and say plainly that the regulatory precondition is unestablished and was **not verifiable
+from this session** (`gov.br` HTTP 000).
 
 ## Base shape
 

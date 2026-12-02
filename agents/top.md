@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,83 @@ updated: 2026-12-01
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🆕 New on 2026-12-02 (**eleventh pass**) — the **conformity certificate / first-registration** plane: `certificate of conformity vehicle` returns **exactly one repository on all of GitHub**, it is MIT, it has **0★**, and its purpose is to rebuild the paper document the EU abolished
+
+**The measurement, first, because it is the finding.** This plane carries a duty that bit on
+**5 July 2026** across the entire EU, applies to every single vehicle produced, and has a transitional
+window that closed on **29 November 2026 — three days before this pass**. The open-source agent tier for
+it is **one repository**:
+
+| Query (`gh api search/repositories`) | TOTAL |
+|---|---|
+| `certificate of conformity vehicle` | **1** |
+| `COC XML vehicle IVI` | **1** (the same repo) |
+| `eCoC type approval` | **0** |
+| `whole vehicle type approval` | **0** |
+| `vehicle registration certificate parser` | **0** |
+| `mcp server vehicle registration` | **0** |
+| `certificate of conformity mcp` | **0** |
+| `type approval compliance agent LLM` | **0** |
+| `VIN decoder` (the substrate, for contrast) | **842** |
+
+**842 to 1.** The identity of the vehicle is one of the best-served niches in open source; the *statutory
+document that makes that vehicle registrable* is one repository with no stars. This is the widest
+duty-to-supply gap recorded in this KB, and unlike pase 20's EDR gap it is **not** an acronym-collision
+artefact — the repo exists, it is real, and it is alone.
+
+### 🔴 The one repo on the plane, and read its own disclaimer before pricing anything
+
+| Agent / tool | Licence | ★ | Pushed | What it actually does |
+|---|---|---|---|---|
+| [dealerweb/ecoc](https://github.com/dealerweb/ecoc) | **MIT** (1.066 B, sha `43d88bbcd5b5`) | 0 | 2026-11-24 | **The only eCoC artefact in open source.** Pure PHP 8.2+, **no network access**. Reads the **IVI** (Initial Vehicle Information) XML data set — IVI **1.x and 2.0** — and renders it as a readable CoC paper: PDF, A5 booklet or HTML, in **DE/EN/FR**. Created 2026-11-04. |
+
+Its README states the frontier itself, and this is the most useful sentence on the plane:
+
+> "Only the XML is the data set. Anything rendered from it is a reading aid and no certificate of
+> conformity, every page says so. **It is not meant to be presented to registration authorities.**"
+
+**Read that against the calendar.** The EU's transitional arrangement permitted paper CoCs *or eCoC
+print-outs* until **29 Nov 2026** (see `intel/market.md`, EMEA, for the source and the conflict in the
+sourcing). This repo was pushed **2026-11-24, five days before that window closed**, and its entire
+output class is print-outs. The maintainer is not confused about this — the disclaimer is in the repo and
+on every rendered page. **The tool is a reading aid for a document nobody in the building can read, not a
+compliance artefact.** Anyone who sells it as the latter is selling a breach.
+
+### The rest of the tier is signature-validation, not conformity — and that distinction is the engagement
+
+No repo below knows what a vehicle is. They validate the **electronic seal** that makes an eCoC
+authentic, which is the half of the duty that general-purpose eIDAS tooling already covers. All licences
+below are as reported by `gh api -X GET search/repositories`; the two marked ✅ were additionally
+byte-read from `raw.githubusercontent.com`.
+
+| Agent / tool | Licence | ★ | Pushed | What it does, and why it is on this plane |
+|---|---|---|---|---|
+| [juraj-jumic/eidas-validator](https://github.com/juraj-jumic/eidas-validator) | **MIT** ✅ (1.068 B, sha `ae935aa332c4`) | 0 | 2026-10-12 | Plain-language validator for qualified e-signatures in PDFs, **built on EU DSS**. Milestone M1 = trusted lists. Emits `--engine-report` DSS XML for the technical view. **Its own README: "MIT. EU DSS is LGPL-2.1 and is used unmodified as a library; see NOTICE."** |
+| [toresoft/sign-verify](https://github.com/toresoft/sign-verify) | **GPL-3.0** | 0 | 2026-11-07 | REST service for eIDAS signature verification (PAdES, CAdES, XAdES, JAdES, ASiC), built on EU DSS. The same engine as the row above, **wrapped under copyleft instead of MIT** — see `intel/trends.md` N105. |
+| [vystydp/signinspector](https://github.com/vystydp/signinspector) | **MIT** | 0 | 2026-05-17 | Browser-side validation of digitally signed PDFs including eIDAS/PAdES. Runs client-side, so the document never leaves the operator's machine. |
+| [gmb-lib/go-validation-answer](https://github.com/gmb-lib/go-validation-answer) | **MIT** | 0 | 2026-11-17 | Normalises qualified signature-validation reports into one stable wire-ready answer. The glue you need when two authorities hand back different report dialects. |
+| [DanBondarenko/digidocpp-rs](https://github.com/DanBondarenko/digidocpp-rs) | **Apache-2.0** | 4 | 2026-11-30 | Safe Rust bindings to `libdigidocpp`: create and validate eIDAS signatures in ASiC-E/XAdES containers. Pushed two days before this pass. |
+| [brifle-de/ex_crypto_sign](https://github.com/brifle-de/ex_crypto_sign) | **MIT** | 2 | 2025-12-15 | Elixir library to create and validate XAdES signatures. |
+| [Avenged/TSLSpain.QualifiedTrustList](https://github.com/Avenged/TSLSpain.QualifiedTrustList) | **MIT** | 0 | 2025-07-07 | Accesses and parses the **Trusted Service List** of qualified trust providers. The piece that answers "is this seal from an authority I must accept?" |
+| [Haivan160001/regulation-search](https://github.com/Haivan160001/regulation-search) | **MIT** | 1 | 2026-08-31 | Local RAG over **UNECE vehicle regulations**, answering with the exact citation (Annex, paragraph, page). German-language description. The only retrieval agent in this KB that cites regulation text positionally rather than paraphrasing it. |
+| [RevTpark/vahan-scraper](https://github.com/RevTpark/vahan-scraper) | **NONE** ⚠️ | 11 | 2026-04-22 | Scraper for India's **VAHAN** registry. The only artefact found anywhere touching the Indian end of this plane — and it has **no licence**, so it is unusable in a client deliverable. |
+
+**Nine real rows. Nine real repos. One of them is the duty; eight are the seal and the registry around
+it.** No row here is a header, a template or an example. If the table looks short for a plane this large,
+that is the plane, not the table.
+
+### What is NOT here, searched and empty
+
+- **No MCP tier at all.** Three independent queries return 0 (table above). Every other plane in this KB
+  has at least a toy MCP server; this one has none.
+- **Nothing that validates an IVI document against its XSD and reports *which field* fails.** The schema
+  is published (IVI 2.0, 2026-09-28, on the EUCARIS portal); no repo consumes it as a conformance check.
+- **Nothing that reconciles an eCoC against a national register.** That is the entire business process at
+  first registration, in every one of the five regions, and open supply is zero.
+- **Nothing on the Chinese, Japanese or Indian instruments.** `合格证` 468 repos / `出厂合格证` 17 /
+  `完成検査` 4 / `Form 22 vahan` 0 — and every single ranked hit is a false positive. See
+  `intel/trends.md` N108 for the collision mechanisms, which are now a reproducible result.
 
 ## 🔎 New on 2026-12-01 (**tenth pass**) — the **crash-record** plane (EDR / DSSAD): the agent tier is **empty**, the acronym belongs to another industry by 8,828 to 27, and the regulated artifact has **no open-source reader anywhere on Earth**
 

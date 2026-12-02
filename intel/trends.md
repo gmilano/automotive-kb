@@ -1,13 +1,161 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🔎 New on 2026-12-02 (**eleventh pass**) — seven trends (**N104–N110**) from the **conformity-certificate / first-registration** plane. **The headline is an internal defect: this KB already uses the acronym `IVI` for something else, and a compiler that merges the two will corrupt both planes.**
+
+> ID method, per p988: new IDs taken from the **real global maximum** (`\bN[0-9]+\b` = 103, with known
+> duplicates at N91–N103 and N18/N64/N65/N69 that were **not** renumbered). This pass is **N104–N110**.
+> The per-pass `T1…Tn` labels used by the ninth and tenth passes are pass-local and are deliberately not
+> continued here.
+
+### 🔴 N104 — **`IVI` means two unrelated things inside this one KB**, and this is the first within-KB acronym collision in the register
+
+`IVI` censuses at **28 hits** in this KB before this pass. Every one of them is **In-Vehicle
+Infotainment** — the cockpit platform plane (third pass, 2026-11-28: *"the cockpit / IVI platform plane"*,
+*"Layer Q: the cockpit / IVI platform plane"*). One further hit, `f-io/LIVI`, is a **substring** of a repo
+name and a third thing again.
+
+On **this** plane, `IVI` is **Initial Vehicle Information** — the XML schema of the EU electronic
+certificate of conformity, published by EReg Topic Group XII and carried on EUCARIS.
+
+**Same three letters. Two unrelated referents. One knowledge base.** Every prior collision in this
+register was between the KB and the outside world — a GitHub query, an acronym owned by another industry
+(`EDR` = endpoint detection, pase 20). **This one is internal.** It is more dangerous than any of them,
+because a compiler building typed entities from these files has no signal to separate them and will
+produce one entity named `ivi` with an infotainment description and a conformity-certificate licence.
+
+**Defence, and it is now a KB-wide rule: an acronym introduced on a new plane must be censused against
+the KB itself before use, not only against GitHub.** On this plane, always write **"IVI (Initial Vehicle
+Information)"** in full on first use in any block, as every block of this pass does.
+
+### 🔴 N105 — **Revision of p988's EMEA rule.** A European public body published this plane's reference implementation under **LGPL-2.1**, not a permissive licence
+
+p988 (education) recorded: *"where a European public body publishes, it publishes permissive"* — the
+evidence being `machinelearningZH/simply-simplify-language`, **MIT**, copyright *Canton of Zurich /
+Department of Justice and Home Affairs*.
+
+**This plane contradicts it at the highest level available.** [`esig/dss`](https://github.com/esig/dss) —
+Digital Signature Service, **1.052★**, the **European Commission's** reference implementation for
+creating and validating advanced electronic signatures, and therefore the thing that validates an eCoC
+seal — is **LGPL-2.1** (byte-read: 26.530 B, sha `dc626520dcd5`).
+
+**The rule survives only if bounded, and the bound is the useful part:**
+
+| | p988's case | this pass's case |
+|---|---|---|
+| Body | a **canton** (sub-national) | the **European Commission** |
+| Artefact | a **tool** solving one task | **infrastructure** others must build on |
+| Licence | **MIT** | **LGPL-2.1** |
+
+**Restated rule: European public bodies publish *tools* permissively and *infrastructure* under weak
+copyleft.** The copyleft is doing deliberate work — it keeps improvements to a pan-European trust
+component in the commons while still permitting proprietary use via unmodified linking. **Do not quote
+p988's rule unbounded to a client in EMEA.**
+
+### N106 — The **`NOTICE`-file licence partition**: one MIT repo, **five** distinct rights regimes, and the API reports one word
+
+`dealerweb/ecoc` is reported by the GitHub API as `MIT`. Its `NOTICE` file partitions the package into
+five regimes **by asset class**:
+
+| Asset | Regime |
+|---|---|
+| The code | **MIT** |
+| `resources/compiled/fields.php` | **EReg** IVI message book **v1.11 of 2025-04-02** (Topic Group XII) |
+| `resources/compiled/fields-2.php` | **IVI 2.0** XML schema of **2026-09-28** + message book **v3.1**, from the **EUCARIS** portal |
+| Item labels, point-49 tables, bodywork/special-purpose codes | Official DE/EN/FR wording of **Annex VIII of Implementing Regulation (EU) 2020/683**, as amended by **(EU) 2025/1706**, and **Annex I of Regulation (EU) 2018/858** — reuse authorised under the EUR-Lex legal notice, *"Only the texts in the Official Journal of the European Union are authentic"* |
+| Own translations where no official wording exists | **MIT** |
+
+**This is the thirteenth licence-naming form in the register and the richest.** p988 recorded
+`LICENSE-CODE` + `LICENSE-CONTENT` (hiraku) partitioning a repo across **two** files; this partitions
+across **five regimes inside one advisory file that no tool parses**. The practical consequence is
+specific: **the field dictionary that makes the tool useful is not MIT — it is standards-body and EU
+material under reuse terms**, and the deliverable's legal basis for shipping those field names is the
+EUR-Lex reuse notice, not the repo's LICENSE.
+
+### N107 — The licence boundary runs **by output format inside a single package** — a first for this KB
+
+Prior passes located licence boundaries between repos (N92: *"opposite directions on the two halves of
+one plane"*) or between components of an ecosystem. Here it runs **inside one MIT package, selected by
+which render method you call**: HTML and the FPDI/FPDF booklet are **MIT-clean**; the dompdf PDF path
+pulls **LGPL-2.1** plus **LGPL-3.0-or-later** (`php-svg-lib`). Full table in `repos/foundations.md`.
+**A licence scan of the repo returns "MIT" and is correct and useless.** The actionable form:
+*the licence of your deliverable depends on a method call, and the method call is a one-line change.*
+
+### N108 — Four collision mechanisms on one plane, and one of them defeats word-boundary matching
+
+| Query | TOTAL | What actually ranks | Mechanism |
+|---|---|---|---|
+| `ecoc` | **8.671** | `EcoCode`, `ecoculture-crm`, `ecocalendario-dati`, `EcoCare`, `ecocanvas-bot` | 🔴 **substring of a productive compound** (*eco-* + c…). **`\b` does not fix this** — the hit is inside a word |
+| `合格证` | **468** | `funNLP` 84.851★, `Some-Many-Books` 26.803★, `SpringCloud` 8.934★ | CJK ideographic-whitespace / sensitive-word corpora |
+| `出厂合格证` | **17** | the same whitespace-wall repos | ditto — **narrowing the CJK query did not help** |
+| `vahan` | **1.455** | `Vahana.jl` (agent-based models), Airbus **Vahana** aircraft, eYantra robotics | a Sanskrit common noun + an aerospace programme |
+| `完成検査` | **4** | QR-code tools, an M&A brokerage, an accounting CSV converter | generic kanji compound |
+
+**`Dujltqzv/Some-Many-Books` (26.803★) ranked in both Chinese queries here — and p988 hit the identical
+repo via `日本語指導` in a different industry.** Three queries, two industries, one repo whose description
+is a wall of ideographic spaces. **This is now a confirmed systematic false-positive generator for *any*
+CJK query, not an anecdote**, and it should be added to a standing exclusion list.
+
+**Defence, confirming p988 and extending it:** search the **mechanism**, not the name — and where the
+acronym is a compound substring, **only a multi-word phrase works**. `certificate of conformity vehicle`
+and `COC XML vehicle IVI` each returned **TOTAL=1** and found the artefact; `ecoc` returned 8.671 and
+buried it.
+
+### N109 — **The regulatory inversion of this plane: the EU abolished the paper and the only open tool makes paper**
+
+The EU regime removed the obligation to issue a paper certificate with each vehicle, made the certificate
+**structured electronic data**, and required Member States to expose it **by VIN**. The transitional
+tolerance for paper CoCs and eCoC print-outs ran to **29 November 2026** — **three days before this pass**.
+The sole open-source artefact on the plane, pushed **2026-11-24**, converts the electronic data set **back
+into a paper document**, and says so.
+
+**This is not a defect in the tool — it is the market telling you where the pain is.** The data arrived as
+hundreds of coded XML fields and the humans who must act on it (dealers, importers, registration clerks,
+buyers) cannot read XML. **The duty was digitised; the comprehension was not.** That gap is the billable
+object, and it is the fourth consecutive plane in this KB where the incumbent system records the
+**attribute** and nobody builds the **event** — here, the event is *"this certificate was validated,
+matched to this vehicle, and accepted by this authority."*
+
+### N110 — **Three sovereign designs for one duty, and only one of them produces a machine-readable file**
+
+Same obligation — *prove this individual vehicle conforms to its approved type before it can be
+registered* — three irreconcilable instruments:
+
+| Region | Instrument | Form | What a vendor can integrate with |
+|---|---|---|---|
+| **EU** | Certificate of conformity, Reg. 2018/858 Ch. VI | **Structured XML (IVI), electronically sealed, retrievable by VIN** | **A file format and a published schema** |
+| **US** | 49 CFR Part 567 certification label + state MCO/MSO | **A sticker riveted to the vehicle**, plus 50 state documents printed to an **AAMVA printing specification** | **A print standard.** NHTSA states MCOs are *"not federally required"* |
+| **China** | 出厂合格证 + MIIT/MPS networked verification | **A paper certificate whose electronic *information* is transmitted within 48 h** and verified against the product Announcement at plating | **A transmission deadline and a matching rule** — full dematerialisation of the certificate itself is still *research* per the notice |
+
+**This confirms pase 19's central claim a third time and sharpens it: a published file format, not a
+published duty, is what creates open supply.** The EU published a schema and got exactly one repo; the US
+published a printing standard and got zero; China published a 48-hour transmission rule and got zero.
+**One repo is still more than zero — and the EU is the only region where a vendor has something to
+integrate against.** Everywhere else the integration surface is a label, a print shop, or a government
+portal with no API.
+
+### 🔴 Declared gaps this pass — searched, empty, and stated so the gap does not look like coverage
+
+- **No open implementation of IVI schema conformance** that reports which field failed. The schema is
+  published; nothing consumes it as a check.
+- **No open eCoC-to-register reconciliation** anywhere, in any region. This is the business process.
+- **No MCP server on this plane at all** — three queries, all zero. Unique among this KB's planes.
+- **Nothing for Japan, Korea or India.** Korea's regime is **self-certification** (자기인증) with KATRI as
+  designated test agent, which means *the manufacturer's own attestation is the instrument* — and no open
+  artefact touches it.
+- **Nothing for Africa or the Middle East** on this plane; not searched in local languages beyond
+  English, and declared rather than implied.
+- **Zero primary legal texts readable.** `eur-lex.europa.eu`, `eucaris.net`, `kba-online.de`,
+  `miit-eidc.org.cn`, `mlit.go.jp`, `gov.br` — **all HTTP 000**. Ninth consecutive pass with a network
+  defect and the first where it is **total**. Every claim this pass is secondary-sourced and attributed.
 
 ## 🔎 New on 2026-12-01 (**tenth pass**) — nine trends from the **crash-record** plane (EDR, DSSAD). **The headline is a control experiment that confirms pase 19's central claim by its negative: four regions, four duties, and because no region publishes a container format, the open supply is zero in all four.**
 

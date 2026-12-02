@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,54 @@ updated: 2026-12-01
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🔎 New on 2026-12-02 (eleventh pass) — the **conformity-certificate** category: the incumbent platform is a **government exchange network with no public repository**, and the commercial tier is a **CoC resale industry** that the EU's own regulation just made redundant
+
+**There is no open-source vertical platform on this plane.** There is no Odoo of vehicle conformity, no
+OpenMRS of type approval. What exists instead is three tiers, and naming them correctly is most of the
+value, because a client will say "our CoC system" and mean any of the three.
+
+### Tier 1 — the state systems (the actual incumbents; none open source)
+
+| System | Who runs it | What it is | Open source? |
+|---|---|---|---|
+| **EUCARIS** | Member State consortium (European Car and Driving Licence Information System) | The network over which Member States exchange vehicle and licence data; per its own knowledge base it hosts the **IVI 2.0 XML schema (2026-09-28)** and **message book v3.1** for the eCoC | **No.** No public repository found. `eucaris.net` HTTP 000 from this session |
+| **KBA eCoC public retrieval** | Kraftfahrt-Bundesamt (Germany) | Public **retrieval of a vehicle's eCoC by VIN** at `kba-online.de/ivicoc_prod/public-access/webapp` — a Member State discharging the regulation's public-accessibility duty | **No.** HTTP 000 from this session |
+| **VAHAN / Parivahan** | MoRTH (India) | National registration backbone; **Form 22** is a mandatory upload in the **dealer-point registration** flow | **No.** One unlicensed scraper exists (`RevTpark/vahan-scraper`, 11★) |
+| **SISCAT** | SENATRAN (Brazil) | Online filing for the **CAT**; fully digital since **2022-08-28**. Assigns the **RENAVAM** brand/model/version code and issues the CAT within **up to 60 days** (Portaria SENATRAN 990/2022) | **No** |
+| **REPUVE** | SESNSP (Mexico) | Public vehicle register; constancia carries an **8-character NCI** and a chip sticker | **No** |
+| **合格证 information system** | MIIT + MPS (China) | Manufacturers transmit conformity-certificate electronic data within **48 h**; from **2026-06-15** police verify it online against the MIIT product Announcement at registration — **mismatch means no plate** | **No** |
+
+### Tier 2 — the commercial CoC industry, and the regulation is dissolving it
+
+A whole services layer exists to **obtain, translate and resell** paper certificates of conformity to
+importers and private buyers — `eurococ.eu`, `coceurope.eu`, `321coc.eu`, `e-coc.eu`, `homologa.eu` and
+others surfaced in this pass's searches. Their product is *getting you the document*. The 2018/858
+electronic regime makes the document **retrievable by VIN from the authority**, free of charge — the KBA
+portal above is exactly that. **This is a vertical whose moat is being removed by statute on a published
+date, which is the most sellable situation in this entire KB**: the incumbent's function is
+disintermediated, and nobody has built the replacement workflow. See `intel/market.md`, EMEA.
+
+### Tier 3 — the open-source tier, which is one package
+
+[dealerweb/ecoc](https://github.com/dealerweb/ecoc) — **MIT**, 0★, PHP, no network access. Not a
+platform; a **reader**. It renders the IVI XML into something legible and says on every page that it is
+not a certificate. See `agents/top.md` for the full reading of its disclaimer.
+
+### What a platform on this plane would have to do, and why none does it
+
+The business process is **reconciliation**, not rendering: take the manufacturer's structured certificate,
+validate it against the published schema, verify the electronic seal against a trusted list, match it to
+the physical vehicle's VIN, and hand the registration authority an answer with an audit trail. **Each of
+those five steps has a permissive or near-permissive brick available** (`repos/foundations.md`, Layer W).
+**Nothing assembles them.** That assembly is `compose/patterns.md` P504.
+
+> ⚠️ **Carried-forward correction of scope.** Do **not** file this plane under the **Digital Product
+> Passport** work in this KB (circularity plane, seventh pass; `DPP` 13 hits, `AAS` 44). A DPP describes a
+> product's materials and lifecycle for circularity; a CoC attests **type-approval conformity at
+> production** and is the precondition for **registration**. Different legal instrument, different
+> counterparty, different deadline. They will converge eventually; they have not converged yet, and
+> merging them in a client conversation will cost credibility.
 
 ## 🔎 New on 2026-12-01 (tenth pass) — the **crash-record** category: there is **no vertical platform at all**, and the incumbent is not a product but a *regulated commercial monopoly on the download tool*
 

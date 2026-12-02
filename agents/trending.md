@@ -1,12 +1,71 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-02 (eleventh pass) — the conformity certificate: **the only eCoC repo on Earth was created 2026-11-04 and pushed 2026-11-24**, five days before the EU's paper window shut — and `ecoc` as a search term returns 8.671 repos of *eco-*anything
+
+**What is new this week on this plane, precisely.** One repository, and it is genuinely new:
+[dealerweb/ecoc](https://github.com/dealerweb/ecoc) — **MIT**, 0★, PHP, **created 2026-11-04**, last
+pushed **2026-11-24**. It is the first and only open-source artefact for the EU's electronic certificate
+of conformity, a duty that applied from **5 July 2026** to every vehicle produced for the EU market. The
+obligation is five months old; its open-source tier is four weeks old and has no stars.
+
+**The timing is the story.** The EU's transitional arrangement allowed paper CoCs *or eCoC print-outs*
+until **29 November 2026** (sourcing and the conflict in it: `intel/market.md`, EMEA). This repo's entire
+function is producing print-outs — PDF, A5 booklet, HTML — and it was pushed **five days before that
+window closed**. Its README draws the line itself: *"Anything rendered from it is a reading aid and no
+certificate of conformity… It is not meant to be presented to registration authorities."* **A reading
+aid is exactly what the plane needs and exactly what cannot be billed as compliance.**
+
+### 🔴 Why this repo was nearly invisible, and the search-methodology result that follows
+
+Three queries, three different answers, same corpus:
+
+| Query | TOTAL | Top of ranking |
+|---|---|---|
+| `certificate of conformity vehicle` | **1** | the real repo |
+| `COC XML vehicle IVI` | **1** | the real repo |
+| `ecoc` | **8.671** | `EcoCode`, `ecoculture-crm`, `ecocalendario-dati`, `EcoCare`, `ecocanvas-bot`, `Ecocycle-Flutter` |
+
+**The acronym is a prefix of a productive morpheme.** `ecoc` matches *eco-* + c-anything, across English,
+Italian and Indonesian, and the top of the recency ranking is sustainability tooling, greenhouse CRM and
+student projects. **Zero** are the certificate of conformity. This is a **new collision mechanism for the
+register** and it is not the word-boundary problem p988 catalogued: `\b` does not help, because the hit is
+a *substring of a compound word*, not a whole-word match. The only defence is the multi-word phrase. See
+`intel/trends.md` N108.
+
+### The signature tier moved this week; the conformity tier did not
+
+Real pushes inside the fortnight, all verified live this pass:
+
+| Repo | Licence | ★ | Pushed | Note |
+|---|---|---|---|---|
+| [DanBondarenko/digidocpp-rs](https://github.com/DanBondarenko/digidocpp-rs) | Apache-2.0 | 4 | **2026-11-30** | Rust bindings for ASiC-E/XAdES eIDAS containers — two days before this pass |
+| [MichaelHallik/robotframework-xmlvalidator](https://github.com/MichaelHallik/robotframework-xmlvalidator) | Apache-2.0 | 6 | **2026-12-02** | XSD validation as a test library — pushed the day of this pass |
+| [opencars/vin-decoder-api](https://github.com/opencars/vin-decoder-api) | MIT | 44 | **2026-11-30** | VIN decode service |
+| [gmb-lib/go-validation-answer](https://github.com/gmb-lib/go-validation-answer) | MIT | 0 | **2026-11-17** | Normalises qualified-signature validation reports |
+| [toresoft/sign-verify](https://github.com/toresoft/sign-verify) | **GPL-3.0** | 0 | **2026-11-07** | eIDAS verification REST service on EU DSS |
+| [esig/dss](https://github.com/esig/dss) | **LGPL-2.1** | 1.052 | 2026-11-04 | The Commission's reference validator |
+
+**The pattern: everything that moved is seal-and-schema plumbing; nothing that moved knows what a vehicle
+is.** The one repo that does know was pushed on 2026-11-24 and has had no activity since.
+
+### 🔴 Declared empty this pass — searched, and genuinely nothing there
+
+- **MCP tier: zero.** `mcp server vehicle registration` 0, `certificate of conformity mcp` 0,
+  `type approval compliance agent LLM` 0. This is the only plane in this KB with **no** MCP presence at all.
+- **China, Japan, India: zero relevant repos, and the searches were run in-language.** `合格证` 468 hits /
+  `出厂合格证` 17 / `完成検査` 4 / `Form 22 vahan` 0 / `vahan` 1.455 — all false positives, mechanisms in
+  `intel/trends.md` N108. The *one* artefact touching any of them is `RevTpark/vahan-scraper` (11★) and it
+  has **no licence**.
+- **Nothing anywhere reconciles a conformity certificate against a national vehicle register** — the
+  actual business process, in all five regions.
 
 ## 2026-12-01 (tenth pass) — the crash record: **`EDR` is an endpoint-security acronym by 8,828 to 27**, `DSSAD` returns 76 repos of keyboard mash, and the MCP tier for "vehicle telemetry" is **Euro Truck Simulator 2**
 

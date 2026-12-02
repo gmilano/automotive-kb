@@ -1,12 +1,75 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-02 (eleventh pass) — the conformity substrate: **the European Commission's own signature validator is LGPL-2.1**, and in this plane the honest MIT maintainers all ship a `NOTICE` file because the substrate underneath them is copyleft
+
+**The measurement.** Eleven substrate repos (Layer W in `repos/foundations.md`), four pushed within a
+fortnight, two pushed within 48 hours of this pass. But the trend worth recording is not velocity — it is
+**licence topology**, and this plane has the clearest instance this KB has measured.
+
+### 🔴 Two independent MIT repos, same plane, same solution to the same problem
+
+| MIT repo | Pushed | The LGPL engine it cannot avoid | How it discloses |
+|---|---|---|---|
+| [dealerweb/ecoc](https://github.com/dealerweb/ecoc) | 2026-11-24 | `dompdf` **LGPL-2.1** + `php-font-lib` **LGPL-2.1-or-later** + `php-svg-lib` **LGPL-3.0-or-later** (PDF output path only) | ships a **`NOTICE`** listing every dependency and its licence |
+| [juraj-jumic/eidas-validator](https://github.com/juraj-jumic/eidas-validator) | 2026-10-12 | [`esig/dss`](https://github.com/esig/dss) **LGPL-2.1** (the whole engine) | ships a **`NOTICE`**; README says *"MIT. EU DSS is LGPL-2.1 and is used unmodified as a library"* |
+
+**Two unrelated maintainers, one month apart, both MIT, both reached for a `NOTICE` file** — an
+Apache-2.0 convention that MIT does not require. They did it because on this plane the permissive shell
+always sits on a copyleft core, and they were honest about it. **The GitHub API reports both as a flat
+`MIT` and shows none of this.**
+
+### The arbitrage, and it is the *inverse* of p988's
+
+p988 (education) found **LibreTranslate AGPL-3.0 17.898★ wrapping argos-translate MIT 6.708★** — same
+engine, and you could simply take the permissive one. **This plane does not offer that escape.** The
+engine *is* the copyleft artefact: `esig/dss` is the European Commission's reference implementation, it is
+**LGPL-2.1**, and there is no permissive reimplementation of eIDAS signature validation at any star count.
+`XAdES signature validation` returns **15** repos total and the only one above 50★ is DSS itself.
+
+**So the two planes teach opposite lessons and both are actionable:**
+- p988: *the stars point at the wrong answer — drop down to the permissive engine.*
+- this pass: *there is no permissive engine; price the LGPL compliance instead of pretending it away.*
+
+And the compliance is cheap **if** you keep the discipline the eidas-validator README names: LGPL-2.1
+**used unmodified as a library** is usable inside a proprietary deliverable. Patch DSS and you publish.
+That one sentence is the difference between a billable engagement and a licence incident.
+
+### Substrate pushes this fortnight
+
+| Repo | Licence | ★ | Pushed |
+|---|---|---|---|
+| [MichaelHallik/robotframework-xmlvalidator](https://github.com/MichaelHallik/robotframework-xmlvalidator) | Apache-2.0 | 6 | **2026-12-02** |
+| [DanBondarenko/digidocpp-rs](https://github.com/DanBondarenko/digidocpp-rs) | Apache-2.0 | 4 | **2026-11-30** |
+| [opencars/vin-decoder-api](https://github.com/opencars/vin-decoder-api) | MIT | 44 | **2026-11-30** |
+| [sunrise-php/vin](https://github.com/sunrise-php/vin) | MIT | 88 | 2026-11-20 |
+| [idlesign/vininfo](https://github.com/idlesign/vininfo) | BSD-3-Clause | 154 | 2026-11-15 |
+| [OsirisRoman/sri-ecuador-go](https://github.com/OsirisRoman/sri-ecuador-go) | Apache-2.0 | 12 | 2026-11-16 |
+| [esig/dss](https://github.com/esig/dss) | LGPL-2.1 | 1.052 | 2026-11-04 |
+
+### Instrument result: licence **byte-forms**, and MIT now has five of them in this register
+
+| Repo | Declared | Bytes | sha256 (12) | First line |
+|---|---|---|---|---|
+| `dealerweb/ecoc` | MIT | **1.066** | `43d88bbcd5b5` | `MIT License` |
+| `juraj-jumic/eidas-validator` | MIT | **1.068** | `ae935aa332c4` | `MIT License` |
+| `sissaschool/xmlschema` | MIT | **1.131** | `de71695b2db6` | `The MIT License (MIT)` |
+| `cardog-ai/corgi` | ISC | **743** | `039f667487a3` | `ISC License` |
+| `esig/dss` | LGPL-2.1 | **26.530** | `dc626520dcd5` | `GNU LESSER GENERAL PUBLIC LICENSE` |
+
+Two MIT files **two bytes apart** (1.066 vs 1.068), both titled `MIT License`, different sha — a
+copyright-line length difference, **identical grant**. Added to p988's MIT forms at 1.062 B and 1.063 B
+(title removed entirely), **MIT now has five distinct byte-forms across two passes**. New families this
+pass: **LGPL-2.1 at 26.530 B** and **ISC at 743 B** — neither was in the register. Confirms the hard rule
+unchanged: **sha256 identifies the file, not the grant; size can differ with the grant identical, and be
+identical with the grant different.** Anyone deduplicating by `(label, size)` will merge revisions.
 
 ## 2026-12-01 (tenth pass) — the crash-record substrate: **twelve permissive repos, nine pushed inside a fortnight**, under a domain layer with zero repos in it — and a 2,979★ repo whose licence exists only in `.c` headers
 

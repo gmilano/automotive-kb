@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-01
+updated: 2026-12-02
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,80 @@ updated: 2026-12-01
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🆕 Added 2026-12-02 (**eleventh pass**) — **Layer W: the conformity-certificate substrate**, 11 repos, and the licence boundary runs **through one package, by output format**
+
+This layer is the stack you would actually assemble to handle an **eCoC**: parse the XML, validate it
+against its schema, verify the electronic seal, resolve the VIN, render something a human can read.
+Every piece exists and most of it is permissive. **The duty layer above it is one repo with no stars**
+(see `agents/top.md`). That is the shape of this plane: a well-provisioned substrate under an empty
+obligation layer — the same asymmetry p988 measured in education, reproduced in automotive.
+
+Licences marked ✅ were **byte-read** from `raw.githubusercontent.com` this pass (size + sha256 given);
+the rest are as reported by `gh api -X GET search/repositories`. All 22 URLs introduced this pass were
+re-resolved with `git ls-remote` **at publication time**: **0 dead**.
+
+### Seal and schema — the half of the duty that is solved
+
+| Repo | Licence | ★ | Pushed | Role on this plane |
+|---|---|---|---|---|
+| [esig/dss](https://github.com/esig/dss) | **LGPL-2.1** ✅ (26.530 B, sha `dc626520dcd5`) | 1.052 | 2026-11-04 | **The European Commission's own reference implementation** of advanced electronic signature creation, extension and validation. Everything on this plane that verifies an eCoC seal is this library or a wrapper around it. **Weak copyleft, not permissive — see the revision in `intel/trends.md` N105.** |
+| [sissaschool/xmlschema](https://github.com/sissaschool/xmlschema) | **MIT** ✅ (1.131 B, sha `de71695b2db6`) | 475 | 2026-06-30 | XML Schema validator and data-conversion library for Python. The permissive way to validate an **IVI 2.0** document against the published XSD and get back *which field* failed. The single most useful permissive brick in this layer. |
+| [MichaelHallik/robotframework-xmlvalidator](https://github.com/MichaelHallik/robotframework-xmlvalidator) | **Apache-2.0** | 6 | 2026-12-02 | Robot Framework library for validating XML against XSD. Pushed **the day of this pass**. Turns schema conformance into a test suite, which is the correct shape for an acceptance gate. |
+| [OsirisRoman/sri-ecuador-go](https://github.com/OsirisRoman/sri-ecuador-go) | **Apache-2.0** | 12 | 2026-11-16 | 🔴 **The architectural find of this pass, and it is LATAM.** Go SDK for Ecuador's SRI e-invoicing: **typed XML + XSD validation + XAdES-BES digital signature**. That is *precisely* the eCoC architecture — typed structured document, schema-validated, electronically sealed — built for a tax invoice instead of a vehicle. Permissive, maintained, and transferable. See `compose/patterns.md` P507. |
+
+### Vehicle identity — abundant, permissive, and the part nobody needs to build
+
+| Repo | Licence | ★ | Pushed | Role on this plane |
+|---|---|---|---|---|
+| [cardog-ai/corgi](https://github.com/cardog-ai/corgi) | **ISC** ✅ (743 B, sha `039f667487a3`) | 332 | 2026-04-25 | TypeScript VIN decode + validation over a customised VPIC dataset. Highest-starred permissive VIN library found. **ISC is a new licence family for this KB** — permissive, BSD-equivalent. |
+| [idlesign/vininfo](https://github.com/idlesign/vininfo) | **BSD-3-Clause** | 154 | 2026-11-15 | Extracts manufacturer, year and plant from a VIN. Python. |
+| [sunrise-php/vin](https://github.com/sunrise-php/vin) | **MIT** | 88 | 2026-11-20 | **ISO-3779** VIN decoder for PHP — the same runtime as `dealerweb/ecoc`, so it drops straight into the one eCoC tool without adding a language. |
+| [opencars/vin-decoder-api](https://github.com/opencars/vin-decoder-api) | **MIT** | 44 | 2026-11-30 | VIN decoding as a service. Pushed two days before this pass. |
+| [ShaggyTech/nhtsa-api-wrapper](https://github.com/ShaggyTech/nhtsa-api-wrapper) | **MIT** | 40 | 2026-02-24 | JS client for NHTSA's **vPIC** API — decode and validate VINs against the US federal dataset. The NA-side identity anchor. |
+
+### Rendering — ⚠️ and this is where the licence boundary actually runs
+
+| Repo | Licence | ★ | Pushed | Role on this plane |
+|---|---|---|---|---|
+| [Setasign/FPDI](https://github.com/Setasign/FPDI) | **MIT** | 1.249 | — | PDF import/assembly. With `setasign/fpdf`, this is the **booklet** output path of `dealerweb/ecoc` — and it is **MIT-clean**. |
+| [dompdf/dompdf](https://github.com/dompdf/dompdf) | **LGPL-2.1** | 11.223 | — | HTML-to-PDF renderer. This is the **PDF** output path of `dealerweb/ecoc`, and it drags in `dompdf/php-font-lib` (**LGPL-2.1-or-later**) and [`dompdf/php-svg-lib`](https://github.com/dompdf/php-svg-lib) (**LGPL-3.0-or-later**, 1.446★). |
+
+> 🔴 **The thing no licence scanner will tell you.** `dealerweb/ecoc` is MIT. Its *metadata* is MIT. Its
+> `composer.json` says MIT. The GitHub API says MIT. **And its PDF output path pulls LGPL-3.0-or-later.**
+> The boundary is not between repos — it is between **output formats inside one MIT package**:
+>
+> | Output path | Dependencies | Effective licence of the deliverable |
+> |---|---|---|
+> | HTML | none beyond PHP extensions | **MIT — clean** |
+> | A5 booklet (`Render\Booklet`) | `setasign/fpdi`, `setasign/fpdf` | **MIT — clean** |
+> | PDF (`Render\PdfRenderer`) | `dompdf` + `php-font-lib` + `php-svg-lib` | **LGPL-2.1 / LGPL-3.0-or-later** |
+>
+> This is not inferred. The repo ships a **`NOTICE`** file that states it, dependency by dependency, and
+> that NOTICE is itself the best licence-naming artefact in this KB — see `intel/trends.md` N106.
+> **Operationally: render HTML or the booklet and your deliverable stays permissive. Render PDF through
+> dompdf and you have taken a weak-copyleft dependency into a client engagement.**
+
+### Not open source, but you cannot design this plane without naming them
+
+- **EUCARIS** — the European Car and Driving Licence Information System. Per the EUCARIS knowledge base,
+  it hosts the **IVI 2.0 XML schema (dated 2026-09-28)** and **message book v3.1** for the eCoC, and it
+  is the mechanism through which Member States exchange certificates. **Not open source; no public
+  repository found.** `eucaris.net` was **unreachable from this session** (see the network defect below).
+- **EReg**, Association of European Vehicle and Driver Registration Authorities — **Topic Group XII**
+  publishes the **IVI message book** (v1.11 of **2025-04-02**). Known only because `dealerweb/ecoc`
+  attributes its field dictionary to it. No repository.
+- **KBA** (Germany) — runs a **public eCoC retrieval by VIN** at `kba-online.de/ivicoc_prod/public-access/webapp`,
+  which is a Member State implementing the regulation's public-accessibility requirement. **HTTP 000
+  from this session.** First KBA artefact in this KB (`KBA` censused **0** before this pass).
+
+> ⚠️ **Network defect, ninth consecutive pass, and this time it is total.** **Zero** primary legal or
+> authority texts were readable. `eur-lex.europa.eu`, `www.eucaris.net`, `kba-online.de`,
+> `miit-eidc.org.cn`, `mlit.go.jp` and `gov.br` **all returned HTTP 000 / ENOTFOUND**. Every regulatory
+> claim in this pass therefore rests on **secondary sources, each attributed at the point of use**, and
+> the two places where secondary sources *disagree* are recorded as conflicts rather than resolved. The
+> single highest-value action for the next pass is a network allowance for `eur-lex.europa.eu` and
+> `eucaris.net`. `raw.githubusercontent.com` and `gh api search/*` continued to work normally.
 
 ## 🔎 Added 2026-12-01 (**tenth pass**) — **Layer V: the crash-record substrate**, and it is the first layer in this KB where the **regulated artifact has no reader at all** — so the substrate is everything there is
 
