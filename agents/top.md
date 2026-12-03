@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,73 @@ updated: 2026-12-02
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🛣️ New on 2026-12-03 (**twelfth pass**, pase 22) — the **road-use charging / toll-declaration** plane: the wire format and the official conformance tests are public, **and not one of them carries a licence** — the entire permissive, purpose-built supply of this plane is **one repo with 0★**
+
+**Plane chosen before any web search**, by a bounded anchored census over all eight files of this KB:
+`toll`/`tolling` **0**, `EETS` **0**, `Eurovignette` **0**, `FASTag` **0**, `OBU`/`on-board unit` **0**,
+`road-user charging` **0**, `ISO 12813` **0**, `vignette` **0**, `congestion charge` **0**, `free flow` **0**,
+`E-ZPass` **0**, `emission class` **0**, `distance-based` **0**, `maut` **0** — against `tachograph` **84 / 5 headers**
+and `type-approval` **101 / 4 headers**, which is what this KB already holds. Virgin ground, confirmed twice.
+
+### The finding, and it names a **fifth gate** for the fleet's catalogue
+
+In the retail KB's trade-funds plane the **buyer** published the wire format and omitted the one message that takes
+the money. Here the inversion is sharper: **the standards body published the conformance test suite and omitted the
+grant.** CEN project teams PT0140/PT0141 shipped the TTCN-3 test suites for ISO/TS 17575-1 (Charging) and 17575-3
+(Context Data) to GitHub — and left them unlicensed. The reason is structural and it is the gate:
+
+> **GATE 5 — THE PAID STANDARD.** The specification you must implement is a *purchased document* that may not be
+> redistributed. You can therefore never put the data dictionary inside the repository, so the repository can never
+> be self-contained, so there is no incentive to licence it properly. After (1) accreditation (DSA art. 40),
+> (2) incorporation/nationality (CAC), (3) certification / approved-device list (DPP, AMWA) and (4) the
+> contingent-fee incumbent (retail trade funds), this is the fifth distinct gate type the fleet has measured — and
+> it is the only one that **suppresses licensing itself** rather than suppressing entry.
+
+Falsifier recorded: find a permissively-licensed repo that embeds a complete EFC data dictionary (EN 15509 or
+ISO/TS 17575 attribute set) in-tree. If one exists, the paid-standard mechanism is wrong.
+
+### Measured supply — 7 on-plane repos, **2 permissive by file, 1 permissive only in source headers**
+
+| Repo | Licence (measured) | ★ | Last commit | Files | What it actually is |
+|---|---|---|---|---|---|
+| [rmwesley/rse_dsrc_app](https://github.com/rmwesley/rse_dsrc_app) | **NONE** — no root licence file (7 names × 2 branches checked) | 1 | 2026-09-15 | 102 | The most complete open **road-side DSRC tolling** stack found anywhere: `dsrc_l7/` with UPER (ASN.1) serialization, `dsrc_perso_l7` personalization, `check_derived_keys.py`, `bac_l2`/`bac_l7` beacon layers. Cites **EN 15509 ×18** and **ISO 14906**. Unusable twice over — see below. |
+| [oipithesecond/vehicle-classifier-and-toll-generator](https://github.com/oipithesecond/vehicle-classifier-and-toll-generator) | **MIT** (1,061 B, `38ebef613e77`) | 0 | 2026-08-20 | 19 | **The only permissive purpose-built repo in the plane.** Ships trained weights (`best.pt`) for **RT-DETR-Large and YOLOv10s axle detection** plus toll generation. Axle count is the fee discriminator in every EU and Indian tariff — this is the one open model aimed at it. |
+| [homelith/arib-t75-dsrc-toolkit](https://github.com/homelith/arib-t75-dsrc-toolkit) | **MIT, in source headers only** — no root licence file; `mdcdscr/mdcdscr.go` carries `// MIT License // Copyright (c) 2020 homelith` | 2 | 2021-12-24 | 9 | Captures and decodes the **ARIB STD-T75 5.8 GHz DSRC** that Japan's ETC runs on. GNU Radio flowgraphs + Go MDC descrambler + pcap merger. |
+| [yujinakayama/japan_etc](https://github.com/yujinakayama/japan_etc) | **MIT** (`LICENSE.txt`, 1,080 B, `5505be0e76d2`) | 3 | — (push 2021-09-17) | — | Japanese ETC tollbooth-number database (ETC料金所番号). The reference table a Japanese toll decoder needs. |
+| [ruubhagat/V2X-Lane-Clearing-Toll-System](https://github.com/ruubhagat/V2X-Lane-Clearing-Toll-System) | **GPL-2.0**, and it is in **`COPYING`**, not `LICENSE` (17,987 B, `ab15fd526bd8`) | 0 | — (push 2026-03-29) | — | Unified V2X framework: emergency-vehicle lane clearing + contactless toll collection. Copyleft — do not link into a client back office. |
+| [GSuntecSolutions/TollPlaza-AI-Monitoring-System](https://github.com/GSuntecSolutions/TollPlaza-AI-Monitoring-System) | **NONE** | 6 | 2025-12-21 | 8 | Highest-starred "electronic toll collection" result on all of GitHub. It is 8 files — `anpr.py`, a README and docs. **The top of this domain's ranking is a documentation repo.** |
+| [kiruthika-8/SNAP_YOUR_TOLL](https://github.com/kiruthika-8/SNAP_YOUR_TOLL) | **NONE** | 1 | 2026-03-20 | 6 | GNSS boothless charging: one Raspberry Pi script + one ESP32 `.ino` on-vehicle unit. The entire open GNSS-tolling "agent" tier is this. |
+
+### `rse_dsrc_app` is unusable **twice over**, and the second reason is the one nobody checks
+
+Beyond having no licence, **three of its six named dependencies do not exist on PyPI** — measured, not assumed:
+
+| Dependency | PyPI | Reading |
+|---|---|---|
+| `pycrate` | **HTTP 200** | Public ASN.1 toolkit |
+| `baudot` | **HTTP 200** | Public |
+| `iso3166` | **HTTP 200** | Public |
+| `axxes_asn_compiles` | **HTTP 404** | Private — the name is **Axxès**, a French EETS provider |
+| `custom_its_decoders` | **HTTP 404** | Private |
+| `obu_dsrc_security` | **HTTP 404** | Private — the OBU security layer, i.e. the part that matters |
+
+Its README also reaches a **"HTTP Kapsch USET module"**. So the one substantial open implementation of European
+DSRC tolling is a **client of two proprietary incumbents** (Kapsch TrafficCom, Axxès) and its security layer is
+closed. **A repo can be fully public, recently committed, and still be a façade over private packages — always
+resolve the dependency list, not just the licence.**
+
+### Three term collisions, all measured — the plane's own vocabulary belongs to other domains
+
+| Search term | What GitHub actually returns at the top | The real subject's best rank |
+|---|---|---|
+| `FASTag` (India's national tolling brand) | **547★ `ag2ai/fastagency`** (Apache-2.0), 68★ `fastagent-sh/fastagent`, 58★ `HKUDS/FastAgent`, 30★ `armanzeroeight/fastagent-plugins` — **AI agent frameworks**; "FASTag" is a substring of "FastAgent" | **27★ `ForceGT/india-toll-plazas`** → ≈ **20:1 against the real subject** |
+| `congestion pricing` | **Electricity markets and blockchain gas**: 29★ `ITDProject/ERCOTTestSystem` (BSD-3), 26★ `krose/entsoeapi`, 13★ `kyribaker/7bus_LMPs`, 3★ `lucas-chainlabs/Ethereum-Gas-Analytics` | 4★ `ezramechaber/congestion-revenue-calculator` (MTA revenue, no licence) |
+| `road user charging` | **NICEHASH terms of service** (83★), EV-charging routing, crypto exchanges | **Zero** road-pricing repos in the top 7 |
+
+This is the same instrument failure this KB recorded for `EDR` (endpoint security 8,828 : 27) and `ecoc`
+(8,671 repos of *eco-*anything). **Now a standing property: in this KB, every plane whose acronym is also a
+consumer or finance word has had its supply undercounted. Anchor, then measure, then search.**
 
 ## 🆕 New on 2026-12-02 (**eleventh pass**) — the **conformity certificate / first-registration** plane: `certificate of conformity vehicle` returns **exactly one repository on all of GitHub**, it is MIT, it has **0★**, and its purpose is to rebuild the paper document the EU abolished
 

@@ -1,12 +1,76 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-03 (twelfth pass, pase 22) — the road-charging substrate: **CEN's own TTCN-3 conformance suites are on GitHub, unlicensed, and nine years dead**, while the only thing committed this week is unlicensed data
+
+Substrate movement in the toll plane, measured this pass. Stars, licences and `pushed_at` from the
+`search/repositories` endpoint; last-commit dates from `git log` in a shallow clone; licence bytes and sha256
+read from the file, not from metadata.
+
+| Repo | ★ | Licence (measured) | pushed_at | Last commit | Divergence | Movement |
+|---|---|---|---|---|---|---|
+| `traccar/traccar` | 8,263 | Apache-2.0, `LICENSE.txt` 11,358 B `cfc7749b96f6` | **2026-12-03** | — | — | Pushed **today**. The only live, permissive, production-grade GNSS pipeline in the plane. |
+| `geohacker/toll-plazas-india` | 51 | **NONE** | 2026-12-01 | **2026-12-01** | none | 496 files, CI-maintained monthly NHAI snapshots since 2021. **Committed two days ago, still unlicensed.** |
+| `liuruoze/EasyPR` | 6,433 | Apache-2.0, 11,325 B `cb5e8e7e5f4a` | 2026-11-12 | — | — | Liveliest permissive plate reader. Chinese plates. |
+| `iChocko/Datos-Viales-SICT` | 24 | **CC BY 4.0**, 795 B `8a63c39815cd` | 2026-11-03 | — | — | Mexican federal traffic counts, 78,863 km. Only properly-licensed road dataset in the plane. |
+| `rmwesley/rse_dsrc_app` | 1 | **NONE** | 2026-11-02 | **2026-09-15** | **~1.5 months** | EN 15509 road-side stack. `pushed_at` is six weeks ahead of the mainline commit — it looks fresher than it is. |
+| `ForceGT/india-toll-plazas` | 27 | **NONE** | 2026-09-24 | 2026-09-24 | none | Bot-maintained, unlicensed. |
+| `oipithesecond/vehicle-classifier-and-toll-generator` | 0 | **MIT** 1,061 B `38ebef613e77` | 2026-08-20 | 2026-08-20 | none | The plane's only permissive purpose-built repo. Ships RT-DETR-Large + YOLOv10s axle weights. |
+| `we0091234/Chinese_license_plate_detection_recognition` | 1,897 | GPL-3.0 | 2026-06-05 | — | — | Copyleft. |
+| `ruubhagat/V2X-Lane-Clearing-Toll-System` | 0 | **GPL-2.0, in `COPYING`** 17,987 B `ab15fd526bd8` | 2026-03-29 | — | — | Licence not where any `LICENSE*` matcher looks. |
+| `GSuntecSolutions/TollPlaza-AI-Monitoring-System` | 6 | **NONE** | 2025-12-21 | 2025-12-21 | none | Top-ranked toll repo on GitHub; 8 files, mostly docs. |
+| `szad670401/HyperLPR` | 6,297 | Apache-2.0 11,357 B `b40930bbcf80` | 2025-02-28 | — | — | Chinese plates. |
+| `openalpr/openalpr` | 11,495 | **AGPL-3.0** 34,520 B `57c8ff33c9c0` | 2024-01-11 | — | — | Largest open plate reader, copyleft, ~3 years since last push. |
+| `detectRecog/CCPD` | 2,677 | MIT 1,060 B `13e97e902b40` | 2024-02-15 | — | — | ECCV 2018 dataset. |
+| `homelith/arib-t75-dsrc-toolkit` | 2 | **MIT in source headers only** | 2021-12-23 | **2021-12-24** | 1 day (inverted) | Japan ARIB STD-T75 DSRC decoder. GitHub reports no licence; the grant is in `mdcdscr.go`. |
+| `PT0140PT0141/Charging` | 0 | **NONE** | — | **2017-11-23** | — | CEN TTCN-3 suite, ISO/TS 17575-1. Nine years dead. |
+| `PT0140PT0141/ContextData` | 0 | **NONE** | — | **2016-08-16** | — | CEN TTCN-3 suite, ISO/TS 17575-3, 540 references to `17575-3`. Ten years dead. |
+| `Lettly/electronic-toll-DSRC` | 0 | **"Commons Clause" rider**, 941 B `b7f3570869be` | 2022-11-15 | — | — | GitHub says NOASSERTION. **Not open source — the right to sell is removed.** |
+
+### Pass 8's `pushed_at` rule reproduced again — 5th time in this KB
+
+`rmwesley/rse_dsrc_app` carries `pushed_at = 2026-11-02` against a default-branch commit of **2026-09-15**: a
+**~1.5-month** divergence on the single most important repo in the plane. At the resolution that matters for a
+"moving this week" claim, `pushed_at` was wrong by six weeks. `homelith/arib-t75-dsrc-toolkit` diverges the other
+way by one day (commit 2026-12-24 of 2021 vs push the 23rd) — a timezone artefact, recorded for completeness.
+**Never date a repo from `pushed_at` alone.**
+
+### New licence-metadata failure modes recorded this pass
+
+1. **The phantom licence file.** `traccar`'s grant is in `LICENSE.txt`. Fetching `/LICENSE` returns 404 and
+   **`curl` without `-f` saves the 14-byte body `404: Not Found` as the file**. sha256 `d5558cd419c8` is the hash
+   of an error page. A byte-reader records a 14-byte licence and a size-based classifier calls it a pointer-style
+   Apache grant. **Use `curl -f`; assert the HTTP code; never size a file you did not confirm exists.**
+2. **The rider masquerading as a licence.** Commons Clause v1.0 (941 B) is a *condition* layered on another
+   licence; it removes the right to sell. It is not in any SPDX permissive set and GitHub degrades it to
+   NOASSERTION. **Read short licence files; a 941-byte file is as likely to be a rider as a pointer.**
+3. **Licence in source headers only — 2nd instance in this KB.** `arib-t75-dsrc-toolkit` has no root licence file
+   and a valid MIT grant in `mdcdscr/mdcdscr.go`. This KB already recorded a 2,979★ repo whose licence existed
+   only in `.c` headers. **Two independent instances: grep the tree for `MIT License` / `Apache License` before
+   concluding a repo is unlicensed.**
+4. **Licence in `COPYING`.** `V2X-Lane-Clearing-Toll-System` is GPL-2.0 via `COPYING` with no `LICENSE`.
+   The suffix-tolerant matcher `^(licen[cs]e|copying|unlicense|notice)[^/]*$` catches it; a `LICENSE*` glob
+   does not.
+
+### Fifth Apache size on the fleet's record — **and the cause is finally identified**
+
+`liuruoze/EasyPR` is **11,325 B** (`cb5e8e7e5f4a`), 33 bytes under canonical 11,358. Diffed against
+`apache.org/licenses/LICENSE-2.0.txt`: a removed leading blank line, and the appendix reads
+`boilerplate notice, with the fields enclosed by brackets "{}"` where canonical reads `"[]"` — i.e. the author
+used the **older `{}` variant** of the canonical text. **APPENDIX present, full grant, no added scope: safe.**
+
+Apache-2.0 sizes now on the fleet's record, none of which size alone separates:
+**563 B** (pointer stanza → full grant by incorporation) · **953 B** (genuinely scoped → conveys nothing) ·
+**10,733 / 10,786 B** (canonical minus appendix → full grant) · **11,325 B** (older `{}` variant → full grant) ·
+**11,343 / 11,356 / 11,357 / 11,358 B** (canonical). **Read for two things: added scope language, and whether it
+points at the canonical text.**
 
 ## 2026-12-02 (eleventh pass) — the conformity substrate: **the European Commission's own signature validator is LGPL-2.1**, and in this plane the honest MIT maintainers all ship a `NOTICE` file because the substrate underneath them is copyleft
 

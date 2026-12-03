@@ -1,12 +1,44 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-03 (twelfth pass, pase 22) — road-use charging: **`FASTag` returns a 547★ AI-agent framework before it returns India's national tolling system**, and the only MIT repo aimed at the actual fee discriminator has 0★
+
+What moved this week in the toll plane, measured — not ranked by stars, because the star ranking is captured by
+a homonym.
+
+| Signal | Measurement | Why it matters this week |
+|---|---|---|
+| The plane's brand name is owned by an AI framework | `FASTag` → **547★ `ag2ai/fastagency`**, 68★ `fastagent-sh/fastagent` (pushed **2026-12-03**, today), 58★ `HKUDS/FastAgent`, 30★ `armanzeroeight/fastagent-plugins` | India's **₹3,075/yr** national tolling product is invisible to anyone searching its own name. The agent-framework boom actively buried an industry vocabulary this year. |
+| The only purpose-built MIT repo ships models, not slides | `oipithesecond/vehicle-classifier-and-toll-generator`, **MIT**, **0★**, commit **2026-08-20**, 19 files, **RT-DETR-Large + YOLOv10s `best.pt` for axle detection** | Axle count sets the fee in every EU and Indian tariff. The whole permissive supply for the fee discriminator is one unstarred repo. |
+| The top-ranked toll repo on GitHub is 8 files of documentation | `GSuntecSolutions/TollPlaza-AI-Monitoring-System`, **6★** — the #1 hit for "electronic toll collection" — is `anpr.py` + README + `docs/` + `FQA.md`, no licence, last commit 2025-12-21 | The domain's ranking apex is a README. Do not read star order as maturity in this plane. |
+| A real EN 15509 road-side stack is alive and legally dead | `rmwesley/rse_dsrc_app`, commit **2026-09-15**, 102 files, **EN 15509 ×18**, ISO 14906, UPER serialization, key derivation — **no licence**, and `axxes_asn_compiles` / `custom_its_decoders` / `obu_dsrc_security` all **404 on PyPI** | The most capable artefact in the plane cannot be used, and could not be built even if it could. |
+| India's toll-plaza dataset is robot-maintained and unlicensed | `geohacker/toll-plazas-india`, **51★**, **496 files**, monthly NHAI snapshots from `data/01-01-2021/` forward, GitHub Actions, last commit **2026-12-01 (two days ago)** — **no licence file** | Five years of longitudinal national toll-plaza data, updated by CI, with no grant attached. The liveliest thing in the plane is data nobody may use. |
+| Second India dataset, also CI-maintained, also unlicensed | `ForceGT/india-toll-plazas`, **27★**, 120 files, workflows `monthly-update.yml` + `claude-code-review.yml`, commit **2026-09-24** — **no licence** | Both Indian toll datasets are bot-maintained and neither has a licence. The maintenance is automated; the legal step is not. |
+| LATAM supplies the licence the rest of the plane lacks | `iChocko/Datos-Viales-SICT`, **CC BY 4.0** (795 B, `8a63c39815cd`), 24★, push **2026-11-03** — SICT/IMT federal traffic counts, **78,863 km, all 32 Mexican states** | **The only properly-licensed road dataset found in any region of this plane**, and it is Mexican. Seventh consecutive fleet pass where LATAM is ahead of its narrative. |
+| The biggest plate reader in open source is AGPL | `openalpr/openalpr` **11,495★ AGPL-3.0** (34,520 B, `57c8ff33c9c0`), last push 2024-01-11 | A hosted toll back office built on it must be released. The substrate is copyleft and the domain layer is empty — the same shape this KB recorded for the conformity-certificate plane. |
+| The permissive ALPR mass is **Chinese-plate-trained** | `liuruoze/EasyPR` 6,433★ Apache-2.0 (push **2026-11-12**), `szad670401/HyperLPR` 6,297★ Apache-2.0, `detectRecog/CCPD` 2,677★ MIT (ECCV 2018 dataset) — all Chinese plates | A Brazilian **95% read-rate floor** or an EU plate set means retraining, not adopting. The permissive licence is there; the domain fit is not. |
+| `traccar` is the closest open platform and it shipped today | `traccar/traccar`, **8,263★**, Apache-2.0 (`LICENSE.txt`, 11,358 B, `cfc7749b96f6`), pushed **2026-12-03**, 200+ protocols | A production GNSS pipeline — exactly the substrate a satellite/distance charge needs — with **no tariff table, no CO2 class, no declaration format**. That gap is the build. |
+
+### Instrument notes recorded this pass
+
+- **The phantom licence file.** `traccar`'s licence is `LICENSE.txt`, not `LICENSE`. Fetching `/LICENSE` returns
+  HTTP 404 and **`curl` without `-f` writes the 14-byte body `404: Not Found` into the file** — a byte-reader then
+  records "traccar: 14 B licence". Always `curl -f` and always check the status code, never the file alone.
+- **The Commons Clause rider.** `Lettly/electronic-toll-DSRC`'s LICENSE (941 B, `b7f3570869be`) is not a licence
+  at all — it is **"Commons Clause" License Condition v1.0**, a rider that strips the right to **sell**. GitHub
+  reports NOASSERTION. **Not open source; must never enter a paid deliverable.**
+- **Dead slug caught, 1 of 6 controls.** `VIA-AI` was described feature-by-feature by a search summary
+  ("open-source driver assistance, ACC, LKAS, CAN bus"). The slug `VIA-AI/VIA-AI` **404s on ls-remote** — recorded
+  as inline code, never as a link. Correctly alive: `Rohithsaji97/Toll_GATE`,
+  `Eloquent-Algorithmics/Automotive-AI`, `jherrodthomas/automotive-skills-suite`, `surendranb/CarDash`,
+  `commaai/openpilot`.
 
 ## 2026-12-02 (eleventh pass) — the conformity certificate: **the only eCoC repo on Earth was created 2026-11-04 and pushed 2026-11-24**, five days before the EU's paper window shut — and `ecoc` as a search term returns 8.671 repos of *eco-*anything
 

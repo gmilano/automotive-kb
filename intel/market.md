@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,45 @@ updated: 2026-12-02
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🛣️ What changed on 2026-12-03 — twelfth pass (pase 22, the **road-use-charging / toll-declaration** plane)
+
+**Market size, 2026 — five firms, five scopes, ~1.5× spread. Publish as a range and name the scope.**
+
+| Source | 2026 figure | Forward | CAGR | Scope as stated |
+|---|---|---|---|---|
+| The Business Research Company | **US$10.43bn** (from $9.51bn in 2025) | — | 9.7% | Electronic toll collection |
+| Roots Analysis | **US$12.12bn** | $45.76bn by 2040 | 9.95% | Electronic toll collection |
+| Fortune Business Insights | **US$12.37bn** | $27.31bn by 2034 | 10.40% | Electronic toll collection |
+| IMARC | $12.7bn (2025 base) | $25.3bn by 2034 | 7.71% (2026-34) | Electronic toll collection |
+| Expert Market Research | $14.07bn (2025 base) | $31.52bn by 2035 | 8.40% (2026-35) | Electronic toll collection |
+| GlobalData / GMI | **US$15.9bn** | $30.9bn by 2035 | 7.7% | **"Vehicle tolling system" — broader scope** |
+| Technavio | — | **+$11.41bn** over 2025-30 | 12.8% | Electronic toll collection |
+| MarketsandMarkets (**US only**) | **US$1,159.9m** | $1,346.1m by 2031 | **2.5%** | US electronic toll collection |
+
+→ **Quote as "≈US$10.4–15.9bn in 2026, with the top of the range on a broader 'vehicle tolling system' scope."**
+Third industry in which this property holds (after retail TPM and media) — **now a standing property of the
+fleet's market intel: three or more firms, three or more scope definitions, ~1.5–2× spread, no audit.**
+
+> **The single most interesting number in the table is the US 2.5% CAGR** against a global 7–10%. A mature,
+> saturated, *non-interoperable* market barely grows. The NA opportunity is not new tolling — it is the
+> interoperability that MAP-21 required in 2016 and never got.
+
+**All figures are commercial research vendors; none audited. "Road user charging" / distance-based charging is not
+broken out by any of them — declared gap.**
+
+### Market map — who holds this plane
+
+| Role | Who | Open alternative |
+|---|---|---|
+| Toll charger back office | Kapsch TrafficCom, Q-Free, Emovis | **None** |
+| EETS provider (cross-border declaration) | Telepass, Toll4Europe, Eurotoll, **Axxès** | **None** — and `axxes_asn_compiles` is a private PyPI package the one open stack depends on |
+| GNSS position pipeline | Geotab and fleet telematics vendors | **`traccar/traccar`** — Apache-2.0, 8,263★, pushed 2026-12-03 |
+| Plate reading | Proprietary ANPR vendors | `openalpr` (**AGPL-3.0**), `EasyPR` / `HyperLPR` (Apache-2.0, **Chinese plates**) |
+| Conformance testing | CEN / accredited labs | CEN's own **unlicensed** TTCN-3 suites |
+
+**Supply measured across the whole plane: 20 repos, of which 8 permissive and usable, 3 copyleft, 9 unlicensed or
+rider-encumbered. Zero open platforms at the regulated tier.**
 
 ## 🔎 What changed on 2026-12-01 — ninth pass (**driver hours / tachograph record** plane)
 
@@ -1302,6 +1341,31 @@ API. Where the sticker disappears, the **buyer's and the insurer's** need for ev
 `Garcy99/OpenOBD`'s odometer-and-VIN-consistency-across-modules check is aimed squarely at used-car fraud,
 which is the commercial form that demand takes.
 
+
+#### Added 2026-12-03 (pase 22) — road-use charging: **a federal interoperability mandate ten years overdue, and that is precisely why there is no code**
+
+- **MAP-21 (2012) required nationwide electronic-toll interoperability by 2016.** FHWA's ETC rule sits at
+  **23 CFR Part 950**. **It remains unmet in late 2026** — a decade past the statutory deadline.
+- Dated 2026 movement: a **Texas Mobility Authority board item of 2026-04-29** approving an agreement between the
+  **Central US Interoperability (CUSIOP)** group and the **E-ZPass Interagency Group**, for exchange and
+  settlement of tolling transactions nationwide. Georgia's Peach Pass became E-ZPass-interoperable in
+  January 2024.
+- **Mechanism, and it is the control experiment for this plane.** Interoperability here is achieved by
+  **bilateral inter-agency agreements**, not by a published national format. **No published format → nothing to
+  wrap → zero repositories.** This is pass 8's public-dataset rule holding for a fourth industry, and it refines
+  the retail finding: retail showed a *prohibition* produces no artefact; NA shows an *unenforced mandate* produces
+  none either. **What produces code is a published format or a computable threshold — not a duty.**
+- **Market shape confirms it:** US ETC at **US$1,159.9m in 2026 → $1,346.1m by 2031, a 2.5% CAGR**
+  (MarketsandMarkets) against a global 7–10%. Saturated, fragmented, barely growing.
+- **Opportunity.** The sellable work in NA is **settlement and reconciliation between agencies** — mapping one
+  agency's transaction and violation records onto another's, which is what each bilateral agreement actually
+  requires and what no vendor has generalised. Entry is unusually open because there is **no gate at all** here:
+  no accreditation, no device list, no paid standard — just absent plumbing.
+- ⚠️ **Low-authority sourcing, flagged.** Agency-by-agency status came from an **AARoads forum thread** and
+  transponder-compatibility blogs (one self-rating its confidence as "medium"). **NTTA reported as not yet joined —
+  unconfirmed.** No official FHWA or E-ZPass Group status page was reachable. Confirm before quoting any specific
+  agency's status.
+
 ### EMEA
 
 #### 989-M-EMEA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the duty bit on 5 July 2026, the paper window shut on 29 November 2026 — three days before this pass — and the entire open-source response is one MIT repo with zero stars**
@@ -2201,6 +2265,37 @@ requirement, **no repository implements it**, and `dvsa/cvs-svc-defects` supplie
 regime encodes fail reasons machine-readably. Spain's **ITV** is the natural first market: `Garcy99/OpenOBD`
 is MIT and already models ITV semantics, and the ITV network is concession-operated, so the buyer is
 identifiable.
+
+
+#### Added 2026-12-03 (pase 22) — road-use charging: **the only region where the charging *basis* changes in 2026, and the basis is a formula over type-approval data**
+
+- **Eurovignette framework:** heavy goods vehicles are placed in **five CO2 classes** (Class 1 most polluting,
+  Class 5 zero-emission), and the per-kilometre rate varies by **CO2 class × axle count × weight category**.
+  **That is a formula, and formulas become code** — the same property this KB exploited for the PPWR calculation
+  method and the retail 1.5×/2× cure.
+- **Netherlands — the 2026 event.** The *vrachtwagenheffing* replaces the Eurovignette: **satellite/GNSS-based,
+  EETS-compliant, HGVs over 3.5 t, reported start 2026-07-01, with the Eurovignette abolished the same day.** The
+  per-kilometre rate depends on **both CO2 class and Euro class**. ⚠️ **Sources conflict on whether it is already
+  live**: some describe it as upcoming, one as operational. Quote it as "reported 2026-07-01, status disputed".
+- **Germany** remains the most expensive truck-toll country, reported at up to **€0.348/km** for a 5-axle Euro VI
+  CO2 Class 1 vehicle. ⚠️ Single secondary source — indicative only.
+- **Deployment reality:** the **EETS Facilitation Platform 25th Progress Report (30.06.2026)** is reported to say
+  **EETS covers only ≈15% of total ETC transactions**, that CO2-based tolling is "in force in some countries and
+  partly in others", and that **Belgium/Flanders** applies it. ⚠️ **I could not read that PDF —
+  `www.eetsinfoplatform.eu` does not resolve from this session.** Figure is from a search summary of it.
+- **The commercial consequence, and it is the cross-plane join.** An EETS provider must compute a rate from
+  **CO2 class + Euro class + axles + weight, per member state** — and **the CO2 class is not observable at the
+  road side. It is an attribute of the vehicle's type-approval record**, which is the artefact this KB mapped in
+  pass 11 (conformity certificate / first registration, where the only eCoC repo on Earth was MIT with 0★).
+  **First registration establishes the CO2 class; road charging prices it.** Two independently-chosen planes, one
+  chain — and no tolling vendor today reaches back into the type-approval record to close it. **This is the
+  highest-value EMEA position available in this plane.**
+- **Supply measured:** EMEA-specific open supply is `rmwesley/rse_dsrc_app` (**EN 15509 ×18**, ISO 14906, 102
+  files, commit 2026-09-15) — **unlicensed, and 3 of 6 dependencies 404 on PyPI**, one of them named for the EETS
+  provider **Axxès** — plus CEN's **unlicensed** TTCN-3 suites for ISO/TS 17575-1 and -3. **Nothing in EMEA is
+  both on-plane and usable.**
+- ⚠️ **No primary text read:** `eur-lex.europa.eu` and `www.rijksoverheid.nl` **do not resolve from this session**.
+  Directive (EU) 2022/362 and the Dutch start date are secondary-sourced.
 
 ### APAC
 
@@ -3111,6 +3206,40 @@ six-month tamper-evident evidence retention — compose directly into `P43`. The
 borrow (defect taxonomy + technical records + test results, all MIT) with **CMVR semantics substituted for
 MOT semantics**; the regime mapping is the billable work and the architecture is free. **Japan second**, as
 the place to learn what OBD-in-inspection does to pass rates before an EMEA client meets the same question.
+
+
+#### Added 2026-12-03 (pase 22) — road-use charging: **the only region where the toll product is a priced SKU with four testable conditions**
+
+- **India — FASTag Annual Pass, and it is the clearest adjudicable rule in the entire plane.** NHAI revised the
+  fee from **₹3,000 to ₹3,075 for FY 2026-27, effective 2026-04-01**, under the **National Highways Fee
+  (Determination of Rates and Collection) Rules, 2008**. Terms, all measurable:
+  1. **Validity: 1 year or 200 toll-plaza crossings, whichever comes first.**
+  2. **Scope: ~1,150 NHAI National Highway / National Expressway plazas only** — *not* state highways or private
+     toll roads, where normal FASTag charges apply.
+  3. **Eligibility: non-commercial vehicles only** — misuse on a commercial vehicle **cancels the pass**.
+  4. **Channel: Rajmargyatra app or the NHAI site only** (not the FASTag wallet); activates within ~2 hours;
+     non-transferable; reverts to pay-per-trip on expiry and must be reapplied for manually.
+  → **Four conditions over a transaction stream: a trip counter, a date window, a plaza-set membership test and a
+  vehicle-class test.** That is a computable entitlement, and it is the one thing in this plane software could
+  adjudicate end-to-end today.
+- **The data exists and may not be used.** `geohacker/toll-plazas-india` (**51★, 496 files, monthly NHAI snapshots
+  from 2021-01-01, CI-maintained, last commit 2026-12-01**) and `ForceGT/india-toll-plazas` (**27★**, 120 files,
+  `monthly-update.yml`) between them hold the plaza-set membership test — **and neither carries a licence**.
+  Licensing one of these, or rebuilding it from the NHAI source, is the cheapest unblocking move in the plane.
+- ⚠️ **Launch-date correction:** the government release dates the Annual Pass launch to **2025-08-15**;
+  `fastag.org` says "August 15, 2026". **The 2026 date is wrong — do not quote it.** The pass is **not mandatory**.
+- **Japan.** Open supply: `yujinakayama/japan_etc` (**MIT**, ETC tollbooth-number database) and
+  `homelith/arib-t75-dsrc-toolkit` (**MIT in source headers only**), which decodes the **ARIB STD-T75 5.8 GHz
+  DSRC** Japan's ETC runs on. ⚠️ **Declared gap: I searched for a Japanese ETC security-upgrade deadline and found
+  none.** The only ETC-specific result was a secondary roadmap claiming **MLIT targets an ETC 2.0 in-vehicle
+  upgrade around 2030** (smartphone linkage / data integration, **not** security). Separately, Japan's **MIC**
+  amended Terminal Equipment Regulations (default-credential ban, mandatory software updates) effective
+  **2027-04-01**, and **no source says whether ETC OBUs are in scope**. **Do not sell either as an ETC deadline.**
+- **The permissive vision substrate is APAC-shaped, which matters here more than anywhere.** `EasyPR`
+  (6,433★, Apache-2.0, pushed 2026-11-12), `HyperLPR` (6,297★, Apache-2.0) and the `CCPD` dataset (2,677★, MIT)
+  are all **Chinese-plate-trained** — so for a Chinese or regionally-adjacent engagement the substrate is, uniquely,
+  already fit. **APAC is the one region where the open plate reader does not need retraining.**
+- ⚠️ **China and Korea ETC regimes: not searched.** Declared coverage gap, not absence.
 
 ### LATAM
 
@@ -4125,6 +4254,48 @@ platform** built on the DVSA shape with Chilean regime semantics, aimed at the 5
 re-tender. **Mexico is the second move**, contingent on the NOM: if the físico-mecánica NOM genuinely
 extends CDMX verification beyond emissions, the verificentro network needs a defect taxonomy it does not
 have — and `dvsa/cvs-svc-defects` is MIT and is a worked example of exactly that artefact.
+
+
+#### Added 2026-12-03 (pase 22) — road-use charging: **the only region whose regulator sets a numeric floor — and it is the same number the open substrate reports**
+
+- **Resolução ANTT nº 6.079/2026, published 2026-03-27**, regulating **free-flow (barrier-free) tolling** on
+  federally concessioned highways, under **Lei 14.157/2021** (which created barrier-free electronic tolling).
+- **The computable core, and it is the best artefact in any region of this plane.** Free-flow gantries must meet:
+  | Obligation | Threshold |
+  |---|---|
+  | Monthly availability | **≥ 98%** |
+  | Minimum automatic plate-reading rate | **≥ 95%** |
+  | Transaction reliability | **≥ 99%** |
+  | User window to pay without surcharge | **30 days** |
+  | Refund for a confirmed improper charge | **Double, within 7 days** |
+  After the 30 days: administrative charges, default fines, legal interest and penalties under the Brazilian
+  Traffic Code (CTB). The **concessionaire remains responsible for the service even where authorised companies
+  perform collection.**
+- **Why the 95% matters more than the rest.** A **minimum automatic plate-reading rate is the metric the open ALPR
+  substrate already emits** (`openalpr`, `EasyPR`, `HyperLPR`). **It is the only place in this plane where the
+  regulator's number and the open-source benchmark are the same number** — compliance is directly measurable
+  against a free component, with no interpretation layer in between. No other region sets a read-rate floor at all.
+- **Status, dated.** ANTT reaffirmed in March 2026 that free flow **remains in force, payment remains mandatory,
+  and toll-evasion fines are not suspended**. Nine new free-flow gantries approved on **BR-116 and BR-251 in Minas
+  Gerais on 2026-11-25**; contract amendments cover **Nova Rota do Oeste, PR Vias, Rota Verde Litoral Pioneiro**.
+- **Pending and NOT law — do not sell against it.** ANTT has proposed a **36-month interoperability portal** trial;
+  **public hearing nº 14/2026**, contributions closed **2026-10-23**; the final regulatory-sandbox notice date is
+  **not confirmed**. The sector has objected over overlap and delay.
+- **A fraud surface the regulator named itself.** ANTT warns that **neither ANTT nor the concessionaires send toll
+  charges by WhatsApp, email, SMS or internet advertising**. A charge arriving by those channels is *definitionally*
+  fraudulent — which makes this a classifiable detection problem, not merely a consumer notice.
+- **Mexico — and this is the region's quiet win.** `iChocko/Datos-Viales-SICT`: **CC BY 4.0** (795 B,
+  `8a63c39815cd`), 24★, push 2026-11-03 — SICT / IMT federal road traffic counts, **78,863 km across all 32
+  states**. **The only properly-licensed road dataset found in any region of this plane.** Seventh consecutive
+  fleet pass in which LATAM is ahead of its narrative: the region reputed to lag supplies the licence the rest of
+  the plane lacks.
+- **Opportunity, and it is the nearest-term in any region.** The ANTT thresholds are **final, numeric and
+  monitorable**, and they apply to concessionaires who already own the gantries. A **gantry-SLA conformance
+  monitor** — availability, read rate, transaction reliability, 30-day clock, double-refund trigger — is a build
+  with a defined acceptance test, priced against a regulatory obligation rather than against a vendor.
+- ⚠️ **Declared coverage gap, not low activity: Chile, Argentina and Colombia were not searched for this plane**
+  (Chile's TAG urban-motorway regime in particular). A future pass must read ANTT's resolution text directly and
+  cover the Chilean *autopistas urbanas* TAG regime.
 
 ### Global
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,87 @@ updated: 2026-12-02
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🛣️ New on 2026-12-03 (twelfth pass, pase 22) — the **road-use-charging** category: there is **no open tolling platform**, the incumbents are named *inside the one open implementation's import list*, and the closest substitute shipped today
+
+### The category, measured
+
+| Tier | What exists | Licence | Verdict |
+|---|---|---|---|
+| Toll charger / concessionaire back office | **Nothing open.** Incumbents: **Kapsch TrafficCom, Q-Free, Emovis, Telepass, Toll4Europe, Eurotoll, Axxès** | Proprietary | No open platform at any maturity. |
+| EETS provider (cross-border toll declaration) | **Nothing open.** EETS covers ~15% of total ETC transactions (see market intel) | Proprietary | The regulated role has no open implementation. |
+| GNSS position pipeline | [traccar/traccar](https://github.com/traccar/traccar) — **8,263★**, **Apache-2.0** (`LICENSE.txt`, 11,358 B, `cfc7749b96f6`), pushed **2026-12-03**, Java, any major SQL DB, 200+ protocols | **Apache-2.0** | **The only viable open base.** Customisable, self-hostable, permissive. |
+| Road-side DSRC equipment | [rmwesley/rse_dsrc_app](https://github.com/rmwesley/rse_dsrc_app) — EN 15509 ×18, ISO 14906, 102 files | **NONE**, and 3 of 6 deps 404 on PyPI | Unusable. Read it as documentation of the protocol, nothing more. |
+| Conformance testing | [PT0140PT0141/Charging](https://github.com/PT0140PT0141/Charging), [PT0140PT0141/ContextData](https://github.com/PT0140PT0141/ContextData) — CEN TTCN-3 for ISO/TS 17575-1 / -3 | **NONE** | The official test suites exist and may not be used. |
+
+### The evidence that names the incumbents is **inside the open code**
+
+This is the sharpest platform finding of the pass, and it required reading the repo rather than the market:
+`rse_dsrc_app`'s README reaches an **"HTTP Kapsch USET module"** for DSRC personalization, and its dependency list
+names **`axxes_asn_compiles`** — *Axxès* being a French EETS provider — alongside `obu_dsrc_security` and
+`custom_its_decoders`. All three **404 on PyPI**.
+
+> **So the one substantial open implementation of European DSRC tolling is a client of two proprietary incumbents,
+> and its security layer is a private package.** The platform tier is not merely absent — the open artefact that
+> looks like an alternative is structurally dependent on the incumbents it appears to compete with. Check the
+> import list before calling anything in this category an alternative.
+
+### What `traccar` has and what it is missing — this list *is* the build
+
+| Needed for a road-use charge | In `traccar` today | Gap |
+|---|---|---|
+| Vehicle position stream, 200+ device protocols | **Yes** | — |
+| Self-hosted, SQL-backed, permissive licence | **Yes** (Apache-2.0) | — |
+| Geofence / zone entry and exit events | **Yes** | — |
+| **Charged-road network** (which links are tolled, at what rate) | No | Must be modelled. `geohacker/toll-plazas-india` has the Indian plaza set — **but no licence**. |
+| **Tariff table keyed on CO2 class × axles × weight** | No | The Eurovignette rate formula. Must be built. |
+| **CO2 emission class** (1–5) per vehicle | No | Comes from the **type-approval record** — i.e. from this KB's pass-11 conformity-certificate plane. |
+| **Toll declaration** in ISO/TS 17575-1 form | No | The regulated output artefact. The only open model of it is CEN's unlicensed TTCN-3. |
+| Interoperable settlement with other chargers | No | In NA this is bilateral agreements, not a format (see market intel). |
+
+### The cross-plane join, and it is this KB's most valuable structural result to date
+
+A Eurovignette per-kilometre rate is a function of **CO2 class × axle count × weight category**. The CO2 class is
+not observable at the road side — **it is an attribute of the vehicle's type-approval record**, which is exactly
+the artefact this KB mapped in pass 11 (the conformity-certificate / first-registration plane, where the only
+eCoC repo on Earth was MIT with 0★).
+
+> **The charging plane cannot be served without the conformity plane.** Two passes, two independently-chosen
+> planes, one join: *first registration establishes the CO2 class; road charging prices it.* A studio that holds
+> both can quote the whole chain, and nobody selling tolling software today reaches back into the type-approval
+> record to do it.
+
+### ERP / CRM tier for this category — measured, and it is the wrong tier anyway
+
+No MIT or Apache **automotive-specific** ERP exists. Measured from this pass's platform search:
+
+| Platform | Licence (as reported) | Automotive-specific? |
+|---|---|---|
+| **ERPNext** | **GPL-3.0** | Markets itself for automotive manufacturing; copyleft |
+| **Apache OFBiz** | Apache-2.0 | No automotive module |
+| **Odoo Community** | **LGPL-3.0** (not MIT) | No; rebate/tariff capability only via paid third-party add-ons |
+| **opentaps** | GPLv2 | No |
+| **NocoBase**, **Monica** | AGPL-3.0 | No |
+| **Krayin CRM** | MIT | No — generic CRM |
+| **Huly Platform** | Apache-2.0 | No — generic |
+| **Tekion** (dealership) | Proprietary | Yes, closed |
+
+**But note the counterparty.** In this plane the buyer is a **road concessionaire or a national toll charger**,
+not a manufacturer or a dealer — so the automotive ERP tier is irrelevant here even where it is permissive. The
+platform conversation for a tolling engagement is `traccar` + a tariff engine + a declaration formatter, not an
+ERP.
+
+### Gate analysis for this category — **Gate 5, and it is the only gate that suppresses licensing itself**
+
+The entry barrier here is not accreditation, nationality, a device list, or a contingent fee. It is that
+**ISO/TS 17575, EN 15509 and ISO 14906 are purchased documents that may not be redistributed**. The data
+dictionary can never live in the repo, so the repo can never be self-contained — and an artefact that cannot be
+complete does not attract the effort of licensing it properly. That is why the conformance tier scores **0 of 2
+usable** while the substrate tier scores **4 of 7**.
+
+**Commercial consequence, and it is favourable:** a gate made of document copyright is the cheapest of the five to
+pass. Buy the standards once, build the dictionary once, and the resulting tariff-and-declaration layer is
+defensible IP that no open competitor can assemble — because they cannot legally ship the part you bought.
 
 ## 🔎 New on 2026-12-02 (eleventh pass) — the **conformity-certificate** category: the incumbent platform is a **government exchange network with no public repository**, and the commercial tier is a **CoC resale industry** that the EU's own regulation just made redundant
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,84 @@ updated: 2026-12-02
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🛣️ Added 2026-12-03 (**twelfth pass**, pase 22) — **Layer X: the road-use-charging substrate**, where the *standards body itself* is the upstream publisher and the licence is missing at the top of the stack, not the bottom
+
+Every prior layer in this KB has had a licensed substrate under an empty domain layer. **Layer X inverts the place
+where the licence fails.** Here the substrate (plate reading, GNSS tracking) is well licensed and well starred, and
+the licence vacuum sits in the layer closest to the regulation — including in the artefacts published by **CEN's
+own project teams**.
+
+### X-1 — The conformance layer: CEN published the test suite, not the grant
+
+| Repo | Licence (measured) | Last commit | Files | Contents |
+|---|---|---|---|---|
+| [PT0140PT0141/Charging](https://github.com/PT0140PT0141/Charging) | **NONE** | 2017-11-23 | 7 | **TTCN-3 conformance test suite for ISO/TS 17575-1 (Charging)** — `Charging_TCs.ttcn` is authored `@author PT28/PT0141`, cites `[17575-1:2016] Annex A (normative) EFC data type specifications`, derives test purposes from **`[16407-1:2016]`**, and imports ASN.1:1997 modules `EfcAutonomousCharging` and `EfcDsrcApplication`. |
+| [PT0140PT0141/ContextData](https://github.com/PT0140PT0141/ContextData) | **NONE** | 2016-08-16 | 8 | **TTCN-3 suite for ISO/TS 17575-3 (Context Data)** — `_TCs`, `_TE`, `_Templates`, `_TypesAndValues`, `_Functions`, `_Pixits`, and **two separate PICS modules (`_PICS_BE`, `_PICS_FE`)** for back-end and front-end. |
+
+Reference density, measured across both trees: **`17575-3` × 540**, **`17575-1` × 301**, `17575` × 372,
+`17575-2` × 3. These are not mentions — they are the suite's subject.
+
+**Why this is the most important row in the layer.** ISO/TS 17575 is the *autonomous* (GNSS) EFC standard that
+EETS is built on. The official means of proving conformance to it is sitting on GitHub, in the formal language
+regulators use (TTCN-3), **with no licence and no commit for nine years**. The specification it tests is a paid
+ISO/CEN document that may not be redistributed — which is exactly **Gate 5, the paid standard**: the repo cannot
+contain the dictionary, so it was never worth licensing.
+
+### X-2 — The plate-reading substrate: mature, well licensed, and trained on the wrong plates
+
+| Repo | Licence (measured) | ★ | Last push | Note |
+|---|---|---|---|---|
+| [openalpr/openalpr](https://github.com/openalpr/openalpr) | **AGPL-3.0** (34,520 B, `57c8ff33c9c0`) | 11,495 | 2024-01-11 | The largest open plate reader. **AGPL means a hosted toll back office built on it must be released** — the single most consequential licence fact in the plane. |
+| [liuruoze/EasyPR](https://github.com/liuruoze/EasyPR) | **Apache-2.0**, full grant (11,325 B, `cb5e8e7e5f4a`) | 6,433 | **2026-11-12** | CGCSTCD'2017. **Chinese plates.** Liveliest permissive reader in the set. |
+| [szad670401/HyperLPR](https://github.com/szad670401/HyperLPR) | **Apache-2.0** (11,357 B, `b40930bbcf80`) | 6,297 | 2025-02-28 | High-performance **Chinese** plate recognition. |
+| [detectRecog/CCPD](https://github.com/detectRecog/CCPD) | **MIT** (1,060 B, `13e97e902b40`) | 2,677 | 2024-02-15 | ECCV 2018 **dataset** — diverse, annotated, **Chinese** plates. The permissive training data of the plane. |
+| [we0091234/Chinese_license_plate_detection_recognition](https://github.com/we0091234/Chinese_license_plate_detection_recognition) | **GPL-3.0** | 1,897 | 2026-06-05 | YOLOv5, 12 Chinese plate types incl. double-row. Copyleft. |
+| [sergiomsilva/alpr-unconstrained](https://github.com/sergiomsilva/alpr-unconstrained) | **NOASSERTION** | 1,771 | 2022-07-01 | Unconstrained-scenario detection. Licence undetermined — do not ship. |
+
+**The structural reading, and it is a commercial one.** The permissive, actively-maintained ALPR mass is
+**Chinese-plate-trained**. Brazil's ANTT sets a **≥95% automatic plate-reading floor** (see `intel/market.md`) and
+the EU plate set is different again, so the permissive licence buys you an architecture, **not a passing read
+rate**. Retraining against a regional plate set is therefore the billable work — the same "regime mapping is the
+billable work, the architecture is free" conclusion this KB reached for the inspection plane, arrived at
+independently.
+
+### X-3 — The GNSS/distance substrate
+
+| Repo | Licence (measured) | ★ | Last push | Note |
+|---|---|---|---|---|
+| [traccar/traccar](https://github.com/traccar/traccar) | **Apache-2.0** — in **`LICENSE.txt`**, 11,358 B, sha256 `cfc7749b96f6` | 8,263 | **2026-12-03** | Java back end, any major SQL DB, 200+ device protocols (source counts vary: 200+/2,000 models, 170/1,500, and 100 also reported — verify against the project site). **Has the position pipeline; has no tariff table, no CO2 class, no declaration format.** |
+
+**Cross-industry hash calibration.** That sha256 `cfc7749b96f6` / 11,358 B is **byte-identical** to the
+Apache-2.0 recorded in the **retail** KB (`hzbarcea/x12-parser`, retail pass 23) and to this KB's own pass-16
+record. **The same canonical bytes, reached independently in two industries and three unrelated planes.** Hash or
+nothing — the method is now validated across the fleet, not just within a KB.
+
+### X-4 — The reference-data layer: the liveliest artefacts, and the least usable
+
+| Repo | Licence (measured) | ★ | Last commit | Files | Contents |
+|---|---|---|---|---|---|
+| [geohacker/toll-plazas-india](https://github.com/geohacker/toll-plazas-india) | **NONE** (7 names × 2 branches checked) | 51 | **2026-12-01** | 496 | NHAI toll-collection centres, **monthly snapshots from `data/01-01-2021/` onward**, maintained by GitHub Actions. Five years of longitudinal national coverage. |
+| [ForceGT/india-toll-plazas](https://github.com/ForceGT/india-toll-plazas) | **NONE** | 27 | 2026-09-24 | 120 | NH + state-highway plazas with coordinates and FASTag attributes; workflows `monthly-update.yml`, `monthly-reminder.yml`, `claude-code-review.yml`. |
+| [iChocko/Datos-Viales-SICT](https://github.com/iChocko/Datos-Viales-SICT) | **CC BY 4.0** (795 B, `8a63c39815cd`) | 24 | — (push 2026-11-03) | — | Mexico's federal road traffic counts (SICT / IMT), **78,863 km across all 32 states**. **The only properly-licensed road dataset in the plane.** |
+| [yujinakayama/japan_etc](https://github.com/yujinakayama/japan_etc) | **MIT** (`LICENSE.txt`, 1,080 B, `5505be0e76d2`) | 3 | — (push 2021-09-17) | — | Japanese ETC tollbooth-number database. The lookup table a Japanese toll decoder needs. |
+
+**Pattern worth naming: the maintenance is automated, the legal step is not.** Both Indian datasets are kept
+current by CI and neither carries a licence. A bot will update your data monthly for five years; nobody will add
+the eleven-line file that makes it usable.
+
+### Layer X licence census — the whole plane in one count
+
+| Tier | Repos measured | Permissive & usable | Copyleft | No licence / rider |
+|---|---|---|---|---|
+| Domain / purpose-built (toll) | 7 | **2** (`vehicle-classifier-and-toll-generator` MIT, `japan_etc` MIT) + 1 header-only MIT | 1 (GPL-2.0, in `COPYING`) | 3 unlicensed + 1 **Commons Clause** rider |
+| Conformance (CEN TTCN-3) | 2 | **0** | 0 | **2** |
+| Plate-reading substrate | 6 | 3 (Apache ×2, MIT ×1) | 2 (AGPL-3.0, GPL-3.0) | 1 NOASSERTION |
+| GNSS substrate | 1 | **1** | 0 | 0 |
+| Reference data | 4 | **2** (CC BY 4.0, MIT) | 0 | **2** |
+
+**Read it top-down: the closer a tier sits to the regulation, the worse its licensing gets.** Substrate 4 of 7
+usable; conformance layer 0 of 2. That is Gate 5 showing up as a gradient.
 
 ## 🆕 Added 2026-12-02 (**eleventh pass**) — **Layer W: the conformity-certificate substrate**, 11 repos, and the licence boundary runs **through one package, by output format**
 

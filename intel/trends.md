@@ -1,13 +1,159 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🛣️ New on 2026-12-03 (**twelfth pass**, pase 22) — ten trends (**N111–N120**) from the **road-use-charging / toll-declaration** plane. **The headline is a fifth gate type for the fleet: a barrier made of document copyright, which is the only one of the five that suppresses *licensing* rather than *entry*.**
+
+### N111 — Gate 5: **the paid standard**. The barrier is the specification's own copyright, and it explains a licence gradient rather than an absence
+
+Four gate types were already on the fleet's record: accreditation (DSA art. 40), incorporation/nationality (CAC),
+certification / approved-device list (DPP, AMWA) and the contingent-fee incumbent (retail trade funds). This plane
+adds a fifth. **ISO/TS 17575, EN 15509 and ISO 14906 are purchased documents that may not be redistributed**, so an
+open implementation can never contain its own data dictionary, is never self-contained, and is therefore never
+worth licensing carefully. Measured as a gradient, not a binary:
+
+| Tier (distance from the regulation) | Repos | Permissive & usable |
+|---|---|---|
+| Conformance (CEN TTCN-3, cites the paid spec 1,216 times) | 2 | **0** |
+| Domain / purpose-built toll code | 7 | 2 (+1 header-only) |
+| Reference data | 4 | 2 |
+| Plate-reading substrate | 6 | 3 |
+| GNSS substrate | 1 | 1 |
+
+**The closer a tier sits to the paid standard, the worse its licensing gets.** Falsifier: a permissively-licensed
+repo that embeds a complete EN 15509 or ISO/TS 17575 attribute set in-tree. None found.
+
+### N112 — The standards body published the **test**, not the **grant** — the exact inversion of retail's wire-format finding
+
+CEN project teams PT0140/PT0141 shipped `PT0140PT0141/Charging` (TTCN-3 for ISO/TS 17575-1, `@author PT28/PT0141`,
+test purposes per `[16407-1:2016]`, importing ASN.1:1997 `EfcAutonomousCharging` and `EfcDsrcApplication`) and
+`PT0140PT0141/ContextData` (17575-3, **540 references**). Both **unlicensed**; last commits **2017-11-23** and
+**2016-08-16**.
+
+In the retail KB the **buyer** published the wire format and omitted the message that takes the money. Here the
+**standards body** published the means of proving conformance and omitted the right to use it. **Generalised
+mechanism across two industries: the party that defines the artefact publishes the part that costs it nothing and
+withholds the part that carries value.**
+
+### N113 — A repo can be public, recently committed, and a **façade over private packages**. Resolve the dependency list, not just the licence
+
+`rmwesley/rse_dsrc_app` — 102 files, commit **2026-09-15**, **EN 15509 ×18**, ISO 14906, UPER serialization, key
+derivation, beacon L2/L7 — is the most complete open European DSRC tolling stack found anywhere. It has **no
+licence**, and **three of six named dependencies 404 on PyPI**: `axxes_asn_compiles`, `custom_its_decoders`,
+`obu_dsrc_security`. Its README additionally reaches a **"HTTP Kapsch USET module"**.
+
+**New standing check for every industry: a dependency census is part of a licence audit.** A permissive licence
+over an unresolvable dependency graph conveys nothing in practice.
+
+### N114 — Three of the plane's own search terms are owned by other domains, and one was captured *this year* by the agent boom
+
+| Term | Top of GitHub | Real subject's best |
+|---|---|---|
+| `FASTag` | **547★ `ag2ai/fastagency`**, 68★ `fastagent-sh/fastagent` (pushed 2026-12-03), 58★ `HKUDS/FastAgent`, 30★ `armanzeroeight/fastagent-plugins` | **27★ `ForceGT/india-toll-plazas`** — ≈ **20:1** |
+| `congestion pricing` | 29★ `ERCOTTestSystem` (BSD-3), 26★ `entsoeapi`, 13★ `7bus_LMPs`, 3★ `Ethereum-Gas-Analytics` — **power markets and blockchain gas** | 4★ `ezramechaber/congestion-revenue-calculator` |
+| `road user charging` | 83★ NICEHASH terms of service; EV-charging routing; crypto exchanges | **none in top 7** |
+
+Third and fourth instances of this KB's acronym-collision class, after `EDR` (8,828 : 27) and `ecoc` (8,671).
+**`FASTag` is the first case where the collision was manufactured by the AI-agent boom itself** — a naming
+accident has made a national tolling system unsearchable. **Anchor, then measure, then search.**
+
+### N115 — Four region-sized duties, four different *kinds* of duty, and only one produces a monitorable number
+
+| Region | The duty | Shape | Produces code? |
+|---|---|---|---|
+| EMEA | Eurovignette: rate = **CO2 class (1–5) × axles × weight**; NL switches to GNSS/EETS charging reportedly **2026-07-01**, abolishing the Eurovignette the same day | **A formula over type-approval data** | **Yes** — formulas become code |
+| NA | **MAP-21 (2012) required nationwide interoperability by 2016; 23 CFR Part 950; unmet in late 2026** | **An unenforced mandate settled by bilateral agreements** | **No** — no published format |
+| APAC | India FASTag Annual Pass: **₹3,075** FY2026-27 from **2026-04-01**, valid **1 year or 200 crossings**, ~1,150 NH/NE plazas, non-commercial only | **A computable entitlement** (4 testable conditions) | **Yes** |
+| LATAM | **Resolução ANTT nº 6.079/2026 (2026-03-27)**: **≥98%** availability, **≥95%** auto plate-read rate, **≥99%** transaction reliability, **30 days** to pay, **double refund within 7 days** | **A regulator-set SLA** | **Yes, and it is the only one with a *floor* in it** |
+
+**The NA row is the control and it confirms pass 8's public-dataset rule a fourth time**: a duty that is real,
+federal and ten years overdue produces **zero repositories**, because interoperability is settled by inter-agency
+agreement rather than by a published national format. **No published format → nothing to wrap.**
+
+### N116 — LATAM sets the only **numeric floor** in the plane, and it is the same number the open substrate reports
+
+Brazil's ANTT requires a **≥95% minimum automatic plate-reading rate** at free-flow gantries. That is the metric
+the ALPR substrate (`openalpr`, `EasyPR`, `HyperLPR`) already emits. **It is the only place in this plane where the
+regulator's number and the open-source benchmark are the same number** — so compliance is directly measurable
+against a free component, with no interpretation layer.
+
+Seventh consecutive fleet pass in which LATAM is ahead of its own narrative. Add: **`iChocko/Datos-Viales-SICT`
+(CC BY 4.0) is the only properly-licensed road dataset found in any region of this plane** — the region reputed to
+lag supplies the licence the rest of the plane lacks.
+
+### N117 — The permissive ALPR mass is **Chinese-plate-trained**, so the licence buys an architecture and not a pass rate
+
+`liuruoze/EasyPR` (6,433★, Apache-2.0, pushed 2026-11-12), `szad670401/HyperLPR` (6,297★, Apache-2.0),
+`detectRecog/CCPD` (2,677★, MIT dataset) — all Chinese plates. The largest reader of all,
+`openalpr/openalpr` (11,495★), is **AGPL-3.0**, so a hosted toll back office built on it must be released.
+
+Against a Brazilian 95% floor or an EU plate set, **retraining is the billable work and the architecture is free** —
+the same conclusion this KB reached independently in the periodic-inspection plane. **Now a standing property: in
+this KB, a permissive vision substrate has never once been regionally fit out of the box.**
+
+### N118 — The maintenance is automated and the legal step is not
+
+`geohacker/toll-plazas-india`: **51★, 496 files, monthly NHAI snapshots from `data/01-01-2021/` forward, GitHub
+Actions, last commit 2026-12-01** — **no licence**. `ForceGT/india-toll-plazas`: **27★**, 120 files, workflows
+`monthly-update.yml` and `claude-code-review.yml` — **no licence**.
+
+**Both of the plane's liveliest artefacts are bot-maintained and unusable.** A CI job will keep a national dataset
+current for five years; nobody adds the eleven-line file that makes it licensed. **Where a repo's freshness comes
+from CI rather than from a maintainer, expect the licence to be missing — the automation has no step for it.**
+
+### N119 — Four new licence-detection failure modes, one of which **fabricates** a licence file
+
+1. **The phantom licence file.** `traccar`'s grant is `LICENSE.txt`. Fetching `/LICENSE` returns 404 and
+   **`curl` without `-f` writes the 14-byte body `404: Not Found` to disk** (sha256 `d5558cd419c8` — the hash of an
+   error page). A byte-reader records a 14-byte licence; a size classifier calls it a pointer-style Apache grant.
+   **This is the first recorded failure mode that invents data rather than missing it.** Use `curl -f`; assert the
+   status code.
+2. **The rider as licence.** `Lettly/electronic-toll-DSRC`: 941 B `b7f3570869be` = **"Commons Clause" License
+   Condition v1.0** — removes the right to **sell**. GitHub degrades it to NOASSERTION. **Not open source.** A
+   941-byte licence file is as likely to be a rider as a pointer.
+3. **Header-only grant, 2nd instance in this KB.** `homelith/arib-t75-dsrc-toolkit`: no root licence file, valid
+   MIT in `mdcdscr/mdcdscr.go`. Grep the tree before concluding "unlicensed".
+4. **Grant in `COPYING`.** `ruubhagat/V2X-Lane-Clearing-Toll-System`: GPL-2.0, 17,987 B `ab15fd526bd8`, no
+   `LICENSE`. Use `^(licen[cs]e|copying|unlicense|notice)[^/]*$`.
+
+### N120 — Hash calibration now holds **across industries**, and the fifth Apache size has an identified cause
+
+`traccar/traccar`'s `LICENSE.txt` is **11,358 B, sha256 `cfc7749b96f6`** — **byte-identical** to the Apache-2.0
+recorded in the **retail** KB (`hzbarcea/x12-parser`) and to this KB's own pass-16 record. **The same canonical
+bytes reached independently in two industries and three unrelated planes.**
+
+And the fifth size is explained: `liuruoze/EasyPR` at **11,325 B** is 33 bytes under canonical because of a removed
+leading blank line plus the **older appendix variant `brackets "{}"`** instead of `"[]"`. Appendix present, full
+grant, no added scope. Fleet record, none separable by size alone: **563 / 953 / 10,733 / 10,786 / 11,325 /
+11,343 / 11,356 / 11,357 / 11,358 B**. **Read for added scope language and for whether it points at the canonical
+text.**
+
+### Declared gaps for this plane — written down because silence looks like coverage
+
+- **No primary regulatory text was read.** `eur-lex.europa.eu`, `www.rijksoverheid.nl` and
+  `www.eetsinfoplatform.eu` **all fail DNS resolution from this session** (HTTP 000 / `ENOTFOUND`). The
+  Eurovignette Directive (EU) 2022/362, the Dutch *vrachtwagenheffing* start date and the EETS Facilitation
+  Platform 25th Progress Report (30.06.2026) are therefore **secondary-sourced only**. **Eleventh consecutive
+  fleet pass without primary regulatory text** — these hosts need to be allowed in the session's network settings.
+- **Japan: no ETC security deadline exists that I could find.** The only ETC-specific result was a secondary
+  roadmap claiming MLIT targets an ETC 2.0 in-vehicle upgrade **around 2030** (smartphone linkage / data
+  integration, **not** security). Japan's **MIC** amended Terminal Equipment Regulations (default-credential ban,
+  mandatory software updates) effective **2027-04-01**, and **no source states whether ETC OBUs are in scope**.
+  **Do not sell either as an ETC deadline.**
+- **China and Korea ETC: not searched.** Declared coverage gap, not absence.
+- **Chile, Argentina, Colombia: not searched** for this plane (Chile's TAG urban-motorway regime in particular).
+  Declared coverage gap.
+- **"Road user charging" / distance-based charging is not broken out by any market source** found. The figures in
+  `intel/market.md` are tolling-system figures, not RUC figures.
+- **US agency-by-agency interoperability status is low-authority** (an AARoads forum thread and compatibility
+  blogs, one self-rating its confidence as "medium"). NTTA reported as not yet joined — **unconfirmed**.
 
 ## 🔎 New on 2026-12-02 (**eleventh pass**) — seven trends (**N104–N110**) from the **conformity-certificate / first-registration** plane. **The headline is an internal defect: this KB already uses the acronym `IVI` for something else, and a compiler that merges the two will corrupt both planes.**
 

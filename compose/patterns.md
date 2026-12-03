@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,143 @@ updated: 2026-12-02
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🛣️ New on 2026-12-03 (twelfth pass, pase 22) — **P508–P511**, the road-use-charging / toll-declaration plane
+
+Every repo named below was resolved with `git ls-remote` at publish time and its licence read as bytes. **Three of
+the four patterns begin with a licence remediation step, because in this plane the best artefact is usually the
+unusable one.**
+
+## P508 🆕 — The gantry-SLA conformance monitor (LATAM / Brazil, and the regulator wrote the acceptance test for you)
+
+**Why this one first:** Resolução ANTT nº 6.079/2026 sets **numeric, final, monitorable** thresholds, and one of
+them is a metric the open substrate already emits. No other region in this plane gives you an acceptance test.
+
+**Wire it:**
+
+1. **Plate reading — pick by licence, not by stars.** `liuruoze/EasyPR` (6,433★, **Apache-2.0**, 11,325 B full
+   grant, pushed 2026-11-12) or `szad670401/HyperLPR` (6,297★, **Apache-2.0**). **Do *not* start from
+   `openalpr/openalpr`** (11,495★) — it is **AGPL-3.0** (34,520 B, `57c8ff33c9c0`) and a hosted toll back office
+   built on it must be released.
+2. **Retrain for Brazilian plates.** Both readers are **Chinese-plate-trained**; `detectRecog/CCPD` (**MIT**,
+   2,677★) is a Chinese-plate dataset and is the wrong training set here. **Budget the retraining explicitly — it
+   is the billable work, and the 95% floor is the acceptance criterion.**
+3. **Axle and class detection** — `oipithesecond/vehicle-classifier-and-toll-generator` (**MIT**, 1,061 B
+   `38ebef613e77`, commit 2026-08-20). Ships **RT-DETR-Large and YOLOv10s `best.pt`** for axle detection. Axle
+   count is the fee discriminator; this is the only permissive model aimed at it.
+4. **Emit the four regulated metrics**, each as a time series with the ANNT threshold as an alarm line:
+   | Metric | Threshold | Source |
+   |---|---|---|
+   | Monthly availability | **≥ 98%** | Gantry heartbeat |
+   | Automatic plate-read rate | **≥ 95%** | Step 1–2 confidence, over total passages |
+   | Transaction reliability | **≥ 99%** | Charge pipeline |
+   | Payment window | **30 days** per passage | Billing clock |
+   | Improper-charge refund | **Double, within 7 days** | Dispute trigger |
+5. **The dispute path is the differentiator.** A confirmed improper charge costs the concessionaire **2× within 7
+   days**, so a false-positive read has a *priced* consequence. Wire the reader's confidence score directly to a
+   human-review queue and size the queue against that price — **the 2× rule is what makes precision, not recall,
+   the commercial objective.**
+6. **Fraud channel check:** ANTT states neither it nor concessionaires send charges by **WhatsApp, email, SMS or
+   internet advertising**. Any such charge is definitionally fraudulent — a clean binary classifier, not a notice.
+
+**Deliverable:** a conformance dashboard whose pass/fail lines are quoted from a published resolution. **Price it
+against a regulatory obligation, not against a vendor licence.**
+
+## P509 🆕 — The CO2-class tariff engine: joining the charging plane to the conformity plane (EMEA)
+
+**The insight this pattern exists to sell:** a Eurovignette rate is **CO2 class × axles × weight**, and **the CO2
+class is not observable at the road side — it is an attribute of the type-approval record.** This KB mapped that
+record independently in pass 11. **First registration establishes the CO2 class; road charging prices it.** No
+tolling vendor reaches back across that join.
+
+**Wire it:**
+
+1. **Position pipeline:** `traccar/traccar` — **8,263★, Apache-2.0** (`LICENSE.txt`, 11,358 B, `cfc7749b96f6`),
+   pushed **2026-12-03**, Java, any major SQL DB, 200+ device protocols. Gives you positions, geofences and
+   zone-entry events; **gives you no tariff, no CO2 class and no declaration format.** Everything below is the gap.
+2. **Charged-network model:** which links are tolled, at what rate, in which member state. Build it; there is no
+   open EU equivalent of `geohacker/toll-plazas-india`.
+3. **Tariff table** keyed on **(CO2 class 1–5) × (axle count) × (weight category) × (member state)**. Class 1 is
+   most polluting, Class 5 zero-emission. Germany reported at up to **€0.348/km** for 5-axle Euro VI Class 1
+   (indicative, single secondary source). The Dutch rate keys on **CO2 class *and* Euro class** — so the table is
+   per-state, not pan-EU.
+4. **CO2-class resolver — the join.** Source the class from the type-approval / CoC record, using this KB's
+   pass-11 layer (`agents/top.md`, the conformity-certificate plane). **This is the step that is defensible IP:**
+   it requires the type-approval artefact *and* the tariff spec, and no open project holds both.
+5. **Declaration formatter — and read the licence warning.** The output artefact is an **ISO/TS 17575-1** toll
+   declaration. The only open model of it is CEN's **unlicensed** TTCN-3 (`PT0140PT0141/Charging`, 7 files, commit
+   2017-11-23, `@author PT28/PT0141`, 301 references to `17575-1`). **Use it to understand the structure; do not
+   vendor it.** Buy the standard — which is **Gate 5, the paid standard**, and the cheapest of the five gates to
+   pass.
+6. **DSRC leg, if road-side equipment is in scope:** read `rmwesley/rse_dsrc_app` as **documentation of EN 15509**
+   (×18 references, plus ISO 14906, UPER serialization, key derivation, 102 files, commit 2026-09-15). **Do not
+   depend on it:** no licence, and `axxes_asn_compiles`, `custom_its_decoders` and `obu_dsrc_security` **all 404
+   on PyPI**.
+
+**Deliverable:** a per-member-state tariff-and-declaration engine whose CO2 input is traced to the type-approval
+record. **The moat is the join, and it is two of this KB's planes held at once.**
+
+## P510 🆕 — The FASTag Annual Pass entitlement adjudicator (APAC / India, four testable conditions)
+
+**Why it is buildable today:** the entitlement is **₹3,075 for FY 2026-27 (from 2026-04-01), valid 1 year or 200
+crossings**, on **~1,150 NHAI NH/NE plazas only**, **non-commercial vehicles only**, misuse **cancels** the pass.
+That is four conditions over a transaction stream and nothing more.
+
+**Wire it:**
+
+1. **Plaza-set membership test — remediate the licence first.** `geohacker/toll-plazas-india` (**51★, 496 files**,
+   monthly NHAI snapshots from `data/01-01-2021/`, CI-maintained, commit **2026-12-01**) and
+   `ForceGT/india-toll-plazas` (**27★**, 120 files) hold the plaza set. **Neither has a licence file.** Either ask
+   the maintainers for a grant, or rebuild from the NHAI source. **Do not ship either as-is.** This is the cheapest
+   unblocking move in the whole plane: both are bot-maintained and current, and only the legal step is missing.
+2. **Four predicates**, evaluated per passage:
+   | Predicate | Test |
+   |---|---|
+   | Trip counter | crossings ≤ **200** |
+   | Date window | within **1 year** of activation |
+   | Plaza scope | plaza ∈ **NHAI NH/NE set** (state highways and private toll roads excluded) |
+   | Vehicle class | **non-commercial**; a commercial-vehicle passage **voids the pass** |
+3. **Breach semantics matter commercially:** exceeding 200 trips or the year **reverts to pay-per-trip and requires
+   manual reapplication**, while a commercial-vehicle passage **cancels outright**. Two different outcomes — model
+   them separately, and surface "trips remaining" to the holder, because the reversion is silent.
+4. **Plate/axle layer, if enforcement is in scope:** `EasyPR` or `HyperLPR` (**Apache-2.0**) plus
+   `oipithesecond/vehicle-classifier-and-toll-generator` (**MIT**) for the commercial/non-commercial axle test.
+   **In India the Chinese-plate training is still a mismatch — retrain.**
+5. **Do not quote the launch date from the blogs.** The government release says **2025-08-15**; `fastag.org` says
+   "August 15, 2026" and is **wrong**. The pass is **not mandatory**.
+
+**Deliverable:** an entitlement ledger that tells a holder their remaining trips and tells the operator which
+passages fell outside scope. **The regulator already defined every threshold; nobody has implemented them openly.**
+
+## P511 🆕 — The interoperability settlement mapper (North America, where the gap is plumbing and there is no gate)
+
+**Why this is the NA pattern:** **MAP-21 (2012) required nationwide interoperability by 2016** (FHWA rule at
+**23 CFR Part 950**) and **it is still unmet in late 2026**. Interoperability is reached by **bilateral
+inter-agency agreements** — e.g. the **Texas Mobility Authority board item of 2026-04-29** approving a CUSIOP ↔
+**E-ZPass Interagency Group** agreement for nationwide exchange and settlement. **There is no published national
+format, which is exactly why there are zero repositories.**
+
+**Wire it:**
+
+1. **Accept that there is nothing to fork.** The open supply for NA tolling interoperability is **empty** —
+   measured, not assumed. `road user charging` returns NICEHASH's terms of service; `congestion pricing` returns
+   ERCOT and Ethereum gas. Start from the agreements, not from GitHub.
+2. **Build the canonical transaction model** — the union of what each agency's agreement requires exchanged and
+   settled: passage, transponder/plate identity, class, timestamp, plaza, amount, and the violation/dispute record.
+3. **Write one adapter per agency pair**, since each agreement is bilateral. **The adapter set is the asset** — it
+   is what every new agreement needs and what no vendor has generalised.
+4. **Reconciliation and exception handling** is the revenue surface: disputed passages, class mismatches between
+   agencies, and plate-vs-transponder identity conflicts.
+5. **Vision layer, only where plate-based settlement is in scope:** `EasyPR` / `HyperLPR` (**Apache-2.0**) over
+   `openalpr` (**AGPL-3.0 — excluded for hosted use**), retrained on North American plates.
+
+**Deliverable:** an inter-agency settlement and reconciliation service.
+
+**The commercial read, and it is the whole reason to take NA seriously despite a 2.5% CAGR:** this is the **only
+tier in this plane with no gate at all** — no accreditation, no approved-device list, no contingent-fee incumbent,
+and **no paid standard**, because there is no standard. Pure absent plumbing behind a ten-year-overdue federal
+mandate. **The US market is worth US$1,159.9m in 2026 growing at 2.5% — the growth is not the opportunity; the
+unmet mandate is.**
 
 ## 🧩 New on 2026-12-02 (eleventh pass) — **P504–P507**, the conformity-certificate / first-registration plane
 
