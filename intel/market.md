@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,49 @@ updated: 2026-12-03
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🪪 What changed on 2026-12-04 — thirteenth pass (pase 23, the **digital driving licence / mDL** plane)
+
+**The plane:** who proves **entitlement to drive**, and who verifies it. Artefact: the ISO/IEC 18013-5
+**mdoc**, presented from the holder's phone by proximity (BLE/NFC) or, under ISO/IEC 18013-7, online.
+
+**The one-line finding.** For the first time in this KB, **the permissive code is complete, maintained and
+free** — `openwallet-foundation/multipaz` (303★, Apache-2.0, pushed 2026-12-03) covers issuance, proximity,
+online presentation, biometric binding and zero-knowledge proofs — **and the plane is still gated, because
+what is withheld is the trust list rather than the source.** AAMVA's own Law Enforcement mDL Toolkit (April
+2026) states a reader can be ISO/IEC 18013-5 compliant and **still fail to validate some credentials** without
+**AAMVA DTS** integration. That is a **sixth gate type** for the fleet: the **root-of-trust gate**, and the
+only one of the six that an unlimited open-source budget cannot move.
+
+**Dated urgency, and it is the tightest this KB has recorded.** Regulation (EU) **2024/1183** requires every
+Member State to offer at least one EU Digital Identity Wallet by **24 December 2026** — **20 days after this
+pass** — while reporting from late 2026 indicates **~24 of 27 Member States have not made one available**, and
+**Germany has announced 2 January 2027, after the deadline**.
+
+**Market size — declared absent rather than filled.** No figure isolates this plane. Four vendor-commissioned
+scopes, named rather than averaged: narrow **mDL** USD 2.1 Bn (2024) → 17.3 Bn (2033); **digital driver's
+licence** USD 2.30 Bn (2025) → 19.76 Bn (2034), and a second house at 1.53 Bn (2025) → ~5.0 Bn (2035);
+**mobile identification** USD 8.3 Bn (2026) → 22.5 Bn (2033); adjacent **NFC licence verification** USD 3.8 Bn
+(2025) → 11.2 Bn (2034). For roughly the same year, narrowest-to-broadest spread ≈ **5.4x**. **Do not present
+any of these as "the mDL market".** Size the client's own universe: holders × verifying relying parties ×
+jurisdictions whose trust service must be joined.
+
+### Market map — who holds this plane
+
+| Layer | Who holds it | Openness | Consequence for a bid |
+|---|---|---|---|
+| **Trust / root of trust** | **AAMVA DTS** (US/CA); Member-State trust lists (EU) | ⛔ membership-gated, **0 permissive maintained repos** | **The gate.** Procurement item with an external owner and a lead time. |
+| **Standard — ratified** | ISO/IEC JTC 1/SC 17/WG 10 | 💰 paid (18013-5; TS 18013-6:2025 test methods) | Free to build against the draft, **paid to certify**. |
+| **Standard — working draft** | `ISOWG10` on GitHub | ⚠️ public, **unlicensed**, issues disabled by ISO policy | Implementable; unanswerable. Schedule risk, not technical risk. |
+| **Regional profile** | AAMVA Guidelines **v1.6 (July 2026)** | ✅ free PDF | Certification split by item (Appendix B). |
+| **Protocol / library** | OpenWallet Foundation, EC, Procivis, SpruceID, A-SIT, PagoPA | ✅ **Apache-2.0 / MIT / BSD, complete** | Solved. Not a differentiator. |
+| **Wallet application** | Member States, US states, Serpro (BR), MoRTH (IN) | ⚠️ EUPL-1.2 (EU/DE) or closed (BR/IN) | Reference, not a fork base. |
+| **Online presentation** | OpenID Foundation (OID4VP), W3C (DC API) | ⚠️ unlicensed specs; W3C still a **Working Draft** | **Two protocols, both mandatory, neither controlled.** |
+
+**Named players on the proprietary side:** Regula (launched an mDL reader for verification at scale, Jan 2026)
+and the identity-verification vendors around it. **Honest note: no incumbent vendor was found to hold a
+defensible technical position in this plane — their position is trust-fabric integration and certification,
+which is exactly gate 6.**
 
 ## 🛣️ What changed on 2026-12-03 — twelfth pass (pase 22, the **road-use-charging / toll-declaration** plane)
 
@@ -1366,6 +1409,43 @@ which is the commercial form that demand takes.
   unconfirmed.** No official FHWA or E-ZPass Group status page was reachable. Confirm before quoting any specific
   agency's status.
 
+### 🪪 Digital driving licence — North America (added 2026-12-04, thirteenth pass)
+
+**The region that holds the gate.** The US is where the root-of-trust barrier is explicit and documented:
+AAMVA's **Law Enforcement mDL Toolkit** (April 2026) tells procuring agencies to require compliance
+documentation or third-party certification for ISO/IEC 18013-5 **and** confirmation of AAMVA guideline
+compliance, and states that a reader which is ISO-compliant but **lacks AAMVA DTS integration may fail to
+validate some credentials**. **An Apache-2.0 verifier is necessary and not sufficient here.**
+
+**Coverage, with the disagreement shown rather than resolved.** AAMVA listed **21 states + Puerto Rico** as of
+mid-January 2026; a later source puts it at **22 states + Puerto Rico** as of **18 November 2026**.
+⚠️ **The sources conflict and the basis is narrower than it looks** — one explicitly ties the 21-state figure
+to credentials **TSA accepts at checkpoints**, which is acceptance, not issuance. States named in the January
+list: Alaska, Arkansas, Arizona, California, Colorado, Delaware, Georgia, Hawaii, Illinois, Iowa, Louisiana,
+Kentucky, Maryland, Montana, New Mexico, New York, North Dakota, Ohio, Utah, Virginia, West Virginia. **The
+22nd state could not be confirmed.** Conspicuously absent: **Texas, Florida and most of the Northeast**.
+=> **A "nationwide US" mDL verifier is not a coherent 2026 requirement.**
+
+**Certification splits by item** (AAMVA Guidelines **v1.6**, July 2026, Appendix B): app, wallet and **PKI**
+against 18013-5 require **independent expert certification** (except the Appendix D certificate
+requirements); **app functionality is self-certified**. AAMVA offers help validating certificate conformance.
+**Two distinct cost lines in any bid.**
+
+**Federal layer:** DHS published a **waiver for mobile driver's licences** under the REAL ID minimum standards
+(Federal Register, 25 October 2024) — the mechanism by which an mDL becomes federally acceptable. ⚠️ Its
+current status was **not re-verified in primary form in this pass**; cite the register entry, not a summary.
+
+**Public-sector code:** `usnistgov/nccoe-mdl-project-static-website` (5★, pushed 2026-11-23) — NIST NCCoE runs
+an mDL project. Its licence is the **NIST Software Licensing Statement** (1,866 B `777060f35baa`), not an SPDX
+licence: use, copy, modify and distribute are permitted **provided the entire notice is kept intact**, with
+explicit acknowledgement of NIST requested. GitHub reports `NOASSERTION`. **Usable; keep the notice.**
+Canada: `CQEN-QDCE/exp-mdl` (Québec, `NOASSERTION`, 2025-01-30) — an experiment, not a deployment.
+
+**Opportunity, stated as the work actually is:** build the verifier on `multipaz` (Apache-2.0), scope it to the
+~22 live jurisdictions, price **AAMVA DTS integration as a procurement dependency with an external owner**,
+and price certification per item. **The differentiator is not the reader; it is being inside the trust fabric
+and being able to prove per-item conformance.** See **P512**.
+
 ### EMEA
 
 #### 989-M-EMEA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the duty bit on 5 July 2026, the paper window shut on 29 November 2026 — three days before this pass — and the entire open-source response is one MIT repo with zero stars**
@@ -2296,6 +2376,51 @@ identifiable.
   both on-plane and usable.**
 - ⚠️ **No primary text read:** `eur-lex.europa.eu` and `www.rijksoverheid.nl` **do not resolve from this session**.
   Directive (EU) 2022/362 and the Dutch start date are secondary-sourced.
+
+### 🪪 Digital driving licence — EMEA (added 2026-12-04, thirteenth pass)
+
+**The region with a statutory deadline 20 days away, and most of it will miss.** Regulation (EU)
+**2024/1183** requires every Member State to offer at least one **EU Digital Identity Wallet** by
+**24 December 2026**. Downstream: **banks must accept it by December 2027**, and other regulated private
+services a year later.
+
+**Readiness, reported and flagged.** Coverage from late 2026 indicates **~24 of the 27 Member States have not
+yet made a wallet available**, and that the Commission itself doubted all states would meet the date.
+⚠️ **This figure comes from secondary reporting of Euronews, not from a Commission register — verify before
+quoting to a client.** Named cases: **Germany** has announced its state-driven wallet for **2 January 2027**
+— *after* the deadline; the **Netherlands** has signalled it is likely to miss; **Malta** expects to launch
+with only partial functionality. **=> The EMEA opportunity is late delivery and remediation, not greenfield.**
+
+**Driving licences specifically are the weak link in the evidence.** The wallet is designed to hold attested
+attributes "such as a driving licence or a diploma", but ⚠️ **no mDL-specific national timetable was located
+in this pass** — which state will issue a licence credential, and when, is a **declared gap**, not a finding.
+
+**The region that wrote the code, and the licence gradient that governs reuse:**
+
+| Publisher | App layer | Library / backend layer | Spec |
+|---|---|---|---|
+| European Commission | `eudi-app-android-wallet-ui` 245★ **EUPL-1.2** | `eudi-lib-android-wallet-core` 66★ **Apache-2.0**; `eudi-lib-android-verifier-core` 5★ Apache-2.0 | ARF 782★ **CC-BY-4.0** |
+| Germany (`german-national-wallet`) | `de-eudi-wallet-android` 39★ **EUPL-1.2** | `de-eudi-wallet-backend` 33★ **Apache-2.0** | — |
+| Italy | — | `italia/eudi-wallet-it-python` 31★ Apache-2.0; PagoPA `iso18013-android` / `iso18013-ios` / `io-react-native-iso18013` **MIT** | — |
+| Austria (A-SIT Plus) | — | `vck` 79★ Apache-2.0; `mobile-driving-licence-credential` Apache-2.0 | — |
+| Netherlands (Privacy by Design) | `irmamobile` 121★ **GPL-3.0 + carve-out** | — | — |
+
+**Two governments independently chose app-copyleft / library-permissive**, with byte-identical EUPL text
+(13,961 B `7fe97aa18fcf`). **Italy is the outlier worth knowing: MIT, and still being pushed (2026-12-03).**
+
+**UK, outside the Regulation and still the only issuing authority publishing code:**
+[dvla/mdoc-builder](https://github.com/dvla/mdoc-builder), **MIT**, ★1, **last push 2026-04-16**. Second time
+this KB has found a **UK** agency publishing its own implementation (8th pass: DVSA, inspection, MIT) —
+**same government, so one policy, not two independent observations.**
+
+**⚠️ Declared gap, and the twelfth consecutive fleet pass without primary regulatory text:** `eur-lex.europa.eu`
+**still does not resolve from this network** (recorded by retail 23, enterprise 35 and enterprise 36). The text
+of Regulation (EU) 2024/1183 was **not read in primary form**; all dates here come from secondary sources and
+should be verified on EUR-Lex before contract.
+
+**Opportunity:** member-state wallet delivery against a missed statutory date, built on the **Apache-2.0
+library layer** with the EUPL app layer as reference, Italy's MIT stack where the deliverable must stay
+proprietary, and `irmamobile` explicitly excluded from any proprietary fork. See **P513**.
 
 ### APAC
 
@@ -3240,6 +3365,48 @@ the place to learn what OBD-in-inspection does to pass rates before an EMEA clie
   are all **Chinese-plate-trained** — so for a Chinese or regionally-adjacent engagement the substrate is, uniquely,
   already fit. **APAC is the one region where the open plate reader does not need retraining.**
 - ⚠️ **China and Korea ETC regimes: not searched.** Declared coverage gap, not absence.
+
+### 🪪 Digital driving licence — APAC (added 2026-12-04, thirteenth pass)
+
+**The region with the largest deployed populations and the least evidence of ISO conformance.** APAC runs
+digital licences at a scale no other region matches, but this pass could not evidence that any of them is an
+ISO/IEC 18013-5 mdoc. **That distinction is the whole commercial point: a nationally recognised digital
+licence is not necessarily an interoperable credential.**
+
+**India — recognised, large, and not evidenced as 18013-5.** Under **MoRTH** guidance, driving-licence records
+presented electronically through **DigiLocker** or **mParivahan** are recognised **at par with original
+documents**, subject to conditions. ⚠️ Several sources describe the same guidance and **none links to the
+circular itself** — the instrument was not read. A news item states **Tamil Nadu** began digital issuance of
+driving licences and registration certificates from **15 September 2026**; ⚠️ **single secondary source
+(an insurance site), not verified.** **No evidence was found that DigiLocker licences conform to ISO/IEC
+18013-5** → for a verifier, India is a **document/QR path, not an mdoc path**.
+
+**Australia — found only through a dated table.** The single specific item located was **Queensland's Digital
+Licence App** listed as live. ⚠️ **The source table is dated and of unclear reliability**, and no national
+rollout position was established. **Declared gap**, not a finding.
+
+**Japan — nothing found, and that is the honest result.** Searches returned **no relevant material** on
+Japanese licence digitisation in this plane. Given that the 8th pass established Japan already folds OBD
+self-diagnosis into *shaken*, the absence is more likely a **coverage gap in this pass** than an absence in
+the country. **Explicitly flagged for the next automotive pass.**
+
+**Supply side.** APAC contributed **no repos** to this plane: `mdoc verifier India DigiLocker driving`
+**0 results**, `mobile driving license Japan Korea Australia` **0 results**. ⚠️ Multi-term GitHub queries are
+ANDed across name/description/README, so **these zeros are weaker evidence than the single-term censuses** —
+treat them as "not found with these probes" rather than proven absence. Contrast with the 12th pass, where
+APAC was the only region with obligor-side repos: **in this plane APAC is a consumer of the standard, not a
+publisher.**
+
+**The structural reading.** South and East Asia solved the *delivery* problem (a government app showing a
+recognised licence record) without adopting the *interoperability* artefact (a signed, selectively
+disclosable mdoc with a trust list behind it). Those are different products: the first removes paper, the
+second enables a third party to verify without calling the government. **An engagement here is usually a
+migration question — "what would it take to make the existing recognised record an mdoc?" — and the answer
+starts with a trust service the country does not yet operate.**
+
+**Opportunity:** dual-path verification for regional fleets and rental operators (**P514**), and migration
+assessments from recognised-record schemes to 18013-5 for authorities that will eventually need cross-border
+recognition. **Do not sell 18013-5 interoperability into APAC as though the credentials already exist.**
 
 ### LATAM
 
@@ -4297,6 +4464,50 @@ have — and `dvsa/cvs-svc-defects` is MIT and is a worked example of exactly th
   (Chile's TAG urban-motorway regime in particular). A future pass must read ANTT's resolution text directly and
   cover the Chilean *autopistas urbanas* TAG regime.
 
+### 🪪 Digital driving licence — LATAM (added 2026-12-04, thirteenth pass)
+
+**The measured result, stated plainly: LATAM has one of the world's largest digital driving-licence
+deployments and contributes zero open source to this plane.** This is the sharpest open-source gap of any
+region in this pass, and unlike several earlier LATAM blocks in this KB it is **not** a capability gap — it is
+a **procurement model**: the system was built by a state contractor and never published.
+
+**Brazil — large, live, closed.** The **CNH Digital** is delivered through the app formerly called **Carteira
+Digital de Trânsito (CDT)**, now reported as **"CNH do Brasil"**, developed by **Serpro / Senatran**.
+⚠️ **The naming is not settled across sources** — 2026 pages still call it CDT. Operationally it does the
+thing this plane cares about: the **QR code can be read offline** for roadside inspection, and enrolment
+compares the user's photo against the **Detran** database. Legal basis: one source cites **Lei nº 15.428 de
+5 de junho de 2026** permitting issuance in physical or digital form; another describes a 2026 federal law
+authorising digital issuance for first licences and renewals. ⚠️ **The sources disagree on scope and neither
+gives enough detail to confirm it — read the law before quoting it.** Sources also conflict on whether
+nationwide validity dates from 2017 or 2018.
+
+**Supply side — zero, measured.** `CNH digital carteira habilitacao` → **0 repositories**.
+`licencia conducir digital` → **1 result, and it is an unrelated municipal project** (`Jarvisgithub123/Municipalidad_Licencias`,
+no licence, 2025-05-29). **No Latin American transport authority was found to publish code or a schema for
+this plane**, in direct contrast to the UK's DVLA (MIT) and the European Commission (Apache-2.0/EUPL).
+**Third plane in a row where no LATAM administration publishes an implementation.**
+
+**ISO conformance — not established.** No evidence was found that CNH Digital implements ISO/IEC 18013-5, and
+**no interoperability material was located at all**. ⚠️ Searches aimed at Senatran/Serpro technical
+documentation and CONTRAN resolutions were **not completed in this pass** — this is a **declared gap**, and it
+is the single most useful thing the next pass could close, because the answer determines whether Brazil is a
+migration opportunity or a parallel standard.
+
+**Adjacent, and already held by this KB's AV material:** **Colombia** regulates the circulation of automated
+driving systems up to **SAE level 3**, and **Brazil's pending AI bill** is expected to classify autonomous
+vehicles as high-risk. Those bear on the *vehicle*, not on driver entitlement — **noted to keep the frontier
+clean, not as findings of this plane.**
+
+**Declared gaps for LATAM in this plane:** **Mexico, Argentina and Chile** licence digitisation **not located**;
+primary text of **Lei nº 15.428** **not read**; Serpro/Senatran technical specifications **not reached**;
+no evidence either way on **ISO 18013-5 conformance** anywhere in the region.
+
+**Opportunity, honestly bounded.** There is no permissive local base to build on, so the realistic engagements
+are: (a) **verifier-side work for fleets and rental operators** that must accept both a CNH Digital QR and an
+mdoc (**P514** — and in this region the QR path carries essentially all the volume); and (b) **migration
+assessment** for an authority that wants cross-border recognition, which requires a trust service no LATAM
+jurisdiction was found to operate. **Do not propose forking a regional implementation: there is not one.**
+
 ### Global
 
 #### 989-M-Global 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **one duty, three incompatible sovereign designs, and a 842-to-1 ratio between the substrate and the obligation**
@@ -5007,6 +5218,51 @@ requirement's substance was not confirmed — recorded as a lead, not a fact).
 operations because nothing exists, rent the inventory database, and never put Globant's name on a
 redistribution of licensed LCI data** — the same boundary the fifth pass drew at the parts catalogue, now
 drawn at ecoinvent.
+
+### 🪪 Digital driving licence — Global (added 2026-12-04, thirteenth pass)
+
+**The permissive stack is complete, and that is genuinely new for this KB.** Every earlier compliance plane
+here ended with "no permissive implementation exists". This one does not:
+`openwallet-foundation/multipaz` (**303★**, **Apache-2.0**, pushed **2026-12-03**, Kotlin Multiplatform)
+covers ISO 18013-5 proximity, ISO 18013-7:2025 online presentation via **both** the W3C Digital Credentials
+API and OpenID4VP 1.0, mdoc **and** SD-JWT VC, NFC reader/card emulation, on-device **face matching and active
+liveness** (`multipaz-facenet`), standard document types including mDL and EU PID (`multipaz-doctypes`), and
+**zero-knowledge proofs** via Google Longfellow-ZK (`multipaz-longfellow`).
+
+**And the gate held anyway, which is the finding.** `VICAL mdoc` → **0 repos**;
+`IACA certificates mDL` → **0 repos**. The trust layer's entire open-source supply is
+`Mobile-Driver-License/ISO-18013-IACA-Certs` (2★, Apache-2.0, **archived** 2025-03-19) and
+`lukasjhan/vical` (1★, **no licence**, 2025-11-26). **Six commits landed in the protocol layer in three days;
+the layer that decides whose signatures count received none.**
+
+**The standards layer, and three bodies publishing normatively without a software licence:**
+
+| Body | Artefact | ★ | Licence |
+|---|---|---|---|
+| ISO/IEC JTC 1/SC 17/WG 10 | `ISOWG10/ISO-18013` — working papers for 18013-5 / -7 | 55 | ⛔ none; **issues disabled by ISO policy** |
+| ISO/IEC JTC 1/SC 17/WG 10 | `ISOWG10/reports` — meeting reports | 0 | ✅ MIT (the org's only licensed repo) |
+| OpenID Foundation | `openid/OpenID4VC-HAIP` — High Assurance Interoperability Profile | 59 | ⛔ none |
+| OpenID Foundation | `openid/dchp` — Digital Credentials Harmonized Presentation | 19 | ⛔ none |
+| W3C | Digital Credentials API | — | ⚠️ **Working Draft**; W3C says do not cite as other than work in progress |
+
+**Split-level paywall (refines the 12th pass's gate 5):** ratified ISO text **paid** (18013-5; TS 18013-6:2025
+test methods), working draft **free and unlicensed**, regional profile (AAMVA v1.6, July 2026) **free PDF**.
+**Free to implement, paid to certify.**
+
+**Two mandatory protocols, neither controlled by the implementer.** Per NIST, 18013-7 offers OpenID4VP (draft,
+Annexes B and D) and the browser-mediated W3C DC API path, and NIST notes the dual-protocol design **adds
+complexity** while online presentation is expected to become the **more common** case. Echo of the enterprise
+pass's "two simultaneous formats and an activation date you do not control".
+
+**Market: no plane-specific figure exists.** Four scopes, ~**5.4x** spread for roughly the same year, all
+vendor-commissioned (see N130 for the four ranges with their scopes). **Declare the absence; size the client's
+own universe.** One labelled adoption datum: a vendor CEO (Trinsic) said a prediction of **100 million mDLs by
+end-2026** was "tracking a little bit below that" — **a vendor's self-report on its own forecast.**
+
+**Globant's position in one sentence:** the code is free and solved, so the billable expertise is
+**(a) trust-fabric onboarding and per-item certification strategy**, **(b) dual-path verification** for the
+long period in which most licences are still not mdocs, and **(c) selective-disclosure design**, which is the
+one capability a photographed plastic card can never match.
 
 ## Globant positioning
 

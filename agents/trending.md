@@ -1,12 +1,50 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-04 (thirteenth pass, pase 23) — the digital driving licence: **the most-starred dedicated mDL library on GitHub is archived**, the live leader is invisible to the search term, and `mdoc` returns a Scala documentation tool at 402★
+
+**What is new this week, by push date — not by star count.** Five repos in this plane were committed within
+72 hours of this pass, and the two with the most stars were not among them:
+
+| Repo | ★ | Licence | Pushed | Why it moved |
+|---|---|---|---|---|
+| [privacybydesign/irmamobile](https://github.com/privacybydesign/irmamobile) | 121 | GPL-3.0 + carve-out | **2026-12-04** | Pushed **the day of this pass**. Netherlands' Yivi wallet. |
+| [openwallet-foundation/multipaz](https://github.com/openwallet-foundation/multipaz) | 303 | Apache-2.0 | 2026-12-03 | The live leader of the plane, and the only complete stack. |
+| [eu-digital-identity-wallet/eudi-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui) | 245 | EUPL-1.2 | 2026-12-03 | EU reference wallet, 20 days before the Regulation's deadline. |
+| [a-sit-plus/vck](https://github.com/a-sit-plus/vck) | 79 | Apache-2.0 | 2026-12-03 | Austria's credential library. |
+| [pagopa/io-react-native-iso18013](https://github.com/pagopa/io-react-native-iso18013) | 3 | MIT | 2026-12-03 | Italy's MIT React Native bridge — 3★ and shipping. |
+| [spruceid/sprucekit-mobile](https://github.com/spruceid/sprucekit-mobile) | 20 | Apache-2.0 | 2026-12-03 | Wallet SDK. |
+
+**The trend worth recording, because it inverts the usual reading of a star count.** The most-starred
+*dedicated* mDL library on GitHub, [auth0-lab/mdl](https://github.com/auth0-lab/mdl) (**91★**, Apache-2.0),
+was **archived on 2026-05-21**. It points users to
+[openwallet-foundation-labs/mdoc-ts](https://github.com/openwallet-foundation-labs/mdoc-ts) (13★) — which was
+**also archived**, on 2026-09-28, and moved into Identity Common.
+`openwallet-foundation-labs/mdl-js` (9★) is deprecated in favour of `mdoc-ts`. **A three-link deprecation
+chain ending in a read-only repo**, while the actual successor,
+[`openwallet-foundation/multipaz`](https://github.com/openwallet-foundation/multipaz) (**303★**, pushed
+2026-12-03), carries neither `mdl` nor `18013` prominently enough to top a search for either.
+**Consolidation under a new name looks exactly like abandonment to anyone ranking by stars.**
+
+**Second trend: the trust layer did not move at all.** `VICAL mdoc` **0 repos**,
+`IACA certificates mDL` **0 repos**. The two artefacts that exist are
+[Mobile-Driver-License/ISO-18013-IACA-Certs](https://github.com/Mobile-Driver-License/ISO-18013-IACA-Certs)
+(2★, Apache-2.0, **archived**, last push 2025-03-19) and
+[lukasjhan/vical](https://github.com/lukasjhan/vical) (1★, **no licence**, 2025-11-26). The protocol layer
+gets six commits in three days; the layer that actually gates verification gets none.
+
+**Homonym warning for anyone re-running this search.** `mdoc` (694 results) is topped by
+`scalameta/mdoc` **402★** (a Scala documentation tool) and `aiming-lab/MDocAgent` **356★** (a document agent);
+`mobile drivers license` (49) is topped by `18601949127/DiDiCallCar` **1,166★**, which matches only because the
+owner's username is digits. Use `18013` as the probe — and note that it, too, has a substring trap in its
+tail (student repos like `1801321029_-`).
 
 ## 2026-12-03 (twelfth pass, pase 22) — road-use charging: **`FASTag` returns a 547★ AI-agent framework before it returns India's national tolling system**, and the only MIT repo aimed at the actual fee discriminator has 0★
 

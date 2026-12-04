@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,37 @@ updated: 2026-12-03
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🪪 New on 2026-12-04 (thirteenth pass, pase 23) — the **digital driving licence** category: there is **no open platform, and this time it is not because the code is missing** — the platform layer is a national app plus a trust service, and only one of the two can be forked
+
+**The measurement first.** Unlike every earlier platform sweep in this KB, the permissive components of this
+plane are complete: an Apache-2.0 stack (`multipaz`) covers issuance, proximity presentation, online
+presentation, biometrics and zero-knowledge proofs. What does **not** exist as an open platform is the thing
+a jurisdiction actually operates: **an issuing authority's wallet + the trust service that lets anyone
+verify it.**
+
+| Platform | Who runs it | Licence / openness | What it is, and what you can actually do with it |
+|---|---|---|---|
+| **AAMVA Digital Trust Service (DTS)** | AAMVA (US/Canada jurisdictions) | ⛔ **not open, membership-gated** | The root of trust for US mDLs. AAMVA's own LE toolkit states a reader can be **ISO 18013-5 compliant and still fail to validate some credentials without DTS integration**. **This is the gate: not replaceable by code.** |
+| **EUDI Wallet reference implementation** | European Commission | ⚠️ apps **EUPL-1.2**, libraries **Apache-2.0**, spec **CC-BY-4.0** | A genuinely forkable national-wallet base. Customise the **library** layer; treat the app layer as reference. The only open "platform" in the plane. |
+| **German national wallet** | Germany (`german-national-wallet`) | ⚠️ app EUPL-1.2, backend Apache-2.0 | A **second, independent** worked example of a member-state build on the EU libraries. Backend is the permissive half. |
+| **Italy — PagoPA / IO app** | PagoPA S.p.A. | ✅ **MIT** libraries (`iso18013-android`, `iso18013-ios`, `io-react-native-iso18013`) | The most permissive state-published 18013 code found. MIT, and still being pushed (2026-12-03). **Best starting point if the deliverable must stay proprietary.** |
+| **Yivi (ex-IRMA)** | Privacy by Design Foundation (NL) | ⛔ **GPL-3.0 + logo/asset carve-out** | Mature (121★) and pushed 2026-12-04, with real selective-disclosure heritage. **Not embeddable in a proprietary deliverable**, and the carve-out also removes `assets/non-free` and all Yivi logo variants. |
+| **CNH Digital / "CNH do Brasil"** | Brazil — Serpro / Senatran | ⛔ **closed, no open-source trace** | One of the world's largest digital-licence deployments; offline QR check at roadside. `CNH digital carteira habilitacao` returns **0 repos**. See the LATAM block in `intel/market.md`. |
+| **DigiLocker / mParivahan** | India — MoRTH | ⛔ closed | Licence records presented electronically are recognised **at par with originals** per MoRTH guidance. **Not evidenced as ISO 18013-5 conformant** — see the APAC gap note. |
+| **Procivis One** | Procivis (vendor) | ✅ Apache-2.0 open core | `one-core` (164★, Rust) + `one-wallet` (154★). The most-starred vendor open-core in the plane; the commercial product sits above it. |
+
+### The honest conclusion for a platform engagement
+
+There is **no Odoo of this plane** and there cannot be one, because the second half of the platform is a
+**trust list**, not software. The buildable position is: fork the **permissive library layer** (EU
+Apache-2.0 libs, or Italy's MIT libs, or `multipaz` for the full stack), and treat **trust-service
+membership as a procurement dependency with a lead time**, priced separately — exactly as a paid register
+was priced in the three earlier sightings of this pattern.
+
+**Declared gaps in this sweep, not claimed absences:** Japan's licence digitisation was not located at all
+(see APAC); Australia was found only through a dated secondary table; and no LATAM jurisdiction was found to
+publish code or a schema for this plane, in contrast to the UK's DVLA and the EU.
 
 ## 🛣️ New on 2026-12-03 (twelfth pass, pase 22) — the **road-use-charging** category: there is **no open tolling platform**, the incumbents are named *inside the one open implementation's import list*, and the closest substitute shipped today
 

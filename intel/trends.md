@@ -1,13 +1,120 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🪪 New on 2026-12-04 (**thirteenth pass**, pase 23) — ten trends (**N121–N130**) from the **digital driving licence / mDL** plane. **The headline is a sixth gate type: the root-of-trust gate, where the code is complete and permissive and the gated asset is the trust list — the first plane in this KB whose barrier survives an unlimited open-source budget.**
+
+### N121 — Gate 6: **the root-of-trust / trust-list gate.** The first plane in this KB where a perfect permissive implementation still cannot do the job
+
+AAMVA's **Law Enforcement mDL Toolkit** (April 2026) states that a reader which is ISO/IEC 18013-5 compliant
+but lacks **AAMVA DTS (Digital Trust Service)** integration **may fail to validate some credentials**. The
+plane's permissive supply is complete — `openwallet-foundation/multipaz` (303★, Apache-2.0) covers proximity,
+online, biometrics and ZK proofs — and it is still insufficient, because the missing asset is **issuer trust
+anchors**, not source code. Measured supply of the trust layer: `VICAL mdoc` **0 repos**,
+`IACA certificates mDL` **0 repos**; the only artefacts are one **archived** Apache repo and one **unlicensed**
+one. Distinguish from the five gates already held (accreditation, incorporation, approved-device list,
+incumbent-to-success, third-party schema) and from gate 5 (paid standard): **here nothing is withheld except
+membership of the list that says whose signatures count.** Falsifier registered: a maintained, permissive,
+independently governed VICAL/IACA distribution that a third-party verifier can consume without joining a
+jurisdictional trust service. If it appears, gate 6 collapses into a plumbing problem.
+
+### N122 — **Fourth independent sighting of "permissive tool, restricted register" — and the first where the permissive tool is genuinely production-grade**
+
+This KB's most reliable prediction now has its strongest case. Previous sightings paired a usable tool with a
+paid or restricted register. Here the tool is a **303★, actively committed, Apache-2.0 full stack** and the
+register is **AAMVA DTS / IACA roots**. The pattern is therefore not an artefact of immature tooling — it
+survives tool maturity, which is the only test that mattered. **Commercial consequence: stop pricing this
+class of engagement as "build the verifier" and price it as "join the trust fabric, then build the verifier",
+because the second half has a lead time and an owner who is not the client.**
+
+### N123 — **The ISO working group that writes the standard publishes its working drafts on GitHub, unlicensed, with issues disabled by policy — and a production library's ZK module cites one as normative**
+
+`ISOWG10` is ISO/IEC JTC 1/SC 17/WG 10. Its README states the purpose (public visibility of "the most current
+working papers on ISO 18013-5 and ISO 18013-7" because "the global community is now implementing products")
+and the constraint: **"Commentary and identifying issues will not be switched on in the GitHub to comply with
+ISO requirements."** Four of its five repos have **no licence file**; only `reports` is MIT.
+And `multipaz-longfellow` implements zero-knowledge proofs "according to latest available ISO/IEC 18013-5
+Second Edition draft", linking to that repo. **An unlicensed, comment-disabled repo is a load-bearing
+dependency of shipped code.** Second sighting in this KB of the standards body as unlicensed upstream (the
+12th pass found CEN's TTCN-3 suites unlicensed and nine years dead) — but **current**, not abandoned.
+
+### N124 — **Gate 5 refined: a plane can be paywalled and open simultaneously, at different levels of the same stack**
+
+The 12th pass concluded the barrier *was* the specification's copyright. This plane shows the structure is
+**split-level**: the ratified ISO text is **paid** (ISO/IEC 18013-5; TS 18013-6:2025 test methods are a priced
+document), the **working draft is free, public and unlicensed** (ISOWG10), and the **regional profile on top is
+a free PDF** (AAMVA mDL Implementation Guidelines v1.6, July 2026). **So "is the standard paywalled?" is the
+wrong question; the right one is "which level do I need to *conform* to, and which level do I need to
+*read*?"** You can implement from the free draft and still have to buy the test methods to prove conformance.
+
+### N125 — **The archived-leader trap: a star-ranked catalogue of this plane recommends read-only code, and the live successor is invisible to the search term**
+
+`auth0-lab/mdl` (**91★**, Apache-2.0), the most-starred *dedicated* mDL library on GitHub, was **archived
+2026-05-21** and points to `openwallet-foundation-labs/mdoc-ts` (13★) — **also archived**, 2026-09-28, moved
+into Identity Common. `mdl-js` (9★) is deprecated in favour of `mdoc-ts`. A **three-link deprecation chain
+ending read-only**, while the real successor `openwallet-foundation/multipaz` (303★, pushed 2026-12-03) tops
+no search for `mdl` or `18013`. **Rule: in a plane that renamed itself, star rank measures the old name's
+history, and consolidation is indistinguishable from abandonment unless you read the archive notice.**
+
+### N126 — **The licence gradient runs application-vs-library, and two governments arrived at it independently**
+
+The European Commission ships its wallet **apps** under **EUPL-1.2** and its **libraries** under
+**Apache-2.0**. Germany's national wallet does exactly the same: app EUPL-1.2, backend Apache-2.0. The two
+EUPL files are **byte-identical** (13,961 B, `7fe97aa18fcf`), so both are the canonical text. This KB already
+held "the gradient runs by component inside one ecosystem"; the **new axis is app vs library**, and it was
+found twice independently. **Operational: the library layer is the reusable permissive material; the app layer
+is a reference to read, not a base to fork into a proprietary deliverable.** Italy breaks the pattern
+favourably — PagoPA publishes its 18013 libraries under **MIT**.
+
+### N127 — ⚠️ **Licence defect #14: the normative specification is under a *document* licence, which grants nothing about code**
+
+The EU **Architecture and Reference Framework** is the most-starred artefact in this plane (**782★**) and the
+document that defines the EUDI wallet. Its `LICENCE` is **249 bytes**: CC **Attribution 4.0 International**.
+That is a content licence — **no patent grant, no statement about code** — while the repo carries schemas and
+snippets implementers copy. GitHub's API reports `NOASSERTION`, which a naive sweep records as "unknown" and a
+careless one as "none". **Both readings are wrong in opposite directions: the text is freely reusable with
+attribution, and the code position is simply unstated.** Add to the standing rule: **CC-BY on a spec repo is a
+licence *finding*, not a licence *gap*.**
+
+### N128 — ⚠️ **Licence defect #15: scope subtracted inside the LICENSE file, above the licence body**
+
+`privacybydesign/irmamobile`'s `LICENSE` (34,718 B) begins, before the GPL text: "**Except for:** the files
+contained in the `assets/non-free` directory, all copies, variants and containing images of the Yivi logo
+... the following license applies to all project files." Retail #11 found scope **added** by a `NOTICE`;
+enterprise #13 found scope **subtracted** by one. This is the same manoeuvre performed **in the LICENSE file
+itself** — the one file every sweep fetches, and the last place a carve-out is expected. **A hash match on the
+canonical GPL body would have missed it entirely: read the opening lines, not just the digest.**
+
+### N129 — **ISO 18013-7 ships two presentation protocols, so a system in this plane must support both and controls neither**
+
+Per NIST, 18013-7 extends 18013-5 to remote presentation and offers **two** protocol options: **OpenID4VP**
+(draft, Annexes B and D) and a **browser-mediated path via the W3C Digital Credentials API**
+(`navigator.credentials.get()`, cross-origin governed by a `digital-credentials-get` Permissions Policy). The
+W3C document remains a **Working Draft** — multiple dated 2026 snapshots, and the W3C itself says it is
+inappropriate to cite as other than work in progress. NIST notes the dual-protocol design **adds complexity**
+and that online presentation is expected to become the **more common** case. Direct echo of the enterprise
+pass's "two simultaneous formats and an activation date you do not control". **Honesty: `multipaz` already
+implements both, which is precisely why it is the only complete asset here.**
+
+### N130 — **No market figure exists for this plane, and the four that are offered differ by ~5.4x because they measure four different things**
+
+Measured, with scope named rather than averaged: narrow **mDL** USD **2.1 Bn (2024) → 17.3 Bn (2033)**, CAGR
+27.8%; **digital driver's licence** USD **2.30 Bn (2025) → 19.76 Bn (2034)**, and a second house at **1.53 Bn
+(2025) → ~5.0 Bn (2035)**; broader **mobile identification** USD **8.3 Bn (2026) → 22.5 Bn (2033)**, CAGR
+15.3%; adjacent **NFC licence verification** USD **3.8 Bn (2025) → 11.2 Bn (2034)**. For roughly the same
+year the spread between the narrowest and broadest scope is about **5.4x**. All are vendor-commissioned.
+Fifth confirmation of the retail 8/10/23 rule, and the enterprise 36 escalation applies: **where no figure
+isolates the plane, say so and size the client's own universe instead** — here, licence holders × verifying
+relying parties × jurisdictions whose trust service you must join. One adoption datum, labelled: a vendor CEO
+(Trinsic) said they had predicted **100 million mDLs by end of 2026** and were "tracking a little bit below
+that" — **a vendor self-report about a vendor prediction, usable only as a direction.**
 
 ## 🛣️ New on 2026-12-03 (**twelfth pass**, pase 22) — ten trends (**N111–N120**) from the **road-use-charging / toll-declaration** plane. **The headline is a fifth gate type for the fleet: a barrier made of document copyright, which is the only one of the five that suppresses *licensing* rather than *entry*.**
 

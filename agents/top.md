@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,109 @@ updated: 2026-12-03
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🪪 New on 2026-12-04 (**thirteenth pass**, pase 23) — the **digital driving licence / mDL** plane: for the first time in this KB the permissive code is **complete, maintained and free**, and the barrier has moved to the **trust list** — AAMVA's own toolkit says a reader can be fully ISO-conformant and still fail
+
+**The plane.** Who proves **entitlement to drive**, and who verifies that proof. The artefact is the
+ISO/IEC 18013-5 **mdoc** — a CBOR credential presented from the holder's phone over BLE/NFC (proximity)
+or, under ISO/IEC 18013-7, over the internet.
+
+**Frontier declared against three planes this KB already holds — measured, not assumed:**
+
+| Already held | What it governs | This plane | Overlap found |
+|---|---|---|---|
+| 11th pass — conformity certificate | the **vehicle's** document (CoC / MCO) and eIDAS-**1** signature validation (PAdES/CAdES, EU DSS) | the **driver's** credential, ISO 18013-5 device retrieval | `AAMVA` appears in both — there it is a **print spec for title paperwork**, here it is the mDL standard. Same body, different artefact. |
+| 9th pass — driver hours / tachograph | the **driver card** that records **driving time** (Reg. 165/2014), vehicle-mounted | the credential that proves **entitlement**, holder-mounted | `driver card` 10 hits, all tachograph. Zero on mdoc. |
+| 3rd pass — data space | `eclipse-edc/IdentityHub`, DCP verifiable credentials for **machine participants** | a **person's** licence | the only prior "VC wallet" in this KB is a data-space component, not an identity wallet. |
+
+Census before searching the web: `mdoc` **0**, `18013` **0**, `EUDI` **0**, `verifiable credential` **0**,
+`selective disclosure` **0**, `OpenID4VP` **0**, `SD-JWT` **0**, `ISO 23220` **0**, `age verification` **0**,
+`KYC` **0** — against controls `tachograph` **72**, `type approval` **102**, `VIN` **139**.
+`eIDAS` was **17 and all of them were e-signature validation**; `AAMVA` **3 and all of them were the print
+spec**. Both were read, not counted.
+
+### The agents and components — 15 rows, all live, all metadata read from the API on 2026-12-04
+
+`git ls-remote` on every URL below: **35/35 live**, plus a deliberately invented slug that correctly came
+back DEAD. ★ and dates are the API's, not a README's.
+
+| Component | ★ | Licence | Pushed | Lang | What it actually does |
+|---|---|---|---|---|---|
+| [openwallet-foundation/multipaz](https://github.com/openwallet-foundation/multipaz) | 303 | ✅ Apache-2.0 (11,358 B `cfc7749b96f6`) | 2026-12-03 | Kotlin | **The best asset of the plane and the only complete one.** ISO 18013-5 proximity, ISO 18013-7:2025 + W3C Digital Credentials API + OpenID4VP 1.0, mdoc **and** SD-JWT VC, NFC reader/card emulation (NCI 2.0), `multipaz-facenet` on-device face match + active liveness, `multipaz-doctypes` with mDL and EU PID types, `multipaz-longfellow` zero-knowledge proofs. |
+| [eu-digital-identity-wallet/eudi-app-android-wallet-ui](https://github.com/eu-digital-identity-wallet/eudi-app-android-wallet-ui) | 245 | ⚠️ EUPL-1.2 (13,961 B `7fe97aa18fcf`) | 2026-12-03 | Kotlin | The EU's **reference wallet app**. Copyleft — see the gradient note below. |
+| [procivis/one-core](https://github.com/procivis/one-core) | 164 | ✅ Apache-2.0 | 2026-11-25 | Rust | Issuer + verifier + wallet core from an open-core vendor. Most-starred Rust implementation. |
+| [procivis/one-wallet](https://github.com/procivis/one-wallet) | 154 | ✅ Apache-2.0 | 2026-11-25 | TypeScript | The wallet app that pairs with `one-core`. |
+| [a-sit-plus/vck](https://github.com/a-sit-plus/vck) | 79 | ✅ Apache-2.0 | 2026-12-03 | Kotlin | Austria (A-SIT Plus) credential library; committed the day before this pass. |
+| [spruceid/sprucekit-mobile](https://github.com/spruceid/sprucekit-mobile) | 20 | ✅ Apache-2.0 | 2026-12-03 | Swift | Mobile wallet SDK, actively committed. |
+| [spruceid/isomdl](https://github.com/spruceid/isomdl) | 18 | ✅ Apache-2.0 | 2026-10-26 | Rust | The upstream of the `isomdl` forks (`bouncrlabs`, `Indicio-tech`). |
+| [stelauconseil/mdoc-web-verifier](https://github.com/stelauconseil/mdoc-web-verifier) | 8 | ✅ Apache-2.0 | 2026-11-13 | JavaScript | Browser-side mdoc **verifier** — the rare permissive reader. |
+| [openwallet-foundation-labs/expo-mdoc-data-transfer](https://github.com/openwallet-foundation-labs/expo-mdoc-data-transfer) | 6 | ✅ Apache-2.0 | 2026-12-01 | Kotlin | Expo/React Native bridge for 18013-5 device retrieval. |
+| [pagopa/io-react-native-iso18013](https://github.com/pagopa/io-react-native-iso18013) | 3 | ✅ MIT | 2026-12-03 | Kotlin | Italy (PagoPA). MIT, and pushed the day before this pass. |
+| [b2cm/iso_mdoc](https://github.com/b2cm/iso_mdoc) | 3 | ✅ BSD-3-Clause | 2026-08-12 | Dart | The only BSD implementation found, and the only Dart one. |
+| [MyNextID/mDL-verifier](https://github.com/MyNextID/mDL-verifier) | 2 | ✅ MIT | 2025-08-13 | — | Standalone MIT verifier; **16 months without a push**, so reference not dependency. |
+| [a-sit-plus/mobile-driving-licence-credential](https://github.com/a-sit-plus/mobile-driving-licence-credential) | 2 | ✅ Apache-2.0 | 2026-06-15 | Kotlin | The mDL credential definition split out as its own artefact. |
+| [dvla/mdoc-builder](https://github.com/dvla/mdoc-builder) | 1 | ✅ MIT (1,060 B `c36db01404df`) | 2026-04-16 | Java | **The UK DVLA — the licence-issuing authority itself — ships an mdoc builder under MIT.** ★1, and ~7½ months stale. |
+| [auth0-lab/mdl](https://github.com/auth0-lab/mdl) | 91 | ✅ Apache-2.0 | 2026-05-21 | TypeScript | ⛔ **ARCHIVED 2026-05-21.** The most-starred *dedicated* mDL library on GitHub is read-only. |
+
+### ★★★ The finding that decides the sale: **the code is free, the trust anchors are not**
+
+Every other compliance plane in this KB ended with "no permissive implementation exists". This one ends the
+opposite way — and the barrier simply moved one layer up.
+
+AAMVA's **Law Enforcement mDL Toolkit** (April 2026) states that a reader which is ISO/IEC 18013-5 compliant
+but **lacks AAMVA DTS (Digital Trust Service) integration may fail to validate some credentials**. So an
+Apache-2.0 verifier can be perfectly conformant and still not read a real US licence, because what it is
+missing is not code but **issuer trust anchors**.
+
+Measured supply of that trust layer: `VICAL mdoc` **0 repos**, `IACA certificates mDL` **0 repos**. The only
+two artefacts that exist at all:
+
+| Trust-layer artefact | ★ | Licence | Pushed | State |
+|---|---|---|---|---|
+| [Mobile-Driver-License/ISO-18013-IACA-Certs](https://github.com/Mobile-Driver-License/ISO-18013-IACA-Certs) | 2 | ✅ Apache-2.0 | 2025-03-19 | ⛔ **archived** |
+| [lukasjhan/vical](https://github.com/lukasjhan/vical) | 1 | ⛔ **no licence file** | 2025-11-26 | alive, unlicensed |
+
+**=> SIXTH GATE TYPE FOR THE FLEET: THE ROOT-OF-TRUST / TRUST-LIST GATE.** It is not accreditation (DSA
+art.40), not incorporation (CAC), not an approved-device list, not incumbent-to-success (retail 23), not the
+third-party schema (enterprise 36) and not the paid standard (automotive 22). Here the specification is
+partly free, the code is fully free and complete, **and the gated asset is membership of the trust service
+that distributes the issuer certificates.** A better licence does not dislodge it; being on the trust list
+does. This is also the **fourth independent sighting of this KB's most reliable prediction — permissive
+tool, restricted register** — and the strongest, because this time the permissive tool is genuinely
+production-grade.
+
+### Certification is split by item, which is the part a bid has to price
+
+AAMVA mDL Implementation Guidelines **v1.6 (July 2026)**, Appendix B: checking the **app, wallet and PKI**
+against 18013-5 requires **independent expert certification** (except the Appendix D certificate
+requirements), while checking **app functionality** is **self-certified**. The crypto and protocol need a
+third party; the behaviour does not.
+
+### ⚠️ The archived-leader trap — a star-ranked catalogue of this plane recommends dead code
+
+Four of the plane's best-known libraries are read-only, and the most-starred dedicated one is among them:
+
+| Repo | ★ | Licence | Last push | Status |
+|---|---|---|---|---|
+| [auth0-lab/mdl](https://github.com/auth0-lab/mdl) | 91 | Apache-2.0 | 2026-05-21 | ⛔ archived — points users to `mdoc-ts` |
+| [openwallet-foundation-labs/mdoc-ts](https://github.com/openwallet-foundation-labs/mdoc-ts) | 13 | Apache-2.0 | 2026-09-28 | ⛔ archived — moved into Identity Common; npm still `@owf/mdoc` |
+
+`openwallet-foundation-labs/mdl-js` (9★, Apache-2.0, 2026-02-26) is deprecated in favour of `mdoc-ts`, which
+is itself archived — **a deprecation chain whose final link is read-only.** The live successor is
+`openwallet-foundation/multipaz`, which no star ranking of the term `mdl` surfaces at all.
+
+### ⚠️ Homonym trap #4 for the fleet, and the worst measured so far
+
+| Query | Total | What the top hits actually are |
+|---|---|---|
+| `mdoc` | 694 | `scalameta/mdoc` **402★** (Scala documentation), `aiming-lab/MDocAgent` **356★** (multi-modal document agent), `millermedeiros/mdoc` **202★** (JS docs). The ISO sense is a **minority of its own search term**. |
+| `mobile drivers license` | 49 | Top hit `18601949127/DiDiCallCar` **1,166★** — a Chinese ride-hailing repo that matches because **the owner's username is digits**. |
+| `18013` (the control) | 341 | Clean at the top, but the tail is student repos (`1801321029_-`) and a package hash containing `18013` — a **substring** trap. |
+
+Series: `tenan` → multi-tenant (retail 23), `egress` → network egress (enterprise 35), `GloBE` → the globe
+icon (enterprise 36), `mdoc` → a Scala doc tool (here). **The rule holds and gains a corollary: the control
+term can have a substring trap of its own, so sample the hits in every direction and never report
+`total_count`.**
 
 ## 🛣️ New on 2026-12-03 (**twelfth pass**, pase 22) — the **road-use charging / toll-declaration** plane: the wire format and the official conformance tests are public, **and not one of them carries a licence** — the entire permissive, purpose-built supply of this plane is **one repo with 0★**
 

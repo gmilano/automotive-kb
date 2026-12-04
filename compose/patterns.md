@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,129 @@ updated: 2026-12-03
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🪪 New on 2026-12-04 (thirteenth pass, pase 23) — **P512–P515**, the digital driving licence / mDL plane
+
+Every repo named below was resolved with `git ls-remote` at publish time and its licence read as bytes.
+**This is the first plane in this KB where no pattern needs a licence-remediation step — the permissive stack
+is complete. Instead, three of the four begin with a trust-anchor step, because that is where this plane
+actually blocks.**
+
+## P512 🆕 — The relying-party mDL verifier, built permissive and gated on the trust list (North America, and the trust step is the critical path)
+
+**Why this one first:** it is the plane's most requested build and the one most often mis-scoped. The code is
+a solved problem; the trust fabric is a procurement item with a lead time and an external owner.
+
+**Wire it:**
+
+1. **Verifier core — `openwallet-foundation/multipaz`** (303★, **Apache-2.0**, 11,358 B `cfc7749b96f6`,
+   pushed 2026-12-03). Use `multipaz` for ISO 18013-5 device retrieval and `multipaz-doctypes` for the mDL
+   claim set. It is the only permissive component that covers proximity **and** online presentation.
+2. **Add the online path up front, not later** — 18013-7 has **two** protocols (OpenID4VP and the W3C
+   Digital Credentials API). `multipaz` implements both; building only proximity guarantees a second project.
+3. **⛔ STOP — resolve trust anchors before writing verification logic.** A conformant reader without
+   **AAMVA DTS** integration **may fail to validate real credentials** (AAMVA LE mDL Toolkit, April 2026).
+   `VICAL mdoc` and `IACA certificates mDL` return **0 repos**; the only artefacts are
+   [Mobile-Driver-License/ISO-18013-IACA-Certs](https://github.com/Mobile-Driver-License/ISO-18013-IACA-Certs)
+   (Apache-2.0, **archived** 2025-03-19) and [lukasjhan/vical](https://github.com/lukasjhan/vical)
+   (**no licence**, 2025-11-26) — **reference only; neither is a supply route.**
+4. **Scope by state, from the start.** AAMVA listed **21 states + Puerto Rico** (mid-Jan 2026) and a later
+   source **22 + PR** (18 Nov 2026) — ⚠️ **the sources disagree and the basis is TSA checkpoint acceptance,
+   not issuance**; Texas, Florida and most of the Northeast are absent. **A nationwide US verifier is not a
+   coherent requirement in 2026; a 22-jurisdiction one is.**
+5. **Price certification by item.** AAMVA Guidelines v1.6 Appendix B: app/wallet/**PKI** against 18013-5 needs
+   **independent expert certification**; **app functionality is self-certified**. Two different cost lines.
+6. **Browser path caveat:** the W3C DC API is a **Working Draft** with multiple 2026 snapshots; gate it behind
+   `typeof DigitalCredential !== "undefined"` and keep the proximity path as the fallback.
+
+**Deliverable:** a verifier whose conformance claims are per-item and whose trust-anchor dependency is a
+named, dated procurement risk. **Do not quote a fixed price for step 3.**
+
+## P513 🆕 — The member-state wallet sprint against the 24 December 2026 deadline (EMEA, 20 days out at the date of this pass)
+
+**Why it is urgent and unusually honest:** Regulation (EU) **2024/1183** requires every Member State to offer
+at least one EU Digital Identity Wallet by **24 December 2026**. Reporting in late 2026 indicates **~24 of 27
+have not yet made one available**; Germany has announced **2 January 2027** — *after* the deadline — the
+Netherlands has signalled it will miss, and Malta expects partial functionality. **The sellable work is
+remediation and late delivery, not greenfield.**
+
+**Wire it:**
+
+1. **Start from the library layer, never the app layer.** `eu-digital-identity-wallet/eudi-lib-android-wallet-core`
+   (66★, **Apache-2.0**, 2026-12-03) and `eudi-lib-ios-iso18013-data-model` (14★, Apache-2.0) are permissive.
+   The reference **apps** (`eudi-app-android-wallet-ui`, 245★) are **EUPL-1.2** — read them, do not fork them
+   into a proprietary deliverable.
+2. **Relying-party side:** `eudi-lib-android-verifier-core` (5★, Apache-2.0) — note **2026-07-30**, the
+   stalest EU component, so expect to carry patches.
+3. **Pick the national precedent that matches the client's licence tolerance:**
+   **Italy** — `italia/eudi-wallet-it-python` (31★, Apache-2.0) plus PagoPA's **MIT** libraries
+   (`pagopa/iso18013-android`, `pagopa/iso18013-ios`, `pagopa/io-react-native-iso18013`) — **the most
+   permissive state-published code in the plane**. **Germany** — `de-eudi-wallet-backend` (33★, Apache-2.0)
+   is the forkable half; `de-eudi-wallet-android` is EUPL-1.2. **Austria** — `a-sit-plus/vck` (79★,
+   Apache-2.0) and `mobile-driving-licence-credential` (Apache-2.0) for the mDL claim set specifically.
+4. **⚠️ Do not fork `privacybydesign/irmamobile`** (121★) into a proprietary product: **GPL-3.0**, and its
+   LICENSE subtracts `assets/non-free` and every Yivi logo variant *above* the licence body.
+5. **Cite the ARF correctly.** `eudi-doc-architecture-and-reference-framework` (782★) is **CC-BY-4.0** — you
+   may reuse the text with attribution; it grants **no patent licence** and says nothing about code.
+
+**Deliverable:** a member-state wallet built on the Apache-2.0 library layer, with the EUPL app layer cited as
+reference, delivered against a statutory date that most of the region has already missed.
+
+## P514 🆕 — The fleet / car-sharing driver-entitlement check, and the one place this plane pays for itself commercially (Global)
+
+**Why this one is the business case:** every other pattern serves a government. This one serves the client who
+must verify, at scale, that a person may drive a particular vehicle — rental, car-sharing, last-mile fleets,
+insurance onboarding — and whose current process is a photograph of a plastic card.
+
+**Wire it:**
+
+1. **Reader:** `multipaz` (Apache-2.0) for proximity at the vehicle or counter; `stelauconseil/mdoc-web-verifier`
+   (8★, Apache-2.0, 2026-11-13) for a browser-side check during remote onboarding.
+2. **Use selective disclosure as the actual product.** An mDL can answer "is this person entitled to drive
+   category B, and are they over 21?" **without disclosing the address or the licence number.** This is a
+   data-minimisation win that is directly citable to a DPO — and it is the one mDL capability a photographed
+   card can never match.
+3. **Bind the person to the credential.** `multipaz-facenet` provides **on-device face matching and active
+   liveness** (MediaPipe BlazeFace + MobileFaceNet) — the step that turns "a valid credential was presented"
+   into "this presenter holds it". Keep it on-device and record only the boolean.
+4. **Cross-border reality check, stated to the client before contract.** Interoperability holds only where
+   both sides implement the standard. **Brazil's CNH Digital is not evidenced as ISO 18013-5 conformant and
+   publishes no code; India's DigiLocker/mParivahan records are recognised at par with originals under MoRTH
+   guidance but are likewise not evidenced as 18013-5 conformant.** A global fleet therefore needs **two
+   paths — mdoc where it exists, document/QR verification everywhere else** — and the second path is the one
+   that covers the larger population today.
+5. **Fallback is permanent, not transitional.** With ~22 US jurisdictions and ~3 of 27 EU states live, the
+   non-mDL path will carry the majority of checks through 2027. **Build it as a first-class path.**
+
+**Deliverable:** an entitlement check with a privacy story (selective disclosure), a binding story (on-device
+liveness) and an honest coverage map — plus the fallback that actually handles most of the volume.
+
+## P515 🆕 — The issuing-authority mdoc pipeline, and the measured warning that comes with it (EMEA / Global)
+
+**Why it needs its own pattern:** issuance is where a state's licence register meets a signed credential, and
+the only authority-published code in this plane is **one repo at ★1 that stopped moving in April**.
+
+**Wire it:**
+
+1. **Read, do not depend on, [dvla/mdoc-builder](https://github.com/dvla/mdoc-builder)** — the **UK DVLA's
+   own** mdoc builder, **MIT** (1,060 B `c36db01404df`), Java, ★1, **last push 2026-04-16 (~7½ months)**. It
+   is the only issuing-authority artefact found, and it is the second time this KB has seen a **UK** agency
+   publish its implementation (the 8th pass found DVSA's inspection system MIT). **Honest limit: both are the
+   same government, so this is one publication policy, not two independent data points.**
+2. **Build issuance on `multipaz`** (`multipaz-doctypes` for mDL/EU PID types, sample data and sample
+   requests), which is maintained, and keep `mdoc-builder` as a conformance reference.
+3. **Plan for two schema levels at once.** Implement from the **free ISOWG10 working draft** (ISO 18013-5
+   Second Edition), but **budget the priced TS 18013-6:2025 test methods** to prove conformance — free to
+   build, paid to certify (N124).
+4. **Expect the normative upstream to be unanswerable.** ISOWG10 has **issues disabled by ISO policy**;
+   questions go through ISO processes, not GitHub. **Put schema-interpretation risk on the schedule, not on a
+   maintainer's response time.**
+5. **Emit SD-JWT VC alongside mdoc.** `multipaz` supports both, and the EU/OpenID profiles
+   (`openid/OpenID4VC-HAIP`, 59★, **unlicensed** — reference only) assume SD-JWT in places. Dual-format
+   issuance costs little at build time and a great deal retrofitted.
+
+**Deliverable:** an issuance pipeline on maintained permissive code, with the authority's own MIT artefact as
+the conformance oracle, and schema-interpretation risk named as a schedule item rather than a technical one.
 
 ## 🛣️ New on 2026-12-03 (twelfth pass, pase 22) — **P508–P511**, the road-use-charging / toll-declaration plane
 

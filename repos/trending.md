@@ -1,12 +1,52 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-04 (thirteenth pass, pase 23) — the licence-credential substrate: **ISO's own working group is on GitHub with issues switched off by policy, 4 of its 5 repos unlicensed**, and a 303★ library's ZK module cites one of them as its normative reference
+
+**The most interesting repo in this plane this week is not code.**
+[ISOWG10/ISO-18013](https://github.com/ISOWG10/ISO-18013) (**55★**, **no licence file**, last push
+2025-12-24) is the GitHub of **ISO/IEC JTC 1/SC 17/WG 10**, the committee that writes the driving-licence
+standard. Its README gives the reason it exists — to let the public see "the most current working papers on
+ISO 18013-5 and ISO 18013-7" because "the global community is now implementing products" — and the reason it
+is one-way: **"Commentary and identifying issues will not be switched on in the GitHub to comply with ISO
+requirements."**
+
+| Repo | ★ | Licence | Pushed | Note |
+|---|---|---|---|---|
+| [ISOWG10/ISO-18013](https://github.com/ISOWG10/ISO-18013) | 55 | ⛔ none | 2025-12-24 | Working papers for 18013-5 / -7, incl. Second Edition draft. |
+| [ISOWG10/18013-3](https://github.com/ISOWG10/18013-3) | 0 | ⛔ none | 2025-03-05 | Part 3 — access control / authentication. |
+| [ISOWG10/18013-2](https://github.com/ISOWG10/18013-2) | 0 | ⛔ none | 2025-03-05 | Part 2 — machine-readable technologies. |
+| [ISOWG10/reports](https://github.com/ISOWG10/reports) | 0 | ✅ MIT | 2025-12-01 | Meeting reports — the org's **only** licensed repo. |
+| [openid/dchp](https://github.com/openid/dchp) | 19 | ⛔ none | 2026-11-26 | OpenID Foundation — Digital Credentials Harmonized Presentation. |
+| [openid/OpenID4VC-HAIP](https://github.com/openid/OpenID4VC-HAIP) | 59 | ⛔ none | 2026-09-24 | OpenID Foundation — High Assurance Interoperability Profile. |
+
+**Why it is not a curiosity.** `multipaz`'s `multipaz-longfellow` module implements zero-knowledge proofs
+"according to latest available ISO/IEC 18013-5 Second Edition draft" and links to that unlicensed repo.
+A **303★ Apache-2.0 library** therefore has a shipped module whose normative upstream is **a repo with no
+licence and no issue tracker**. Verified in the tree.
+
+**Second sighting in this KB of the standards body as unlicensed upstream** — the 12th pass found CEN's own
+TTCN-3 conformance suites on GitHub, unlicensed and nine years dead. The difference: **this material is
+current**, which makes it load-bearing rather than archaeological.
+
+**New this week on the national side:**
+[italia/eudi-wallet-it-python](https://github.com/italia/eudi-wallet-it-python) (31★, Apache-2.0,
+2026-12-01), [eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-model](https://github.com/eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-model)
+(14★, Apache-2.0, 2026-12-01) and
+[openwallet-foundation-labs/expo-mdoc-data-transfer](https://github.com/openwallet-foundation-labs/expo-mdoc-data-transfer)
+(6★, Apache-2.0, 2026-12-01) all moved within four days of the EU's **24 December 2026** statutory deadline.
+
+**And one that did not move, which is the commercially relevant fact:**
+[dvla/mdoc-builder](https://github.com/dvla/mdoc-builder) — the **UK licence-issuing authority's own** mdoc
+builder, **MIT**, ★1 — has not been pushed since **2026-04-16**, roughly 7½ months. The regulator published
+the code and then stopped. Worth watching, not depending on.
 
 ## 2026-12-03 (twelfth pass, pase 22) — the road-charging substrate: **CEN's own TTCN-3 conformance suites are on GitHub, unlicensed, and nine years dead**, while the only thing committed this week is unlicensed data
 

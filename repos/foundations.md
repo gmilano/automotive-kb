@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,102 @@ updated: 2026-12-03
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🪪 Added 2026-12-04 (**thirteenth pass**, pase 23) — **Layer Y: the driving-licence credential substrate**, where **the ISO working group that writes the standard publishes its working drafts on GitHub with no licence, and a 303★ production library builds its zero-knowledge module against them**
+
+### ★★★ The upstream is the standards committee itself, and 4 of its 5 repos carry no licence
+
+`ISOWG10` on GitHub is **ISO/IEC JTC 1/SC 17/WG 10** — the working group that standardised motor-vehicle
+driver licences. Its own README states the purpose: to "allow the public to see the most current working
+papers on ISO 18013-5 and ISO 18013-7 as it is aware the global community is now implementing products that
+are used for significant identity and credential verification processes."
+
+The same README states the constraint, and it is a policy, not an oversight: **"Commentary and identifying
+issues will not be switched on in the GitHub to comply with ISO requirements."** Issues are **disabled by
+design**. It is a one-way publication channel.
+
+| Repo | ★ | Licence | Pushed | What it holds |
+|---|---|---|---|---|
+| [ISOWG10/ISO-18013](https://github.com/ISOWG10/ISO-18013) | 55 | ⛔ **no licence file** (6 filename probes, all 404) | 2025-12-24 | The current working papers for **18013-5 and 18013-7**, including the Second Edition draft. |
+| [ISOWG10/18013-3](https://github.com/ISOWG10/18013-3) | 0 | ⛔ no licence | 2025-03-05 | Part 3 — access control, authentication, integrity validation. |
+| [ISOWG10/18013-2](https://github.com/ISOWG10/18013-2) | 0 | ⛔ no licence | 2025-03-05 | Part 2 — machine-readable technologies. |
+| [ISOWG10/reports](https://github.com/ISOWG10/reports) | 0 | ✅ MIT | 2025-12-01 | Meeting reports — **the only licensed repo in the whole working group's org.** |
+
+**And the unlicensed draft is load-bearing, which is the part that matters.** `multipaz`'s
+`multipaz-longfellow` module bundles Google Longfellow-ZK and implements zero-knowledge proofs
+"according to latest available **ISO/IEC 18013-5 Second Edition draft**" — linking to
+`github.com/ISOWG10/ISO-18013`. So a 303★ Apache-2.0 library in production shipping has a module whose
+normative reference is **an unlicensed GitHub repo with issues switched off**. Read in the tree, not inferred
+from a market report.
+
+**This refines the 12th pass's gate 5 instead of merely repeating it.** The toll plane found the barrier *was*
+the specification's copyright. Here the structure is **split-level**: the ratified ISO text is paid
+(`ISO/IEC 18013-5`, and TS 18013-6:2025 test methods are a priced document), **while the working draft is
+free, public and unlicensed** — and the regional profile on top (AAMVA's guidelines) is a **free PDF**.
+Paid base, free draft, free profile. A plane can be paywalled and open at the same time, at different levels.
+
+### Three standards bodies in this plane publish normative material without a software licence
+
+| Repo | ★ | Licence | Pushed | Body |
+|---|---|---|---|---|
+| [openid/OpenID4VC-HAIP](https://github.com/openid/OpenID4VC-HAIP) | 59 | ⛔ no licence | 2026-09-24 | OpenID Foundation — High Assurance Interoperability Profile for OID4VP/OID4VCI. |
+| [openid/dchp](https://github.com/openid/dchp) | 19 | ⛔ no licence | 2026-11-26 | OpenID Foundation — Digital Credentials Harmonized Presentation WG. |
+
+Together with `ISOWG10`, that is **ISO WG10 and the OpenID Foundation both publishing the specifications this
+plane depends on, unlicensed.** The 12th pass saw CEN's TTCN-3 suites unlicensed and nine years dead; this is
+the **second independent sighting in this KB of the standards body as unlicensed upstream**, and this time the
+material is *current* rather than abandoned.
+
+### The national stacks — and the licence gradient runs **app vs library**, in two governments independently
+
+| Repo | ★ | Licence | Pushed | Jurisdiction / role |
+|---|---|---|---|---|
+| [eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework](https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework) | 782 | ⚠️ **CC-BY-4.0**, GitHub reports `NOASSERTION` | 2026-12-01 | The **ARF** — the normative EU specification. Most-starred artefact in the plane. |
+| [eu-digital-identity-wallet/eudi-lib-android-wallet-core](https://github.com/eu-digital-identity-wallet/eudi-lib-android-wallet-core) | 66 | ✅ Apache-2.0 | 2026-12-03 | EU wallet core **library**. |
+| [eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-model](https://github.com/eu-digital-identity-wallet/eudi-lib-ios-iso18013-data-model) | 14 | ✅ Apache-2.0 | 2026-12-01 | iOS 18013 data model. |
+| [eu-digital-identity-wallet/eudi-lib-android-verifier-core](https://github.com/eu-digital-identity-wallet/eudi-lib-android-verifier-core) | 5 | ✅ Apache-2.0 | 2026-07-30 | **Verifier** core — the relying-party side. |
+| [german-national-wallet/de-eudi-wallet-android](https://github.com/german-national-wallet/de-eudi-wallet-android) | 39 | ⚠️ EUPL-1.2 (13,961 B `7fe97aa18fcf`) | 2026-11-12 | Germany's national wallet **app**. |
+| [german-national-wallet/de-eudi-wallet-backend](https://github.com/german-national-wallet/de-eudi-wallet-backend) | 33 | ✅ Apache-2.0 | 2026-11-13 | Germany's wallet **backend**. |
+| [italia/eudi-wallet-it-python](https://github.com/italia/eudi-wallet-it-python) | 31 | ✅ Apache-2.0 | 2026-12-01 | Italy's national wallet implementation. |
+| [pagopa/iso18013-android](https://github.com/pagopa/iso18013-android) | 3 | ✅ MIT | 2026-10-28 | Italy (PagoPA) — Android 18013 library. |
+| [pagopa/iso18013-ios](https://github.com/pagopa/iso18013-ios) | 3 | ✅ MIT | 2026-10-27 | Italy (PagoPA) — iOS 18013 library. |
+| [privacybydesign/irmamobile](https://github.com/privacybydesign/irmamobile) | 121 | ⛔ **GPL-3.0 with a carve-out written above the licence text** (34,718 B `9da411809989`) | 2026-12-04 | Netherlands — IRMA / Yivi. Pushed **the day of this pass**. |
+| [usnistgov/nccoe-mdl-project-static-website](https://github.com/usnistgov/nccoe-mdl-project-static-website) | 5 | ⚠️ NIST Software Licensing Statement (1,866 B `777060f35baa`), not an SPDX licence | 2026-11-23 | US — NIST NCCoE mDL project. |
+
+**The gradient, measured:** the EU ships its **apps** under **EUPL-1.2** and its **libraries** under
+**Apache-2.0**; Germany does exactly the same — app EUPL-1.2, backend Apache-2.0. Both EUPL files are
+**byte-identical** (`7fe97aa18fcf`), so this is the canonical text in both cases, not a local variant.
+This KB already held "the licence gradient runs by component inside one ecosystem"; the **new axis is
+application vs library**, and it was found in **two governments independently**. Operationally: the reusable
+permissive material is the library layer; the app layer is a reference to read, not a base to fork into a
+proprietary deliverable.
+
+### ⚠️ Licence defect #14 for this KB: **the normative spec is under a document licence, so it grants nothing about code**
+
+The EU ARF is the most-starred artefact in this plane (**782★**) and the document that *defines* the EUDI
+wallet. Its `LICENCE` file is **249 bytes** and reads, in full: the ARF "© 2026 by European Commission is
+licenced under **Attribution 4.0 International**", pointing at `creativecommons.org/licenses/by/4.0/`.
+
+That is a **content licence, not a software licence**: CC-BY 4.0 **grants no patent licence** and makes no
+statement about code, yet the repo carries schemas and snippets that implementers copy. GitHub's API reports
+`NOASSERTION`, which a naive sweep records as "unknown licence" and a careless one as "no licence". Both are
+wrong in different directions: the text is **freely reusable with attribution**, and the code position is
+**unstated**.
+
+### ⚠️ Licence defect #15: scope subtracted **inside the LICENSE file**, above the licence text
+
+`privacybydesign/irmamobile`'s `LICENSE` opens *before* the GPL text with:
+
+> "Except for: the files contained in the `assets/non-free` directory, all copies, variants and containing
+> images of the Yivi logo (see e.g. `assets/non-free/logo.svg`) across this repository, the following license
+> applies to all project files."
+
+The enterprise pass found scope **subtracted by a `NOTICE`** (defect #13) and retail found scope **added** by
+one (#11). This is the same manoeuvre executed **in the LICENSE file itself**, which is the one file a sweep
+is guaranteed to fetch and the last place a carve-out is expected. Operationally it is doubly blocked: the
+carve-out removes the logo and a whole directory from the grant, **and** GPL-3.0 rules the repo out of a
+proprietary deliverable regardless. Confirms the standing rule and widens it: **read the first lines of the
+LICENSE, not just its hash — a canonical licence body can sit under a non-canonical header.**
 
 ## 🛣️ Added 2026-12-03 (**twelfth pass**, pase 22) — **Layer X: the road-use-charging substrate**, where the *standards body itself* is the upstream publisher and the licence is missing at the top of the stack, not the bottom
 
