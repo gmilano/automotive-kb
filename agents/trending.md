@@ -8,6 +8,61 @@ updated: 2026-12-04
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-04 (fourteenth pass, pase 24) — the recall agent tier: **nine MCP servers, one upstream, six stars between them** — and the single most-starred server on the plane ships an **Apache-2.0 licence whose body has been reworded**
+
+**What is new this week, by push date — not by star count.** Four repos on this plane were committed
+within 72 hours of this pass, and the three with the most stars were not among them:
+
+| Repo | ★ | Licence | Pushed | Why it moved |
+|---|--:|---|---|---|
+| [auto-dot-dev/sdk](https://github.com/auto-dot-dev/sdk) | **4** | 🔴 **none** | **2026-12-03** | Official Auto.dev SDK/CLI/**MCP server**: VIN decode, listings, specs, OEM build data. The week's most-starred mover **and it carries no grant, so it cannot be used** |
+| `dan-mba/react-nhtsa` | 1 | 🔴 none | **2026-12-03** | React client over the NHTSA recall database. Third independent reimplementation of the same call this quarter |
+| `mitulneema08/nhtsa-recall-pipeline` | 1 | 🔴 none | **2026-12-03** | "Auto Recall Pipeline" — an ingestion job, not a server. The only *pipeline*-shaped thing on the plane |
+| [sunrise-php/vin](https://github.com/sunrise-php/vin) | **88** | ✅ **MIT** | **2026-12-04** | PHP VIN decoder written against **ISO-3779** rather than a vendor API. Pushed the day of this pass; the substrate under every recall lookup |
+| [theluckystrike/nhtsa-vehicle-recalls-vin-mcp](https://github.com/theluckystrike/nhtsa-vehicle-recalls-vin-mcp) | 0 | ✅ **MIT** | 2026-12-01 | Carried from pase 18. **Pushed again and still ★0 seven days later** — maintained is not adopted |
+
+### The finding that should stop a shipment: a **reworded** Apache-2.0 body
+
+[cyanheads/nhtsa-vehicle-safety-mcp-server](https://github.com/cyanheads/nhtsa-vehicle-safety-mcp-server)
+(**★3**, pushed 2026-11-16) is the most-starred purpose-built server on this plane, and GitHub reports its
+licence as `Apache-2.0`. Its `LICENSE` is **10,772 B / `a0d03b5044e2`**. Normalised by this KB's Apache
+rule (truncate at `END OF TERMS AND CONDITIONS`, collapse all whitespace) it is **9,135 B /
+`a14c5bd2f886`** — **6 bytes over** the canonical constant **9,129 B / `59d8f0ba87ad`**, which two other
+repos reproduced exactly in this same pass. A word-level diff gives **three** deviations:
+
+1. §1 *Contribution* — inserted article: "…submitted to **the** Licensor for inclusion…"
+2. §1 *Contributor* — inserted article: "…received by **the** Licensor and subsequently incorporated…"
+3. §4(d) *Redistribution / NOTICE* — **"excluding those notices that do not pertain…" → "excluding any
+   notices that do not pertain…"**
+
+Deviations 1–2 are cosmetic. **Deviation 3 is in the attribution clause** and widens an exclusion from a
+bounded set to an unbounded one. **GitHub's licence field is a fuzzy match, not a certification of the
+text** — the only thing that caught this was comparing the normalised hash against a known constant. Send
+it to legal or pick another server; do not ship it on the strength of the sidebar. **N137.**
+
+### Shape of the tier, stated plainly
+
+Nine MCP servers (`cyanheads`, `pipeworx-io`, `theluckystrike`, `arhancanli`, `carvectorio`,
+`BabbagesCabbages`, `santex85`, `jgoodnight318`, plus unlicensed `auto-dot-dev` and `cardog-ai/mcp-server`),
+built independently between 2026-09-03 and 2026-12-03, almost all wrapping **`api.nhtsa.gov`**. Combined
+stars: **under 10**. This is the first **oversupplied** agent tier this KB has measured, and the reason is
+that the US makes the data free, so there is nothing to sell. The scarce thing is completion. **N131–N132.**
+
+### 🇯🇵 The one row the English language hides
+
+[pipeworx-io/mcp-jp-mlit-recalls](https://github.com/pipeworx-io/mcp-jp-mlit-recalls) (**MIT**, 1,070 B,
+`42501667035e`, ★0, 2026-11-18) serves **Japan MLIT** recall *and improvement-measure* notifications. It
+is the **only non-US national recall register with an MCP server anywhere on GitHub**, and no
+English-language query in this pass returned it. `リコール 車 in:name,description` returns **2** results
+and this is one of them. The rule from pase 23 — query the object in its own language — paid again. **N135.**
+
+### Negatives, measured this week
+
+`topic:recall` → **395** repos, **zero automotive in the top eight** (screen recorders, anti-delete
+plugins, an ML metrics library). `recall chassi veiculo` → **TOTAL=0**, so **LATAM has no agent at all** on
+the plane with the world's strictest recall lever. `召回 汽车` → **3**, two of them RAG retrieval projects.
+**N133.**
+
 ## 2026-12-04 (thirteenth pass, pase 23) — the digital driving licence: **the most-starred dedicated mDL library on GitHub is archived**, the live leader is invisible to the search term, and `mdoc` returns a Scala documentation tool at 402★
 
 **What is new this week, by push date — not by star count.** Five repos in this plane were committed within

@@ -9,6 +9,195 @@ updated: 2026-12-04
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🔁 New on 2026-12-04 (**fourteenth pass**, pase 24) — thirteen trends (**N131–N143**) from the **safety-recall / defect-notification** plane. **The headline is a seventh gate type, and it is the first one that is not a barrier to entry at all: the completion gate. Detection on this plane is free and implemented nine times over; what nobody can fork is the ability to get the owner into the workshop — and the region with the world's strongest legal lever proves it, at under 50% completion.**
+
+### N131 — Gate 7: **the completion gate.** The first gate in this KB that is not a barrier to *building* but a barrier to *finishing*
+
+Gates 1–6 in this KB all suppress supply: a licence, a certification, a reference-data fee, a document
+copyright, a root-of-trust list. **Gate 7 is different.** On the recall plane the code to *detect* an open
+recall is free, permissive and implemented at least nine times (`agents/top.md`). The scarce asset is
+**completion**: the keeper's current address, a booked workshop slot, the part in stock, and a recorded
+proof of repair. None of that is forkable, and no open-source budget buys it.
+
+**The evidence is Brazil, and it is the strongest available anywhere.** Brazil hard-wires the duty into
+registration — an unrepaired recall **blocks vehicle licensing** through the fully digital CRLV-e, with a
+reported **R$293.47** fine, and owners can check free by plate or chassis in the *Carteira Digital de
+Trânsito* app or the Senatran portal. Repair is free to any owner, including of a used car, under the
+Código de Defesa do Consumidor, policed by **Senacon**. That is the most coercive recall lever in this KB.
+And the outcome, on Senacon/Senatran figures reported in 2026: **3.8 million vehicles still unfixed**
+(August 2026 survey), **fewer than half** of vehicles called in actually repaired (November 2026), against
+**4.5 million** repaired across four years.
+
+**So the lever is maximal and completion is still the bottleneck.** That is what makes it a gate rather
+than a market gap: the constraint is not legal and not technical. *(Figures are snippet-sourced with named
+originators — see N143 on the channel.)*
+
+### N132 — The **inverse-supply law** of this plane: open supply runs *opposite* to the strength of the duty, measured in four regions
+
+| Region | Strength of duty | Public per-VIN API? | Measured open supply |
+|---|---|---|---|
+| **North America** | Part 573 filing in ~5 working days; §573.7 **eight consecutive quarterly** status reports | ✅ **free, `api.nhtsa.gov`** | **9 MCP servers + 3 REST wrappers**, combined **<10★** |
+| **EMEA** | Safety Gate / RAPEX notification; recall-repair check now **optional** (N141) | ❌ no per-VIN recall API | **1 MIT repo, ★0** |
+| **APAC** | Japan MLIT notification; China SAMR proactive-recall plans | ❌ | **1 MIT repo, ★0** (Japan); **0 live** (China) |
+| **LATAM** | **Strongest on Earth** — open recall blocks registration | ✅ free by plate/chassis (Senatran) | **0 — `TOTAL=0` measured** |
+
+**Read it the right way round.** The US has nine implementations *because* the data is free and the duty
+is procedural, so there is nothing to sell and nobody stars the result. Brazil has none *because* the hard
+part was never the lookup. **Abundant open supply on a plane is evidence that the plane's real problem lies
+elsewhere** — a fleet-wide detector rule, and the first time this KB has read oversupply as a signal.
+
+### N133 — **`topic:recall` is a false friend, and the polysemy is cross-lingual.** This bounds pase 23's `topic:` rule rather than repeating it
+
+Pase 23 published: *if the category has a canonical label, query `topic:` before prose* (`topic:cmms`
+returned 160 against prose's 7 — a 23× gain). **The rule has a boundary, and this plane is on the wrong
+side of it.** `topic:recall` returns **395** repositories and **none of the top eight by stars is a vehicle
+recall**: a screen-recording memory search (3,984★), an anti-delete Telegram plugin, an ML
+recommender-metrics library. Three unrelated senses of the English word swamp the automotive one.
+
+**The collision survives translation.** In Chinese, **召回** is the standard ML term for *recall* in the
+retrieval sense: `召回 汽车` returns **3** repos and two are RAG pipelines. In Portuguese, "Active Recall"
+is a study technique, so `recall` + Portuguese terms returns flashcard apps.
+
+> **Refined rule:** query `topic:` first **when the label is a domain acronym** (`cmms`, `nhtsa`, `mdoc`);
+> **never trust it when the label is a common word with a technical homonym** (`recall`, `transformer`,
+> `pipeline`). The labels that worked here were **`topic:nhtsa`** (120) and **`topic:product-recall`**
+> (19) — the *institution* and the *compound*, never the bare verb.
+
+### N134 — A bare `OR` in GitHub repository search silently degenerates, and it is measurable twice
+
+`senacon OR detran recall in:name,description` returned **39,503** results — the top rows being an English
+typing game, `git-standup` and a Windows screen recorder. `nhtsa OR recall vehicle in:name,description
+pushed:>2026-12-01` returned **2,723** — car-wash management, a War Thunder mod manager, browser racing
+games. In both cases the unparenthesised `OR` discarded the narrowing terms and returned the polysemous
+mass. **Two independent measurements, same failure.** Issue one query per term and union the results
+yourself; an `OR` query that returns tens of thousands of rows has not found abundance, it has lost its
+filter. **A high `total_count` is a symptom, not a result.**
+
+### N135 — The Japanese-language leg produced the only non-US national recall register on GitHub, and English produced nothing
+
+`リコール 車 in:name,description` returns **2** repositories. One is
+[pipeworx-io/mcp-jp-mlit-recalls](https://github.com/pipeworx-io/mcp-jp-mlit-recalls) — **MIT** (1,070 B,
+`42501667035e`), ★0, pushed 2026-11-18 — serving **Japan MLIT** motor-vehicle recall *and
+improvement-measure* notifications over MCP. **It is the only national recall register outside the US with
+an MCP server anywhere**, and not one English-language query in this pass surfaced it. Pase 23's
+local-language rule paid for itself on its first reuse. **Korean and Hindi legs were not run — declared.**
+
+### N136 — "Unproven" re-measured after seven days: **maintained is not adopted**, and only a re-measurement can tell them apart
+
+The eighth pass (2026-11-30) logged a four-repo MIT recall tier as "all MIT, all unproven". Re-measured
+2026-12-04: `CrispPointStudio/nhtsa-recalls-api` **0→0**, `suncal/recall-radar` **0→0**,
+`thartmannsgruber-ai/eu-product-safety-engine` **0→0**, `theluckystrike/nhtsa-vehicle-recalls-vin-mcp`
+**0→0 but pushed 2026-12-01**, three days before this pass.
+
+**Four of four still at zero, and one is actively developed.** A KB that records licence and liveness
+cannot distinguish a tier that is *dying* from one that is *maintained but unwanted* — only a repeated
+star measurement can, and it needs the earlier number on file. **Carry forward the prior figure, not just
+the row.**
+
+### N137 — 🔴 **The reworded permissive body.** GitHub says `Apache-2.0`; the text is not Apache-2.0, and only a normalised-hash comparison catches it
+
+[cyanheads/nhtsa-vehicle-safety-mcp-server](https://github.com/cyanheads/nhtsa-vehicle-safety-mcp-server)
+(★3, the most-starred purpose-built server on this plane) has `LICENSE` = **10,772 B / `a0d03b5044e2`**,
+reported by GitHub as `Apache-2.0`. Normalised by this KB's Apache rule it is **9,135 B /
+`a14c5bd2f886`** — **6 bytes over** the canonical **9,129 B / `59d8f0ba87ad`**, which three other repos
+reproduced *exactly* in this same pass. Word-level diff, canonical vs shipped:
+
+1. §1 (*Contribution*) — inserted article: "submitted to **the** Licensor"
+2. §1 (*Contributor*) — inserted article: "received by **the** Licensor"
+3. **§4(d) (NOTICE/attribution) — "excluding _those_ notices" → "excluding _any_ notices"**
+
+(1) and (2) are cosmetic. **(3) sits in the attribution clause and widens a bounded exclusion into an
+unbounded one.** This is the **first reworded permissive body this KB has caught** — every previous
+licence defect was a *missing*, *mislabelled* or *misplaced* grant, never an *edited* one.
+
+> **Rule:** GitHub's licence field is a **fuzzy classifier**, not a certification of the text. For any
+> permissive dependency that reaches a client deliverable, compare the **normalised body hash** against
+> the canonical constant. A mismatch of even a few bytes means a human must read the diff.
+
+### N138 — The MIT **raw-byte constant does not replicate across industries**; the **normalised body does**, exactly
+
+Pase 23 published an MIT constant of **1,037 B, 7 of 7**. On this plane, eight MIT `LICENSE` files measured
+**1,063 / 1,066 / 1,068 / 1,069 / 1,070 / 1,071 / 1,072 / 1,076 B** — **eight distinct values, eight
+distinct hashes, none equal to 1,037**. A detector keyed to 1,037 B rejects every genuine MIT grant here.
+
+Strip the `Copyright (c) <year> <holder>` line and collapse all whitespace: **7 of 7 converge on exactly
+1,020 B / `fe2a9817987f`** — byte count *and* hash identical. The sole variable is the copyright line,
+whose length is the holder's name — the same mechanism as Apache's filled-in appendix (pase 23, T131),
+now demonstrated for MIT.
+
+> **The invariant is the licence *body*, never the licence *file*.** Pase 23's constant was real but
+> sample-local: its seven repos presumably shared a holder-name length. **Normalise, then compare.**
+
+### N139 — The Apache normalised constant now holds in a **seventh** industry, and across a **548-byte** raw spread
+
+`apache/ofbiz-framework` (raw **11,906 B**) and `adaptant-labs/vin-decoder-dart` + `traccar/traccar` (raw
+**11,358 B**) all normalise to **9,129 B / `59d8f0ba87ad`**. Two files **548 raw bytes apart** produce an
+identical hash, while a file *smaller* than both (10,772 B, cyanheads) fails it. **Raw size carries no
+signal; the normalised hash carries all of it.** Seventh consecutive industry, now with a negative control
+attached — which is what pase 23 asked for and did not have.
+
+### N140 — Branch and filename defects: **eight false 404s avoided in one pass**, and three exotic default branches
+
+Resolved with `git ls-remote --symref HEAD`: `apache/ofbiz-framework` → **`trunk`**, `odoo/odoo` →
+**`20.0`**, `frappe/erpnext` → **`develop`**, and six more on **`master`** (`cardog-ai/corgi`,
+`idlesign/vininfo`, `sunrise-php/vin`, `opencars/vin-decoder-api`, `adaptant-labs/vin-decoder-dart`,
+`fearmikey/Garage`). **A probe pinned to `main` would have reported eight live repos as dead.**
+
+Two grants are also invisible to a naive filename probe: `ShaggyTech/nhtsa-api-wrapper` at **`LICENSE.txt`**
+and `frappe/erpnext` at **lowercase `license.txt`** (35,149 B, GPL-3.0) — `raw.githubusercontent.com` is
+**case-sensitive**, so `LICENSE` ≠ `license`. And `odoo/odoo` carries LGPL-family text at 43,529 B while
+GitHub reports **`NOASSERTION`**: **wrong, not absent** — the third instance of that defect class in this KB.
+
+### N141 — 🔁 **A dated self-correction: this KB published "mandatory recall checks" on 2026-11-30; the 2026-12-02 provisional deal made the link voluntary**
+
+The eighth pass recorded that the European Parliament's position on the roadworthiness revision listed
+"airbag checks and **mandatory** recall checks". On **2 December 2026 — two days before this pass** — the
+Parliament and the Council reached a **provisional agreement**, and as reported: inspectors **may** check
+whether recall-required repairs were completed, and **the link between inspection and recall is explicitly
+voluntary for member states**. The proposed annual test for older cars was **dropped**. Formal adoption is
+pending.
+
+**The earlier, stricter drafts are the measure of the climbdown:** a Council working text would have had
+vehicles with unresolved mandatory recalls assessed as **"major or dangerous"** and barred from passing,
+and a Parliament committee proposal would have made an unresolved repair an **automatic fail**. Whether the
+final text retains any automatic-fail rule is **not established** from the sources read.
+
+**Commercial consequence, and it inverts the pitch.** A *mandatory* EU check would have been one product
+sold 27 times. A *voluntary* check is **27 independent adoption decisions**, which is a worse market but a
+better consulting engagement — and it means the EMEA deliverable must be **per-member-state configurable
+from day one** (`compose/patterns.md` **P518**). **Never carry a legislative position forward as
+settled law: this one reversed inside 48 hours of being written down.**
+
+### N142 — `recall-radar` three ways: the second name collision in this KB, and two of the three carry no grant
+
+[suncal/recall-radar](https://github.com/suncal/recall-radar) **MIT** (1,078 B, `a88fbc372502`) ★0 ·
+[michaelcolenso/recall-radar](https://github.com/michaelcolenso/recall-radar) **no licence file** (404 on
+all eight variants) ★2, pushed 2026-11-30 · `sm-coding-projects/recall-radar` **no licence file** ★0,
+pushed 2026-07-31. **The highest-starred of the three is unusable.** Identical lesson to `OpenOBD` three
+ways (pase 18): **a row naming only the repo, not the owner and commit, is not a finding.**
+
+### N143 — 🔴 **Thirteenth consecutive fleet pass with no primary regulatory text, now confirmed on two independent channels**
+
+Every regulatory statement in this pass is a **named-source search fragment, not a byte-read document**.
+Probed this pass, both channels:
+
+| Host | `curl` | `WebFetch` |
+|---|---|---|
+| `api.nhtsa.gov` | **HTTP 000**, proxy `CONNECT tunnel failed, 403` | **getaddrinfo ENOTFOUND** |
+| `static.nhtsa.gov` (the Part 573 PDFs) | **HTTP 000**, proxy 403 | not attempted after the above |
+| `ec.europa.eu` (Safety Gate) | **HTTP 000**, proxy 403 | — |
+| `data.consilium.europa.eu` (ST-14019-2026) | **HTTP 000**, proxy 403 | — |
+| `www.ecfr.gov` (49 CFR 573) | **HTTP 000**, proxy 403 | — |
+| `raw.githubusercontent.com` *(positive control)* | **HTTP 200**, 6,034 B | — |
+| `github.com` *(logged negative control)* | **HTTP 403** | — |
+
+**The positive control passed in the same loop**, so this is a host-allowlist boundary and not a broken
+network. **Nothing can upgrade this from inside the session** — closing it requires `static.nhtsa.gov`,
+`ec.europa.eu` and `ecfr.gov` in the allowed domains. **Do not present any date in this pass as
+primary-verified**: the Part 573 timings, §573.7's eight quarterly reports, the 2026-12-02 EU provisional
+agreement, MLIT's 2026-11-30 announcement, SAMR's 2026-08-21 campaign and every Brazilian figure are all
+**reported**, with their originator named, and nothing more.
+
 ## 🪪 New on 2026-12-04 (**thirteenth pass**, pase 23) — ten trends (**N121–N130**) from the **digital driving licence / mDL** plane. **The headline is a sixth gate type: the root-of-trust gate, where the code is complete and permissive and the gated asset is the trust list — the first plane in this KB whose barrier survives an unlimited open-source budget.**
 
 ### N121 — Gate 6: **the root-of-trust / trust-list gate.** The first plane in this KB where a perfect permissive implementation still cannot do the job

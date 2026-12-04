@@ -23,6 +23,73 @@ updated: 2026-12-04
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🔁 Added 2026-12-04 (**fourteenth pass**, pase 24) — **Layer Z: the recall / vehicle-identity substrate**, and it is the **first layer in this KB where the base is strong, permissive, well-starred — and pointed at the wrong half of the problem**
+
+**Window:** 2026-12-04 ~21:50Z. Every URL below resolved with `git ls-remote --symref HEAD`; every licence
+**byte-read** from `raw.githubusercontent.com` (HTTP 200) at the resolved branch; stars/pushes from
+`gh api -X GET search/repositories`. An invented slug returned **DEAD** (negative control). **Five of the
+thirteen repositories probed this pass default to `master`, and three more to `trunk`, `20.0` and
+`develop`** — a probe pinned to `main` would have produced eight false 404s. See **N140**.
+
+### Z1 — The VIN / vehicle-identity base: this is the real foundation, and it is genuinely good
+
+A recall is useless until you can turn 17 characters into a make/model/year/plant. That layer is mature,
+permissive and maintained — unlike the recall layer sitting on top of it.
+
+| Repo | ★ | Licence (bytes, sha256-12) | Push | Branch | Note |
+|---|--:|---|---|---|---|
+| [cardog-ai/corgi](https://github.com/cardog-ai/corgi) | **333** | ✅ **ISC** (743 B, `039f667487a3`) | 2026-04-25 | `master` | TypeScript VIN decode + validation with a **bundled offline database** — no network, no rate limit. The strongest base in this layer. ISC is permissive and Globant-safe |
+| [idlesign/vininfo](https://github.com/idlesign/vininfo) | **154** | ✅ **BSD-3-Clause** (1,500 B, `4495c13ae2f8`) | 2026-11-15 | `master` | Python. Extracts WMI, region, year, plant and manufacturer from a VIN. Maintained three weeks before this pass |
+| [sunrise-php/vin](https://github.com/sunrise-php/vin) | **88** | ✅ **MIT** (1,071 B, `2929c96ad95b`) | **2026-12-04** | `master` | PHP VIN decoder built to **ISO-3779**. **Pushed the day of this pass.** The only repo in the layer written against the named standard rather than against a vendor API |
+| [opencars/vin-decoder-api](https://github.com/opencars/vin-decoder-api) | **44** | ✅ **MIT** (1,065 B, `0f33611bb7cb`) | 2026-11-30 | `master` | VIN decoding as a deployable HTTP service. The piece you actually put behind an agent |
+| [ShaggyTech/nhtsa-api-wrapper](https://github.com/ShaggyTech/nhtsa-api-wrapper) | **40** | ✅ **MIT** (1,090 B, `b29ee688000f`, at **`LICENSE.txt`**) | 2026-02-24 | `main` | JS client for the **nhtsa.dot.gov vPIC** API. Note the filename: a probe that only tries `LICENSE` misses this grant |
+| [adaptant-labs/vin-decoder-dart](https://github.com/adaptant-labs/vin-decoder-dart) | **37** | ✅ **Apache-2.0, canonical** (11,358 B, `cfc7749b96f6`; normalised **9,129 B / `59d8f0ba87ad`**) | 2024-06-09 | `master` | Dart/Flutter VIN decode, validate **and generate**. Stale by two years but the only mobile-native option, and the only generator |
+| [Wal33D/nhtsa-vin-decoder](https://github.com/Wal33D/nhtsa-vin-decoder) | **25** | ✅ **MIT** (1,063 B, `e3d3e033267f`) | 2025-10-23 | `main` | vPIC wrapper with an **offline WMI fallback** — degrades instead of failing when the government API is down |
+
+**Why this matters more than it looks.** Layer Z's identity half has **721★** across seven permissive
+repos. Its *recall* half — nine MCP servers plus three REST wrappers — has **under 10★** between them.
+The substrate is sound; what is missing is anything that acts on it.
+
+### Z2 — The recall-register readers (carried forward from pase 18 and **re-measured**, not re-copied)
+
+The eighth pass (2026-11-30) logged this tier as "all MIT, all unproven". Seven days later, measured again:
+
+| Repo | ★ then → now | Licence (bytes, sha256-12) | Push | Branch |
+|---|---|---|---|---|
+| [CrispPointStudio/nhtsa-recalls-api](https://github.com/CrispPointStudio/nhtsa-recalls-api) | 0 → **0** | ✅ **MIT** (1,079 B, `a6b958327925`) | 2026-10-13 | `main` |
+| [suncal/recall-radar](https://github.com/suncal/recall-radar) | 0 → **0** | ✅ **MIT** (1,078 B, `a88fbc372502`) | 2026-10-07 | `main` |
+| [theluckystrike/nhtsa-vehicle-recalls-vin-mcp](https://github.com/theluckystrike/nhtsa-vehicle-recalls-vin-mcp) | 0 → **0** | ✅ **MIT** (1,071 B, `e98e0516b5f7`) | **2026-12-01** | `main` |
+| [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine) | 0 → **0** | ✅ **MIT** (1,079 B, `063f71c301fc`) | 2026-11-24 | `main` |
+
+**Four of four still at zero, and one of them was pushed three days before this pass.** The tier is
+*maintained* and *unadopted* — those are different things, and a KB that only records licences cannot tell
+them apart. **N136.**
+
+⚠️ **`recall-radar` is a three-way name collision**, the second such case this KB has logged after
+`OpenOBD`: [suncal/recall-radar](https://github.com/suncal/recall-radar) (**MIT**, ★0),
+[michaelcolenso/recall-radar](https://github.com/michaelcolenso/recall-radar) (**no licence file** —
+probed, 404 on all eight filename variants, ★2, pushed 2026-11-30) and
+`sm-coding-projects/recall-radar` (**no licence file**, ★0, 2026-07-31). **Two of the three cannot be
+used at all.** A row that says only "recall-radar" is not a finding — pin owner *and* commit. **N142.**
+
+### 🔴 Layer Z declared gaps — searched, measured, recorded rather than padded
+
+1. **No Part 573 *producer*, anywhere.** Every repo in this layer reads published recall data. **None
+   files a defect report, none implements the §573.7 eight-quarter status-report cycle, none computes a
+   completion rate.** The regulated artefact has open consumers and no open producer.
+2. **LATAM: measured zero.** `recall chassi veiculo in:name,description` → **TOTAL=0**. Brazil's duty is
+   the strongest on this plane and its open supply does not exist.
+3. **China: no live supply.** `召回 汽车` → **3** repos; two are RAG/retrieval projects (召回 is the Chinese
+   ML term for *recall* in the retrieval sense), the third is an unlicensed 2018 NHTSA dataset.
+4. **EMEA: one ★0 repo** is the whole purpose-built permissive supply. The EU **Safety Gate** feed has no
+   maintained client in this layer, and no repo at all implements the roadworthiness recall-repair check
+   that the 2026-12-02 provisional agreement introduced.
+5. **No open NMVTIS / title-brand implementation found**, so the US *history* register (as distinct from
+   the *recall* register) is unmeasured, not absent. `NMVTIS` was 0 in the control grep and remains
+   unsearched beyond a single query. **Named as the next step on this plane.**
+6. **Korea and India recall registers not searched** in their own languages this pass. Japanese and
+   Chinese legs were run; Korean and Hindi were not. An informed gap, not coverage.
+
 ## 🪪 Added 2026-12-04 (**thirteenth pass**, pase 23) — **Layer Y: the driving-licence credential substrate**, where **the ISO working group that writes the standard publishes its working drafts on GitHub with no licence, and a 303★ production library builds its zero-knowledge module against them**
 
 ### ★★★ The upstream is the standards committee itself, and 4 of its 5 repos carry no licence

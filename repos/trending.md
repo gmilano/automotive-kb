@@ -8,6 +8,88 @@ updated: 2026-12-04
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-04 (fourteenth pass, pase 24) — the recall substrate: the **identity half has 721★ and the recall half has under 10**, the prior pass's **MIT byte-constant fails to replicate**, and the Apache constant holds across a 548-byte raw spread
+
+**Window:** 2026-12-04 ~21:50Z. Newest dated section; all earlier sections preserved below, unmodified.
+Every licence byte-read from `raw.githubusercontent.com` after resolving the default branch with
+`git ls-remote --symref HEAD`; the probe tried eight filename/case variants; an invented slug returned
+**DEAD** as a negative control.
+
+### The substrate, split by half — and the split is the story
+
+| Half | Repos | Combined ★ | Licence shape |
+|---|--:|--:|---|
+| **Vehicle identity (VIN)** | 7 | **721** | ISC, BSD-3, MIT ×4, Apache-2.0 — **100% permissive** |
+| **Recall registers** | 12 | **<10** | MIT ×8, Apache-2.0 ×1 (reworded), none ×3, AGPL ×1 |
+
+The base you build *on* is excellent. The layer you would build *with* is a graveyard of identical ★0
+wrappers. Full tables in `repos/foundations.md` **Layer Z**.
+
+### Top of the identity half, measured today
+
+| Repo | ★ | Licence (bytes, sha256-12) | Push | Branch |
+|---|--:|---|---|---|
+| [cardog-ai/corgi](https://github.com/cardog-ai/corgi) | **333** | ✅ **ISC** (743 B, `039f667487a3`) | 2026-04-25 | `master` |
+| [idlesign/vininfo](https://github.com/idlesign/vininfo) | **154** | ✅ **BSD-3-Clause** (1,500 B, `4495c13ae2f8`) | 2026-11-15 | `master` |
+| [sunrise-php/vin](https://github.com/sunrise-php/vin) | **88** | ✅ **MIT** (1,071 B, `2929c96ad95b`) | **2026-12-04** | `master` |
+| [opencars/vin-decoder-api](https://github.com/opencars/vin-decoder-api) | **44** | ✅ **MIT** (1,065 B, `0f33611bb7cb`) | 2026-11-30 | `master` |
+| [ShaggyTech/nhtsa-api-wrapper](https://github.com/ShaggyTech/nhtsa-api-wrapper) | **40** | ✅ **MIT** (1,090 B, `b29ee688000f` at `LICENSE.txt`) | 2026-02-24 | `main` |
+| [adaptant-labs/vin-decoder-dart](https://github.com/adaptant-labs/vin-decoder-dart) | **37** | ✅ **Apache-2.0** (11,358 B, `cfc7749b96f6`) | 2024-06-09 | `master` |
+| [Wal33D/nhtsa-vin-decoder](https://github.com/Wal33D/nhtsa-vin-decoder) | **25** | ✅ **MIT** (1,063 B, `e3d3e033267f`) | 2025-10-23 | `main` |
+| [fearmikey/Garage](https://github.com/fearmikey/Garage) | **20** | ✅ **MIT** (1,066 B, `573b6f77a32f`) | 2026-11-30 | `master` |
+
+### 🔬 The measurement result that overturns a published constant
+
+Pase 23 (education, p1061–p1062) published an **MIT raw-byte constant: 1,037 B, replicated 7 of 7**. **It
+does not replicate here.** Eight MIT `LICENSE` files on this plane measured **1,063 / 1,066 / 1,068 / 1,069
+/ 1,070 / 1,071 / 1,072 / 1,076 B** — **eight distinct values, none of them 1,037**, with eight distinct
+hashes.
+
+**But the invariant is real one level down.** Strip the `Copyright (c) <year> <holder>` line and collapse
+all whitespace, and seven of seven converge on **exactly 1,020 B / `fe2a9817987f`** — identical byte count
+*and* identical hash. The variable part is the copyright line, whose length is the holder's name. So:
+
+> **The MIT raw-byte count is not a constant; the MIT normalised body is.** A detector that compares raw
+> bytes against 1,037 will reject genuine MIT grants. Compare the **normalised** hash.
+
+This is the exact mechanism pase 23 found for Apache's filled-in appendix, now shown for MIT's copyright
+line — and it **upgrades** that pass's rule rather than contradicting it. **N138.**
+
+### 🔬 The Apache constant replicates for a seventh industry, and survives a 548-byte raw spread
+
+| Repo | Raw | Normalised | Verdict |
+|---|--:|---|---|
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | 11,906 B (`cbac9a0fde05`) | **9,129 B / `59d8f0ba87ad`** | ✅ canonical |
+| [adaptant-labs/vin-decoder-dart](https://github.com/adaptant-labs/vin-decoder-dart) | 11,358 B (`cfc7749b96f6`) | **9,129 B / `59d8f0ba87ad`** | ✅ canonical |
+| [traccar/traccar](https://github.com/traccar/traccar) | 11,358 B (`cfc7749b96f6`) | **9,129 B / `59d8f0ba87ad`** | ✅ canonical |
+| [cyanheads/nhtsa-vehicle-safety-mcp-server](https://github.com/cyanheads/nhtsa-vehicle-safety-mcp-server) | 10,772 B (`a0d03b5044e2`) | 🔴 **9,135 B / `a14c5bd2f886`** | **body reworded, 3 deviations** |
+
+Two files **548 bytes apart raw** normalise to the identical hash; one file that is *smaller* than both
+fails. **Raw size tells you nothing; the normalised hash tells you everything.** **N137, N139.**
+
+### ⚠️ Branch and filename defects, six new instances in one pass
+
+`apache/ofbiz-framework` → **`trunk`** · `odoo/odoo` → **`20.0`** · `frappe/erpnext` → **`develop`** ·
+`cardog-ai/corgi`, `idlesign/vininfo`, `sunrise-php/vin`, `opencars/vin-decoder-api`,
+`adaptant-labs/vin-decoder-dart`, `fearmikey/Garage` → **`master`**. A probe pinned to `main` would have
+returned **eight false 404s** this pass. And two grants are invisible to a naive filename probe:
+`ShaggyTech/nhtsa-api-wrapper` at **`LICENSE.txt`**, `frappe/erpnext` at **lowercase `license.txt`**
+(35,149 B, GPL-3.0). **Resolve the branch, and try case variants.** **N140.**
+
+### ⚠️ `recall-radar`, three ways — the second name collision this KB has logged
+
+[suncal/recall-radar](https://github.com/suncal/recall-radar) **MIT** ★0 · 
+[michaelcolenso/recall-radar](https://github.com/michaelcolenso/recall-radar) **no licence** ★2
+(2026-11-30) · `sm-coding-projects/recall-radar` **no licence** ★0 (2026-07-31). **Two of three are
+unusable.** Same lesson as `OpenOBD` three ways: pin owner and commit, never the bare name. **N142.**
+
+### Declared empty, with the evidence
+
+LATAM: `recall chassi veiculo in:name,description` → **TOTAL=0**. China: `召回 汽车` → **3**, two being
+RAG retrieval projects, one an unlicensed 2018 NHTSA dataset. Part 573 **producer**: nothing — twelve repos
+read recall data, none files a report or models the §573.7 eight-quarter cycle. `topic:recall` → **395**
+repos, **zero automotive in the top eight**.
+
 ## 2026-12-04 (thirteenth pass, pase 23) — the licence-credential substrate: **ISO's own working group is on GitHub with issues switched off by policy, 4 of its 5 repos unlicensed**, and a 303★ library's ZK module cites one of them as its normative reference
 
 **The most interesting repo in this plane this week is not code.**

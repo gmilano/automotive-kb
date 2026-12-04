@@ -10,6 +10,55 @@ updated: 2026-12-04
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🔁 What changed on 2026-12-04 — fourteenth pass (pase 24, the **safety-recall / defect-notification** plane)
+
+**The plane:** who must announce a defect, to whom, and **who verifies the fix happened**. Artefacts: the
+**49 CFR Part 573** defect report (US), the **EU Safety Gate / RAPEX** notification plus the new
+roadworthiness recall-repair check (EMEA), **MLIT**'s recall and improvement-measure notification (Japan),
+**SAMR**'s proactive recall plan (China), and the **Senacon** recall under the Código de Defesa do
+Consumidor (Brazil).
+
+**Three things moved, and one of them reverses something this file said four days ago.**
+
+1. **EMEA — the mandate did not land.** On **2 December 2026** Parliament and Council reached a
+   **provisional agreement** on the roadworthiness revision. Inspectors **may** check whether
+   recall-required repairs were done, and **the inspection-to-recall link is explicitly voluntary for
+   member states**; the annual test for older cars was **dropped**; formal adoption pending. **This file
+   recorded on 2026-11-30 that the Parliament position carried "mandatory recall checks".** Earlier drafts
+   would have had an unresolved recall assessed as "major or dangerous", or an automatic fail. **Treat the
+   mandatory reading as superseded** — see `intel/trends.md` **N141**.
+2. **APAC — the duty is moving onto the software developer.** **MLIT announced on 30 November 2026** that
+   it intends to extend recall obligations to **developers of Level 4 automated-driving software**, with
+   amendments to the **Road Transport Vehicle Act** to be submitted in the **January 2027** Diet session;
+   **OTA updates and retrofitted systems** are singled out. Japan is also set to adopt **UN R185** (L3/L4)
+   from **January 2027**. **This is the first plane in this KB where a software integrator can itself be
+   the recall duty-holder** (`compose/patterns.md` **P519**).
+3. **LATAM — the strongest lever on Earth, and the emptiest toolbox.** Brazil blocks **vehicle licensing**
+   on an unrepaired recall, and still reports **3.8M vehicles unfixed** and **under 50%** completion.
+   Measured open-source supply: **zero** (`recall chassi veiculo` → `TOTAL=0`).
+
+**The finding that ties the plane together — Gate 7, the completion gate.** Detection is free and
+implemented at least **nine** times in permissive open source, with **under 10★ across all nine**. What
+nobody can fork is reaching the keeper and recording the repair. **Open supply on this plane runs
+*inversely* to the strength of the duty** (**N131–N132**).
+
+### Market map — who holds this plane
+
+| Layer | Who holds it | Open alternative |
+|---|---|---|
+| **Defect register (US)** | **NHTSA**, free public API + Recalls Portal | Not needed — it is already free, hence the oversupply |
+| **Defect register (EU)** | **EU Safety Gate / RAPEX**, 31 EEA countries | One ★0 MIT repo, the whole permissive EMEA supply |
+| **Defect register (JP/CN/BR)** | **MLIT** · **SAMR** · **Senacon/Senatran** | Japan: one ★0 MIT MCP server. China and Brazil: **nothing** |
+| **Recall/warranty management** | Closed OEM & dealer-group suites | **No open equivalent exists** |
+| **Completion execution** | OEM field ops, dealer networks, workshop chains | **The gap. Not forkable — this is Gate 7** |
+| **Vehicle identity (VIN)** | vPIC and commercial decoders | **Strong and permissive: 7 repos, 721★** |
+
+⚠️ **Every regulatory date in this pass is a named-source search fragment, not a byte-read document.**
+`static.nhtsa.gov`, `api.nhtsa.gov`, `ec.europa.eu`, `data.consilium.europa.eu` and `www.ecfr.gov` were all
+probed this pass and all failed (proxy `CONNECT`/`403`, or DNS), while `raw.githubusercontent.com` returned
+**HTTP 200** in the same loop as a positive control. **Thirteenth consecutive fleet pass without primary
+regulatory text** — **N143**.
+
 ## 🪪 What changed on 2026-12-04 — thirteenth pass (pase 23, the **digital driving licence / mDL** plane)
 
 **The plane:** who proves **entitlement to drive**, and who verifies it. Artefact: the ISO/IEC 18013-5
@@ -1446,6 +1495,42 @@ Canada: `CQEN-QDCE/exp-mdl` (Québec, `NOASSERTION`, 2025-01-30) — an experime
 and price certification per item. **The differentiator is not the reader; it is being inside the trust fabric
 and being able to prove per-item conformance.** See **P512**.
 
+### 🔁 Safety recall / defect notification — North America (added 2026-12-04, fourteenth pass)
+
+**The duty is procedural, detailed, and the data is free — which is exactly why the open supply is
+oversupplied and worthless.** As reported: a manufacturer files a **49 CFR Part 573** defect report
+generally **within five working days** of determining a safety defect exists; where the remedy is not yet
+settled it files an **amended report describing the final remedy** through the **NHTSA Recalls Portal**;
+and under **§573.7** it submits the first of **eight consecutive quarterly status reports** within one
+month after the close of the quarter in which owner notification occurs. NHTSA's regulations are reported
+**not** to require the manufacturer to state the complete affected population at the time of filing
+(Honigman) — which means the *scope* of a US recall is a moving target by design.
+
+**Live 2026 instances named in the material read** (NHTSA campaign numbers, acknowledgment letters):
+**26V782** (Ford, filed 2026-11-24; dealer notification 2026-12-02; owner letters 2026-12-11/15; approved
+by Ford's Field Review Committee on 2026-11-17) · **26V067** (Jaguar I-PACE, owners told to limit charging
+until repair) · **26V290** (Jeep Cherokee) and **26V320** (Toyota Tundra), both with **remedy under
+development** and an amendment required · **26E086** (Waymo — an *equipment* recall, and the letter that
+carries the §573.7 eight-quarter citation).
+
+**Enforcement colour on the data side:** the **FTC's January 2026 order against GM and OnStar** covers
+driver geolocation and behaviour data and is reported to require **affirmative express consent** before
+collecting or sharing connected-vehicle data. **Relevant here because recall completion chasing is exactly
+an outbound contact programme built on vehicle-linked personal data** — design consent into P516 from the
+start for US deployments.
+
+**Opportunity, stated against the measurement.** **Do not sell a recall-lookup build in North America.**
+`api.nhtsa.gov` is free, and **nine permissive MCP servers already wrap it with under 10★ between them**.
+The sellable work is (a) the **completion ledger and chase programme** (**P516**), (b) **Part 573 filing
+and §573.7 quarterly-status automation** — for which **no open producer exists anywhere**, only consumers —
+and (c) consent-compliant owner outreach in light of the FTC order.
+
+**🔴 Declared for North America:** **no open NMVTIS / title-brand implementation was found**, so the US
+*vehicle-history* register is **unmeasured, not absent** — one query only, named as the next step. No
+Canadian federal recall instrument was searched this pass; Transport Canada is **absent from this
+subsection, and that is a gap, not a finding of nothing**.
+
+
 ### EMEA
 
 #### 989-M-EMEA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the duty bit on 5 July 2026, the paper window shut on 29 November 2026 — three days before this pass — and the entire open-source response is one MIT repo with zero stars**
@@ -2421,6 +2506,42 @@ should be verified on EUR-Lex before contract.
 **Opportunity:** member-state wallet delivery against a missed statutory date, built on the **Apache-2.0
 library layer** with the EUPL app layer as reference, Italy's MIT stack where the deliverable must stay
 proprietary, and `irmamobile` explicitly excluded from any proprietary fork. See **P513**.
+
+### 🔁 Safety recall / defect notification — EMEA (added 2026-12-04, fourteenth pass)
+
+**🔁 This subsection corrects this file.** On 2026-11-30 this KB recorded that the European Parliament's
+roadworthiness position carried **"mandatory recall checks"**. On **2 December 2026 — two days before this
+pass** — Parliament and the Council reached a **provisional agreement** under which, as reported:
+inspectors **may** check whether the workshop work required by a recall has been carried out, and **the
+link between inspection and recall is explicitly voluntary for member states**. The proposed **annual test
+for older cars was dropped**. **Formal adoption is pending.**
+
+**The climbdown is visible in the drafts.** A Council working text would have had vehicles with unresolved
+mandatory safety recalls assessed as **"major or dangerous"**, not passing until rectified and verified; a
+Parliament committee proposal would have made an unresolved repair or retrofit an **automatic fail**.
+**Whether any automatic-fail rule survives in the final text is not established** from what was readable
+here.
+
+**The register.** **EU Safety Gate** (formerly RAPEX) centralises recall notifications issued by the **31
+EEA countries**, alongside national registers. It is a **product-safety alert feed, not a per-VIN
+entitlement service** — there is no EU equivalent of `api.nhtsa.gov`, and that single architectural fact
+explains why EMEA's entire purpose-built permissive supply on this plane is **one MIT repo at ★0**
+([thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine)).
+
+**Opportunity, and the pitch has to change shape.** A mandatory EU check would have been one product sold
+27 times; **a voluntary check is 27 independent adoption decisions arriving at 27 different times.** Worse
+product market, better consulting market. The deliverable must be **per-member-state configurable from day
+one**, with the blocking-vs-advisory distinction held **as data, not as a code branch** — plus a
+transposition-watching service, which is genuine recurring revenue (**P518**). Build no EMEA recall
+roadmap that assumes a mandate: **this file asserted one four days ago and it reversed inside 48 hours**
+(**N141**).
+
+**🔴 Declared for EMEA:** the Council document **ST-14019-2026** was **not read** — `data.consilium.europa.eu`
+is proxy-blocked from this session (**N143**), so the provisional agreement's content is **entirely
+news-sourced**. **No repository anywhere implements the recall-repair check** the revision introduces. No
+national register client (KBA, DVSA, DGT, UTAC) was located. **Do not quote the 2026-12-02 agreement to a
+client as settled law.**
+
 
 ### APAC
 
@@ -3407,6 +3528,52 @@ starts with a trust service the country does not yet operate.**
 **Opportunity:** dual-path verification for regional fleets and rental operators (**P514**), and migration
 assessments from recognised-record schemes to 18013-5 for authorities that will eventually need cross-border
 recognition. **Do not sell 18013-5 interoperability into APAC as though the credentials already exist.**
+
+### 🔁 Safety recall / defect notification — APAC (added 2026-12-04, fourteenth pass)
+
+**🇯🇵 Japan is about to put the recall duty on the software developer, and that is the most commercially
+consequential single item in this pass.** As reported, **MLIT announced on 30 November 2026** that it plans
+to extend recall obligations to **developers of Level 4 automated-driving software** — not only automakers
+and parts manufacturers — and intends to submit amendments to the **Road Transport Vehicle Act** in the
+**January 2027 ordinary Diet session**. **OTA updates and systems retrofitted to existing vehicles** are
+singled out for special attention. A **4 November 2026** study group is reported to have argued that a
+single incident arising from a *shared software defect* could justify rapid action; **accident and
+near-miss reporting for Level 4 is reported as still under consideration**, tied to broader revisions of
+Japan's AI promotion law. Japan is also set to adopt **UN R185** (L3/L4) from **January 2027**.
+
+**Why it matters to a studio and not just to an OEM.** Every other recall regime in this file addresses the
+*manufacturer*. This one reaches the **software author**. A studio writing or integrating AD software for a
+Japanese programme could find a recall duty attaching to **its own artefact** — a change in engagement risk
+posture that must be raised **before** the January session (**P519**).
+
+**🇯🇵 And Japan is the only non-US register with open tooling at all:**
+[pipeworx-io/mcp-jp-mlit-recalls](https://github.com/pipeworx-io/mcp-jp-mlit-recalls) (**MIT**, ★0,
+2026-11-18) serves MLIT recall **and improvement-measure** notifications over MCP. **It was found only by
+the Japanese-language query** (`リコール 車` → 2 results); every English query missed it (**N135**). Note
+that Japan's *improvement measure* (改善対策) is a **distinct, softer instrument** from a recall — model
+both or the dossier is wrong.
+
+**🇨🇳 China: the largest recall on record, and a different kind of duty.** As reported, **SAMR announced on
+21 August 2026 the largest automotive recall in China's history** — hidden door handles that may be hard to
+open in an emergency, **~4.3 million vehicles across nine companies, mostly Tesla** (Reuters-reported).
+**Counting caveat carried deliberately:** the two Tesla campaigns **overlap heavily**, so this is **not** a
+5.7-million-vehicle event; one analysis declines to add them. Afterwards, regulators are reported to have
+ordered automakers to file **proactive recall plans for defects found in their own self-audits**, as part
+of a **year-long quality campaign**. **That is an audit-and-disclose duty, not a notification duty** — a
+different shape from Part 573, and it needs its own recipe.
+
+**Opportunity.** Japan: **readiness and dossier work ahead of January 2027** — horizon-scanning, not
+compliance-today (**P519**). China: the self-audit obligation implies **defect-detection over warranty,
+telematics and field-quality data**, which is an analytics engagement rather than a register integration,
+and the client's own data is the substrate because **no open supply exists**.
+
+**🔴 Declared for APAC:** **MLIT's own study-group documents were not read** — everything above is
+secondary (**N143**). **China has no live open supply**: `召回 汽车` returns **3** repos, two of them
+RAG/retrieval projects (召回 is the Chinese ML term for *recall* in the retrieval sense), the third an
+unlicensed **2018** NHTSA dataset (**N133**). **Korea and India were not searched in Korean or Hindi this
+pass** — the in-language leg that found Japan's repo was not run for them, and that is an informed gap,
+not coverage.
+
 
 ### LATAM
 
@@ -4508,6 +4675,41 @@ mdoc (**P514** — and in this region the QR path carries essentially all the vo
 assessment** for an authority that wants cross-border recognition, which requires a trust service no LATAM
 jurisdiction was found to operate. **Do not propose forking a regional implementation: there is not one.**
 
+### 🔁 Safety recall / defect notification — LATAM (added 2026-12-04, fourteenth pass)
+
+**Brazil holds the strongest recall lever measured anywhere in this KB, and the emptiest toolbox.** As
+reported: recall is a **manufacturer obligation under the Código de Defesa do Consumidor**, overseen by
+**Senacon** (Ministry of Justice); the repair is **free to any owner, including of a used vehicle**; and —
+the decisive part — **an unrepaired recall blocks vehicle licensing**, through the fully digital **CRLV-e**,
+with a reported **R$293.47** fine. Owners can check **free, by plate or chassis**, in the **Carteira
+Digital de Trânsito** app or the **Senatran** services portal.
+
+**And it still does not close the recalls.** On Senacon/Senatran figures reported in 2026: **3.8 million
+vehicles remain on the road unfixed** (survey published August 2026), **fewer than half** of the vehicles
+called in have been repaired (reported November 2026), against **4.5 million** repaired across four years.
+Two 2026 campaigns give the scale: Volkswagen **150,290** units (parking-brake lever, July 2026, figure
+confirmed with Senacon) and **117,798** units (digital instrument-panel software, May 2026).
+
+**This region is the proof of Gate 7.** Maximum legal coercion — you cannot license the car — and
+completion is *still* the binding constraint. It follows that the gap is **operational, not regulatory and
+not informational**: owner contactability, workshop capacity and proof-of-repair, none of which is forkable
+(**N131**).
+
+**Measured open supply: zero.** `recall chassi veiculo in:name,description` returns **TOTAL=0** across all
+of GitHub. **This is the sharpest build-not-buy gap on the plane**, and the only market where the business
+case writes itself: an unfixed recall is **a vehicle that cannot be legally licensed**, so the output that
+sells is *"these N vehicles cannot be licensed in the window opening in March, and here is the workshop
+plan"* (**P517**).
+
+**🔴 Declared for LATAM:** every Brazilian figure above is **reported, not primary-verified** — no *Diário
+Oficial* text was read and `gov.br` hosts were not reachable from this session (**N143**); quote them with
+Senacon/Senatran named. **Mexico (PROFECO) produced nothing**: a dedicated query for a Mexican recall
+campaign instrument returned **no relevant results**, so Mexico is **searched-and-not-found**, which is
+different from absent. **Argentina, Colombia, Chile and Peru were not searched** on this plane at all.
+**Do not port the Brazilian recipe across LATAM** — the licensing block is what makes it work, and it has
+not been shown to exist elsewhere.
+
+
 ### Global
 
 #### 989-M-Global 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **one duty, three incompatible sovereign designs, and a 842-to-1 ratio between the substrate and the obligation**
@@ -5326,6 +5528,43 @@ prefer **announced investment** (PwC: >US$80B 2021–2025; ~US$30B in early 2026
     closing it requires those hosts in the session's allowed domains, not more searching.
 
 ---
+
+### 🔁 Safety recall / defect notification — Global (added 2026-12-04, fourteenth pass)
+
+**The cross-regional law of this plane, measured in four regions on one day (N132):** open supply runs
+**inversely** to the strength of the duty.
+
+| Region | Duty strength | Public per-VIN lookup | Measured open supply |
+|---|---|---|---|
+| North America | Procedural and detailed (Part 573, §573.7 × 8 quarters) | ✅ free | **9 MCP servers + 3 wrappers, <10★ total** |
+| EMEA | Notification; repair-check now **voluntary** | ❌ | **1 MIT repo, ★0** |
+| APAC | JP notification (duty moving to software authors); CN self-audit | ❌ | **1 MIT repo, ★0** (JP); **0 live** (CN) |
+| LATAM | **Strongest — blocks registration** | ✅ free | **0 (`TOTAL=0`)** |
+
+**The generic read for any engagement on this plane.** Detection is a solved, free, commoditised lookup;
+**do not quote it as a build**. The three things that are genuinely scarce everywhere:
+
+1. **Completion** — owner reachability, workshop capacity, proof of repair. Gate 7. Not forkable, not
+   purchasable, and the reason Brazil sits under 50% with the world's hardest lever.
+2. **A producer of the regulated artefact.** Twelve repositories read recall registers; **none files a
+   Part 573 report, implements the §573.7 eight-quarter cycle, or computes a completion rate.** Open
+   consumers, no open producer — the same shape this KB found on the crash-record plane (pase 19), reached
+   from the opposite direction.
+3. **Software-level recall provenance.** Japan's move (**January 2027**) makes version → VIN →
+   OTA-delivery-state a *compliance* artefact rather than an engineering nicety, and no open tool assembles it.
+
+**Permissive substrate that *is* ready today, and it is the one encouraging finding:** vehicle identity.
+**Seven repos, 721★, 100% permissive** — ISC, BSD-3, MIT ×4, Apache-2.0 — led by
+[cardog-ai/corgi](https://github.com/cardog-ai/corgi) (ISC, ★333, offline database) and
+[idlesign/vininfo](https://github.com/idlesign/vininfo) (BSD-3, ★154). Plus an Apache-2.0 fleet spine in
+[traccar/traccar](https://github.com/traccar/traccar) (★8,271, 200+ protocols, pushed the day of this
+pass). **The base is sound; only the layer that acts on it is missing.**
+
+**🔴 Declared globally:** no UNECE instrument on recall harmonisation was located, and `unece.org` remains
+unreachable (**N143**). **Both WP.29-level questions on this plane are unmeasured, not answered.** And one
+procurement warning: **"Open DMS" (opendms.app), advertised as an Apache-2.0 agent-native dealer management
+system, has no locatable repository** — treat the licence as a **vendor claim** and ask for the URL.
+
 
 ## 🔴 Declared gaps 2026-11-13 — what this pass could not verify
 

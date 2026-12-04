@@ -26,6 +26,87 @@ updated: 2026-12-04
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🔁 New on 2026-12-04 (**fourteenth pass**, pase 24) — the **safety-recall / defect-notification** plane: the agent tier here is the **first oversupplied tier in this KB** — **nine** MCP servers, eight of them MIT/Apache, all wrapping **one** free government API — while the region whose duty actually bites has **zero**
+
+**The plane:** who must announce a defect, to whom, and who verifies the fix was done. Artefacts: the
+**49 CFR Part 573** defect report (US), the **EU Safety Gate / RAPEX** notification plus the new
+roadworthiness recall-repair check (EMEA), **SAMR**'s proactive recall plan (China), **MLIT**'s recall and
+improvement-measure notification (Japan), and the **Senacon** recall under the Código de Defesa do
+Consumidor (Brazil).
+
+**Window:** 2026-12-04 ~21:50Z. Plane chosen by control grep against all eight live files *before* any
+search ran: `Part 573` **2**, `NMVTIS` **0**, `usage-based` **0** — while `recall` returned 65 hits that
+are all incidental (a four-row "recall substrate" tier logged under the PTI plane on 2026-11-30, plus
+passing mentions). So the *substrate* had been glimpsed and the *plane* had never been worked.
+
+### The headline: detection is free and ninefold; **completion** is the scarce asset — and that is Gate 7
+
+Every repo below answers the same question — *does this VIN have an open recall?* — and it is the question
+nobody is paid to answer, because [api.nhtsa.gov](https://api.nhtsa.gov) answers it for free. The question
+that is *not* answered anywhere in open source is *did the owner come in and get it fixed?* Brazil is the
+proof: it has the hardest-wired duty on Earth (an open recall **blocks vehicle licensing**) and, on
+Senacon/Senatran figures reported in 2026, **3.8 million vehicles are still on the road unfixed** and
+**fewer than half** of the vehicles called in have been repaired. The binding constraint on this plane is
+**completion, not detection**. See `intel/trends.md` **N131** for the gate and **N132** for the
+inverse-supply law measured across four regions.
+
+### The MCP recall tier — nine servers, one upstream
+
+All nine URLs resolved live with `git ls-remote --symref HEAD` on 2026-12-04; every licence below was
+**byte-read** from `raw.githubusercontent.com` (**HTTP 200**; `github.com` remains **403** through this
+session's proxy, re-tested this pass). Stars/pushes from `gh api -X GET search/repositories`. An invented
+slug returned **DEAD** as a negative control.
+
+| 🆕 Repo | Licence (bytes, sha256-12) | ★ | Last push | Branch | Role |
+|---|---|--:|---|---|---|
+| [cyanheads/nhtsa-vehicle-safety-mcp-server](https://github.com/cyanheads/nhtsa-vehicle-safety-mcp-server) | ⚠️ **Apache-2.0, body REWORDED** (10,772 B, `a0d03b5044e2`) | **3** | 2026-11-16 | `main` | The most-starred server on the plane. VIN decode, recalls, complaints, crash ratings, investigations; STDIO or HTTP. **Its licence text is not canonical Apache-2.0 — see N137 before shipping it** |
+| [pipeworx-io/mcp-jp-mlit-recalls](https://github.com/pipeworx-io/mcp-jp-mlit-recalls) | ✅ **MIT** (1,070 B, `42501667035e`) | 0 | 2026-11-18 | `main` | 🇯🇵 **The only non-US national recall register with an MCP server anywhere.** Japan MLIT recall and *improvement-measure* notifications. **Found only by the Japanese-language query — see N135** |
+| [theluckystrike/nhtsa-vehicle-recalls-vin-mcp](https://github.com/theluckystrike/nhtsa-vehicle-recalls-vin-mcp) | ✅ **MIT** (1,071 B, `e98e0516b5f7`) | 0 | **2026-12-01** | `main` | VIN → recalls / vPIC decode / safety ratings. **Carried forward from pase 18 and re-measured: pushed again three days before this pass and still ★0** |
+| [arhancanli/recall-check-mcp](https://github.com/arhancanli/recall-check-mcp) | ✅ **MIT** (1,068 B, `1a075877f1cb`) | 1 | 2026-10-31 | `main` | One check across **CPSC, FDA and NHTSA**, matched by name, model number, **UPC or VIN**. The widest matching surface of the nine |
+| [carvectorio/carvector-mcp](https://github.com/carvectorio/carvector-mcp) | ✅ **MIT** (1,069 B, `a76c3fcecf3e`) | 1 | 2026-09-19 | `main` | Specs + federal recalls + **OBD-II DTC reference**. The only one that joins the recall to a fault code |
+| [BabbagesCabbages/whichtrim-mcp](https://github.com/BabbagesCabbages/whichtrim-mcp) | ✅ **MIT** (1,066 B, `d0ff7c8ee04b`) | 1 | 2026-09-28 | `main` | US vehicle records: recalls, **service bulletins (TSBs)**, trouble codes, VIN decode |
+| [santex85/us-recalls-mcp](https://github.com/santex85/us-recalls-mcp) | ✅ **MIT** (1,076 B, `65d5401b5fc5`) | 0 | 2026-11-18 | `main` | FDA + NHTSA + CPSC; search, recent recalls, vehicle recalls |
+| [jgoodnight318/mcp-vehicle-data](https://github.com/jgoodnight318/mcp-vehicle-data) | ✅ **MIT** (1,072 B, `adbadf7c7fbe`) | 0 | 2026-09-03 | `main` | VIN decode, safety recalls, consumer complaints |
+| ⛔ [amattu2/NHTSA-wrapper](https://github.com/amattu2/NHTSA-wrapper) | 🔴 **AGPL-3.0** (34,523 B, `8486a10c4393`) | 2 | 2025-03-02 | `master` | PHP VIN decoder + recall lookup. **AGPL and the deliverable here is always hosted — excluded** |
+
+**Read the table as a shape, not as a menu.** Eight permissive servers, built independently between
+2026-09-03 and 2026-12-01, doing substantially the same thing, with a combined **6★**. There is no
+differentiation to win here and no moat to build: pick one, pin the commit, and spend the engineering
+budget on the completion side instead (`compose/patterns.md` **P516**).
+
+### Two agent-tier rows that are *not* MCP, and one that cannot be used
+
+- [fearmikey/Garage](https://github.com/fearmikey/Garage) — ✅ **MIT** (1,066 B, `573b6f77a32f`), **★20**,
+  pushed 2026-11-30, branch `master`. Privacy-first FOSS Android vehicle manager: maintenance, fuel, EV
+  charging **and recall tracking**. **The most-starred thing on this plane that a consumer actually runs**,
+  and the only owner-side client in the set — which matters, because the owner is who completion depends on.
+- [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine)
+  — ✅ **MIT** (1,079 B, `063f71c301fc`), ★0, pushed 2026-11-24, branch `main`. EU **Safety Gate / RAPEX /
+  GPSR** screening. **This single ★0 repo is the entire purpose-built permissive supply for EMEA on this
+  plane.** Carried forward from pase 18 and re-measured: unchanged.
+- ⚠️ [auto-dot-dev/sdk](https://github.com/auto-dot-dev/sdk) — **no licence file**, ★4, pushed 2026-12-03.
+  The most-starred *recent* mover (VIN decode, listings, specs, OEM build data, MCP server) and it
+  **cannot be used**: no grant, so no permission. Named because its absence of a licence is the finding.
+
+### 🔴 Honest negatives this pass — searched, measured, written down
+
+- **LATAM open supply on this plane is zero, and it is measured, not assumed.** `recall chassi veiculo
+  in:name,description` returns **TOTAL=0** on all of GitHub. Brazil has the strongest recall lever in this
+  KB (licensing block, CRLV-e, a reported **R$293.47** fine) and **not one repository**. This is the
+  sharpest build-not-buy gap on the plane.
+- **China: no live open supply**, despite SAMR running the **largest recall in the country's history on
+  2026-08-21** (hidden door handles, ~4.3M vehicles, nine companies, mostly Tesla as reported). `召回 汽车`
+  returns **3** repositories and two of them are **retrieval-augmented-generation** projects — 召回 is the
+  standard Chinese ML term for *retrieval/recall*, not the automotive sense. The third,
+  `Beknown-J/CarRecall`, is an **NHTSA** dataset last touched **2018** and unlicensed. See **N133**.
+- **No open implementation of the Part 573 report itself.** Nine servers *read* NHTSA's published recall
+  data; **none writes a Part 573 filing**, none models the **§573.7 eight-consecutive-quarterly-status-report**
+  obligation, and none tracks completion rate. The regulated artefact has no open producer — only open
+  consumers. Same shape this KB found on the crash-record plane (pase 19), from the opposite direction.
+- **`topic:recall` is unusable for this plane** and that is a finding about method, not about automotive:
+  395 repositories, and **none of the top eight by stars is a vehicle recall** (they are screen-recording
+  memory search, Telegram/WeChat anti-delete plugins, and an ML recommender-metrics library). **N133**.
+
 ## 🪪 New on 2026-12-04 (**thirteenth pass**, pase 23) — the **digital driving licence / mDL** plane: for the first time in this KB the permissive code is **complete, maintained and free**, and the barrier has moved to the **trust list** — AAMVA's own toolkit says a reader can be fully ISO-conformant and still fail
 
 **The plane.** Who proves **entitlement to drive**, and who verifies that proof. The artefact is the

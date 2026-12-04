@@ -19,6 +19,143 @@ updated: 2026-12-04
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🔁 New on 2026-12-04 (fourteenth pass, pase 24) — **P516–P519**, the safety-recall / defect-notification plane
+
+Every repo named below had its URL resolved with `git ls-remote --symref HEAD` and its licence
+**byte-read** from `raw.githubusercontent.com` on 2026-12-04. **Do not build the detection layer** — it
+exists nine times over and is free (see **N131–N132**). All four recipes build on the completion side.
+
+## P516 🆕 — The recall-completion tracker: build the half nobody has built (Global, and this is the default recipe for the plane)
+
+**The insight this recipe sells.** Nine permissive MCP servers already answer *"does this VIN have an open
+recall?"* and have **under 10★ between them**, because `api.nhtsa.gov` answers it for free. Nobody has
+built *"which of my vehicles are still unfixed, and what is it going to take to close them?"* — and that
+is where the regulator, the OEM and the fleet all feel pain (**N131**).
+
+**Wiring.**
+1. **Fleet/vehicle spine — [traccar/traccar](https://github.com/traccar/traccar)** (Apache-2.0 canonical,
+   11,358 B / `cfc7749b96f6`, norm `59d8f0ba87ad`, ★8,271, branch **`master`**, pushed 2026-12-04). It
+   already holds vehicle, keeper and event history across **200+ device protocols**. Do not model vehicles
+   yourself. UI leg: [traccar/traccar-web](https://github.com/traccar/traccar-web) (Apache-2.0, ★1,209).
+2. **VIN normalisation — [cardog-ai/corgi](https://github.com/cardog-ai/corgi)** (ISC, 743 B /
+   `039f667487a3`, ★333, `master`) for its **bundled offline database**: no rate limit, no outbound call,
+   so a 50,000-vehicle fleet decodes in one pass. Python shops substitute
+   [idlesign/vininfo](https://github.com/idlesign/vininfo) (BSD-3, ★154).
+3. **Recall lookup — pick exactly one and pin the commit.** Default
+   [theluckystrike/nhtsa-vehicle-recalls-vin-mcp](https://github.com/theluckystrike/nhtsa-vehicle-recalls-vin-mcp)
+   (MIT, 1,071 B / `e98e0516b5f7`, `main`). **Do not default to the ★3 leader
+   `cyanheads/nhtsa-vehicle-safety-mcp-server` without legal review — its Apache-2.0 body is reworded
+   (N137).** Need CPSC/FDA too: [arhancanli/recall-check-mcp](https://github.com/arhancanli/recall-check-mcp)
+   (MIT, matches on UPC *or* VIN).
+4. **The part you write — the completion ledger.** One row per (VIN × campaign): `detected_at`,
+   `owner_notified_at`, `appointment_at`, `parts_reserved`, `repaired_at`, `evidence_ref`. Work-order shape
+   to copy from [jmnda-dev/fleetms](https://github.com/jmnda-dev/fleetms) (MIT, 1,069 B / `2947ada30c1c`);
+   parts/warranty/accounting from [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework)
+   (Apache-2.0, branch **`trunk`**, ★1,176).
+5. **Agent role.** The agent chases: it drafts owner contact attempts, proposes slots against workshop
+   capacity, escalates the vehicles that have failed *n* contacts, and explains each campaign in the
+   keeper's language. **Keep the agent off the eligibility decision** — that is a lookup, and a
+   deterministic one.
+
+**Assumptions, stated.** Traccar gives telemetry, not a service-booking engine — step 4 is real
+engineering, roughly the bulk of the build. The keeper's contact details are the client's data and
+usually the worst-quality field in their estate; **scope a data-quality workstream or the agent chases
+dead addresses.** US coverage is good via vPIC; outside the US, see P517–P519.
+
+## P517 🆕 — The Brazilian licensing-block pre-check: the one place on this plane with guaranteed demand (LATAM)
+
+**Why Brazil and not elsewhere.** Brazil is the only market measured in this KB where an open recall has an
+automatic, non-negotiable commercial consequence: **it blocks vehicle licensing** via the digital CRLV-e,
+with a reported **R$293.47** fine. For a fleet, a rental company or a dealer group, an unfixed recall is
+therefore not a safety abstraction — it is **a vehicle that cannot legally be licensed**. And the open
+supply for it is **zero**: `recall chassi veiculo in:name,description` returns **TOTAL=0** (**N132**).
+
+**Wiring.**
+1. **Spine and ledger as in P516** (Traccar + the completion ledger), which is licence-clean for a hosted
+   Brazilian deliverable: Apache-2.0, ISC, MIT throughout.
+2. **Lookup by *chassi*, not by VIN-decode-then-match.** Senacon/Senatran expose a free check by **plate or
+   chassis** (*Carteira Digital de Trânsito* app and the Senatran portal). **There is no open client for
+   it, and writing that client is the billable core.** Treat it as an integration against a government
+   portal with no SLA: queue, back off, cache, and persist every response as evidence.
+3. **Join to the licensing calendar.** The output that sells is not "this car has a recall" but **"these
+   412 vehicles cannot be licensed in the window opening in March, and here is the workshop plan"**. The
+   licensing deadline is what converts the finding into a budget.
+4. **Agent role.** Spanish/Portuguese-language owner outreach, workshop scheduling against the licensing
+   window, and a *prefeitura*/fleet-manager-facing explanation of why the vehicle is blocked.
+
+**Assumptions, stated.** The R$293.47 figure, the 3.8M-unfixed figure and the sub-50% completion rate are
+**reported, not primary-verified** (**N143**) — quote them as reported, with Senacon/Senatran named, and
+confirm against the *Diário Oficial* before putting them in a proposal. No Mexican (PROFECO) or Argentine
+equivalent was located this pass; **do not assume the pattern ports across LATAM** — it is a Brazil recipe.
+
+## P518 🆕 — The EMEA member-state optionality navigator: build for 27 answers, because the mandate did not land (EMEA)
+
+**What changed under this recipe's feet, two days before it was written.** The **2 December 2026**
+provisional Parliament/Council agreement on the roadworthiness revision makes the recall-repair check
+something inspectors **may** do — **the inspection-to-recall link is explicitly voluntary for member
+states**, and the annual test for older cars was dropped. Earlier drafts would have failed a vehicle with
+an unresolved recall outright (**N141**). So the EMEA deliverable is **not** one compliance product; it is
+a configurable capability plus a per-country adoption tracker.
+
+**Wiring.**
+1. **Register ingestion — [thartmannsgruber-ai/eu-product-safety-engine](https://github.com/thartmannsgruber-ai/eu-product-safety-engine)**
+   (MIT, 1,079 B / `063f71c301fc`, ★0, `main`): **EU Safety Gate / RAPEX / GPSR** screening. Be honest with
+   the client that this is **a ★0 repo and the entire purpose-built permissive EMEA supply on this plane** —
+   adopt it as a starting point you will own, not as a maintained dependency.
+2. **A member-state policy table as a first-class entity**, not a config flag: per country, does the PTI
+   check recall completion, is it advisory or blocking, which register is authoritative, and from what
+   date. **This table is the product.** It is also the thing a client cannot build from a vendor datasheet.
+3. **VIN/identity leg** — `corgi` (ISC) or `vininfo` (BSD-3) as in P516. **Do not expect a per-VIN EU
+   recall API**: Safety Gate is a product-safety *alert* feed, not a vehicle-level entitlement service.
+   Where a national register exists, it is a separate integration per country.
+4. **Agent role.** Watch the register feeds, map an alert to affected vehicles in the client's estate, and
+   maintain the member-state table by monitoring transposition — a genuine recurring-revenue task, because
+   27 voluntary decisions arrive at 27 different times.
+
+**Assumptions, stated.** The provisional agreement is **not adopted law**; whether any automatic-fail rule
+survives is unestablished (**N141, N143**). Build the blocking-vs-advisory distinction as data from day
+one, and **do not promise a client that an EU-wide mandate is coming** — this KB predicted exactly that
+four days earlier and was wrong inside 48 hours.
+
+## P519 🆕 — The Level-4 software-developer recall dossier: get ahead of Japan's January 2027 amendment (APAC, and the only recipe here where Globant is the duty-holder)
+
+**Why this one matters disproportionately.** On **30 November 2026**, Japan's **MLIT** announced it intends
+to extend recall obligations to **developers of Level 4 automated-driving software** — not only automakers
+and parts makers — with amendments to the **Road Transport Vehicle Act** to be submitted in the **January
+2027** ordinary Diet session, and **OTA updates and retrofitted systems singled out for attention**. Japan
+is also set to adopt **UN R185** (L3/L4) effective January 2027.
+
+**Every other recipe in this KB positions Globant as the supplier to a duty-holder. This one makes a
+software integrator the duty-holder itself.** If a studio writes or integrates AD software for a Japanese
+programme, a recall duty may attach to *its* artefact. That changes the engagement's risk posture, and it
+should be raised with the client before the January session, not after.
+
+**Wiring.**
+1. **Register leg — [pipeworx-io/mcp-jp-mlit-recalls](https://github.com/pipeworx-io/mcp-jp-mlit-recalls)**
+   (MIT, 1,070 B / `42501667035e`, ★0, `main`): MLIT recall **and improvement-measure** notifications over
+   MCP. **The only non-US national recall register with an MCP server anywhere (N135)** — and note that
+   Japan's *improvement measure* (改善対策) is a distinct, softer instrument from a recall; **model both or
+   the dossier is wrong.**
+2. **Build-provenance spine.** To answer "which vehicles ran the defective build?" you need
+   version → VIN → OTA-delivery-status, keyed to software identity, not to a part number. Reuse this KB's
+   software-update plane material (pase 16, UN R155/R156) rather than restarting it.
+3. **The dossier itself — the deliverable.** Per release: build identity, ODD, change rationale, test
+   evidence, affected-VIN set, OTA rollout and rollback state, and a defect-determination record with its
+   date. Assemble with the assurance-artefact factory of **P14**; this is that pattern pointed at a new
+   duty-holder.
+4. **Agent role.** Continuously reconcile fielded build versions against the release register, flag
+   divergence, and draft the notification pack — including the fleet-level near-miss evidence MLIT's study
+   group has been weighing.
+
+**Assumptions, stated.** This is a **proposal, not law**: the amendments had not been submitted at the date
+of this pass, and the accident/near-miss reporting element is reported as still under consideration. All of
+it is **secondary-sourced** (**N143**) — MLIT's own study-group documents were **not** readable from this
+session. Sell it as **horizon-scanning and readiness**, never as a compliance obligation that already
+exists. Korea and China were not searched in-language this pass; **China's SAMR route is different in kind**
+— after the **2026-08-21** campaign (~4.3M vehicles, nine companies, mostly Tesla as reported), regulators
+ordered automakers to file **proactive recall plans from their own self-audits**, which is an
+audit-and-disclose duty rather than a notification duty, and needs its own recipe.
+
 ## 🪪 New on 2026-12-04 (thirteenth pass, pase 23) — **P512–P515**, the digital driving licence / mDL plane
 
 Every repo named below was resolved with `git ls-remote` at publish time and its licence read as bytes.

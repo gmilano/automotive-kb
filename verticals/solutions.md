@@ -15,6 +15,43 @@ updated: 2026-12-04
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🔁 New on 2026-12-04 (fourteenth pass, pase 24) — the **recall-completion** category: there is no recall platform, but for the first time in this file **the right base already exists in volume** — it is just filed under *fleet telematics*, and it is Apache-2.0
+
+**The category as the market defines it** is "recall management", and it is held by closed warranty/claims
+suites sold into OEM and dealer groups. No open equivalent exists. But this plane's real job is
+**completion** — reach the keeper, book the workshop, record the fix — and *that* is a fleet-operations
+problem, which open source serves very well. The move is to stop shopping for a recall platform.
+
+### The usable bases, licences byte-read 2026-12-04
+
+| Platform | ★ | Licence (bytes, sha256-12) | Push | Branch | Fit for this plane |
+|---|--:|---|---|---|---|
+| [traccar/traccar](https://github.com/traccar/traccar) | **8,271** | ✅ **Apache-2.0, canonical** (11,358 B, `cfc7749b96f6`; norm **9,129 B / `59d8f0ba87ad`**) | **2026-12-04** | `master` | **The pick.** Self-hostable GPS/telematics platform, **200+ device protocols**, permissive, pushed the day of this pass. It already holds the vehicle, the keeper and the event history — add the recall check and you have completion tracking |
+| [traccar/traccar-web](https://github.com/traccar/traccar-web) | **1,209** | ✅ **Apache-2.0, canonical** (11,358 B, `cfc7749b96f6`) | 2026-12-03 | `master` | Its web dashboard, same licence. Where the "open recalls by fleet" view goes |
+| [apache/ofbiz-framework](https://github.com/apache/ofbiz-framework) | **1,176** | ✅ **Apache-2.0, canonical** (11,906 B, `cbac9a0fde05`; norm **9,129 B / `59d8f0ba87ad`**) | **2026-12-04** | **`trunk`** | The ERP leg: accounting, order, CRM, warehouse. Use it for the **workshop/parts and warranty-claim** side. **Default branch is `trunk`** — see N140 |
+| [jmnda-dev/fleetms](https://github.com/jmnda-dev/fleetms) | 37 | ✅ **MIT** (1,069 B, `2947ada30c1c`) | 2026-10-17 | `main` | Small, honest fleet **maintenance** manager. Closest open thing to a work-order model; use as a pattern, not as a platform |
+| [Defcon27/Autorizz-…-DMS](https://github.com/Defcon27/Autorizz-Car-Dealership-System-using-NodeJS-Express-MongoDB) | 89 | ✅ **MIT** (1,074 B, `ad5a319f0d0b`) | 2022-11-21 | `master` | The most-starred **MIT dealer management** codebase found. **Four years stale** — read it for the domain model, do not deploy it |
+
+### Bases that exist but are licence-blocked or licence-mislabelled for this work
+
+| Platform | ★ | Licence (byte-read) | Verdict |
+|---|--:|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | **56,322** | **LGPL-3.0** family text, 43,529 B, `abc09dad5f84`, read at branch **`20.0`** | ⚠️ GitHub reports **`NOASSERTION`** — **wrong, not absent** (same defect class as `pymrio` in pase 20). LGPL at file level: a separate module calling it is fine, edits to its own files are not. Usable with care |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | **41,878** | **GPL-3.0**, 35,149 B, found only at lowercase **`license.txt`**, branch **`develop`** | ⚠️ Strong ERP, **GPL-3.0** — keep out of a proprietary hosted deliverable. **Its grant is invisible to a case-sensitive `LICENSE` probe**, which is a measurement defect, not a licensing one |
+| [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | **5,070** | 🔴 **AGPL-3.0**, 34,353 B, `cf968c541adc` | ⛔ Modular logistics OS, genuinely capable, **AGPL** — and every deliverable on this plane is hosted. Excluded |
+
+### 🔴 Declared, and it corrects a lead rather than repeating it
+
+- **"Open DMS" (opendms.app) could not be confirmed to exist as open source.** The vendor page describes
+  an "open-source (Apache-2.0), agent-native dealer management system". **No repository was locatable**
+  by any query run this pass. Recorded as a **vendor marketing claim, unverified** — not as a platform.
+  If a client raises it, ask for the repository URL before believing the licence.
+- **No open recall-completion platform exists.** Nothing manages owner notification, workshop booking,
+  parts allocation against a campaign, or completion-rate reporting to a regulator. This is the
+  category's real gap and it is a **build**, on a Traccar/OFBiz base (`compose/patterns.md` **P516**).
+- **No open implementation of Brazil's licensing-block workflow**, which is the one place in the world
+  where the platform would have guaranteed demand (**P517**).
+
 ## 🪪 New on 2026-12-04 (thirteenth pass, pase 23) — the **digital driving licence** category: there is **no open platform, and this time it is not because the code is missing** — the platform layer is a national app plus a trust service, and only one of the two can be forked
 
 **The measurement first.** Unlike every earlier platform sweep in this KB, the permissive components of this
