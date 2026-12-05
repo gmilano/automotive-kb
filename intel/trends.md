@@ -9,6 +9,94 @@ updated: 2026-12-05
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🛡️ New on 2026-12-05 (**sixteenth pass**, pase 26) — thirteen trends (**N157–N169**) from the **compulsory motor-insurance verification** plane. **The headline is a ninth gate type and it corrects `N144` rather than extending it: the channel gate was measuring the wrong property. Eight jurisdictions in five regions were measured on one duty, and open-source supply tracks whether the channel is MACHINE-ADDRESSABLE BY A THIRD PARTY — not whether a channel exists, and not whether a human can use it. China has the richest data on the plane and zero supply; Nigeria has a channel reachable from any phone on Earth and zero supply.**
+
+**Window:** 2026-12-05 ~22:10Z. Liveness by `git ls-remote` (**11 slugs LIVE, 1 negative control correctly DEAD**); **7 licence files byte-read with `sha256`** plus one canonical positive control; two repositories **cloned and counted**. Every statute, date and statistic below is a named-source search result, **not** a byte read of primary text — see `N169`'s network note.
+
+### N157 — **Gate 9: the third-party-addressability gate.** `N144` said supply tracks whether the register has an endpoint. **It does not. It tracks whether a party acting on data that is not its own can address that endpoint by machine.**
+
+Measured on one duty, eight jurisdictions, five regions:
+
+| Jurisdiction | Channel | Addressable by a third party? | Open supply |
+|---|---|---|---|
+| **Netherlands** (RDW, held from pase 25) | CC0 open data | 🟢 Yes | **8 clients** |
+| **United Kingdom** (MID / askMID) | Web form, **own vehicle only** | 🔴 No | **1, and it is a scraper** |
+| **Colombia** (RUNT / SOAT) | CAPTCHA'd portals, no public API | 🔴 No | **0 free; 1 PAID aggregator appears** |
+| **United States** (IICMVA) | Carrier-hosted web services, **DMV only** | 🔴 No — statutorily restricted to the DMV | **0** |
+| **China** (交管12123) | Government app, returns the **full premium calculation** | 🔴 No | **0** |
+| **Japan** (自賠責) | **An inspection sticker** plus a citizen tip line | 🔴 No | **0** |
+| **Nigeria** (NIID / `AskNIID`) | **USSD short code `*565*11#`** | 🔴 No | **0** |
+| **India** (VAHAN + IIB + ANPR) | State data channels exist | 🔴 Not to third parties | **0** |
+
+==> **China is the counterexample that kills the old formulation.** Its channel is the richest on the plane — 交管12123 returns premium breakdown and claims history, and the traffic and insurance systems are nationally networked — and its open-source supply is **zero**. **Richness of the endpoint predicts nothing. Permission to call it predicts everything.** The Netherlands is the only jurisdiction of the eight that grants it, and it holds **eight of the plane's nine non-scraper clients worldwide.**
+
+### N158 — **The duty is the most universal this KB has ever measured and the supply is the thinnest: every registered vehicle on Earth must carry it, and the permissive tier is seven repositories totalling 18★**
+
+`LatticePolicy` 13★ + `AUTO-TRACK` 3★ + `Kfshe.Soat.Certificados` 1★ + `vahan-ledger` 1★ + `placapi-openapi` 0★ + `placapi-node` 0★ + `askmid-scraper` 0★ = **18★**, and **13 of the 18 belong to the insurer's policy-admin system, not to verification at all.** ==> **Verification proper — the act the law actually commands — has a FIVE-STAR global open-source tier.** Compare the recall plane (pase 24): nine MCP servers for one free government API. **The difference is not the duty's strength. It is `N157`.**
+
+### N159 — **Three mutually incompatible architectures implement one identical duty, and a product that assumes any one of them is unsellable in the other two**
+
+- **Central register** (UK MID, Nigeria NIID, Colombia RUNT): the state or a bureau holds the record; the checker queries the centre.
+- **Federated carrier web services** (US / IICMVA): 🔴 **the state holds NO register at all.** Each insurer must *"develop, host and support a web service"*; the DMV sends a policy-number + VIN request to the carrier and the carrier answers. West Virginia requires web services of **all insurers except those specifically granted an exemption** (W.Va. Code §17D-2A-6A, page dated 2026-09-24); Mississippi's MSVIVS imposes the same on each company.
+- **Physical token** (Japan): validity is read off the **車検ステッカー** for cars and >250cc motorcycles and off a **number-plate sticker** for ≤250cc, and MLIT's enforcement loop is a **paper notice attached to the vehicle** plus a **public tip line on its own website**.
+
+==> **"Check whether this vehicle is insured" is a single sentence in law and three different products.** The US form is the one nobody expects: **there is no central American insurance register to integrate with, and an engagement that proposes one has misread the statute.**
+
+### N160 — **EMEA: the duty was transposed THREE YEARS LATE across most of the Union, and the EEA clock is 27 days after this pass**
+
+**Directive (EU) 2021/2118** (the sixth Motor Insurance Directive) had to be in national law by **23 December 2023**. The Commission's monitoring page (**updated 2025-12-16**) shows **infringement proceedings pending against 17 Member States**, non-communication cases naming **Belgium, Bulgaria, Czech Republic, Germany, Ireland and Spain** among others; an earlier version of the same page (2025-05-22) listed **18**. Spain's reform passed parliament **2025-07-22**. Ireland published the **European Union (Motor Insurance) (Amendment) Regulations 2026, S.I. No. 416/2026** on **2026-08-12**, giving **partial** effect to Articles 1(1) and 16. The EFTA factsheet records an **EEA compliance date of 2027-01-01**. The directive lists **insurance checks of vehicles by Member States** among its amended areas, and permits exempting vehicles out of traffic only where **"a formal administrative procedure or other verifiable measure"** applies.
+
+==> 🟢 **"Other verifiable measure" is the data model, written into the directive.** And the commercial read is the reverse of the usual compliance pitch: **the deadline is three years past and 17 states are in infringement, so the buyer is not racing a clock — the buyer is already late, and knows it.** ⚠️ **Sources disagree on how many states have fully transposed; this pass states the proceedings, not a transposition count.**
+
+### N161 — **Nigeria has the most accessible verification channel measured anywhere on this plane and zero software, because the channel is a USSD short code**
+
+Third-party cover is compulsory; a **2025 reform act ties valid cover to a national database**, and police, the **FRSC** and vehicle inspection officers check a certificate against the **Nigerian Insurance Industry Database (NIID)** at the roadside, via **`AskNIID`, USSD `*565*11#`**. The insurance commissioner is reported as saying **fewer than a quarter of vehicles on Nigerian roads carry valid third-party cover**; the penalty is reported as a fine of **at least ₦250,000**, up to a year's imprisonment, or both. GitHub supply: **0**.
+
+==> 🔴 **A USSD code is the perfect illustration of `N157`: maximally reachable by a human with any phone and no internet, and almost unreachable by software.** ==> **The Nigerian deliverable is a gateway, not an app**, and it is the cheapest high-impact build on the plane. ⚠️ **All Nigerian figures are commercial/press sources; NAICOM was not read.**
+
+### N162 — **India proves a channel is necessary and NOT sufficient: the data channels all exist, 56% of vehicles are uninsured, and the proposed remedy is a physical chokepoint**
+
+A parliamentary committee report is cited for **≈16.54 crore of ≈30.48 crore registered vehicles — 56% — without valid insurance** (≈165 million). Around **August 2026** the Supreme Court pressed **IRDAI** to lengthen minimum long-term third-party cover for new purchases (reported as **4 years for cars**, up from 3, and **6 years for two-wheelers**, up from 5 — described by some outlets as a direction to work on it, not a final rule), proposed **integrating ANPR cameras with Insurance Information Bureau data and the VAHAN portal**, and floated a pilot **denying fuel to vehicles without valid third-party cover**.
+
+==> 🔴 **India already has VAHAN, the IIB and ANPR. The gap is not the endpoint — it is the CONSEQUENCE.** When a state with working data channels reaches for the fuel pump, it is telling you that detection was never the binding constraint. ==> **`N157` governs SUPPLY of software; it does not govern COMPLIANCE. Do not sell an Indian client a detection system; sell the enforcement workflow that attaches to a chokepoint.** ⚠️ IRDAI/MoRTH premium increases of **18–25%** (average ~10%) were discussed and **not notified**; sources conflict on the periods.
+
+### N163 — **A licence scope limitation written in a non-English sidecar file is invisible to every detector, and this KB just met its first one**
+
+`placapi/placapi-openapi` reports **CC0-1.0** and carries the full **7,048 B** CC0 legal code at `LICENSE`. Its **`LICENSE.es`, 229 B**, scopes the dedication to **`openapi.json` and `postman.json` only**. ==> **The API's `license` field over-grants, and the limitation is one `ls` away in a file named in Spanish.** **Fourth distinct failure mode this tree has recorded for that field** — after the hand-written bespoke licence (education), the dual MIT-or-Apache reported as `NOASSERTION` (technology), and the platform-metadata-only MIT with no file on the branch. ==> **Rule, now in its strongest form: `ls` the repository root for every file matching `LICEN[SC]E*`, not just `LICENSE`.**
+
+### N164 — 🟢 **BOTH canonical Apache-2.0 bodies were byte-read IN ONE PASS, one byte apart, and that settles a question the fleet has had open for three industries**
+
+- `Priyanshuchaudhary-hub/vahan-ledger`: **11,357 B**, `sha256₁₂ c71d239df917`
+- `kishorjakkula/LatticePolicy`: **11,358 B**, `sha256₁₂ cfc7749b96f6`
+
+**Those are exactly the two readings the fleet recorded separately** — `c71d239df917`/11,357 B in education, `cfc7749b96f6`/11,358 B in technology — **and finding both inside a single pass is what proves they are two canonical bodies rather than measurement drift between passes.** ==> 🟢 **The Apache "band" should not be retired, it should be replaced: there are TWO Apache-2.0 bodies in circulation differing by one byte, and `sha256` separates them reliably across three industries.** MIT this pass: **1,063 / 1,064 / 1,071 B** with three different `sha256`, plus a canonical positive control at **1,249 B** (`95a5762890e5`) — **three distinct bodies inside a 9-byte window, and 1,063 B lowers this KB's measured MIT floor by one byte.** ==> **`N154` stands: a byte count bounds the candidate set and never identifies the licence. Compare the `sha`.**
+
+### N165 — **Ninth homonym harvest, and the CJK star decoy is now confirmed as a structural contaminant of this fleet across two industries**
+
+`自賠責` (6) and `交强险` (81) **both** rank **`Dujltqzv/Some-Many-Books` (26,944★)** first by stars — **the same repository at the same star count that the fleet's education pass recorded topping `性犯罪歴`.** Also harvested: `askMID` → **`askmidwife`** (midwife) and **`AskMiddleEast-Census`** (substring); `SOAT placa` → **`soat_tech_challenger_1`**, where SOAT is a Brazilian software-architecture course tag; `vehicle insurance status api` → **`jettbrains/-L-` at 177★**, a link dump. ==> **Never sort a short CJK query by stars. Read `total_count` and the on-plane count.**
+
+### N166 — 🧪 **PRE-REGISTERED PREDICTION, AND IT FAILED AT ZERO — which is the most useful outcome available, because it isolates the real variable**
+
+Education's refinement states that **elusion scales with custody**: the party that holds the artefact can strip or forge it. On this plane **the vehicle owner holds the certificate**, so the refinement predicted a **non-zero forgery layer**. Measured: `fake insurance certificate generator` **0** · `insurance certificate pdf generator vehicle` **0** · `insurance certificate verification VIN` **0**.
+
+==> 🟢 **The prediction was wrong and the reason is clean: in this plane the certificate is not the evidence.** Colombian traffic agents check **RUNT, not the PDF**; the DVLA checks the **MID**; the US DMV queries **the carrier**. **Forging the document buys nothing, so nobody builds the forger.** ==> **REFINEMENT, second consecutive fleet pass to put a number on this rule: elusion scales with custody ONLY WHERE THE ARTEFACT IS THE EVIDENCE. Where verification queries a register, the forgery layer collapses to zero regardless of who holds the paper.** **PRE-REGISTERED FALSIFIER for the next pass: a permissive repo above 100★ generating counterfeit insurance certificates would kill the refinement, and the likely cause would be a regime where the roadside check is the document rather than the register — Japan's sticker is the live candidate.**
+
+### N167 — 🔴 **`T141`'s vendor-noun remedy has a FALSE-NEGATIVE mode, and this pass demonstrated it against an artefact it had already verified**
+
+`T141` says: search what the vendor calls the product, not what the law calls the duty. Education's `T152` added that a nil **after** applying the remedy is a **stronger** nil. Applied here: `consulta vehicular API Colombia` → **`total_count` 0** — **while `placapi/placapi-openapi`, a live CC0 Colombian vehicle-lookup spec, sat already cloned on this disk.** The mechanism is checkable: GitHub repository search matches **name, description and topics**, and PlacApi's description names *RUNT, SIMIT, SOAT, FASECOLDA* but not that phrase; the words *"consulta vehicular"* appear only in its **README**, which repository search does not index.
+
+==> 🔴 **`T152` is overstated and must be narrowed: a post-remedy nil is stronger ONLY for terms a repository would plausibly put in its NAME or DESCRIPTION. For a Spanish-language artefact described by the registers it wraps, the vendor noun is exactly the term the author had no reason to write.** ==> **Operational fix: when a vendor-noun query returns 0, re-query the NAMES OF THE REGISTERS the product wraps. `SOAT placa` found what `consulta vehicular API Colombia` could not.**
+
+### N168 — 🔵 **17th form of the description defect: the repository contradicts ITSELF about its own size, and the machine-generated artefact is the one telling the truth**
+
+`placapi/placapi-openapi`'s README states **"Endpoints | 35"** in one table and **"los 49 endpoints"** two tables later. **Cloned and parsed: `openapi.json` is OpenAPI 3.1.0 with 85 paths and 85 operations, all `POST`.** ==> **Both prose claims are wrong and the ground truth exceeds both by 1.7× and 2.4×.** The README itself explains why it can be trusted least: the spec *"se genera desde el catálogo de la API, así que nunca se desincroniza del servicio real"*. ==> **Where a repository ships both a hand-written claim and a machine-generated artefact, believe the artefact and spend the one `json.load` it costs.** After education's *"description says empty, repo is full"* and technology's *"description promises an implementation, repo has no refs"*, **the fleet has now seen the description wrong by defect, by excess, and by self-contradiction.**
+
+### N169 — **Japan deliberately OFFSETS the two compulsory dates by about a month, which breaks the obvious data model, and no 2026 change was found**
+
+A vehicle with no **自賠責** cover **cannot even apply for 車検** (roadworthiness inspection) — the duties are chained. **But the two expiry dates are not aligned: 自賠責 validity is commonly set to expire about one month AFTER the 車検 expiry.** MLIT attaches warning notices to apparently-uninsured vehicles, operates a **public tip line** for citizen reports, and writes to keepers whose renewal is unconfirmed **roughly six months past expiry**.
+
+==> 🔴 **Any system that treats inspection validity as a proxy for insurance validity is wrong by construction in Japan, and wrong in the dangerous direction for about 30 days per vehicle per year.** **Model them as two independent dated credentials with a dependency at issuance, never as one.** ⚠️ **No 2026 reform of the 自賠責 regime was found; penalty-point figures conflict between vendor blogs and are not stated here.** ⚠️ **Fifteenth consecutive fleet pass without primary regulatory text:** `mlit.go.jp`, `eur-lex.europa.eu`, `finance.ec.europa.eu`, `iicmva.com`, `cobx.org`, `naicom.gov.ng` and `runt.gov.co` were not byte-read from this environment — **a property of this session's network allowlist, not of government publication.** First-hand instead: **7 licence files with `sha256` against a canonical control, 11 `ls-remote` probes with a negative control, 2 clones with file counts, 1 OpenAPI document parsed, and every `total_count` quoted above.**
+
 ## 🔁 New on 2026-12-05 (**fifteenth pass**, pase 25) — thirteen trends (**N144–N156**) from the **odometer / mileage-integrity** plane. **The headline is an eighth gate type and it explains the seventh: the channel gate. Pase 24 found that open supply runs *inversely* to the strength of the duty; this pass shows the duty was never the variable. Supply tracks whether the register has an endpoint — and the country with the best register on Earth has produced zero software in twenty years.**
 
 ### N144 — **Gate 8: the channel gate.** The variable is not the duty, not the register's quality and not the fraud rate — it is whether there is something to call

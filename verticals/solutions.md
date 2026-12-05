@@ -15,6 +15,37 @@ updated: 2026-12-05
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🛡️ New on 2026-12-05 (sixteenth pass, pase 26) — the **compulsory-insurance verification** category: there is **no verification platform**, and for the first time in this file the reason is **permission rather than code** — the one real base is the insurer's policy system, and it sits on the opposite side of the question
+
+**The Odoo-shaped question for this plane:** is there a running open-source system that can be customised with an AI layer to answer *"is this vehicle insured?"* **Measured answer: no, and the platform tier splits cleanly in two, with the duty falling in the gap between them.**
+
+| Category | What was searched | Verdict |
+|---|---|---|
+| **P&C policy administration** | `policy administration open source insurance` | 🟢 **ONE, and it is real and current:** [kishorjakkula/LatticePolicy](https://github.com/kishorjakkula/LatticePolicy) — **Apache-2.0** (11,358 B, `cfc7749b96f6`), 13★, pushed **2026-12-01**. *"Open-source P&C insurance policy underwriting and multi-tenant policy administration framework."* **Multi-tenant matters here: it is the one property an insurer-facing platform needs and rarely ships** |
+| **Motor insurance core system** | `motor insurance core system open source` | 🔴 **`total_count` 0** |
+| **Verification register platform** | `IICMVA`, `uninsured motorist database`, `insurance reporting DMV state` | 🔴 **0, 0 and 0.** No platform, no reference implementation, nothing |
+| **Vehicle-lookup aggregation** | `SOAT placa`, `consulta vehicular API Colombia` | ⚠️ **The functioning platform on this plane is COMMERCIAL and Colombian: [placapi.com](https://placapi.com).** Its spec is CC0 and its service is metered — see the finding below |
+| **Document/credential wallet** | `VAHAN insurance vehicle`, `car insurance check` | 🟢 Thin but real: [SAM0-0/AUTO-TRACK](https://github.com/SAM0-0/AUTO-TRACK) (**MIT**, 3★) tracks insurance and document expiry on the owner's side |
+| **Claims platform** | *(held from the fifth pass)* | Already recorded; **out of plane** — this category is verification, not claims |
+| **UBI / insurance telematics** | *(held declared gap)* | Still **no open anchor**; `insurance telematics claim FNOL agent` → **0**. **Unchanged, and re-measured rather than assumed** |
+
+### 🥇 THE PLATFORM FINDING: A FOURTH INDEPENDENT SIGHTING OF **"PERMISSIVE TOOL, PAID REGISTER"**, AND THIS TIME THE VENDOR WRITES THE LAW DOWN IN ITS OWN README
+
+[placapi/placapi-openapi](https://github.com/placapi/placapi-openapi) dedicates its **OpenAPI 3.1 spec and Postman collection to the public domain under CC0-1.0** — the most permissive grant available — for a service that charges **one credit per query returning data** (`consulta-full` costs two), authenticates with an **`x-api-key`** header, and rate-limits at **1,000 queries per minute per key**.
+
+🔴 **And its first sentence states this KB's channel-gate law from the vendor's side:** the API *"resuelve en una llamada lo que hoy exige captchas y portales separados"* — **it solves in one call what today requires CAPTCHAs and separate portals.** ==> **The paid layer exists because the state's channel is not machine-addressable. The product IS the absence of an endpoint** (`N157`). This is the **fourth** independent sighting of permissive-tool-over-paid-register in this KB, now across four different planes, and it remains its most reliable prediction.
+
+⚠️ **A real risk a client must be told about, and this pass will not resolve it:** one Colombian consumer guide states that **any portal charging for RUNT verification "operates outside the law"**, while PlacApi charges for exactly that. **The source is commercial, the Ministerio de Transporte was not read, and the two claims may both be partly right** (the free citizen lookup versus a commercial data service). ==> **Do not deploy a paid Colombian aggregator into a client's compliance path without a local legal opinion on the charging question. Flagged, not asserted.**
+
+### 🔧 How to add the AI layer here, given that the base is on the wrong side
+
+Because no verification platform exists, the honest pattern is **to build the gateway and buy nothing**:
+
+1. **Start from `LatticePolicy`** if the client is an insurer — it already models policy, underwriting and tenancy, which is what an answer must be derived from.
+2. **Do not start from `Kfshe.Soat.Certificados`** if the client needs verification. Cloned and read, its register is `DataMockHelper.cs`. **It is a certificate renderer, and on this plane the certificate is not what anyone checks** (`N166`).
+3. **Treat `placapi-openapi` as the specification, not the supplier** — 85 operations of machine-readable LATAM register shape, free to copy, with a metered service behind it.
+4. **Never ship the scraper.** `piscesfunny/askmid-scraper` has **no licence file at all**, and a scraper on this plane sends a third party's vehicle and policy identifiers to a consumer web form with no field encryption and no record of who asked.
+
 ## 🔁 New on 2026-12-04 (fourteenth pass, pase 24) — the **recall-completion** category: there is no recall platform, but for the first time in this file **the right base already exists in volume** — it is just filed under *fleet telematics*, and it is Apache-2.0
 
 **The category as the market defines it** is "recall management", and it is held by closed warranty/claims

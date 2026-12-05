@@ -23,6 +23,38 @@ updated: 2026-12-05
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🛡️ Added 2026-12-05 (**sixteenth pass**, pase 26) — **Layer AB: the compulsory-insurance verification substrate**, and it is the first layer in this KB with **no substrate at all at the layer the duty names** — the state register has no open client anywhere on Earth, and the only permissive base is the **insurer's** policy system
+
+**What the layer has to do:** answer *"is this vehicle insured right now?"* to a party that is not the policyholder. **Measured across eight jurisdictions in five regions, the open substrate for that answer does not exist.** What *does* exist sits on either side of it: the insurer's policy book below, and the owner's document wallet above.
+
+Verification method: existence by `git ls-remote` (**11 LIVE, 1 negative control DEAD**), licences **byte-read** from `raw.githubusercontent.com` with `sha256`, two repositories **cloned and file-counted**, one OpenAPI document **parsed**.
+
+### The substrate, in three tiers
+
+| Tier | Repo | Licence (byte-read) | ★ | Pushed | What it really is |
+|---|---|---|---|---|---|
+| **Insurer side — policy book** | [kishorjakkula/LatticePolicy](https://github.com/kishorjakkula/LatticePolicy) | **Apache-2.0**, 11,358 B, `cfc7749b96f6` | 13 | 2026-12-01 | 🟢 **The only permissive P&C policy underwriting + multi-tenant policy administration framework found.** Active four days before this pass. **This is the base to build on, and it is on the wrong side of the question** |
+| **Register side — spec** | [placapi/placapi-openapi](https://github.com/placapi/placapi-openapi) | **CC0-1.0**, 7,048 B, `a2010f343487` — ⚠️ **scoped by `LICENSE.es`** | 0 | 2026-11-30 | 🥇 **Cloned: 5 files. `openapi.json` is OpenAPI 3.1.0, 85 paths / 85 operations, all `POST`**, covering RUNT, SIMIT, SOAT, tecnomecánica, FASECOLDA, pico y placa, licences, RUES, SISBEN, RUAF. **The richest machine-readable description of a LATAM vehicle register in existence — and it describes a PAID service** |
+| **Register side — client** | [placapi/placapi-node](https://github.com/placapi/placapi-node) | **MIT**, 1,064 B, `505110881c19` | 0 | 2026-09-08 | 🟢 Node client for the above |
+| **Register side — document renderer** | [jeyson-pereira/Kfshe.Soat.Certificados](https://github.com/jeyson-pereira/Kfshe.Soat.Certificados) | **MIT**, 1,071 B, `fade366a48c1` | 1 | 2026-06-01 | 🔴 **Cloned: 35 files, .NET 6, hexagonal, iText 9.5.0.** `PolizasRepository` / `VehiculosRepository` / `PropietariosRepository` / `CoberturasRepository` exist **and are backed by `DataMockHelper.cs` + `DatosColombiaHelper.cs`.** Ships `plantillaSoat.pdf`. **It renders the certificate and mocks the register** |
+| **Owner side — wallet** | [SAM0-0/AUTO-TRACK](https://github.com/SAM0-0/AUTO-TRACK) | **MIT**, 1,063 B, `c6de92884144` | 3 | 2026-09-26 | 🟢 Vehicle record and document/insurance expiry tracking. **Lowers this KB's measured MIT floor to 1,063 B** |
+| **Owner side — ledger** | [Priyanshuchaudhary-hub/vahan-ledger](https://github.com/Priyanshuchaudhary-hub/vahan-ledger) | **Apache-2.0**, 11,357 B, `c71d239df917` | 1 | 2025-10-24 | ⚠️ India-shaped, dormant 14 months |
+| **Checker side — the whole global tier** | [piscesfunny/askmid-scraper](https://github.com/piscesfunny/askmid-scraper) | 🔴 **NO LICENCE FILE** on `main` or `master` | 0 | 2022-01-10 | 🔴 **The entire purpose-built checker tier on Earth is one unlicensed scraper of a consumer web form, dormant since 2022** |
+
+**Seven real rows. There is no eighth** — and the KB's minimum of five is met honestly, with the shape of the shortfall stated rather than padded.
+
+### 🔴 What the layer is MISSING, named precisely, because a named hole is worth more than a count
+
+- 🔴 **No open client for ANY statutory motor-insurance register exists anywhere** — not the UK MID, not NMVTIS, not the Nigerian NIID, not RUNT, not 交管12123, not 自賠責.
+- 🔴 **No open implementation of the IICMVA Model User Guide**, although several US states oblige **every insurer** to host a conforming web service. `IICMVA` → **`total_count` 0**. **This is the largest statutory-mandate-to-zero-supply gap on the plane**, and it is bigger than it looks: the mandate falls on hundreds of carriers individually, not on one agency.
+- 🔴 **No open e-IMIC / Green Card artefact.** `green card insurance bureau vehicle` → **0**, while the Council of Bureaux has had **PDF Green Cards in force since 2025-01-01** and lists **e-IMIC digitalisation** as a live workstream with *"work started on Section II, other sections to follow in 2026"* (report to the UNECE Working Party on Road Transport, October 2025).
+- 🔴 **No open USSD gateway for NIID.**
+- ⚠️ **Not a substrate, and this KB will not pretend otherwise:** `LatticePolicy` is a policy system. It can hold the policy that answers the question; it cannot answer it to a third party.
+
+### 🧭 Why this layer is empty, and it is not for want of effort
+
+`N157`: the open substrate exists **only** where a third party is permitted to address the channel by machine. Of the eight jurisdictions measured, **exactly one — the Netherlands, held from pase 25 — grants that**, and it holds **eight of the plane's nine non-scraper clients worldwide.** ==> **Building Layer AB is not a coding problem. The first deliverable in any engagement here is the question "may we call it, and under what instrument?"** — and in the United States the honest answer is that **there is no centre to call**, because the register is federated across the carriers (`N159`).
+
 ## 🔁 Added 2026-12-04 (**fourteenth pass**, pase 24) — **Layer Z: the recall / vehicle-identity substrate**, and it is the **first layer in this KB where the base is strong, permissive, well-starred — and pointed at the wrong half of the problem**
 
 **Window:** 2026-12-04 ~21:50Z. Every URL below resolved with `git ls-remote --symref HEAD`; every licence

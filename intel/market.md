@@ -10,6 +10,31 @@ updated: 2026-12-05
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🛡️ What changed on 2026-12-05 — sixteenth pass (pase 26, the **compulsory motor-insurance verification** plane)
+
+**The plane:** not the premium and not the claim — **"is this vehicle insured right now, who may ask, and what does the channel answer?"** Artefacts: the **Motor Insurance Database** and **Continuous Insurance Enforcement** (UK), **Directive (EU) 2021/2118** and the **Green Card / IMIC** system (EMEA), the **IICMVA Model User Guide** (US states), **自賠責保険** (Japan), **交强险** and **交管12123** (China), **SOAT**/**RUNT** (Colombia), **SPVAT**/**DPVAT** (Brazil), **VAHAN + IIB** (India), and the **NIID** with its `AskNIID` USSD code (Nigeria).
+
+**Five things moved, and the first one corrects the finding this file published yesterday.**
+
+1. 🥇 **PASE 25'S HEADLINE IS WRONG AS STATED, AND THIS PASS HAS THE COUNTEREXAMPLE.** Pase 25 concluded **supply follows the channel**. Measured here across **eight jurisdictions in five regions on one duty**: **China has the richest channel on the plane** — 交管12123 returns the full premium calculation and claims history, and the traffic and insurance registers are nationally networked — **and open-source supply is ZERO.** Nigeria's channel is reachable from any phone on Earth by USSD: **zero.** Japan's is **an inspection sticker plus a citizen tip line**: **zero.** The Netherlands, the one jurisdiction of the eight granting third-party machine access under CC0, holds **eight of the plane's nine non-scraper clients worldwide.** ==> **`N157`, Gate 9: supply tracks whether a party acting on data that is NOT ITS OWN may address the channel by machine — not whether a channel exists, not how rich it is, not whether a human can use it.**
+2. 🔴 **THE DUTY IS THE MOST UNIVERSAL THIS KB HAS MEASURED AND THE SUPPLY IS THE THINNEST.** Every registered vehicle on Earth must carry this cover. The entire permissive open tier is **seven repositories totalling 18★**, and **13 of the 18 belong to the insurer's policy-administration system, not to verification at all.** ==> **Verification proper has a FIVE-STAR global open-source tier**, and the only purpose-built checker anywhere is an **unlicensed scraper of a consumer web form, dormant since 2022** (`N158`).
+3. 🔴 **NORTH AMERICA'S ARCHITECTURE IS THE ONE NOBODY EXPECTS: THERE IS NO CENTRAL REGISTER TO INTEGRATE WITH.** Under the **IICMVA** model the state holds no insurance record; **each carrier must host a web service** that the DMV queries with policy number and VIN. West Virginia requires it of **all insurers except those specifically granted an exemption** (W.Va. Code §17D-2A-6A, page dated 2026-09-24); Mississippi's MSVIVS does the same. **`IICMVA` on GitHub: `total_count` 0.** ==> **A mandate falling on hundreds of carriers individually, with zero published implementations — the largest statutory-mandate-to-zero-supply gap in this KB** (`N159`, `P525`).
+4. 🔴 **EMEA'S DEADLINE IS THREE YEARS IN THE PAST AND 17 MEMBER STATES ARE IN INFRINGEMENT.** **Directive (EU) 2021/2118** was due in national law by **2023-12-23**. The Commission's monitoring page (**updated 2025-12-16**) shows proceedings pending against **17 Member States**; an earlier version (2025-05-22) listed **18**. Ireland published **S.I. No. 416/2026** on **2026-08-12** giving only **partial** effect; Spain's reform passed **2025-07-22**; the **EEA compliance date is 2027-01-01**, twenty-seven days after this pass. ==> **The commercial read inverts the usual compliance pitch: the buyer is not racing a clock, the buyer is already late and knows it** (`N160`).
+5. 🟢 **LATAM HOLDS THE BEST SINGLE ARTEFACT ON THE PLANE, AND IT IS A FOURTH SIGHTING OF THIS KB'S MOST RELIABLE PREDICTION.** `placapi/placapi-openapi` — **CC0-1.0**, pushed **2026-11-30** — publishes an **OpenAPI 3.1.0 document with 85 paths / 85 operations** covering RUNT, SIMIT, SOAT, tecnomecánica, FASECOLDA, pico y placa, licences, RUES, SISBEN and RUAF, **for a metered commercial API**. Its README states the law from the vendor's side: the product *"resuelve en una llamada lo que hoy exige captchas y portales separados."* ==> **The paid layer exists because the state's channel is not machine-addressable. The product IS the absence of an endpoint.**
+
+**And the measurement that closes a standing fleet question:** **both canonical Apache-2.0 licence bodies were byte-read inside this one pass** — **11,357 B / `c71d239df917`** (the education pass's reading) and **11,358 B / `cfc7749b96f6`** (the technology pass's reading). ==> **The Apache band should not be retired but replaced: there are two bodies in circulation one byte apart, and `sha256` separates them reliably across three industries** (`N164`).
+
+### Market map — who holds this plane
+
+| Tier | Holders | Shape |
+|---|---|---|
+| **Central statutory registers** | MID / MIB (UK), NIID (NG), RUNT (CO), NMVTIS-adjacent state systems (US), RDW (NL) | 🔴 **Only the Netherlands grants third-party machine access** |
+| **Federated carrier services** | Every obliged US insurer, per IICMVA | 🔴 **No centre exists. Zero open implementations** |
+| **Government apps** | 交管12123 (CN), DigiLocker-adjacent (IN) | 🔴 Richest data on the plane, **closed to third parties** |
+| **Physical tokens** | 車検ステッカー and plate stickers (JP), paper/PDF Green Cards (EMEA) | ⚠️ **Validity is read off the vehicle, not queried** |
+| **Commercial aggregators** | PlacApi (CO), vehicle-history houses | ⚠️ **Metered, and the spec of one is CC0** |
+| **Open source** | 7 repos, **18★ in total**, 13 of them one policy system | 🔴 **The checker tier is one unlicensed scraper** |
+
 ## 🔁 What changed on 2026-12-05 — fifteenth pass (pase 25, the **odometer / mileage-integrity** plane)
 
 **The plane:** who records the mileage reading, where it is kept, and **who can call it**. Artefacts: the
@@ -1609,6 +1634,25 @@ exempt from written disclosure — ⚠️ unverified), and **zero open-source cl
 here is not register-building; it is reading the vehicle and producing defensible evidence per transaction
 (`P522`). Scope to the transaction, never to the disclosure form.**
 
+### 🛡️ Compulsory motor-insurance verification — North America (added 2026-12-05, sixteenth pass)
+
+🔴 **THE ARCHITECTURE IS THE FINDING, AND IT IS THE OPPOSITE OF WHAT AN ENGAGEMENT WILL ASSUME: THERE IS NO CENTRAL AMERICAN INSURANCE REGISTER TO INTEGRATE WITH.**
+
+Under the **IICMVA Model User Guide for Implementing Online Insurance Verification** — republished by state agencies including the **Alabama Department of Revenue** and the **Nevada DMV** — the request goes **directly from the state DMV as authorised requesting party to the insurance carrier**, which hosts the service. **AAMVA** maintains an Insurance Verification topic area and describes the purpose as giving jurisdictions *"a convenient and more accurate process for dealing with uninsured motorists."* The older alternative is the **reporting** model, in which *"any vehicle registrations not tied to an insurance record are considered uninsured"* — 🔴 **an inference about a gap in data, presented as a fact about a vehicle.**
+
+**Two states measured by statute and programme document:**
+
+- **West Virginia** — the online verification programme matches **policy number and VIN** against the insurer, and **all insurers except those specifically granted an exemption are required to implement web services** (**W.Va. Code §17D-2A-6A**, page dated **2026-09-24**).
+- **Mississippi** — **MSVIVS** requires each insurance company to **develop, host and support a web service** based on the IICMVA Model User Guide.
+
+🔴 **Open-source supply: `IICMVA` → `total_count` 0. `uninsured motorist database` → 0. `insurance reporting DMV state` → 0.** ==> **A legal obligation resting on hundreds of carriers individually, and not one published conforming implementation anywhere. This is the largest statutory-mandate-to-zero-supply gap recorded in this KB** (`P525`).
+
+⚠️ **A version problem that belongs in a contract, not a footnote.** Official copies of the same model guide carry **different version strings — V4, Issue 5, V7.0** — and a non-authoritative source claims an update to **v1.2 in January 2026** and that **19 states** run real-time systems as of mid-2026. **Neither claim is verified; `iicmva.com` was not reachable from this environment.** ==> **Pin the model version and the obliged-carrier list with the state regulator before scoping.**
+
+**Generic regional context, recorded as consistent with material this file already holds.** MarketsandMarkets puts North American automotive AI at **US$3,769.7 M in 2025 rising to US$7,234.7 M by 2030 (13.9% CAGR)**; Mordor gives North America **37.16%** of 2025 revenue and Market Research Future **~39.7%** — 🔴 **two houses, the same year, a 2.5-point spread on the same share.** Foley reports the **Alliance for Automotive Innovation** urging California's legislature and governor to pass a Senate bill updating *"technically unworkable"* requirements due to take effect **2026-07-01**. **None of these measures this duty**; they measure the industry that happens to contain it.
+
+🔴 **Not reached on this plane in this region: Canada (provincial compulsory-insurance verification), Mexico's verification channel as distinct from its coverage rate, and any US state outside West Virginia and Mississippi.**
+
 ### EMEA
 
 #### 989-M-EMEA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the duty bit on 5 July 2026, the paper window shut on 29 November 2026 — three days before this pass — and the entire open-source response is one MIT repo with zero stars**
@@ -2680,6 +2724,28 @@ provider's own editions, and its Belgian figure (2.1%, rising to 2.5%) is NOT co
 **0.12% vs 0.50% (4.2×)**, Germany **0.9% local vs 4.6% imported (5.1×)** (`N146`).
 ==> **East–west gradient of roughly 6–7× across the single market, and the fraud concentrates on the
 cross-border leg that no national register can see. That is the EMEA product** (`P521`).
+
+### 🛡️ Compulsory motor-insurance verification — EMEA (added 2026-12-05, sixteenth pass)
+
+🔴 **THE REGION'S DEADLINE PASSED THREE YEARS AGO AND MOST OF THE UNION IS STILL IN INFRINGEMENT — WHICH CHANGES THE SALE, NOT JUST THE DATE.**
+
+**Directive (EU) 2021/2118**, the sixth Motor Insurance Directive amending 2009/103/EC, had to be transposed by **2023-12-23**. The European Commission's monitoring page (**updated 2025-12-16**) records **infringement proceedings pending against 17 Member States**, with non-communication cases naming **Belgium, Bulgaria, Czech Republic, Germany, Ireland and Spain** among others; an earlier version of the same page (**2025-05-22**) listed **18**. ⚠️ **Sources disagree on how many states have fully transposed, so this block states the proceedings and not a transposition count.**
+
+- **Spain** — the reform transposing the directive was approved by parliament **2025-07-22**.
+- **Ireland** — the **European Union (Motor Insurance) (Amendment) Regulations 2026, S.I. No. 416/2026**, published **2026-08-12**, give **partial** effect to Articles 1(1) and 16.
+- **EEA** — the EFTA factsheet records a compliance date of **2027-01-01**, **twenty-seven days after this pass.**
+
+🟢 **The directive writes the data model into the text.** It lists **insurance checks of vehicles by Member States** among its amended areas, and permits exempting vehicles temporarily or permanently out of traffic **only where "a formal administrative procedure or other verifiable measure" applies.** ==> **"Other verifiable measure" is the requirement: a vehicle off the road must be provably off the road, which is exactly the UK's SORN concept generalised to 27 states.**
+
+**The United Kingdom — the channel, and why its supply is one scraper.** The **Motor Insurance Database (MID)** is run by the **Motor Insurers' Bureau**; under **Continuous Insurance Enforcement** the DVLA compares MID records against keeper records to find vehicles without cover, a **SORN** declaration being the exemption. The free **askMID** check at `ownvehicle.askmid.com` is **own-vehicle only** and returns **insurance status alone** — not MOT, not tax. ==> 🔴 **A channel a keeper may use about their own vehicle and nobody may use about anyone else's. The measured consequence is the plane's only purpose-built checker: [piscesfunny/askmid-scraper](https://github.com/piscesfunny/askmid-scraper), 0★, dormant since 2022, with NO LICENCE FILE on either branch.** ⚠️ The widely repeated **£100** fixed penalty could not be verified against an official source and is not asserted here.
+
+**The Green Card / IMIC system — a credential whose validity depends on the issuer's choice.** The **Council of Bureaux** has accepted **Green Cards as PDFs since 2025-01-01**, but **each national bureau decides whether to issue them that way and paper remains valid**, so a motorist may present a PDF **only if their own bureau disseminates in that format**. The COB's October 2025 report to the **UNECE Working Party on Road Transport** lists **e-IMIC digitalisation** as a live workstream, with *"work started on Section II, other sections to follow in 2026."* It also records that the **MIB will cease COB membership in its compensation-body role from 2027** while remaining a Green Card Bureau, that **Russian and Belarusian bureaux are excluded** under sanctions, and that the **Iranian bureau has been suspended since January 2024**. ⚠️ **Scope figures conflict: one bureau's site gives 46 bureaux, >1,500 insurers and 50 countries; the UNECE report counts 47 countries with 43 active member bureaux. Both are recorded; neither is chosen.** ==> 🔴 **Model acceptance as a property of the (issuing bureau, checking state) PAIR, never of the document.** Open supply: `green card insurance bureau vehicle` → **0**.
+
+**🇳🇬 Nigeria — the most accessible channel on the plane and zero software, which is `N157` in its purest form.** Third-party cover is compulsory; a **2025 reform act ties valid cover to a national database**; police, the **FRSC** and vehicle inspection officers check certificates against the **Nigerian Insurance Industry Database** at the roadside via **`AskNIID`, USSD `*565*11#`**. The insurance commissioner is reported as saying **fewer than a quarter of vehicles on Nigerian roads carry valid third-party cover**; the reported penalty is a fine of **at least ₦250,000**, up to a year's imprisonment, or both. An **e-CMR** portal and a **₦15,000** fee are also reported. ==> 🟢 **A USSD code is maximally reachable by a human and almost unreachable by software: a 400-vehicle fleet cannot be checked by dialling. The deliverable is a gateway** (`P526`). ⚠️ **All Nigerian figures are commercial or press sources; NAICOM was not read.**
+
+**🇰🇪 Kenya** — compulsory under the **Insurance (Motor Vehicles Third Party Risks) Act, Cap. 405**, whose **section 4** bars driving on a road without cover. 🔴 **No 2026 figure for the uninsured share was found.** **🇿🇦 South Africa** — ⚠️ one 2026 market overview claims South Africa and Kenya have been *"compliant since 2023"* with Nigeria, Ghana, Rwanda and Botswana implementing; **unverified, and no details of a South African motor database were found.**
+
+🔴 **Africa measured and NOT a desert — which corrects this KB's default expectation.** Open-source supply is nil (`vehicle registration insurance check africa` → **0**), but **Nigeria has a live national database with a national verification channel**, and that is a stronger position than Japan's. **Not reached: Ghana, Rwanda, Botswana, Egypt, Morocco, and the Middle East entirely.**
 
 ### APAC
 
@@ -3754,6 +3820,28 @@ habit that produced this KB's best data on three previous planes, and **MOFCOM u
 reached.** **Fifth consecutive pass of the fleet with the same Chinese/Japanese/Korean-language gap.**
 🔴 **Korea, ASEAN and Australia were not measured on this plane at all.** **No APAC-origin permissive agent
 or register client exists.**
+
+### 🛡️ Compulsory motor-insurance verification — APAC (added 2026-12-05, sixteenth pass)
+
+🔴 **APAC SUPPLIES THE COUNTEREXAMPLE THAT CORRECTS THIS FILE'S PREVIOUS HEADLINE, AND IT SUPPLIES IT TWICE.**
+
+**🇨🇳 China — the richest channel measured anywhere on this plane, and zero open-source supply.** On **2026-03-30** the **国家金融监管总局**, **公安部** and **交通运输部** jointly issued **金监规〔2026〕1号**, and from **2026-06-01 00:00** a new nationwide **交强险** floating-rate mechanism applies. The flat annual premium for family cars — **¥950** for under six seats and **¥1,100** for six to nine — is replaced by behaviour-based pricing in a band of roughly **¥475 to ¥1,900** for under six seats. It bites **at renewal**, not immediately. Verification and pricing are queryable by the keeper through the **交管12123** app's **机动车交强险查询** module using plate and VIN, returning the **premium calculation detail and claims record**; insurers' own apps and WeChat accounts serve the same data. **Traffic-violation records became an independent rating factor because the traffic-management and insurance systems are now nationally networked.**
+
+🔴 **Open-source supply: `交强险` → `total_count` 81, ZERO on-plane.** The top results by stars are a **26,944★ Chinese book list** and `cirosantilli/x86-bare-metal-examples` at **5,476★**. ==> **China has the best data, the deepest integration and a citizen-facing channel that returns more than any other state's — and it has produced nothing, because 交管12123 answers the keeper about their own vehicle and no third party may call it. This is what kills "supply follows the channel" and replaces it with `N157`.** ⚠️ **Liability-limit figures conflict between reports (one gives a ¥222,000 total with ¥200,000 for death and disability; another ¥200,000 total and ¥19,900 no-fault). Not asserted. The original 金监规〔2026〕1号 text was not read.**
+
+**🇯🇵 Japan — the channel is a sticker, and the two compulsory dates are offset on purpose.** A vehicle without **自賠責保険** cover **cannot even apply for 車検**, so the duties are chained at issuance. **But 自賠責 validity is commonly set to expire about one month AFTER the 車検 expiry**, and validity is read off the **車検ステッカー** for cars and motorcycles over 250cc, or off a **number-plate sticker** for 250cc and under. **MLIT's enforcement loop is physical and civic**: it attaches warning notices to apparently uninsured vehicles, runs a **public tip line on its own website** for citizens to report them, and writes to keepers whose renewal is unconfirmed **roughly six months past expiry**.
+
+🔴 **Open-source supply: `自賠責` → 6 results, ZERO on-plane** — and the top hit by stars is **the same 26,944★ book list the fleet recorded topping a Japanese criminal-record query in another industry** (`N165`). ==> 🔴 **Any system treating inspection validity as a proxy for insurance validity is wrong by construction in Japan for about thirty days per vehicle per year, and wrong in the direction that reports an uninsured vehicle as covered** (`N169`, `P527`). ⚠️ **No 2026 reform of the 自賠責 regime was found; penalty-point figures conflict between vendor blogs and are not stated.**
+
+**🇮🇳 India — the channels all exist and 56% of vehicles are uninsured, which is the single most important qualification of `N157` in this file.** A parliamentary committee report is cited for **≈16.54 crore of ≈30.48 crore registered vehicles — about 56%, roughly 165 million — without valid cover.** Around **August 2026** the Supreme Court pressed **IRDAI** to lengthen minimum long-term third-party cover for new purchases (reported as **four years for cars**, up from three, and **six years for two-wheelers**, up from five), proposed **integrating ANPR cameras with Insurance Information Bureau data and the VAHAN portal**, and floated a pilot **denying fuel to vehicles without valid third-party cover**. ⚠️ **Some outlets describe the periods as a direction to work on it rather than a final rule, and they disagree on the numbers; an IRDAI/MoRTH third-party premium increase of 18–25% (average ~10%) was discussed and NOT notified.**
+
+==> 🔴 **India already has VAHAN, the IIB and ANPR. When a state with working data channels reaches for the fuel pump, it is saying detection was never the binding constraint — the missing element is the CONSEQUENCE.** **`N157` governs the supply of software, not compliance. Do not sell an Indian client detection; sell the enforcement workflow that attaches to a chokepoint** (`N162`). Open supply: `VAHAN insurance vehicle` → 8 results, **3★ ceiling**, one on-plane ([Priyanshuchaudhary-hub/vahan-ledger](https://github.com/Priyanshuchaudhary-hub/vahan-ledger), **Apache-2.0**, dormant 14 months).
+
+**🇦🇺 Australia** — compulsory third-party cover operates through state green-slip and CTP schemes. 🔴 **Open-source supply: `CTP green slip insurance` → `total_count` 0. Declared, not inferred.**
+
+**Generic regional context, consistent with material already held.** One APAC applied-AI-in-autonomous-vehicles report gives **US$629.3 M for 2024**, naming Toyota, Baidu, NVIDIA, Honda, Hyundai, Denso, Pony.ai, Zoox and Aptiv; **KPMG's 26th Global Automotive Executive Survey (November 2026)** positions ASPAC as an emerging driver of the sector's transformation; **APEC held an Automotive Dialogue in Shanghai on 2026-05-12** on intelligent mobility. **None of these measures this duty.**
+
+🔴 **Not reached on this plane: Korea, Indonesia, Vietnam, Thailand, the Philippines, Malaysia, Taiwan and Pakistan — and Korea in particular, given that the fleet has repeatedly found Korean legislative energy running the opposite way to the expected one.**
 
 ### LATAM
 
@@ -4938,6 +5026,30 @@ with an ordinary database and a statutory duty — and do not propose a ledger**
 🔴 **Not reached on this plane: Colombia, Peru, Uruguay, Paraguay, Ecuador, Bolivia, Venezuela, Central
 America, the Caribbean.**
 
+### 🛡️ Compulsory motor-insurance verification — LATAM (added 2026-12-05, sixteenth pass)
+
+🟢 **LATAM HOLDS THE BEST SINGLE OPEN ARTEFACT ON THIS PLANE ANYWHERE IN THE WORLD, AND IT IS A CC0 SPECIFICATION PUBLISHED FIVE DAYS BEFORE THIS PASS.**
+
+**🇨🇴 Colombia — the clearest channel story on the plane, in both directions.** The **SOAT** is compulsory, and the **digital policy has had the same legal validity as the printed document since the Ministry of Transport recognised it in 2020**. 🔴 **But the operative check is the register, not the document: traffic agents verify against the RUNT (`runt.gov.co`), not the PDF, and a newly purchased policy takes about twenty-four hours to appear there.** ==> 🔴 **For roughly one day a lawfully insured vehicle is unverifiable through the channel that decides. Any product on this plane needs an explicit `pending_registration` state, or it will report lawful drivers as uninsured** (`P528`). ⚠️ A fine of **30 SMLDV (about COP 1,750,000 in 2026)** is cited by a commercial site and **not confirmed**. ⚠️ A report that the Ministry now requires a **cryptographic QR interacting directly with RUNT databases** appears in **one** outlet and is contradicted by the others; **recorded as unconfirmed, not used.**
+
+🥇 **The artefact: [placapi/placapi-openapi](https://github.com/placapi/placapi-openapi) — CC0-1.0, pushed 2026-11-30.** **Cloned and parsed: `openapi.json` is OpenAPI 3.1.0 with 85 paths and 85 operations, all `POST`**, covering **RUNT, SIMIT, SOAT, revisión tecnomecánica, vehicle tax, FASECOLDA valuation, pico y placa for 30 cities, driving licences, personal antecedents, RUES, SISBEN and RUAF**. **This is the richest machine-readable description of a LATAM vehicle register in existence, it is free to copy, and it spans at least four planes this KB already tracks.** Its client [placapi/placapi-node](https://github.com/placapi/placapi-node) is **MIT**.
+
+🔴 **And it is the FOURTH independent sighting of this KB's most reliable prediction — permissive tool, paid register — with the vendor stating the mechanism in its own first sentence.** The service is metered: **one credit per query returning data** (`consulta-full` costs two), **`x-api-key`** authentication, **1,000 queries per minute per key**. The README's opening claim is that it *"resuelve en una llamada lo que hoy exige captchas y portales separados."* ==> **The paid layer exists because the state's channel is not machine-addressable. The product IS the absence of an endpoint** (`N157`).
+
+⚠️ **Two cautions a client must receive in writing.** (a) **`LICENSE.es`, 229 B, scopes the CC0 dedication to `openapi.json` and `postman.json` only** — the API's `license` field reports CC0 for the whole repository and no detector will see the limitation (`N163`). (b) One Colombian consumer guide states that **any portal charging for RUNT verification *"operates outside the law"***, while PlacApi charges for exactly that. **The source is commercial, the Ministerio de Transporte was not read, and the two claims may both be partly right. Get a local legal opinion before putting a paid aggregator in a compliance path. Flagged, not asserted.**
+
+**🇨🇴 The other Colombian artefact, and it is the plane in miniature.** [jeyson-pereira/Kfshe.Soat.Certificados](https://github.com/jeyson-pereira/Kfshe.Soat.Certificados) — **MIT**, 1★ — is a .NET 6 hexagonal microservice that generates **digital SOAT certificates** as PDFs with iText 9.5.0. 🔴 **Cloned and counted: 35 files, and its `PolizasRepository`, `VehiculosRepository`, `PropietariosRepository` and `CoberturasRepository` are all backed by `DataMockHelper.cs` and `DatosColombiaHelper.cs`. It ships `plantillaSoat.pdf`, a template of the real certificate.** ==> **The one MIT repository that produces Colombia's compulsory-insurance certificate has no register behind it. Open source can render the document nobody checks and cannot reach the register everybody checks — the sharpest statement of the channel gate on this plane.**
+
+**🇧🇷 Brazil — genuinely contested, and this pass will not state it.** The **DPVAT** was wound down and a successor, **SPVAT**, is described inconsistently across every source retrieved: some hold that **LC 207/2025** created it and that it has been **in force since 2026-01-01**, collected alongside the annual **CRLV** licensing; others hold that **LC 211/2024**, sanctioned in late December 2024, **bars the charge**, and that owners are **exempt in 2026** with no collection calendar and any start dependent on future regulation. 🔴 **No official source — Planalto, Caixa or SUSEP — was retrieved, and the two complementary-law numbers appear in mutually exclusive roles.** ⚠️ A claim that non-payers could have their **CNH suspended** appears in one outlet with no instrument named. ==> **Do not assert Brazil's compulsory-insurance position to a client. The verifiable statement is that the regime changed, that the successor's status is disputed in the open record, and that this is itself the finding: a norm register with a `estado` field (vigente / projeto / suspenso) is half the Brazilian deliverable** — the same conclusion the fleet reached for Brazilian municipal duties in another industry.
+
+**🇲🇽 Mexico — read with the coverage datum this file already holds.** Only **33.3% of Mexican vehicles were insured in 2024**, and auto premiums are projected to rise **10–20% in 2026** as **SHCP** rule changes end insurers' VAT credit. ==> 🔴 **Two-thirds of the fleet is uninsured and getting more expensive to insure. On this plane the Mexican question is not verification technology but whether there is anything to verify**; the binding constraint is cost-to-serve a low-premium policy, which this file already identified as the strongest unit-economics argument in the KB.
+
+**🇵🇪 Peru and the regional supply floor.** `SOAT placa` → **10 results, all 0★**, of which four are on-plane and **two carry no licence file at all** (`cesaroptk55-cmyk/consulta-vehicular-peru`, `anciort-gedasof/consulta-placas`). `seguro obligatorio accidentes transito` → **1**. ⚠️ **Decoy recorded: `soat_tech_challenger_1`, where "SOAT" is a Brazilian software-architecture course tag, not the insurance.**
+
+🟢 ***THE REGIONAL CONCLUSION: LATAM IS THE ONLY REGION ON THIS PLANE WHERE THE SPECIFICATION PROBLEM IS ALREADY SOLVED AND GIVEN AWAY.*** North America has no centre to call, EMEA is three years into infringement, APAC's richest channel is closed. **Colombia has a CC0 document describing 85 operations against the registers that actually decide.** ==> **Start here, build the gateway, and carry the pattern outward — the schema is regional, the registers are not.**
+
+🔴 **Not reached on this plane: Argentina, Chile, Ecuador, Bolivia, Uruguay, Paraguay, Venezuela, Central America and the Caribbean.**
+
 ### Global
 
 #### 989-M-Global 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **one duty, three incompatible sovereign designs, and a 842-to-1 ratio between the substrate and the obligation**
@@ -5745,6 +5857,45 @@ on a new register is therefore specifying its CHANNEL, not building its database
   search result, not a byte read.** **First-hand instead: 17 licence files byte-read with sha256 against a
   canonical positive control, 15 `git ls-remote` probes with two negative controls, every `total_count` and
   `stars:>=10` pair, and the normalisation/word-diff experiments** (`N154`).
+
+### 🛡️ Compulsory motor-insurance verification — Global (added 2026-12-05, sixteenth pass)
+
+🔴 **THE PLANE REJECTS A HEADLINE MARKET FIGURE — NINTH CONSECUTIVE PLANE OF THIS FLEET TO DO SO — AND THE REJECTION IS SHARPER HERE THAN ANYWHERE.** No market-size figure exists for compulsory-insurance **verification** software. The adjacent commercial categories are **motor insurance premium** (vast, and a different thing entirely) and **vehicle-history reporting** (proprietary end to end). The generic figures this file already holds — automotive AI at roughly **US$5.8–7.0 bn in 2026** depending on the house, **~37–40%** North America share, PwC's **>US$80 bn** of announced AI investment 2021–2025 plus **~US$30 bn** in early 2026, and PwC's projection that value-chain AI adoption rises **from 47% of companies today to 72% by 2030** — **measure the industry, not this duty.** New this pass and recorded in the same spirit: **Deloitte's auto AI readiness survey** finds **38% of leaders** with AI in at least 70% of roles against **3% of beginners**; EMEA automotive AI is variously given as **US$6.19 bn (global, 2026)**, **US$7.32 bn (Europe, 2026)** and **US$39.30 bn (2035)**; **LATAM US$193.5 M (2023)**; **APAC applied AI in AVs US$629.3 M (2024)**. 🔴 **Nine passes running, the fleet has refused a compliance figure for the same structural reason: the market measures the industry that SELLS, never what the duty COSTS the obligee.**
+
+🟢 **THE SOLID UNITS ON THIS PLANE ARE ADMINISTRATIVE, AND THEY ARE PUBLISHED:** **≈16.54 crore of ≈30.48 crore** Indian vehicles uninsured (**56%**, ≈**165 million**) · **fewer than 25%** of Nigerian vehicles with valid cover · **33.3%** of Mexican vehicles insured in 2024 · **17 EU Member States** in infringement proceedings over a duty due **2023-12-23** · **46 Green Card bureaux / >1,500 insurers / 50 countries** by one count against **47 countries / 43 active bureaux** by another · China's premium band **¥475–¥1,900** replacing a flat **¥950** from **2026-06-01** · and an entire world open-source tier of **7 repositories totalling 18★**. **These are vehicles, states and bureaux, not dollars, and they are the real denominators of the product.**
+
+### 🛡️ Who holds this plane
+
+| Tier | Holders | Shape |
+|---|---|---|
+| **Central statutory register** | MID/MIB (UK), NIID (NG), RUNT (CO), RDW (NL) | 🔴 **Only the Netherlands grants third-party machine access** |
+| **Federated carrier web services** | Every obliged US insurer, per **IICMVA** | 🔴 **No centre exists; `IICMVA` → 0 repos** |
+| **Government app** | **交管12123** (CN), VAHAN/IIB (IN) | 🔴 Richest data on the plane, **closed to third parties** |
+| **Physical token** | **車検ステッカー** and plate stickers (JP), paper/PDF **Green Cards** (EMEA) | ⚠️ Validity is **read off the vehicle**, not queried |
+| **USSD short code** | **`AskNIID` `*565*11#`** (NG) | ⚠️ **Maximally human-reachable, minimally machine-reachable** |
+| **Commercial aggregator** | **PlacApi** (CO), vehicle-history houses | ⚠️ Metered — **and one publishes its spec under CC0** |
+| **Open source** | 7 repos, **18★ total**, 13★ of it one policy system | 🔴 **The checker tier is ONE unlicensed scraper** |
+
+### 🛡️ The transferable law of this pass — permission, not endpoint
+
+`N157`: across **eight jurisdictions in five regions on one identical duty**, open-source client count tracks **whether a party acting on data that is not its own may address the channel by machine** — and tracks nothing else. **Netherlands (CC0, third-party access): 8 clients. United Kingdom (own-vehicle web form): 1, a scraper, unlicensed. Colombia (CAPTCHA'd portals): 0 free, 1 paid aggregator. United States (carrier services, DMV-only caller): 0. China (richest data on the plane, closed app): 0. Japan (a sticker): 0. Nigeria (USSD): 0. India (state channels, no third-party access): 0.**
+
+==> **This supersedes pase 25's `N144`, which held that supply follows the channel. China falsifies that formulation outright: the best channel on the plane with the deepest integration and the most informative response produced nothing.** **Fleet-wide planning rule, in its corrected form: do not ask whether the register has an endpoint — ask who is permitted to call it. The single highest-leverage act in specifying a new register is naming its AUTHORISED CALLERS, because that, and not the API, is what creates or forecloses an ecosystem** (`P529`).
+
+🔵 **And the qualification that keeps the rule honest, from India:** `N157` governs the supply of **software**, not **compliance**. India has VAHAN, the IIB and ANPR, and 56% of its vehicles are uninsured; the remedy on the table is a **fuel-pump chokepoint**. **A channel is necessary and not sufficient; where a state with working data channels reaches for a physical gate, detection was never the binding constraint** (`N162`).
+
+### 🔴 Declared gaps — sixteenth pass (pase 26)
+
+- 🔴 **No open client for ANY statutory motor-insurance register exists anywhere on Earth** — not the MID, not the NIID, not RUNT, not 交管12123, not 自賠責, and not one IICMVA-conformant carrier service.
+- 🔴 **`IICMVA` → `total_count` 0** against a mandate that several US states place on **every insurer individually**. **The largest statutory-mandate-to-zero-supply gap in this KB.**
+- 🔴 **Korea not measured on this plane** — a standing fleet concern, since Korean legislative energy has repeatedly been found running the opposite way to the expected one. Also unmeasured: **Indonesia, Vietnam, Thailand, the Philippines, Malaysia, Taiwan, Pakistan**.
+- 🔴 **Canada not measured** (provincial verification), and no US state outside **West Virginia** and **Mississippi**.
+- 🔴 **Argentina, Chile, Ecuador, Bolivia, Uruguay, Paraguay, Venezuela, Central America and the Caribbean** not reached.
+- 🔴 **Brazil's SPVAT status is disputed in the open record and is NOT asserted here.** LC 207/2025 and LC 211/2024 appear in mutually exclusive roles across sources; no Planalto, Caixa or SUSEP text was retrieved.
+- 🔴 **Africa measured and found NOT to be a desert** — Nigeria has a live national database and a national channel — but **Ghana, Rwanda, Botswana, Egypt, Morocco and the entire Middle East are unmeasured**, and the claim that South Africa and Kenya have been *"compliant since 2023"* is **unverified**.
+- ⚠️ **No market figure for this duty exists and none is invented.** Nine consecutive fleet passes have refused one.
+- ⚠️ **Fifteenth consecutive fleet pass without primary regulatory text.** `mlit.go.jp`, `eur-lex.europa.eu`, `finance.ec.europa.eu`, `iicmva.com`, `cobx.org`, `naicom.gov.ng`, `runt.gov.co` and `planalto.gov.br` were not byte-read from this environment — **a property of this session's network allowlist, not of government publication.** **Every statute number, date and statistic in this pass is a named-source search result.** **First-hand instead: 7 licence files byte-read with `sha256` against a canonical positive control, 11 `git ls-remote` probes with a negative control, 2 repositories cloned and file-counted, 1 OpenAPI document parsed to 85 operations, and every `total_count` quoted above.**
+- ⚠️ **Still open across the fleet, tenth consecutive pass: the Linux Foundation / FINOS 2026 report on AI and open source in financial services, surfaced 2026-08-31 and never read.** Also still open: the **CKP (Belgium) / FICP (France)** item inherited from the retail pass.
 
 ## Globant positioning
 

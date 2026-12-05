@@ -8,6 +8,64 @@ updated: 2026-12-05
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-05 (sixteenth pass, pase 26) — the compulsory-insurance verification agent tier: **seven repos, 18★ in total, and 13 of the 18 are the insurer's policy system** — the act the law actually commands has a **five-star global open-source tier**
+
+**Window:** 2026-12-05 ~22:10Z. Newest dated section; every earlier section preserved below, unmodified.
+All liveness by `git ls-remote` (**11 slugs probed LIVE, 1 negative control correctly DEAD**); every licence
+**byte-read** from `raw.githubusercontent.com` with `sha256` recorded; two repos **cloned and file-counted**;
+one OpenAPI document **parsed**. `github.com` and `api.github.com` remain **403** through this proxy, so
+`curl -sI` on a repository URL verifies nothing — **`ls-remote` is the authority on existence**, and
+`search/repositories -f q='repo:OWNER/NAME'` is the exact metadata probe.
+
+### What is new this week on this plane
+
+| What it does | Repo | Licence (byte-read) | ★ | Pushed |
+|---|---|---|---|---|
+| P&C policy underwriting + multi-tenant policy admin | [kishorjakkula/LatticePolicy](https://github.com/kishorjakkula/LatticePolicy) | **Apache-2.0**, 11,358 B, `cfc7749b96f6` | 13 | **2026-12-01** |
+| Vehicle record + insurance/document expiry tracking | [SAM0-0/AUTO-TRACK](https://github.com/SAM0-0/AUTO-TRACK) | **MIT**, 1,063 B, `c6de92884144` | 3 | 2026-09-26 |
+| SOAT digital certificate generation microservice | [jeyson-pereira/Kfshe.Soat.Certificados](https://github.com/jeyson-pereira/Kfshe.Soat.Certificados) | **MIT**, 1,071 B, `fade366a48c1` | 1 | 2026-06-01 |
+| VAHAN-keyed vehicle record ledger | [Priyanshuchaudhary-hub/vahan-ledger](https://github.com/Priyanshuchaudhary-hub/vahan-ledger) | **Apache-2.0**, 11,357 B, `c71d239df917` | 1 | 2025-10-24 |
+| OpenAPI 3.1 spec for RUNT / SIMIT / SOAT / FASECOLDA | [placapi/placapi-openapi](https://github.com/placapi/placapi-openapi) | **CC0-1.0**, 7,048 B, `a2010f343487` | 0 | **2026-11-30** |
+| Node client for the same API | [placapi/placapi-node](https://github.com/placapi/placapi-node) | **MIT**, 1,064 B, `505110881c19` | 0 | 2026-09-08 |
+| Scraper of the askMID consumer web form | [piscesfunny/askmid-scraper](https://github.com/piscesfunny/askmid-scraper) | 🔴 **NO LICENCE FILE** | 0 | 2022-01-10 |
+
+### 🥇 The finding of the week, and it corrects the previous pass rather than extending it
+
+Pase 25 concluded that **supply follows the channel**. This pass measured **eight jurisdictions on one duty** and
+the formulation does not survive: **China has the richest channel on the plane — 交管12123 returns the full
+premium calculation and claims history, and the traffic and insurance registers are nationally networked — and
+open supply is ZERO.** Nigeria's `AskNIID` is reachable from any phone on Earth via USSD `*565*11#`: **zero.**
+Japan's channel is **an inspection sticker and a citizen tip line**: **zero.** The Netherlands grants third-party
+machine access under CC0 and holds **eight of the plane's nine non-scraper clients worldwide.**
+==> **`N157`, Gate 9: supply tracks whether a party acting on data that is NOT ITS OWN may address the channel
+by machine. Not whether a channel exists. Not how good it is. Not whether a human can use it.**
+
+### 🔴 The agent tier's own shape, stated plainly
+
+**`IICMVA` → `total_count` 0**, while several US states oblige *every insurer* to host a conforming verification
+web service. **`uninsured motorist database` → 0. `insurance reporting DMV state` → 0. `CTP green slip insurance`
+→ 0. `vehicle registration insurance check africa` → 0.** The four largest prose queries on the plane
+(`motor insurance verification` 19, `insurance verification vehicle` 56, `motor insurance API` 48,
+`car insurance check` 68) returned **zero on-plane repositories between them** — all four are student claims and
+premium-calculator demos with a 2★ ceiling. ==> **This is not a thin tier. It is an absent one, surrounded by a
+thick tier that answers a different question.**
+
+### 🧪 A pre-registered prediction failed at zero, and the failure is the useful part
+
+Education's refinement — **elusion scales with custody** — predicted a forgery layer here, because the vehicle
+owner holds the certificate. Measured: `fake insurance certificate generator` **0**,
+`insurance certificate pdf generator vehicle` **0**, `insurance certificate verification VIN` **0**.
+==> **In this plane the document is not the evidence: Colombian agents check RUNT, the DVLA checks the MID, the
+US DMV queries the carrier. Forging the paper buys nothing, so nobody builds the forger.** **Refined rule:
+elusion scales with custody ONLY WHERE THE ARTEFACT IS THE EVIDENCE** (`N166`).
+
+### 🀄 Decoy of the week, and it is the same repository the fleet met in another industry
+
+`自賠責` (6 results) and `交强险` (81) **both** rank **`Dujltqzv/Some-Many-Books` at 26,944★** first by stars —
+the same book list that topped `性犯罪歴` in the fleet's education pass. Plus `askMID` → **`askmidwife`**
+(a midwife app) and **`AskMiddleEast-Census`**; `SOAT placa` → **`soat_tech_challenger_1`**, where SOAT is a
+Brazilian software-architecture course tag. ==> **Never sort a short CJK query by stars** (`N165`).
+
 ## 2026-12-05 (fifteenth pass, pase 25) — the odometer plane: **twelve on-plane repos and zero stars between all twelve** — and the open-source tier tracks the **publication channel**, not the duty and not the fraud rate
 
 **Window:** 2026-12-05 ~09:40Z. Newest dated section; every earlier section preserved below, unmodified.

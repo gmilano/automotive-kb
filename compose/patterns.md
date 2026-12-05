@@ -19,6 +19,73 @@ updated: 2026-12-05
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🛡️ New on 2026-12-05 (sixteenth pass, pase 26) — **P525–P529**, the compulsory motor-insurance verification plane. **Every recipe below is shaped by `N157`, Gate 9: the first deliverable is never "a verification service" — it is the answer to "may a party acting on data that is not its own address this channel by machine, and under what instrument?" Of eight jurisdictions measured, exactly one says yes.**
+
+## P525 🆕 — The IICMVA-conformant carrier verification service (North America, and it is the largest statutory-mandate-to-zero-supply gap in this KB)
+
+**Why this exists.** Several US states oblige **every insurer** writing motor business to *"develop, host and support a web service"* that answers a DMV's policy-number + VIN query in real time. West Virginia requires it of all insurers **except those specifically granted an exemption** (W.Va. Code §17D-2A-6A, page dated 2026-09-24); Mississippi's MSVIVS imposes the same against the **IICMVA Model User Guide for Implementing Online Insurance Verification**. **`IICMVA` on GitHub: `total_count` 0.** The mandate falls on hundreds of carriers *individually*, and not one of them has published a conforming implementation.
+
+🔴 **Read the architecture before quoting:** in this model **the state holds no insurance register at all.** An engagement that proposes to build or integrate "the US insurance database" has misread the statute (`N159`).
+
+**Wiring.**
+
+| Step | Use | Note |
+|---|---|---|
+| 1. Policy source of truth | [kishorjakkula/LatticePolicy](https://github.com/kishorjakkula/LatticePolicy) (**Apache-2.0**, 13★) | Multi-tenant policy admin — the carrier side already models policy, vehicle and term |
+| 2. Conformance target | **IICMVA Model User Guide**, as republished by state DMVs (Alabama Dept of Revenue, Nevada DMV copies) | ⚠️ **Pin the version in the contract.** Observed version strings across official copies: **V4**, **Issue 5**, **V7.0**, plus an unconfirmed claim of **v1.2 (Jan 2026)**. **The standard's own version is not consistently identifiable from the published documents** |
+| 3. The answer contract | Policy number + VIN in, **confirmed / not-confirmed / unknown** out | 🔴 **Never a boolean.** Under the *reporting* model, "any vehicle registration not tied to an insurance record is considered uninsured" — an inference, not a fact |
+| 4. Non-functionals | Per-carrier web service, DMV-only caller, auditable request log | The caller is statutorily restricted; build the allowlist as a first-class feature, not a config file |
+
+**Assumptions stated.** The state list and the "19 states real-time as of mid-2026" figure come from a non-authoritative blog and are **not verified**; `iicmva.com` was not reachable from this environment. **Confirm the obliged-carrier list and the current model version with the client's state regulator before the first sprint.**
+
+## P526 🆕 — The NIID verification gateway, because Nigeria's channel is a USSD short code (EMEA, and the cheapest high-impact build on the plane)
+
+**Why this exists.** Nigerian third-party cover is compulsory, a **2025 reform act ties valid cover to a national database**, and police, the **FRSC** and vehicle inspection officers verify a certificate against the **Nigerian Insurance Industry Database** at the roadside through **`AskNIID`, USSD `*565*11#`**. The insurance commissioner is reported as saying **fewer than a quarter of vehicles carry valid cover**. GitHub supply: **0**.
+
+🟢 **The opportunity is the exact shape of `N157`:** a USSD code is maximally reachable by a human with any handset and no internet, and almost unreachable by software. **A fleet operator with 400 vehicles cannot check 400 of them by dialling.**
+
+**Wiring.** 1) A USSD-session gateway (the client's telco aggregator — this is a commercial integration, not an open one). 2) A batch reconciler keyed on plate, holding **last-checked timestamp** and **response verbatim**. 3) `LatticePolicy` or the client's own book as the expected-state side. 4) Exception queue, not a dashboard: the deliverable is the list of vehicles whose cover could not be confirmed.
+
+⚠️ **All Nigerian figures here are commercial or press sources; NAICOM was not read.** State that to the client in writing. ⚠️ **A USSD gateway sends third-party vehicle and policy identifiers across a telco; treat the session log as personal data from day one.**
+
+## P527 🆕 — The two-credential Japanese validity model, because Tokyo offsets the two dates on purpose (APAC, and it is a correctness recipe, not a growth one)
+
+**Why this exists.** A vehicle with no **自賠責** cover **cannot apply for 車検** — the duties are chained at issuance. **But the expiry dates are deliberately not aligned: 自賠責 validity is commonly set to expire about one month AFTER the 車検 expiry.** 🔴 **Any system that uses inspection validity as a proxy for insurance validity is wrong by construction for roughly 30 days per vehicle per year, and wrong in the direction that reports an uninsured vehicle as covered.**
+
+**Wiring.** Model **two independent dated credentials with a dependency at issuance only**: `shaken_valid_to` and `jibaiseki_valid_to`, neither derived from the other, plus an explicit `source` field per date (sticker read, certificate, dealer record). Reconcile against MLIT's own loop — it writes to keepers whose renewal is unconfirmed **roughly six months past expiry**, so a six-month-stale record is not yet an enforcement event and must not be escalated as one.
+
+⚠️ **No 2026 reform of the 自賠責 regime was found.** Penalty-point figures conflict between vendor blogs and are **not** used here. **GitHub supply for `自賠責`: 6 results, 0 on-plane** — the top hit by stars is a 26,944★ Chinese book list (`N165`).
+
+## P528 🆕 — The LATAM register gateway built on a CC0 specification you did not have to write (LATAM, and it is the fastest start anywhere on this plane)
+
+**Why this exists.** [placapi/placapi-openapi](https://github.com/placapi/placapi-openapi) publishes, under **CC0-1.0**, an **OpenAPI 3.1.0 document with 85 paths and 85 operations** covering **RUNT, SIMIT, SOAT, revisión tecnomecánica, vehicle tax, FASECOLDA valuation, pico y placa for 30 cities, driving licences, RUES, SISBEN and RUAF**. **That is the richest machine-readable description of a LATAM vehicle register in existence, it is free to copy, and it spans at least four planes this KB already tracks.**
+
+**Wiring.**
+
+| Step | Use | Note |
+|---|---|---|
+| 1. Contract | `openapi.json` from `placapi-openapi` (**CC0**) | Generate your own client and server stubs; the schema is the deliverable, not the vendor |
+| 2. Reference client | [placapi/placapi-node](https://github.com/placapi/placapi-node) (**MIT**, 1,064 B `505110881c19`) | Permissive, small, current |
+| 3. Certificate rendering, **if and only if** the client needs the document | [jeyson-pereira/Kfshe.Soat.Certificados](https://github.com/jeyson-pereira/Kfshe.Soat.Certificados) (**MIT**) | 🔴 **Cloned: its repositories are backed by `DataMockHelper.cs` / `DatosColombiaHelper.cs`. Replace the mock layer before anything else, and know that in Colombia the agent checks RUNT, not your PDF** |
+| 4. Owner-side expiry | [SAM0-0/AUTO-TRACK](https://github.com/SAM0-0/AUTO-TRACK) (**MIT**) | For the fleet-operator wallet view |
+| 5. The 24-hour hole | An explicit `pending_registration` state | 🔴 **A newly bought SOAT takes about a day to appear in RUNT. For that window a legally insured vehicle is unverifiable, and the agent checks RUNT. Model it, or you will report lawful drivers as uninsured** |
+
+🔴 **Two things to put in the statement of work, not the appendix.** (a) `LICENSE.es` scopes the CC0 dedication to **`openapi.json` and `postman.json` only** — the grant does not cover the rest of the repository, and no licence detector will tell you that (`N163`). (b) One Colombian consumer guide states that **any portal charging for RUNT verification "operates outside the law"**, and PlacApi is metered. **Get a local legal opinion on the charging question before putting a paid aggregator in a client's compliance path.** Flagged, **not** asserted.
+
+## P529 🆕 — The "may we call it?" pre-engagement audit, run before any code is scoped (Global, and refusing to quote is the feature)
+
+**Why this exists.** `N157` is the whole plane: of eight jurisdictions measured in five regions, **exactly one — the Netherlands — permits a third party to address the channel by machine, and it holds eight of the plane's nine non-scraper clients worldwide.** The other seven produce **zero** regardless of how good their registers are. **China has the richest channel on Earth here and zero supply.** ==> **Scoping a verification build before answering this question is how an engagement discovers in month three that there is nothing to integrate with.**
+
+**The audit, five questions, one page per jurisdiction.**
+
+1. **Who holds the record** — the state, a bureau, or **the carriers individually** (the US answer, and the one that surprises people)?
+2. **What is the channel** — API, open dataset, CAPTCHA'd portal, government app, USSD code, or **a sticker on the windscreen**?
+3. **May a third party call it, under which instrument**, and is the caller list statutorily closed?
+4. **What does it return** — a boolean, a verdict, a premium calculation, or a document?
+5. **What is the consequence of "no cover"**, and who executes it? 🔴 **India is the warning: VAHAN, the IIB and ANPR all exist, 56% of vehicles are uninsured, and the Supreme Court has floated denying fuel at the pump. Where a state with working data channels reaches for a physical chokepoint, detection was never the binding constraint** (`N162`).
+
+**Deliverable.** A per-jurisdiction matrix with an explicit **`buildable` / `gateway-only` / `no-channel`** verdict, and a written refusal to quote a verification product for any jurisdiction in the third class. ==> **On this plane the most valuable thing a studio can sell in the first week is the sentence "in this country there is nothing to call, and here is what to do instead."**
+
 ## 🔁 New on 2026-12-05 (fifteenth pass, pase 25) — **P520–P524**, the odometer / mileage-integrity plane. **Every recipe below is shaped by `N144`, the channel gate: the deliverable is never "a mileage database", it is the ENDPOINT and the reconciliation across endpoints, because the plane's twenty-year natural experiment shows a register without an endpoint produces nothing.**
 
 Every repo named below had its URL probed with `git ls-remote` on **2026-12-05** and its licence

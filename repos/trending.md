@@ -8,6 +8,63 @@ updated: 2026-12-05
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-05 (sixteenth pass, pase 26) — the compulsory-insurance verification substrate: **both canonical Apache-2.0 bodies byte-read in ONE pass, one byte apart**, a **CC0 licence scoped by a Spanish sidecar file**, and the only purpose-built checker on Earth has **no licence at all**
+
+**Window:** 2026-12-05 ~22:10Z. Newest dated section; all earlier sections preserved below, unmodified.
+Liveness via `git ls-remote` (**11 slugs LIVE, 1 negative control correctly DEAD**). **7 licence files
+byte-read** from `raw.githubusercontent.com` (HTTP 200 — it works, unlike `github.com`), each with its byte
+count and `sha256`, against a canonical MIT positive control. **2 repositories cloned and file-counted.**
+**1 OpenAPI document parsed.**
+
+### 🟢 THE LICENCE MEASUREMENT OF THE PASS: TWO CANONICAL APACHE-2.0 BODIES, BOTH SEEN IN ONE PASS
+
+| Repo | Reported | Byte-read | `sha256₁₂` | Fleet cross-reference |
+|---|---|---|---|---|
+| [Priyanshuchaudhary-hub/vahan-ledger](https://github.com/Priyanshuchaudhary-hub/vahan-ledger) | Apache-2.0 | **11,357 B** | `c71d239df917` | **Identical to the education pass's reading** |
+| [kishorjakkula/LatticePolicy](https://github.com/kishorjakkula/LatticePolicy) | Apache-2.0 | **11,358 B** | `cfc7749b96f6` | **Identical to the technology pass's reading** |
+
+The fleet had these two readings from **two different industries** and concluded the Apache byte band was
+unreliable. **Finding both inside a single pass is what distinguishes two canonical bodies from drift between
+passes.** ==> 🟢 **Do not retire the Apache band — replace it: there are TWO Apache-2.0 bodies in circulation
+differing by ONE byte, and `sha256` separates them reliably across three industries** (`N164`).
+
+### MIT this pass — three distinct bodies inside a nine-byte window
+
+| Repo | Byte-read | `sha256₁₂` | Copyright line |
+|---|---|---|---|
+| [SAM0-0/AUTO-TRACK](https://github.com/SAM0-0/AUTO-TRACK) | **1,063 B** | `c6de92884144` | `Copyright (c) 2026 SAM0-0` |
+| [placapi/placapi-node](https://github.com/placapi/placapi-node) | **1,064 B** | `505110881c19` | `Copyright (c) 2026 PlacApi` |
+| [jeyson-pereira/Kfshe.Soat.Certificados](https://github.com/jeyson-pereira/Kfshe.Soat.Certificados) | **1,071 B** | `fade366a48c1` | `Copyright (c) 2026 Jeyson Pereira` |
+| *positive control* `expressjs/express` | **1,249 B** | `95a5762890e5` | canonical MIT |
+
+**Three repository readings, three different `sha256`, a nine-byte spread — and 1,063 B lowers this KB's
+measured MIT floor by one byte** (pase 25's floor was 1,064). ==> **`N154` holds: a byte count bounds the
+candidate set and never identifies the licence. Compare the `sha`.**
+
+### 🔴 A CC0 GRANT SCOPED BY A FILE NO DETECTOR READS — FIRST SIGHTING IN THIS KB
+
+[placapi/placapi-openapi](https://github.com/placapi/placapi-openapi) reports **`CC0-1.0`** and ships the full
+**7,048 B** CC0 legal code at `LICENSE` (`a2010f343487`). **It also ships `LICENSE.es`, 229 B**, which states in
+Spanish that *"Los archivos `openapi.json` y `postman.json` de este repositorio se dedican al dominio publico
+bajo CC0 1.0."* ==> **The dedication is scoped to two files; the scope exists only in the non-English sidecar;
+and the API's `license` field reports CC0 for the whole repository.** **Fourth distinct failure mode this tree
+has recorded for that field.** ==> **`ls` the root for `LICEN[SC]E*`, not just `LICENSE`** (`N163`).
+
+### 🔴 And the checker tier's licence status, which is the plane in one line
+
+[piscesfunny/askmid-scraper](https://github.com/piscesfunny/askmid-scraper) — the **only** purpose-built
+open-source artefact for checking UK insurance status — returns **HTTP 404 for `LICENSE` on both `main` and
+`master`**. Also unlicensed: `cesaroptk55-cmyk/consulta-vehicular-peru`, `anciort-gedasof/consulta-placas`.
+==> **Three of the plane's on-plane artefacts, across two regions, carry no grant at all. The duty is universal;
+the permission to reuse the only code that serves it is absent.**
+
+### 🔵 The repository that contradicts itself, and the cheapest check in this KB
+
+`placapi-openapi`'s README says **"Endpoints | 35"** in one table and **"los 49 endpoints"** in the next.
+**Parsed: OpenAPI 3.1.0, 85 paths, 85 operations, all `POST`.** **Both prose claims are wrong; the
+machine-generated spec is right, and the README says so itself.** ==> **17th form of the description defect, and
+the fleet has now seen the description wrong by defect, by excess, and by self-contradiction** (`N168`).
+
 ## 2026-12-05 (fifteenth pass, pase 25) — the mileage-register substrate: **open-source supply tracks the publication channel and nothing else** — two countries with an API have fourteen clients, the world's best register has **zero**, and **seventeen MIT files span 396 raw bytes**
 
 **Window:** 2026-12-05 ~09:40Z. Newest dated section; all earlier sections preserved below, unmodified.

@@ -26,6 +26,59 @@ updated: 2026-12-05
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🛡️ New on 2026-12-05 (**sixteenth pass**, pase 26) — the **compulsory motor-insurance verification** plane: the duty covers **every vehicle on Earth**, eight jurisdictions in five regions were measured, and the entire permissive agent tier is **seven repositories whose combined star count is 18** — with the only purpose-built UK artefact being an **unlicensed scraper of a consumer web form**
+
+**The plane:** not the claim and not the premium — **the question "is this vehicle insured right now, who is allowed to ask, and what does the channel answer?"** Artefacts: the **Motor Insurance Database (MID)** and **Continuous Insurance Enforcement** (UK), **Directive (EU) 2021/2118** and the **Green Card / IMIC** system (EMEA), the **IICMVA Model User Guide for Implementing Online Insurance Verification** (US states), **自賠責保険** (Japan), **交强险** (China), **SOAT**/**RUNT** (Colombia), **SPVAT**/**DPVAT** (Brazil), **VAHAN + IIB** (India) and the **NIID**/`AskNIID` short code (Nigeria).
+
+🔴 **This plane is DISTINCT from the fifth pass (post-crash claims) and from this KB's standing UBI / insurance-telematics gap, and the census proves it before any search ran:** `third party liability` **KB:0**, `insurance register` **KB:0**, `compulsory insurance` **KB:0**, `SOAT` **KB:0**, `DPVAT` **KB:0**, `askMID` **KB:0**, `Green Card` **KB:0**, `自賠責` **KB:0**, `交强险` **KB:0**. The 56 pre-existing `insurance` mentions were read line by line and attributed: **claims adjudication** (fifth pass), **UBI/telematics** (a declared gap, premium side), **ACORD messaging**, and India's PUC/permit/insurance **booking gate** noted in passing on the inspection plane. **Nothing in this KB had ever asked whether the vehicle is insured.**
+
+### The agent tier, byte-verified
+
+Every row below: existence settled by `git ls-remote` (**11 slugs probed LIVE, 1 negative control correctly DEAD**), licence **byte-read** from `raw.githubusercontent.com` with `sha256` recorded, metadata from `gh api -X GET search/repositories`.
+
+| What it does | Repo | Licence (byte-read) | ★ | Pushed | Verdict |
+|---|---|---|---|---|---|
+| **P&C policy underwriting + multi-tenant policy administration** | [kishorjakkula/LatticePolicy](https://github.com/kishorjakkula/LatticePolicy) | **Apache-2.0**, 11,358 B, `cfc7749b96f6` | 13 | 2026-12-01 | 🟢 **The whole plane's star leader, and it is the insurer's side, not the register's.** Active four days before this pass |
+| **Vehicle companion app with document/insurance expiry tracking** | [SAM0-0/AUTO-TRACK](https://github.com/SAM0-0/AUTO-TRACK) | **MIT**, 1,063 B, `c6de92884144` | 3 | 2026-09-26 | 🟢 Owner-side expiry tracking. **Extends this KB's measured MIT floor down by one byte** |
+| **SOAT digital certificate generation microservice** (.NET 6, hexagonal, iText 9.5.0) | [jeyson-pereira/Kfshe.Soat.Certificados](https://github.com/jeyson-pereira/Kfshe.Soat.Certificados) | **MIT**, 1,071 B, `fade366a48c1` | 1 | 2026-06-01 | 🔴 **CLONED, 35 files: the repositories are backed by `DataMockHelper.cs` / `DatosColombiaHelper.cs`. It renders Colombia's compulsory-insurance certificate and MOCKS the register.** Ships `plantillaSoat.pdf`, a template of the real certificate |
+| **VAHAN-keyed vehicle record ledger** | [Priyanshuchaudhary-hub/vahan-ledger](https://github.com/Priyanshuchaudhary-hub/vahan-ledger) | **Apache-2.0**, 11,357 B, `c71d239df917` | 1 | 2025-10-24 | ⚠️ India-shaped, dormant 14 months |
+| **OpenAPI 3.1 spec + Postman collection for RUNT / SIMIT / SOAT / FASECOLDA** | [placapi/placapi-openapi](https://github.com/placapi/placapi-openapi) | **CC0-1.0**, 7,048 B, `a2010f343487` | 0 | 2026-11-30 | 🥇 **The single most useful artefact on the plane — and it is the spec of a PAID API.** See the licence-scope finding below |
+| **Node client for the same API** | [placapi/placapi-node](https://github.com/placapi/placapi-node) | **MIT**, 1,064 B, `505110881c19` | 0 | 2026-09-08 | 🟢 Permissive client, paid service behind it |
+| **Scraper of the askMID consumer web form** | [piscesfunny/askmid-scraper](https://github.com/piscesfunny/askmid-scraper) | 🔴 **NO LICENCE FILE** on `main` or `master` (HTTP 404 both) | 0 | 2022-01-10 | 🔴 **The ONLY purpose-built UK artefact on the plane is an unlicensed scraper, dormant since 2022. Nobody may legally use it** |
+
+**Seven real rows. There is no eighth.** Everything else returned by the plane's queries was a student claims demo, a homonym or a decoy — see below.
+
+### 🔴 Negative results, with the counts attached
+
+| Query | `total_count` | On-plane | What it actually returns |
+|---|---|---|---|
+| `IICMVA` | **0** | 0 | 🔴 **The US model that several states oblige every insurer to implement has ZERO open-source presence** |
+| `uninsured motorist database` | **0** | 0 | Nothing at all |
+| `insurance reporting DMV state` | **0** | 0 | Nothing at all |
+| `green card insurance bureau vehicle` | **0** | 0 | Nothing at all |
+| `SORN DVLA vehicle` | **0** | 0 | Nothing at all |
+| `CTP green slip insurance` | **0** | 0 | 🔴 **Australia's compulsory-third-party regime: nil open supply** |
+| `vehicle registration insurance check africa` | **0** | 0 | 🔴 **Africa: nil, and Nigeria has a live national database** |
+| `insurance certificate verification VIN` | **0** | 0 | Nothing at all |
+| `consulta vehicular API Colombia` | **0** | 0 | 🔴 **Zero — for a plane where this pass had ALREADY verified a Colombian artefact. See `N167`** |
+| `motor insurance verification` | 19 | **0** | Student claims/risk demos, 2★ ceiling, almost all unlicensed |
+| `insurance verification vehicle` | 56 | **0** | Same tier, 2★ ceiling |
+| `motor insurance API` | 48 | **0** | Premium calculators and claim agents |
+| `car insurance check` | 68 | **0** | Dealership and damage-classification projects |
+| `askMID` | **5** | **1** | `askmidwife` (**MIDWIFE**), `AskMiddleEast-Census` (**substring**), `AutoMID` — and the one scraper |
+| `自賠責` | **6** | **0** | 🔴 Top hit by stars is a **26,944★ Chinese book list** — see the decoy finding |
+| `交强险` | **81** | **0** | Same 26,944★ book list, then `x86-bare-metal-examples` at 5,476★ |
+| `SOAT placa` | 10 | **4** | ⚠️ Includes `soat_tech_challenger_1` — **"SOAT" is also a Brazilian software-architecture course tag** |
+| `VAHAN insurance vehicle` | 8 | **1** | 3★ ceiling; the rest are unrelated `Vahan*` names |
+
+### 🀄 THE DECOY FINDING, AND IT IS A STRUCTURAL CONTAMINANT OF THIS FLEET, NOT AN ANECDOTE
+
+`自賠責` and `交强险` **both** return **`Dujltqzv/Some-Many-Books` (26,944★)** as the top result by stars. **That is the same repository, at the same star count, that the fleet's education pass recorded as the top hit for `性犯罪歴`.** Three unrelated CJK legal terms, two industries, two planes, one 26,944★ book list. ==> **Sorting CJK queries by stars is actively harmful: a single viral CJK repository out-stars every compliance artefact on Earth and will top any short CJK query in any industry. Read `total_count` and the on-plane count; never the leaderboard** (`N165`).
+
+### 🔴 THE LICENCE FINDING OF THE PASS: A SCOPE LIMITATION WRITTEN IN A LANGUAGE NO DETECTOR READS
+
+`placapi/placapi-openapi` reports **`CC0-1.0`** through the API and carries a full **7,048 B** CC0 legal code at `LICENSE`. **It also ships a second file, `LICENSE.es`, 229 B**, which says — in Spanish — that *"Los archivos `openapi.json` y `postman.json` de este repositorio se dedican al dominio publico bajo CC0 1.0."* ==> **The dedication is scoped to two files, and the scope exists only in the non-English sidecar. GitHub's `license` field reports CC0 for the repository.** 🔴 **A licence detector that reads `LICENSE` and stops will over-grant here.** This is the first scope-limitation-by-sidecar reading recorded in this KB, and it is the fourth distinct way this tree has now seen the API's `license` field fail to describe the bytes (`N163`).
+
 ## 🔁 New on 2026-12-04 (**fourteenth pass**, pase 24) — the **safety-recall / defect-notification** plane: the agent tier here is the **first oversupplied tier in this KB** — **nine** MCP servers, eight of them MIT/Apache, all wrapping **one** free government API — while the region whose duty actually bites has **zero**
 
 **The plane:** who must announce a defect, to whom, and who verifies the fix was done. Artefacts: the
