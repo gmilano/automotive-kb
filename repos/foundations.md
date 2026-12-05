@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -1980,3 +1980,91 @@ fact: **NHTSA vPIC is a free public register, and parts/labour prices are not.**
   severity from satellite road features), is **stale at 2021-04-28**. **There is no APAC-, LATAM- or
   EMEA-origin permissive claims artefact to adopt** — which matters because LATAM is this plane's adoption
   leader (see `intel/market.md`).
+
+## 🧭 Layer AA — the **mileage-register client** substrate (added 2026-12-05, fifteenth pass)
+
+**The layer exists only where a register publishes an endpoint.** That is the whole shape of this layer and
+it is `N144`: fourteen clients exist for the two national registers that expose a channel, and **zero**
+exist for the two that do not — including Belgium's, which is the best register on Earth. **Licences
+byte-read 2026-12-05** from `raw.githubusercontent.com/<slug>/HEAD/<file>`; liveness by `git ls-remote`
+(**15 LIVE, 2 negative controls DEAD**); positive control `apache/.github` 11,357 B `c71d239df917`.
+
+### AA1 — UK / DVSA MOT History API (per-test odometer reading of every test on record; data under **OGL v3.0**)
+
+| Repo | Licence (byte-read) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| 🎯 [tigattack/dvsa-mot-history-api-py](https://github.com/tigattack/dvsa-mot-history-api-py) | **MIT** 1,066 B `d6f926704263` | 5 | 2026-11-19 | **Best-maintained client on the plane.** Python SDK. The adoption anchor for any UK leg. |
+| [0xnu/mothistory](https://github.com/0xnu/mothistory) | **MIT** 1,107 B `f1f5b0929262` | 3 | 2025-07-19 | SDK. |
+| [0xnu/mot-py-sdk](https://github.com/0xnu/mot-py-sdk) | **MIT** 1,107 B `f1f5b0929262` | 1 | 2025-01-14 | ⚠️ Same author, **byte- and sha-identical** licence to the above — **two repos, one source.** |
+| [chasemystatus/mot-history-checker](https://github.com/chasemystatus/mot-history-checker) | **MIT** 1,069 B `0177fe80cb63` | 1 | **2026-11-29** | Netlify function + server-side DVSA call. Six days before this pass. |
+| [djam90/check-mot](https://github.com/djam90/check-mot) | **MIT** 1,112 B `ccf66b57399b` (`LICENSE.md`) | 4 | 2018-04-10 | 🔴 PHP, **stale by eight years**. |
+| [johnhazellautorepairs/MOT.NET](https://github.com/johnhazellautorepairs/MOT.NET) | ⚠️ **LGPL-3.0** | 1 | 2023-04-08 | Only .NET client, only copyleft one. |
+| [dvsa/mot-history-api-documentation](https://github.com/dvsa/mot-history-api-documentation) | ❌ **No licence file** (17 names) | 3 | 2025-09-24 | 🔴 **The regulator's own repo, unlicensed** (`N155`). **The data is OGL v3.0; the docs cannot be vendored.** Read the field list, write your own client — which is what all six above did. |
+
+🔴 **The access caveat that decides a design:** the API is free but **gated** — you register, state your
+intended use, and receive an API key plus OAuth client credentials. **And the DVSA bulk open-data product
+is anonymised with registrations removed, so it cannot trace one vehicle.** ==> **Per-vehicle traceability
+is deliberately absent from the open channel and present only behind the gate. Budget for the approval
+step; it is a lead time, not a line of code.**
+
+### AA2 — Netherlands / RDW open data (CC0; publishes the odometer **judgement**, not the readings)
+
+| Repo | Licence (byte-read) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| 🎯 [friedt/kenteken-check-NL-RDW](https://github.com/friedt/kenteken-check-NL-RDW) | **MIT** 1,082 B `b0f5fd8d17f2` | **7** | **2026-12-02** | **Most-starred and freshest client on the plane — three days before this pass.** |
+| 🎯 [j3lte/rdw-data](https://github.com/j3lte/rdw-data) | **MIT** 1,096 B `3ee97c3395dd` | 5 | 2026-06-18 | Deno/Node. Wraps the dataset family that **includes `jqs4-4kvw`, the odometer-judgement code table**. |
+| [LJFloor/RdwApi](https://github.com/LJFloor/RdwApi) | **MIT** 1,064 B `1484b225df00` | 3 | 2025-07-12 | **Smallest MIT file measured this pass.** |
+| [deBrandSoftware/rdw-opendata](https://github.com/deBrandSoftware/rdw-opendata) | **MIT** 1,084 B `28f626061df5` | 2 | 2023-06-22 | Composer/PHP. |
+| [dovereem/rdw-api-client](https://github.com/dovereem/rdw-api-client) | **MIT** 1,460 B `1090e16630df` | 1 | 2026-01-13 | ⚠️ **Largest MIT file measured this pass — 394 B more than `LJFloor`'s, identical grant.** |
+| [jdkweb/rdw-api](https://github.com/jdkweb/rdw-api) | ⚠️ **GPL-3.0** | 1 | 2026-01-14 | Laravel; `jdkweb/rdw-api-filament` is its GPL-3.0 extension. |
+| [maximnl/RDW_OPENDATA](https://github.com/maximnl/RDW_OPENDATA) | **CC0-1.0** | 1 | 2023-11-08 | Data, not code — **and CC0 matches RDW's own dataset licence.** |
+
+🔴 **The structural defect to design around: RDW publishes `tellerstandoordeel` — a verdict code — under
+CC0, and the readings behind it are not in the open channel.** A register that ships only the verdict
+**cannot be audited and cannot support a dispute.** ==> **If you build the register in `P520`, ship the
+series and derive the verdict from it. Do not copy this half of the Dutch design.**
+
+### AA3 — vehicle identity and reading, cross-plane (the half that does exist)
+
+| Repo | Licence (byte-read) | ★ | Note |
+|---|---|---|---|
+| 🎯 [mickeyl/LTSupportAutomotive](https://github.com/mickeyl/LTSupportAutomotive) | **MIT** 1,070 B `cfe2fa5e02b3` | **257** | **OBD2 *and* VIN decoding in one permissive library** — the strongest permissive anchor reachable from this plane, and already load-bearing in `§Q1` and the diagnostics layer. |
+| 🎯 [navyansh1/CAR-OBD-Dashboard-AI](https://github.com/navyansh1/CAR-OBD-Dashboard-AI) | **MIT** 1,073 B `d09c59e60f35` | 29 | Live OBD-II read over ELM327. ⚠️ **Do not fork `go4vik/CAR-OBD-Dashboard-AI` instead — it is a byte-identical clone.** |
+| 🎯 [Garcy99/OpenOBD](https://github.com/Garcy99/OpenOBD) | **MIT** 1,077 B `c3bbc4dc6b63` | 0 | **Odometer-and-VIN cross-module consistency** — the detection primitive. |
+| [The-Osint-Toolbox/Vehicle-OSINT](https://github.com/The-Osint-Toolbox/Vehicle-OSINT) | ❌ **No licence file** | 37 | Highest-starred vehicle-lookup **index**. A link list, not an implementation — do not quote it as supply. |
+
+### 🔬 Licence-byte register, extended — and three results are new constants for the whole fleet
+
+1. 🆕 ***!!! THE APACHE-2.0 CANONICAL FILE HAS A ONE-BYTE SIBLING, AND THE DIFFERENCE IS A SINGLE LEADING
+   BLANK LINE.*** `traccar/traccar` serves **Apache-2.0 at 11,358 B `cfc7749b96f6`** against the canonical
+   **11,357 B `c71d239df917`**. Diffed directly: `0a1 > ` — **one empty line prepended, nothing else.**
+   **The purest demonstration this KB has produced that a one-byte delta changes the sha and tells you
+   nothing about the grant.**
+2. 🆕 **GPL-3.0 now has THREE measured sizes, each two bytes apart:** **35,147 B `8ceb4b9ee5ad`** (openemr,
+   travel 40) · **35,149 B `3972dc9744f6`** (yosis2003/education 25, retail 26, `WorkDapp/OdometerFraud`,
+   **`frappe/erpnext`** — **four sightings across four industries**) · 🆕 **35,151 B `e79e9c8a0c85`**
+   (`Dolibarr/dolibarr`). **One SPDX identifier, three canonical artefacts, 4 bytes of total spread.**
+3. 🆕 ***!!! THE 17-NAME PROBE LIST JUST EARNED ITS KEEP ON A 41,895★ PROJECT.*** `frappe/erpnext` carries a
+   GPL-3.0 badge and returns **404 on `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.LESSER`,
+   `licence` and `LICENCE`** — a seven-name probe reports it as **unlicensed**. The grant is at
+   **`license.txt`**, lowercase. ==> **A short probe list does not produce "no licence"; it produces a
+   FALSE NEGATIVE on a top-50 open-source project. Use all seventeen names, always.**
+4. 🆕 **Seventh sighting of `NOASSERTION`, and the seventh time it means something else.** `odoo/odoo`
+   (56,331★) shows **NOASSERTION** and its `LICENSE` is **43,529 B of clean LGPL-3.0** — confirmed by
+   reading it: *"Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3"*, 11 `lesser`
+   markers, with a two-line pointer header to `COPYRIGHT`. **`NOASSERTION` is an absence of parsing, not a
+   signal about the licence. Read the file.**
+5. **AGPL-3.0 second size:** `fleetbase/fleetbase` **34,353 B `cf968c541adc`** against education 25's
+   **34,522 B `20b067f86de3`** (`philipptrenz/covidpass.eu`). **169 bytes apart, same identifier.**
+
+### 🔴 Declared gaps for this layer
+
+- 🔴 **Belgium: zero clients, and there is nothing to write one against.** Car-Pass holds **345,500,000
+  readings** and publishes **no API**. **Not a supply gap — a channel gap, and no amount of open source
+  fixes it.**
+- 🔴 **United States: zero clients for NMVTIS** (9 repos, 0 at ≥10★). The sole implementation is a junkyard
+  management system with **no licence file**.
+- 🔴 **No client exists for any LATAM or APAC mileage register**, because none of them publishes a channel.
+  **`quilometragem` 163/0, `odometro` 89/0, `kilometraje adulterado` 0/0.**
+- ⚠️ **RDW field names were not verified against the live API** — the dataset id `jqs4-4kvw` and its CC0
+  status are from the dataset's catalogue metadata, not from a response this pass read.

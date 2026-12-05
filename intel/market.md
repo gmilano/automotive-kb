@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,49 @@ updated: 2026-12-04
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🔁 What changed on 2026-12-05 — fifteenth pass (pase 25, the **odometer / mileage-integrity** plane)
+
+**The plane:** who records the mileage reading, where it is kept, and **who can call it**. Artefacts: the
+**49 CFR Part 580** odometer disclosure under the **Truth in Mileage Act** and **NMVTIS** (US), the
+**Car-Pass** certificate (Belgium), **RDW**'s *tellerstandoordeel* (Netherlands), the **DVSA MOT history**
+series (UK), the **revisión técnica** reading (Chile), the **Detran** inspection record (Brazil), and — new
+to this KB — **UN R39** under the UNECE task force **TF-R39MV**.
+
+**Four things moved, and one of them closes a question this file left open five days ago.**
+
+1. 🔴 **EMEA — `N98`'s odometer leg LANDED, and mileage fraud is a headline objective of the deal.** The
+   **2 December 2026** provisional agreement on **2025/0097(COD)** has member states **record odometer
+   readings from periodic tests in national databases or vehicle registers**, extended to readings
+   **between** tests via **authorised workshops and connected vehicles**. Formal adoption pending.
+   ==> **Up to 27 national mileage registers have just been ordered into existence, and the measured
+   open-source supply to run one is twelve repositories at 0★ each — the largest dated-mandate-to-supply
+   gap this KB has recorded on any plane** (`N145`, `P520`).
+2. 🥇 **THE FINDING OF THE PASS, AND IT SUPERSEDES PASE 24's: SUPPLY FOLLOWS THE CHANNEL, NOT THE DUTY.**
+   Pase 24 concluded (`N131`–`N132`) that open supply runs *inversely* to the strength of the duty. **The
+   duty was never the variable.** UK (gated API) **6 clients** · Netherlands (CC0, verdict only) **8** ·
+   **Belgium — the best register on Earth, 345,500,000 readings, fraud cut ~40-fold in 20 years, no API —
+   ZERO** · US (paid providers) **ZERO**. ==> **Ask what the endpoint is, not what the law requires**
+   (`N144`, `N149`).
+3. 🟢 **The import asymmetry replicates across two independent instruments, and APAC supplies its criminal
+   form.** Belgium **0.12% domestic vs 0.50% imported (4.2×)**; Germany **0.9% local vs 4.6% imported
+   (5.1×)** — different populations, different methods, same direction and magnitude. And in **November
+   2026** a New Zealand importer was jailed **two years five months** for **174 Japanese trucks** with
+   **48,674,800 km erased**, cleared **on forged Japanese export certificates**. ==> **A national register
+   cannot see across its own border. The cross-border leg is the product** (`N146`, `P521`).
+4. 🟢 **The platform tier is not empty for once.** `traccar/traccar` — **Apache-2.0, 8,270★, pushed
+   2026-12-05** — already declares `KEY_ODOMETER`, `serviceOdometer` and `tripOdometer` as first-class
+   model attributes (**read from its source, not its README, which never mentions odometer**). **It is the
+   permissive connected-vehicle reading collector the new EU between-tests leg needs**, and the four large
+   business platforms that also hold odometer fields are all copyleft (Odoo **LGPL-3.0**, ERPNext and
+   Dolibarr **GPL-3.0**, Fleetbase **AGPL-3.0**).
+
+**And the measurement that settles a standing fleet question:** **seventeen MIT licence files byte-read on
+one plane span 1,064–1,460 B** — a 396-byte spread for one SPDX identifier, with **two files of exactly
+1,070 B carrying different sha256**, and **two *normalised* bodies of exactly 874 B carrying different
+sha256**. The entire difference between the two dominant normalised bodies is **one word: `all`**.
+==> **A byte count bounds the candidate set and never identifies the licence — not raw, not normalised.
+Compare the sha** (`N154`).
 
 ## 🔁 What changed on 2026-12-04 — fourteenth pass (pase 24, the **safety-recall / defect-notification** plane)
 
@@ -1531,6 +1574,41 @@ Canadian federal recall instrument was searched this pass; Transport Canada is *
 subsection, and that is a gap, not a finding of nothing**.
 
 
+### 🧭 Odometer / mileage integrity — North America (added 2026-12-05, fifteenth pass)
+
+**The duty is old, the scale is large, and the channel is the worst of the four jurisdictions measured.**
+
+**United States.** The **Truth in Mileage Act** makes odometer disclosure a federal duty; the content of
+the disclosure and its exemptions sit in **49 CFR Part 580**. The register exists — **NMVTIS**, which
+captures the odometer reading at title — but **access runs through approved commercial providers**, so
+there is no open channel. Measured consequence: `nmvtis` → **9 repositories, 0 at ≥10★**, and the only
+implementation that reports to it is a **junkyard management system with no licence file** (`N144`).
+
+**Reported scale, all secondary and all attributed:** NHTSA's long-standing estimate of **~450,000
+vehicles a year** sold with false readings and consumer losses cited **above US$1bn** (commonly quoted as
+**US$1.06bn**); one 2026 guide cites an NHTSA-derived **3.47%** rollback probability over a vehicle's first
+11 years. ⚠️ **The underlying NHTSA technical report is roughly 25 years old and there is no 2026 federal
+update** — the figures are durable because nobody has remeasured them, not because they were recently
+confirmed. 🟢 **The one recent, specific, state-level number: Wisconsin detections rose from 1,736
+vehicles (2023) to 5,961 (2024)** — a **3.4× increase in one year** — with **US$36.8M** estimated buyer
+losses. **Penalty figures conflict across sources** (a **US$10,000 minimum fine** vs **up to US$10,000 per
+violation**) — ⚠️ **recorded as a conflict, not resolved; `ecfr.gov` is unreachable from this environment.**
+
+**Canada, and it is the better-dated half of the region.** **CARFAX Canada reported 20,642 vehicles with
+suspected rolled-back odometers**, identified through vehicle-history reports ordered in **2025** and
+published around **11–15 May 2026**; the company states the true number is higher. **OMVIC attributes about
+1,500 cases to unlicensed "curbsiders".** CARFAX also reported **liens on 40%** of vehicles checked.
+⚠️ The only legal basis found for Canada is a car-buying site's claim of **Criminal Code s. 400**; **not
+confirmed against the Criminal Code and not relied on.** **No federal or provincial odometer statute was
+located** — declared as a gap, not as an absence.
+
+🔴 **The structural reading, and it is the inverse of EMEA's.** North America has the **oldest** duty on
+this plane and the **thinnest** channel: a federal register whose data is sold, a disclosure form whose
+**exempt tail is exactly the high-fraud population** (one source states model years 2010 and older are
+exempt from written disclosure — ⚠️ unverified), and **zero open-source clients**. ==> **The engagement
+here is not register-building; it is reading the vehicle and producing defensible evidence per transaction
+(`P522`). Scope to the transaction, never to the disclosure form.**
+
 ### EMEA
 
 #### 989-M-EMEA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the duty bit on 5 July 2026, the paper window shut on 29 November 2026 — three days before this pass — and the entire open-source response is one MIT repo with zero stars**
@@ -2542,6 +2620,66 @@ news-sourced**. **No repository anywhere implements the recall-repair check** th
 national register client (KBA, DVSA, DGT, UTAC) was located. **Do not quote the 2026-12-02 agreement to a
 client as settled law.**
 
+
+### 🧭 Odometer / mileage integrity — EMEA (added 2026-12-05, fifteenth pass)
+
+🔴 **THE COMMERCIALLY URGENT ITEM, AND IT CLOSES `N98`: THE ODOMETER LEG OF THE 2 DECEMBER AGREEMENT
+LANDED, AND MILEAGE FRAUD IS ONE OF ITS HEADLINE OBJECTIVES.** This file recorded on 2026-11-30 that the
+odometer question was **still open** going into the trilogue. Outcome: on **2 December 2026** Parliament and
+Council reached a **provisional agreement** on the roadworthiness package **2025/0097(COD)**. Member states
+are to **record odometer readings from periodic tests of passenger cars and light commercial vehicles in
+national databases or vehicle registers**, with reporting extended to readings **between tests, including
+through authorised workshops and data from connected vehicles**. **Formal adoption by Parliament and
+Council is still pending**, then national transposition. ⚠️ **One outlet dates the deal 30 November — the
+conflict is recorded, not resolved.** ⚠️ **The between-tests/connected-vehicle leg rests on a single
+outlet.** Also settled in the same instrument: **cross-border testing with the registration state
+accepting another member state's temporary certificate for six months**, ADAS brought into periodic tests,
+a dedicated high-voltage section for BEVs, and **the annual test for older cars dropped** (two-year cycle
+retained for cars over four years).
+
+==> **The EU has just ordered the construction of up to 27 national mileage registers, and the measured
+open-source supply to run one is twelve repositories at 0★ each. This is the largest dated-mandate-to-supply
+gap this KB has recorded on any plane** (`N145`, `N148`, → `P520`).
+
+**🇧🇪 Belgium — the natural experiment, and it is twenty years old to the day.** **Car-Pass turned 20 on
+1 December 2026** (first certificate issued 1 December 2006 — **one day before the EU agreed to copy it**).
+Pre-system fraud was estimated at **60,000–100,000 cases/year**. In **2025**: **1,466 cases** (923 domestic,
+543 imported) against **855,169 certificates issued**, with **345,500,000 readings** held and fraudulent
+adjustments averaging a reduction of **nearly 80,000 km**. Since **1 January 2020** manufacturers and
+importers must forward readings from their central databases, after which **import fraud fell by 75%**.
+🔴 **And its open-source footprint is zero, because it publishes no API** (`N149`). **Outcome evidence and
+ecosystem evidence are independent; never infer one from the other.**
+
+**🇳🇱 Netherlands — publishes the verdict, not the evidence.** RDW ships the **`tellerstandoordeel`**
+(odometer judgement) as **CC0 open data**, dataset **`jqs4-4kvw`**, which is the **code-explanation lookup
+table**; the per-vehicle readings are not in the open channel. **Eight MIT clients exist** — the highest
+client count of any register on the plane, for a register that publishes *less* than the UK's.
+**🇬🇧 UK — the only per-vehicle odometer series reachable by API.** DVSA MOT history returns the reading
+at **every test on record**, data under **OGL v3.0**, free but **gated by registration + OAuth**; the
+**bulk open data is anonymised with registrations removed**, so it cannot trace a vehicle. **Six clients.**
+
+**🇺🇳 And the standards leg, which is new to this KB: there is a UN task force on odometers.** **TF-R39MV**,
+under **GRSG**, was created after the **Netherlands** tabled `GRSG-125-05` in **March 2023** arguing that
+odometer readings are relied on for many purposes while their **reliability is not ensured, for want of
+accuracy and anti-tampering provisions**. Its mandate: **uniform provisions on accuracy, security
+management and anti-tampering of on-board odometer mileage values.** A **02 series** of amendments to
+**UN R39** was adopted (⚠️ date not confirmed), and the Netherlands has tabled **`GRSG-132-14`**, a
+**Supplement 3** to the 02 series, for the **132nd GRSG session (28 September – 2 October 2026)**, which
+would **align odometer anti-tampering and security management with UN R155** (cybersecurity) and require
+mitigation **regardless of the risk-assessment outcome**. ⚠️ **Not confirmed as adopted by WP.29.**
+==> **The reading is becoming a type-approval security property, not just a registry entry. That pulls this
+plane into the R155/CSMS work this KB already holds, and it is the first time the two have touched.**
+
+**Market-level fraud rates, one commercial source, stated with its bias.** carVertical (platform-checked
+vehicles only — **users who chose to pay for a check, not a market sample**): **Latvia 10.8% · Ukraine
+9.5% · Romania 7.5% · Lithuania 7.0% · Estonia 5.9% · Spain 3.25% · France 2.5% · Great Britain 2.3% ·
+Croatia 2.2% · Belgium 2.1% · Germany 2.0% · Switzerland 1.63%**. ⚠️ **Country order differs between that
+provider's own editions, and its Belgian figure (2.1%, rising to 2.5%) is NOT comparable with Car-Pass's
+0.12%/0.50% — different populations and different denominators. Do not put them in one chart.**
+🟢 **What IS comparable, and it replicates: the import/domestic ratio inside each source** — Belgium
+**0.12% vs 0.50% (4.2×)**, Germany **0.9% local vs 4.6% imported (5.1×)** (`N146`).
+==> **East–west gradient of roughly 6–7× across the single market, and the fraud concentrates on the
+cross-border leg that no national register can see. That is the EMEA product** (`P521`).
 
 ### APAC
 
@@ -3574,6 +3712,48 @@ unlicensed **2018** NHTSA dataset (**N133**). **Korea and India were not searche
 pass** — the in-language leg that found Japan's repo was not run for them, and that is an informed gap,
 not coverage.
 
+
+### 🧭 Odometer / mileage integrity — APAC (added 2026-12-05, fifteenth pass)
+
+🥇 **APAC holds this plane's only quantified criminal outcome, and it is the cross-border mechanism caught
+in the act.** **New Zealand, November 2026:** an Auckland vehicle importer was sentenced to **two years
+five months** imprisonment, his company ordered to pay **NZ$315,000**, for winding back the odometers of
+**174 used trucks imported from Japan**. A Customs investigation established **48,674,800 kilometres
+erased**, individual reductions of **60,000 to 840,000 km**, and profit of about **NZ$5.6 million**. The
+vehicles cleared New Zealand compliance **on forged Japanese export certificates**.
+==> **This is the only place on the plane where the loss is adjudicated rather than estimated, and it
+proves the import asymmetry measured in EMEA (`N146`) is a document-integrity failure, not a dashboard
+one. The compliance system trusted a certificate from the exporting country and the certificate was
+false** (→ `P523`).
+
+**🇯🇵 Japan — the upstream truth exists and is an industry artefact, not a state one.** The used-vehicle
+trade operates an industry-wide **Odometer Management System (走行管理システム)**, which dealers consult to
+settle disputed mileage. ⚠️ **Source is an exporter's own guide; the system's governance, coverage and any
+integration route were NOT investigated — and that unknown decides whether `P523`'s third leg is an API or
+a pile of PDFs. It is the highest-value open item this pass leaves.** ⚠️ A commercial exporter blog claims
+**~15% of "unorganized exports"** are affected — **vendor claim, carried labelled, not relied upon.**
+**No JAAI inspection material and no Japanese-language source was obtained**; `odometer management system`
+→ **12 repos, 0 at ≥10★**.
+
+**🇮🇳 India — the fourth state of the instrument axis: the duty does not exist at all.** Multiple sources
+state that **the word "odometer" does not appear in the Motor Vehicles Act**, leaving the general cheating
+provision — **BNS s. 318** (formerly IPC 420) — and the **Consumer Protection Act 2019**. ⚠️ **One source
+asserts the opposite** (that the Motor Vehicles Act does cover tampering); **the contradiction is recorded,
+not resolved.** Industry claims put **~1 in 5** Indian used cars on a tampered odometer and **~3 lakh
+clocked cars changing hands a year**; one source reports an **AI odometer-fraud detection framework
+introduced in July 2026**. ⚠️ **All India material is from used-car-platform blogs — no statute, no
+register, no official figure was obtained.** ==> **Compare education 25's India finding (U-WIN: "the
+document exists, is digital, has a QR code, and is not mandatory"). This is one rung lower: no document
+and no provision. An India build is therefore a private-marketplace product, not a compliance one.**
+
+🔴 **🇨🇳 China — NOTHING FOUND, and this is a declared gap, not coverage.** A targeted bilingual query
+(including **里程表 篡改** and second-hand-vehicle terms) **returned no Chinese source and no Chinese rule**.
+Every result was about India. **China is the most valuable APAC nomination for the next pass on this plane**:
+it is the world's largest used-vehicle market in formation, it has a **mandatory administrative register**
+habit that produced this KB's best data on three previous planes, and **MOFCOM used-car rules were not
+reached.** **Fifth consecutive pass of the fleet with the same Chinese/Japanese/Korean-language gap.**
+🔴 **Korea, ASEAN and Australia were not measured on this plane at all.** **No APAC-origin permissive agent
+or register client exists.**
 
 ### LATAM
 
@@ -4710,6 +4890,54 @@ different from absent. **Argentina, Colombia, Chile and Peru were not searched**
 not been shown to exist elsewhere.
 
 
+### 🧭 Odometer / mileage integrity — LATAM (added 2026-12-05, fifteenth pass)
+
+🔴 **Measured open-source supply: ZERO, by three queries in two languages** — `quilometragem` **163/0**,
+`odometro` **89/0**, `kilometraje adulterado` **0/0** (the last returns nothing at all). **And yet LATAM is
+not a greenfield on this plane, because the capture event already exists and is already compulsory.**
+
+**🇨🇱 Chile — the region's best structural position, and the one the product should be built on.** The
+**revisión técnica (PRT)** records mileage **at every inspection**: a dated, periodic, state-mandated
+reading — **precisely Car-Pass's input, already being collected by an existing obligation.** 🔴 **But the
+legal position is genuinely contested and this pass will not state it:** one source holds that tampering is
+**fraud and falsification**, a second states flatly that **no Chilean law protects the used-car buyer
+against mileage adulteration**, and a third points to the **Ley del Consumidor** with complaints to
+**SERNAC**. ==> **Do not assert Chile's legal position to a client. Assert what is verifiable and what the
+product needs: the reading exists at the PRT.**
+
+**🇧🇷 Brazil — the enforcement is judicial, and the inspection record came back this year.** Tampering is
+prosecuted as **estelionato, art. 171 Código Penal (reclusão de 1 a 5 anos e multa)**, with civil recovery
+as **vício oculto** under the **CDC** — courts have ordered full refunds. 🟢 **Detran-SP restored public
+display of inspection history in May 2026**, which is the channel the product would read. ⚠️ **No 2026
+federal odometer statute was found**; a claim that the **CTB art. 230 XV** applies is **doubtful and
+unconfirmed**; a reported "strengthening of the law with up to 5 years" **names no instrument**.
+⚠️ **The widely repeated claim that "7 in 10" Brazilian used cars have adulterated mileage is a
+third-party citation with no retrievable methodology — flagged, never quoted.** ⚠️ A 90-day decadential
+period from discovery is asserted by one outlet and **not confirmed against the CDC**.
+
+**🇦🇷 Argentina — the region's clearest enforcement signal, and it is two dated judgments from this year.**
+Under the **Ley de Defensa del Consumidor**: a commercial court **raised moral-damages compensation to
+AR$2,000,000** for buyers of a 4×4 whose odometer had been **electronically manipulated** (May 2026), and a
+Buenos Aires province court ordered a dealership to pay **AR$6,000,000** for a vehicle with adulterated
+mileage (August 2026). ==> **Argentine courts are already deciding these cases and already accepting
+electronic-manipulation evidence. That is a market for defensible evidence, which is what a mileage series
+is** (→ `P524`).
+
+**🇲🇽 Mexico — no register, and that is the finding.** ⚠️ Per a commercial guide, **no centralised odometer
+register exists for vehicles with a purely domestic history**; the hooks are **fraud under the Código Penal
+Federal** and the **LFPC** duty to describe used goods truthfully. **Not verified against the statutes.**
+
+🟢 ***THE REGIONAL CONCLUSION, AND IT IS THE SIXTH TIME THIS FLEET HAS FOUND LATAM AHEAD OF ITS OWN
+NARRATIVE: LATAM ALREADY PERFORMS THE EXPENSIVE PART AND DISCARDS THE RESULT.*** Chile reads the odometer
+at every PRT; Brazil now publishes inspection history again; Argentine courts already award damages on
+electronic-manipulation evidence. **What is missing is not the inspection and not the law — it is the
+VIN-keyed series and one endpoint.** `N144` says the endpoint is the entire product. ==> **LATAM is the
+cheapest entry on this plane anywhere in the world: the capture event is paid for by an existing mandate,
+and the build is storage plus one API** (`P524`). **Reference Belgium's outcome — fraud cut roughly 40-fold
+with an ordinary database and a statutory duty — and do not propose a ledger** (`N147`, `N149`).
+🔴 **Not reached on this plane: Colombia, Peru, Uruguay, Paraguay, Ecuador, Bolivia, Venezuela, Central
+America, the Caribbean.**
+
 ### Global
 
 #### 989-M-Global 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **one duty, three incompatible sovereign designs, and a 842-to-1 ratio between the substrate and the obligation**
@@ -5465,6 +5693,58 @@ end-2026** was "tracking a little bit below that" — **a vendor's self-report o
 **(a) trust-fabric onboarding and per-item certification strategy**, **(b) dual-path verification** for the
 long period in which most licences are still not mdocs, and **(c) selective-disclosure design**, which is the
 one capability a photographed plastic card can never match.
+
+### 🧭 Odometer / mileage integrity — Global (added 2026-12-05, fifteenth pass)
+
+🔴 **THE PLANE REJECTS A HEADLINE MARKET FIGURE, AND THE REJECTION IS THE DATA — EIGHTH CONSECUTIVE PLANE
+OF THIS FLEET TO DO SO.** No market-size figure exists for odometer- or mileage-integrity software. The
+adjacent commercial category is the **vehicle-history report** (CARFAX, CARFAX Canada, AutoCheck,
+carVertical, HPI, Car-Pass), and **it is proprietary end to end**. **Do not quote an automotive-AI market
+number for this plane** — the generic figures this file already holds (automotive AI at roughly
+**US$5.8–7bn in 2026** depending on the vendor, **~37–40% North America share**, PwC's **>US$80bn** of
+announced AI investment 2021–2025 plus **~US$30bn** in early 2026, and PwC's projection that value-chain
+AI adoption rises **from 47% of companies today to 72% by 2030**) **measure the industry, not this duty.**
+
+🟢 **THE SOLID ACCOUNTING UNITS HERE ARE ADMINISTRATIVE, NOT MONETARY, AND THEY ARE PUBLISHED:**
+**345,500,000** readings held by one small country's register · **855,169** certificates issued in a year ·
+**1,466** frauds found in 2025 against **60,000–100,000/year** before the system · **~450,000** US vehicles
+a year (NHTSA, ~25-year-old estimate) · **20,642** Canadian vehicles flagged from 2025 reports ·
+**48,674,800 km** erased in one prosecuted New Zealand scheme · and **up to 27** national registers now
+ordered into existence by `N145`. **These are records and readings, not dollars, and they are the real
+denominators of the product.**
+
+### Who holds this plane
+
+| Tier | Holders | Shape |
+|---|---|---|
+| **Statutory registers** | Car-Pass (BE), RDW (NL), DVSA (UK), NMVTIS (US), Detran/PRT (BR/CL) | Public or statutory; **only two publish a usable channel** |
+| **Commercial history reports** | CARFAX, CARFAX Canada, AutoCheck, carVertical, HPI | 🔴 **Proprietary without exception** |
+| **Standards** | **UNECE GRSG TF-R39MV** (UN R39, aligning with R155) | 🟢 **New to this KB**; makes the reading a type-approval security property |
+| **Open source** | `FrancoisChastel/OpenVIN` (MIT, **2★**) | 🔴 **One person's project is the entire open category** |
+
+### 🧭 The transferable law of this pass — supply follows the channel
+
+`N144`: across four jurisdictions with a mileage duty, **open-source client count tracks whether the
+register has an endpoint, and tracks nothing else** — not the duty's strength, not the register's quality,
+not the fraud rate. **UK (gated API): 6 clients. Netherlands (CC0, verdict only): 8. Belgium (best
+register on Earth, no API): 0. United States (paid providers): 0.** ==> **This supersedes pase 24's
+`N131`–`N132` finding that supply runs inversely to the duty: the duty was never the variable.**
+**Fleet-wide planning rule: ask what the endpoint is, not what the law requires. A mandate without an
+endpoint creates no ecosystem — Belgium proves it over twenty years — and the single highest-leverage act
+on a new register is therefore specifying its CHANNEL, not building its database** (`P520`).
+
+### 🔴 Global declared gaps
+
+- 🔴 **No open-source mileage register exists anywhere**, and the EU has just mandated up to 27 of them.
+- 🔴 **China: nothing found** despite a targeted bilingual query. **Declared, not inferred** (`N156`).
+- 🔴 **Africa: not measured on this plane at all.**
+- ⚠️ **Fourteenth consecutive fleet pass without primary regulatory text.** `unece.org`, `eur-lex.europa.eu`,
+  `consilium.europa.eu`, `ecfr.gov`, `nhtsa.gov` and `car-pass.be` all fail DNS resolution from this
+  environment — **outside the session's allowed network domains**, which is a property of **our** allowlist,
+  not of government publication. **Every date, article number and statistic in this pass is a named-source
+  search result, not a byte read.** **First-hand instead: 17 licence files byte-read with sha256 against a
+  canonical positive control, 15 `git ls-remote` probes with two negative controls, every `total_count` and
+  `stars:>=10` pair, and the normalisation/word-diff experiments** (`N154`).
 
 ## Globant positioning
 

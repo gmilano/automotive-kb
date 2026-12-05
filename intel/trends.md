@@ -1,13 +1,239 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🔁 New on 2026-12-05 (**fifteenth pass**, pase 25) — thirteen trends (**N144–N156**) from the **odometer / mileage-integrity** plane. **The headline is an eighth gate type and it explains the seventh: the channel gate. Pase 24 found that open supply runs *inversely* to the strength of the duty; this pass shows the duty was never the variable. Supply tracks whether the register has an endpoint — and the country with the best register on Earth has produced zero software in twenty years.**
+
+### N144 — **Gate 8: the channel gate.** The variable is not the duty, not the register's quality and not the fraud rate — it is whether there is something to call
+
+Measured across four jurisdictions that all impose a mileage-recording duty:
+
+| Jurisdiction | Register quality | Channel | Open-source clients |
+|---|---|---|---|
+| 🇬🇧 UK | per-test odometer reading of **every** MOT on record | free REST API (registration + OAuth), **OGL v3.0** | **6** |
+| 🇳🇱 Netherlands | the odometer **judgement** only, not the readings | **CC0 open data**, dataset `jqs4-4kvw` | **8** |
+| 🇧🇪 Belgium | 🥇 **best on Earth** — 345,500,000 readings, fraud cut ~40-fold | ❌ none | 🔴 **0** |
+| 🇺🇸 US | NMVTIS, federal, reading captured at title | ❌ paid approved providers | 🔴 **0** |
+
+**Belgium has the strongest instrument and the weakest channel and has produced nothing in twenty years.
+The Netherlands publishes a *verdict without the evidence* and has eight clients.** ==> **This supersedes
+the planning question. Do not ask what the law requires; ask what the endpoint is. A mandate without an
+endpoint creates no ecosystem, and this is now the fourth gate type that is a property of publication
+rather than of law** (cf. technology 22 "without a schema there is no code", technology 23 "whoever
+publishes the schema decides the licence", `N131` the completion gate). **Confidence: high** — four
+jurisdictions, each measured by repository census rather than inference.
+
+### N145 — The odometer leg of the 2 December agreement **landed, and it mandates 27 instances of the one asset nobody publishes openly**
+
+🔴 **This closes `N98`, which this KB left open on 2026-11-30** ("still open: ... **the odometer
+question**"). Outcome, reached **2 December 2026** (one source dates it 30 November — **the conflict is
+recorded, not resolved**): the provisional agreement on the roadworthiness package **2025/0097(COD)**
+makes **mileage fraud one of its headline objectives**. Member states are to **record odometer readings
+from periodic tests of passenger cars and light commercial vehicles in national databases or vehicle
+registers**, with reporting extended to **readings taken between tests, including through authorised
+workshops and data from connected vehicles**. Formal adoption by Parliament and Council is **still
+pending**, then national transposition.
+
+==> **The EU has just ordered the construction of up to 27 national mileage registers, and the measured
+open-source supply to run one is twelve repositories with zero stars between all twelve** (`N148`).
+**This is the largest gap between a dated mandate and available supply that this KB has recorded on any
+plane.** **Confidence: high on the substance** (multiple independent outlets, consistent on the mileage
+leg); **medium on the exact date**; **the between-tests/connected-vehicle leg is reported by a single
+outlet and is flagged as such.**
+
+### N146 — The import asymmetry, **replicated by two independent instruments with different methodologies**, and a criminal conviction showing the mechanism
+
+🟢 **Belgium (Car-Pass, 2025, census of its own certificates):** tampering found in **0.12% of domestic
+transactions** and **0.50% of imported vehicles** — **4.2×**. Imports were **12.7%** of all transactions.
+🟢 **Germany (carVertical, platform-checked vehicles):** **0.9% of local cars** and **4.6% of imported
+cars** — **5.1×**. **Two different populations, two different methods, same direction, same order of
+magnitude.** (The two sources are **not** comparable in level — Car-Pass counts fraud among certificates
+it issues, carVertical only sees vehicles its customers chose to check — **but the internal
+domestic-vs-import ratio within each source is a valid comparison, and that is what replicates.**)
+
+**And the mechanism, as a criminal conviction, dated November 2026:** a vehicle importer in Auckland was
+sentenced to **two years five months** imprisonment, with his company ordered to pay **NZ$315,000**, for
+winding back the odometers of **174 used trucks imported from Japan** — **48,674,800 km erased**,
+individual reductions of **60,000 to 840,000 km**, profit estimated at **NZ$5.6 million**. The vehicles
+passed New Zealand compliance **on forged Japanese export certificates**.
+
+==> **A national register cannot see across its own border, and this is exactly why Belgium's twenty-year
+success has a 0.50% residue it cannot touch.** ==> **The cross-border leg is the product. The EU's
+six-month mutual acceptance of test certificates (`N145`, `P42`) makes it an EU-level product and not a
+national one.** **Confidence: high** (one register census, one platform study, one court outcome).
+
+### N147 — The open-source answer to odometer fraud is **a blockchain**, and the mandate asks for **a database**
+
+Of the twelve on-plane repositories, at least four are chain proofs-of-concept, counted from their own
+descriptions: `cliffathouriste/OdometerPOC` ("recording odometer readings to the blockchian" *[sic]*),
+`yycc99876-code/vehicle-lifecycle-recorder` (DApp smart contract), `ajdksiw-prog/AutoChain-Maintenance-Network`,
+`k-a-r-s-a-n/Car-Passport` (Polygon Amoy L2), plus `petrenk0n/Cardapp` (Ethereum) and
+`vmsaif/blockChainCarMilageTracker` from adjacent queries. **All at 0★.**
+
+🔴 **Meanwhile the instrument that actually works — Car-Pass, 345.5M readings, fraud cut ~40-fold — is a
+non-profit running an ordinary database under a statutory obligation**, and `N145` requires *national
+databases or vehicle registers*, naming no distributed ledger. ==> **The plane's open-source tier answered
+a trust question that the regulators answered with an institution. Do not quote a ledger into a
+roadworthiness engagement: the mandated artefact is a register with an authority behind it, and the
+adoption data says the ledger approach has convinced nobody in nine years** (earliest such repo: 2017).
+
+### N148 — The zero-star floor, and it is a new low for this KB
+
+`odometer fraud OR odometer rollback OR mileage fraud` returns **12 repositories, every one at 0★** — not
+"under ten between them" (pase 24's recall tier, nine servers / six stars) but **zero each**. Licence
+shape: **5 permissive of 13 probed, 5 with no licence file at all, 1 GPL-3.0, 1 Elastic License 2.0** — and
+**one of the five permissive is a byte-identical clone of another** (`go4vik` of `navyansh1`: same licence
+sha `d09c59e60f35`, same description, pushed 7 days later). ==> **Honest count of distinct, permissive,
+on-plane artefacts: four.** **Counting repositories overstates this plane's supply by 3×; counting stars
+shows it correctly as nil.**
+
+### N149 — Belgium's twenty-year result: **the duty works, extremely well, and it generated no software**
+
+Car-Pass turned **20 on 1 December 2026** (first certificate issued 1 December 2006 — **one day before the
+EU agreed to copy it**). Pre-system fraud was estimated at **60,000–100,000 cases a year**; 2025 recorded
+**1,466** (923 domestic, 543 imported) against **855,169 certificates issued**, with fraudulent
+adjustments averaging a reduction of **nearly 80,000 km**. From **1 January 2020** manufacturers and
+importers had to forward readings from their central databases, after which import fraud **fell by 75%**.
+🔴 **And the open-source footprint of the most successful odometer-integrity programme in the world is
+zero repositories.** ==> **Outcome evidence and ecosystem evidence are independent. Never infer one from
+the other** — this KB has twice reasoned from thin supply to a weak duty, and this is the counter-example.
+
+### N150 — `odometer` is the **worst single search term this KB has censused**, with two unrelated homonym families owning the whole ranking
+
+1,601 repositories. (a) **Animated UI number tickers**: `barvian/number-flow` **7,865★ MIT**,
+`HubSpot/odometer` **7,284★ MIT (archived 2018)**, `coderitual/bounty` 824★,
+`Rednegniw/number-flow-react-native` 429★, `kitlangton/rolling-number` 141★. (b) **Robotics odometry**
+(`odometry` ≠ `odometer`, and they co-retrieve): `MichaelBeechan/VO-SLAM-Review` 252★,
+`alishobeiri/Monocular-Video-Odometery` 178★, `TakuOkawara/full_linear_wheel_odometry_factor` 124★.
+**The first on-plane repository appears beneath roughly 7,000★ of pure noise.** Also confirmed: `RDW` is a
+substring of **`hardware`** (63 occurrences in this very KB), and `MOT` of `motor`/`motion`/`remote`.
+Homonym series continues: retail 23 (tenan), enterprise 35/36, media 72/74, retail 26, travel 39/40,
+technology 22/23/24, education 25 (jab/IIS/MMR/ICE), **automotive 25 (odometer/car-pass/RDW/MOT)**.
+
+### N151 — The vendor-product-name rule **has a precondition, discovered by its failure here**
+
+Education's pase 25 established: *before declaring a plane a desert, search what the vendors call the
+product, not what the law calls the duty* — it found `cdsframework/ice` (21★, the central artefact) only
+via the product acronym after fourteen legal-noun queries missed it. **Applied here, it failed worse than
+the legal noun.** `car-pass` — the brand of the world's leading register — returns **1,580 repos, 25 at
+≥10★, and not one of them related**: iOS Wallet passes (411★), ID/passport OCR (200★, 167★), Cardboard
+passthrough, "car" + "pass" path-planning, plus the `danderfer/Comp_Sci_Sem_2` bee-movie collision this
+KB already holds (**fourth plane**). ==> **CORRECTED RULE FOR THE FLEET: the product-name search beats the
+legal noun only when the brand is a TECHNICAL COMPOUND ("immunization calculation engine"). When the brand
+is two common words ("car pass"), it is strictly worse than the legal noun. Test the compound-ness of the
+brand before you trust the trick — and what did work on this plane was the CATEGORY noun, not the brand:
+`vehicle history report` 136/4, `carfax` 303/2, `obd mileage` 11/4.**
+
+### N152 — GPL-3.0's **two byte-sizes, two bytes apart, now confirmed at three points each**
+
+`WorkDapp/OdometerFraud` byte-reads to **35,149 B `3972dc9744f6`** — exactly the pair recorded for
+`yosis2003/immunisationdata` (education 25) and retail 26 — and is **distinct from 35,147 B
+`8ceb4b9ee5ad`** (openemr, travel 40). **Same SPDX identifier, two canonical artefacts differing by two
+bytes, each now at three independent sightings across three industries. Settled; stop re-deriving it.**
+
+### N153 — **Sixteenth defect form of this KB's licence register: the source-available licence behind an open-source filename**
+
+`vmsaif/blockChainCarMilageTracker` serves **Elastic License 2.0**, **3,757 B `c6772efcca92`**, at
+**`LICENCE.md`** — British spelling, markdown extension. **ELv2 is not OSI-approved and specifically
+forbids providing the software to third parties as a managed service** — the exact delivery model this
+plane requires. **Distinct from the fifteen prior forms: not an absent artefact (education 25), not a
+filled-in appendix (`T131`), not `NOASSERTION`, not copyleft. It is a grant that reads permissive in a
+badge and forecloses the only viable business model.** 🟢 **And it was found only because education's
+pase-25 expansion put the British `.md` spelling on the probe list — that addition paid for itself inside
+one pass, in a different industry.**
+
+### N154 — **There is no MIT byte constant. The spread is not across industries — it is inside one plane.** And the difference between the two dominant bodies is one word
+
+**Seventeen MIT licence files byte-read on one plane** (15 distinct sources): **1,064 · 1,066 · 1,067 ·
+1,069 · 1,070 · 1,070 · 1,071 · 1,073 · 1,073 · 1,077 · 1,082 · 1,084 · 1,096 · 1,107 · 1,107 · 1,112 ·
+1,460 B** — a **396-byte spread for one SPDX identifier**. Pase 23 published **1,037 B, 7 of 7**; pase 24
+found it failed to replicate; **this pass finds 1,037 B does not occur even once in seventeen
+measurements. The "constant" was a property of one sample.**
+
+- 🔴 **`FrancoisChastel/OpenVIN` and `mickeyl/LTSupportAutomotive` are both EXACTLY 1,070 B with different
+  sha256** (`80b57efe5e45`, `cfe2fa5e02b3`): OpenVIN opens `MIT License`, mickeyl's has **no title line**
+  and opens with the copyright. Same grant, same length, different byte order.
+- 🟢 **`N138`'s second half confirmed and corrected.** Normalising (strip copyright and all title variants,
+  collapse whitespace) collapses 15 sources to **four** bodies, not one: **870 B `3d87852cf34a` (10)**,
+  **874 B `a3986bd3ebfd` (3)**, **874 B `0e02ccbe4304` (1)**, **432 B `fa3ff462f020` (1)**.
+- ***!!! The entire difference between the 870 B and 874 B bodies is a single token: `all`.*** Canonical MIT
+  reads *"shall be included in **all** copies or substantial portions"*; **four of the fifteen omit it.**
+- ***!!! AND THE CLOSER: two normalised bodies of EXACTLY 874 B with different sha256.*** `j3lte/rdw-data`
+  vs `djam90/check-mot` — the latter is a markdown blockquote (two `>` tokens, **+4 B**) *and* omits `all`
+  (**−4 B**), **coincidentally cancelling to the same length**. ==> **A BYTE COUNT BOUNDS THE CANDIDATE SET
+  AND NEVER IDENTIFIES THE LICENCE — NOT RAW, AND NOT NORMALISED EITHER. COMPARE THE SHA.**
+
+### N155 — **The regulator publishes the channel's documentation and grants nothing on it**
+
+`dvsa/mot-history-api-documentation` (3★, pushed 2025-09-24) is the **DVSA's own repository**, documenting
+the only government mileage channel on this plane that is machine-readable — and it returns **404 on all
+17 licence filenames**. 🔴 **Fifth sighting of "the regulator publishes, the regulator grants nothing",
+and the sharpest: the data is OGL v3.0 and the documentation describing how to reach it is unlicensed.**
+==> **For a client, the usable grant is on the DATA (OGL v3.0, attribution required on redistribution);
+the documentation repo cannot be vendored. Read the field list and write your own client — which is what
+all six UK clients did.**
+
+### N156 — The instrument axis gets its **fourth state, and India supplies it: the duty does not exist at all**
+
+Prior three states held by this KB: the register publishes a channel (UK, NL); the register exists and
+sells access (US NMVTIS, BE Car-Pass); the duty is imposed without an instrument. **India is the fourth:
+multiple sources state that the word "odometer" does not appear in the Motor Vehicles Act**, and buyers
+fall back on the general cheating provision — **BNS s. 318** (formerly IPC 420) — plus the Consumer
+Protection Act 2019. Industry claims put roughly **one in five** Indian used cars on a tampered odometer.
+⚠️ **All of the India material is from used-car-platform blogs, not statute or an official register — the
+"1 in 5" and "3 lakh/year" figures are vendor claims, carried here labelled and not relied upon.** ==>
+**Compare education 25's India finding (U-WIN: "the document exists, is digital, has a QR code, and is not
+mandatory"). This is one rung lower: no document and no provision.** **Confidence: low-medium on the legal
+claim** (secondary, and sources contradict each other — one asserts the Motor Vehicles Act does cover it);
+**the contradiction is recorded rather than resolved, and it is a named open item.**
+
+### 🔢 Counter integrity — **thirteen collisions declared, not renumbered**
+
+**`N91`–`N103` each designate TWO different trends in this file**: the periodic-inspection plane
+(eighth pass, lines ~747–900) and the vehicle-circularity plane (seventh pass, lines ~939–1086) both
+number from N91. Measured: **154 `N`-headings, 141 distinct numbers → 13 collisions.** Cause is the
+failure mode education 25 documented for `T104`–`T109`: **a counter measured with a level-fixed command
+(`grep -cE '^## N[0-9]+'`) goes blind when a pass changes heading level, counts short, and then REASSIGNS
+NUMBERS ALREADY IN USE.** **Not renumbered here — every published cross-reference would break; resolving
+them needs a dedicated pass.** **Measure this counter only at all levels:**
+`grep -hoE '^#{2,5} *N[0-9]+' intel/trends.md | grep -oE '[0-9]+' | sort -n -u | tail`.
+**Same defect confirmed in `compose/patterns.md`: 85 `P`-headings, 81 distinct → `P40`–`P43` are each
+used twice** (software-update/inspection vs ADAS-calibration planes). Next free: **N157**, **P525**.
+
+🔴 **AND A THIRD STRUCTURAL DEFECT DECLARED, IN `intel/market.md`, FOUND BY THIS PASS'S OWN PLACEMENT
+VERIFICATION: TWO `## ` HEADINGS SIT *INSIDE* THE `### Global` REGION BLOCK** — `## Globant positioning`
+and `## 🔴 Gap status updated 2026-11-21` — **so everything below them reads as having left the
+`## Opportunities by region` tree while still being under `### Global`.** My Global block landed below
+them on first insertion and the verification script caught it; **it was moved up to immediately before
+`## Globant positioning`, where the nearest `## ` is correctly `## Opportunities by region`.**
+**NOT deleted or re-levelled — this is pre-existing drift from an earlier pass and repairing it is not
+this pass's call. DECLARED HERE.** ==> **Method rule, and it is the one that saved this pass: after
+inserting into a region block, VERIFY BY SCRIPT that the nearest `## ` above is `## Opportunities by
+region` AND the nearest region heading is the intended one. Asserting the anchor text before inserting is
+necessary and NOT sufficient — the anchor was correct and the placement was still wrong.**
+
+### 🔌 Channel gap — fourteenth consecutive pass of the fleet without primary regulatory text, **and this pass attributes the cause precisely rather than apologising for it**
+
+Probed with `curl -sI` at 2026-12-05: **`unece.org` 000, `eur-lex.europa.eu` 000, `consilium.europa.eu`
+000, `ecfr.gov` 000, `nhtsa.gov` 000, `car-pass.be` 000** — DNS does not resolve, i.e. these hosts are
+**outside this session's allowed network domains**. `github.com` and `api.github.com` return **400**;
+**`raw.githubusercontent.com` returns 301 and works.** ==> **Correction to education 25's fifth finding,
+which concluded from third-party evidence that unreachable government data is "a property of government
+publication": on this plane it is measurably a property of OUR allowlist, since the same hosts serve
+ordinary browsers. Both causes are real; distinguish them by the response — a WAF/403 is theirs, a DNS
+failure is ours.** **Consequence, stated honestly: every date, article number and statistic in this pass
+is a named-source search result, not a byte this pass read.** **First-hand instead:** all repository
+metadata via `search/repositories`; every `total_count` and `stars:>=10` pair; **17 licence files read by
+bytes with sha256 and a canonical positive control**; 15 `git ls-remote` probes **with two negative
+controls that correctly returned DEAD**; the normalisation and word-level diff experiments; and the
+`grep -riF` virginity census over 21,859 lines.
 
 ## 🔁 New on 2026-12-04 (**fourteenth pass**, pase 24) — thirteen trends (**N131–N143**) from the **safety-recall / defect-notification** plane. **The headline is a seventh gate type, and it is the first one that is not a barrier to entry at all: the completion gate. Detection on this plane is free and implemented nine times over; what nobody can fork is the ability to get the owner into the workshop — and the region with the world's strongest legal lever proves it, at under 50% completion.**
 

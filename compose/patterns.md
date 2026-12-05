@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,142 @@ updated: 2026-12-04
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🔁 New on 2026-12-05 (fifteenth pass, pase 25) — **P520–P524**, the odometer / mileage-integrity plane. **Every recipe below is shaped by `N144`, the channel gate: the deliverable is never "a mileage database", it is the ENDPOINT and the reconciliation across endpoints, because the plane's twenty-year natural experiment shows a register without an endpoint produces nothing.**
+
+Every repo named below had its URL probed with `git ls-remote` on **2026-12-05** and its licence
+**byte-read** from `raw.githubusercontent.com/<slug>/HEAD/<file>` the same day, against the canonical
+positive control `apache/.github` 11,357 B `c71d239df917`. **Stars are stated because on this plane they
+are the warning**: the whole on-plane tier is 0★, so **every recipe here is a build, not an adoption.**
+
+## P520 🆕 — The national mileage register reference implementation, aimed at the 2 December mandate (EMEA, and the clearest supply gap this KB has recorded)
+
+**Why now, with a date.** `N145`: the **2 December 2026** provisional agreement on **2025/0097(COD)**
+requires member states to **record odometer readings from periodic tests in national databases or vehicle
+registers**, extending to readings **between** tests via authorised workshops and connected-vehicle data.
+Formal adoption is pending and then transposition follows — so **up to 27 jurisdictions need this artefact
+and none of them can buy it open-source today**: twelve on-plane repos, **0★ each** (`N148`).
+
+**The wiring, and the honest part is that the core is greenfield.**
+- **Reading ingest from the test lane** — adapt [`Garcy99/OpenOBD`](https://github.com/Garcy99/OpenOBD)
+  (**MIT**, 1,077 B `c3bbc4dc6b63`, 0★). It is the only artefact that already models
+  **odometer-and-VIN consistency across modules**, which is the detection primitive: a cross-module
+  disagreement is the signature of tampering, not a low number.
+- **Workshop/connected-vehicle leg** — [`mickeyl/LTSupportAutomotive`](https://github.com/mickeyl/LTSupportAutomotive)
+  (**MIT**, 1,070 B `cfe2fa5e02b3`, **257★** — the strongest permissive anchor reachable from this plane):
+  OBD2 *and* VIN decoding in one library, so the reading and the identity come from one dependency.
+- **Channel, which is the actual deliverable** — copy the shape that demonstrably creates an ecosystem.
+  Model the read API on **RDW's CC0 open data** (dataset `jqs4-4kvw` is the odometer-judgement code table)
+  and the gated per-vehicle series on **DVSA's** pattern. Client-side proof that the shape works:
+  [`j3lte/rdw-data`](https://github.com/j3lte/rdw-data) (**MIT** 1,096 B `3ee97c3395dd`),
+  [`tigattack/dvsa-mot-history-api-py`](https://github.com/tigattack/dvsa-mot-history-api-py)
+  (**MIT** 1,066 B `d6f926704263`).
+- **Publish the verdict AND the series.** 🔴 **The Netherlands publishes the *tellerstandoordeel* — the
+  judgement — as CC0 while the readings behind it are not open.** A register that ships only the verdict
+  cannot be audited and cannot support a dispute. **Ship both, with the verdict derivable from the series.**
+
+**Assumptions, stated:** the directive text is **not** byte-read (`unece.org`/`eur-lex` unreachable from
+this environment — see the channel-gap note in `intel/trends.md`); the between-tests leg rests on
+**single-outlet** reporting; and **formal adoption has not happened**, so scope will move.
+**Why a client pays:** the mandate is dated and the supply is nil. **Sell the channel specification first
+— `N144` says the endpoint, not the database, is what creates everything downstream.**
+
+## P521 🆕 — The cross-border mileage reconciler (EMEA → Global, and it is the leg that no national register can ever close)
+
+**The measurement that defines it (`N146`), replicated by two independent instruments.** Belgium:
+**0.12%** tampering domestically vs **0.50%** on imports (**4.2×**), with imports **12.7%** of
+transactions. Germany: **0.9%** local vs **4.6%** imported (**5.1×**). **Belgium runs the best register on
+Earth and its residual fraud is concentrated exactly where its register stops — at the border.** And the
+criminal form, November 2026: **174 trucks**, **48,674,800 km** erased, cleared into New Zealand on
+**forged Japanese export certificates**.
+
+**The wiring.** A reconciliation service, not a register: ingest the **origin-country** series where a
+channel exists (DVSA MOT history via `tigattack/dvsa-mot-history-api-py`; RDW via `j3lte/rdw-data` or
+[`friedt/kenteken-check-NL-RDW`](https://github.com/friedt/kenteken-check-NL-RDW), **MIT** 1,082 B
+`b0f5fd8d17f2`, 7★ and the freshest client on the plane) → normalise to one VIN-keyed series with
+`mickeyl/LTSupportAutomotive` for VIN decoding → run monotonicity and plausibility checks adapted from
+[`tkachakech/fuel-fraud-forensics`](https://github.com/tkachakech/fuel-fraud-forensics) (**MIT**, 1,067 B
+`388de577e17a`, 0★ — the only permissive forensic tool on the plane) → **flag the import, not the car**.
+
+**The commercial hook, and it is the EU's own new rule.** `N145`'s package has the registration state
+**accept a test certificate issued in another member state for six months**. **That is a cross-border
+document-acceptance rule arriving on the same instrument as the odometer-recording duty — so the
+reconciler is in scope of the same transposition project** (joins `P42`).
+**Assumption:** only two member states currently expose a usable channel, so for the other 25 this is a
+**document-and-workshop** reconciler, not an API one, until their registers exist.
+
+## P522 🆕 — The mileage-integrity service for a market whose federal register has no client (North America)
+
+**The gap, measured.** `nmvtis` → **9 repositories, 0 at ≥10★**, and the only implementation that reports
+to it is [`Ptcd/junkyard-management-standalone`](https://github.com/Ptcd/junkyard-management-standalone)
+(**no licence file**, 14 names probed) — **a junkyard system, not a mileage product**. The duty is old and
+strong (**Truth in Mileage Act**; disclosure content and exemptions in **49 CFR Part 580**) and the
+reported scale is large (**NHTSA's long-standing estimate of ~450,000 vehicles/year**; consumer losses
+cited above **US$1bn**; **Wisconsin detections rose 1,736 → 5,961 between 2023 and 2024** with
+**US$36.8M** estimated buyer losses). **Canada, independently: CARFAX Canada reported 20,642 vehicles with
+suspected rollbacks** from reports ordered in 2025, released **May 2026**, and **OMVIC attributes ~1,500
+cases to unlicensed "curbsiders"**.
+
+**The wiring.** There is no open channel to call, so the reading must be taken from the vehicle:
+`mickeyl/LTSupportAutomotive` (VIN + OBD2) + [`navyansh1/CAR-OBD-Dashboard-AI`](https://github.com/navyansh1/CAR-OBD-Dashboard-AI)
+(**MIT**, 1,073 B `d09c59e60f35`, **29★** — the best-starred permissive reader on the plane) for the live
+read → `Garcy99/OpenOBD` for **cross-module consistency** → the disclosure artefact itself as the output.
+⚠️ **Do not fork [`go4vik/CAR-OBD-Dashboard-AI`](https://github.com/go4vik/CAR-OBD-Dashboard-AI): licence
+sha and description are identical to `navyansh1`'s and it is a clone pushed 7 days later** (`N148`).
+
+**The boundary, and it is the pricing argument.** 🔴 **Part 580 exempts older model years from written
+disclosure** (one source states model years 2010 and older; ⚠️ **not confirmed against the eCFR, which is
+unreachable from this environment — verify before quoting**). **The exempt tail is exactly the high-fraud
+population, so a product scoped to the statutory duty misses the cases. Scope to the transaction, not to
+the disclosure form.** **Boundary unchanged across P520–P524: the agent computes, assembles and
+recommends; the accountable human signs the disclosure.**
+
+## P523 🆕 — The export-certificate verification gate (APAC, and the one place on this plane with a proven criminal loss to price against)
+
+**Why here.** The **New Zealand** conviction (`N146`) is this plane's only quantified criminal outcome:
+**174 trucks**, **48,674,800 km**, **NZ$5.6M** profit, **2y5m** imprisonment, **NZ$315,000** company
+penalty — and the fraud **passed compliance on forged Japanese export certificates**. 🟢 **The upstream
+truth exists**: Japan's used-vehicle trade runs an industry-wide **Odometer Management System
+(走行管理システム)** that dealers use to settle disputed mileage.
+
+**The wiring.** A document-integrity gate ahead of compliance entry: OCR + field extraction on the export
+certificate → cross-check the declared figure against (a) the in-vehicle read
+(`mickeyl/LTSupportAutomotive` + `navyansh1/CAR-OBD-Dashboard-AI`), (b) **cross-module consistency**
+(`Garcy99/OpenOBD`), (c) auction/history evidence where obtainable → **a refusal-to-certify verdict with
+the evidence attached**, which is what a border authority can act on.
+
+**Honest gaps that set the price.** ⚠️ **The integration route into the Japanese Odometer Management System
+was NOT investigated** and it decides whether leg (c) is an API or a PDF pile — **the single highest-value
+unknown in this recipe.** **China returned nothing** on this plane despite a targeted bilingual query
+(`N156` region note) — **do not scope a China leg from this pass.** **India has no statutory hook at all**
+(`N156`), so an India build is a private-marketplace product, not a compliance one.
+
+## P524 🆕 — Capture the reading at the inspection that already happens (LATAM, and it is the cheapest entry on the plane)
+
+**Why LATAM is not a greenfield despite zero supply.** Measured open supply is **zero by three queries in
+two languages** (`quilometragem` 163/**0**, `odometro` 89/**0**, `kilometraje adulterado` **0**/**0**) —
+**but the capture event already exists and is already compulsory.** **Chile:** the **revisión técnica
+(PRT)** records mileage at every inspection — a dated, periodic, state-mandated reading, i.e. precisely
+Car-Pass's input, already being collected. **Brazil:** **Detran-SP restored public display of inspection
+history in May 2026**, and tampering is prosecuted as **estelionato, art. 171 Código Penal (1–5 years)**
+with civil recovery as **vício oculto** under the CDC. **Argentina:** two 2026 judgments under the
+**Ley de Defensa del Consumidor** awarded **AR$2,000,000** and **AR$6,000,000** for adulterated mileage.
+**Mexico:** **no centralised odometer register exists**; the hook is fraud under the Código Penal Federal
+plus the LFPC duty to describe used goods truthfully.
+
+**The wiring, and it is deliberately the smallest build in this set.** At the PRT/vistoria lane: read with
+`navyansh1/CAR-OBD-Dashboard-AI`, decode identity with `mickeyl/LTSupportAutomotive`, store a VIN-keyed
+append-only series, and expose **one endpoint** — `N144` says the endpoint is the whole product. Then the
+series, not an expert report, becomes the evidence in the consumer claims that LATAM courts are **already
+deciding** (hence the awards above). **Reference the outcome, not the technology: Belgium cut fraud ~40-fold
+with an ordinary database plus a statutory obligation** (`N149`), and **do not propose a ledger** (`N147`).
+
+**Conflicts recorded, not resolved.** 🔴 **Chile's sources directly contradict each other** — one says
+odometer tampering is fraud and falsification, another says **no law protects the used-car buyer**, a third
+points to SERNAC under the consumer statute. **Do not state Chile's legal position; state that the reading
+exists at the PRT, which is verifiable and is what the product needs.** ⚠️ The widely repeated Brazilian
+claim that **"7 in 10" used cars have adulterated mileage** is a third-party citation with **no
+retrievable methodology — carried as a flag, never quoted to a client.**
 
 ## 🔁 New on 2026-12-04 (fourteenth pass, pase 24) — **P516–P519**, the safety-recall / defect-notification plane
 

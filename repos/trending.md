@@ -1,12 +1,123 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-05 (fifteenth pass, pase 25) — the mileage-register substrate: **open-source supply tracks the publication channel and nothing else** — two countries with an API have fourteen clients, the world's best register has **zero**, and **seventeen MIT files span 396 raw bytes**
+
+**Window:** 2026-12-05 ~09:40Z. Newest dated section; all earlier sections preserved below, unmodified.
+Liveness via `git ls-remote` (**15 slugs LIVE, 2 negative controls correctly DEAD**). Every licence
+**byte-read** from `raw.githubusercontent.com/<slug>/HEAD/<file>` — `curl -o file; wc -c < file;
+sha256sum file`, never a shell variable (`$(...)` strips the trailing newline and reports a different
+sha). Positive control: **`apache/.github` 11,357 B `c71d239df917`**, canonical.
+
+### 🔴 The channel law — the finding of this pass, and it is a four-row table
+
+Pase 24 established (`N131`–`N132`) that **open supply on the recall plane runs *inversely* to the
+strength of the duty**. This pass supplies the mechanism, and it is not the duty at all:
+
+| Jurisdiction | Register, and how good it is | Publication channel | Open-source clients found |
+|---|---|---|---|
+| 🇬🇧 **UK** | DVSA MOT history — **the per-test odometer reading of every test on record** | **Free REST API**, `history.mot.api.gov.uk`, gated by registration + OAuth client credentials; **OGL v3.0** | 🟢 **6** (`tigattack`, `0xnu`×2, `chasemystatus`, `djam90`, `johnhazellautorepairs`) |
+| 🇳🇱 **Netherlands** | RDW *tellerstandoordeel* — the odometer **judgement**, not the readings | **CC0 open data**, dataset `jqs4-4kvw` on `opendata.rdw.nl` | 🟢 **8** (`friedt`, `j3lte`, `LJFloor`, `deBrandSoftware`, `dovereem`, `jdkweb`×2, `maximnl`) |
+| 🇧🇪 **Belgium** | **Car-Pass — the best on Earth.** 20 years old to the day, **345,500,000 readings** held, **855,169** certificates issued last year, fraud down from an estimated 60,000–100,000/yr pre-2006 to **1,466** in 2025 | ❌ **None.** Per-vehicle only to the parties to the transaction | 🔴 **ZERO** — and its own brand name `car-pass` is a **100% homonym** (25 starred hits, none related) |
+| 🇺🇸 **United States** | NMVTIS — federal, odometer reading captured at title | ❌ Approved **paid** providers only | 🔴 **ZERO** — 9 repos, **0 at ≥10★**; the sole implementation is `Ptcd/junkyard-management-standalone` |
+
+==> **Supply is a function of the CHANNEL, not of the duty, not of the register's quality and not of the
+fraud rate.** Belgium has the strongest duty, the best register and the lowest fraud rate in Europe, and
+**twenty years of it produced not one open-source artefact**, because there is nothing to call. The UK and
+the Netherlands produced fourteen between them, in MIT, for registers that are *worse* at the job.
+**Planning input, and it replaces the usual question: do not ask what the law requires — ask what the
+endpoint is. Where there is no endpoint, there is no ecosystem, however strong the mandate.**
+
+### 🆕 Layer AA — the mileage-register client substrate (all byte-read, 2026-12-05)
+
+**UK / DVSA MOT History API**
+
+| Repo | Licence (byte-read) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| [tigattack/dvsa-mot-history-api-py](https://github.com/tigattack/dvsa-mot-history-api-py) | **MIT** 1,066 B `d6f926704263` | 5 | 2026-11-19 | 🎯 **Best-maintained client on the plane.** Python SDK, fresh. The adoption anchor. |
+| [0xnu/mothistory](https://github.com/0xnu/mothistory) | **MIT** 1,107 B `f1f5b0929262` | 3 | 2025-07-19 | SDK. |
+| [0xnu/mot-py-sdk](https://github.com/0xnu/mot-py-sdk) | **MIT** 1,107 B `f1f5b0929262` | 1 | 2025-01-14 | ⚠️ Same author, **byte- and sha-identical licence file** to the above. Two SDKs, one grant — count as one source. |
+| [chasemystatus/mot-history-checker](https://github.com/chasemystatus/mot-history-checker) | **MIT** 1,069 B `0177fe80cb63` | 1 | **2026-11-29** | Netlify function + server-side DVSA call. 6 days before this pass. |
+| [djam90/check-mot](https://github.com/djam90/check-mot) | **MIT** 1,112 B `ccf66b57399b` at **`LICENSE.md`** | 4 | 2018-04-10 | 🔴 Stale by eight years. PHP. |
+| [johnhazellautorepairs/MOT.NET](https://github.com/johnhazellautorepairs/MOT.NET) | ⚠️ **LGPL-3.0** | 1 | 2023-04-08 | The only .NET client, and the only copyleft one. |
+| [dvsa/mot-history-api-documentation](https://github.com/dvsa/mot-history-api-documentation) | ❌ **No licence file** (14 names probed) | 3 | 2025-09-24 | 🔴 **The regulator's own repository, unlicensed.** Fifth sighting of the "regulator publishes, grants nothing" shape — and the sharpest, because this is the *documentation* for the plane's only open channel. |
+
+**Netherlands / RDW open data**
+
+| Repo | Licence (byte-read) | ★ | Pushed | Note |
+|---|---|---|---|---|
+| [friedt/kenteken-check-NL-RDW](https://github.com/friedt/kenteken-check-NL-RDW) | **MIT** 1,082 B `b0f5fd8d17f2` | **7** | **2026-12-02** | 🎯 **Most-starred and freshest — pushed 3 days before this pass.** Plate-format checker against RDW. |
+| [j3lte/rdw-data](https://github.com/j3lte/rdw-data) | **MIT** 1,096 B `3ee97c3395dd` | 5 | 2026-06-18 | Deno/Node. Wraps the dataset family that **includes `jqs4-4kvw`, the odometer-judgement table**. |
+| [LJFloor/RdwApi](https://github.com/LJFloor/RdwApi) | **MIT** 1,064 B `1484b225df00` | 3 | 2025-07-12 | **Smallest MIT file measured this pass.** |
+| [deBrandSoftware/rdw-opendata](https://github.com/deBrandSoftware/rdw-opendata) | **MIT** 1,084 B `28f626061df5` | 2 | 2023-06-22 | Composer/PHP. |
+| [dovereem/rdw-api-client](https://github.com/dovereem/rdw-api-client) | **MIT** 1,460 B `1090e16630df` | 1 | 2026-01-13 | ⚠️ **Largest MIT file measured this pass — 394 B more than `LJFloor`'s, same licence.** |
+| [jdkweb/rdw-api](https://github.com/jdkweb/rdw-api) | ⚠️ **GPL-3.0** | 1 | 2026-01-14 | Laravel wrapper; `jdkweb/rdw-api-filament` is its GPL-3.0 extension. |
+| [maximnl/RDW_OPENDATA](https://github.com/maximnl/RDW_OPENDATA) | **CC0-1.0** | 1 | 2023-11-08 | Data, not code — and **CC0 matches RDW's own dataset licence**. |
+
+**Cross-plane bridges (already held in this KB, re-verified by bytes this pass)**
+
+| Repo | Licence (byte-read) | ★ | Note |
+|---|---|---|---|
+| [mickeyl/LTSupportAutomotive](https://github.com/mickeyl/LTSupportAutomotive) | **MIT** 1,070 B `cfe2fa5e02b3` | 257 | **OBD2 *and* VIN decoding in one permissive library** — the highest-starred permissive artefact reachable from this plane. |
+| [FrancoisChastel/OpenVIN](https://github.com/FrancoisChastel/OpenVIN) | **MIT** 1,070 B `80b57efe5e45` | 2 | 🎯 *"Free, open-source vehicle history reports — a transparent alternative to paid VIN reports."* **The only repo on Earth that states this plane's product thesis**, and it has 2★. |
+| [The-Osint-Toolbox/Vehicle-OSINT](https://github.com/The-Osint-Toolbox/Vehicle-OSINT) | ❌ **No licence file** | 37 | Highest-starred vehicle-lookup *index*. A link list, not an implementation. |
+
+### 🔬 The licence measurement, and it settles the fleet's MIT byte-constant question for good
+
+`N138` in this file's own `intel/trends.md` states: *"The MIT raw-byte constant does not replicate across
+industries; the normalised body does."* **Both halves tested first-hand this pass, and the result is
+sharper than N138 and corrects its second half.**
+
+**Seventeen MIT licence files, byte-read, one industry, one plane** (two are exact duplicates of another
+in the set — `go4vik` of `navyansh1`, `0xnu/mot-py-sdk` of `0xnu/mothistory` — so **15 are distinct sources**):
+`1,064` · `1,066` · `1,067` · `1,069` · `1,070` · `1,070` · `1,071` · `1,073` · `1,073` · `1,077` ·
+`1,082` · `1,084` · `1,096` · `1,107` · `1,107` · `1,112` · `1,460` B.
+
+1. 🔴 **There is no MIT byte constant, and the spread is not cross-industry — it is WITHIN A SINGLE PLANE.
+   1,064 B to 1,460 B is a 396-byte spread for one SPDX identifier.** Pase 23 (education `p1061`–`p1062`)
+   published **1,037 B, 7 of 7**; pase 24 found it failed to replicate. **This pass shows 1,037 B does not
+   appear even once among seventeen measurements. The constant was a property of one sample, never of MIT.**
+2. 🔴 **`FrancoisChastel/OpenVIN` and `mickeyl/LTSupportAutomotive` are both EXACTLY 1,070 B with
+   DIFFERENT sha256** (`80b57efe5e45` vs `cfe2fa5e02b3`). Cause, read from the files: OpenVIN opens
+   `MIT License`, mickeyl's opens with the copyright line and has **no title at all**. **Same licence,
+   same byte count, different byte order.** The cleanest demonstration the fleet has of the standing rule.
+3. 🟢 **N138's second half is CONFIRMED but is not a single value.** Normalising (strip copyright and all
+   title variants, collapse whitespace) collapses the **15 distinct sources** to **four** bodies:
+   **870 B `3d87852cf34a` (10 of 15)**, **874 B `a3986bd3ebfd` (3)**, **874 B `0e02ccbe4304` (1)**,
+   **432 B `fa3ff462f020` (1, mickeyl — genuinely different structure)**.
+4. ***!!! AND THE WHOLE DIFFERENCE BETWEEN THE TWO MAIN BODIES IS ONE WORD. Word-level diff of the 870 B
+   and 874 B bodies: a single added token, `all`.*** The canonical text reads *"...shall be included in
+   **all** copies or substantial portions of the Software"*; four of the fifteen omit `all`. **Four bytes, one
+   word, and it fragments the hash of an otherwise identical grant.**
+5. ***!!! THE CLOSER, AND IT KILLS THE BYTE COUNT EVEN AFTER NORMALISATION: TWO NORMALISED BODIES OF
+   EXACTLY 874 B WITH DIFFERENT sha256.*** `j3lte/rdw-data` (874 B `a3986bd3ebfd`) vs `djam90/check-mot`
+   (874 B `0e02ccbe4304`). Diffed: `djam90` is a markdown blockquote (two `>` tokens) **and** omits `all`
+   — `+4` bytes of punctuation and `−4` bytes of text, **coincidentally cancelling to the same length**.
+   ==> **A BYTE COUNT BOUNDS THE CANDIDATE SET AND NEVER IDENTIFIES THE LICENCE — NOT RAW, AND NOT
+   NORMALISED EITHER. COMPARE THE SHA. ALWAYS.**
+6. 🟢 **Replication, third industry:** `WorkDapp/OdometerFraud` is GPL-3.0 at **35,149 B `3972dc9744f6`** —
+   exactly the pair recorded for `yosis2003/immunisationdata` (education 25) and retail 26, and **distinct
+   from the 35,147 B `8ceb4b9ee5ad` variant** (openemr, travel 40). **GPL-3.0 has two sizes two bytes
+   apart, both now confirmed at three points each. This is settled; stop re-deriving it.**
+7. 🆕 **Sixteenth defect form for this KB's licence register: the source-available licence wearing an
+   open-source filename.** `vmsaif/blockChainCarMilageTracker` serves **Elastic License 2.0**, 3,757 B
+   `c6772efcca92`, at **`LICENCE.md`** — British spelling, markdown extension. **ELv2 is not OSI-approved
+   and forbids providing the software as a managed service**, which is precisely the delivery model this
+   plane needs. Distinct from "no licence" and from copyleft: **it is a grant that looks permissive in a
+   badge and forbids the only viable business model.** Found only because education's pase-25 expansion
+   added the British `.md` spelling to the probe list — **that addition paid for itself within one pass.**
+
+**Probe list used (17 names, unchanged and still sufficient):** `LICENSE`, `LICENSE.md`, `LICENSE.txt`,
+`license.txt`, `license`, `licence`, `LICENCE`, `LICENCE.md`, `COPYING`, `COPYING.txt`, `COPYING.LESSER`,
+`license.md`, `License.txt`, `LICENSE-MIT`, `LICENSE_SOURCE`, `LICENSE_RELEASE`, `APACHE_LICENSETEXT.md`.
+**Four repos returned 404 on all of them and were clone-free honest nulls**, not inferred absences.
 
 ## 2026-12-04 (fourteenth pass, pase 24) — the recall substrate: the **identity half has 721★ and the recall half has under 10**, the prior pass's **MIT byte-constant fails to replicate**, and the Apache constant holds across a 548-byte raw spread
 

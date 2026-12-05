@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -2302,3 +2302,61 @@ subrogation — and the answer there is different.
 | [api-evangelist/acord](https://github.com/api-evangelist/acord) · 5★ | ❌ **No licence**, and an API-spec *catalogue* rather than an implementation. **The only ACORD-shaped repo that exists** — see N70. |
 | [rebrowser/copart-dataset](https://github.com/rebrowser/copart-dataset) · 9★ | ❌ No licence; a **salvage-auction scraper**, not a total-loss artefact. |
 | `danderfer/Comp_Sci_Sem_2` · 229★ | ❌ **Collision reconfirmed** — already held in this KB as a university course repo. Still the top hit for `car damage`. |
+
+## 🧭 New on 2026-12-05 (fifteenth pass) — the **odometer / mileage-integrity** plane: the agent tier is **twelve repositories with zero stars between all twelve**, and the tier that *does* exist sits under the vendor noun, not the legal one
+
+**Method, 2026-12-05.** Liveness by `git ls-remote` (**15 LIVE, 2 negative controls correctly DEAD**).
+Every licence **byte-read** from `raw.githubusercontent.com/<slug>/HEAD/<file>` via
+`curl -o file; wc -c < file; sha256sum file` — **never a shell variable**, which strips the trailing
+newline and reports a false sha. Positive control **`apache/.github` 11,357 B `c71d239df917`** (canonical).
+Metadata from `gh api -X GET search/repositories`. **This closes a nomination this file has carried for
+several passes** (`agents/top.md:1099`: `odometer fraud detection` → **0 repos**).
+
+### The on-plane agent tier — thirteen artefacts probed, and the star column is the finding
+
+| Agent / artefact | Licence (byte-read) | ★ | Pushed | Verdict |
+|---|---|---|---|---|
+| 🎯 [navyansh1/CAR-OBD-Dashboard-AI](https://github.com/navyansh1/CAR-OBD-Dashboard-AI) | **MIT** 1,073 B `d09c59e60f35` | **29** | 2026-11-24 | **The best-starred permissive artefact reachable on this plane.** Live OBD-II dashboard over cheap ELM327 adapters: health check, per-cylinder data. It **reads** mileage; it does not judge it. |
+| 🎯 [tkachakech/fuel-fraud-forensics](https://github.com/tkachakech/fuel-fraud-forensics) | **MIT** 1,067 B `388de577e17a` | 0 | 2026-04-14 | **The only permissive forensic tool on the plane.** Python; detects systemic irregularities **and odometer falsification**. Permissive, live, unknown — the clearest adopt-and-extend candidate here. |
+| 🎯 [Garcy99/OpenOBD](https://github.com/Garcy99/OpenOBD) | **MIT** 1,077 B `c3bbc4dc6b63` | 0 | 2026-11-27 | Already held in this KB. **Odometer-and-VIN consistency across modules** — the actual detection primitive, since cross-module disagreement is the tampering signature, not a low reading. |
+| 🎯 [FrancoisChastel/OpenVIN](https://github.com/FrancoisChastel/OpenVIN) | **MIT** 1,070 B `80b57efe5e45` | 2 | 2026-08-29 | *"Free, open-source vehicle history reports — a transparent alternative to paid VIN reports."* **The only repository on Earth that states this plane's product thesis**, and it has two stars. |
+| [yycc99876-code/vehicle-lifecycle-recorder](https://github.com/yycc99876-code/vehicle-lifecycle-recorder) | **MIT** 1,071 B `326967125d95` | 0 | 2025-12-14 | DApp smart contract for mileage + history. Permissive — and a ledger, which is **not** the mandated artefact (`N147`). |
+| ⚠️ [go4vik/CAR-OBD-Dashboard-AI](https://github.com/go4vik/CAR-OBD-Dashboard-AI) | **MIT** 1,073 B `d09c59e60f35` | 0 | 2026-12-01 | 🔴 **A clone, not an upstream.** Byte- **and sha-identical** licence to `navyansh1` plus an identical description, pushed 7 days later. **Counting it as supply double-counts one artefact.** |
+| [Zoran-Janjic/truemeter-api](https://github.com/Zoran-Janjic/truemeter-api) | ❌ **No licence file** (17 names) | 0 | 2025-11-29 | The only **ML inference service** aimed at the duty itself (FastAPI, odometer-fraud detection in used cars). **Unusable as published.** |
+| [BenasKc/SKAM-odometer-fraud](https://github.com/BenasKc/SKAM-odometer-fraud) | ❌ **No licence file** | 0 | **2026-11-27** | Freshest on the plane — **8 days before this pass**. No description, no licence, no readme. |
+| [iclaudiumihaila/chatgpt-uk-mot-checker](https://github.com/iclaudiumihaila/chatgpt-uk-mot-checker) | ❌ **No licence file** | 0 | 2025-11-17 | An LLM app over the DVSA MOT history — i.e. an agent over **the only machine-readable government mileage channel on the plane**. Unlicensed. |
+| [romkravets/freecartop](https://github.com/romkravets/freecartop) | ❌ **No licence file** | 0 | 2026-07-22 | AI listing analyser for the **Ukrainian** market, naming odometer fraud explicitly. The only EMEA-origin agent found — and Ukraine is a **9.5% rollback** market. |
+| [Ptcd/junkyard-management-standalone](https://github.com/Ptcd/junkyard-management-standalone) | ❌ **No licence file** | 0 | 2025-07-02 | 🔴 **The only NMVTIS-reporting implementation that exists**, and it is a junkyard management system. |
+| [WorkDapp/OdometerFraud](https://github.com/WorkDapp/OdometerFraud) | ❌ **GPL-3.0** 35,149 B `3972dc9744f6` | 0 | 2024-05-30 | Copyleft and stale. Byte/sha pair is now a **four-industry constant** — see `N152`. |
+| [vmsaif/blockChainCarMilageTracker](https://github.com/vmsaif/blockChainCarMilageTracker) | 🔴 **Elastic License 2.0** 3,757 B `c6772efcca92`, at **`LICENCE.md`** | 0 | — | **Not open source.** ELv2 forbids offering the software as a managed service — the one delivery model this plane needs. Found only via the British `.md` spelling (`N153`). |
+
+**Licence shape: 5 permissive of 13 · 5 with no licence file at all · 1 GPL-3.0 · 1 ELv2 — and one of the
+five permissive is a clone.** ==> **Distinct, permissive, on-plane artefacts: four.** Counting repos
+overstates supply roughly 3×; counting stars reports it correctly as **nil**.
+
+### 🔎 Where the supply actually is — the category noun beats both the legal noun and the brand
+
+| Query | TOTAL | ≥10★ | Reading |
+|---|---|---|---|
+| `odometer fraud` / `odometer rollback` / `mileage fraud` / `odometer tampering` | 13 / 6 / 5 / 5 | **0 / 0 / 0 / 0** | 🔴 The legal noun is a desert in four spellings. |
+| `mileage rollback detection` | **0** | **0** | 🔴 **Absolute zero — the query returns nothing at all.** |
+| `odometer reading` | 121 | **0** | Readers exist; none adopted. |
+| `nmvtis` | 9 | **0** | 🔴 The US federal register has no adopted client. |
+| `odometer management system` | 12 | **0** | Japan's industry term. Desert. |
+| `vehicle history report` | 136 | **4** | 🟢 **The category noun. The supply is here.** |
+| `carfax` | 303 | **2** | 🟢 The commercial category's brand. |
+| `obd mileage` | 11 | **4** | 🟢 **Highest ≥10★ density of any on-plane query.** |
+| `vin check history` | 25 | **1** | 🟢 |
+| `car-pass` | 1,580 | 25 | 🔴 **100% homonym — not one of the 25 is related.** See `N151`. |
+| `quilometragem` / `odometro` / `kilometraje adulterado` | 163 / 89 / **0** | **0 / 0 / 0** | 🔴 **LATAM: zero, by three queries in two languages.** |
+
+### 🔴 Declared gaps this pass
+
+- 🔴 **No agent exists for the thing the EU just mandated.** `N145`: member states must record periodic-test
+  odometer readings in national registers. **There is no permissive artefact that ingests, validates and
+  serves a mileage series — the four distinct permissive artefacts all stop at the reading.**
+- 🔴 **No regional origin outside NA/EU, again.** The only non-NA/EU-origin agent on this plane is
+  `romkravets/freecartop` (Ukraine, **unlicensed**). **No APAC- or LATAM-origin permissive agent exists.**
+- 🔴 **China returned nothing** on this plane despite a targeted bilingual query. **Declared, not inferred.**
+- ⚠️ **The Japanese Odometer Management System (走行管理システム) integration route was not investigated** —
+  it decides whether `P523` is an API build or a document pile. **The highest-value unknown left open.**

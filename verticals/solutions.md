@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -1414,3 +1414,59 @@ The bridge artefact between those planes and this one is
 [`mickeyl/LTSupportAutomotive`](https://github.com/mickeyl/LTSupportAutomotive) (MIT, 257★) — **OBD2 *and*
 VIN decoding in one permissive library**, which is why it appears in both `repos/foundations.md` §Q1 and
 the diagnostics layer.
+
+## 🧭 New on 2026-12-05 (fifteenth pass) — mileage integrity: **the platform tier is NOT empty for once, and the answer is a telematics platform that already has odometer as a first-class field**
+
+**Eleven consecutive passes of this file have recorded an empty or absent platform tier on the plane of
+the day.** This pass breaks that run, and the artefact is strong, permissive, enormous and shipping today.
+
+### 🥇 The platform: Traccar — Apache-2.0, 8,270★, pushed **2026-12-05** (the day of this pass)
+
+[**traccar/traccar**](https://github.com/traccar/traccar) — **Apache-2.0**, byte-read **11,358 B
+`cfc7749b96f6`**, **8,270★**, pushed **2026-12-05**. Open-source GPS/telematics server with device
+management, geofencing, reports and computed attributes.
+
+🟢 **And odometer is not an afterthought in it — it is a named model attribute, read from the source, not
+from the README** (which does not mention it at all): `src/main/java/org/traccar/model/Position.java`
+declares **`KEY_ODOMETER = "odometer"`**, **`KEY_ODOMETER_SERVICE = "serviceOdometer"`** and
+**`KEY_ODOMETER_TRIP = "tripOdometer"`** — **three distinct odometer concepts** (total, service-interval,
+trip) plus a `ComputedAttributesHandler` for deriving values. ==> **This is the "adopt the platform, build
+the agent above it" model that `P17`/`P43` already use in this KB, and for the first time on a compliance
+plane the platform is permissive, huge, and already holds the exact field the mandate is about.**
+
+**Why that matters commercially, precisely.** `N145`: the EU's 2 December 2026 agreement extends odometer
+reporting to readings **between** periodic tests, **including from connected vehicles**. **Traccar is
+already the open-source connected-vehicle reading collector.** The missing piece is not the collector; it
+is the **register and its endpoint** (`P520`), plus the **plausibility logic** — and Traccar's computed
+attributes are the natural seam to attach it to. ⚠️ **Boundary stated: Traccar collects from devices it
+manages; it is not a register of record and has no notion of a statutory reading, a workshop
+attestation or a jurisdiction's duty. Those are the build.**
+
+### The adjacent business platforms that already hold an odometer field (verified by bytes, 2026-12-05)
+
+| Platform | Licence (byte-read) | ★ | Fit, and the licence consequence |
+|---|---|---|---|
+| [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ **LGPL-3.0** 43,529 B `abc09dad5f84` — **badge reads `NOASSERTION`** | 56,331 | Fleet module records odometer readings per vehicle. **Biggest customisable business platform here.** 🔴 **LGPL-3.0, so the SOW needs legal review on linking — and the badge is wrong** (`N`-register item 4 in `repos/foundations.md` §AA). |
+| [frappe/erpnext](https://github.com/frappe/erpnext) | ⚠️ **GPL-3.0** 35,149 B `3972dc9744f6` at **`license.txt`** | 41,895 | Vehicle/fleet management with odometer logging. 🔴 **Copyleft.** **And a seven-name licence probe reports this project as unlicensed** — see the false-negative finding in `§AA`. |
+| [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | ⚠️ **GPL-3.0** 35,151 B `e79e9c8a0c85` (`COPYING`) | 7,930 | ERP/CRM with fleet add-ons. 🔴 Copyleft, **and a third distinct GPL-3.0 byte size**. |
+| [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | 🔴 **AGPL-3.0** 34,353 B `cf968c541adc` | 5,074 | Fleet/logistics platform. 🔴 **Network copyleft — the worst licence shape for a hosted register.** Excluded from `P520`–`P524` for that reason. |
+
+==> **The licence gradient of this plane's platform tier is unusually clean and it points one way: the only
+permissive option is Traccar, and the four large business platforms are all copyleft (LGPL/GPL/AGPL).**
+**Planning input: a hosted mileage register built on Odoo, ERPNext, Dolibarr or Fleetbase carries a
+copyleft obligation on the service; built on Traccar it does not. Quote accordingly.**
+
+### 🔴 What does not exist, stated so the silence is not read as coverage
+
+- 🔴 **There is no open-source mileage register platform.** Not one. The instrument that works — **Car-Pass,
+  345,500,000 readings, fraud cut roughly 40-fold in twenty years** — is a **statutory non-profit running
+  a closed database**, and it publishes **no code and no API** (`N149`).
+- 🔴 **No vertical platform models a jurisdiction's mileage-recording duty.** None of the five above has a
+  concept of a statutory reading, an authorised workshop attestation, or a register of record.
+  ⚠️ **Established by vocabulary census and source/metadata reading — the five platforms' data models were
+  not opened field by field. Strong inference, not a measurement.**
+- 🔴 **No platform exists for the EU's new between-tests reporting leg** (`N145`), which is the part that
+  needs workshops and connected vehicles to feed one register. **Traccar covers the vehicle side only.**
+- 🔴 **carVertical, CARFAX, CARFAX Canada, AutoCheck and Car-Pass are all proprietary.** The plane's entire
+  commercial category is closed; **`FrancoisChastel/OpenVIN` (MIT, 2★) is the only open artefact that even
+  claims the category**, and it is one person's project.
