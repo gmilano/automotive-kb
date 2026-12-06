@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,86 @@ updated: 2026-12-05
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## ☣️ New on 2026-12-06 (seventeenth pass, pase 27) — **P530–P534**, the dangerous-goods / hazardous-materials road-transport plane. **Every recipe below is shaped by `N170`, Gate 10: ask what the duty's output IS before asking whether it is buildable. A document exchanged between private parties has an institutional open base (EMEA, 626 files of Apache-2.0); a permission the state grants has none and never will (China); an inspection event has the inspector's checklist and nothing else (Brazil). And `N177` governs all five: the dangerous goods list itself is not available under any open licence, so every one of these recipes has the same first line item.**
+
+Every repo named below had its existence and **real default branch** settled with `git ls-remote --heads` on **2026-12-06** (21 live, 1 negative control dead), its licence **byte-read** over 10 filename variants with `sha256` against two canonical positive controls, and four of them were **cloned and read**.
+
+## P530 🆕 — The eFTI subset-conformance harness, generated from the regulator's own schema rather than hand-maintained (EMEA, and it is the plane's largest buildable asset)
+
+**Why this exists.** **Regulation (EU) 2020/1056 applies in full on 2027-07-09**, when competent authorities in every Member State must accept regulatory freight information presented electronically through a certified eFTI platform — and **Article 2 brings dangerous-goods information under ADR, RID and ADN (Directive 2008/68/EC) within scope**, consistent with ADR Chapter 5.4. The EU has already published the gate: `EFTI4EU/reference-implementation`, **Apache-2.0, 626 files, 40 live branches, pushed 2026-11-26**. 🔴 **So the work is not the gate. The work is that "one regulation" is 184 national subsets, and the subsets live inside a 1.3 MB XSD annotation (`N176`).**
+
+**Wiring.**
+
+| Step | Use | Note |
+|---|---|---|
+| 1. Gate and transport | [EFTI4EU/reference-implementation](https://github.com/EFTI4EU/reference-implementation) (**Apache-2.0**, 11,357 B `c71d239df917`) | Gate core, registry of identifiers, eDelivery AP connector, WS plugin. ⚠️ **Replace the authentication layer — the README says its OpenID model is "very limited" — and do not deploy as-is, which it also says** |
+| 2. Subset matrix | Parse `schema/xsd/consignment-common.xsd` (**1,303,764 B**) for `<subset id= status=>` | **22,573 tags, 184 identifiers, 26 member-state prefixes.** 🔴 **Treat `status` as a STRING, never an enum: 28 distinct values, positional compounds to 16 segments, and three single-instance anomalies (`c` lowercase once under `EL05`, `MS` once under `AT01`, `M/1` three times under `DE01`). A closed enum fails on 3 fields in 22,573 — too rare to catch in test, certain in production** |
+| 3. Test corpus | [EFTI4EU/efti-data-tools](https://github.com/EFTI4EU/efti-data-tools) (**Apache-2.0**) | Filters subsets and generates conformant random XML. **One run per subset gives you 184 free test corpora** |
+| 4. Discovery | [Rig14/eDelivery-SMP-SML](https://github.com/Rig14/eDelivery-SMP-SML) (**MIT**, 1,069 B `73f64abd4ac4`) | SMP/SML dynamic discovery worked example in the eFTI context |
+| 5. The DG fields specifically | 5 elements, **99 of 557 field definitions (17.8%)** | `dangerousGoods`, `dangerousGoodsIndicator`, `dangerousGoodsLogisticsPackage`, `loadedDangerousGoods`, `transportDangerousGoods` — plus `reportable quantity` and the **exemption-calculation** terms (`eFTI1751`, `eFTI1752`) that decide whether ADR applies at all |
+| 6. The data | 🔴 **Nothing open exists** | See **P532**. The schema says *which* field holds the UN number; it does not tell you the UN numbers |
+
+**Assumptions stated.** **No EUR-Lex, UNECE or Commission text was byte-read from this environment** — the 2027-07-09 date and the ADR Chapter 5.4 scope come from named-source search results including a UNECE working paper reference. ⚠️ **EUR-Lex also carries a separate "by 21 August 2027" Member State *reporting* obligation; do not confuse it with the application date.** **Confirm both against the Official Journal before contracting.**
+
+## P531 🆕 — The box-14 normaliser, which is the one job on this plane that genuinely needs a language model (Global, and the standard is already written)
+
+**Why this exists.** `NCB-Hazcheck/opendgd` states the problem better than this KB can: *"The IMDG Multimodal Dangerous Goods Form is standardised. The data behind it is not. Every shipper, forwarder, carrier and terminal holds the same declaration in a different shape, and box 14, the safety-critical goods description, is free text composed differently by every system. That means re-keying, transcription errors, and declarations that can't be checked automatically."* 🔴 **Free text in a safety-critical field, re-keyed between four parties, is a language problem with a legal consequence — and unlike most of this plane, it is not blocked by the missing data table, because the target shape is published.**
+
+**Wiring.**
+
+1. **Target shape:** `spec/opendgd.schema.json` — **29,700 B, 24 `$defs`** covering `dangerousGoodsItem`, `packaging`, `weights`, `flashpoint`, `temperatureControl`, `emergencySchedule`, `radioactive`, `fumigation`, `permit`, `cargoTransportUnit`, `qualifiers`. **Required at the root: `openDgdVersion`, `documentType`, `regulation`, `consignment`.** Licence: **CC BY 4.0** for the spec — free to adopt, attribution to *"OpenDGD by NCB Hazcheck"*.
+2. **Worked examples as your first eval set:** the repo ships three — **UN1090 acetone, UN3480 lithium battery, UN2915 radioactive**. **Three classes with three completely different mandatory field sets is a better starting eval than a hundred synthetic rows.**
+3. **Extraction:** the model's job is *free text → schema-valid JSON*, and the contract is **schema validation, not model confidence**. Reject, never coerce.
+4. **Rendering back to the legal artefact:** `tools/render-dgd/` (**Apache-2.0**) — a CLI plus `server.mjs`, `src/render.mjs`, a `watermark.mjs` and a DOCX template (`spec/form/opendgd-dgd-template.docx`). **You do not have to draw the form.**
+5. 🔴 **The gate that makes it sellable:** every field the model fills must carry provenance — source span, and `extracted` versus `defaulted` versus `human-entered`. **A declaration is a legal statement by the shipper; an unattributed model output cannot be one.**
+
+⚠️ **Scope honestly:** OpenDGD is **IMDG** (sea), multimodal in intent. **It is not ADR road, and it does not claim to be.** For a road-only client it is the best available canonical shape and a deliberate adaptation, not a drop-in.
+
+## P532 🆕 — Acquire the dangerous goods list, as a line item, before anything else is scoped (Global, and it is the plane's moat)
+
+**Why this exists.** `N177`: **six independent GitHub queries at `total_count` 0** for the UN dangerous goods list / ADR Table A / 49 CFR 172.101 Hazardous Materials Table. **There is no openly-licensed copy of the table that every system on this plane needs.** And the three near-misses each fail differently, which is what makes this a procurement question rather than a search question:
+
+| Route | What it is | Why it is blocked |
+|---|---|---|
+| [datasets/IMO-IMDG-Codes](https://github.com/datasets/IMO-IMDG-Codes) | 12★, *"Official IMDG Codes… as described by the IMO"* | 🔴 **No licence file (proven, `main`, 10/10 variants 404), over a copyrighted IMO publication. Two defects, not one** |
+| [kociembadamian/dangerous-goods-rest-api](https://github.com/kociembadamian/dangerous-goods-rest-api) | *"programmatic access to the full dangerous-goods database"* | 🔴 **No licence file (proven)** |
+| [ClarenceCheang/dangerous-goods-api](https://github.com/ClarenceCheang/dangerous-goods-api) | **MIT**, 8 MCP tools, 157 UN numbers | 🔴 **Cloned: 6 files. The table is on `fortitude21.com`, outside the grant, with no key and therefore no contract (`N183`)** |
+
+**The recipe, and it is commercial rather than technical.**
+
+1. **Price the licensed source first.** The authoritative texts are published works: UNECE sells ADR, the IMO sells the IMDG Code, and the US table is in the CFR. **Only the US route is public-domain-adjacent and it covers one jurisdiction.**
+2. **Scope to the client's actual UN numbers.** A chemical distributor ships tens of entries, not thousands. **`ClarenceCheang/dangerous-goods-api`'s own 157-liquid and 92-points coverage is the existence proof that a useful subset is small.**
+3. **Use the free artefacts as a VALIDATOR, never as the source.** Call the MCP server to check your table; do not let it be your table.
+4. 🔴 **Put the licence question in the statement of work in writing.** On this plane the most useful repositories are unlicensed, not permissive — **8 of 21 probed (38%) have no licence file at all, proven over 10 filename variants on the branch `ls-remote` actually returned.**
+5. **Then the derived assets become cheap:** segregation matrices, tunnel-code routing, placard rendering and 1.1.3.6 exemption arithmetic are all small logic over the table. **The table is the moat; the logic is a fortnight.**
+
+## P533 🆕 — Invert Brazil's inspection checklist into the carrier's pre-trip gate (LATAM, and the specification is free because the enforcer published it)
+
+**Why this exists.** `N180`: `produtos perigosos` returns **the richest on-plane yield of any regional query (~10 of 14)** and **every one is the inspector's side** — `checkpp` (*"Fiscalização de Produtos Perigosos — Checklist Automatizado"*), `fiscalizacap-prf-pp`, two `Fiscaliza-o-PP` apps, a `simulado`, a UN-data repo. **All 0★, all unlicensed.** 🟢 **And the reason is a gift: ANTT publishes an official Manual de Procedimentos de Fiscalização do Transporte Rodoviário de Produtos Perigosos (4th edition, 2021) under Resolução ANTT 6.056/2024 amending 5.998/2022, with DNIT operating STRPP. The exact list of things a vehicle will be measured against is a public document.**
+
+**Wiring.**
+
+1. **Derive the checklist from the official manual, not from the GitHub apps.** The apps are unlicensed and uneven; **the manual is the normative source and it is free.** Use the repos only to see which items practitioners find hard.
+2. **Invert the direction.** The enforcer asks *"is this vehicle compliant?"* at the roadside. The carrier needs *"will this vehicle pass?"* **before** dispatch. **Same item list, opposite moment, and the second one is worth money.**
+3. **Make it an exception queue, not a dashboard.** The deliverable is the list of loads that will fail, with the manual's clause cited per item.
+4. **Wire the register lookups** through [mcp-dir/antt_produtos_perigosos-mcp](https://github.com/mcp-dir/antt_produtos_perigosos-mcp) (**MIT**, 1,081 B `6998025002ea`) if the client accepts a metered dependency — ⚠️ **it is "pay per query with prepaid credit", so it is an operating cost per dispatch, and it must be modelled as one.**
+5. **Reach past Brazil deliberately.** [edwardfariasromero/entrenadores-hazmat](https://github.com/edwardfariasromero/entrenadores-hazmat) (Haz-Mat Uruguay / DNB, pushed **2026-12-04**, **no licence**) is the only other LATAM artefact found. **The region is not Brazil, but the open-source evidence almost is.**
+
+⚠️ **State the moving parts in writing.** ANTT's **audiência pública 005/2026** is revising the regulation; a Senate *projeto de decreto legislativo* to partially suspend Resolução 5.998/2022 was **returned for redistribution on 2026-04-14**; blog enforcement figures (**62 vehicles seized, 97 infraction notices**) have **no period and no official source**; and **no Planalto, ANTT or DOU text was byte-read from this environment.** 🔴 **Do not quote the clause numbers of a regulation under active revision without pulling the current DOU text.**
+
+## P534 🆕 — The "what does the law produce?" triage, run in week one, before a region is even chosen (Global, and it is Gate 10 as a billable deliverable)
+
+**Why this exists.** `N170`. Six jurisdictions, one duty, and the open-source supply is predicted not by wealth, not by regulatory maturity and not by state generosity, but by **what the duty's output is addressed to**. `N179` is the proof that the usual proxy fails: **on this plane EMEA is a year AHEAD of the United States on the identical sodium-ion/state-of-charge change — ADR 2027 final and in force 2027-01-01 versus HM-215R still an NPRM — while pase 26 found the same EMEA three years PAST a deadline with 17 member states in infringement.** ==> **"Regulatory maturity by region" is not a property of a region. Scoping on it is how an engagement picks the wrong continent.**
+
+**The triage, four questions, one page per jurisdiction.**
+
+1. **What does the law actually produce?** A **document** exchanged between private parties · a **rulebook** a human obeys · a **permission** the state grants · a **telematics stream** · an **inspection event**. 🔴 **This is the question, and the other three only refine it.**
+2. **Who are the counterparties, and do they need to interoperate with each other?** If two private parties must agree on a wire format, an open base will exist or can be created. **If the only counterparty is the state, it will not** (China: richest machine-mediated DG duty on Earth, two repositories, 0★, one admitted mock-up).
+3. **What is already published, and by whom?** ⚠️ **Check the enforcer as well as the obligee.** Brazil's open tier is entirely enforcement-side because the *fiscalização manual* is the only published spec (`N180`). **An official enforcement manual is a free requirements document and most engagements never look for one.**
+4. **Can you lawfully use what you find?** 🔴 **On this plane, 38% of probed repositories have no licence at all, and the two most useful — the full ADR goods database and the DATEX II roadside interface — are both among them.** Probe branches with `ls-remote` **before** licence files, enumerate **all** filename variants, and **read the file even when the API says `NOASSERTION`** — on this plane that label marked the single best-licensed artefact (`N175`).
+
+**Deliverable.** A per-jurisdiction page with an explicit **`interoperate` / `comply-only` / `state-monopoly` / `enforcement-mirror`** verdict, and a recommendation that follows mechanically: **build the gateway where parties interoperate; build the pre-trip gate where there is an enforcement mirror; sell advisory and refuse to quote software where the state is the sole counterparty.** ==> **On this plane the most valuable sentence a studio can deliver in week one is "the law here produces a permission, not a document, so there is nothing to integrate and here is what to do instead."**
 
 ## 🛡️ New on 2026-12-05 (sixteenth pass, pase 26) — **P525–P529**, the compulsory motor-insurance verification plane. **Every recipe below is shaped by `N157`, Gate 9: the first deliverable is never "a verification service" — it is the answer to "may a party acting on data that is not its own address this channel by machine, and under what instrument?" Of eight jurisdictions measured, exactly one says yes.**
 

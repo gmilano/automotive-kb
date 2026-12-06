@@ -1,12 +1,36 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-06 (seventeenth pass, pase 27) — the dangerous-goods substrate: **the European Union publishes its own gate under Apache-2.0 and hides the hard part in a 1.3 MB schema annotation** — and a licence measurement this pass **retires byte-length as an identifier of a licence body, fleet-wide, after twelve industries**
+
+**Layer AC added** to `repos/foundations.md`: the dangerous-goods document substrate. **Twelve rows, four tiers, four repositories cloned and read.**
+
+🔴 **THE METROLOGY FINDING OF THE PASS, AND IT INVALIDATES AN INSTRUMENT THIS FLEET HAS USED SINCE ITS FIRST INDUSTRY: TWO DISTINCT LICENCE BODIES CAN SHARE A BYTE COUNT, AND I PROVED IT TWICE IN ONE LOOP WITH A POSITIVE CONTROL.**
+
+| Licence | Bytes | `sha256` (12) | Where | Status |
+|---|---|---|---|---|
+| Apache-2.0 | **11,357** | `c71d239df917` | `apache/.github` (**positive control**), `EFTI4EU/reference-implementation`, `EFTI4EU/efti-data-tools` | 🟢 Canonical; reproduces the fleet constant exactly |
+| Apache-2.0 | **11,358** | `cfc7749b96f6` | `kishorjakkula/LatticePolicy`, `ChelseaKR/ctdl-validate` | 🟢 The fleet's recorded second body, **re-measured first-hand this pass from two industries' repos** |
+| Apache-2.0 | **11,358** | **`c95bae1d1ce0`** | `very-code-com/cargoboard-php` | 🔴 **NEW, AND IT COLLIDES ON BYTE COUNT WITH THE ROW ABOVE** |
+| MIT | **1,068** | `b71bd43a069c` | `rust-lang/rust` `LICENSE-MIT` (**positive control**) | 🟢 Reproduces the fleet constant exactly |
+| MIT | **1,068** | **`9890e1a3706a`** | `yasinganji207-design/erg-fa` | 🔴 **SAME BYTE COUNT, DIFFERENT TEXT** |
+
+**And I did not stop at the hashes — I diffed the bytes.** The two 11,358 B Apache bodies differ at exactly two places: one carries **a leading blank line** the other lacks, and one ends `…editor` where the other ends `…editori`. **A byte of leading whitespace traded against a byte in the final word.** The two 1,068 B MIT bodies are not even close: one opens `Copyright (c) The Rust Project Contributors` with narrow hard wrapping, the other opens `MIT License` with standard wrapping. ==> 🔴 **`deletions = f(byte count)` was never the claim, but `licence body = f(byte count)` was, and it is now falsified. The MIT band (1,048–1,184 B, twelve consecutive industries) and the Apache two-body population (education `p1065`) both survive as DESCRIPTIONS and both die as IDENTIFIERS. Quote `sha256`, always; quote bytes only alongside it** (`N174`).
+
+🔵 **THE `NOASSERTION` QUESTION IS RE-OPENED, AND THIS TIME THE LABEL CARRIES A POSITIVE SIGNAL.** The fleet's recorded position is that `NOASSERTION` carries no information in either direction (`technology p25`: MIT *or* Apache; `education p26`: a hand-written licence). **`NCB-Hazcheck/opendgd` is a third case and it inverts the sign.** Its 1,503 B `LICENSE` (`a3fa44800fea`) is a deliberate, well-drafted **dual** grant: spec, JSON Schema, OpenAPI and docs under **CC BY 4.0**; reference code, examples and conformance suite under **Apache-2.0**; trademarks expressly reserved; and the file ends with a valid **`SPDX-License-Identifier: CC-BY-4.0 AND Apache-2.0`**. ==> 🔴 **The API reports `NOASSERTION` not because the licensing is unclear but because a compound SPDX `AND` expression does not fit a single-value `license` field. `NOASSERTION` here means "my data model cannot hold this answer", not "the answer is unknown" — and it is the exact mirror of education `p1065`'s `elmo-schemas`, where the API published a confidently permissive label over two contradictory files.** ⇒ **`T157` gets its complement: enumerate the licence files AND read the one you find, because the best-licensed repository on this plane is the one the detector refuses to label** (`N175`).
+
+🔴 **LICENCE ABSENCE IS THE PLANE'S DOMINANT CONDITION, AND IT IS PROVEN, NOT INFERRED: 8 OF THE 21 REPOSITORIES PROBED (38%) HAVE NO LICENCE FILE AT ALL** — each absence established over **10 filename variants on the branch `ls-remote` actually returned**, after the branch was read first (three of them default to `master`, not `main`, and a `main` probe would have manufactured a false absence). The eight: `dgtina/tp1`, `mrl-amrl/DeepHAZMAT`, `datasets/IMO-IMDG-Codes`, `data-liberation-project/phmsa-hazmat-incident-reports`, `docrealm/docs-gb-13392`, `edwardfariasromero/entrenadores-hazmat`, `consejeroADR/web-adr`, `kociembadamian/dangerous-goods-rest-api`. ⚠️ **Two of them are the most useful artefacts on the plane** — the full ADR goods database and the DATEX II roadside interface — **and neither may legally be used.**
+
+🥇 **THE SUBSTRATE FINDING: THE EU SHIPPED THE PLATFORM AND PUT THE DIFFICULTY IN AN ANNOTATION.** `EFTI4EU/reference-implementation` is **626 files**; the hard part is one file, `schema/xsd/consignment-common.xsd`, **1,303,764 bytes**, parsed first-hand this pass: **22,573 `<subset>` conformance tags** across **184 distinct subset identifiers** over **26 member-state prefixes** plus **EU01–EU06**, **410 eFTI business terms**, **295 UN/CEFACT `unId`s**, **227 distinct element names**, **5 dangerous-goods elements** and **99 of 557 field definitions (17.8%) concerning dangerous goods**. 🔴 **The `status` vocabulary is not closed: 28 distinct values, positional compounds up to 16 segments, and three single-instance anomalies each from a different member state** (`status="c"` lowercase once at line 22051 under `EL05`; `status="MS"` once at line 2436 under `AT01`; `status="M/1"` three times under `DE01`) — **all three attributed by reading the line** (`N176`).
+
+🔴 **AND THE HOLE THAT DEFINES THE LAYER: THERE IS NO OPENLY-LICENSED DANGEROUS GOODS LIST ANYWHERE.** `ADR Table A dangerous goods` **0** · `UN dangerous goods list dataset` **0** · `UNECE dangerous goods` **0** · `UN numbers dataset chemical` **0** · `hazmat table 172.101` **0** · `dangerous goods database open data` **0**. **Six independent queries, six zeros, and the three partial routes each blocked by a different licence defect** (unlicensed republication of a copyrighted IMO work; unlicensed database API; hosted table outside an MIT grant). ==> **The plane's foundational data asset is a procurement item** (`N177`, `P532`).
 
 ## 2026-12-05 (sixteenth pass, pase 26) — the compulsory-insurance verification substrate: **both canonical Apache-2.0 bodies byte-read in ONE pass, one byte apart**, a **CC0 licence scoped by a Spanish sidecar file**, and the only purpose-built checker on Earth has **no licence at all**
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,69 @@ updated: 2026-12-05
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## ☣️ New on 2026-12-06 (**seventeenth pass**, pase 27) — the **dangerous-goods / hazardous-materials road-transport** plane: the duty is **documentary, recurring per shipment and universal**, and for the first time in this KB the agent tier is **real, MIT and three months old** — while the plane's own treaty name is **the most unsearchable term this KB has ever measured**
+
+**The plane:** not the vehicle and not the driver — **"what is in this load, who is allowed to carry it, which document must travel with it, and who may read that document at the roadside?"** Artefacts: the **ADR** agreement and **ADR 2027** (EMEA), **Regulation (EU) 2020/1056 (eFTI)** and the **DATEX II `dangerousGoodsTransport`** telematics interface, the **49 CFR Hazardous Materials Regulations** and **PHMSA** (North America), China's **electronic waybill** regime and its **draft seven-part ADR-modelled national standard**, **AIS-140** under **CMVR Rule 129** (India), **Resolução ANTT 6.056/2024** amending **5.998/2022** and the **DNIT STRPP** system (Brazil), and the **IMDG Multimodal Dangerous Goods Form** (multimodal).
+
+🔴 **This plane is DISTINCT from every pass in this KB, and the census proves it before any search ran.** Measured in the **8 tracked files** (this KB has no `archive/` tree): `dangerous goods` **KB:0**, `hazmat` **KB:0**, `hazardous material` **KB:0**, `UN number` **KB:0**, `Kemler` **KB:0**, `PHMSA` **KB:0**, `placard` **KB:0**, `tunnel code` **KB:0**, `e-DGD` **KB:0**, `IMDG` **KB:0**, `RID` **KB:0**, `GHS` **KB:0**, `packing group` **KB:0**, `consignment` **KB:0**, `eFTI` **KB:0**, `eCMR` **KB:0**, `DGSA` **KB:0**, `segregation` **KB:0**, `lithium` **KB:0**. The non-zeros were **attributed by reading the line, not by counting**: `49 CFR` **KB:19** resolves to Parts **395** (driver hours), **563** (EDR), **567** (certification label), **573** (recall) and **580** (odometer) — **not one reference to Parts 171–180, which are the HMR**; `battery passport` **KB:26** is the seventh pass's circularity plane, and **`lithium` itself is KB:0**, so battery *transport* was never touched; `theft`/`stolen` **KB:1** is Brazil's CONTRAN 962 eCall line. 🀄 **And `\bADR\b` **KB:1** — which is *"Full `owner/name` in every SoW and ADR"*, i.e. **this KB's only mention of its own plane's treaty is the software meaning of the acronym.** That is the finding of the pass arriving before the pass started (`N171`).
+
+### The agent tier, byte-verified
+
+Every row: existence and **real default branch** settled by `git ls-remote --heads` (**21 slugs probed LIVE, 1 negative control correctly DEAD**) *before* any content probe; licences **byte-read** from `raw.githubusercontent.com` over **10 filename variants each** with `sha256` recorded; **two canonical positive controls measured in the same loop** (`rust-lang/rust` `LICENSE-MIT` = **1,068 B**, `apache/.github` `LICENSE` = **11,357 B** / `c71d239df917` — both reproduce the fleet constants exactly, so these figures are directly comparable); metadata from `gh api -X GET search/repositories`.
+
+| What it does | Repo | Licence (byte-read) | ★ | Pushed | Verdict |
+|---|---|---|---|---|---|
+| **8 dangerous-goods tools as a free, keyless remote MCP server**: UN number → permitted UN drums/jerricans/IBCs from **ADR 2025 Table A** (157 UN numbers), UN packaging-mark decoding, **ADR 1.1.3.6** load points + small-load exemption (92 UN numbers), IBC leakproofness and 2.5/5-year inspection dates (`regime=us` → **49 CFR 180.352**), bund sizing under 15 national rules | [ClarenceCheang/dangerous-goods-api](https://github.com/ClarenceCheang/dangerous-goods-api) | **MIT**, 1,080 B, `70db3fa9f7bf` | 0 | 2026-11-26 | 🥇 **The most directly useful agent artefact on the plane, and the only one that answers a regulatory question.** Streamable HTTP MCP, **no key, no sign-up, open CORS**, and *"each answer names the regulation it rests on"*. 🔴 **CLONED: 6 files.** The MIT covers a README, an OpenAPI document and three examples — **the 157-UN-number table and the ADR logic are hosted on `fortitude21.com` and are not in the grant.** See `N183` |
+| **eFTI gate core**: the EU member states' shared reference implementation of the eFTI regulation — gate, registry of identifiers, eDelivery AP connector, WS plugin, platform/gate simulator | [EFTI4EU/reference-implementation](https://github.com/EFTI4EU/reference-implementation) | **Apache-2.0**, 11,357 B, `c71d239df917` | 16 | 2026-11-26 | 🥇 **The plane's institutional artefact and the only one of production ambition. CLONED: 626 files, 40 live branches** (`release/0.5`, `update/0.5.2`, `testfest-fr`, `feature/efti-877`). ⚠️ **Its own README: *"shall not be used in production as such"*, and *"the available authentication model, even though based on the OpenID standard, is very limited"*.** Read that sentence to the client before quoting |
+| **eFTI consignment-schema tooling**: Java libraries + CLI to filter schema subsets and generate random conformant XML | [EFTI4EU/efti-data-tools](https://github.com/EFTI4EU/efti-data-tools) | **Apache-2.0**, 11,357 B, `c71d239df917` | 3 | 2025-05-28 | 🟢 **The test-data generator for the above.** Subset filtering is the whole problem (`N176`) — this is the only tool that addresses it |
+| **Open standard for the Dangerous Goods Declaration** under the IMDG Code: JSON Schema, OpenAPI, DOCX form template, renderer CLI, conformance governance | [NCB-Hazcheck/opendgd](https://github.com/NCB-Hazcheck/opendgd) | 🔵 **CC-BY-4.0 AND Apache-2.0** (dual, hand-written, 1,503 B, `a3fa44800fea`) — **API reports `NOASSERTION`** | 2 | 2026-09-17 | 🥇 **CLONED: 41 files, v1.0 declared stable.** Schema **29,700 B / 24 `$defs`** incl. `radioactive`, `fumigation`, `temperatureControl`, `flashpoint`, `emergencySchedule`, `permit`; worked examples for **UN1090 acetone, UN3480 lithium battery, UN2915 radioactive**. Its stated problem is the plane's: *"The IMDG Multimodal Dangerous Goods Form is standardised. The data behind it is not… box 14, the safety-critical goods description, is free text composed differently by every system."* See `N175` |
+| **DATEX II dangerous-goods telematics interface (TP1/TP2)**: `getDGTDocument`, `getDGTDocumentMultimodal`, `getTransportUnitByArea`, `getDynamicInformation`, `getArchiveJourneyList`, `handleLoadedVehicle`, `saveTrackingDataVehicle` | [dgtina/tp1](https://github.com/dgtina/tp1) | 🔴 **NO LICENCE FILE** — absence **proven**: sole relevant branch is `master` per `ls-remote`, **10/10 filename variants HTTP 404** | 3 | 2026-12-03 | 🔴 **CLONED: 8 files, and it is the roadside/tunnel query itself** — three WSDLs on `xmlns:dgt="http://datex2.eu/schema/3/dangerousGoodsTransport"`. **`getTransportUnitByArea` is "which dangerous-goods units are in this area right now".** ⚠️ **It also commits `config/well-known-partners.json`, 18,906 B naming four partner service endpoints with `certificate`/`cacerts` fields — `service.tp1.de`, `dev.tp1.de`, `devtp1.dgoffice.net`, `recette-geotransmd.neogls.com`.** Pushed **three days before this pass**, and **nobody may legally use it** (`N185`) |
+| **Hazardous-materials placard/sign dataset** (13 classes) | [mrl-amrl/HAZMAT13](https://github.com/mrl-amrl/HAZMAT13) | **MIT**, 1,096 B, `972ffd60408c` | 14 | 2021-07-12 | 🟢 **The star leader of the whole permissive tier, and it is a vision dataset, not an agent.** The placard is the one part of this duty a camera can read |
+| **Placard detection + segmentation on restricted compute** | [mrl-amrl/DeepHAZMAT](https://github.com/mrl-amrl/DeepHAZMAT) | 🔴 **NO LICENCE FILE** (branch `master`, 10/10 variants 404) | 13 | 2021-07-12 | ⚠️ **The model for the dataset above is unlicensed while the dataset is MIT — same lab, same day, opposite grants.** Use the dataset, not the model |
+| **PHMSA "5800.1" hazmat transportation incident reports**, decades of them | [data-liberation-project/phmsa-hazmat-incident-reports](https://github.com/data-liberation-project/phmsa-hazmat-incident-reports) | 🔴 **NO LICENCE FILE** (branch `main`, 10/10 variants 404) | 12 | 2025-07-26 | 🟢 **The only open outcome data on the plane anywhere** — what actually went wrong, per incident. 🔴 Unlicensed, so it is evidence to read, not an asset to redistribute |
+| **n8n community node** and **Make.com app** for a freight-tools API incl. ADR dangerous goods | [SoapyRED/n8n-nodes-freightutils](https://github.com/SoapyRED/n8n-nodes-freightutils) · [SoapyRED/make-freightutils](https://github.com/SoapyRED/make-freightutils) | **MIT**, 1,087 B, `62103725b7e4` (**byte-identical across both**) | 1 · 1 | 2026-08-19 · 2026-11-06 | 🟢 **The low-code integration tier exists and is permissive.** Same author, same licence bytes; `make-freightutils` carries a live `feat/adr-lookup-table-a-columns` branch |
+| **PHP client for a commercial freight REST API** (quotations, bookings, labels, tracking, **ADR data**) | [very-code-com/cargoboard-php](https://github.com/very-code-com/cargoboard-php) | **Apache-2.0**, **11,358 B**, `c95bae1d1ce0` | 0 | 2026-08-21 | 🟢 Permissive client, commercial carrier behind it. 🔴 **And its licence file is the pass's metrology bombshell — a THIRD Apache body that collides on byte count with the fleet's recorded second one (`N174`)** |
+| **ANTT "Produtos Perigosos" official-source lookup, as an MCP server** | [mcp-dir/antt_produtos_perigosos-mcp](https://github.com/mcp-dir/antt_produtos_perigosos-mcp) | **MIT**, 1,081 B, `6998025002ea` | 0 | 2026-08-30 | ⚠️ **"Platform-hosted, pay per query with prepaid credit"** — the agent layer *itself* is the metered product. **Fifth sighting of permissive-tool-over-paid-register, first one that is an MCP server** |
+| **Persian/Farsi Emergency Response Guidebook**, offline-first PWA for firefighters | [yasinganji207-design/erg-fa](https://github.com/yasinganji207-design/erg-fa) | **MIT**, **1,068 B**, `9890e1a3706a` | 0 | 2026-11-14 | 🟢 **The first-responder tier, and the only non-Latin-script permissive artefact on the plane.** 🔴 Its licence is **1,068 B — the same byte count as `rust-lang/rust` and a different text** (`N174`) |
+| **Collaborative-supervision prototype for China's DG road transport** (dispatch wall, 3-D situation display, alarms, waybills) | [xiaomingbuild/hazmat-logistics-demo](https://github.com/xiaomingbuild/hazmat-logistics-demo) | **AGPL-3.0**, 34,020 B, `d8a6cc31abc1` | 0 | — | ⚠️ **China's entire purpose-built open tier, and it declares itself fictional**: *"虚构地区与程序生成地图"* — invented region, procedurally generated map. **AGPL-3.0 on a demo.** See `N178` |
+| **YOLOv5 dangerous-goods monitoring system** | [URS1023/dangerous_goods_monitoring_system_based_on_yolov5](https://github.com/URS1023/dangerous_goods_monitoring_system_based_on_yolov5) | **AGPL-3.0**, 34,523 B, `0d96a4ff68ad` | 6 | 2025-01-08 | ⚠️ Vision again. **AGPL-3.0 — unusable in a proprietary client deliverable without reciprocity** |
+
+**Fourteen rows, every one real, every URL `ls-remote`-resolved and every licence either byte-read or proven absent.** The KB's minimum of five is met several times over — which on this plane is itself the news, because **thirteen of the sixteen previous passes found a tier of two or three**.
+
+### 🔴 Negative results, with the counts attached — and the reason they are the most important table in this block
+
+| Query | `total_count` | On-plane | What it actually returns |
+|---|---|---|---|
+| `ADR` | **71,473** | **0 in the top 10** | 🀄 **The plane's own treaty name. SIX unrelated meanings** — see `N171` |
+| `ADR agreement transport` | **0** | 0 | 🔴 **Qualifying the acronym collapses it to nothing** |
+| `ADR Table A dangerous goods` | **0** | 0 | 🔴 **The plane's foundational dataset** |
+| `UN dangerous goods list dataset` | **0** | 0 | 🔴 Same |
+| `UNECE dangerous goods` | **0** | 0 | 🔴 Same |
+| `UN numbers dataset chemical` | **0** | 0 | 🔴 Same |
+| `hazmat table 172.101` | **0** | 0 | 🔴 Same — the US Hazardous Materials Table |
+| `dangerous goods database open data` | **0** | 0 | 🔴 **Six independent queries at zero. See `N177`** |
+| `DGSA dangerous goods safety adviser` | **0** | 0 | 🔴 **A statutory appointed role across the whole of the EU: nil supply** |
+| `tunnel code dangerous goods` | **0** | 0 | 🔴 ADR tunnel restriction codes: nothing |
+| `Kemler code` | **0** | 0 | 🔴 Nothing |
+| `UN 3480 lithium battery transport` | **0** | 0 | 🔴 **The EV industry's own dangerous good: nothing** |
+| `lithium battery transport regulation` | **0** | 0 | 🔴 Nothing |
+| `dangerous goods packing instruction` | **0** | 0 | 🔴 Nothing |
+| `safety data sheet GHS parser` | **0** | 0 | 🔴 Nothing |
+| `hazmat transport routing` | **0** | 0 | 🔴 Nothing — against a commercial "hazmat routing compliance" category sized at **US$2.8 Bn** (`N182`) |
+| `hazardous goods logistics AI` | **0** | 0 | 🔴 Nothing |
+| `IMDG` | 175 | **0** | 🀄 **100% In-Memory Data Grid** — Hazelcast and Oracle Coherence (`N172`) |
+| `eCMR` | 145 | **0** | 🀄 **European Conference on Mobile Robots**, plus extracellular matrix, plus a Tang server. **Zero electronic consignment notes** |
+| `hazmat` | 561 | ~6 | 🀄 **Top hit is an AI-agent containment tool at 183★**; then `cryptography.hazmat`, insecure GitHub Actions, a maths library, and an FTC robotics repo at 329★ (`N173`) |
+| `eFTI` | 184 | **3** | 🀄 Top hit is **Escape from Tarkov icons (26★)**; the EU's own gate is **#2 at 16★** |
+| `dangerous goods` | 120 | ~8 | 🀄 **Elite Dangerous** (the video game) plus a Max/MSP synthesiser |
+| `危险货物运输` | 8 | **2** | 🀄 Top hit **`Dujltqzv/Some-Many-Books` at 26,969★** — fourth consecutive fleet confirmation (`N184`) |
+| `produtos perigosos` | 14 | **~10** | 🟢 **The largest on-plane yield of any regional query, and almost all of it is the ENFORCER's checklist** (`N180`) |
+| `mercancias peligrosas transporte` | 2 | **1** | `consejeroADR/web-adr` (Spain), 0★, **no licence** — the account name is the Spanish term for DGSA |
+| `dangerous goods driver training` | **1** | 1 | 🔴 **One repository on Earth, 0★, dormant since 2021**, against a mandatory certificate in every ADR contracting party |
+| `emergency response guidebook` | 4 | **3** | 🟢 Incl. the MIT Farsi PWA above and an unlicensed ERG 2012 |
+
+🔴 **Read the two halves together and the plane's shape is unmistakable: the TOOLS exist and are permissive, the DATA they need does not exist at all, and the one term that would find either is unusable.**
 
 ## 🛡️ New on 2026-12-05 (**sixteenth pass**, pase 26) — the **compulsory motor-insurance verification** plane: the duty covers **every vehicle on Earth**, eight jurisdictions in five regions were measured, and the entire permissive agent tier is **seven repositories whose combined star count is 18** — with the only purpose-built UK artefact being an **unlicensed scraper of a consumer web form**
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,35 @@ updated: 2026-12-05
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## ☣️ New on 2026-12-06 (seventeenth pass, pase 27) — the **dangerous-goods compliance** category: for the **first time in this file the platform tier is NOT empty and NOT commercial-only** — the European Union publishes its own gate platform under Apache-2.0, and the thing missing is not a platform but **a licensed copy of the dangerous goods list**
+
+**The Odoo-shaped question for this plane:** is there a running open-source system that can be customised with an AI layer to answer *"may this load travel, with which document, on which route?"* **Measured answer: yes for the TRANSPORT of the declaration, no for its CONTENT — and that split is the commercial opportunity.**
+
+| Category | What was searched | Verdict |
+|---|---|---|
+| **National regulatory-information gate** | `eFTI`, and the EU's own project org | 🥇 **A REAL, INSTITUTIONAL, APACHE-2.0 PLATFORM:** [EFTI4EU/reference-implementation](https://github.com/EFTI4EU/reference-implementation) — 626 files, gate core + registry of identifiers + eDelivery connector + **a platform-and-gate simulator**, 40 live branches, pushed **2026-11-26**. Written by the member states who must operate it. ⚠️ **Explicitly not for production as-is; auth model explicitly minimal** |
+| **Dangerous Goods Declaration standard** | `dangerous goods declaration`, `dangerous goods API` | 🥇 **[OpenDGD](https://github.com/NCB-Hazcheck/opendgd) v1.0 — CC BY 4.0 spec + Apache-2.0 reference code**, 29,700 B JSON Schema, 24 `$defs`, DOCX form template, renderer CLI, governance document. **A genuine open standard with a published conformance process** |
+| **Roadside / authority query platform** | DATEX II, `dangerous goods` | ⚠️ **Exists and is unlicensed:** [dgtina/tp1](https://github.com/dgtina/tp1), DATEX II `dangerousGoodsTransport`, nine operations including `getTransportUnitByArea`. **The interface is public; the right to use it is not** |
+| **Dangerous goods list / Table A** | 6 queries (see `N177`) | 🔴 **`total_count` 0 on all six.** No platform, no dataset, no reference publication. **The one asset every system on this plane needs** |
+| **Hazmat routing** | `hazmat transport routing` | 🔴 **0**, against a commercial category sized at **US$2.8 Bn (2025)**. **The largest single platform hole on the plane** |
+| **DGSA / training management** | `DGSA...`, `dangerous goods driver training` | 🔴 **0 and 1.** Statutory roles in every ADR party, nil platform tier |
+| **ERP / TMS with ADR support** | `open source platform automotive ERP CRM MIT Apache` | ⚠️ **No MIT/Apache automotive-specific ERP exists** — re-measured this pass, unchanged. **ERPNext** is positioned for automotive manufacturing but is **GPL-3.0**; **Odoo** is **GPL-3.0**; the MIT/Apache options ([Krayin](https://github.com/krayin/laravel-crm) MIT, [Huly](https://github.com/hcengineering/platform) Apache-2.0) are general-purpose. **None ships ADR logic** |
+| **Enforcement checklist** | `produtos perigosos` | 🟢 **The richest regional yield on the plane and it is all enforcement-side** — ~10 on-plane repos, **0★ and no licence on every one**. See `N180` |
+
+### 🥇 THE PLATFORM FINDING: THE EU SHIPPED THE PLATFORM AND PUT THE HARD PART IN A 1.3 MB SCHEMA ANNOTATION
+
+The eFTI gate is not the difficulty. **The difficulty is `schema/xsd/consignment-common.xsd` — 1,303,764 bytes — which carries, inside its own `<xsd:appinfo>` annotations, a per-Member-State conformance matrix: 22,573 `<subset>` tags across 184 distinct subset identifiers spanning 26 member-state prefixes** (AT, BE, BG, CY, CZ, DE, DK, EE, EL, ES, FI, FR, HR, HU, IE, IT, LT, LU, LV, MT, NL, PL, PT, RO, SE, SI, SK) **plus EU01–EU06**, over **410 eFTI business terms** mapped to **295 UN/CEFACT identifiers**, of which **99 of 557 field definitions (17.8%) concern dangerous goods**.
+
+🔴 **"One EU regulation" is in fact 184 national subsets, and the differences are machine-readable — which is good news only if your parser survives them.** The `status` attribute takes **28 distinct values**, and it is **not a closed enumeration**: alongside `M` (4,681), `C` (5,858), `O` (3,499) and `SI` (6,028) sit positional compounds up to **16 segments long** (`C/O/O/C/C/C/C/C/C/O/C/C/C/C/C/C`, measured at line 9152 under `AT05`), and **three single-instance anomalies, each contributed by a different member state**: `status="c"` lowercase **once** against 5,858 uppercase (line 22051, `EL05`), `status="MS"` **once** (line 2436, `AT01`, on `eFTI673`), and `status="M/1"` **three times** (`DE01`). ==> **Every one was found by reading the line, not by counting.** A parser that treats `status` as an enum will crash or silently mis-handle exactly one field per defect, three years before the obligation bites (`N176`).
+
+### 🔧 How to add the AI layer here, given that the platform exists and the data does not
+
+1. **Start from `EFTI4EU/reference-implementation`** for anything EMEA and authority-facing. Do not rebuild a gate. **Do** replace its authentication, because its README tells you to.
+2. **Generate the subset matrix from the XSD, do not hand-maintain it.** `EFTI4EU/efti-data-tools` already filters subsets and emits conformant random XML — that is your test corpus for all 184 subsets, free.
+3. **Adopt `OpenDGD` as the internal canonical shape of a declaration**, and treat its **box-14 free-text problem as the AI task**: turning *"the safety-critical goods description, free text composed differently by every system"* into structured, schema-valid fields is the one job on this plane that genuinely needs a language model.
+4. **Do not treat `ClarenceCheang/dangerous-goods-api` as a dependency you own.** Cloned and read: it is 6 files and a hosted brain. **Use it to validate your own implementation, then build the table** (`N183`, `P532`).
+5. 🔴 **Never ship `dgtina/tp1`, `datasets/IMO-IMDG-Codes` or `kociembadamian/dangerous-goods-rest-api` into a client deliverable.** All three are unlicensed — proven, not assumed — and the IMDG one republishes a copyrighted IMO publication.
 
 ## 🛡️ New on 2026-12-05 (sixteenth pass, pase 26) — the **compulsory-insurance verification** category: there is **no verification platform**, and for the first time in this file the reason is **permission rather than code** — the one real base is the insurer's policy system, and it sits on the opposite side of the question
 

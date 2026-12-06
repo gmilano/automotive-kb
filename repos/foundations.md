@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,51 @@ updated: 2026-12-05
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## ☣️ Added 2026-12-06 (**seventeenth pass**, pase 27) — **Layer AC: the dangerous-goods document substrate**, and it is the **first layer in this KB where the CODE is institutional-grade and permissive while the DATA it operates on does not exist in open form anywhere on Earth**
+
+**What the layer has to do:** carry a legally sufficient description of a hazardous load — UN number, proper shipping name, class, packing group, quantity, packaging, segregation, tunnel restriction — from shipper to carrier to driver to the authority that stops the vehicle. **Measured across six jurisdictions in four regions, the code exists and is Apache-2.0; the dangerous goods list it must be filled from has no open publication at all.**
+
+Verification method: `git ls-remote --heads` **before** any content probe (**21 LIVE, 1 negative control DEAD**, and the probe used each repo's **real** default branch — `master` for three of them); licences **byte-read** over **10 filename variants** with `sha256`; **two canonical positive controls in the same loop** (1,068 B and 11,357 B, both reproducing the fleet constants); **four repositories cloned and read**; one 1.3 MB XSD parsed.
+
+### The substrate, in four tiers
+
+| Tier | Repo | Licence (byte-read) | ★ | Pushed | What it really is |
+|---|---|---|---|---|---|
+| **Network / gate — EMEA** | [EFTI4EU/reference-implementation](https://github.com/EFTI4EU/reference-implementation) | **Apache-2.0**, 11,357 B, `c71d239df917` | 16 | 2026-11-26 | 🥇 **The base to build on, and it is built by the obligees themselves.** Cloned: **626 files**, modules for gate core, registry of identifiers, eDelivery AP connector, WS plugin, **platform-and-gate simulator** and test support; `schema/`, `deploy/local/` with Domibus, Postman collections. **40 live branches.** ⚠️ **Not production-ready by its own declaration, and its OpenID auth model is explicitly "very limited"** |
+| **Network / schema — EMEA** | [EFTI4EU/efti-data-tools](https://github.com/EFTI4EU/efti-data-tools) | **Apache-2.0**, 11,357 B, `c71d239df917` | 3 | 2025-05-28 | 🟢 Subset filtering and conformant random XML generation. **The only tool anywhere that addresses the 184-subset problem** |
+| **Network / discovery — EMEA** | [Rig14/eDelivery-SMP-SML](https://github.com/Rig14/eDelivery-SMP-SML) | **MIT**, 1,069 B, `73f64abd4ac4` | 4 | 2026-05-24 | 🟢 Worked example of eDelivery SMP/SML dynamic discovery **in the eFTI context**. Small, permissive, current — the piece everyone gets wrong |
+| **Roadside / telematics — EMEA** | [dgtina/tp1](https://github.com/dgtina/tp1) | 🔴 **NO LICENCE** (proven, `master`, 10/10 404) | 3 | 2026-12-03 | 🔴 **DATEX II Schema 3 `dangerousGoodsTransport`, three WSDLs, nine operations.** This is the authority-side query — and it is legally unusable |
+| **Document standard — Global** | [NCB-Hazcheck/opendgd](https://github.com/NCB-Hazcheck/opendgd) | 🔵 **CC-BY-4.0 AND Apache-2.0**, 1,503 B, `a3fa44800fea` (API: `NOASSERTION`) | 2 | 2026-09-17 | 🥇 **The cleanest licensing on the plane and the API hides it.** Spec/schema/OpenAPI/docs under CC BY 4.0; reference code, examples and conformance suite under Apache-2.0; trademarks explicitly reserved; `SPDX-License-Identifier: CC-BY-4.0 AND Apache-2.0` declared **in the file** |
+| **Regulatory logic — Global** | [ClarenceCheang/dangerous-goods-api](https://github.com/ClarenceCheang/dangerous-goods-api) | **MIT**, 1,080 B, `70db3fa9f7bf` | 0 | 2026-11-26 | 🥇 **The only open artefact that computes an ADR answer** (packing instructions, 1.1.3.6 points, IBC inspection clocks). 🔴 **Cloned: 6 files — the grant covers the wrapper, the brain is hosted** |
+| **Integration — Global** | [SoapyRED/n8n-nodes-freightutils](https://github.com/SoapyRED/n8n-nodes-freightutils) · [SoapyRED/make-freightutils](https://github.com/SoapyRED/make-freightutils) | **MIT**, 1,087 B, `62103725b7e4` (identical bytes) | 1 · 1 | 2026-11-06 | 🟢 Low-code reach into ADR lookups |
+| **Carrier API client — EMEA** | [very-code-com/cargoboard-php](https://github.com/very-code-com/cargoboard-php) | **Apache-2.0**, **11,358 B**, `c95bae1d1ce0` | 0 | 2026-08-21 | 🟢 Permissive client for a commercial carrier's ADR-aware API |
+| **Perception — Global** | [mrl-amrl/HAZMAT13](https://github.com/mrl-amrl/HAZMAT13) | **MIT**, 1,096 B, `972ffd60408c` | 14 | 2021-07-12 | 🟢 **13-class placard dataset, and the permissive star leader of the plane.** Dormant but reusable — a placard's design does not drift |
+| **Outcome data — North America** | [data-liberation-project/phmsa-hazmat-incident-reports](https://github.com/data-liberation-project/phmsa-hazmat-incident-reports) | 🔴 **NO LICENCE** (proven, `main`, 10/10 404) | 12 | 2025-07-26 | 🟢 **Decades of PHMSA 5800.1 incident reports — the only open record of what actually fails.** Read it; do not redistribute it |
+| **Reference data — Global** | [datasets/IMO-IMDG-Codes](https://github.com/datasets/IMO-IMDG-Codes) | 🔴 **NO LICENCE** (proven, `main`, 10/10 404) | 12 | 2026-07-27 | 🔴 **An unlicensed republication of the IMO's own IMDG Codes.** The underlying publication is a copyrighted IMO work; the repository adds no grant. **Do not build on this** |
+| **Reference data — EMEA** | [kociembadamian/dangerous-goods-rest-api](https://github.com/kociembadamian/dangerous-goods-rest-api) | 🔴 **NO LICENCE** (proven, `main`, 10/10 404) | 0 | 2026-09-01 | 🔴 *"programmatic access to the full dangerous-goods database"* — **the closest thing to the asset the layer needs, and it carries no grant at all** |
+
+**Twelve real rows.** Every slug `ls-remote`-resolved, every licence byte-read or proven absent on the branch `ls-remote` actually returned.
+
+### 🔴 What the layer is MISSING, named precisely, because a named hole is worth more than a count
+
+- 🔴 **THE DANGEROUS GOODS LIST ITSELF DOES NOT EXIST AS OPEN DATA.** Six independent queries at **`total_count` 0**: `ADR Table A dangerous goods`, `UN dangerous goods list dataset`, `UNECE dangerous goods`, `UN numbers dataset chemical`, `hazmat table 172.101`, `dangerous goods database open data`. **And all three partial routes are blocked by a licence defect, not by absence of effort:** the IMO codes are republished with no grant over a copyrighted original; the "full ADR database" API has no licence; the one computing artefact holds its 157-entry table on a vendor host outside the MIT grant. ==> **Every engagement on this plane begins by acquiring or licensing the list. Budget it as a line item, not an afternoon** (`N177`, `P532`).
+- 🔴 **No open DGSA artefact.** `DGSA dangerous goods safety adviser` → **0**, against a safety adviser every undertaking in every ADR contracting party must appoint.
+- 🔴 **No open driver-training artefact.** `dangerous goods driver training` → **1**, 0★, dormant since 2021, against a mandatory ADR certificate.
+- 🔴 **No tunnel-restriction or Kemler-code artefact.** Both **0**. These are the two codes painted on the vehicle.
+- 🔴 **No UN 3480/3481 lithium-battery transport artefact** — **0** on two queries — on a plane where **ADR 2027 adds battery provisions** and **PHMSA's HM-215R proposes extending the 30% state-of-charge limit**. ==> **The automotive industry's own dangerous good has nil open supply, three weeks before the EMEA rules change.**
+- ⚠️ **Not a substrate, and this KB will not pretend otherwise:** `HAZMAT13` and `DeepHAZMAT` read the *outside* of the vehicle. They cannot tell you what the document says.
+
+### 🧭 Why this layer looks the way it does, and it is a refinement of `N157` rather than a repeat
+
+Pase 26 established **Gate 9**: supply tracks whether a third party may address the channel by machine. **This plane adds the complementary variable, and the two together explain all four regions** (`N170`, **Gate 10 — the addressee gate**): **supply tracks what the duty's output IS.**
+
+- The duty's output is a **document exchanged between private parties** → **EMEA**, and you get 626 files of Apache-2.0 built by **26 member states**, because the parties must interoperate with *each other*, not with the state. **State permission is not the binding constraint when the obligation is mutual.**
+- The duty's output is a **rulebook a human must obey** → **North America**, and you get datasets and a FOIA archive, because there is no exchange to implement.
+- The duty's output is a **permission to move** → **China**, and you get **nothing**, because the state is the only counterparty.
+- The duty's output is an **inspection event** → **Brazil**, and you get the **inspector's checklist**, because the enforcement manual is the only published spec.
+
+==> **Before scoping Layer AC, answer one question: is the thing the law produces a document, a rule, a permission or an inspection? That answer, and not the region, predicts whether an open base exists** (`P534`).
 
 ## 🛡️ Added 2026-12-05 (**sixteenth pass**, pase 26) — **Layer AB: the compulsory-insurance verification substrate**, and it is the first layer in this KB with **no substrate at all at the layer the duty names** — the state register has no open client anywhere on Earth, and the only permissive base is the **insurer's** policy system
 

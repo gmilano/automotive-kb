@@ -1,12 +1,32 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-06 (seventeenth pass, pase 27) — the dangerous-goods agent tier: **fourteen real repos, and the whole permissive half of it was pushed in the last four months** — while the plane's own treaty name returns **71,473 repositories with zero on-plane in the top ten**
+
+**Plane:** the dangerous-goods / hazardous-materials road-transport declaration — what is in the load, who may carry it, which document travels with it, who may read it at the roadside. **Virgin on 19 census anchors** measured in the 8 tracked files before any search ran (`dangerous goods` 0, `hazmat` 0, `UN number` 0, `PHMSA` 0, `IMDG` 0, `eFTI` 0, `eCMR` 0, `DGSA` 0, `lithium` 0, `placard` 0, `Kemler` 0, `tunnel code` 0 …).
+
+**What is new in the tier this week, and the dates are the story:**
+
+- 🥇 [ClarenceCheang/dangerous-goods-api](https://github.com/ClarenceCheang/dangerous-goods-api) — **MIT** (1,080 B `70db3fa9f7bf`), pushed **2026-11-26**, **0★**. A **free, keyless, remote MCP server** with 8 dangerous-goods tools: ADR 2025 Table A packing instructions for **157 UN numbers**, UN packaging-mark decoding, **ADR 1.1.3.6** load points for **92 UN numbers**, IBC inspection clocks (`regime=us` → **49 CFR 180.352**), bund sizing under **15 national rules**. **The only open artefact on Earth that computes a dangerous-goods regulatory answer.** 🔴 Cloned: **6 files** — the table and the logic are hosted, not granted.
+- 🥇 [EFTI4EU/reference-implementation](https://github.com/EFTI4EU/reference-implementation) — **Apache-2.0** (11,357 B `c71d239df917`), pushed **2026-11-26**, **16★**, **40 live branches**. The EU member states' shared reference implementation of the eFTI gate. **626 files.** Three years ahead of its own deadline and openly licensed.
+- 🥇 [NCB-Hazcheck/opendgd](https://github.com/NCB-Hazcheck/opendgd) — **CC-BY-4.0 AND Apache-2.0** dual, **v1.0 stable**, pushed **2026-09-17**, **2★**. An open standard for the IMDG Dangerous Goods Declaration: 29,700 B JSON Schema, 24 `$defs`, OpenAPI, DOCX template, renderer CLI. **GitHub reports it as `NOASSERTION` and so nobody finds it.**
+- 🔴 [dgtina/tp1](https://github.com/dgtina/tp1) — **NO LICENCE** (proven), pushed **2026-12-03**, **three days before this pass**. DATEX II `dangerousGoodsTransport` WSDLs, nine operations, and **18,906 B of committed partner service endpoints with certificate fields**.
+- 🟢 [yasinganji207-design/erg-fa](https://github.com/yasinganji207-design/erg-fa) — **MIT** (1,068 B `9890e1a3706a`), pushed **2026-11-14**. Persian Emergency Response Guidebook, offline-first PWA for firefighters.
+- ⚠️ [mcp-dir/antt_produtos_perigosos-mcp](https://github.com/mcp-dir/antt_produtos_perigosos-mcp) — **MIT** (1,081 B `6998025002ea`), **"pay per query with prepaid credit"**. The **fifth** sighting of permissive-tool-over-paid-register in this KB, and the **first where the metered product is an MCP server**.
+- ⚠️ [xiaomingbuild/hazmat-logistics-demo](https://github.com/xiaomingbuild/hazmat-logistics-demo) — **AGPL-3.0** (34,020 B). China's entire purpose-built open tier, **0★**, and it declares its own region fictional and its map procedurally generated.
+
+🀄 **THE HOMONYM HARVEST, AND IT IS THE WORST IN THIS KB'S HISTORY — SIX MEANINGS STACKED IN ONE THREE-LETTER TERM.** `ADR` → **71,473 repositories**, and the top ten by stars contain **zero** on-plane: **Architecture Decision Record** (17,602★ + 5,799★ + 1,616★), **Adreno** GPU drivers (5,217★, 1,431★ — *substring*), **Adrenaline** (3,729★, 1,722★ — *substring*), **AdRules** ad-blocking (3,708★ — *substring*), **Active Directory Recon** (1,936★), and 🔴 **`uber/ADR` at 2,162★ Apache-2.0: *"ADR secures enterprise AI agents through observability, security benchmarking, and threat detection"*** — **the AI-agent industry has taken the acronym too.** ==> **Three distinct noise species — acronym collision, substring, and AI-boom semantic capture — in a single query.** And `ADR agreement transport` → **0**: qualifying it does not rescue it, it erases it (`N171`).
+
+🀄 **Also harvested this pass:** `IMDG` → **175 repos, 100% In-Memory Data Grid** (Oracle Coherence 473★, Hazelcast clients) — **a total acronym capture with no on-plane result at any depth** (`N172`). `eCMR` → **145 repos, zero consignment notes**: it is the **European Conference on Mobile Robots** tag, plus extracellular matrix in oncology, plus a Tang server (`N172`). `hazmat` → **561**, top hit **`dredozubov/hazmat` 183★ MIT, *"Containment for AI agents"*** — **second fleet sighting of the AI-boom semantic shift after education's `transcript`** — then `cryptography.hazmat`, insecure GitHub Actions, a maths library, and an FTC robotics repo at 329★ (`N173`). `eFTI` → **184**, topped by **Escape from Tarkov icons (26★)** with the EU's own gate at #2. `dangerous goods` → **120**, contaminated by **Elite Dangerous**.
+
+🀄 **THE CJK DECOY, FOURTH CONSECUTIVE FLEET CONFIRMATION AND NOW WITH A MEASURED DRIFT SERIES.** `危险货物运输` → top hit by stars is **`Dujltqzv/Some-Many-Books` at 26,969★**, the same Chinese personal book list recorded at **26,943★** (education, `性犯罪歴`), **26,944★** (automotive pase 26, `自賠責`/`交强险`) and **26,967★** (education, `学歴認証`/`学位認証`). **Four unrelated CJK legal terms, three industries, one book list, drift +26★.** Its #2, `cirosantilli/x86-bare-metal-examples`, also reproduces at **5,477★** against pase 26's **5,476★**. ==> **Both decoys are now predicted quantities. Name them and discard them before reading any CJK leaderboard** (`N184`).
 
 ## 2026-12-05 (sixteenth pass, pase 26) — the compulsory-insurance verification agent tier: **seven repos, 18★ in total, and 13 of the 18 are the insurer's policy system** — the act the law actually commands has a **five-star global open-source tier**
 
