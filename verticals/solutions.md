@@ -15,6 +15,36 @@ updated: 2026-12-06
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🎓 New on 2026-12-06 (eighteenth pass, pase 28) — the **driver training & testing** category: the platform tier is **enormous, unlicensed and worthless**, the state's tier is **MIT and production-grade**, and the register tier is **zero** — the widest three-way split this file has recorded
+
+**The category's business objects:** the accredited provider, the instructor, the curriculum, the candidate's progress, the test slot, the result, and the register that proves any of it.
+
+### 🥇 THE PLATFORM FINDING: THE CATEGORY'S OWN NOUN IS A CODING-COURSE EXERCISE, IN THREE LANGUAGES
+| Platform query | Repos | Star ceiling | Licences | What it actually is |
+|---|---|---|---|---|
+| `auto-ecole` | **1,092** | **4★** | almost none | 🀄 French university coursework — *"Projet de Gestion de Projet Informatique de 3ème année"* — plus `GrandTheftAutoEcole`, an OpenGL graphics pun |
+| `autoescola` | **724** | **4★** | almost none | 🀄 Brazilian course exercises — the top hit says *"Este projeto foi criado no curso React Profissional"* |
+| `驾校` | **695** | — | — | 🀄 Contaminated at the top by `Dujltqzv/Some-Many-Books` (**26,973★**), fifth fleet confirmation; the on-plane remainder is Springboot/SSM student booking systems |
+| `driving school management` | **563** | **32★** | GPL-3.0 or none | ⚠️ `Ayushx309/DrivePulse` (32★ GPL-3.0, 2026-06-25) is the best of them, then `驾校培训管理系统` at 25★ and a long tail of PHP/HTML term projects |
+| `driving instructor` | **388** | **9★** | mostly none | ⚠️ Lesson-scheduling apps, one `esx_drivingschooljob` FiveM roleplay script, one `rag-driving-instructor` at 3★ |
+
+⇒ 🔴 **There is no Odoo of this category, and the reason is structural: the private provider's software is a CRM with no regulatory surface, so it is the exercise a student writes in a weekend and nobody maintains. A four-figure repository count with a single-digit star ceiling is the signature — read the ceiling, not the count** (`N200`).
+
+### 🥇 THE REAL PLATFORM IS THE REGULATOR'S, AND IT IS MIT
+| What it covers | Platform | Licence | Verdict |
+|---|---|---|---|
+| **Conducting the test and recording the result** | [dvsa/des-mobile-app](https://github.com/dvsa/des-mobile-app) + the **19-repository MES family** (17 MIT) | **MIT**, 1,090 B (3 distinct texts, `N188`) | 🥇 **A production examining platform, published, actively developed, ~370 live branches, releases to 4.41.0, and under 30 stars across the whole stack** |
+| **The data model of a regulated assessment** | `@dvsa/mes-test-schema` **3.56.0** (npm) | **MIT** metadata; 🔴 no `LICENSE` file, source repo not public | 🥇 **28 statutory categories incl. `CPC`, `ADI2`, `ADI3`. Conform to it; do not redesign it** (`P535`) |
+| **Operator licensing** (the adjacent professional gate) | [dvsa/vol-app](https://github.com/dvsa/vol-app) | **MIT**, 1,090 B | 🟢 Pushed **2026-12-06**, the morning of this pass |
+| **National question banks as data** | 8 repositories, 6 of them pushed in the last 5 months | MIT ×5, GPL-3.0 ×1, CC-summary ×1, none ×2 | ⚠️ **Permissive over content they do not own — except one** (`N190`, `N191`) |
+
+### 🔴 What does not exist, stated so the silence is not read as coverage
+- **No accreditation platform, in any region.** `driving instructor accreditation registry` **0**; `training provider registry FMCSA` **0**; `ELDT entry level driver training` **0**. The US duty turns on a federal register with **no open tooling of any kind** — and the `CDL training school` tier is **6 repositories, all 0★, all unlicensed, five pushed in 2026** with descriptions like *"using AI front desk"*.
+- **No booking interface, anywhere.** `test centre booking API government` **0** — and in Great Britain third parties were **banned from booking or managing tests on a candidate's behalf from 2026-05-12**, which makes the measured 61★/40★/23★/16★ scraper tier unproductisable in its largest market (`N194`).
+- **No statutory record-keeping platform for the accredited provider.** `driver training LMS compliance` **0**, against India's **Form 11A** five-year accreditation with biometric attendance and online records, and the US **49 CFR 380.719** 30-day reporting and audit duty.
+- **No open artefact for the autonomous instructor** — the actor **Brazil's Resolução 1.020/25 created on 2025-12-01** by removing the mandatory school while keeping both exams (`P539`).
+- **No verifier for the supervised-hours logbook**, in a regime covering most of Australia and much of North America — but **there is a published generator of fake ones**, unlicensed (`liamzebedee/logbookgen`).
+
 ## ☣️ New on 2026-12-06 (seventeenth pass, pase 27) — the **dangerous-goods compliance** category: for the **first time in this file the platform tier is NOT empty and NOT commercial-only** — the European Union publishes its own gate platform under Apache-2.0, and the thing missing is not a platform but **a licensed copy of the dangerous goods list**
 
 **The Odoo-shaped question for this plane:** is there a running open-source system that can be customised with an AI layer to answer *"may this load travel, with which document, on which route?"* **Measured answer: yes for the TRANSPORT of the declaration, no for its CONTENT — and that split is the commercial opportunity.**
