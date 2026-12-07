@@ -19,6 +19,184 @@ updated: 2026-12-07
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🛞 New on 2026-12-07 (twenty-first pass, pase 31) — **P550–P555**, the tyre plane (eight regulated moments, four duty-bearers, one object). **Every recipe below is shaped by `N229` (Gate 14, the broadcast gate: the open tier forms only where the duty's output is radiated in the clear — so scope the moments that produce documents and declarations, and treat the broadcast tier as a SIGNAL SOURCE you must re-implement rather than adopt) and by `N231` (the 538★ at the top of the plane carry no licence at all: nothing in the TPMS tier may be shipped). The first recipe is the one the plane actually lacks: nobody on Earth holds the eight-moment × four-region matrix, and every other recipe here is a column of it.**
+
+## P550 🆕 — The eight-moment tyre duty matrix, which is the artefact the whole plane is missing *(nueva, pase 31 — base, global)*
+
+**The gap, measured not assumed.** `tyre digital product passport` → **0 repositories**. `UNECE R117` → **0**.
+`SRTT standard reference test tyre` → **0**. No repository, vendor or authority publishes a machine-readable
+statement of **which of the tyre's eight regulated moments binds which party on which date in which region**.
+Every engagement on this plane currently begins by rebuilding that table in a slide deck.
+
+**Build it as data, not prose.** One row per `(moment, region, instrument, duty-bearer, date, state)`:
+
+| Field | Type | Example value |
+|---|---|---|
+| `moment` | enum(8) | `type_approval` · `abrasion` · `label` · `pressure` · `tread_depth` · `retreading` · `end_of_life` · `dpp` |
+| `region` | enum(5) | `North America` · `EMEA` · `APAC` · `LATAM` · `Global` |
+| `duty_bearer` | enum(4) | `manufacturer` · `supplier_or_dealer` · `driver_or_operator` · `producer_importer` |
+| `instrument` | string | `Reg (EU) 2024/1257` · `FMVSS 138` · `IS 15633` · `CONAMA Res. 416/2009` |
+| `binds_from` | date \| `unmeasured` | `2028-06-30` (C1 abrasion) · `2026-08-05` (IS 15633) · `2026-11-29` (Euro 7 first tranche) |
+| `threshold` | union | `{index\|mm\|percent\|tonnage\|none\|unmeasured}` — **never a bare number** |
+| `artefact_form` | enum | `document` · `lab_result` · `declaration` · `physical_measurement` · **`broadcast`** |
+| `evidence_channel` | enum | `primary_register` · `secondary_source` · `vendor_claim` · `unreachable` |
+
+🥇 **`artefact_form` is the field that earns its place, and it is Gate 14 made operational:** sort the matrix
+by it and the engagement plans itself — `broadcast` rows need a receiver you must write yourself (`P551`),
+`document` and `declaration` rows are ordinary integration work (`P553`, `P554`), and `lab_result` rows
+(`type_approval`, `abrasion`) **cannot be built at all** and must be scoped as evidence chains (`P552`).
+🔴 **`evidence_channel` is mandatory because of `1075-G5`: `unece.org` and `eur-lex.europa.eu` are both
+unreachable from this environment, so every EMEA date in the seed data is `secondary_source`. Ship the
+provenance with the date or the matrix becomes a liability.**
+
+**Seed it from this pass** — the per-region table in `intel/market.md` is 5 regions × ~8 moments and is the
+only published version of this matrix that exists. **Assume ~40 rows, of which this pass can populate
+roughly half with a dated instrument and the rest with `unmeasured`.**
+
+**Wiring.** Matrix as a versioned YAML/JSON file under review → a thin validator (closed vocabularies on
+`moment`, `region`, `artefact_form`, `threshold` kind) → published as the single source the other five
+recipes read. **No agent in the loop; this is reference data, and an LLM-generated regulatory date is the one
+thing this plane cannot tolerate.**
+
+## P551 🆕 — The TPMS receiver that is legal to ship, because the 538★ that already exist are not *(nueva, pase 31 — North America)*
+
+**The problem is a licence problem, not a signal problem.** The decoding is solved three times over and
+**none of it may be shipped**: `jboone/tpms` **372★, 73 forks, archived, NO LICENCE** (absence proved, 14
+filenames × both cases); `andi38/TPMS` **147★, live, NO LICENCE**; `dominicgs/pyTPMS` **19★, NO LICENCE**. The
+only licensed decoder is `jboone/gr-tpms` — **GPL-2.0, 18,026 B / `39db8f9acf03`** — which is **copyleft and
+carries a GNU Radio dependency**.
+
+**Recipe, and the licence boundary is the design.**
+1. **Reference, do not link.** Read `jboone/gr-tpms` (**GPL-2.0**) and `andi38/TPMS` as *protocol
+   documentation*. ⚠️ **`andi38/TPMS` has no licence, so it grants nothing — treat its README as a
+   description of a radio protocol, which is a fact, not an expression.** Re-implement the frame decode
+   clean-room against the published modulation parameters.
+2. **Start from what IS permissive.** `ra6070/BLE-TPMS` (**MIT**, 1,063 B / `ca4e93238901`, 132★, ESP32) and
+   `upiir/arduino_tpms_tire_pressure` (**MIT**, 1,061 B / `85904faa2a34`, 140★) are MIT and embedded-ready.
+   **These two are the only shippable starting points on the plane's largest tier.**
+3. **Model the duty, which the open tier does not.** `FMVSS 138`'s obligation is a **warning at 25 % below the
+   placard pressure** — so the product needs a `placard_pressure` per vehicle and a **per-axle** evaluation,
+   neither of which any of the six repos has. `Raunak5/tpms-simulink-stateflow` (**MIT**, 1,067 B /
+   `ccb969e073d9`) is **the only artefact on the plane that names FMVSS 138** — use it as the state-machine
+   spec.
+4. 🔴 **Put the privacy control in before the feature.** TPMS frames carry a **persistent unique sensor ID in
+   the clear**, which makes any receiver a vehicle-tracking device. **Hash sensor IDs at ingest with a
+   per-tenant salt, retain raw frames for minutes not months, and write the retention rule down** — this KB's
+   `R169` and odometer planes already established that a privacy gate is the product, not a nicety.
+5. **Join it to tread depth, because that is where the US money is (`N235`, `N236`).** TPMS is federal and
+   already in silicon — **there is nothing to sell.** Tread depth is **state law with no federal floor**
+   (California 1/32 in), so hold the 50 thresholds as rows of `P550` and evaluate per vehicle per state.
+
+**Sell to the FLEET, not the regulator** — there is no federal counterparty for tread depth, by design.
+
+## P552 🆕 — The Euro 7 abrasion evidence chain, for a measurement that cannot be built in software *(nueva, pase 31 — EMEA, and the window closes 2028-06-30)*
+
+**State the constraint first, because it kills the obvious proposal.** The abrasion limit is an **index against
+the Standard Reference Test Tyre (1.00 for normal and snow tyres, para 6.1.1)**, established by an **on-road
+convoy test**. **It cannot be computed, simulated or inferred for compliance purposes.** ⇒ **Never propose to
+"measure abrasion". Propose the evidence chain around the measurement.** ⚠️ **And do not quote the
+"0.22 → 0.12 g/km/tonne" trade-press figure — uncorroborated (`1075-G2`).**
+
+**What is actually buildable, and the dates that make it urgent.** WP.29 adopted the C1 limits at **session
+199, 22–26 June 2026** (doc **WP.29/2026/138**); EU transposition is pending; **C1 binds new tyres sold from
+2028-06-30**, **C2 2030-04**, **C3 2032-04**; **Euro 7 itself applied 2026-11-29 with the tyre leg excluded**.
+**That is a ~19-month build window with a hard close.**
+
+1. **Test-campaign provenance store.** One record per convoy campaign: SRTT batch identity, candidate tyre
+   identity, route, conditions, operator, resulting **index**, and the chain of custody to the approval file.
+   **`threshold` is an index — type it as such and never coerce it to a mass per km.**
+2. **Re-derive against the one institutional model, do not embed it.**
+   `rivm-syso/tyre-friction-abrasion-emission` (**EUPL-1.2, 13,829 B / `2684098cbd75`**, RIVM) is the only
+   institutional artefact on the plane. ⚠️ **EUPL-1.2 is copyleft with a compatibility list** — use it to
+   validate your own implementation's behaviour and cite it; **do not link it into a client's closed stack.**
+   `sweetfamine/TireWay` (**GPL-3.0**, 35,149 B / `3972dc9744f6`) is the second and is also copyleft.
+3. **Portfolio exposure view.** Which SKUs in a manufacturer's or importer's range have **no index on file**,
+   bucketed by C1/C2/C3 and therefore by **2028-06-30 / 2030-04 / 2032-04**. **This is the deliverable a
+   commercial sponsor signs: it converts a regulation into a dated list of products at risk.**
+4. **Sidewall capture to tie physical stock to the record.**
+   `rd3n-ai/machine-vision-tire-id-conveyor` (**MIT**, 1,069 B / `f40d2aa8cb2d`, pushed **2026-11-11**) reads
+   brand/size/**DOT** off a moving wheel; `esolnguyen/tire-sidewall-text-extraction` and
+   `aminKMT/Tire_Size_Recognition_MLLMs` (**both unlicensed** — reference only) show the MLLM route and its
+   error modes. **Use the MIT one; read the other two.**
+
+## P553 🆕 — The tyre-label QR/EPREL migration, and it is deliberately NOT a dealer tool *(nueva, pase 31 — EMEA)*
+
+🔴 **The trap, first.** `COM(2026) 565` of **2026-06-24** (Omnibus XII, **2026/0169(COD)**) **proposes to
+REMOVE tyre-labelling obligations from VEHICLE DEALERS** (`N234`). **A dealer-facing label compliance product
+is therefore aimed at a duty the Commission has proposed to delete.** Tyres Europe is separately on record
+opposing extension of obligations to **tyre fitters**. ⇒ **Build for the SUPPLIER and the EPREL channel.**
+
+**What changes, and why the existing code is nearly right.** The proposal **replaces Annex III**, makes the
+**QR code compulsory**, **drops the supplier's duty to upload a label image to EPREL** (the database generates
+labels itself), and passes the **QR + EPREL registration number** down the supply chain. Three permissive
+generators already exist and all three render the **superseded** label:
+
+| Repo | Licence (byte-read) | Stars | What it needs |
+|---|---|---|---|
+| [OdinsHat/tyre-label-generator](https://github.com/OdinsHat/tyre-label-generator) | **BSD-3-Clause** — 1,513 B / `bfe2fa047ce3` | 7★ | new Annex III geometry + QR |
+| [IliaIdakiev/eu-tyre-label-generator](https://github.com/IliaIdakiev/eu-tyre-label-generator) | **MIT** — 1,061 B / `3881c4d9cdf1` | 6★ | same |
+| [ViktorStiskala/tyre-energy-label](https://github.com/ViktorStiskala/tyre-energy-label) | **MIT** — 1,073 B / `8442d2a29efc` | 3★ | same |
+
+**Recipe.** Fork the **BSD-3-Clause** one (most permissive, highest star, cleanest separation) → re-point
+rendering at the revised Annex III → add the **EPREL registration number + QR** as first-class fields → emit
+the supply-chain payload the proposal requires → **flag every SKU whose EPREL record is missing or stale.**
+⚠️ **`binds_from` is `unmeasured`: the proposal is NOT adopted.** Ship the renderer behind a feature flag
+keyed on adoption, and keep the old Annex renderable — **this is the shortest-half-life deliverable on the
+plane, and it is also the cheapest.**
+
+## P554 🆕 — Brazil's end-of-life tyre reverse-logistics declaration warden *(nueva, pase 31 — LATAM)*
+
+**Why LATAM inverts the plane.** In every other region the strong moment is early (approval, label, pressure).
+**In Brazil the strong moment is the LAST one, and it works physically while having almost no software:**
+**CONAMA Res. 416/2009** (confirmed still in force by a 2026 paper) obliges **manufacturers and importers** to
+collect end-of-life tyres and route them to **licensed** destinations; **Lei 12.305/2010 (PNRS)** spreads
+shared responsibility across makers, importers, distributors and retailers; **IBAMA publishes annual tyre
+reports**; recovery is claimed **>95 % sustained since 2009**. **And `end of life tyre recycling` returns 2
+repositories, ceiling 5★, unlicensed, last pushed 2017-09-06** (`N241`).
+
+**The deliverable is a reconciliation, not a portal.**
+1. **Units placed on the market** (production + imports, by tyre class) **versus tonnage recovered**, on the
+   declaration period IBAMA uses. **The obligation is proportional — so the product is the ratio and its
+   evidence.**
+2. **Licensed-destination registry with validity dates.** A destination that lapses mid-period invalidates the
+   tonnage routed to it. **Model destination licences as intervals, not booleans** — the same shape this KB
+   used for the `.DDD` evidence ledger and the cronotacógrafo warden.
+3. **Chain-of-custody records** from collection point → transporter → licensed destination, with the weight at
+   each hop and the discrepancy flagged rather than silently reconciled.
+4. **Refuse to invent the schema.** 🔴 **IBAMA's declaration format was NOT read this pass** (`1075-G9`) —
+   build the internal model, and keep the export layer swappable until the real form is in hand.
+5. 🔵 **Positioning line that is true and unusual:** in LATAM the buyer is not racing a deadline and is not
+   failing the duty — **they are passing it at >95 % and cannot prove it cheaply.** **Sell defensible
+   evidence of a duty already being met**, which is a different pitch from every other region on this plane.
+
+## P555 🆕 — The APAC dual-certification evidence matrix (IS ⟷ GB ⟷ UN R117) *(nueva, pase 31 — APAC)*
+
+**The gate here is a CERTIFICATE, and one of its dates has already passed.** India: the **Pneumatic Tyres and
+Tubes for Automotive Vehicles (Quality Control) Order, 2009** makes BIS certification and the **ISI mark**
+compulsory; a **BIS circular of 2026-03-30 required licensees to implement IS 15633 by 2026-08-05**, after
+which **no licence is granted without it**; passenger car **IS 15633**, truck/bus **IS 15636**, tubes
+**IS 13098**; foreign plants use **FMCS** and must appoint an **Authorised Indian Representative**; 2026
+amendments allow licences up to **5 years** with annual fees. China: **GB 9743-2024 / GB 9744-2024** in force
+**2025-05-01**, CQC implementation rules **CQC-C1201-2024**, **CNCA-C12-01:2024** from **2025-01-01**,
+existing CCC certificates unaffected. ⚠️ **One vendor reports rolling resistance and wet grip becoming
+mandatory within CCC from May 2026 — single-sourced, no SAMR/CNCA confirmation** (`1075-G3`).
+
+**Recipe — a conformance matrix, because a manufacturer selling into both satisfies two regimes whose test
+bases differ.**
+1. One row per **(SKU, regime, standard edition, certificate, expiry, test report)** across **IS / GB / UN
+   R117**, with the **test basis** named per row — the regimes are not mutually recognising, and a single
+   report rarely satisfies both.
+2. **Model standard EDITIONS, not standard names.** `GB 9743-2024` ≠ `GB 9743-2016`; `IS 15633` has editions
+   whose implementation the BIS circular dated. **An edition field is what makes the matrix survive a year.**
+3. **Represent the unmeasured requirement explicitly.** Add `rolling_resistance_required` and
+   `wet_grip_required` as **tri-state** (`yes` / `no` / **`unmeasured`**) and populate China's as
+   **`unmeasured`** with the vendor source attached. **Build the structure; do not harden the claim** —
+   exactly as pase 30 did with the GB 1589—2026 numeric limits.
+4. **Land it as a migration, not a compliance tool.** India's date has passed and China's editions are
+   current, so the near-term value is **gap closure across an existing portfolio**, with UN R117 as the
+   third column for EMEA-bound SKUs. 🔴 **Japan and Korea are NOT in the matrix because they were not
+   measured** (`1075-G4`) — leave the columns declared and empty rather than absent.
+
 ## 🏋️ New on 2026-12-07 (twentieth pass, pase 30) — **P545–P549**, the heavy-vehicle mass & dimension compliance plane. **Every recipe below is shaped by `N216` (Gate 13, the instrument gate: never scope the measurement, because it needs a legally calibrated sensor that cannot be forked — scope the planning and buy the sensor) and by `N217` (the base engine is correct and its DEFAULTS are the United States statute). The first recipe is the cheapest high-value deliverable this KB has identified on any plane: the engine already models the duty, and only five numbers are wrong.**
 
 ## P545 🆕 — The regional mass-&-dimension defaults overlay for Valhalla, because the engine is right and the numbers are American *(nueva, pase 30 — base, global)*

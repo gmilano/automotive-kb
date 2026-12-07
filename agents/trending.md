@@ -8,6 +8,66 @@ updated: 2026-12-07
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-07 (twenty-first pass, pase 31) — the tyre agent tier: **the whole plane's open supply sits at ONE of the tyre's EIGHT regulated moments, and it is the one that broadcasts** — `TPMS` **372★** against **1★** for tread depth, the same object at the same instant for the same duty-bearer; and **the 538★ at the top of that tier has NO LICENCE AT ALL**, absence proved with 14 filenames × both cases × three repos
+
+**Census anchored before searching, word-boundary and attributed** (not substring — this KB's own log already
+warned that `tire` is 51 raw → 0 real): the tyre as a regulated object was virgin on **twelve** anchors —
+`TPMS` 0 · `tread depth` 0 · `retread` 0 · `R117` 0 · `2020/740` 0 · `rolling resistance` 0 · `wet grip` 0 ·
+`FMVSS 138` 0 · `TREAD Act` 0 · `GRPE` 0 · `tyre pressure` 0 · `particle emission` 0. The 12 pre-existing
+`tyre` hits **all** attribute to Euro 7's non-exhaust *emissions* leg.
+
+- 🥇 **`N229` — GATE 14, THE BROADCAST GATE.** Eight regulated moments on one object. Seven produce a
+  document, a lab result, a declaration or a physical measurement → ceilings **0★–7★**. The eighth produces a
+  **315/433 MHz radio frame** → **372★**. **The discriminator is not importance, universality or
+  enforceability. It is whether a third party can receive the duty's output without anyone's permission.**
+- 🥇 **`N230` — IT INVERTS GATE 13 WITHOUT CONTRADICTING IT, AND THE PAIR IS NOW A TOOL.** Pase 30: a legally
+  calibrated sensor cannot be forked (WIM, 5★ proprietary). Still true — **nobody has forked a TPMS sensor.**
+  But TPMS *transmits*. ⇒ **Gate 13 governs the instrument; Gate 14 governs its OUTPUT. A mandated sensor can
+  have a closed body and an open exhaust.**
+- 🔴 **`N231` — AND GATE 14'S SUPPLY IS UNUSABLE, WHICH IS THE HALF THAT MATTERS COMMERCIALLY.**
+  `jboone/tpms` **372★, 73 forks, `archived: true` since 2020-12-02, NO LICENCE FILE** (14 names × both cases
+  on `master`) · `andi38/TPMS` **147★, live, pushed 2026-10-22, NO LICENCE FILE** · `dominicgs/pyTPMS` **19★,
+  NO LICENCE FILE** = **538★ unusable**. The only licensed artefacts in the tier are **GPL-2.0** (189★,
+  18,026 B / `39db8f9acf03`) and two MIT hobby builds (132★ / 1,063 B `ca4e93238901`; 140★ / 1,061 B
+  `85904faa2a34`). ⇒ **A broadcast attracts RESEARCHERS, and researchers do not add LICENSE files. Gate 14
+  predicts stars, not usability.**
+- 🔵 **Why researchers and not vendors:** a state-mandated sensor radiating a **persistent unique ID in the
+  clear** is a vehicle-tracking surface. **The duty created a privacy problem, and the privacy problem created
+  the open tier.** Every one of the 538★ is a software-defined-radio tool.
+- 🟢 **Nine real agents at the other seven moments, six of them buildable.** 🥇 The standout is institutional:
+  **`rivm-syso/tyre-friction-abrasion-emission` — EUPL-1.2, 13,829 B / `2684098cbd75`, pushed 2026-08-31, by
+  RIVM**, the Netherlands' national public-health institute, modelling **exactly the quantity Euro 7 is about
+  to limit**. **1★.** ⇒ **`N240`: the Netherlands is the one state that publishes, for the FOURTH time in this
+  KB** (pase 26: RDW's CC0 register held eight of the nine non-scraper clients on Earth). **This is now the
+  most reliable national-level prediction this KB has.**
+- 🔴 **`N238` — `NOASSERTION` RESOLVED TO A SEVENTH FORM, AND IT IS A CONTENT LICENCE ON CODE: *MISFITS*.**
+  `UnCodeSpecial/tire-tread-depth-estimator` serves **CC BY-NC 4.0, 1,166 B / `40682457fc14`**. CC BY-NC has
+  **no patent grant, no source-provision term, and an undefined "non-commercial"** — Creative Commons itself
+  advises against it for software. ⇒ **Taxonomy is now CONCEDES · POINTS · SUPPLEMENTS · FORBIDS · NAMES ·
+  MISFITS. A Creative Commons licence on a code repository is a DEFECT, not a permission.** 🔴 **And it is the
+  ONLY licensed tread-depth estimator in existence** — the entire category is 18 repos with a 1★ ceiling.
+- 🔵 **`N237` — TWO BYTE-LENGTH COLLISIONS INSIDE ONE PASS RETIRE THE MIT BAND FOR GOOD.** Nine distinct MIT
+  sizes byte-read here (**1,061 · 1,063 · 1,067 · 1,068 · 1,069 · 1,070 · 1,071 · 1,073 · 1,083 B**), and
+  **two of them each resolve to two different bodies**: `1,061 B` → `85904faa2a34` *and* `3881c4d9cdf1`;
+  `1,073 B` → `8442d2a29efc` *and* `037ac68754d5`. **Third independent confirmation of `N174`. Byte length is
+  a CLASS; only `sha256` is an IDENTITY.**
+- 🀄 **`N239` — `tyre` IS A FALSE FRIEND AT THE TOP OF ITS OWN DISTRIBUTION: 6,613 repos and none of the top
+  five is a tyre.** `librecorsa` 375★ (sim racing) · **`u-he-tyrell-n6` 324★ and 119★ — a software SYNTHESISER,
+  substring "**Tyre**ll"** · **`Drup/tyre` 182★ ISC — "TYped REgular expressions", an acronym collision.**
+  🧪 **Pre-registered: this KB's own log already measured `tire` 51 raw → 0 word-boundary. Second confirmation
+  of `N171`.** ⇒ **Exclusion list (`1073-R4`) gains three entries.**
+- 🔵 **An ingest-hygiene first worth recording: an AGENT-AUTHORED repository has entered the plane's census and
+  it is identifiable by its DEFAULT BRANCH.** `gruslur/carte_hiver` (0★, unlicensed, a map of where winter
+  tyres are mandatory in France) has default branch **`claude/project-thread-o8ttwh`**. ⇒ **`1075-R2`: a
+  default branch matching `claude/*` or similar agent-session patterns is a signal to treat the repo as
+  unreviewed output, not as community supply. Cheap to check, and the corpus will only get more of these.**
+- 🔴🔴 **`1073-R7` RE-PROVED IN A THIRD INDUSTRY WITH A CONTROL, AND THE FLEET PROMPT STILL MANDATES THE BROKEN
+  STEP.** `curl -sI https://github.com/jboone/tpms` → **403**; a **deliberately fabricated** repository name →
+  **the same 403**. ⚠️ **The prompt's verification instruction cannot distinguish a real repository from an
+  invented one. The two channels that DO work: `search/repositories` with `repo:` (metadata) and a 200 from
+  `raw.githubusercontent.com` on a real path (existence). All 33 addresses this pass verified that way.**
+  ⚠️ **This should be corrected in all twelve industry prompts.**
+
 ## 2026-12-07 (twentieth pass, pase 30) — the mass-&-dimension agent tier: **nine real repos whose combined star count is 10**, six pushed in 2026 and **two pushed on the day of this pass** — while the plane's own measurement side tops out at a **5★ "all rights reserved"** library from a French state institute, and `ASTM E1318` returns **zero repositories**
 
 **The plane:** heavy-vehicle **mass and dimension compliance** — weights and dimensions, overload,

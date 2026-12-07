@@ -8,6 +8,69 @@ updated: 2026-12-07
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-07 (twenty-first pass, pase 31) — the tyre substrate: **there is no substrate** — the plane's own standard (`UNECE R117`) returns **0 repositories**, its reference test tyre (`SRTT`) returns **0**, its circularity carrier (`tyre digital product passport`) returns **0**, and the only institutional artefact on all eight regulated moments is a **1★ EUPL-1.2 model from a Dutch government institute**; meanwhile the **97 %-effective** end-of-life duty has **2 repositories, last pushed 2017**
+
+**The substrate question for this plane is not "which base do we fork?" — it is "why is there nothing to
+fork for a duty that applies to every wheel on Earth?"** Eight regulated moments, measured one by one:
+
+| # | Moment | Query | Repos | Ceiling | Licence of ceiling |
+|---|---|---|---|---|---|
+| 1 | Type approval (UN R117) | `UNECE R117` | 🔴 **0** | — | — |
+| 1b | " (reference tyre) | `SRTT standard reference test tyre` | 🔴 **0** | — | — |
+| 1c | " (the measured quantity) | `rolling resistance tyre` | 6 | 6★ | MIT |
+| 2 | Abrasion (Euro 7, new) | `tyre abrasion` | 🔴 **2** | 1★ | 🟢 **EUPL-1.2 (RIVM)** |
+| 3 | The label | `tyre label` | 9 | 7★ | 🟢 BSD-3-Clause, 1,513 B / `bfe2fa047ce3` |
+| 4 | Pressure | `TPMS tire pressure monitoring` | 60 | **372★** | 🔴 **NONE + archived** |
+| 5 | Tread depth | `tire tread depth` | 18 | 🔴 **1★** | 🔴 **CC BY-NC** |
+| 5b | " (the CV route) | `tyre tread image segmentation` | 🔴 **0** | — | — |
+| 6 | Retreading | `retreading tyre` | 7 | 1★ | 🔴 NONE |
+| 7 | End of life | `end of life tyre recycling` | 🔴 **2** | 5★ | 🔴 NONE, push **2017** |
+| 8 | Digital Product Passport | `tyre digital product passport` | 🔴 **0** | — | — |
+| — | Noise (CPX method) | `tyre noise measurement` | 🔴 **1** | 0★ | 🔴 NONE |
+| — | Fleet layer | `fleet tyre management` | 6 | 🔴 **0★** | 🔴 **NONE on all six** |
+| — | Shop layer | `tire shop management system` | 19 | 7★ | 🔴 NONE |
+| — | Inventory layer | `tyre inventory management` | 29 | 2★ | 🔴 NONE |
+
+- 🥇 **THE ONE REUSABLE SUBSTRATE ON THE PLANE IS THE LABEL GENERATOR TIER, AND IT IS PERMISSIVE, TINY AND
+  ABOUT TO BE OBSOLETE.** Three independent EU tyre-label generators, all byte-read:
+  **`OdinsHat/tyre-label-generator` BSD-3-Clause, 1,513 B / `bfe2fa047ce3`, 7★** ·
+  **`IliaIdakiev/eu-tyre-label-generator` MIT, 1,061 B / `3881c4d9cdf1`, 6★** ·
+  **`ViktorStiskala/tyre-energy-label` MIT, 1,073 B / `8442d2a29efc`, 3★.** ⚠️ **All three render the OLD
+  label.** `COM(2026) 565` would make the **QR code compulsory** and route the label through **EPREL**, so all
+  three need the new Annex III. ⇒ **This is the cheapest real deliverable on the plane (`P553`) — and the
+  shortest-lived.**
+- 🔴 **THE PLANE'S PHYSICAL CHAMPION HAS THE THINNEST SOFTWARE TIER, AND THE GAP IS EMBARRASSING.** End-of-life
+  tyres in Europe: **3.9 Mt generated in 2024, 97 % treatment rate** (ETRMA/Tyres Europe, June 2025) against
+  **95 %** in another source — different years and definitions, shown rather than reconciled. Brazil claims
+  **>95 %** sustained since **CONAMA Res. 416/2009**. ⇒ **A duty that physically works at 95–97 % across two
+  continents has `end of life tyre recycling` → 2 repositories, ceiling `Aliapur/Wiki` 5★, unlicensed, last
+  pushed 2017-09-06.** **`N241`: the software tier does not track whether the duty works. It tracks whether
+  the duty's output is machine-addressable — and a tonnage declaration to IBAMA is not.**
+- 🟢 **The abrasion substrate is institutional, EU-licensed and one star.**
+  `rivm-syso/tyre-friction-abrasion-emission` — **EUPL-1.2, 13,829 B / `2684098cbd75`, pushed 2026-08-31**,
+  by **RIVM**. The second artefact on the moment is `sweetfamine/TireWay` (**GPL-3.0**, 35,149 B /
+  `3972dc9744f6`, 0★). ⇒ **Two repositories on Earth for a duty that binds every C1 tyre sold from 2028-06-30,
+  and the better one is EUPL and the other is GPL. Neither is a permissive base.**
+- 🔴 **THE FLEET AND WORKSHOP LAYERS ARE A LICENCE DESERT, NOT A LICENCE MINEFIELD.** Pase 30 found the
+  mass-&-dimension platform tier to be a *minefield* (PolyForm 211★, BUSL 198★). **This plane is the opposite
+  failure:** `fleet tyre management` → **6 repos, 0★ on all six, NO LICENCE on all six**;
+  `tyre inventory management` → **29 repos, 2★ ceiling, unlicensed**; `tire shop management system` → **19,
+  7★ ceiling (`2mohsen/Tire-Shop`, Python/TkInter), unlicensed.** ⇒ **Nothing to adopt and nothing to fear —
+  the layer simply has to be built, which is why `P550` starts from the matrix and not from a fork.**
+- 🔵 **The DOT-code cluster is the one place where 2026 activity is real and permissive.**
+  `rd3n-ai/machine-vision-tire-id-conveyor` (**MIT**, 1,069 B / `f40d2aa8cb2d`, pushed **2026-11-11**) reads
+  brand/size/**DOT** off a moving wheel; `rohit-jsfreaky/tirekick` (**MIT**, 1,070 B / `a3520dc45ef9`, pushed
+  **2026-11-22**) turns a **VIN into a recall sheet**. ⇒ **Two MIT repos, three weeks old, that together form
+  the data-capture half of a tyre Digital Product Passport — against `tyre digital product passport` → 0.**
+  **This is the substrate gap with the clearest 2028 deadline behind it.**
+- 🔵 **`N237` — the MIT band is dead as an identifier, proved twice inside this one pass.** Nine distinct MIT
+  sizes read here, and **`1,061 B` resolves to two different bodies** (`85904faa2a34`, `3881c4d9cdf1`) **and
+  `1,073 B` to two more** (`8442d2a29efc`, `037ac68754d5`). **Cite `sha256` or cite nothing.**
+- ⚠️ **`1075-G5` — BOTH PRIMARY REGISTERS FOR THIS PLANE ARE UNREACHABLE FROM THIS ENVIRONMENT.**
+  `unece.org` **and** `eur-lex.europa.eu` both fail DNS resolution. **Every regulatory date in this pass is
+  secondary-sourced and labelled as such.** This extends the KB's standing `N143` from UNECE alone to the
+  Official Journal as well.
+
 ## 2026-12-07 (twentieth pass, pase 30) — the mass-&-dimension substrate: **a MIT routing engine used worldwide ships the US statute as its global default** (`kDefaultTruckAxleLoad = 9.07 t` = 20,000 lb exactly), the 211★ TMS on the plane is **non-commercial-only**, and a **44-byte licence file** resolves a 6,520★ repository — withdrawing education's 100-byte floor
 
 **The plane:** heavy-vehicle mass and dimension compliance. Measured first-hand with

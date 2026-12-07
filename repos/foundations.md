@@ -23,6 +23,66 @@ updated: 2026-12-07
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🛞 Added 2026-12-07 (**twenty-first pass**, pase 31) — **Layer AG: the tyre substrate**, and it is the **first layer in this KB that has to be declared ABSENT rather than described** — the plane's own standard (`UNECE R117`) returns **0 repositories**, its reference tyre (`SRTT`) returns **0**, its circularity carrier returns **0**, and the single institutional artefact across all **eight** regulated moments is a **1★ EUPL-1.2 model from a Dutch government institute**
+
+**Layer AG is defined by a duty on ONE OBJECT at EIGHT MOMENTS, borne by FOUR DIFFERENT PARTIES.** The tyre is
+the only component of a motor vehicle regulated simultaneously at **type approval** (manufacturer), at **point
+of sale** (supplier and dealer), **in use** (driver and operator, twice over — pressure and tread depth), at
+**re-manufacture** (the retreader) and at **end of life** (producer and importer). No other part of the
+vehicle has this shape, which is why the substrate question has a different answer at each moment.
+
+### The eight moments, measured — this is the layer
+
+| # | Moment | Instrument | Substrate found | Licence (byte-read) |
+|---|---|---|---|---|
+| 1 | Rolling resistance / wet grip / noise | **UN R117** | 🔴 **NOTHING.** `UNECE R117` **0** · `SRTT standard reference test tyre` **0** | — |
+| 2 | **Abrasion** (new duty) | **Reg (EU) 2024/1257** + the UN tyre-abrasion Regulation | 🟢 [rivm-syso/tyre-friction-abrasion-emission](https://github.com/rivm-syso/tyre-friction-abrasion-emission) **1★** · [sweetfamine/TireWay](https://github.com/sweetfamine/TireWay) 0★ | **EUPL-1.2** 13,829 B / `2684098cbd75` · **GPL-3.0** 35,149 B / `3972dc9744f6` |
+| 3 | The label | **Reg (EU) 2020/740** | 🟢 [OdinsHat/tyre-label-generator](https://github.com/OdinsHat/tyre-label-generator) **7★** · [IliaIdakiev/eu-tyre-label-generator](https://github.com/IliaIdakiev/eu-tyre-label-generator) 6★ · [ViktorStiskala/tyre-energy-label](https://github.com/ViktorStiskala/tyre-energy-label) 3★ | **BSD-3-Clause** 1,513 B / `bfe2fa047ce3` · **MIT** 1,061 B / `3881c4d9cdf1` · **MIT** 1,073 B / `8442d2a29efc` |
+| 4 | Pressure | **FMVSS 138** · EU GSR | ⚠️ [jboone/gr-tpms](https://github.com/jboone/gr-tpms) 189★ · [ra6070/BLE-TPMS](https://github.com/ra6070/BLE-TPMS) 132★ · [upiir/arduino_tpms_tire_pressure](https://github.com/upiir/arduino_tpms_tire_pressure) 140★ | **GPL-2.0** 18,026 B / `39db8f9acf03` · **MIT** 1,063 B / `ca4e93238901` · **MIT** 1,061 B / `85904faa2a34` |
+| 4b | " (the plane's **ceiling**) | " | 🔴 [jboone/tpms](https://github.com/jboone/tpms) **372★, 73 forks** | 🔴 **NONE — and `archived: true` since 2020-12-02** |
+| 5 | Tread depth | state law (US) · 1.6 mm (EU) | 🔴 ceiling **1★**, and `tyre tread image segmentation` **0** | 🔴 **CC BY-NC 4.0** 1,166 B / `40682457fc14` |
+| 6 | Retreading | **UN R108 / R109** | 🔴 7 repos, ceiling **1★** | 🔴 **NONE on all seven** |
+| 7 | End of life | EU waste law · **CONAMA 416/2009** (BR) | 🔴 **2 repos**, ceiling [Aliapur/Wiki](https://github.com/Aliapur/Wiki) **5★**, last push **2017-09-06** | 🔴 **NONE** |
+| 8 | Digital Product Passport | **ESPR** | 🔴 **0 repositories** | — |
+
+### 🥇 The three substrate facts that decide how an engagement on this layer is scoped
+
+1. 🥇 **THE LAYER'S ONLY INSTITUTIONAL BASE IS DUTCH, AND IT SITS ON THE NEWEST DUTY (`N240`).**
+   **RIVM** — the Netherlands' National Institute for Public Health and the Environment — publishes
+   `tyre-friction-abrasion-emission` under **EUPL-1.2**, pushed **2026-08-31**, modelling **exactly** the
+   quantity Euro 7 will limit from **2028-06-30**. It has **one star**. ⇒ **Fourth sighting of the same
+   national pattern** (pase 26: RDW's CC0 register held eight of the nine non-scraper clients worldwide).
+   ⚠️ **EUPL-1.2 is copyleft with a compatibility list — it is a reference implementation to read and
+   re-derive against, not a base to embed in a client's proprietary stack.**
+2. 🥇 **THE ONLY PERMISSIVE, REUSABLE TIER IS THE LABEL GENERATOR — AND IT IS ABOUT TO BE OBSOLETED BY THE
+   COMMISSION.** Three generators, **BSD-3-Clause + MIT + MIT**, 16★ combined, all three rendering the **old**
+   label. **`COM(2026) 565` of 2026-06-24 replaces Annex III, makes the QR compulsory and routes everything
+   through EPREL.** ⇒ **Fork one, re-point it at the new Annex, and it is the cheapest deliverable on the
+   plane (`P553`) — and the one with the shortest half-life.**
+3. 🔴 **THE LAYER'S STAR CEILING IS LEGALLY UNUSABLE AND NOBODY WOULD NOTICE.** `jboone/tpms` is **372★ with
+   73 forks**, it is the canonical TPMS decoder, it is **archived**, and it has **no licence file** — proved
+   with **14 filenames in both cases** on `master`. GitHub's API reports `NONE`, which a dependency scanner
+   reads as "no obligations". ⇒ **The most-forked artefact on this layer confers no rights whatsoever.
+   73 forks is 73 parties who did not check.**
+
+### 🔴 Declared gaps for this layer
+
+- 🔴 **`1075-G5` — both primary registers are unreachable from this environment.** `unece.org` **and**
+  `eur-lex.europa.eu` fail DNS resolution. **Article numbers for Reg (EU) 2024/1257 and the text of UN R117
+  were NOT read.** Every date in this layer is secondary-sourced. **Extends `N143` from UNECE to EUR-Lex.**
+- 🔴 **`1075-G2` — the abrasion limit's FORM is measured, its VALUE is not.** The limit is an **index against
+  the SRTT (1.00 for normal and snow tyres, para 6.1.1)**. ⚠️ **The "0.22 → 0.12 g/km/tonne" trade-press
+  figure is uncorroborated and must not be built against.** Build the structure; label the number `unmeasured`.
+- 🔴 **No substrate models the tyre as an entity with a lifecycle.** Not one of the 29 inventory repos, 19 shop
+  repos or 6 fleet repos has a concept of an approval, a label record, a statutory tread minimum or a
+  disposal destination. ⚠️ **Established by census and description reading — the data models were not opened
+  field by field. Strong inference, not a measurement** (`1075-G6`).
+- 🔴 **Retreading is the oldest duty on the plane and it has no licensed artefact at all** — 7 repos, 1★
+  ceiling, zero licences. **UN R108/R109 were not read** (`unece.org` unreachable).
+- 🔴 **No APAC- or LATAM-origin substrate.** The one APAC-facing artefact anywhere on the layer is
+  `AsahiConsultants/tpms-libre` (**MIT**, 1,083 B / `4292723c7464`, 3★), which reads **Indian JK Tyre Treel**
+  sensors. **China and Japan returned nothing on this layer. Declared, not inferred.**
+
 ## 🏋️ Added 2026-12-07 (**twentieth pass**, pase 30) — **Layer AF: the heavy-vehicle mass & dimension substrate**, and it is the **first layer in this KB where the strongest base is not on the duty's own side of the duty** — the measurement half tops out at **5★ and proprietary**, while the avoidance half is **8,275★ BSD-2-Clause, 6,844★ Apache-2.0 and 6,520★ MIT**
 
 **The duty:** a goods vehicle may not exceed the **mass** (gross, combination and per-axle) and **outer

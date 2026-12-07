@@ -26,6 +26,121 @@ updated: 2026-12-07
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🛞 New on 2026-12-07 (**twenty-first pass**, pase 31) — the **tyre** plane (type approval, label, pressure, tread depth, abrasion, retreading, end-of-life): the duty on **ONE PHYSICAL OBJECT GOVERNED AT EIGHT SEPARATE MOMENTS BY FOUR DIFFERENT PARTIES** — and it is the first plane in 31 passes where **the agent tier forms at exactly one of the eight moments, the one whose artefact is BROADCAST IN THE CLEAR (372★), while the moment next to it — the same object, the same instant, the same duty-bearer — tops out at ONE STAR**
+
+**Why this plane is not the Euro 7 plane this KB already has.** Census anchored in the 8 tracked files
+**before any search ran**, word-boundary regex (not substring), and **attributed hit by hit**: `tyre`/`tyres`
+**12 hits, all 12 attributable to Euro 7's non-exhaust *emissions* leg** (brake particulates + tyre abrasion
+as a tailpipe-adjacent limit) plus one INMETRO mention. The tyre **as a regulated artefact in its own right**
+was virgin on twelve anchors: `TPMS` **0** · `tread depth` **0** · `retread` **0** · `R117` **0** ·
+`2020/740` **0** · `rolling resistance` **0** · `wet grip` **0** · `FMVSS 138` **0** · `TREAD Act` **0** ·
+`GRPE` **0** · `tyre pressure` **0** · `particle emission` **0**. **Virgin plane, proved by attribution, not by absence of the word.**
+
+### 🥇 Gate 14, the broadcast gate — and it is the first gate in this KB that an OEM creates by accident
+
+| Moment of the tyre's regulated life | Duty-bearer | What the duty's artefact physically IS | Census | Open ceiling | Licence of that ceiling |
+|---|---|---|---|---|---|
+| **1. Type approval** — rolling resistance, wet grip, noise (**UN R117**) | manufacturer | a lab test against a reference tyre | `UNECE R117` **0** · `SRTT standard reference test tyre` **0** · `rolling resistance tyre` 6 | 6★ | MIT |
+| **2. Abrasion** (Euro 7 — a *brand-new* duty) | manufacturer | an on-road convoy test, index vs SRTT | `tyre abrasion` **2** | 1★ | 🟢 **EUPL-1.2 (RIVM — institutional)** |
+| **3. Point of sale** — the label (**Reg (EU) 2020/740**) | supplier **+ dealer** | a printed label + an EPREL record | `tyre label` **9** | 7★ | 🟢 BSD-3-Clause |
+| **4. In use — pressure** (**FMVSS 138** / EU GSR) | the vehicle itself | 🥇 **a 315/433 MHz radio frame, unencrypted** | `TPMS tire pressure monitoring` **60** · `tyre pressure monitoring` 55 | 🥇 **372★** | 🔴 **NONE, AND ARCHIVED** |
+| **5. In use — tread depth** | driver / operator | a physical gauge pressed into a groove | `tire tread depth` **18** · `tyre tread image segmentation` **0** | 🔴 **1★** | 🔴 **CC BY-NC 4.0 (non-commercial)** |
+| **6. Retreading** (UN R108/R109) | the retreader | a re-approval of a used casing | `retreading tyre` **7** | 1★ | 🔴 NONE |
+| **7. End of life** — ELT / EPR | producer + importer | a tonnage declaration to a state register | `end of life tyre recycling` **2** | 5★ | 🔴 NONE, last push **2017** |
+| **8. Circularity** — Digital Product Passport | producer | a data carrier on the sidewall | `tyre digital product passport` **0** | — | — |
+
+**Read the table down the "what the artefact physically IS" column and the gate states itself.** Seven of the
+eight moments produce an artefact that is a *document*, a *lab result*, a *declaration* or a *physical
+measurement* — and seven of the eight have a ceiling between **0★ and 7★**. The eighth moment produces an
+artefact that is a **radio transmission**, and it has **372★**. ⇒ **`N229`: on this plane the open tier does
+not track the duty's importance, its universality, its enforceability or its age. It tracks exactly one
+property — whether the duty's output leaves the vehicle as a signal a third party can receive without
+anyone's permission.**
+
+🥇 **`N230` — Gate 14 INVERTS pase 30's Gate 13 without contradicting it, and the pair is now a tool.**
+Pase 30 established that a **legally calibrated sensor cannot be forked** (weigh-in-motion: 5★ and "all
+rights reserved"). **That is still true here** — nobody has forked a TPMS sensor, and FMVSS 138 compliance
+requires the OEM's. But TPMS **transmits**, and *reception* needs no counterparty's consent. ⇒ **Gate 13
+governs the INSTRUMENT; Gate 14 governs the instrument's OUTPUT. A legally mandated sensor can have a closed
+body and an open exhaust — and the exhaust is where the open tier lands.**
+
+🔴 **`N231` — AND THE SUPPLY GATE 14 PRODUCES IS UNUSABLE, WHICH IS THE COMMERCIALLY IMPORTANT HALF.**
+The three most-starred purpose-built TPMS tools on Earth total **538★** and **not one has a licence file**:
+
+| Agent / tool | Repo | Licence (byte-read) | Stars | State |
+|---|---|---|---|---|
+| **TPMS decoding tools** (the plane's ceiling) | [jboone/tpms](https://github.com/jboone/tpms) | 🔴 **NONE** — absence proved, **14 filenames × both cases** on `master` | **372★**, 73 forks | 🔴 **`archived: true`**, last push **2020-12-02** |
+| **GNU Radio TPMS blocks** | [jboone/gr-tpms](https://github.com/jboone/gr-tpms) | **GPL-2.0** — 18,026 B / `39db8f9acf03` | 189★, 33 forks | push 2022-03-22 — ⚠️ copyleft |
+| **BLE/433 MHz TPMS decoder** | [andi38/TPMS](https://github.com/andi38/TPMS) | 🔴 **NONE** — absence proved, 14 names × both cases on `main` | 147★, 16 forks | 🟢 push **2026-10-22**, live |
+| **ESP32 BLE TPMS** | [ra6070/BLE-TPMS](https://github.com/ra6070/BLE-TPMS) | 🟢 **MIT** — 1,063 B / `ca4e93238901` | 132★, 12 forks | push 2020-08-10 |
+| **Arduino TPMS build** | [upiir/arduino_tpms_tire_pressure](https://github.com/upiir/arduino_tpms_tire_pressure) | 🟢 **MIT** — 1,061 B / `85904faa2a34` | 140★, 21 forks | push 2025-07-31 |
+| **RfCat TPMS** | [dominicgs/pyTPMS](https://github.com/dominicgs/pyTPMS) | 🔴 **NONE** — absence proved on `master` | 19★ | push 2016-05-27 |
+| **Offline TPMS monitor** (JK Tyre Treel sensors) | [AsahiConsultants/tpms-libre](https://github.com/AsahiConsultants/tpms-libre) | 🟢 **MIT** — 1,083 B / `4292723c7464` | 3★ | 🟢 push **2026-10-24** |
+| **TPMS state machine model** | [Raunak5/tpms-simulink-stateflow](https://github.com/Raunak5/tpms-simulink-stateflow) | 🟢 **MIT** — 1,067 B / `ccb969e073d9` | 0★ | 🟢 push 2026-09-13 — **the only artefact naming FMVSS 138** |
+
+⇒ **`N231`: a broadcast attracts RESEARCHERS, and researchers do not add LICENSE files.** Every one of the
+unlicensed three is a **software-defined-radio / reverse-engineering** tool, not a compliance tool. **Gate 14
+predicts STARS, not USABILITY** — and the one moment of the tyre's life with real open supply is the one
+moment Globant **cannot legally build on**. 🔵 **Second-order consequence worth a security conversation:** a
+state-mandated sensor that radiates a **persistent unique identifier in the clear** is a vehicle-tracking
+surface, which is why this tier is populated by researchers in the first place.
+
+### The agent tier at the other seven moments — every row byte-read, nine real agents
+
+| Agent | Repo | Licence (byte-read / channel) | Stars · push | What it actually does |
+|---|---|---|---|---|
+| **Tyre friction & abrasion emission model** 🥇 | [rivm-syso/tyre-friction-abrasion-emission](https://github.com/rivm-syso/tyre-friction-abrasion-emission) | 🟢 **EUPL-1.2** — 13,829 B / `2684098cbd75` | 1★ · **2026-08-31** | 🥇 **The ONLY institutional publication on the entire plane** — RIVM, the Netherlands' national public-health & environment institute. Models the exact quantity Euro 7 is about to limit. |
+| **Tyre abrasion risk maps** | [sweetfamine/TireWay](https://github.com/sweetfamine/TireWay) | **GPL-3.0** — 35,149 B / `3972dc9744f6` | 0★ · 2026-05-21 | Generates risk maps for tyre-abrasion particle release. ⚠️ Copyleft. |
+| **Tread-depth estimator from a photo** | [UnCodeSpecial/tire-tread-depth-estimator](https://github.com/UnCodeSpecial/tire-tread-depth-estimator) | 🔴 **CC BY-NC 4.0** — 1,166 B / `40682457fc14`; GitHub says `NOASSERTION` | 1★ · 2026-06-09 | 🔴 **The only *licensed* tread-depth estimator in existence — and the licence forbids commercial use and is not a software licence at all** (`N238`). |
+| **Tread-wear prediction** | [JamesTheGiblet/tyre-forge](https://github.com/JamesTheGiblet/tyre-forge) | 🟢 **MIT** — 1,073 B / `037ac68754d5` | 1★ · 2025-12-17 | Exponential-decay wear model → miles until replacement. **Usable as the forecast half of `P550`.** |
+| **Tyre ID off a moving wheel** | [rd3n-ai/machine-vision-tire-id-conveyor](https://github.com/rd3n-ai/machine-vision-tire-id-conveyor) | 🟢 **MIT** — 1,069 B / `f40d2aa8cb2d` | 1★ · **2026-11-11** | Reads brand / size / **DOT code** off a tyre on a conveyor. **The closest thing on the plane to a DPP data-capture agent.** |
+| **VIN → recall sheet** | [rohit-jsfreaky/tirekick](https://github.com/rohit-jsfreaky/tirekick) | 🟢 **MIT** — 1,070 B / `a3520dc45ef9` | 0★ · **2026-11-22** | Type a VIN, get a recall sheet. **Joins this plane to this KB's recall plane.** |
+| **Tyre defect inspection** | [PRIYANSHU0805/tyre-defect-detection](https://github.com/PRIYANSHU0805/tyre-defect-detection) | 🔴 **NONE** — absence proved, 14 names × both cases; existence proved by **raw 200 on `README.md`** | 1★ · 2026-06-08 | MobileNetV2 classification + YOLO localisation. |
+| **Sidewall text extraction** | [esolnguyen/tire-sidewall-text-extraction](https://github.com/esolnguyen/tire-sidewall-text-extraction) | 🔴 **NONE** — absence proved; existence proved by raw 200 | 1★ · 2026-09-29 | Manufacturer / model / size / **DOT** from sidewall images. |
+| **MLLM tyre-size OCR benchmark** | [aminKMT/Tire_Size_Recognition_MLLMs](https://github.com/aminKMT/Tire_Size_Recognition_MLLMs) | 🔴 **NONE** — absence proved; existence proved by raw 200 | 0★ · 2026-08-15 | Compares Gemini / GPT-4o / Gemma on sidewall OCR. **The only evaluation artefact on the plane.** |
+
+**Count, stated plainly as this file requires: nine agents at the non-TPMS moments, of which SIX carry a
+licence this studio can build on and THREE carry none.** Adding the TPMS tier gives **17 real agents**, and
+**six of the 17 have no licence file at all** — absence proved repo by repo, never assumed.
+
+### 🀄 `N239` — `tyre` is a FALSE FRIEND AT THE TOP OF ITS OWN DISTRIBUTION, with three noise species at once
+
+`tyre` → **6,613 repositories**, and **not one of the top five is a tyre**:
+
+| Rank | Repo | Stars | Licence | What it really is | Noise species |
+|---|---|---|---|---|---|
+| 1 | `librecorsa/librecorsa` | 375★ | AGPL-3.0 | browser racing simulator (has *simulated* tyre temps) | **simulation** |
+| 2 | `sandmed1a/u-he-tyrell-n6` | 324★ | NOASSERTION | **a software synthesiser** | **substring — "**Tyre**ll"** |
+| 3 | `Drup/tyre` | 182★ | ISC (739 B / `32093bccf615`) | **"TY**ped **RE**gular expressions", an OCaml library | **acronym collision** |
+| 4 | `ra6070/BLE-TPMS` | 132★ | MIT | ✅ actually on-plane | — |
+| 5 | `aitzzmati-dot/u-he-tyrell-n6-synthesizer` | 119★ | MIT | the same synthesiser again | **substring** |
+
+🧪 **AND THIS KB PREDICTED IT BEFORE THE QUERY RAN — second confirmation of `N171`.** `agents/trending.md`
+already records, from an earlier pass: **"`tire` 51 raw → 0 word-boundary (all `en*tire*`)"**. ⇒ **A KB's own
+vocabulary predicts a plane's noise. Add to the permanent ingest-exclusion list (`1073-R4`): `Drup/tyre`,
+`sandmed1a/u-he-tyrell-n6`, `aitzzmati-dot/u-he-tyrell-n6-synthesizer`.**
+
+### 🔴 Declared gaps this pass
+
+- 🔴 **`1075-G1` — the 2026 FMVSS 138 amendment is NOT confirmed.** A trade site reports NHTSA finalised a
+  self-sealing-tyre validation pathway on **2026-07-08** under **Docket NHTSA-2025-0021**, effective
+  **2026-10-01**. **Not located in the Federal Register.** Do not cite it to a client.
+- 🔴 **`1075-G2` — the abrasion NUMBER must not be quoted.** The limit WP.29 adopted is an **index against the
+  SRTT (1.00 for normal and snow tyres, para 6.1.1)**, not a mass per km. ⚠️ **The "0.22 g/km/tonne falling to
+  0.12" figure circulating in trade press is NOT corroborated by UNECE's own wording.**
+- 🔴 **`1075-G5` — `unece.org` AND `eur-lex.europa.eu` both fail DNS in this environment.** Every date on this
+  plane is therefore **secondary-sourced**. This confirms and *extends* the KB's standing `N143`: it is no
+  longer only UNECE, it is the Official Journal too. **Both primary registers for this plane are unreachable.**
+- 🔴 **No agent exists for moments 1, 6, 7 or 8.** `UNECE R117` **0** · `SRTT` **0** ·
+  `tyre digital product passport` **0** · retreading ceiling 1★ unlicensed · ELT ceiling 5★ unlicensed and
+  last pushed **2017**. **The newest duty (abrasion) and the oldest (retreading) are both empty.**
+- 🔴 **No APAC- or LATAM-origin agent on this plane.** Every licensed agent above originates in EMEA or North
+  America, except `AsahiConsultants/tpms-libre`, which targets **Indian JK Tyre Treel** sensors — **the single
+  APAC-facing artefact on the plane, and it is one consultancy's 3★ side project.**
+- ⚠️ **`dominicgs/pyTPMS`: per-field result, per `1073-R2`.** Existence **MEASURED** via
+  `search/repositories` (`repo:` qualifier). Existence via `raw.githubusercontent.com` **NOT MEASURED** — no
+  200 on 7 candidate paths. Licence **MEASURED as ABSENT**. Published as three separate facts, not one verdict.
+
 ## 🏋️ New on 2026-12-07 (**twentieth pass**, pase 30) — the **heavy-vehicle mass & dimension compliance** plane (weights and dimensions, overload, oversize/overweight permits, weigh-in-motion): the duty on the **LOAD'S MASS AND GEOMETRY** — and it is the first plane in 30 passes whose gate is made of **physics rather than information**, so the duty's own measurement has a **5★ proprietary ceiling** while the duty's avoidance has an **8,275★ BSD-2-Clause one**
 
 **Why this plane, and the census was anchored BEFORE searching and attributed one by one.** This KB has

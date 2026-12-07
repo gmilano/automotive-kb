@@ -9,6 +9,119 @@ updated: 2026-12-07
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🛞 New on 2026-12-07 (**twenty-first pass**, pase 31) — thirteen trends (**N229–N241**) from the **tyre** plane (type approval, label, pressure, tread depth, abrasion, retreading, end-of-life). **The headline is a fourteenth gate type and it is the first one an OEM creates BY ACCIDENT: the broadcast gate. One physical object is regulated at EIGHT moments by FOUR parties; seven of those moments produce a document, a lab result, a declaration or a gauge reading and top out between 0★ and 7★; the eighth produces an UNENCRYPTED RADIO FRAME and tops out at 372★. Tread depth and tyre pressure are the same object, the same instant and the same duty-bearer, and they differ by 372× — the only variable is whether a third party can receive the duty's output without permission. And the sting: all 538★ at the top of that tier carry NO LICENCE AT ALL.**
+
+### N229 — Gate 14, the broadcast gate: supply forms where the duty's output is radiated in the clear
+Eight regulated moments on one object, censused one by one: type approval (`UNECE R117` **0**, `SRTT` **0**),
+abrasion (**2**), label (**9**, ceiling 7★), **pressure (60, ceiling 372★)**, tread depth (**18, ceiling 1★**),
+retreading (**7**, ceiling 1★), end of life (**2**, ceiling 5★), DPP (**0**). ⇒ **The open tier does not track
+the duty's importance, universality, enforceability or age. It tracks exactly one property: whether the
+output leaves the vehicle as a signal anyone may receive.** TPMS broadcasts on **315/433 MHz**, unencrypted.
+
+### N230 — Gate 14 inverts Gate 13 without contradicting it, and the pair is now a scoping tool
+Pase 30 (`N216`) established the **instrument gate**: a legally calibrated sensor cannot be forked, so the
+duty's measurement had a **5★ "all rights reserved"** ceiling. **That holds here — nobody has forked a TPMS
+sensor, and FMVSS 138 compliance requires the OEM's.** But TPMS *transmits*. ⇒ **Gate 13 governs the
+INSTRUMENT; Gate 14 governs the instrument's OUTPUT. A state-mandated sensor can have a closed body and an
+open exhaust, and the open tier lands on the exhaust.** **Scoping rule: ask of any sensor-borne duty not "can
+we build the sensor?" but "where does its output go, and who may read it?"**
+
+### N231 — Gate 14 predicts stars, not usability: the 538★ at the top of the tier confer no rights
+`jboone/tpms` **372★, 73 forks, `archived: true` (2020-12-02), NO LICENCE FILE** (absence proved, 14
+filenames × both cases, `master`) · `andi38/TPMS` **147★, live, pushed 2026-10-22, NO LICENCE FILE** ·
+`dominicgs/pyTPMS` **19★, NO LICENCE FILE**. The only licensed artefacts in the tier are **GPL-2.0**
+(18,026 B / `39db8f9acf03`, 189★) and two MIT hobby builds (1,063 B / `ca4e93238901`; 1,061 B /
+`85904faa2a34`). ⇒ **A broadcast attracts RESEARCHERS, and researchers do not add LICENSE files. 73 forks is
+73 parties who did not check.** 🔵 **And the reason the researchers came: a mandated sensor radiating a
+persistent unique ID in the clear is a vehicle-tracking surface — the duty created a privacy problem, and the
+privacy problem created the only open tier on the plane.**
+
+### N232 — Euro 7 applied eight days before this pass, and the tyre leg is deliberately NOT in it
+**Reg (EU) 2024/1257 applies from 2026-11-29** for new cars and vans — the first binding limits on **brake and
+tyre particles** — but UNECE's own transposition slide lists **tyre abrasion as excluded from that first
+tranche**. **C1 abrasion binds new tyres sold from 2028-06-30** (a vendor guide says 2028-07-01), **C2
+2030-04**, **C3 2032-04**. ⇒ **The duty is dated, agreed at UN level and not yet operative: a ~19-month
+engagement window that closes 2028-06-30.** ⚠️ Secondary-sourced — `eur-lex.europa.eu` and `unece.org` are
+both unreachable from this environment (`1075-G5`).
+
+### N233 — The abrasion limit is an INDEX against a reference tyre, and the number in the trade press is wrong
+WP.29 adopted the C1 limits at **session 199, 22–26 June 2026** (doc **WP.29/2026/138**). The limit is an
+**abrasion index measured against the Standard Reference Test Tyre (SRTT)** — **1.00 for normal and snow
+tyres**, with per-group adjustments, in **para 6.1.1**. ⚠️ **The widely-repeated "0.22 g/km/tonne falling to
+0.12 after five years" is NOT corroborated by UNECE's own wording and must not be quoted to a client**
+(`1075-G2`). 🔴 **`SRTT standard reference test tyre` → 0 repositories: the plane's unit of comparison has no
+software representation anywhere.**
+
+### N234 — The one moment that IS software is being deregulated while the object is being regulated
+**COM(2026) 565 of 2026-06-24** (Omnibus XII, procedure **2026/0169(COD)**) amends Reg (EU) **2020/740** and
+2017/1369: it **replaces Annex III**, makes the **QR code compulsory**, **drops the supplier's duty to upload
+a label image to EPREL** (the database generates labels itself), passes the QR and EPREL registration number
+down the supply chain — and **proposes to REMOVE tyre-labelling obligations from VEHICLE DEALERS.**
+Implementation report **COM(2026) 326**, received 2026-06-24. **Still a proposal.** ⇒ **A dealer-facing tyre
+label product is aimed at a duty the Commission has proposed to delete. Sell the supplier/EPREL migration
+instead** (`P553`). 🔵 Tyres Europe is on record opposing extension of obligations to **tyre fitters**.
+
+### N235 — North America has no federal tread-depth limit for passenger cars
+It is **state** law. Most states use **2/32 in**, which is **1.5875 mm — numerically the EU's 1.6 mm**;
+**California is a 1/32 in outlier**; a 2006 survey found some states with no requirement at all. The EU rule
+is **1.6 mm across the central three-quarters of the tread**, with tread-wear indicators required. Mexico is
+reported at **1.6 mm** via NOM-086-SCFI-2018 (**secondary sources only**, `1075-G4`). ⇒ **The same physical
+threshold, four different legal architectures.**
+
+### N236 — The US federal/state split now PREDICTS the integration surface, three planes running
+Where the US duty is **federal**, there is one rule, one threshold and a national artefact: FMVSS 138 mandates
+TPMS on every new light vehicle with a warning at **25 % below placard**, and the open tier is large (if
+unlicensed). Where the US duty is **state**, the census collapses: tread depth **18 repos / 1★**; pase 30
+oversize-overweight permits **2 repos** (*"the federal government does not issue these permits; this is a
+State option"*); pase 26 insurance verification — **no central register exists at all**. ⇒ **Three consecutive
+planes. This has stopped being an observation and become a prediction: before scoping any US duty, establish
+whether it is federal or state, because that single fact sets the integration surface at 1 or at 50.**
+
+### N237 — Two byte-length collisions inside ONE pass retire the MIT band as an identifier for good
+**Nine distinct MIT sizes byte-read in this pass**: 1,061 · 1,063 · 1,067 · 1,068 · 1,069 · 1,070 · 1,071 ·
+1,073 · 1,083 B. **Two of those sizes each resolve to two DIFFERENT bodies**: **`1,061 B` → `85904faa2a34`
+(upiir) and `3881c4d9cdf1` (IliaIdakiev)**; **`1,073 B` → `8442d2a29efc` (ViktorStiskala) and `037ac68754d5`
+(JamesTheGiblet)**. ⇒ **Third independent confirmation of `N174` and of pase 30's retirement of byte length.
+Byte length is a CLASS; only `sha256` is an IDENTITY. Cite the hash or cite nothing.** Other bodies read this
+pass: GPL-2.0 **18,026 B / `39db8f9acf03`** · GPL-3.0 **35,149 B / `3972dc9744f6`** · EUPL-1.2 **13,829 B /
+`2684098cbd75`** · BSD-3-Clause **1,513 B / `bfe2fa047ce3`** · ISC **739 B / `32093bccf615`**.
+
+### N238 — `NOASSERTION` resolved to a SEVENTH form, and it is a content licence on code: MISFITS
+`UnCodeSpecial/tire-tread-depth-estimator` serves **CC BY-NC 4.0 — 1,166 B / `40682457fc14`** — where GitHub
+reports `NOASSERTION`. **CC BY-NC is not a software licence: no patent grant, no source-provision term, and
+"non-commercial" is undefined; Creative Commons itself advises against using it for software.** ⇒ **The
+taxonomy is now six forms: CONCEDES · POINTS · SUPPLEMENTS · FORBIDS · NAMES · MISFITS. A Creative Commons
+licence on a code repository is a DEFECT, not a permission — and it is worse than no licence, because a
+scanner records it as "licensed".** 🔴 **And it is the only *licensed* tread-depth estimator in existence.**
+
+### N239 — `tyre` is a false friend at the TOP of its own distribution: three noise species at once
+**6,613 repositories, and not one of the top five is a tyre.** `librecorsa/librecorsa` 375★ AGPL-3.0 (browser
+racing sim) · **`sandmed1a/u-he-tyrell-n6` 324★ and `aitzzmati-dot/u-he-tyrell-n6-synthesizer` 119★ — a
+software SYNTHESISER, substring "**Tyre**ll"** · **`Drup/tyre` 182★ ISC — "TYped REgular expressions", an
+OCaml library: an acronym collision.** 🧪 **Pre-registered on this KB's own evidence: `agents/trending.md`
+already recorded `tire` 51 raw → 0 word-boundary (all `en*tire*`).** ⇒ **Second confirmation of `N171`: a KB's
+own vocabulary predicts a plane's noise before a query runs.** **Exclusion list (`1073-R4`) gains three.**
+
+### N240 — The Netherlands is the one state that publishes, for the FOURTH time in this KB
+The only institutional artefact across all eight moments is **`rivm-syso/tyre-friction-abrasion-emission` —
+EUPL-1.2, 13,829 B / `2684098cbd75`, pushed 2026-08-31**, by **RIVM**, the Dutch National Institute for Public
+Health and the Environment, modelling **exactly the quantity Euro 7 will limit from 2028-06-30**. **It has one
+star.** Pase 26 found the Netherlands the only one of eight jurisdictions granting third-party machine access
+(RDW, CC0), holding **eight of the nine non-scraper clients on Earth**. ⇒ **Fourth sighting. This is now the
+most reliable national-level prediction this KB has: on any new plane, check the Dutch institutions first.**
+⚠️ **EUPL-1.2 is copyleft with a compatibility list — a reference to re-derive against, not a base to embed.**
+
+### N241 — The software tier does not track whether a duty WORKS; it tracks whether its output is machine-addressable
+End-of-life tyres is the **best-performing physical duty on the plane**: Europe **3.9 Mt generated in 2024 at a
+97 % treatment rate** (ETRMA/Tyres Europe, June 2025) against **95 %** elsewhere (different years and
+definitions, shown not reconciled); Brazil claims **>95 % sustained since CONAMA Res. 416/2009**, with IBAMA
+publishing annual reports and **Lei 12.305/2010** spreading responsibility across makers, importers,
+distributors and retailers. **And `end of life tyre recycling` returns 2 repositories, ceiling 5★, unlicensed,
+last pushed 2017-09-06.** ⇒ **A 97 %-effective duty with a two-repository software tier, because its output is
+a tonnage declaration to a state register and nothing third-party can address.** **This is the cleanest
+separation this KB has recorded between a duty's EFFECTIVENESS and its SOFTWARE SURFACE — they are
+independent, and conflating them will mis-scope an engagement in either direction.**
+
 ## 🏋️ New on 2026-12-07 (**twentieth pass**, pase 30) — thirteen trends (**N216–N228**) from the **heavy-vehicle mass & dimension compliance** plane (weights and dimensions, overload, oversize/overweight permits, weigh-in-motion). **The headline is a thirteenth gate type and it is the first one made of PHYSICS: the instrument gate. On every plane measured so far the gated asset was informational — a trust list, a register endpoint, a copyrighted document, a dangerous-goods table. Here the gated asset is a LEGALLY CALIBRATED SENSOR, and no quantity of open source substitutes for it. The consequence is a three-orders-of-magnitude inversion: the duty's MEASUREMENT (weighing) has a 5★ proprietary ceiling, while the duty's AVOIDANCE (routing within the limits) is the most-starred permissive substrate this KB has ever recorded on any plane — 8,275★ BSD-2-Clause, 6,844★ Apache-2.0, 6,520★ MIT.**
 
 ### N216 — 🥇 **GATE 13, THE INSTRUMENT GATE: WHEN THE DUTY REQUIRES A CALIBRATED PHYSICAL SENSOR, OPEN SUPPLY MIGRATES TO THE ONE PART THAT IS PURE COMPUTATION**

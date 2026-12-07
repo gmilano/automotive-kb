@@ -15,6 +15,64 @@ updated: 2026-12-07
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🛞 New on 2026-12-07 (twenty-first pass, pase 31) — the **tyre compliance** category: the platform tier is **neither a desert nor a minefield but a THIRD failure mode this file has not recorded before** — **54 real platforms across the shop, inventory and fleet layers, and NOT ONE OF THEM CARRIES A LICENCE FILE**; the category's star ceiling is a **7★ Python/TkInter till program**, and the only platform-grade artefact on the whole plane is a **1★ government research model**
+
+**Why this category is structurally different from every other in this file.** The tyre is governed at
+**eight separate moments by four different parties**. A vertical platform therefore cannot serve "the tyre
+duty" — it has to pick a duty-bearer. This file has previously recorded two platform failure modes: the
+**desert** (pase 27 — no platform exists) and the **minefield** (pase 30 — platforms exist and their licences
+forbid use). **This plane is the third mode: the platforms exist, they are numerous, they are small, and they
+are SILENT — no licence file at all, so there is nothing to accept and nothing to refuse.**
+
+| Layer | Query | Platforms | Star ceiling | Licence state |
+|---|---|---|---|---|
+| Workshop / till | `tire shop management system` | **19** | 7★ — [2mohsen/Tire-Shop](https://github.com/2mohsen/Tire-Shop) (Python + TkInter) | 🔴 **NONE** |
+| Distribution / stock | `tyre inventory management` | **29** | 2★ — [Manage4all/inv_man](https://github.com/Manage4all/inv_man) | 🔴 **NONE** |
+| Fleet | `fleet tyre management` | **6** | 🔴 **0★ on all six** | 🔴 **NONE on all six** |
+| Retread production | `retreading tyre` | **7** | 1★ | 🔴 **NONE** |
+| End-of-life / recovery | `end of life tyre recycling` | **2** | 5★ — [Aliapur/Wiki](https://github.com/Aliapur/Wiki), push **2017** | 🔴 **NONE** |
+| **Total** | — | **63** | **7★** | 🔴 **Zero licensed platforms on the entire plane** |
+
+### 🥇 What this means for an engagement, stated as a decision rather than an observation
+
+1. 🥇 **THERE IS NO "START FROM SOMETHING THAT ALREADY WORKS" OPTION ON THIS PLANE, AND THAT IS A FINDING, NOT
+   A FAILURE OF SEARCHING.** 63 platforms, 0 licences, 7★ ceiling. **The model this file is built on — adopt a
+   running open system and add the agentic layer above it — does not apply here.** ⇒ **Scope the tyre work as
+   a module ON an existing platform from another layer of this KB, not as a tyre platform.** The realistic
+   hosts are the ones this KB has already verified permissive: a **fleet/telematics** base for moments 4–5
+   (pressure, tread) and an **ERP** base for moments 3 and 7 (label records, ELT tonnage).
+2. 🥇 **THE ONLY PLATFORM-GRADE ARTEFACT ON THE PLANE IS A GOVERNMENT RESEARCH MODEL, AND IT IS EUPL.**
+   [rivm-syso/tyre-friction-abrasion-emission](https://github.com/rivm-syso/tyre-friction-abrasion-emission) —
+   **EUPL-1.2, 13,829 B / `2684098cbd75`, pushed 2026-08-31**, by **RIVM** (Netherlands). It is the only thing
+   on the plane with institutional provenance. ⚠️ **EUPL-1.2 is copyleft: read it, cite it, re-derive against
+   it — do not embed it in a client's closed product.**
+3. 🟢 **THE LABEL GENERATORS ARE THE EXCEPTION AND THEY ARE GENUINELY ADOPTABLE.** Three, all permissive, all
+   byte-read: **BSD-3-Clause 1,513 B / `bfe2fa047ce3` (7★)**, **MIT 1,061 B / `3881c4d9cdf1` (6★)**, **MIT
+   1,073 B / `8442d2a29efc` (3★)**. ⚠️ **All three render the pre-2026 label.** `COM(2026) 565` replaces
+   **Annex III**, makes the **QR code compulsory**, drops the supplier's EPREL label-image upload — **and
+   proposes to REMOVE the labelling obligation from vehicle dealers altogether** (`N234`). ⇒ **Do not sell a
+   dealer-facing label tool: the Commission has proposed to delete that duty.** Sell the supplier/EPREL side.
+4. 🔴 **AND THE CATEGORY'S COMMERCIAL TIER IS INVISIBLE TO THIS METHOD, WHICH IS WORTH SAYING OUT LOUD.**
+   Tyre-management software is sold (fleet TPMS/tread services, retread plant MES, ELT compliance reporting),
+   but **no market-size figure for it was located** — see `intel/market.md`. **The open census measures the
+   open tier only; the absence of open platforms is NOT evidence that the category is unserved.**
+
+### 🔴 Declared gaps for this category
+
+- 🔴 **Zero licensed platforms, proved by census not by sampling** — but **the 63 repositories were NOT each
+  probed for a licence file individually**; the licence state is from `search/repositories` metadata
+  (`license: NONE`) across the result sets, with **byte-level probes run only on the artefacts named in
+  `agents/top.md` and `repos/foundations.md`.** ⚠️ **Published as a metadata-level result, not a byte-level
+  one** (`1075-G7`).
+- 🔴 **No platform anywhere models the tyre's lifecycle** — no approval record, no label record, no statutory
+  tread minimum, no retread generation count, no disposal destination. **Inferred from descriptions and
+  census, not from opening data models** (`1075-G6`).
+- 🔴 **`tyre digital product passport` → 0 repositories**, against an ESPR preparatory study that (per a vendor
+  reading) proposes **RAIN RFID** as the tyre DPP's data carrier. **The study itself was not read** (`1075-G8`).
+- 🔴 **No APAC or LATAM platform.** The only APAC-facing artefact on the plane is a **3★ MIT** offline monitor
+  for **Indian JK Tyre Treel** sensors. **Brazil's ELT system — which physically works at >95 % — has no open
+  platform, no API and no schema; the duty's output is a tonnage declaration to IBAMA** (`N241`).
+
 ## 🏋️ New on 2026-12-07 (twentieth pass, pase 30) — the **heavy-vehicle mass & dimension compliance** category: the platform tier is **a licence minefield rather than a desert** — the two most-starred systems on the plane are **PolyForm Noncommercial (211★)** and **BUSL-1.1 (198★)**, the only permissively-licensed weighbridge application has **1★**, and the US federal agency's own 444★ flagship has **no licence file at all**
 
 **What a platform would have to do here:** hold a fleet's vehicle configurations (axle counts, spacings,

@@ -10,6 +10,75 @@ updated: 2026-12-07
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🛞 What changed on 2026-12-07 — twenty-first pass (pase 31, the **tyre** plane: type approval, label, pressure, tread depth, abrasion, retreading, end-of-life)
+
+**The object nobody had measured.** Thirty passes measured the **vehicle**, the **driver**, the **shipment**,
+the **insurer**, the **firm** and the **load**. This one measures **one component** — and it is the only
+component of a motor vehicle regulated at **eight separate moments by four different parties**: the
+manufacturer at approval and abrasion, the supplier *and the dealer* at the label, the driver and operator in
+use (twice — pressure and tread depth), the retreader at re-manufacture, and the producer and importer at end
+of life. **Virgin plane, proved by attribution:** the 12 pre-existing `tyre` hits in this KB **all** belong to
+Euro 7's non-exhaust *emissions* leg; the tyre as a regulated artefact was at **zero on twelve anchors**
+(`TPMS`, `tread depth`, `retread`, `R117`, `2020/740`, `rolling resistance`, `wet grip`, `FMVSS 138`,
+`TREAD Act`, `GRPE`, `tyre pressure`, `particle emission`).
+
+**🥇 Gate 14, the broadcast gate (`N229`) — the first gate in this KB that an OEM creates by accident.**
+Seven of the eight moments produce an artefact that is a document, a lab result, a declaration or a physical
+measurement, and their open ceilings run **0★ to 7★**. The eighth produces a **315/433 MHz radio frame**, and
+its ceiling is **372★**. **Tread depth and tyre pressure are the same object, the same instant and the same
+duty-bearer, and they differ by 372×** — the only difference between them is that one is received over the
+air and the other needs a gauge pressed into a groove. **`N230`: this INVERTS pase 30's Gate 13 without
+contradicting it. Gate 13 governs the instrument (a calibrated sensor cannot be forked — still true, nobody
+has forked a TPMS sensor). Gate 14 governs the instrument's OUTPUT. A mandated sensor can have a closed body
+and an open exhaust.**
+
+**🔴 And the half that decides the engagement: Gate 14's supply is UNUSABLE (`N231`).** The three most-starred
+purpose-built TPMS tools on Earth — `jboone/tpms` **372★ / 73 forks / `archived: true` / NO LICENCE**,
+`andi38/TPMS` **147★ / live / NO LICENCE**, `dominicgs/pyTPMS` **19★ / NO LICENCE** — total **538★ and confer
+no rights**, absence proved with **14 filenames in both cases** per repo. Every one is a software-defined-radio
+tool. ⇒ **A broadcast attracts researchers, and researchers do not add LICENSE files. Gate 14 predicts stars,
+not usability — and 73 forks is 73 parties who did not check.**
+
+**Regulatory state of the plane, by instrument and date, measured this pass:**
+
+| Region | Instrument | State on 2026-12-07 |
+|---|---|---|
+| **North America** | **FMVSS 138** (TPMS) · TREAD Act · **state** tread-depth law | 🥇 **There is NO federal tread-depth limit for passenger cars — it is state law.** Most states use **2/32 in (= 1.5875 mm, numerically the EU's 1.6 mm)**; **California is a 1/32 in outlier**; some states have none. TPMS *is* federal: FMVSS 138 (2005 final rule, re-established after a court held the TREAD Act requires detection of up to all four tyres), warning at **25 % below the placard pressure**. ⚠️ A trade site reports a **2026-07-08** final rule creating a validation pathway for TPMS-integrated **self-sealing** tyres, Docket **NHTSA-2025-0021**, effective **2026-10-01** — **NOT found in the Federal Register** (`1075-G1`). 🔴 **No tyre-registration rulemaking found. Canada not measured** (`1075-G4`). |
+| **EMEA** | **Reg (EU) 2024/1257** (Euro 7) · **Reg (EU) 2020/740** (label) · **UN R117** · the new UN tyre-abrasion Regulation | 🥇 **Euro 7 applied from 2026-11-29 — eight days before this pass — and the TYRE leg is NOT in that first tranche.** UNECE's own transposition slide lists tyre abrasion as excluded from the 2026-11-29 application. **C1 abrasion binds new tyres sold from 2028-06-30** (UNECE statement; a vendor guide says 2028-07-01), **C2 2030-04**, **C3 2032-04**. **WP.29 adopted the C1 limits at session 199, 22–26 June 2026** (doc **WP.29/2026/138**). 🥇 **The limit is an INDEX against the Standard Reference Test Tyre — 1.00 for normal and snow tyres, para 6.1.1 — NOT a mass per km.** ⚠️ **The "0.22 → 0.12 g/km/tonne" trade-press figure is uncorroborated; do not quote it** (`1075-G2`). 🥇 **And the label is being DEREGULATED while the object is being regulated: COM(2026) 565 of 2026-06-24 (Omnibus XII, 2026/0169(COD)) makes the QR compulsory, drops the supplier's EPREL label-image upload, and proposes to REMOVE tyre-labelling obligations from VEHICLE DEALERS.** Implementation report **COM(2026) 326**, received 2026-06-24. **Still a proposal — not adopted** (`N234`). |
+| **APAC** | **IS 15633 / IS 15636** + QCO 2009 (India) · **GB 9743-2024 / GB 9744-2024** + CCC (China) | 🥇 **India has the hardest date on the plane and it has already passed: a BIS circular of 2026-03-30 required licensees to implement IS 15633 by 2026-08-05, after which no licence is granted without it.** Passenger-car tyres IS 15633, truck/bus IS 15636, tubes IS 13098; FMCS applicants must appoint an **Authorised Indian Representative**; 2026 amendments allow licences up to **5 years** with annual fees. China: **GB 9743-2024 / GB 9744-2024 in force 2025-05-01**; CQC rules **CQC-C1201-2024**; **CNCA-C12-01:2024** from **2025-01-01**; existing CCC certificates unaffected. ⚠️ **One vendor reports rolling resistance and wet grip become mandatory within CCC from May 2026 — single source, no SAMR/CNCA confirmation** (`1075-G3`). 🔴 **Japan and Korea not measured** (`1075-G4`). |
+| **LATAM** | **CONAMA Res. 416/2009** + **Lei 12.305/2010** (Brazil) · INMETRO · NOM-086-SCFI (Mexico, reported) | 🥇 **Brazil is the only region where the END-OF-LIFE moment is the strong one, and it is strong physically rather than digitally.** Res. 416/2009 — **confirmed still in force by a 2026 paper** — obliges manufacturers and importers to collect ELTs and route them to licensed destinations; **Lei 12.305/2010** spreads shared responsibility across makers, importers, distributors and retailers; **IBAMA publishes annual tyre reports**, and an academic study claims **>95 % recovery sustained since 2009**. INMETRO administers mandatory tyre labelling. 🔴 **Mexico's 1.6 mm minimum is attributed to NOM-086-SCFI-2018 by secondary Mexican sources only — no DOF text located** (`1075-G4`). 🔴 **Argentina and Chile not measured.** |
+| **Global** | — | **No national authority in any region publishes an open-source artefact at ANY of the eight moments.** `UNECE R117` **0** · `SRTT standard reference test tyre` **0** · `tyre digital product passport` **0** · `tyre tread image segmentation` **0**. The single institutional artefact on the whole plane is **RIVM's EUPL-1.2 abrasion model at 1★** (`N240`, and the **fourth** sighting of the Netherlands as the one state that publishes). |
+
+**🥇 THE COMMERCIAL INVERSION, AND IT IS THE REASON TO TAKE THIS PLANE SERIOUSLY.** Euro 7's abrasion duty is
+measured by an **on-road convoy test against a reference tyre** — **it cannot be done in software, at all.**
+Meanwhile the one moment that *is* pure software — the label — is being **simplified and partly withdrawn** in
+the same eighteen months. ⇒ **The sellable work is neither the measurement nor the label: it is the EVIDENCE
+CHAIN between them, and specifically the matrix of which of the eight moments binds which party on which date
+in which region. No repository on Earth holds that matrix** (`P550`).
+
+**🔵 Market sizing: refused again, and the reason is now structural rather than circumstantial.** **No figure
+for tyre-compliance software was located.** The figures that exist are **whole-industry automotive-AI
+aggregates** and must never be attached to this duty: global automotive AI **US$5.8 Bn (2026)** (Maps of
+India) and **US$6.19 Bn (2026)** at 24.03 % CAGR (Mordor); North America **US$3,769.7 M (2025) → 7,234.7 M
+(2030)**, with regional shares that do not reconcile (**39.7 %** vs **37.16 %**); Europe **US$7.32 Bn (2026)**;
+LATAM **US$1,260.9 M by 2030**. ⇒ **Use ranges, name the source, or use no number.** The plane's own honest
+quantities are **physical, not financial**: **3.9 Mt of end-of-life tyres generated in Europe in 2024 at a
+97 % treatment rate** (ETRMA/Tyres Europe, June 2025) against **95 %** elsewhere — **different years and
+definitions, shown rather than reconciled**, and PwC's cross-cutting adoption benchmark (**47 % of
+automotive-value-chain companies today → 72 % by 2030**).
+
+### Opportunities by region (pase 31) — *the canonical per-region entries are filed under the single `## Opportunities by region` heading below, one `###` per region, as this file's convention requires*
+
+#### 🛞 Pase 31 — North America · **sell the fleet-side tread programme, because the duty has no federal counterparty and the federal duty that DOES exist is already solved in silicon.** TPMS is federal, universal and implemented by the OEM — **there is nothing to sell there, and the 538★ open tier is unlicensed anyway.** Tread depth is **state law with no federal floor**, California at 1/32 in: **50 thresholds, no shared schema, `tire tread depth` → 18 repositories with a 1★ ceiling whose only licence is CC BY-NC.** ⇒ **The buyer is the FLEET, not the regulator: a multi-state tread-compliance programme that holds 50 thresholds as data (`P551`, `P550`).** 🔴 **Canada not measured** (`1075-G4`); ⚠️ the 2026 FMVSS 138 self-sealing amendment is unconfirmed (`1075-G1`).
+
+#### 🛞 Pase 31 — EMEA · **a dated 19-month window on the abrasion evidence chain, and a deregulation trap next to it.** C1 abrasion binds new tyres sold from **2028-06-30**; WP.29 adopted the limits in **June 2026**; the EU transposition is pending. **The measurement cannot be built (on-road convoy test), so the deliverable is the EVIDENCE CHAIN around it (`P552`)** — test-campaign provenance, SRTT-index traceability, per-approval records. ⚠️ **The trap: do NOT sell a dealer-facing label tool. `COM(2026) 565` proposes to REMOVE the labelling obligation from vehicle dealers** while making the QR compulsory and pushing everything through EPREL — **so the label work is supplier/EPREL-side migration (`P553`), not dealer-side compliance** (`N234`). 🟢 **The one institutional base is here and it is Dutch: RIVM, EUPL-1.2, 1★** (`N240`).
+
+#### 🛞 Pase 31 — APAC · **the only region where the gate is a CERTIFICATE and the date has already bitten.** India's **IS 15633 deadline of 2026-08-05 has passed**: a licensee without it is not granted a licence, and foreign plants need an **Authorised Indian Representative** under FMCS. China's **GB 9743/9744-2024** have been in force since **2025-05-01** with revised CCC implementation rules. ⇒ **The deliverable is a dual-certification evidence matrix (IS ⟷ GB ⟷ UN R117), because a manufacturer selling into both must satisfy two certificate regimes whose test bases differ (`P555`).** ⚠️ **The reported May-2026 addition of rolling resistance and wet grip to CCC is single-sourced — build the structure, label the requirement `unmeasured`** (`1075-G3`). 🔴 **Japan and Korea not measured.**
+
+#### 🛞 Pase 31 — LATAM · **the inversion of every other region: here the strong duty is the LAST moment, and it is strong in tonnes rather than in data.** Brazil's **CONAMA 416/2009 + Lei 12.305/2010** make manufacturers and importers collect end-of-life tyres, IBAMA publishes annual reports, and recovery is claimed **>95 % since 2009** — **a duty that physically works, with `end of life tyre recycling` → 2 repositories, ceiling 5★, unlicensed, last pushed 2017.** ⇒ **The deliverable is the reverse-logistics declaration warden: reconcile units placed on the market against tonnage recovered and prove the chain to licensed destinations (`P554`).** **`N241`: the software tier does not track whether a duty works — it tracks whether the duty's output is machine-addressable, and a tonnage declaration to IBAMA is not.** 🔴 **Mexico's NOM citation unverified; Argentina and Chile not measured** (`1075-G4`).
+
+#### 🛞 Pase 31 — Global · **the licence audit is again the first billable artefact, and this plane gives the sharpest reason yet.** The plane's star ceiling (**372★, 73 forks**) is **archived and unlicensed**; the only licensed tread-depth estimator on Earth is **CC BY-NC** — a *content* licence on code, with no patent grant and an undefined "non-commercial" (`N238`); the best abrasion model is **EUPL-1.2** copyleft; the best label generators are **BSD-3-Clause/MIT** but render a superseded Annex. ⇒ **One page per candidate: repo, pinned commit, licence path, bytes, `sha256`, channel used (`P549` applies unchanged).** 🔴🔴 **And the fleet's own verification instruction is still broken: `curl -sI https://github.com/<real>` and `curl -sI https://github.com/<fabricated>` both return 403 in this environment — re-proved with a control in a THIRD industry. The working channels are `search/repositories` with `repo:` and a 200 from `raw.githubusercontent.com`. ⚠️ Correct this in all twelve industry prompts.**
+
 ## 🏋️ What changed on 2026-12-07 — twentieth pass (pase 30, the **heavy-vehicle mass & dimension compliance** plane)
 
 **The quantity nobody had measured.** Twenty-nine passes measured the **vehicle**, the **driver**, the
