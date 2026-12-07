@@ -15,6 +15,49 @@ updated: 2026-12-07
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🏋️ New on 2026-12-07 (twentieth pass, pase 30) — the **heavy-vehicle mass & dimension compliance** category: the platform tier is **a licence minefield rather than a desert** — the two most-starred systems on the plane are **PolyForm Noncommercial (211★)** and **BUSL-1.1 (198★)**, the only permissively-licensed weighbridge application has **1★**, and the US federal agency's own 444★ flagship has **no licence file at all**
+
+**What a platform would have to do here:** hold a fleet's vehicle configurations (axle counts, spacings,
+tare), apply the **mass and dimension limits of the governing jurisdiction** (gross, combination, per-axle,
+height/width/length), screen a planned load **before departure**, route it on a graph that respects posted
+and bridge limits, raise a **special permit** application where the load exceeds them, and retain the
+weighbridge or WIM evidence. **No single open-source system does more than two of those.**
+
+| Tier | What exists | ★ | Licence (byte-read) | Verdict |
+|---|---|---|---|---|
+| **TMS, best-known** | [`emoss08/Trenova`](https://github.com/emoss08/Trenova) | 198 | 🔴 **BUSL-1.1** — 4,454 B / `145bf5f13a94`; Change Date **2026-11-16**, Change License **GPL-2.0-or-later** | **Usable, with a date-sensitive caveat that pase 29 half-stated.** Versions distributed up to 2026-11-16 are now GPLv2+; **commits after it are BUSL again** (`N219`). The file still reads *"not an Open Source license."* **Pin a commit, record its date, keep the licence text.** |
+| **TMS, most-starred** | [`suxrobGM/logistics-app`](https://github.com/suxrobGM/logistics-app) | **211** | 🔴🔴 **PolyForm Noncommercial 1.0.0** — 5,022 B / `db87c204820e` | ⛔ **DO NOT BUILD ON IT.** GitHub serves `NOASSERTION`; it is **non-commercial only**. The most dangerous row on the plane: a complete, modern, actively-pushed TMS (2026-11-15) that cannot be used in a client engagement. |
+| **TMS, permissive** | [`fossabot/open-tms`](https://github.com/fossabot/open-tms) | 27 | 🟢 **MIT** — 1,099 B / `81afb837724a` | **The only genuinely permissive TMS found.** ⚠️ Last push **2020-12-22** — six years stale. Useful as a data model, not as a running system. |
+| **Weighbridge** | [`ImagicSolution123/Weighbridge-Software`](https://github.com/ImagicSolution123/Weighbridge-Software) | 1 | 🟢 **Apache-2.0** — 11,357 B / `c71d239df917` | 🥇 **The only permissively-licensed weighbridge application on GitHub** (`weighbridge software` → `total=27`, almost all unlicensed). 1★, last push 2022. **Tiny, but it is the plane's only open instrument-side artefact.** |
+| **Fleet module on an ERP** | [`OCA/fleet`](https://github.com/OCA/fleet) | 63 | **AGPL-3.0** (metadata) | The Odoo Community Association fleet modules — pushed **2026-12-04**, genuinely maintained. **AGPL-3.0 is the constraint**: fine for an internal deployment, a real decision for a SaaS product. |
+| **Fleet module on an ERP** | [`JayVora-SerpentCS/fleet_management`](https://github.com/JayVora-SerpentCS/fleet_management) | 24 | 🔴 **NO LICENCE** | Odoo fleet management, pushed 2026-11-19. Live and unusable. |
+| **Institutional** | [`usdot-fhwa-stol/carma-platform`](https://github.com/usdot-fhwa-stol/carma-platform) | **444** | 🔴 **NO LICENCE** — 12 probes | FHWA's flagship. **97 repositories in the org, none on this plane, and the flagship is unlicensed** (`N225`). Reference only. |
+
+### The customisable bases that are real systems, as this file is for
+
+Because nothing above is both permissive and maintained, the realistic route is **an AI layer over a
+general-purpose platform**, which is this file's model:
+
+- **[Odoo](https://github.com/odoo/odoo)** — **GPL-3.0 / LGPL-3.0** (community edition). With `OCA/fleet`
+  above it, the closest thing to a running fleet system with an ERP underneath. Copyleft; scope accordingly.
+- **[ERPNext](https://github.com/frappe/erpnext)** — **GPL-3.0**, and Frappe publishes an **automotive
+  manufacturing** positioning for it. Same copyleft caveat. ⚠️ Note education p1073's finding that a Frappe
+  repository served a **19-byte** `license.txt` naming GPL v3 without its text — **byte-read Frappe licences
+  in lowercase, both stem and extension** (and see `1074-R2`).
+- **[Krayin CRM](https://github.com/krayin/laravel-crm)** — **MIT**, and **[Huly](https://github.com/hcengineering/platform)**
+  — **Apache-2.0**: the two permissive general bases surfaced by the mandated vertical search. Neither is
+  automotive, but both are permissive, which on this plane is the scarce property.
+- ⛔ **No automotive-specific open-source ERP or CRM under MIT/Apache was found**, in either the mandated
+  search or the repository sweeps. Stated as an absence rather than filled with a near-miss.
+
+### 🔴 The category's structural verdict
+
+**On this plane the platform question is not "which platform" but "which licence".** Four of the seven rows
+above are unusable for a commercial engagement — two for having no licence, one for being non-commercial, one
+for being copyleft-by-choice — and the two most-starred are the two most likely to be adopted by mistake.
+⇒ **The first deliverable in any engagement on this plane is a licence audit of the candidate base, byte-read
+at a pinned commit. `P549` is that audit as a billable artefact.**
+
 ## 🪪 New on 2026-12-07 (nineteenth pass, pase 29) — the **road transport operator licensing** category: for the **first time in this file the best platform on the plane is one whose licence changed by the calendar** — the obligee's own system is MIT and 215 MB, and the EU register that can revoke a licence has **no platform, no client and no schema**
 
 **What a platform would have to do here:** hold an undertaking's **establishment**, **good repute**, **financial standing** and **professional competence** evidence (EU: Reg (EC) 1071/2009), or its **registration + continuous safety rating** (US: USDOT/MC, CSA), keep it current against a register that scores the firm, and survive an audit. **Three of the four tiers below exist. The one that decides the licence does not.**

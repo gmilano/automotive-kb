@@ -26,6 +26,83 @@ updated: 2026-12-07
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🏋️ New on 2026-12-07 (**twentieth pass**, pase 30) — the **heavy-vehicle mass & dimension compliance** plane (weights and dimensions, overload, oversize/overweight permits, weigh-in-motion): the duty on the **LOAD'S MASS AND GEOMETRY** — and it is the first plane in 30 passes whose gate is made of **physics rather than information**, so the duty's own measurement has a **5★ proprietary ceiling** while the duty's avoidance has an **8,275★ BSD-2-Clause one**
+
+**Why this plane, and the census was anchored BEFORE searching and attributed one by one.** This KB has
+measured the **vehicle** (type approval, inspection, recall, odometer), the **driver** (licence, training,
+hours), the **shipment** (dangerous goods), the **insurer** and — in pase 29 — the **firm**. It had never
+measured **the load's mass and geometry**: the one duty that applies to a truck on every road on Earth every
+day it moves. Census before the first query, counted separately across the **six curated shelves** and the
+**two append-only logs** (per education's `1073-R1`): `axle load` **0/0**, `weigh-in-motion` **0/0**, `WIM`
+**0/0**, `abnormal load` **0/0**, `oversize` **0/0**, `overweight` **0/0**, `special permit` **0/0**,
+`96/53` **0/0**, `ECMT` **0/0**. The terms `weights and dimensions` and `overload` returned **1 hit each,
+and attribution shows both are the SAME line** — pase 29's own census paragraph, which measured them at zero
+and then worked a different plane. **Virgin plane, proved by attribution rather than assumed from a zero.**
+
+> **Verification channels used this pass, and one of them is the prompt's and it does not work.**
+> 🔴🔴 **`curl -sI https://github.com/owner/repo` VERIFIES NOTHING HERE, and this pass re-proved it with a
+> positive/negative control: `valhalla/valhalla` → **403** and a deliberately fabricated repository name →
+> **403**. Identical responses. A pass following the fleet prompt literally would either reject every real
+> row or accept any invention.** 🟢 The two channels that do work: `gh api -X GET search/repositories`
+> (metadata) and a **200 from `raw.githubusercontent.com` on a real path** (existence + licence bytes). Every
+> row below was verified on both, and the fabricated control repository failed all 16 of its probes.
+> 🔴 **`eur-lex.europa.eu`, `wiki.openstreetmap.org` and `taginfo.openstreetmap.org` do not resolve from this
+> session** (DNS, network policy) — see `1074-G1`, which this makes structurally unclosable rather than merely hard.
+
+### 🥇 THE FINDING OF THE PASS: GATE 13 IS MADE OF PHYSICS, AND IT PUSHES THE WHOLE OPEN TIER ONTO THE OTHER HALF OF THE DUTY
+
+Twelve gate types in this KB have all gated **information**. This one gates **a legally calibrated sensor**.
+You cannot prove a vehicle is overloaded without weighing it on a device whose calibration the law
+recognises — a weighbridge, or a sensor buried in the carriageway. It cannot be forked. So the open tier
+is not merely small on the measurement side; it is **5★ and proprietary**, while the *planning* side of the
+identical duty is the most-starred permissive substrate this KB has recorded anywhere. **India's 2026 fee
+rules state the gate as law: "In the absence of such facilities, no overload fee will be charged" (`N223`).**
+
+### The agent tier, and it is nine real rows — every licence byte-read, every URL verified on a working channel
+
+| Agent / skill set | ★ | Licence (byte-read: bytes / SHA-256 prefix) | Pushed | What it actually does |
+|---|---|---|---|---|
+| [`x3allamerican/skills`](https://github.com/x3allamerican/skills) | **5** | **Apache-2.0** — 11,357 B / `c71d239df917` | 2026-05-16 | Open-source **Agent Skills for DOT / FMCSA compliance**, droppable into any coding agent. The only genuine compliance artefact in a 577-repository sweep (`N227`). Re-measured byte-for-byte against pase 29. |
+| [`Skull4721/hos-compliance-auditor`](https://github.com/Skull4721/hos-compliance-auditor) | 1 | **MIT** — 1,066 B / `2d8dcaace364` | **2026-12-07** | Hours-of-service compliance auditor. Adjacent duty (driver hours, pase 9), but the only MIT compliance *auditor* pattern on the carrier side; pushed the day of this pass. |
+| [`andylua-beep/kales-heavyhaul-tipper-compliance`](https://github.com/andylua-beep/kales-heavyhaul-tipper-compliance) | 0 | **MIT** — 1,097 B / `588cadd9db14` | 2026-11-22 | Heavy-haul tipper compliance. 🥇 **The only repository on GitHub that matches `bridge formula axle` — the query returns `total=1`.** Also the licence file that collides on byte-count with education's Kolibri (`N228`). |
+| [`lailarallc/dimension-weight-integrity`](https://github.com/lailarallc/dimension-weight-integrity) | 0 | **MIT** — 1,085 B / `0a32c847c552` | **2026-12-07** | Dimension/weight integrity checking — one of only 2 results for `freight weight compliance`, and pushed the day of this pass. |
+| [`fahiiim/Right-Route-App-OCR-Module`](https://github.com/fahiiim/Right-Route-App-OCR-Module) | 0 | **MIT** — 1,072 B / `a9f6620d9956` | 2026-11-26 | OCR module of a truck-permit routing app: reads the permit document. One of only 2 results for `truck permit routing`. |
+| [`fahiiim/Right-Route-App-AI-Voice-Module-`](https://github.com/fahiiim/Right-Route-App-AI-Voice-Module-) | 0 | **Apache-2.0** (metadata; not byte-read) | 2025-12-22 | Voice module of the same permit-routing app. Licence **measured by metadata only** — declared, not byte-read (`1073-R2`). |
+| [`Ryder-07/Truck_overloading_detection`](https://github.com/Ryder-07/Truck_overloading_detection) | **4** | 🔴 **NO LICENCE** — 12 probes, `main`/`master` × 6 filenames; metadata agrees `NONE` | 2022-09-10 | Vision-based truck overloading detection. **The ★ ceiling of `overload detection truck` (`total=8`) and it is unusable: no licence, stale four years.** |
+| [`djamfikr7/smartscalepro`](https://github.com/djamfikr7/smartscalepro) | 0 | 🔴 **NO LICENCE** — 12 probes; existence confirmed via `main/.gitignore` → 200 | 2026-12-03 | Smart weighbridge/scale software. Live, four days old, and unlicensed. |
+| [`dtjohnson83/dot-mcp`](https://github.com/dtjohnson83/dot-mcp) | 0 | 🔴 **NO LICENCE** (metadata `NONE`) | 2026-05-31 | An **MCP server for DOT** data. Listed because the MCP-server shape is the right one for this plane; the licence makes it a reference, not a base. |
+
+**What the table says.** Nine rows, and **six of the nine have been pushed in 2026**; two were pushed **on the
+day of this pass**. So the plane is not dormant — it is *nascent and unlicensed*. **Five rows are permissive
+and byte-read (4 MIT + 1 Apache-2.0); one is Apache-2.0 by metadata only; three have no licence at all.** The
+combined star count of all nine is **10**. ⇒ **There is no agent to adopt on this plane. There is a gap, and
+`P545`–`P549` are how to fill it.**
+
+### 🔴 The proprietary ceiling, named because it is the single most important row for scoping
+
+[`franckdura/Bwifsttar-library`](https://github.com/franckdura/Bwifsttar-library) — **5★, and it is the most-starred
+artefact on the weigh-in-motion plane in all of GitHub** (`weigh-in-motion` → `total=24`, and this is the top).
+GitHub serves its licence as `NOASSERTION`. Byte-read, the file is **289 B / `3ab61cc4dbc7`** and begins:
+
+> *"Copyright IFSTTAR 2023. All rights reserved."*
+
+**All rights reserved** — a French state research institute (IFSTTAR, now part of Université Gustave Eiffel),
+fully proprietary. ⇒ **The measurement half of this duty has a ceiling of 5★ and that ceiling is closed. This
+is the exact inverse risk to education p1073's `bookworm` case: there the danger was taking copyleft for
+permissive; here, and at `suxrobGM/logistics-app` (211★ PolyForm Noncommercial) and `emoss08/Trenova` (198★
+BUSL-1.1), the danger is taking PROPRIETARY for open because GitHub said `NOASSERTION` (`N218`).**
+
+### Declared absence, stated rather than left to look like coverage
+
+- **No AI agent anywhere implements the bridge formula**, in any licence. The one repository whose name claims
+  it (`kales-heavyhaul-tipper-compliance`) is 0★ and three weeks old.
+- **No agent integrates any US state oversize/overweight permit portal.** `oversize overweight permit` →
+  **2 repositories**, both 0★ and both the same `jeepdolly` fork pair. `superload escort route survey` → **0**.
+- **`ASTM E1318`** — the WIM equipment standard — returns **0 repositories**. The standard that defines how the
+  instrument must perform has no open-source presence at all.
+- **No agent in any region addresses the source-company loading duty** that China's Dazhou campaign and
+  Brazil's transbordo rule both target.
+
 ## 🪪 New on 2026-12-07 (**nineteenth pass**, pase 29) — the **road transport operator licensing / access to the occupation** plane: the duty on the **UNDERTAKING**, and it is the first plane in 29 passes where **the duty's own name finds ONE repository and the enforcing agency's acronym finds 575** — while the plane's most-starred artefact **stopped being closed source 21 days ago without a single commit**
 
 **Why this plane, and the census was anchored BEFORE searching and attributed one by one.** This KB has measured the **vehicle** (type approval, inspection, recall, odometer), the **driver** (licence, training, hours), the **shipment** (dangerous goods) and the **insurer**. It had never measured the **FIRM**. Census before the first query: `operator licence` **0**, `good repute` **0**, `access to the occupation` **0**, `penalty point` **0**, `overload` **0**, `weights and dimensions` **0**, `cross-border enforcement` **0**. The three hits for `operator licensing` were **attributed one by one and all three are the SAME one-line aside** pase 28 left behind — it found `dvsa/vol-app`, called it *"the other half of professional access to the road"*, and never measured it. The single `transport manager` hit is a boundary note inside Receta P19. **Virgin plane, proved by attribution rather than assumed from a zero.**

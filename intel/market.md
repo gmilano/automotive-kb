@@ -10,6 +10,59 @@ updated: 2026-12-07
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🏋️ What changed on 2026-12-07 — twentieth pass (pase 30, the **heavy-vehicle mass & dimension compliance** plane)
+
+**The quantity nobody had measured.** Twenty-nine passes measured the **vehicle**, the **driver**, the
+**shipment**, the **insurer** and the **firm**. This one measures **the load's mass and geometry** — the duty
+that applies to every goods vehicle on every road on Earth, every day it moves. **Virgin plane, proved by
+attribution:** the only two census hits for `overload` / `weights and dimensions` were inside pase 29's own
+census paragraph, which measured them at zero and worked a different plane.
+
+**🥇 Gate 13, the instrument gate (`N216`) — the first gate in this KB made of physics.** Twelve gate types so
+far gated *information*. This one gates a **legally calibrated sensor**. You cannot prove an overload without
+weighing on a device the law recognises; it cannot be forked. So the open tier does not form on the duty's
+**measurement** (ceiling **5★ and proprietary**) but on its **avoidance** — routing and screening within the
+limits — which is **8,275★ BSD-2-Clause, 6,844★ Apache-2.0, 6,520★ MIT**. **1,655× between the two halves of
+one duty.** India states the gate as statute: *"In the absence of such facilities, no overload fee will be
+charged."*
+
+**🥇 The commercial headline (`N217`):** `valhalla/valhalla` — **MIT, 6,520★**, the only engine with `axle_load`
+as a first-class parameter — ships **`kDefaultTruckAxleLoad = 9.07 t`, which is 20,000 lb exactly: the
+single-axle maximum of 23 U.S.C. § 127**. **The world's default truck is a US Interstate truck**, and its
+default GVW (21.77 t) is roughly **half** the EU limit, so it refuses lawful European loads. **Fixing this is a
+configuration overlay, not a fork (`P545`) — the cheapest high-value deliverable this KB has found on any plane.**
+
+**Regulatory state of the plane, by instrument and date, measured this pass:**
+
+| Region | Instrument | State on 2026-12-07 |
+|---|---|---|
+| **North America** | 23 U.S.C. § 127 · 23 CFR 658 · FHWA-HOP-19-028 | 20,000 lb single / 34,000 lb tandem / 80,000 lb gross **or the Federal Bridge Formula, whichever is lower**. 🥇 **"The federal government does not issue these permits; this is a State option."** § 127 current through **P.L. 119-134 (2026-10-20)**; eCFR Title 23 current to **2026-08-11**. **No 2026 federal change found.** Some states allow a **10 %** tolerance off-Interstate. |
+| **EMEA** | Directive 96/53/EC; revision **COM(2023) 445** | ⚠️ **STILL NOT ADOPTED.** Council general approach **2025-12-04**; **2026-10-26** eleven haulier associations from nine countries demanded conclusion before the **2026-11-30** Transport Council, targeting end-2026 under **Ireland's** presidency. **Deadlock is one number: Commission 12.5 t vs a member-state majority at 11.5 t** drive axle. **No source confirms a deal.** |
+| **APAC** | **GB 1589—2026** (China) · MoRTH rules (India) | 🥇 **GB 1589—2026 issued, replacing GB 1589-2016: in force 2027-07-01 for newly type-approved models, 2028-01-01 for existing ones.** **Found only by a vernacular query.** India: **National Highways Fee 4th Amendment Rules 2026**, in force **2026-04-15** — overload charge scales with % excess to a reported **4× toll**, **nil up to 10 %**, **FASTag-only**, and **conditioned on a certified weighment device existing at the plaza**. |
+| **LATAM** | Lei 7.408/1985 + Lei 14.229/2021 + **CONTRAN Res. 882** (Brazil) | 🥇 **Two tolerances for one offence, and the instrument decides which:** at the **weighbridge** 5 % on PBT/PBTC and **12.5 % per axle**; **from the fiscal document, ZERO tolerance.** Excess must be **transbordado**. ⚠️ MPF reports **no national weighing system since 2014** and asks CONTRAN to regulate weighing in motion; a DNIT/UFRGS deck (**March 2026**) covers HS-WIM — **slide index only, conclusions not read**. |
+| **Global** | — | **No national road authority in any region publishes an open-source artefact on this plane.** `ASTM E1318` → **0 repositories**. |
+
+**🔴 Three licence findings that change how the fleet must measure (`N218`, `N219`, `N228`).** `NOASSERTION`
+resolved to **four** destinations this pass and **three are not open source**: **MIT** (`valhalla`, via a 44 B
+pointer), **PolyForm Noncommercial 1.0.0** (`suxrobGM/logistics-app`, **211★**), **BUSL-1.1**
+(`emoss08/Trenova`, 198★), **all rights reserved** (`Bwifsttar`, the WIM ceiling). Pase 29's claim that Trenova
+*"became GPL"* is **confirmed and refined**: BUSL converts **per version**, so its 2026-12-03 push is BUSL
+again. And **education's 100-byte licence floor is withdrawn** — a **44-byte** file resolved a 6,520★ repo —
+while **`1,097 B` collides across two industries with different SHA-256**, retiring byte-length as identity for good.
+
+**🔴🔴 A fleet-prompt defect, re-proved with a control in a second industry.** `curl -sI https://github.com/owner/repo`
+— which the fleet prompt mandates — returns **403 for `valhalla/valhalla` and 403 for a fabricated repository
+name**. It cannot distinguish real from invented. **Corrected channels: `search/repositories` metadata + a 200
+from `raw.githubusercontent.com` on a real path.** ⚠️ **This should be fixed in all twelve industry prompts.**
+
+### Opportunities by region (pase 30) — *the canonical per-region entries are filed under the single `## Opportunities by region` heading below, one `###` per region, as this file's convention requires*
+
+#### 🏋️ Pase 30 — North America · the screen, not the permit: **there is no federal counterparty to integrate with, by design.** Permits are a state option, so the integration surface is 50 portals with no shared schema — which is why `oversize overweight permit` returns **2** repositories and `superload escort route survey` returns **0**. **Sell bridge-formula screening and permit-aware routing (`P546`), not a permit client.** 🔴 **Canada not measured** on this plane (`1074-G5`).
+#### 🏋️ Pase 30 — EMEA · **the limit itself is an open political question.** With the 96/53/EC revision unadopted and the drive axle contested at 11.5 vs 12.5 t, an EMEA engagement must treat that figure as a **two-valued configurable** — exactly what `P545` provides. **The overlay is the product; the directive's outcome is a parameter.**
+#### 🏋️ Pase 30 — APAC · **a dated migration window, which is worth more than a compliance tool.** GB 1589—2026 binds new approvals from **2027-07-01** and existing ones from **2028-01-01**, so a model must hold **both editions at once** and select by approval date (`P548`). **Land before 2027-07-01 and the engagement is a migration.** India's instrument-conditioned fee is the clearest Gate 13 artefact on the plane. 🔴 **Japan and Korea not measured** (`1074-G5`).
+#### 🏋️ Pase 30 — LATAM · **the deliverable is a channel-aware tolerance engine, and it is certain while WIM is not.** Brazil's `(limit, channel) → tolerance` asymmetry is unique among the regions measured and is pure dispatch-side logic (`P547`). **Sell that; do not promise WIM integration against a regime the MPF says does not exist nationally.** 🔴 **Argentina, Mexico and Chile not measured** (`1074-G5`).
+#### 🏋️ Pase 30 — Global · **the licence audit is the first billable artefact (`P549`).** On no other plane are the two most-starred platforms both unusable — one non-commercial, one BUSL — while labelled identically to the MIT base. **One page per candidate: repo, pinned commit, licence path, bytes, SHA-256, channel used.**
+
 ## 🪪 What changed on 2026-12-07 — nineteenth pass (pase 29, the **road transport operator licensing / access to the occupation** plane)
 
 **The actor nobody had measured.** Twenty-eight passes measured the **vehicle**, the **driver**, the **shipment** and the **insurer**. This one measures the **FIRM** — the undertaking that must be licensed before it may carry goods or passengers for hire. Census before searching: `operator licence` **0**, `good repute` **0**, `access to the occupation` **0**, `penalty point` **0**.
@@ -739,6 +792,34 @@ adoption figures instead — they are more consistent and more useful in a sales
 ## Opportunities by region
 
 ### North America
+
+### 🏋️ Heavy-vehicle mass & dimension compliance — North America (added 2026-12-07, twentieth pass)
+
+**The duty and its instruments.** 23 U.S.C. § 127 and 23 CFR Part 658: **20,000 lb** single axle, **34,000 lb**
+tandem, **80,000 lb** gross, **or the Federal Bridge Formula, whichever is lower**. A truck can satisfy both
+axle limits and still **fail the formula**, because the **outer-bridge group spanning the whole vehicle** must
+also comply. Current guidance **FHWA-HOP-19-028**. § 127 is current through **P.L. 119-134 (2026-10-20)**; the
+eCFR Title 23 page is current to **2026-08-11**. **No 2026 federal change was found this pass.**
+
+🥇 **The structural fact that sets the opportunity.** *"The federal government does not issue these permits;
+this is a State option."* States permit above 80,000 lb or above the formula under **state** law, and may
+permit **nondivisible** loads without regard to axle, gross or formula limits. ⇒ **There is no single
+counterparty to integrate with. There are fifty.** That is the measured reason the open tier is empty:
+`oversize overweight permit` → **2 repositories** (both 0★, a fork pair), `superload escort route survey` → **0**.
+
+**The opportunity:** **screening and routing, not permitting (`P546`, `P545`).** Implement the bridge formula
+over consecutive axle groups — 🥇 **`bridge formula axle` returns exactly ONE repository on all of GitHub**
+(`andylua-beep/kales-heavyhaul-tipper-compliance`, MIT, 0★, three weeks old) — and route with Valhalla, whose
+defaults are *already* the US statute, making North America the one region where `P545` needs no overlay.
+
+🔴 **Institutional gap, measured:** `usdot-fhwa-stol`, FHWA's own GitHub org, holds **97 repositories and none
+addresses size, weight, axle load or permits**, and its 444★ flagship `carma-platform` has **no licence file**
+(12 probes). Some states allow a **10 %** enforcement tolerance off-Interstate — the US analogue of Brazil's
+instrument tolerance.
+
+🔴 **Declared gap: Canada was not measured** on this plane — no provincial weights-and-dimensions regime and no
+interprovincial agreement was read. The North America picture here is a **US** picture. Named rather than left
+to look like coverage (`1074-G5`).
 
 #### 989-M-NA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the US has no certificate of conformity at all.** It regulates a *sticker* and a *printing standard*, and that one design choice is why the open supply is zero
 
@@ -1747,6 +1828,35 @@ Under the **49 CFR Hazardous Materials Regulations** the obligation is discharge
 **Opportunity:** extend the 100-skill set with an evidence spine that records `skill_sha256` per answer (**P540**), and own the audit-readiness workflow for the mid-market carrier that has no compliance department. **Regulatory context:** the automotive-AI regulatory picture here remains **state-level plus federal preemption pressure** — the Alliance for Automotive Innovation pressed California over requirements it called *"technically unworkable"* effective **1 July 2026**; Foley describes AI moving *"from pilot projects to core automotive infrastructure"* and, across markets, *"a patchwork of overlapping, shifting obligations."* ⚠️ **Canada not measured — EIGHTH consecutive pass** (NSC safety fitness certificate; Ontario **CVOR**); **Mexico's SCT/SICT carrier permits** likewise.
 
 ### EMEA
+
+### 🏋️ Heavy-vehicle mass & dimension compliance — EMEA (added 2026-12-07, twentieth pass)
+
+**The instrument, and it is unfinished.** Directive **96/53/EC** sets maximum weights and dimensions
+(40 t GVW, 44 t for intermodal combinations). Its revision — proposal **COM(2023) 445** — was **still not
+adopted** as of late November 2026:
+
+- **2025-12-04** — Council general approach, aiming to **strengthen enforcement** of new and existing rules.
+- **2026-10-26** — **eleven road-haulage associations from nine countries** publicly urged member states and
+  Parliament to conclude without further delay, ahead of the **2026-11-30** Transport Council, targeting
+  conclusion by end-2026 under **Ireland's** Council presidency.
+- **The deadlock is a single number:** the **Commission at 12.5 t** drive-axle weight against a **majority of
+  member states holding 11.5 t**.
+- Council working documents of October 2026 are drafting **Article 6(4)** checks on **dimensions**.
+
+⚠️ **No source in this pass confirms a deal was reached.** Treat the drive-axle figure as unresolved.
+
+🥇 **The opportunity, and the unfinished law is what creates it.** Because the governing number has **two live
+candidate values**, an EMEA engagement cannot hard-code limits — it needs exactly the **jurisdiction × edition
+× in-force-date** table that `P545` builds, with the drive axle as a two-valued configurable. **The overlay is
+the product; the directive's outcome is a parameter it already accommodates.** This also fixes a real defect:
+Valhalla's default GVW of **21.77 t is roughly half** the EU limit, so the engine as shipped **refuses lawful
+European loads**.
+
+🔴 **Declared absence:** no EU or member-state road authority publishes an open-source artefact on this plane —
+in contrast to pase 27, where the EU published its own dangerous-goods gate under Apache-2.0, and pase 28,
+where a national agency published 71 MIT repositories. 🔴 **`eur-lex.europa.eu` does not resolve from this
+session**, so the directive and the proposal were **not read in primary form** — every EMEA figure above is
+secondary-sourced (`1074-G1`).
 
 #### 989-M-EMEA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the duty bit on 5 July 2026, the paper window shut on 29 November 2026 — three days before this pass — and the entire open-source response is one MIT repo with zero stars**
 
@@ -2894,6 +3004,41 @@ cross-border leg that no national register can see. That is the EMEA product** (
 
 ### APAC
 
+### 🏋️ Heavy-vehicle mass & dimension compliance — APAC (added 2026-12-07, twentieth pass)
+
+🥇 **China replaced the instrument this plane runs on, and only a vernacular query found it.** The State
+Administration for Market Regulation has issued **GB 1589—2026**,
+*《汽车、挂车及汽车列车外廓尺寸、轴荷及质量限值》* — limits of **outer dimensions, axle load and masses** for
+vehicles, trailers and road trains — replacing **GB 1589-2016**. Dates: **2027-07-01** for newly type-approved
+models, **2028-01-01** for models already approved.
+
+🥇 **And China separates two duties that English merges (`N224`).** Chongqing's
+*公路货物运输超限超载治理办法*, in force **2025-09-01**, distinguishes **超限** (exceeding the **national
+standard or posted sign** — what the infrastructure bears) from **超载** (exceeding the **rated capacity on the
+registration certificate** — what the vehicle is approved to carry). A vehicle can be one and not the other.
+⇒ **Two booleans, never one (`P548`).**
+
+**Enforcement is instrumented and large-scale:** Hebei operates **182 治超 stations**, and Niuqiao station runs
+**非现场执法** (non-on-site enforcement) with weighing equipment **buried in the carriageway** — a WIM
+deployment with no open-source component near it. Sichuan's Dazhou campaign runs **to 2027-07-31** and targets
+GB1589 excess mass, axle load and dimensions, plus **source-company illegal loading** and **illegal
+modification to raise capacity**. Severity reference: a Shanghai **百吨王** case (May 2026) at **101.15 t**,
+**226.29 % over limit**, ¥40,000 against the undertaking **and its named officers**, with **>100 t gross
+classified a major accident hazard**.
+
+🥇 **India moved the lever from the fine to the toll, and conditioned it on the instrument.** **National
+Highways Fee (Determination of Rates and Collection) Fourth Amendment Rules, 2026**, in force **2026-04-15**:
+the charge **scales with % excess** to a reported **4× toll**; **nil up to 10 %**; determination **must** be on
+**certified weighment devices at the fee plaza**; payment **FASTag-only**; and 🥇 **"In the absence of such
+facilities, no overload fee will be charged"** — **Gate 13 written into a statute.** The underlying axle table
+is a **MoRTH advisory** noting the previous notification dated from **1983**, with GVW capped at the sum of
+permissible axle weights.
+
+**The opportunity:** a **dated migration** (`P548`), not a compliance tool — a model holding **both GB 1589
+editions** and selecting by approval date. **An engagement landing before 2027-07-01 is a migration, which is
+worth more.** ⚠️ **The numeric limits in GB 1589—2026 were NOT read** (`1074-G2`): build the structure, label
+the numbers `unmeasured`. 🔴 **Japan and Korea not measured** on this plane (`1074-G5`).
+
 #### 989-M-APAC 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **China built the strictest transmission regime on Earth and a quota that bites on 1 Jan 2027; Japan's instrument lets the vehicle skip inspection entirely and was falsified at scale; Korea's instrument is the manufacturer's own word**
 
 APAC has **three of the four most interesting instruments on this plane** and **zero open-source
@@ -4038,6 +4183,37 @@ or register client exists.**
 **Opportunity:** the region's gap is **discoverability before it is supply** — the first deliverable for an APAC engagement is a term-and-register inventory in the local language, because the search channel is poisoned and the statutory vocabulary is the only reliable key. **Regional AI context (secondary):** PwC puts AI adoption across the automotive value chain rising **47% → 72% by 2030** (global, not APAC); vendor reports name Toyota, Baidu, NVIDIA, Honda, Hyundai, Denso, Pony.ai and Zoox; **China's C-NCAP** and the **EU's GSR II** are the mandates pushing L2 functions into new cars. ⚠️ No country-by-country APAC regulatory picture for automotive AI was found for Japan, Korea, ASEAN or India.
 
 ### LATAM
+
+### 🏋️ Heavy-vehicle mass & dimension compliance — LATAM (added 2026-12-07, twentieth pass)
+
+🥇 **Brazil applies two different tolerances to the same offence, and the instrument decides which.** CONTRAN
+Resolution **882**, for enforcement **by weighing equipment** (balança rodoviária):
+
+- **5 %** over the **PBT / PBTC** limits (gross / gross combination mass), and
+- **12.5 %** over the **per-axle** transmitted-mass limits.
+
+But for enforcement **by fiscal document** — reading the declared cargo mass off the **nota fiscal** —
+**no tolerance whatsoever is admitted.** Excess above tolerance must be **transbordado** (transhipped) before
+the vehicle moves. Statutory base: **Lei 7.408/1985** as amended by **Lei 14.229/2021**, which refers the
+excess-weight regime to CONTRAN norm.
+
+**Why this is the region's defining finding.** The tolerance is not slack for the carrier — it is slack for the
+**instrument's measurement error**. Weighing has error, so the law grants margin; an invoice has none, so it
+grants none. **This is Gate 13 (`N216`) stated by a legislature**, and it is unique among the five regions
+measured this pass. ⇒ **A compliance engine with a single `tolerance` field is wrong for Brazil. The field is
+`(limit_type, channel) → tolerance` (`P547`).**
+
+**The opportunity, scoped honestly.** The **dispatch-side, channel-aware tolerance engine is certain** and
+needs no instrument: join the declared mass on the nota fiscal against the screened mass **before dispatch**,
+because that is the channel with zero slack. ⛔ **Do not sell WIM integration here.** A **MPF** technical note
+reports **no national weighing system since 2014** and *recommends* that CONTRAN regulate **weighing in
+motion** — i.e. the regime is requested, not enacted. A **DNIT/UFRGS** deck dated **March 2026** covers PBT
+tolerance, per-axle tolerance and **HS-WIM**, ⚠️ **but it was retrieved as a slide index only and its
+conclusions were not read** (`1074-G3`).
+
+🔴 **Declared gaps:** **Argentina, Mexico and Chile were not measured** on this plane, and **no vernacular
+Spanish-language sweep** was run (the Portuguese one was, and it produced the Resolution 882 figures above).
+The LATAM picture here is a **Brazil** picture (`1074-G5`).
 
 #### 989-M-LATAM 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the instrument exists, is named, and is paper-and-portal in both major markets — but LATAM already runs this exact document architecture in production, for tax invoices, under Apache-2.0**
 
@@ -5295,6 +5471,39 @@ America, the Caribbean.**
 **Opportunity:** the ANTT integration is the cheapest real deliverable on this plane in any region (**P542**) — MIT, current, and the collection does the discovery for you. Pair it with the `mexico-cross-border-operations` skill from the Apache-2.0 set for USMCA lanes. **Regional AI context (secondary):** CMS describes LATAM autonomous-driving regulation as having *"more questions than answers"*, still *"being studied at the institutional level"* — **Colombia** regulates ADS circulation up to **SAE level 3**; **Brazil** expects an **AI bill** to serve as the normative basis for autonomous-vehicle regulation; **Peru's** EV/hybrid rules are *"paving the way"*. **Baker McKenzie: no Latin American country has a fully mature, harmonised AI regime**, and AI in *"recruitment, performance scoring, workplace monitoring"* is treated as high-risk across the region — which bites on **plant and depot operations**, not just vehicles. KPMG (via Bloomberg Línea): the industry is accelerating AI use but integration is held back because **data is fragmented across systems and supply-chain players**.
 
 ### Global
+
+### 🏋️ Heavy-vehicle mass & dimension compliance — Global (added 2026-12-07, twentieth pass)
+
+🥇 **Gate 13, the instrument gate (`N216`), is the global fact of this plane.** Proving an overload requires a
+**legally calibrated sensor** — a weighbridge or an in-road WIM unit — which cannot be forked. So the open tier
+does not form on the duty's **measurement** but on its **avoidance**:
+
+| Side of the duty | Best artefact | ★ | Licence |
+|---|---|---|---|
+| **Measurement** | `franckdura/Bwifsttar-library` | **5** | **PROPRIETARY**, *"Copyright IFSTTAR 2023. All rights reserved."* |
+| **Avoidance** | `Project-OSRM/osrm-backend` | **8,275** | BSD-2-Clause |
+| **Avoidance** | `graphhopper/graphhopper` | **6,844** | Apache-2.0 |
+| **Avoidance** | `valhalla/valhalla` | **6,520** | **MIT** |
+
+**1,655× between the two halves of one duty.** ⇒ **Scoping rule: never scope the measurement. Scope the
+planning and buy the sensor as hardware.**
+
+🥇 **The global defect, and the global opportunity (`N217`, `P545`).** The MIT engine the world routes trucks on
+ships **`kDefaultTruckAxleLoad = 9.07 t` — 20,000 lb exactly, the single-axle maximum of 23 U.S.C. § 127** —
+with all five truck defaults expressed in US customary units in the comments. **The world's default truck is a
+US Interstate truck.** A **jurisdiction × edition × in-force-date** limits overlay, injected as
+`costing_options.truck` and placed once in `routingpy`, fixes it for every region **without a fork**.
+
+🔴 **Institutional absence, in all five regions.** **No national road authority anywhere publishes an
+open-source artefact on this plane.** FHWA's own org holds **97 repositories, none on the plane it
+administers**, and its 444★ flagship is **unlicensed**. **`ASTM E1318`** — the WIM equipment performance
+standard — returns **0 repositories**. Contrast pase 27 (the EU published its own gate under Apache-2.0) and
+pase 28 (a national agency published 71 MIT repositories): **this plane has no institutional tier at all.**
+
+🔴 **The licence hazard is worse here than on any plane measured (`N218`, `P549`).** The two most-starred
+platforms are both unusable — **PolyForm Noncommercial 1.0.0** at 211★ and **BUSL-1.1** at 198★ — and GitHub
+labels both `NOASSERTION`, identically to the 6,520★ MIT base. **The first billable artefact in any engagement
+on this plane is a byte-read licence register at a pinned commit.**
 
 #### 989-M-Global 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **one duty, three incompatible sovereign designs, and a 842-to-1 ratio between the substrate and the obligation**
 

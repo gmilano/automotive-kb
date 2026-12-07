@@ -8,6 +8,53 @@ updated: 2026-12-07
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-07 (twentieth pass, pase 30) — the mass-&-dimension agent tier: **nine real repos whose combined star count is 10**, six pushed in 2026 and **two pushed on the day of this pass** — while the plane's own measurement side tops out at a **5★ "all rights reserved"** library from a French state institute, and `ASTM E1318` returns **zero repositories**
+
+**The plane:** heavy-vehicle **mass and dimension compliance** — weights and dimensions, overload,
+oversize/overweight permits, weigh-in-motion. The duty on the **load's mass and geometry**; the one actor-side
+quantity this KB had never measured. Census anchored before the first query and attributed one by one:
+`axle load`, `weigh-in-motion`, `WIM`, `abnormal load`, `oversize`, `overweight`, `special permit`, `96/53`,
+`ECMT` all **0/0** across six curated shelves and two append-only logs; `weights and dimensions` and
+`overload` **1 each, both the same line** — pase 29's own census paragraph. **Virgin by attribution.**
+
+**The agent rows (all nine, licences byte-read unless marked):**
+
+| Agent | ★ | Licence | Pushed |
+|---|---|---|---|
+| `x3allamerican/skills` | 5 | **Apache-2.0** 11,357 B / `c71d239df917` | 2026-05-16 |
+| `Skull4721/hos-compliance-auditor` | 1 | **MIT** 1,066 B / `2d8dcaace364` | **2026-12-07** |
+| `andylua-beep/kales-heavyhaul-tipper-compliance` | 0 | **MIT** 1,097 B / `588cadd9db14` | 2026-11-22 |
+| `lailarallc/dimension-weight-integrity` | 0 | **MIT** 1,085 B / `0a32c847c552` | **2026-12-07** |
+| `fahiiim/Right-Route-App-OCR-Module` | 0 | **MIT** 1,072 B / `a9f6620d9956` | 2026-11-26 |
+| `fahiiim/Right-Route-App-AI-Voice-Module-` | 0 | Apache-2.0 *(metadata only)* | 2025-12-22 |
+| `Ryder-07/Truck_overloading_detection` | 4 | 🔴 none (12 probes) | 2022-09-10 |
+| `djamfikr7/smartscalepro` | 0 | 🔴 none (12 probes) | 2026-12-03 |
+| `dtjohnson83/dot-mcp` | 0 | 🔴 none | 2026-05-31 |
+
+**What is new this week on the plane:** `hos-compliance-auditor` and `dimension-weight-integrity` were both
+**pushed 2026-12-07**, the day of this pass, and `smartscalepro` on 2026-12-03. ⇒ **The plane is nascent, not
+dormant — but it is nascent *and unlicensed*: three of nine rows have no licence, and the whole tier is 10★.**
+
+🥇 **Gate 13, the instrument gate (`N216`):** the duty's *measurement* needs a legally calibrated sensor that
+cannot be forked, so the agent tier cannot form there. It is forming instead on the duty's *avoidance* — load
+screening and permit-aware routing — which is pure computation. **India wrote the gate into law: "In the
+absence of such facilities, no overload fee will be charged" (`N223`).**
+
+🔴 **The `NOASSERTION` trap, worst instance the fleet has measured:** `suxrobGM/logistics-app` (211★) is
+**PolyForm Noncommercial 1.0.0** and `emoss08/Trenova` (198★) is **BUSL-1.1**; the WIM ceiling
+`franckdura/Bwifsttar-library` (5★) is **"Copyright IFSTTAR 2023. All rights reserved."** Three high-star
+closed artefacts that GitHub labels identically to the 6,520★ MIT one (`N218`).
+
+🔴🔴 **Method warning for the fleet, re-proved with a control:** `curl -sI https://github.com/owner/repo` —
+which the fleet prompt mandates — returned **403 for `valhalla/valhalla` and 403 for a fabricated repository
+name**. It cannot verify anything here. Rows above were verified by `search/repositories` metadata **and** a
+200 from `raw.githubusercontent.com` on a real path; the fabricated control failed all 16 probes.
+
+⚠️ **Carried to pase 31:** `FMCSA` swept to top-20-of-577 and attributed (`N227`) — **557 still unattributed**,
+and the sweep found the tail is SAFER scrapers plus an acronym collision with `fmcsadmin` (FileMaker Server).
+Not yet swept: `fleet compliance` (506), `trucking compliance` (76), `motor carrier` (145), `scale ticket` (1,434,
+and almost certainly a description sponge).
+
 ## 2026-12-07 (nineteenth pass, pase 29) — the operator-licensing agent tier: **the duty's own name finds 1 repository and the enforcing agency's acronym finds 575** — and the plane's star leader **stopped being closed source 21 days ago without a commit**, while 100 Apache-2.0 agent skills for the same duty sit at 5★
 
 **The plane:** road transport **operator licensing / access to the occupation** — the duty on the **undertaking**, the one actor this KB had never measured in 28 passes. Census anchored before searching: `operator licence` **0**, `good repute` **0**, `access to the occupation` **0**, `penalty point` **0**. The three `operator licensing` hits were attributed and are all the **same one-line aside** from pase 28.

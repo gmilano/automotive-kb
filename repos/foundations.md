@@ -23,6 +23,58 @@ updated: 2026-12-07
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🏋️ Added 2026-12-07 (**twentieth pass**, pase 30) — **Layer AF: the heavy-vehicle mass & dimension substrate**, and it is the **first layer in this KB where the strongest base is not on the duty's own side of the duty** — the measurement half tops out at **5★ and proprietary**, while the avoidance half is **8,275★ BSD-2-Clause, 6,844★ Apache-2.0 and 6,520★ MIT**
+
+**The duty:** a goods vehicle may not exceed the **mass** (gross, combination and per-axle) and **outer
+dimensions** (height, width, length) set by statute, standard or posted sign; above them it needs a **special
+permit** or must be **transhipped**. Instruments: **23 U.S.C. § 127 / 23 CFR 658** + 50 state permit regimes
+(North America), **Directive 96/53/EC** as amended, revision `COM(2023) 445` still open (EMEA), **GB 1589**,
+replaced by **GB 1589—2026** in force 2027-07-01 (China), **Lei 7.408/1985 + Lei 14.229/2021 + CONTRAN Res.
+882** (Brazil), **National Highways Fee 4th Amendment Rules 2026** (India).
+
+**Why the layer looks the way it does — Gate 13, the instrument gate (`N216`).** Proving the breach needs a
+**legally calibrated sensor** that cannot be forked, so no open tier forms around measurement. The open tier
+forms around the half of the duty that is pure computation over a public road graph: **deciding a mass and a
+route that stay inside the limits**. That is why a routing engine, not a compliance tool, is the base of this layer.
+
+### The substrate, in four tiers
+
+| Tier | Repo | ★ | Licence (bytes / SHA-256 prefix) | Why it is here |
+|---|---|---|---|---|
+| **1 · Routing core (the real base)** | [`valhalla/valhalla`](https://github.com/valhalla/valhalla) | **6,520** | 🥇 **MIT** — `LICENSE.md` is a **44 B** pointer → `COPYING` **1,135 B / `8bdb14aebb00`** | 🥇 **The only engine with `axle_load` as a first-class truck-costing parameter** (16 code hits incl. `src/sif/truckcost.cc`; OSM tag `maxaxleload` ×10). Exposes `weight`, `axle_load`, `height`, `width`, `length`, `hazmat`. **This is the base. Start here.** |
+| **1 · Routing core** | [`graphhopper/graphhopper`](https://github.com/graphhopper/graphhopper) | **6,844** | **Apache-2.0** — 11,359 B / `600cc67cc4cb` | Custom-model profiles over OSM; `maxaxleload` ×7. Apache-2.0 makes it the safer base where MIT-plus-pointer is a procurement problem. |
+| **1 · Routing core** | [`Project-OSRM/osrm-backend`](https://github.com/Project-OSRM/osrm-backend) | **8,275** | **BSD-2-Clause** — `LICENSE.TXT` **1,297 B / `df207517bc08`** | The star ceiling of the whole layer. ⚠️ **But it has no native truck profile with mass/dimension constraints** — fastest engine, wrong feature set for this plane. Listed so nobody picks it by star count. |
+| **2 · Client / orchestration** | [`routingpy/routingpy`](https://github.com/routingpy/routingpy) | 351 | **Apache-2.0** — 11,357 B / `c71d239df917` | One Python client across Valhalla, GraphHopper, ORS and others. **The right place to put a regional-defaults overlay (`P545`) once, instead of per-engine.** |
+| **2 · Deployment** | [`nilsnolde/docker-valhalla`](https://github.com/nilsnolde/docker-valhalla) | 318 | **MIT** (metadata; not byte-read) | Containerised Valhalla with tile building. Removes the only genuinely slow step in standing this layer up. |
+| **2 · UI** | [`valhalla/web-app`](https://github.com/valhalla/web-app) | 275 | **MIT** (metadata; not byte-read) | Official Valhalla front end — gives a truck-routing demo with the constraint fields already wired, useful as an engagement artefact in week one. |
+| **3 · Graph / analysis** | [`gboeing/osmnx`](https://github.com/gboeing/osmnx) | **5,922** | **MIT** (metadata; not byte-read) | Extracts and analyses OSM road graphs in Python. The tool for answering "which bridges and posted limits constrain this corridor" before any routing. |
+| **3 · Load geometry** | [`hansehe/ContainerLoading`](https://github.com/hansehe/ContainerLoading) | 7 | **MIT** — 1,073 B / `34cb4111e5f4` | 3D load placement. Small but **permissive and byte-read**, and load *placement* is what determines **per-axle** distribution — the quantity the law actually limits. |
+| **3 · Load geometry** | [`mahdims/3D-bin-packing`](https://github.com/mahdims/3D-bin-packing) | **70** | 🔴 **NO LICENCE** — 21 probes (`main`/`master`/`develop` × 7 filenames) | The ★ ceiling of `3d bin packing container loading` (`total=15`) and **unusable**: no licence, last push 2020-11-07. Named so the star count does not mislead. |
+| **4 · The measurement half** | [`franckdura/Bwifsttar-library`](https://github.com/franckdura/Bwifsttar-library) | 5 | 🔴 **PROPRIETARY** — 289 B / `3ab61cc4dbc7`, *"Copyright IFSTTAR 2023. All rights reserved."* | **The ★ ceiling of the entire weigh-in-motion plane (`weigh-in-motion` → `total=24`) and it is closed.** Bridge-WIM from a French state institute. **This row is the layer's boundary: below it there is nothing to build on.** |
+
+**Ten rows: seven permissive (four byte-read, three metadata-declared), two with no licence, one proprietary.**
+
+### 🥇 The defect in the base, and it is the layer's highest-value fix
+
+Valhalla's truck defaults, read from `src/sif/truckcost.cc` this pass, are **the United States statute**:
+`kDefaultTruckAxleLoad = 9.07f` t = **20,000 lb exactly**, the single-axle maximum of 23 U.S.C. § 127;
+`kDefaultTruckWeight = 21.77` t (48,000 lb); height 4.11 m (13′6″); width 2.6 m; length 21.64 m.
+
+⇒ **A MIT engine the whole world routes trucks on defaults to a US Interstate truck.** Against EMEA's 40 t /
+44 t GVW the default GVW is roughly **half the legal limit**, so it will reject lawful loads; against GB
+1589—2026 and Brazil's PBT/PBTC it is simply a different regime. **Fixing this is a configuration overlay,
+not a fork (`P545`), and it is the cheapest high-value deliverable this KB has identified on any plane.**
+
+### 🔴 Declared absence in this layer, measured not assumed
+
+- **`ASTM E1318`** (the WIM equipment performance standard) → **0 repositories** on GitHub.
+- **`weigh in motion truck`** → **0**. **`superload escort route survey`** → **0**. **`bridge formula axle`** → **1**.
+- **`usdot-fhwa-stol` (FHWA's own org) holds 97 repositories and none is on this plane**, and its 444★
+  flagship `carma-platform` has **no licence file** (12 probes) — see `N225`.
+- **No national road authority in any region publishes an open-source artefact on this plane.** Pase 27 found
+  the EU publishing its own gate under Apache-2.0 and pase 28 found a national agency publishing 71 MIT
+  repositories. **On this plane: zero, in all five regions.**
+
 ## 🪪 Added 2026-12-07 (**nineteenth pass**, pase 29) — **Layer AE: the operator-licensing substrate**, and it is the **first layer in this KB whose strongest base changed licence while nobody was looking** — plus the second consecutive layer whose institutional tier is **the obligee's own production code under MIT, with three stars**
 
 **The duty:** before a firm may carry goods or passengers for hire, the **state must license the FIRM** — not the vehicle, not the driver. In the EU that is **Regulation (EC) No 1071/2009**, four cumulative conditions: *effective and stable establishment*, *good repute*, *appropriate financial standing*, *professional competence* (a qualified **transport manager**). In the United States there is no "good repute": the duty is **registration plus a continuous safety rating**. The substrate splits four ways and **only one tier is both permissive and maintained**.

@@ -9,6 +9,295 @@ updated: 2026-12-07
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🏋️ New on 2026-12-07 (**twentieth pass**, pase 30) — thirteen trends (**N216–N228**) from the **heavy-vehicle mass & dimension compliance** plane (weights and dimensions, overload, oversize/overweight permits, weigh-in-motion). **The headline is a thirteenth gate type and it is the first one made of PHYSICS: the instrument gate. On every plane measured so far the gated asset was informational — a trust list, a register endpoint, a copyrighted document, a dangerous-goods table. Here the gated asset is a LEGALLY CALIBRATED SENSOR, and no quantity of open source substitutes for it. The consequence is a three-orders-of-magnitude inversion: the duty's MEASUREMENT (weighing) has a 5★ proprietary ceiling, while the duty's AVOIDANCE (routing within the limits) is the most-starred permissive substrate this KB has ever recorded on any plane — 8,275★ BSD-2-Clause, 6,844★ Apache-2.0, 6,520★ MIT.**
+
+### N216 — 🥇 **GATE 13, THE INSTRUMENT GATE: WHEN THE DUTY REQUIRES A CALIBRATED PHYSICAL SENSOR, OPEN SUPPLY MIGRATES TO THE ONE PART THAT IS PURE COMPUTATION**
+
+Twelve gate types so far have all gated **information**: a trust list (`N121`), a register endpoint (`N144`),
+a machine-addressable channel (`N157`), a copyrighted document (`N111`), a completion event (`N131`), the
+duty's output form (`N170`), the enforcer's acronym (`N203`). This plane gates a **physical instrument**.
+
+To establish that a vehicle is overloaded you must **weigh it on a device whose calibration is legally
+recognised**. That device is a weighbridge or an in-road weigh-in-motion sensor. It costs money, it sits in
+the ground, it is owned by a road authority, and **it cannot be forked**. The measurement therefore produces
+almost no open source. What it produces instead is open source for the *other* side of the same duty —
+deciding, before departure, a mass and a route that stay inside the limits — because **that half is pure
+computation over a public road graph**.
+
+The gradient, measured first-hand this pass:
+
+| Side of the duty | Best artefact | ★ | Licence (byte-read) |
+|---|---|---|---|
+| **Measurement** (weighing, enforcement) | `franckdura/Bwifsttar-library` | **5** | **PROPRIETARY** — 289 B, *"Copyright IFSTTAR 2023. All rights reserved."* |
+| **Avoidance** (routing inside the limits) | `Project-OSRM/osrm-backend` | **8,275** | BSD-2-Clause, 1,297 B / `df207517bc08` |
+| **Avoidance** | `graphhopper/graphhopper` | **6,844** | Apache-2.0, 11,359 B / `600cc67cc4cb` |
+| **Avoidance** | `valhalla/valhalla` | **6,520** | **MIT**, via 44 B pointer → `COPYING` 1,135 B / `8bdb14aebb00` |
+
+**1,655× between the two halves of one duty.** ⇒ **Gate 13 is a rule for scoping: when a duty's evidence
+requires a calibrated instrument, do not scope the measurement. Scope the planning, and buy the measurement
+as hardware.**
+
+### N217 — 🥇 **A MIT ROUTING ENGINE USED WORLDWIDE SHIPS THE UNITED STATES STATUTE AS ITS GLOBAL DEFAULT**
+
+`valhalla/valhalla` exposes `axle_load` as a first-class truck-costing parameter (16 code hits; the OSM tag
+`maxaxleload` appears 10× in Valhalla and 7× in GraphHopper). Read from `src/sif/truckcost.cc` this pass:
+
+```
+kDefaultTruckWeight   = 21.77f;  // Metric Tons (48,000 lbs)
+kDefaultTruckAxleLoad =  9.07f;  // Metric Tons (20,000 lbs)
+kDefaultTruckHeight   =  4.11f;  // Meters (13 feet 6 inches)
+kDefaultTruckWidth    =  2.6f;   // Meters (102.36 inches)
+kDefaultTruckLength   = 21.64f;  // Meters (71 feet)
+kTruckAxleLoadRange   = {0, 9.07, 40.0}
+```
+
+**9.07 t is exactly 20,000 lb — the single-axle maximum in 23 U.S.C. § 127.** The comments are in US
+customary units. So the default truck in a MIT-licensed engine that the whole world routes on is **a US
+Interstate truck**, and every one of those five defaults is wrong somewhere else:
+
+- **EMEA** — Directive 96/53/EC: 40 t GVW (44 t intermodal), and the drive-axle figure is the very number
+  the 2026 revision is deadlocked over (11.5 t vs 12.5 t, `N222`). Valhalla's 21.77 t default GVW is **half**
+  the EU limit, so it will refuse legal loads.
+- **APAC** — GB 1589 governs, and it was just replaced (`N220`).
+- **LATAM** — Brazil works in PBT/PBTC with tolerances applied at the weighbridge (`N221`).
+
+⇒ **`N217` is this pass's largest buildable asset and it is an afternoon of work, not a project: a
+regional-defaults overlay for Valhalla truck costing (`P545`). The engine is already right; only the
+numbers are wrong.**
+
+### N218 — 🔴 **`NOASSERTION` RESOLVED TO FOUR DESTINATIONS THIS PASS AND THREE OF THEM ARE NOT OPEN SOURCE**
+
+Education's `1073-R3` warned that `NOASSERTION` is not "unknown". This plane is the strongest demonstration
+yet, because the three non-open destinations are all **high-star artefacts a filter would ship**:
+
+| Repo | ★ | GitHub says | Byte-read reality |
+|---|---|---|---|
+| `valhalla/valhalla` | 6,520 | `NOASSERTION` | **MIT** (44 B pointer → `COPYING`) |
+| `suxrobGM/logistics-app` | 211 | `NOASSERTION` | **PolyForm Noncommercial 1.0.0**, 5,022 B / `db87c204820e` |
+| `emoss08/Trenova` | 198 | `NOASSERTION` | **BUSL-1.1**, 4,454 B / `145bf5f13a94` (`N219`) |
+| `franckdura/Bwifsttar-library` | 5 | `NOASSERTION` | **All rights reserved**, 289 B / `3ab61cc4dbc7` |
+
+**A 211★ transportation management system that is licensed for non-commercial use only is the single most
+dangerous row on this plane**, because it looks exactly like the permissive one next to it. ⇒ **`NOASSERTION`
+is not a licence state, it is an instruction to read the file.**
+
+### N219 — 🔴 **A CORRECTION TO THIS KB: BUSL CONVERTS PER VERSION, NOT PER PROJECT — SO "BECAME GPL" IS TRUE ONLY OF WHAT WAS PUBLISHED BEFORE THE DATE**
+
+Pase 29 (`N206`) published that `emoss08/Trenova` *"silently became GPL on 16 November 2026"* and built `P543`
+on it. **The claim is correct and this pass confirms its mechanism by byte-reading the file** — but it needs
+one refinement that changes how the recipe must be executed.
+
+Read from `main/LICENSE` (4,454 B / `145bf5f13a94`):
+
+```
+Licensor:             Trenova Technologies, LLC
+Licensed Work:        Trenova Suite
+Additional Use Grant: You may use the Licensed Work for non-production purposes
+Change Date:          2026-11-16
+Change License:       Version 2 or later of the GNU General Public License
+```
+
+Two things follow that `N206` did not state:
+
+1. **The file still says BUSL and still says, verbatim, *"The Business Source License ... is not an Open
+   Source license."*** Nothing in the repository announces the conversion. Only the elapsed calendar does.
+2. **BUSL-1.1 converts *a specific version*:** *"Effective on the Change Date, or the fourth anniversary of
+   the first publicly available distribution of a **specific version** of the Licensed Work ... whichever
+   comes first."* ⇒ **Versions distributed up to 2026-11-16 are now GPL-2.0-or-later. Commits made after it
+   are BUSL again, each with its own future Change Date.** Trenova was pushed 2026-12-03, i.e. *after*.
+
+⇒ **`P543`'s instruction to measure "the licence at the commit" is right, and `N219` says why it is not
+optional: on a BUSL project the licence is a function of the commit date, and `git log` is part of the licence
+audit.** (Noted in passing: Trenova reads **198★** today, against pase 29's 199 — it lost one.)
+
+### N220 — 🥇 **GB 1589—2026 EXISTS, IT IS DATED, AND ONLY A VERNACULAR QUERY FOUND IT**
+
+The fleet has carried a declared debt for three consecutive passes for **not searching in vernacular**. It is
+discharged, and it paid immediately.
+
+A Chinese-language query returned what no English query on this plane did: the State Administration for Market
+Regulation has approved and issued **GB 1589—2026**, *《汽车、挂车及汽车列车外廓尺寸、轴荷及质量限值》* (limits of
+outer dimensions, **axle load** and masses for vehicles, trailers and road trains) — the mandatory national
+standard that **replaces GB 1589-2016, the instrument this entire plane runs on in China**. Dates:
+
+- **2027-07-01** — applies to newly type-approved models.
+- **2028-01-01** — applies to models already approved.
+
+Corroborating enforcement detail from the same vernacular sweep: Hebei operates **182 治超 (overload-control)
+stations**, and Niuqiao station runs **非现场执法** (non-on-site enforcement) with weighing equipment buried in
+the carriageway — a WIM deployment, described as such, with no open-source component anywhere near it.
+Sichuan's Dazhou campaign runs **to 2027-07-31** and names GB1589 excess mass, axle load and outer dimensions,
+plus **source-company illegal loading** and **illegal modification to raise capacity**.
+
+⇒ **Two rules for the fleet. (1) A standard number is not a stable identifier: `GB 1589` means different limits
+before and after 2027-07-01, and a KB that stores the number without the edition will publish the wrong limit
+for a year. (2) The vernacular debt is retired on this plane with a dated, in-force instrument found no other
+way — it should be retired on the other eleven the same way.**
+
+### N221 — 🥇 **BRAZIL APPLIES TWO DIFFERENT TOLERANCES TO THE SAME OFFENCE, AND WHICH ONE YOU GET DEPENDS ON THE INSTRUMENT**
+
+CONTRAN Resolution **882** sets, for enforcement **by weighing equipment** (balança rodoviária):
+
+- **5 %** over the PBT / PBTC limits (gross combination mass), and
+- **12.5 %** over the per-axle transmitted-mass limits.
+
+But for enforcement **by fiscal document** (nota fiscal) — reading the declared cargo mass off the invoice —
+**no tolerance whatsoever is admitted.**
+
+Statutory base: **Lei 7.408/1985** as amended by **Lei 14.229/2021**, which refers the excess-weight regime to
+CONTRAN norm. Excess above tolerance must be **transbordado** (transhipped) before the vehicle moves.
+
+**This is Gate 13 stated by a legislature.** The tolerance is not a tolerance for the *carrier*; it is a
+tolerance for the *instrument*. Weighing has measurement error, so the law grants slack; an invoice has no
+measurement error, so it grants none. ⇒ **A compliance engine with one `tolerance` field is wrong for Brazil.
+The field is `(limit, channel) → tolerance`, and `channel ∈ {weighbridge, fiscal_document}`.**
+
+Two further Brazilian facts, both flagged for their source quality: a **MPF** technical note recommends
+implementing weighing on federal highways and asks CONTRAN to regulate **weighing in motion**, and states
+there has been **no national weighing system since 2014**; and a **DNIT/UFRGS** deck dated **March 2026**
+covers PBT tolerance, per-axle tolerance and **HS-WIM** (high-speed weigh-in-motion) — retrieved as a slide
+index only, so its conclusions are **not** read. See `1074-G3`.
+
+### N222 — ⚠️ **EMEA'S INSTRUMENT ON THIS PLANE IS STILL NOT ADOPTED, AND THE DEADLOCK IS A SINGLE NUMBER**
+
+The revision of **Directive 96/53/EC** (proposal **COM(2023) 445**) was **still not concluded** as of late
+November 2026:
+
+- **2025-12-04** — Council adopted a general approach, aiming to *strengthen enforcement* of new and existing rules.
+- **2026-10-26** — **eleven road-haulage associations from nine countries** publicly urged member states and
+  Parliament to finish the revision without further delay, ahead of the **30 November 2026** Transport Council,
+  targeting conclusion by end of 2026 under **Ireland's** Council presidency.
+- **The split** reported through 2026: the **Commission at 12.5 t** drive-axle weight against a **majority of
+  member states holding 11.5 t**.
+- Council working documents from October 2026 are drafting **Article 6(4)** checks on *dimensions*.
+
+⚠️ **No source in this pass confirms a deal was reached.** ⇒ **EMEA is the one region on this plane where the
+limit itself is an open political question, so an EMEA engagement must treat the drive-axle figure as a
+configurable input with two live candidate values — which is exactly what `N217`'s overlay provides.**
+
+### N223 — 🥇 **INDIA MOVED THE LEVER FROM THE FINE TO THE TOLL, AND CONDITIONED IT ON THE INSTRUMENT EXISTING**
+
+**National Highways Fee (Determination of Rates and Collection) Fourth Amendment Rules, 2026**, notified by
+MoRTH, in force **2026-04-15**:
+
+- The overload charge **scales with the percentage of excess load**, rising to a reported **4× the toll** at
+  the top tier.
+- **Nil charge up to 10 % excess.**
+- Overloading **must be determined on certified weighment devices installed at the fee plaza**.
+- The overload fee is **payable only through FASTag**.
+- 🥇 **"In the absence of such facilities, no overload fee will be charged."**
+
+That last clause is **Gate 13 written into a statute**: the obligation is switched on by the presence of a
+calibrated instrument. Where the plaza has no certified scale, the overload is legally free.
+
+The underlying axle-load table is a **MoRTH advisory** which states the permissible safe axle weights of goods
+vehicles had last been notified in **1983**, and caps GVW at the sum of permissible axle weights. ⚠️ **The
+notification date of the revision was not pinned down in this pass** (industry coverage ties it to a July
+notification and a ~25 % capacity increase) — `1074-G4`.
+
+### N224 — 🥇 **CHINA DISTINGUISHES 超限 FROM 超载 AND ENGLISH COLLAPSES BOTH INTO "OVERLOAD" — A MERGED FIELD CORRUPTS BOTH**
+
+Chongqing's *公路货物运输超限超载治理办法*, in force **2025-09-01**, defines them separately:
+
+- **超限 (chāoxiàn)** — exceeding the limits set by **national standard or posted sign** (i.e. what the
+  *infrastructure* can bear: GB 1589 dimensions, axle load, bridge/road posted limits).
+- **超载 (chāozài)** — carrying more than the **rated load capacity on the vehicle's registration
+  certificate** (i.e. what the *vehicle* is approved to carry).
+
+A truck can be 超载 and not 超限, or 超限 and not 超载. They have different legal bases, different enforcers and
+different remedies. This KB already has a precedent for exactly this failure: `N104` recorded that the acronym
+`IVI` was being used for two things and *"a compiler that merges the two will corrupt both planes."*
+
+⇒ **`N224` is the same defect in a different alphabet. The entity model needs two booleans, not one: one keyed
+to the infrastructure limit, one keyed to the registration certificate.** Scale of the thing being modelled, from
+the same sweep: a Shanghai 百吨王 ("hundred-tonne king") case in **May 2026** at **101.15 t** gross, **226.29 %**
+over limit, with ¥40,000 penalties against the undertaking and its named officers, and >100 t gross classified
+as a **major accident hazard**.
+
+### N225 — 🔴 **THE AGENCY THAT ADMINISTERS THIS PLANE IN THE US PUBLISHES 97 REPOSITORIES AND NOT ONE OF THEM IS ON IT**
+
+`usdot-fhwa-stol` — the Federal Highway Administration's own GitHub organisation — holds **97 repositories**.
+FHWA's Vehicle Size and Weight Team oversees state enforcement of exactly this duty. **Zero of the 97 address
+size, weight, axle load or permits.** All of the starred ones are CARMA — cooperative driving automation.
+
+Worse for anyone hoping to build on them: **`usdot-fhwa-stol/carma-platform` (444★), the org's flagship, has no
+licence file at all** — 12 probes across `main`/`master` and six filenames, and GitHub's metadata agrees
+(`NONE`). Same for `carma-cloud` (26★) and most of the rest; only `j2735decoder` (14★) and `its-telematics`
+(7★) carry Apache-2.0.
+
+⇒ **Institutional presence on an adjacent plane is not presence on this one. And a federal agency's 444★
+flagship being unlicensed means it is "look, don't build" — the inverse of pase 27's EU gate, which published
+its own instrument under Apache-2.0.**
+
+### N226 — ⚠️ **THE UNITED STATES HAS NO FEDERAL PERMIT SYSTEM TO INTEGRATE WITH, BY DESIGN — IT HAS FIFTY**
+
+From FHWA and 23 U.S.C. § 127 / 23 CFR Part 658, read via official pages this pass:
+
+- Federal maxima: **20,000 lb single axle, 34,000 lb tandem, 80,000 lb gross**, *or* whatever the **Federal
+  Bridge Formula** allows — whichever is lower. A truck can be legal on both single and tandem axles and still
+  **fail the formula**, because the "outer bridge" group spanning the whole vehicle must also comply.
+- 🥇 **"The federal government does not issue these permits; this is a State option."** States may permit
+  loads above 80,000 lb or above the formula under **state** law, and may issue special permits for
+  **nondivisible** loads without regard to axle, gross or bridge-formula limits.
+- Current formula guidance is **FHWA-HOP-19-028**. 23 U.S.C. § 127 is current through **P.L. 119-134
+  (2026-10-20)**; the eCFR Title 23 page is current to **2026-08-11**. **No 2026 federal change was found.**
+- Some states allow a **10 % enforcement tolerance** on non-Interstate highways — the US analogue of `N221`.
+
+⇒ **This is why `oversize overweight permit` returns 2 repositories and `superload escort route survey`
+returns 0: there is no single counterparty. The integration surface is 50 state portals with no common
+schema, which is the structural reason the open tier is empty — and the reason the buildable product is a
+*routing and screening* tool (`P545`, `P546`), not a permit client.**
+
+### N227 — 🔴 **THE FMCSA SWEEP, DISCHARGED: THE OPEN TIER IS A READ-ONLY WINDOW ONTO A FEDERAL REGISTER, PLUS AN ACRONYM COLLISION**
+
+Pase 29 counted **575** repositories for `FMCSA`, attributed the top 12 and carried the rest to pase 30. Swept
+here to **top 20 of 577**, attributed one by one:
+
+- **~13 of the top 20 are SAFER scrapers or API wrappers** — `python-safer` (36★ MIT), `dot-safer-fmcsa-api`
+  (21★ ISC), `brandenco/safer` (9★ Apache-2.0), `FMCSA-scraper` (8★ GPL-2.0), `ex_fmcsa` (6★ MIT), `qcmobile`
+  (6★ Apache-2.0), `fmcsa-safer-api-php` (6★ no licence), and more. **Not one implements a compliance
+  obligation. They all do the same thing: read the federal register that FMCSA already publishes.**
+- 🔴 **Two of the top 20 are false friends from an acronym collision:** `emic/fmcsadmin` (**25★**, Apache-2.0)
+  and `msyk/homebrew-fmcsadmin` (2★) are command-line administration tools for **Claris FileMaker Server**.
+  `FMCSA` ⊂ `fmcsadmin`. A substring query on an agency acronym imports a database admin tool.
+- The one genuine compliance artefact remains pase 29's: **`x3allamerican/skills`, 5★, Apache-2.0** — and this
+  pass independently re-measured its LICENSE at **11,357 B / `c71d239df917`**, reproducing pase 29's figure
+  byte for byte.
+
+⇒ **`N203`'s regulator's-acronym gate holds, with a caveat now measured: querying the enforcer's acronym finds
+the supply, but the supply it finds is ACCESS, not COMPLIANCE — and the acronym must be matched as a token,
+not a substring.**
+
+### N228 — 🔴🔴 **TWO FLEET-WIDE METROLOGY CORRECTIONS: BYTE-LENGTH IS DEAD (AGAIN, WITH A COLLISION), AND THE 100-BYTE FLOOR IS WRONG**
+
+This KB retired byte-length as a licence identifier in pase 27 and demoted it to a class in pase 28 (`N188`).
+Education's `1073-R3` then proposed, fleet-wide, a **byte-size classification** with a floor: *"below ~100 B
+there is no possible licence, it is a NAME."* **Both halves fail on this plane.**
+
+**(a) The floor is wrong.** `valhalla/valhalla`'s `LICENSE.md` is **44 bytes**, entire content:
+
+```
+For license information see [here](COPYING)
+```
+
+That is **44 B < 100 B and it is not a NAME — it POINTS**, to `COPYING` (1,135 B / `8bdb14aebb00`, MIT). It is
+the **smallest pointer the fleet has measured** (education's pointers were 586 B and 748 B). ⇒ **Size predicts
+nothing about form. The 100-byte floor must be withdrawn: a 44 B file resolved a 6,520★ repository.**
+
+**(b) A direct byte-collision, same size, different licence text.** MIT files byte-read this pass:
+**1,066** / `2d8dcaace364` · **1,072** / `a9f6620d9956` · **1,073** / `34cb4111e5f4` · **1,085** /
+`0a32c847c552` · **1,097** / `588cadd9db14` · **1,099** / `81afb837724a` · **1,135** / `8bdb14aebb00`.
+
+🔴 **`1,097 B` / `588cadd9db14` (`kales-heavyhaul-tipper-compliance`) collides with education p1073's
+`1,097 B` / `3c056b34a476` (`learningequality/kolibri`) — identical byte count, different SHA-256.** That is
+the clean refutation, across two industries, of byte-length as identity.
+
+**(c) And a reproducing Apache-2.0 constant, now at three unrelated repositories.** **11,357 B /
+`c71d239df917`** measured this pass at `routingpy/routingpy`, `x3allamerican/skills` and
+`ImagicSolution123/Weighbridge-Software`. New size on the Apache shelf: **11,359 B / `600cc67cc4cb`**
+(`graphhopper`) — **2 bytes** from the constant. ⇒ **Publish SHA-256, carry byte count only as a cheap
+pre-filter, and never conclude from size alone.**
+
 ## 🪪 New on 2026-12-07 (**nineteenth pass**, pase 29) — thirteen trends (**N203–N215**) from the **road transport operator licensing / access to the occupation** plane. **The headline is a new gate and a new licence species: `N203` says query the ENFORCING AGENCY'S ACRONYM after the role (575× on the same duty), and `N206` records the first artefact in this KB whose licence converted by the passage of a date rather than by a commit.**
 
 ### N203 — 🥇 **GATE 12, THE REGULATOR'S-ACRONYM GATE: THE DUTY'S NAME FINDS ONE REPOSITORY, THE ENFORCER'S ACRONYM FINDS 575**

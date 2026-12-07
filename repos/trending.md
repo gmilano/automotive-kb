@@ -8,6 +8,87 @@ updated: 2026-12-07
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-07 (twentieth pass, pase 30) — the mass-&-dimension substrate: **a MIT routing engine used worldwide ships the US statute as its global default** (`kDefaultTruckAxleLoad = 9.07 t` = 20,000 lb exactly), the 211★ TMS on the plane is **non-commercial-only**, and a **44-byte licence file** resolves a 6,520★ repository — withdrawing education's 100-byte floor
+
+**The plane:** heavy-vehicle mass and dimension compliance. Measured first-hand with
+`gh api -X GET search/repositories` + byte-reads from `raw.githubusercontent.com`.
+
+🥇 **THE SUBSTRATE FINDING: the base of this layer is defective in a fixable way.** `valhalla/valhalla`
+(**6,520★, MIT**) is the only engine exposing `axle_load` as a first-class truck-costing parameter (16 code
+hits; OSM `maxaxleload` ×10 in Valhalla, ×7 in GraphHopper). Read from `src/sif/truckcost.cc`:
+
+```
+kDefaultTruckWeight   = 21.77f;  // Metric Tons (48,000 lbs)
+kDefaultTruckAxleLoad =  9.07f;  // Metric Tons (20,000 lbs)   <-- 23 U.S.C. 127, exactly
+kDefaultTruckHeight   =  4.11f;  // Meters (13 feet 6 inches)
+kDefaultTruckWidth    =  2.6f;   // Meters (102.36 inches)
+kDefaultTruckLength   = 21.64f;  // Meters (71 feet)
+```
+
+⇒ **The world's default truck is a US Interstate truck.** Against EMEA's 40/44 t the default GVW is about
+**half** the legal limit (it will refuse lawful loads); GB 1589—2026 and Brazil's PBT/PBTC are different
+regimes entirely. **A regional-defaults overlay is the fix and it is configuration, not a fork (`P545`).**
+
+**The layer, ten rows:**
+
+| Repo | ★ | Licence (bytes / SHA-256) | Push |
+|---|---|---|---|
+| `Project-OSRM/osrm-backend` | **8,275** | **BSD-2-Clause** `LICENSE.TXT` 1,297 / `df207517bc08` | 2026-12-06 |
+| `graphhopper/graphhopper` | **6,844** | **Apache-2.0** 11,359 / `600cc67cc4cb` | 2026-12-04 |
+| `valhalla/valhalla` | **6,520** | **MIT** via 44 B pointer → `COPYING` 1,135 / `8bdb14aebb00` | 2026-12-04 |
+| `gboeing/osmnx` | 5,922 | MIT *(metadata)* | 2026-11-18 |
+| `routingpy/routingpy` | 351 | **Apache-2.0** 11,357 / `c71d239df917` | 2026-09-01 |
+| `nilsnolde/docker-valhalla` | 318 | MIT *(metadata)* | 2026-03-03 |
+| `valhalla/web-app` | 275 | MIT *(metadata)* | 2026-12-03 |
+| `mahdims/3D-bin-packing` | 70 | 🔴 **none** (21 probes) | 2020-11-07 |
+| `hansehe/ContainerLoading` | 7 | **MIT** 1,073 / `34cb4111e5f4` | 2021-11-28 |
+| `franckdura/Bwifsttar-library` | 5 | 🔴 **PROPRIETARY** 289 / `3ab61cc4dbc7` — *"all rights reserved"* | 2023-01-22 |
+
+⚠️ **OSRM is the star ceiling and the wrong pick**: no native truck profile with mass/dimension constraints.
+Named explicitly so nobody chooses this layer's base by star count.
+
+🔴🔴 **LICENCE METROLOGY — TWO FLEET-WIDE CORRECTIONS (`N228`).**
+**(a) Education's `1073-R3` floor — *"below ~100 B it is a NAME"* — is WITHDRAWN.** `valhalla/valhalla`'s
+`LICENSE.md` is **44 bytes**, entire content `For license information see [here](COPYING)`. **It is under 100 B
+and it POINTS, it does not name** — the smallest pointer the fleet has measured (education's were 586 B and
+748 B), and it resolves a 6,520★ repository. **Size predicts nothing about form.**
+**(b) A clean byte-collision across two industries.** MIT files this pass: **1,066**/`2d8dcaace364` ·
+**1,072**/`a9f6620d9956` · **1,073**/`34cb4111e5f4` · **1,085**/`0a32c847c552` · **1,097**/`588cadd9db14` ·
+**1,099**/`81afb837724a` · **1,135**/`8bdb14aebb00`. 🔴 **`1,097 B`/`588cadd9db14` here collides with
+education p1073's `1,097 B`/`3c056b34a476` — same byte count, different SHA-256.** This KB retired byte-length
+in pase 27 and demoted it in pase 28 (`N188`); **this is the cross-industry proof. Publish SHA-256; carry bytes
+only as a pre-filter.**
+🟢 **Apache-2.0 constant reproduces at THREE unrelated repos: 11,357 B / `c71d239df917`** — `routingpy`,
+`x3allamerican/skills`, `ImagicSolution123/Weighbridge-Software`. New size on the shelf: **11,359/`600cc67cc4cb`**
+(`graphhopper`), **2 bytes** from the constant.
+
+🔴 **`NOASSERTION` → four destinations, three NOT open source:** MIT (`valhalla`), **PolyForm Noncommercial
+1.0.0** (`suxrobGM/logistics-app`, **211★**, 5,022 B/`db87c204820e`), **BUSL-1.1** (`emoss08/Trenova`, 198★,
+4,454 B/`145bf5f13a94`), **all rights reserved** (`Bwifsttar`, 289 B). ⇒ `NOASSERTION` is an instruction to
+read the file, not a licence state.
+
+🔴 **A correction to this KB (`N219`):** pase 29 published that Trenova *"silently became GPL on 16 November
+2026"*. **Confirmed by byte-read — Change Date `2026-11-16`, Change License GPL-2.0-or-later — with one
+refinement that changes execution: BUSL converts a *specific version*.** Versions distributed up to the Change
+Date are GPLv2+; **commits after it are BUSL again** with their own future dates, and Trenova was pushed
+2026-12-03. Its LICENSE still reads *"not an Open Source license."* **`git log` is part of the licence audit.**
+(Also: 198★ today vs pase 29's 199 — it lost one.)
+
+🔴 **Institutional absence, measured:** `usdot-fhwa-stol` (FHWA's own org) = **97 repositories, zero on this
+plane**, and the 444★ flagship `carma-platform` has **no licence file** (12 probes). **`ASTM E1318` → 0 repos.**
+**`weigh in motion truck` → 0. `superload escort route survey` → 0. `bridge formula axle` → 1.**
+
+🔴🔴 **`curl -sI github.com` VERIFIES NOTHING HERE — re-proved with a control in a second industry:**
+`valhalla/valhalla` → **403**, fabricated repo name → **403**, identical. The fleet prompt mandates this check;
+it must be corrected in all twelve industries. Working channels: `search/repositories` metadata + a 200 from
+`raw.githubusercontent.com` on a real path (the fabricated control failed all 16 probes).
+
+⛔ **SATURATED / RETIRED, do not re-extract from the name: `scale ticket`** (1,434 but a description sponge —
+top hits are an agency template and a Django boilerplate), **`maxaxleload OR maxweight osm`** (35,724 — the
+`OR` dissolves into the whole OSM corpus; query the tag inside a named repo instead, which is how the ×10/×7
+figures were obtained). ⚠️ **COUNTED BUT NOT SWEPT, carried to pase 31: `fleet compliance` (506),
+`motor carrier` (145), `trucking compliance` (76), and 557 of 577 `FMCSA`.**
+
 ## 2026-12-07 (nineteenth pass, pase 29) — the operator-licensing substrate: **a 199★ transportation management system silently became GPL on 16 November 2026**, the EU's licence-revoking register has **zero repositories**, and a Chinese statutory term is **unsearchable because the corpus is keyword-stuffed**
 
 **The plane:** access to the occupation of road transport operator — the licence held by the **firm**. Measured first-hand: `gh api search/repositories` for counts and metadata, **existence by `git ls-remote` (14 of 14 ALIVE, 0 dead)**, **licences by byte-read + sha256 from `raw.githubusercontent.com`** (11 read, 3 absences proved by 18 probes each).

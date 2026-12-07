@@ -19,6 +19,157 @@ updated: 2026-12-07
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🏋️ New on 2026-12-07 (twentieth pass, pase 30) — **P545–P549**, the heavy-vehicle mass & dimension compliance plane. **Every recipe below is shaped by `N216` (Gate 13, the instrument gate: never scope the measurement, because it needs a legally calibrated sensor that cannot be forked — scope the planning and buy the sensor) and by `N217` (the base engine is correct and its DEFAULTS are the United States statute). The first recipe is the cheapest high-value deliverable this KB has identified on any plane: the engine already models the duty, and only five numbers are wrong.**
+
+## P545 🆕 — The regional mass-&-dimension defaults overlay for Valhalla, because the engine is right and the numbers are American *(nueva, pase 30 — base, global)*
+
+**The base, and do not fork it:** [`valhalla/valhalla`](https://github.com/valhalla/valhalla) — **MIT**, licence
+resolved via a **44 B** `LICENSE.md` pointer to `COPYING` (**1,135 B / `8bdb14aebb00`**), **6,520★**, pushed
+2026-12-04. It is the only routing engine with **`axle_load` as a first-class truck-costing parameter**
+(`src/sif/truckcost.cc`), alongside `weight`, `height`, `width`, `length`, `hazmat`.
+
+**The defect to fix (`N217`), read from the source this pass:**
+
+```
+kDefaultTruckWeight   = 21.77f;  // 48,000 lbs
+kDefaultTruckAxleLoad =  9.07f;  // 20,000 lbs  == 23 U.S.C. 127 single-axle max
+kDefaultTruckHeight   =  4.11f;  // 13'6"
+kDefaultTruckWidth    =  2.6f;   // 102.36 in
+kDefaultTruckLength   = 21.64f;  // 71 ft
+kTruckAxleLoadRange   = {0, 9.07, 40.0}
+```
+
+**The wiring, and it is a configuration artefact, not a code change:**
+
+1. Build a **jurisdiction → limits table** as versioned data (YAML/JSON), keyed `(jurisdiction, instrument,
+   edition, in_force_from)`. **The edition and the date are not optional** — `GB 1589` means different limits
+   before and after 2027-07-01 (`N220`), so a table storing the bare standard number will serve the wrong
+   limit for a year.
+2. Seed it with what this pass verified: **US** 20,000 lb single / 34,000 lb tandem / 80,000 lb gross **or the
+   Federal Bridge Formula, whichever is lower** (23 U.S.C. § 127, 23 CFR 658, guidance FHWA-HOP-19-028);
+   **EMEA** 40 t GVW / 44 t intermodal per Directive 96/53/EC, with the drive axle as a **two-valued
+   configurable (11.5 t | 12.5 t)** because the revision is still deadlocked (`N222`); **China** GB 1589, with
+   GB 1589—2026 scheduled 2027-07-01 / 2028-01-01; **Brazil** PBT/PBTC with `(limit, channel) → tolerance`
+   (`N221`); **India** the MoRTH advisory table, GVW capped at the sum of permissible axle weights (`N223`).
+3. Inject per request as Valhalla `costing_options.truck` — **no fork, no patch, no rebuild**.
+4. Put the overlay **once** in [`routingpy/routingpy`](https://github.com/routingpy/routingpy) (**Apache-2.0**,
+   11,357 B / `c71d239df917`) so GraphHopper (**Apache-2.0**, 11,359 B / `600cc67cc4cb`) gets it too.
+5. Stand it up with [`nilsnolde/docker-valhalla`](https://github.com/nilsnolde/docker-valhalla) (MIT) and demo
+   it in [`valhalla/web-app`](https://github.com/valhalla/web-app) (MIT), which already has the constraint
+   fields wired.
+
+⚠️ **Do not pick `Project-OSRM/osrm-backend` for this** despite its 8,275★ and BSD-2-Clause: **no native truck
+profile with mass/dimension constraints.** It is the star ceiling and the wrong tool.
+
+**Deliverable:** a jurisdiction limits table + a thin overlay + a conformance test per region. **Effort: days.
+Value: every subsequent recipe on this plane depends on it.**
+
+## P546 🆕 — The pre-departure load screen, which is the only part of the duty that does not need a calibrated instrument *(nueva, pase 30 — global)*
+
+**Gate 13 states the scope boundary (`N216`):** you cannot prove an overload without a legally calibrated
+weighbridge or WIM sensor. **So do not build the measurement. Build the screen that runs before the truck
+moves**, where the inputs are declared rather than measured and no instrument is implicated.
+
+**The wiring:**
+
+1. **Load geometry → per-axle distribution.** [`hansehe/ContainerLoading`](https://github.com/hansehe/ContainerLoading)
+   — **MIT, 1,073 B / `34cb4111e5f4`**. Placement determines per-axle mass, **which is the quantity the law
+   actually limits** (and the quantity Brazil gives a *separate*, larger tolerance to). ⛔ **Do not use
+   `mahdims/3D-bin-packing` (70★)** — it is the category's star ceiling and has **no licence** (21 probes).
+2. **Axle group check.** Implement the **Federal Bridge Formula** over consecutive axle groups including the
+   **outer-bridge group spanning the whole vehicle** — a truck can pass both single and tandem limits and still
+   fail the formula (`N226`). 🥇 **There is no open-source implementation to adopt: `bridge formula axle`
+   returns exactly one repository on GitHub** (`andylua-beep/kales-heavyhaul-tipper-compliance`, **MIT**,
+   1,097 B / `588cadd9db14`, 0★, three weeks old). **Read it, then write your own with tests.**
+3. **Limits** from `P545`'s table.
+4. **Route feasibility** via Valhalla with the screened mass, so the screen and the route agree.
+5. **Agent layer** patterned on [`x3allamerican/skills`](https://github.com/x3allamerican/skills) —
+   **Apache-2.0, 11,357 B / `c71d239df917`**, the one genuine compliance artefact in a 577-repo sweep (`N227`).
+   Extend its skill format; do not invent another.
+
+**Output:** PASS / PASS-WITH-PERMIT / TRANSHIP, with the governing instrument cited per decision.
+**The third verdict is not decoration** — Brazil requires excess above tolerance to be **transbordado** before
+the vehicle moves (`N221`), and China's campaigns target **source-company loading** directly (`N220`).
+
+## P547 🆕 — Brazil's two-channel tolerance engine, because the same offence has two different tolerances and the instrument decides which *(nueva, pase 30 — LATAM)*
+
+**The finding this is built on (`N221`):** CONTRAN Res. **882** grants, at the **weighbridge**, **5 %** over
+PBT/PBTC and **12.5 %** per axle — but **zero tolerance** when the offence is established **from the fiscal
+document**. Base: **Lei 7.408/1985** as amended by **Lei 14.229/2021**.
+
+🥇 **The modelling consequence, and it is the whole recipe:** a compliance engine with one `tolerance` field is
+**wrong for Brazil**. The field is **`(limit_type, channel) → tolerance`** with
+`channel ∈ {weighbridge, fiscal_document}` and `limit_type ∈ {PBT, PBTC, per_axle}`. The tolerance exists for
+the **instrument's measurement error**, not for the carrier — which is why the invoice channel gets none.
+
+**The wiring:** `P546`'s screen, plus a **channel-aware** evaluator; join the declared cargo mass on the nota
+fiscal against the screened mass **before dispatch**, because that is the channel with no slack; emit a
+transbordo instruction when the weighbridge channel would be exceeded.
+
+**Scope honestly, and say this to the client:** a **MPF** technical note reports **no national weighing system
+since 2014** and asks CONTRAN to regulate **weighing in motion**; a **DNIT/UFRGS** deck dated **March 2026**
+covers PBT and per-axle tolerance and **HS-WIM**. ⚠️ **Neither was read in full this pass (`1074-G3`), and the
+HS-WIM regulatory position is therefore UNMEASURED.** ⇒ **Sell the dispatch-side engine, which is certain;
+do not promise WIM integration against a regime that may not exist yet.**
+
+## P548 🆕 — The 超限/超载 two-boolean model for China, delivered before GB 1589—2026 lands *(nueva, pase 30 — APAC)*
+
+**The defect this prevents (`N224`):** English collapses **超限** (exceeding the **national standard or posted
+sign** — what the infrastructure bears) and **超载** (exceeding the **rated load on the vehicle's registration
+certificate** — what the vehicle is approved to carry) into one word, "overload". Chongqing's rule, in force
+**2025-09-01**, defines them separately. **A vehicle can be one and not the other**; different bases, different
+enforcers, different remedies. This KB has the precedent: `N104` recorded that a merged `IVI` acronym would
+*"corrupt both planes."*
+
+**The wiring:**
+
+1. **Two booleans, never one:** `exceeds_infrastructure_limit` (GB 1589 edition + posted/bridge limits) and
+   `exceeds_rated_capacity` (registration certificate). Evaluate and report independently.
+2. **Make the edition a first-class key.** **GB 1589—2026** was issued in 2026 and applies **2027-07-01** to
+   newly type-approved models and **2028-01-01** to already-approved models. ⇒ **The model must hold both
+   editions simultaneously and select by `(approval_date, evaluation_date)`.** A single-edition table will be
+   wrong for roughly a year. 🥇 **This is a sellable window: the engagement that lands before 2027-07-01 is a
+   migration, which is worth more than a compliance tool.**
+3. **Source-side duty.** Dazhou's campaign (to **2027-07-31**) names **source-company illegal loading** and
+   **illegal modification to raise capacity** — so the screen belongs at the **loading dock**, not the gate.
+4. **Severity banding** from real enforcement: a Shanghai case at **101.15 t / 226.29 % over**, with **>100 t
+   classified a major accident hazard** and penalties against the undertaking **and its named officers**.
+
+⚠️ **Hard limit on this recipe: the numeric limits in GB 1589—2026 were NOT read** — the standard's full text
+was not reachable from this session (`1074-G2`). **Build the structure, label the numbers `unmeasured`, and
+make reading the standard the engagement's first line item.**
+
+## P549 🆕 — The licence audit as the first billable artefact, because on this plane the two most-starred systems are the two you must not use *(nueva, pase 30 — guardrail, global)*
+
+**Why this is a guardrail and not hygiene:** on this plane the **211★** TMS is **PolyForm Noncommercial 1.0.0**
+and the **198★** one is **BUSL-1.1**, while the plane's WIM ceiling is **"all rights reserved."** GitHub serves
+all three as **`NOASSERTION`** — the same label it gives the 6,520★ **MIT** engine (`N218`). **A filter that
+reads `NOASSERTION` as "unknown, probably fine" ships a non-commercial licence into a client engagement.**
+
+**The procedure, and every step was executed in this pass:**
+
+1. **Never trust the metadata field.** `NOASSERTION` resolved to **four** destinations here, three not open source.
+2. **Byte-read the file and publish `bytes + SHA-256`.** Probe `main`/`master`/`develop` × `LICENSE`,
+   `LICENSE.txt`, **`LICENSE.TXT`**, `LICENSE.md`, `COPYING`, `license.txt`, `LICENCE`. 🔴 **`1074-R2`: casing
+   varies on the stem AND the extension independently** — OSRM's file is **`LICENSE.TXT`** (uppercase
+   extension), which neither a standard-case nor a lowercase probe list catches, and education p1073's Frappe
+   case was a lowercase **stem**. **Probe both.**
+3. **Follow pointers, and do not gate on size.** Valhalla's `LICENSE.md` is **44 B** and *points*. 🔴
+   **Education's `1073-R3` 100-byte floor is withdrawn (`N228`): a 44 B file resolved a 6,520★ repository.**
+4. **For BUSL, read the parameter block and then `git log`.** Change Date and Change License are per-**version**
+   (`N219`): Trenova's elapsed `2026-11-16` frees what was published before it, **not the 2026-12-03 push.**
+   **Pin a commit, record its date, archive the licence text as it stood.**
+5. **Never conclude from byte count.** `1,097 B` appears here with SHA `588cadd9db14` and in education p1073
+   with `3c056b34a476` — **same size, different licence file.**
+6. 🔴🔴 **Do not use `curl -sI github.com` as the existence check** — it returns **403 for a real repo and 403
+   for a fabricated name** in this environment. Use `search/repositories` metadata **plus** a 200 from
+   `raw.githubusercontent.com` on a real path, and **keep a deliberately fabricated repository in the test set
+   as a negative control.**
+
+**Deliverable:** a one-page licence register per candidate base — repo, pinned commit, licence file path, bytes,
+SHA-256, verdict, and the verification channel used. **It is cheap, it is defensible, and on this plane it is
+the difference between a shippable engagement and a legal incident.**
+
 ## 🪪 New on 2026-12-07 (nineteenth pass, pase 29) — **P540–P544**, the road transport operator licensing plane. **Every recipe below is shaped by `N206` (a licence can convert by date, so the licence is measured at the commit, not at the project) and by `N203` (the supply is named after the enforcing agency, not the duty). The first recipe is unusual for this KB: the knowledge layer is already written, Apache-2.0 and 100 files deep — the work is EXTENSION and EVIDENCE, not construction.**
 
 ## P540 🆕 — The operator-licence compliance agent, extended from the only permissive skill set on the plane (North America first, and the hard part is already done) *(nueva, pase 29 — base)*
