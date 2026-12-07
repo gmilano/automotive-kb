@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,37 @@ updated: 2026-12-06
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🪪 Added 2026-12-07 (**nineteenth pass**, pase 29) — **Layer AE: the operator-licensing substrate**, and it is the **first layer in this KB whose strongest base changed licence while nobody was looking** — plus the second consecutive layer whose institutional tier is **the obligee's own production code under MIT, with three stars**
+
+**The duty:** before a firm may carry goods or passengers for hire, the **state must license the FIRM** — not the vehicle, not the driver. In the EU that is **Regulation (EC) No 1071/2009**, four cumulative conditions: *effective and stable establishment*, *good repute*, *appropriate financial standing*, *professional competence* (a qualified **transport manager**). In the United States there is no "good repute": the duty is **registration plus a continuous safety rating**. The substrate splits four ways and **only one tier is both permissive and maintained**.
+
+### The substrate, in four tiers
+
+**Tier 1 — the obligee's own stack (UK only, MIT, and almost unstarred).** [`dvsa/vol-app`](https://github.com/dvsa/vol-app) — *"Vehicle Operator Licence (VOL) application"* — **MIT, 1,090 B / `d45268efc3e9`**, **~215 MB (219,893 KB)** of **PHP**, pushed **2026-12-06**, **3★ / 2 forks**. This is the live application through which operators apply for and maintain a UK licence, published by the licensing authority itself. ⇒ **Second consecutive layer (after pase 28's `Layer AD`) where the institutional tier is the obligee's own production code under a permissive licence and nobody has starred it.** **That is now a PATTERN in this KB, not an anomaly: when a state does publish, it publishes properly and silently.**
+
+**Tier 2 — the agent-native compliance layer (North America, Apache-2.0 canonical, and it is the layer's most reusable asset).** [`x3allamerican/skills`](https://github.com/x3allamerican/skills) — **Apache-2.0, 11,357 B / `c71d239df917`, byte-and-hash CANONICAL**; 803 KB; `v1.0.0`; **100 `SKILL.md` files across 12 tiers**; **5★**. Includes `operating-authority-and-registration` (read in full: **5,507 B** — USDOT via URS, MC/MX/FF at $300, BOC-3, MCS-90, BMC-91/91X at $750K–$5M), `dot-audit-readiness`, `csa-bsi-scoring`, `new-entrant-safety-audit-prep`, `fmcsa-portal-navigation`. ⚠️ **It is prose for an agent, not a library** — there is no API, no schema and no test suite. That is also why it composes with anything.
+
+**Tier 3 — the register-access layer, and it is a field of scrapers (North America + LATAM).** Permissive and real but **stale**: [`arthurtyukayev/python-safer`](https://github.com/arthurtyukayev/python-safer) (**MIT, 1,063 B / `cadc7ad1a941`**, 36★, 2025-01-04) · [`brandenco/safer`](https://github.com/brandenco/safer) and [`brandenco/qcmobile`](https://github.com/brandenco/qcmobile) (**Apache-2.0, 11,343 B / `285d0076a1f7`** — a third Apache body) · [`williamhaley/dot-safer-fmcsa-api`](https://github.com/williamhaley/dot-safer-fmcsa-api) (**ISC, 724 B / `e2af7e79a1d2`**, 21★, **2018**) · [`mithereal/ex_fmcsa`](https://github.com/mithereal/ex_fmcsa) (**MIT, 1,068 B / `211fa2e16013`**). On the LATAM side: [`stoix-dev/antt-webservices-postman`](https://github.com/stoix-dev/antt-webservices-postman) (**MIT, 1,079 B / `908e8a10ab15`**, © 2026 Facilisys LTDA, **2026-09-13**) — ANTT's **CIOT**, **RNTRC** and open-data webservices as a runnable collection. ⇒ **Build on the Postman collection and `python-safer`; treat the 2018–2022 wrappers as documentation of an endpoint, not as a dependency.**
+
+**Tier 4 — the TMS base, and it is the layer's trap and its opportunity at once.** [`emoss08/Trenova`](https://github.com/emoss08/Trenova) — **199★**, pushed **2026-12-03**, *"AI-driven asset based Transportation Management System"*. GitHub: `NOASSERTION`. Byte-read: **BSL 1.1, 4,454 B / `145bf5f13a94`**, `Change Date` **2026-11-16**, Change License **GPL v2 or later**. **The date passed 21 days before this pass, so `main` as read on 2026-12-07 is GPL-2.0-or-later.** ⇒ 🥇 **The strongest functional base on this layer became usable three weeks ago by the passage of time — and it is COPYLEFT, so it cannot sit inside a proprietary client deliverable.** ⚠️ Per-version Change Dates **not established** (`LICENSE` absent at four probed tags).
+
+### 🔴 The hole in the layer, and it is the register itself
+
+**`ERRU` — the European Registers of Road Transport Undertakings, interconnecting every Member State's register of licence holders and transport managers, carrying the penalty-point/risk rating that can cost an operator its licence — returns `total_count` 0.** Two independent queries, zero repositories. Six invented negative controls, **6 of 6 dead**. ⇒ **There is no open client, schema, mock or test fixture for the register that decides whether a European haulier may trade. It is the largest single hole this file has recorded at the register tier, and it sits beside a PUBLISHED, COMPUTABLE formula (Implementing Reg (EU) 2022/695, Annex) that nobody has implemented in the open.**
+
+### What to build on, in order
+
+1. **`x3allamerican/skills`** — Apache-2.0, canonical, agent-native, and the only thing here that is *about the duty* rather than *about a website*. **Fork it, keep the Apache notice, extend it to EMEA.** Its 100 skills are US-only.
+2. **`dvsa/vol-app`** — MIT, and the only public example on Earth of what an operator-licensing system actually contains. **Read it as the domain model; do not deploy 215 MB of PHP.**
+3. **`stoix-dev/antt-webservices-postman`** — MIT, current, and the cheapest route to a working LATAM integration.
+4. **`emoss08/Trenova`** — only where the deliverable can be GPL, and only after re-reading its `LICENSE` on the day you commit.
+
+### ⛔ Do not build on
+
+- `AurocaAmaFarofa/Automacao-Antt`, `loadpartner/fmcsa-safer-api-php`, `Yibooo/black-number-app` — **no licence, each absence proved by probe** (18, 18 and 18 respectively). The Japanese one is squarely on-plane and still unusable.
+- `duduluiss/geologistica-qgis` — **GPL stub whose header says v3 and whose grant says v2-or-later**, and which does not ship the licence body at all (750 B). Copyleft and ambiguous: a lawyer's question, not an engineer's.
+- `emic/fmcsadmin` — **not on this plane.** Claris FileMaker Server admin CLI; substring collision.
 
 ## 🎓 Added 2026-12-06 (**eighteenth pass**, pase 28) — **Layer AD: the driver-testing substrate**, and it is the **second layer in this KB whose institutional tier is the obligee's own production code** — but unlike pase 27's EU gate, this one is **a single national agency publishing 71 MIT repositories that almost nobody has starred**
 

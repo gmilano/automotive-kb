@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,38 @@ updated: 2026-12-06
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🪪 New on 2026-12-07 (nineteenth pass, pase 29) — the **road transport operator licensing** category: for the **first time in this file the best platform on the plane is one whose licence changed by the calendar** — the obligee's own system is MIT and 215 MB, and the EU register that can revoke a licence has **no platform, no client and no schema**
+
+**What a platform would have to do here:** hold an undertaking's **establishment**, **good repute**, **financial standing** and **professional competence** evidence (EU: Reg (EC) 1071/2009), or its **registration + continuous safety rating** (US: USDOT/MC, CSA), keep it current against a register that scores the firm, and survive an audit. **Three of the four tiers below exist. The one that decides the licence does not.**
+
+| Tier | What exists | Licence | Verdict |
+|---|---|---|---|
+| **The TMS / operations platform** | [emoss08/Trenova](https://github.com/emoss08/Trenova) — *"AI-driven asset based Transportation Management System"*, **199★**, pushed 2026-12-03 | 🔴→⚠️ **BSL 1.1, 4,454 B / `145bf5f13a94`; `Change Date` 2026-11-16 PASSED ⇒ GPL-2.0-or-later** | ⚠️ **The functional base, and it is copyleft as of 21 days ago.** Fine for an internal platform; **not** for a proprietary client deliverable |
+| **The obligee's own licensing system** | [dvsa/vol-app](https://github.com/dvsa/vol-app) — Vehicle Operator Licence application, **~215 MB PHP**, pushed **2026-12-06**, **3★** | 🟢 **MIT**, 1,090 B / `d45268efc3e9` | 🥇 **The only public example on Earth of what this system contains. Read it as the domain model, do not deploy it** |
+| **The compliance-knowledge layer** | [x3allamerican/skills](https://github.com/x3allamerican/skills) — **100 Agent Skills**, 12 tiers, `v1.0.0`, **5★** | 🟢 **Apache-2.0, 11,357 B / `c71d239df917` — CANONICAL** | 🥇 **The customisable AI layer this file exists to find — already written, already permissive, US-only** |
+| **The register integration** | [stoix-dev/antt-webservices-postman](https://github.com/stoix-dev/antt-webservices-postman) (ANTT CIOT + **RNTRC** + open data, 2026-09-13) · [arthurtyukayev/python-safer](https://github.com/arthurtyukayev/python-safer) (36★, 2025-01-04) | 🟢 **MIT** 1,079 B / `908e8a10ab15` · **MIT** 1,063 B / `cadc7ad1a941` | 🟢 **Brazil current, US 10 months stale.** Both are wrappers around a *lookup*, not clients of a register |
+| **The EU register (ERRU)** | **NOTHING.** `ERRU road transport undertakings` **0**, `ERRU register` **0**, `operator licence self service` **0**, `OLBS operator licence` **0** | — | 🔴 **The tier that decides whether a European haulier may trade is EMPTY, and the formula behind it is PUBLISHED** (Implementing Reg (EU) 2022/695, Annex) |
+| **Commercial** | DVSA/ERRU-facing compliance vendors; FMCSA filing agents; Samsara / Motive / Geotab on the safety-score side | — | ⚠️ Closed, real. `x3allamerican/skills` even ships a `samsara-vs-motive-vs-geotab-comparison` skill |
+| **The adjacent ERP/TMS bases** (for the operations half, not the licence half) | Apache **OFBiz** (Apache-2.0) · **Odoo** Community (LGPL-3.0, has Fleet) · **Fleetbase** · **ERPNext** | ⚠️ mixed | ⚠️ **Licences NOT byte-read this pass — carried as a gap.** OFBiz is the only confirmed-Apache base of the four |
+
+### 🥇 The platform finding: the best base on this plane is the one whose answer expires
+
+Every other category in this file has a stable answer. This one does not. `Trenova` is **BSL 1.1 with a Change Date that has already fired**, which means:
+
+- **Before 2026-11-16:** non-production use only. Unusable for a client engagement.
+- **On and after 2026-11-16:** GPL-2.0-or-later for `main`. Usable, **copyleft**.
+- ⚠️ **Per version, unknown** — `LICENSE` did not resolve at four probed tags, and the licence itself says the date *"may vary for each version."*
+
+⇒ **OPERATIONAL RULE FOR THIS CATEGORY, AND IT IS NEW: re-read `Trenova`'s `LICENSE` on the day you commit to it, and record the bytes and sha256 in the engagement file. The correct answer to "is this open source?" changed once with no commit and may change again per version.**
+
+### 🔴 The gap worth more than everything above
+
+**The register is the licence.** In the EU, an undertaking's standing lives in a **national register interconnected through ERRU**, and its **risk rating** — the common formula is published in the Annex to **Commission Implementing Reg (EU) 2022/695** — targets the checks that can end in loss of good repute and withdrawal of the licence. **Commission Implementing Decision (EU) 2026/907 (27 Apr 2026)** sets the standard form for recording exactly those risk-triggered checks.
+
+**And there is no open implementation of any of it.** Six independent zero-counts; six dead negative controls; the Annex itself **unread this pass because `eur-lex.europa.eu` returned HTTP 000**.
+
+⇒ 🥇 **This is the clearest "published formula, no implementation" gap this file has recorded. The regulator did the hard part in public and nobody built it. It is a ~5-field data model plus an arithmetic formula, and it decides a licence.**
 
 ## 🎓 New on 2026-12-06 (eighteenth pass, pase 28) — the **driver training & testing** category: the platform tier is **enormous, unlicensed and worthless**, the state's tier is **MIT and production-grade**, and the register tier is **zero** — the widest three-way split this file has recorded
 

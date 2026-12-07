@@ -1,13 +1,67 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🪪 New on 2026-12-07 (**nineteenth pass**, pase 29) — thirteen trends (**N203–N215**) from the **road transport operator licensing / access to the occupation** plane. **The headline is a new gate and a new licence species: `N203` says query the ENFORCING AGENCY'S ACRONYM after the role (575× on the same duty), and `N206` records the first artefact in this KB whose licence converted by the passage of a date rather than by a commit.**
+
+### N203 — 🥇 **GATE 12, THE REGULATOR'S-ACRONYM GATE: THE DUTY'S NAME FINDS ONE REPOSITORY, THE ENFORCER'S ACRONYM FINDS 575**
+
+`access to the occupation road transport` **0** · `operator licence road transport` **1** · `goods vehicle operator licence` **1** · `transport operator licensing` **2** · **`FMCSA` 575**, with **8 of the top 10 on-plane**. **A 575× ratio on one obligation.** Developers do not name tools after the statute, the role or the activity — **they name them after the agency whose site they scrape**. ⇒ **Query order, now three deep: activity → statutory role (`N186`) → ENFORCING AGENCY'S ACRONYM.** Transferable to every regulated plane in the fleet.
+
+### N204 — 🔵 **THE SEARCH API'S `repo:` QUALIFIER IS NOT AN EXISTENCE ORACLE, AND A LICENCE HASH IS WHAT PREVENTS A DOUBLE-COUNT**
+
+`repo:x3fleetsafety/skills` → **HTTP 422** *"cannot be searched either because the resources do not exist or you do not have permission"*; `repo:x3allamerican/skills` → answers normally. **`git ls-remote`: both ALIVE. Both `LICENSE` files: 11,357 B / `c71d239df917`, identical.** ⇒ **One artefact behind an owner-rename redirect.** Counting by name publishes a tier of 15 where there are 14 and double-counts the only composable asset. ⇒ **WHERE TWO NAMES MAY BE ONE REPO, THE sha256 SETTLES IT. A 422 IS NOT ABSENCE.**
+
+### N205 — 🔴 **A CHINESE-LANGUAGE STATUTORY TERM IS UNSEARCHABLE ON GITHUB, AND THE COUNT IS NOT NOISY BUT INVERTED**
+
+`道路运输经营许可证` → **15 repositories, ZERO on-plane.** The hits are a keyword-stuffing swarm: `Dujltqzv/Some-Many-Books` **26,992★**, `cirosantilli/china-dictatorship` **3,398★** plus clones at **402★** and **224★** under deliberate misspellings, `gege-circle/.github` **2,143★**, `x86-bare-metal-examples` **5,479★** — repositories carrying vast Chinese text blocks that match **any** Chinese query. **The same 26,992★ repo is hit #2 for the Japanese `貨物自動車運送事業`.** ⇒ 🔴 **A conclusion of "APAC has supply" was drafted from the count and FALSIFIED by attribution. For CJK statutory terms, `total_count` carries less information than no measurement at all, because it points the wrong way.** ⇒ **NEVER REPORT A CJK-TERM COUNT WITHOUT ATTRIBUTING THE TOP TEN.**
+
+### N206 — 🥇 **SPECIES NEW TO THE FLEET: THE DATED-CONVERSION LICENCE — ADOPTABILITY CHANGED WITH NO COMMIT, NO TAG AND NO ANNOUNCEMENT**
+
+`emoss08/Trenova` **199★**: GitHub `NOASSERTION`; byte-read **BSL 1.1, 4,454 B / `145bf5f13a94`**; `Change Date` **2026-11-16**; Change License **GPL v2 or later**. **The date fired 21 days before this pass**, so `main` is now GPL-2.0-or-later on the licence's own operative terms. ⇒ **A KB answer with a shelf life measured in days, and nothing in the repository advertises it.** ⇒ **GREP EVERY `LICENSE` FOR `Change Date` AND COMPARE TO TODAY. The SPDX tag, the API field, the star count and the push date all fail to encode it.**
+
+### N207 — ⚠️ **AND THE SAME LICENCE NAMES ITS OWN LIMIT: "THE CHANGE DATE MAY VARY FOR EACH VERSION"**
+
+Trenova carries **102 refs / 51 tags**, and `LICENSE` was **not retrievable at `v0.9.9`, `v0.9.6`, `v0.5.0` or `v0.1.0`**. ⇒ **The conversion is asserted for `main` on 2026-12-07 and for nothing else. A per-version licence is a per-version measurement, and this one could not be taken.** ⇒ **For a BSL repository, pin the commit AND record the bytes+hash of the `LICENSE` at that commit, because "the project is GPL now" is not a property of the project.**
+
+### N208 — 🥇 **THE TRACTION INVERSION IS THE WIDEST THIS KB HAS RECORDED: 40× THE STARS FOR THE LICENCE YOU CANNOT BUILD ON**
+
+**199★** (not open source until three weeks ago, copyleft now) vs **5★** (100 Apache-2.0 Agent Skills, drop-in, canonical licence body) vs **3★** (the obligee's own 215 MB MIT production system). ⇒ **On a regulated plane the star count measures how many people have the PROBLEM, not whether the artefact can be USED. Rank by licence, then by push date. Never by stars.**
+
+### N209 — 🥇 **SECOND CONSECUTIVE PASS WHERE THE INSTITUTIONAL TIER IS THE OBLIGEE'S OWN PRODUCTION CODE UNDER A PERMISSIVE LICENCE — THAT MAKES IT A PATTERN**
+
+Pase 28 found `org:dvsa` publishing 71 MIT repositories including the examiner's own application. This pass finds the **same agency** publishing [`dvsa/vol-app`](https://github.com/dvsa/vol-app) — the live Vehicle Operator Licence application, **MIT, ~215 MB of PHP, pushed 2026-12-06, 3★ / 2 forks**. ⇒ **When a licensing authority publishes, it publishes the real system, properly licensed, and nobody notices.** ⚠️ **Open question carried from pase 28 and still open: whether DVSA is unique or merely the only such agency discoverable in English.**
+
+### N210 — 🔴 **THE REGISTER TIER IS EMPTY WHILE THE FORMULA BEHIND IT IS PUBLISHED — THE CLEANEST "PUBLISHED SPEC, NO IMPLEMENTATION" GAP IN THIS FILE**
+
+`ERRU road transport undertakings` **0** · `ERRU register` **0** · `operator licence self service` **0** · `OLBS operator licence` **0** · `access to the occupation road transport` **0** · `carrier safety measurement system` **0**. **Six zeroes, and 6 of 6 invented negative controls dead.** Meanwhile **Commission Implementing Reg (EU) 2022/695** publishes *the common formula for calculating the risk rating of a transport undertaking* **in its Annex**, and **Implementing Decision (EU) 2026/907 (27 Apr 2026, OJ 29 Apr 2026)** sets the standard form for recording risk-triggered checks. ⇒ **The regulator did the hard part in public; the open ecosystem built none of it. A ~5-field model plus arithmetic decides a licence.** ⚠️ **The Annex itself was NOT read — EUR-Lex HTTP 000.**
+
+### N211 — ⚠️ **A LIVE 2026 SCOPE EXPANSION PULLED A WHOLE NEW POPULATION INTO THE REGIME, AND IT IS THE COMMERCIAL FACT OF THE PASS**
+
+**From 1 July 2026, Regulation (EC) No 561/2006 also applies to the carriage of goods in international transport or cabotage where the maximum permissible mass exceeds 2.5 tonnes** (recorded in Implementing Decision (EU) 2026/907). ⇒ **Light commercial vehicles — the van fleets of couriers and small hauliers — became subject to driver-hours and the risk-rating machinery five months ago.** **These are operators with no compliance department, and the obligation is already live.** ⚠️ **Secondary-sourced; EUR-Lex unreachable.**
+
+### N212 — 🔵 **THE SUPPLY IS SCRAPERS OF A LOOKUP PAGE, NOT CLIENTS OF A REGISTER — `N194` IN A SECOND SHAPE**
+
+Six of eight North American on-plane repositories wrap **SAFER**, the public lookup: `python-safer` 36★ MIT, `dot-safer-fmcsa-api` 21★ ISC (**2018**), `brandenco/safer` 9★ Apache-2.0 (2022), `qcmobile` 6★ (2021), `ex_fmcsa` 6★ MIT (2023), `fmcsa-safer-api-php` 6★ **no licence**. **Five of six last pushed between 2018 and early 2025.** ⇒ **Where the state exposes a lookup instead of an interface, the open supply is a scraper, and it rots when the page changes. Pase 28 saw the queue-fighting tool; this is the same refusal expressed as a form.**
+
+### N213 — 🥇 **LATAM IS THE SURPRISE OF THE PASS: THE ONLY REGION BESIDES THE UK WITH A LIVE, DATED, MULTI-ARTEFACT TIER**
+
+Three Brazilian artefacts, all pushed in the last three months: [`stoix-dev/antt-webservices-postman`](https://github.com/stoix-dev/antt-webservices-postman) (**MIT, 1,079 B / `908e8a10ab15`**, © 2026 Facilisys LTDA, **2026-09-13**) wrapping ANTT's **CIOT**, **RNTRC** and open data; [`duduluiss/geologistica-qgis`](https://github.com/duduluiss/geologistica-qgis) (**2026-11-30**); [`AurocaAmaFarofa/Automacao-Antt`](https://github.com/AurocaAmaFarofa/Automacao-Antt) (**2026-10-26**, no licence). ⇒ **ANTT publishes webservices someone found worth wrapping — and that is the difference. Brazil has an INTERFACE; the EU has a register with no client and the US has a lookup with scrapers.** ⚠️ **Two of the four LATAM artefacts are unlicensed or licence-ambiguous, so the tier is real but half-usable.**
+
+### N214 — ⚠️ **A SELF-CONTRADICTING LICENCE, CAUGHT ONLY BY READING ALL 750 BYTES**
+
+`duduluiss/geologistica-qgis`: GitHub says `NOASSERTION`; the file is headed **"GNU GENERAL PUBLIC LICENSE / Version 3, 29 June 2007"** and then grants *"either version **2** of the License, or (at your option) any later version."* **Header v3, grant v2-or-later** — and at **750 B** it is the FSF *notice stub*, **not the ~35 KB body**, so the repository does not ship the terms it invokes. ⇒ **A `head -c` would have recorded "GPL-3.0" and been wrong twice over.** **Confirms travel-44's rule in a third industry: when the licence file is short, READ ALL OF IT.** ⇒ **And add a new check: does the header version match the GRANT version?**
+
+### N215 — **MARKET SIZING: 17th CONSECUTIVE FLEET PASS WITH NO FIGURE FOR THE DUTY, AND THIS TIME THE DISPERSION IS IN THE DENOMINATOR**
+
+No source gives a size for operator-licensing compliance software. The adjacent automotive-AI figures collected this pass conflict as usual — **US$5.8 Bn** (2026, Maps of India) vs **US$6.52 Bn** vs **US$9.13 Bn** (prior passes), **North America US$3,769.7 M (2025) → US$7,234.7 M (2030)** (MarketsandMarkets), **LATAM US$1,260.9 M by 2030** (NextMSC), **Europe ~24.5% share**, **APAC US$1.2 Bn (2023)**. **PwC: AI adoption across the automotive value chain rising from 47% of companies today to 72% by 2030**; **PwC: >US$80 Bn announced 2021–2025 and ~US$30 Bn more in early 2026**; **IBM: digital and software at 15% of total industry revenue**. ⇒ **None of these count operators, and operator licensing is a per-FIRM duty. The denominator for this plane is the number of licensed undertakings, and no source in this pass gave it.** ⇒ **Use ranges, name the source, or use no number.**
 
 ## 🎓 New on 2026-12-06 (**eighteenth pass**, pase 28) — seventeen trends (**N186–N202**) from the **driver training, testing and instructor-accreditation** plane. **The headline is a new gate and a metrology correction: `N186` says query the duty's STATUTORY ROLE, not its activity — it is the only reason the plane's largest artefact was found at all; and `N188` demotes the fleet's licence-byte count from an identity to a class, with a three-way intra-organisation collision as proof.**
 

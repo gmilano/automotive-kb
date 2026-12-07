@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,85 @@ updated: 2026-12-06
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🪪 New on 2026-12-07 (**nineteenth pass**, pase 29) — the **road transport operator licensing / access to the occupation** plane: the duty on the **UNDERTAKING**, and it is the first plane in 29 passes where **the duty's own name finds ONE repository and the enforcing agency's acronym finds 575** — while the plane's most-starred artefact **stopped being closed source 21 days ago without a single commit**
+
+**Why this plane, and the census was anchored BEFORE searching and attributed one by one.** This KB has measured the **vehicle** (type approval, inspection, recall, odometer), the **driver** (licence, training, hours), the **shipment** (dangerous goods) and the **insurer**. It had never measured the **FIRM**. Census before the first query: `operator licence` **0**, `good repute` **0**, `access to the occupation` **0**, `penalty point` **0**, `overload` **0**, `weights and dimensions` **0**, `cross-border enforcement` **0**. The three hits for `operator licensing` were **attributed one by one and all three are the SAME one-line aside** pase 28 left behind — it found `dvsa/vol-app`, called it *"the other half of professional access to the road"*, and never measured it. The single `transport manager` hit is a boundary note inside Receta P19. **Virgin plane, proved by attribution rather than assumed from a zero.**
+
+### 🥇 THE FINDING OF THE PASS: A LICENCE THAT CHANGED WITH NO COMMIT, NO RELEASE AND NO ANNOUNCEMENT — THE CLOCK DID IT
+
+`emoss08/Trenova` (**199★**, pushed **2026-12-03**, *"An AI-driven asset based Transportation Management System"*) is the most-starred artefact on this plane. GitHub's classifier says **`NOASSERTION`**. The `LICENSE` was **byte-read whole**: **4,454 B / `145bf5f13a94`**, and it opens *"License text copyright (c) 2020 MariaDB Corporation Ab"* — it is the **Business Source License 1.1**, which says of itself, in its own words, *"The Business Source License (this document, or the 'License') is **not** an Open Source license."* Its parameters, read literally:
+
+- `Additional Use Grant:` *"You may use the Licensed Work for **non-production** purposes"*
+- `Change Date:` **2026-11-16**
+- `Change License:` *"Version **2** or later of the GNU General Public License"*
+
+⇒ 🥇 **The Change Date passed 21 DAYS AGO. On the text's own terms — *"Effective on the Change Date [...] the Licensor hereby grants you rights under the terms of the Change License"* — the artefact in `main` is now available under GPL-2.0-or-later.** **Three weeks ago the honest answer to "can we use this?" was NO. Today it is "yes, but your deliverable is copyleft." Nothing was committed, tagged or announced to make that true.**
+
+⚠️ **And the text names its own limit, so this answer has a shelf life:** *"This License applies separately for each version of the Licensed Work and the **Change Date may vary for each version**."* The repository carries **102 refs / 51 tags**, and `LICENSE` was **not retrievable at `v0.9.9`, `v0.9.6`, `v0.5.0` or `v0.1.0`** — so **which versions carry which Change Date was NOT established.** The conversion is asserted **for `main` as read on 2026-12-07 and for nothing else.**
+
+⇒ **SPECIES NEW TO THE FLEET: THE DATED-CONVERSION LICENCE. A KB entry whose correctness expires on a calendar date the repository never advertises. ⇒ RULE: when a `LICENSE` contains the string `Change Date`, RECORD THE DATE AND COMPARE IT TO TODAY — the SPDX tag, the API field and the star count all say nothing about it.**
+
+### 🥇 GATE 12 — THE REGULATOR'S-ACRONYM GATE, AND IT EXTENDS PASE 28'S GATE 11 RATHER THAN REPEATING IT
+
+Pase 28 established `N186`: query the duty's **statutory role**, not its activity. This plane breaks that gate too, and the escape is one step further out:
+
+| query | `total_count` | on-plane in top 10 |
+|---|---|---|
+| `access to the occupation road transport` | **0** | — |
+| `operator licence road transport` | **1** | 1 |
+| `goods vehicle operator licence` | **1** | 1 |
+| `transport operator licensing` | **2** | 2 |
+| `haulage licence` | **2** | — |
+| **`FMCSA`** | **575** | **8 of 10** |
+
+⇒ 🥇 **`N203`: the duty's name finds 1 repository; the ENFORCING AGENCY'S ACRONYM finds 575. A 575× ratio on the same obligation.** Developers do not name their tools after the statute or the role — **they name them after the agency whose website they are scraping.** ⇒ **AFTER THE ACTIVITY AND THE ROLE, QUERY THE ACRONYM OF THE BODY THAT ENFORCES. It is the third and so far the most productive gate.**
+
+### The measured tier — 14 real repositories, every URL `git ls-remote`-verified ALIVE and every licence BYTE-READ from `raw.githubusercontent.com`
+
+| What it does | Repo | Licence (bytes / sha256) | ★ | Pushed | Verdict |
+|---|---|---|---|---|---|
+| **AI-driven asset-based Transportation Management System** — the plane's star leader | [emoss08/Trenova](https://github.com/emoss08/Trenova) | 🔴 **BSL 1.1**, 4,454 B, `145bf5f13a94` — **Change Date 2026-11-16 PASSED ⇒ GPL-2.0-or-later** | 199 | 2026-12-03 | ⚠️ **Usable today, copyleft, and only for `main` as read 2026-12-07.** GitHub says `NOASSERTION` |
+| **100 Agent Skills teaching any coding agent DOT/FMCSA compliance**, incl. `operating-authority-and-registration` — the duty itself | [x3allamerican/skills](https://github.com/x3allamerican/skills) | 🟢 **Apache-2.0, 11,357 B, `c71d239df917` — CANONICAL, byte-and-hash EXACT** | 5 | 2026-05-16 | 🥇 **The most directly composable asset on the plane, and it has 5 stars.** `v1.0.0`, 12 tiers, 803 KB |
+| **SAFER scraper as a Python web API** — the register's de-facto client | [arthurtyukayev/python-safer](https://github.com/arthurtyukayev/python-safer) | 🟢 **MIT**, 1,063 B, `cadc7ad1a941` | 36 | 2025-01-04 | ⚠️ Permissive and real; **23 months stale** |
+| **SAFER API wrapper** (Safety & Fitness Electronic Records) | [brandenco/safer](https://github.com/brandenco/safer) | 🟢 **Apache-2.0, 11,343 B, `285d0076a1f7` — a THIRD Apache body** | 9 | 2022-10-31 | ⚠️ Permissive, stale |
+| **FMCSA QC Mobile API client** | [brandenco/qcmobile](https://github.com/brandenco/qcmobile) | 🟢 Apache-2.0, 11,343 B, `285d0076a1f7` | 6 | 2021-10-18 | ⚠️ Same body as above; stale |
+| **DOT SAFER FMCSA API** | [williamhaley/dot-safer-fmcsa-api](https://github.com/williamhaley/dot-safer-fmcsa-api) | 🟢 **ISC**, 724 B, `e2af7e79a1d2` | 21 | 2018-12-31 | 🔴 **8 years stale.** ISC is the pass's only ISC |
+| **FMCSA client for Elixir** | [mithereal/ex_fmcsa](https://github.com/mithereal/ex_fmcsa) | 🟢 **MIT**, 1,068 B, `211fa2e16013` | 6 | 2023-10-29 | ⚠️ Permissive, stale |
+| **Vehicle Operator Licence (VOL) application — the obligee's OWN production system** | [dvsa/vol-app](https://github.com/dvsa/vol-app) | 🟢 **MIT**, 1,090 B, `d45268efc3e9` | 3 | **2026-12-06** | 🥇 **~215 MB of PHP, pushed yesterday, THREE stars.** The EMEA anchor |
+| **ANTT webservices as a Postman collection**: CIOT (`pefServices`), **RNTRC** and open data | [stoix-dev/antt-webservices-postman](https://github.com/stoix-dev/antt-webservices-postman) | 🟢 **MIT**, 1,079 B, `908e8a10ab15`, © **2026 Facilisys LTDA (Stoix)** | 0 | 2026-09-13 | 🥇 **The best LATAM artefact on the plane, and it is three months old** |
+| **QGIS plugin spatialising Brazilian official transport / cargo / fleet / logistics data** | [duduluiss/geologistica-qgis](https://github.com/duduluiss/geologistica-qgis) | ⚠️ **GPL — header says v3, grant says "version 2 or later"**, 750 B, `ade1637fb778` | 0 | **2026-11-30** | ⚠️ GitHub says `NOASSERTION`. **Licence is a 750 B stub, not the body** |
+| **Python automation querying vehicles in ANTT's RNTRC** | [AurocaAmaFarofa/Automacao-Antt](https://github.com/AurocaAmaFarofa/Automacao-Antt) | ⛔ **NO LICENCE — absence PROVED by 18 probes** (3 branches × 6 names) | 0 | 2026-10-26 | ⛔ Real, recent, **unusable** |
+| **PHP wrapper for the FMCSA SAFER API** | [loadpartner/fmcsa-safer-api-php](https://github.com/loadpartner/fmcsa-safer-api-php) | ⛔ **NO LICENCE — PROVED by 18 probes** | 6 | 2025-02-21 | ⛔ Unusable |
+| **黒ナンバー: auto-generates the 貨物軽自動車運送事業 operator-registration FILING** — Japan's only artefact | [Yibooo/black-number-app](https://github.com/Yibooo/black-number-app) | ⛔ **NO LICENCE** | 0 | 2026-06-01 | ⛔ **On-plane and unusable.** APAC's entire supply |
+| **RNTRC scraping** (Brazil) | [willian2s/rntrc-scraping](https://github.com/willian2s/rntrc-scraping) | 🟢 **MIT**, 1,070 B, `f294017bd1d4` | 1 | 2020-08-19 | 🔴 6 years stale |
+
+**14 real rows. 14 of 14 ALIVE by `git ls-remote`, 0 dead. 11 of 14 licences byte-read; 3 absences PROVED by probe rather than assumed.**
+
+### ★★ THE TRACTION INVERSION, AND IT IS THE WIDEST THIS FILE HAS RECORDED: 40× THE STARS FOR THE LICENCE YOU CANNOT BUILD ON
+
+**199★** for an artefact that was **not open source until 21 days ago** and is **copyleft now**, against **5★** for **100 Apache-2.0 Agent Skills that drop straight into a coding agent**. And the obligee's own 215 MB production licensing system has **3★**. ⇒ **On this plane the star count is an inverse indicator of adoptability. Rank by licence, then by push date; never by stars.**
+
+### 🔵 THE METROLOGY FINDING: THE SEARCH API'S `repo:` QUALIFIER IS NOT AN EXISTENCE ORACLE, AND A sha256 IS WHAT SAVED THE COUNT
+
+`x3allamerican/skills` README installs itself as `npx skills add x3fleetsafety/skills` — a **different owner than the repository the search API returned**. Measured both:
+
+- `git ls-remote` — **BOTH ALIVE.**
+- `gh api search/repositories -f q="repo:x3fleetsafety/skills"` → **HTTP 422, *"the listed users and repositories cannot be searched either because the resources do not exist or you do not have permission"*** — while `repo:x3allamerican/skills` answers normally (5★, 803 KB, `fork=false`).
+- `LICENSE` byte-read on **both**: **11,357 B / `c71d239df917`, identical.**
+
+⇒ 🔵 **`N204`: they are ONE artefact behind an owner-rename redirect, and the licence sha256 is what PROVED it.** Counting the plane by name would have **double-counted the only composable asset on it and published a tier of 15 where there are 14.** ⇒ **A 422 from `repo:` means NOTHING about existence. And where two names may be one repo, the licence hash settles it — a name cannot.**
+
+### 🔴 Declared gaps this pass
+
+- **`1069-G1` — no primary regulatory text, 23rd consecutive fleet pass.** `eur-lex.europa.eu` (both Decision **2026/907** and Implementing Reg **2022/695**), `transport.ec.europa.eu` and `corte.be` all returned **HTTP 000**. Every EU article, date and instrument number below is **secondary-sourced**. The repository measurements are first-hand.
+- **`1069-G2`** — **which Trenova versions carry which `Change Date` was NOT established**; `LICENSE` did not resolve at four probed tags. The GPL-2.0+ conversion is asserted **for `main` on 2026-12-07 only**.
+- **`1069-G3`** — **`ERRU` = 0 repositories**, and whether any Member State publishes its national register client was **not** established beyond the UK.
+- **`1069-G4`** — **Korea, India, ASEAN, Australia and Taiwan were not measured on this plane at all.** APAC returned China (noise only) and Japan (one unlicensed artefact).
+- **`1069-G5`** — the **82 remaining `FMCSA` repositories beyond the top 12 were counted and never attributed**, and `fleet compliance` (**506**) and `trucking compliance` (**76**) were counted but not swept.
+- **`1069-G6`** — **no third-party code was executed.** `dvsa/vol-app` (~215 MB) and all 100 `SKILL.md` files were read **statically**; one skill (`operating-authority-and-registration`, 5,507 B) was read in full, the other 99 by title only.
+- **`1069-G7`** — the **common risk-rating formula in the Annex to Implementing Reg (EU) 2022/695 was NOT read**, because EUR-Lex was unreachable. **It is the single highest-value unread document on this plane: a published, computable formula.**
+- **`1069-G8`** — **Canada not measured — EIGHTH consecutive pass** (NSC safety fitness certificate, CVOR in Ontario); **Mexico's SCT/SICT carrier permits** likewise.
 
 ## 🎓 New on 2026-12-06 (**eighteenth pass**, pase 28) — the **driver training, testing and instructor-accreditation** plane: the duty is **personal, once-per-driver and delegated to an accredited third party** — and the plane's largest artefact is **the state's own examiner application, MIT, 2,700 files, pushed two days before this pass**, which **no query naming the activity could find**
 

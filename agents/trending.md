@@ -1,12 +1,70 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-07 (nineteenth pass, pase 29) — the operator-licensing agent tier: **the duty's own name finds 1 repository and the enforcing agency's acronym finds 575** — and the plane's star leader **stopped being closed source 21 days ago without a commit**, while 100 Apache-2.0 agent skills for the same duty sit at 5★
+
+**The plane:** road transport **operator licensing / access to the occupation** — the duty on the **undertaking**, the one actor this KB had never measured in 28 passes. Census anchored before searching: `operator licence` **0**, `good repute` **0**, `access to the occupation` **0**, `penalty point` **0**. The three `operator licensing` hits were attributed and are all the **same one-line aside** from pase 28.
+
+### 🥇 The finding of the week, and it is time-stamped rather than discovered
+
+**`emoss08/Trenova`, 199★, pushed 2026-12-03, GitHub label `NOASSERTION`.** Byte-read whole: **4,454 B / `145bf5f13a94`**, opening *"License text copyright (c) 2020 MariaDB Corporation Ab"* — **Business Source License 1.1**, a licence that states in its own body that it *"is not an Open Source license."* Its parameters: Additional Use Grant **non-production only**; **`Change Date: 2026-11-16`**; Change License **GPL v2 or later**.
+
+⇒ 🥇 **That date passed 21 days before this pass. By the licence's own operative sentence the artefact in `main` is now GPL-2.0-or-later.** **No commit, no tag, no release note made that happen — the calendar did.** ⚠️ And the same text warns that the Change Date *"may vary for each version"*; `LICENSE` did **not** resolve at `v0.9.9`, `v0.9.6`, `v0.5.0` or `v0.1.0`, so the conversion is asserted **for `main` on 2026-12-07 and nothing else**.
+
+⇒ **New fleet-wide rule: if a `LICENSE` contains `Change Date`, read the date and compare it to today. No SPDX tag, API field or star count encodes it, and the right answer changes while nobody touches the repository.**
+
+### 🥇 Gate 12 — the regulator's-acronym gate
+
+| query | `total_count` |
+|---|---|
+| `access to the occupation road transport` | **0** |
+| `operator licence road transport` | **1** |
+| `transport operator licensing` | **2** |
+| **`FMCSA`** | **575** |
+
+**575× on the same duty.** Pase 28 taught us to query the statutory **role** (`N186`); this plane needed one gate further out — **the acronym of the body that enforces**, because that is the website the tools scrape. **`N203`.**
+
+### What the tier actually is: scrapers of a lookup page, not clients of a register
+
+Six of the eight on-plane North American repositories are **SAFER scrapers or API wrappers** — `python-safer` (**36★, MIT, 1,063 B**), `brandenco/safer` (**9★, Apache-2.0, 11,343 B**), `brandenco/qcmobile` (**6★**, same body), `dot-safer-fmcsa-api` (**21★, ISC, 724 B**), `ex_fmcsa` (**6★, MIT, 1,068 B**), `loadpartner/fmcsa-safer-api-php` (**6★, NO LICENCE, 18 probes**). **Not one is a client of the register as a register.** Of the six, **five were last pushed between 2018 and 2025-02** — the newest permissive thing on the plane's North American side is 10 months old.
+
+⇒ This is pase 28's `N194` in a second shape: **where the state exposes a lookup instead of an interface, the open supply that appears is a scraper of the lookup, and it rots as soon as the page changes.**
+
+### 🥇 The asset nobody starred, and it is the one Globant can actually use
+
+**`x3allamerican/skills` — 5★, Apache-2.0 byte-and-hash CANONICAL (11,357 B / `c71d239df917`), 803 KB, `v1.0.0` "the 100-skill milestone", 12 tiers, 100 `SKILL.md` files.** Agent Skills in the emerging `agentskills.io` format — the same format as `google/skills` — that teach **any** coding agent DOT/FMCSA compliance. On-plane skills include **`operating-authority-and-registration`** (the duty itself), `new-entrant-safety-audit-prep`, `dot-audit-readiness`, `csa-bsi-scoring`, `fmcsa-portal-navigation`, `broker-and-freight-forwarder-distinctions`, `dot-investigation-types`, `mexico-cross-border-operations` and `canada-cross-border-operations`.
+
+**Read in full to check it is not a stub:** `operating-authority-and-registration/SKILL.md` = **5,507 B** of real statutory content — USDOT via the **Unified Registration System**; **MC / MX / FF** flavours at **$300**; private carriers exempt from MC; **BOC-3** process agent per state; **MCS-90** on every hazmat policy; **BMC-91/91X** at **$750K** general freight and **up to $5M** hazmat. ⚠️ The other **99 were read by title only**.
+
+⇒ **199★ for the licence you could not use until three weeks ago; 5★ for 100 Apache-2.0 skills that drop into an agent folder today. 40×, inverted.**
+
+### ⛔ Three new noise species in one pass, and the third kills a regional conclusion I had already drafted
+
+- **#27 — `motor carrier` → 145, and 8 of the top 10 are BRUSHLESS MOTOR DRIVER CARRIER BOARDS.** `TeensyFOC-Carrier` 29★, `ArduinoMotorCarrier` 18★ LGPL-3.0, `DRV8833` 22★, `StepperDriver` 18★, `PololuMC33926MotorDriver` 3★. **The statutory term of US trucking law collides with Arduino electronics because BOTH words collide independently.** Only 2 of 10 were on-plane.
+- **#28 — `RNTRC` → 10, and the majority are UKRAINIAN TAX NUMBERS.** `dnrovs/rntrc-js` (*"Ukrainian taxpayer identification numbers"*, MIT) and `driversti/ua-rntrc-generator` (*"РНОКПП"*, Apache-2.0) are **not** Brazil's road-haulier register. ⇒ **Cross-lingual collision between two STATE REGISTERS on two continents sharing four letters.**
+- ⛔⛔ **#29, AND IT IS THE ONE THAT MATTERS — `道路运输经营许可证` → 15 AND ZERO ON-PLANE.** The hits are a **keyword-stuffed political-propaganda swarm**: `Dujltqzv/Some-Many-Books` **26,992★**, `cirosantilli/china-dictatorship` **3,398★** and four near-identical clones, all embedding vast Chinese text blocks. **The same 26,992★ repo is also hit #2 for the Japanese term `貨物自動車運送事業`.** ⇒ 🔴 **`N205`: a Chinese-language statutory term is effectively UNSEARCHABLE on GitHub, because the Chinese-language corpus is dominated by repositories engineered to match any Chinese query. I had drafted "APAC has supply" from `total_count` = 15. Inspecting the matches made it FALSE. "INSPECT THE MATCHES, NEVER THE COUNT" earned its place this pass.**
+- Also: **`emic/fmcsadmin`, 25★, Apache-2.0** — ranked #3 for `FMCSA` and it is a **Claris FileMaker Server admin CLI**. `fmcsadmin` *contains* `fmcsa`. Substring collision at the top of the plane's most productive query.
+
+### Licence metrology admitted this pass
+
+- 🔵 **A THIRD canonical-length Apache-2.0 body joins the fleet's catalogue: 11,343 B / `285d0076a1f7`**, reproducing byte-and-hash across `brandenco/safer` and `brandenco/qcmobile`. The fleet now holds **11,343**, **11,357** (`c71d239df917` and `b40930bbcf80`) and **11,358** (`cfc7749b96f6`, `f5070e490b88`). **Confirms `N188`: a licence byte count is a CLASS, not an IDENTITY.**
+- 🔵 **Cross-industry confirmation:** the canonical **11,357 B / `c71d239df917`** reproduced **EXACTLY** in `x3allamerican/skills` and `x3fleetsafety/skills` — the same pair `technology`-29 measured as its positive control on `apache/.github`. **Two industries, one constant.**
+- ⚠️ **NORMALIZER CONFIRMATION, AND IT COST NOTHING BECAUSE technology-29 WARNED US:** Trenova's `LICENSE` measures **4,454 B** by `curl -o` + `stat` and **4,453 B** through `$(...)` command substitution, which eats the trailing newline. **The `-o` figure is the one published.** Second industry, same 1-byte law.
+- **MIT band this pass: 1,063 · 1,068 · 1,070 · 1,079 · 1,090 = 27 B of dispersion** across five independent repositories.
+- 🔴 **`NOASSERTION` corrected TWICE more** (fleet corrections 15 and 16): Trenova = **BSL 1.1**, `geologistica-qgis` = **GPL**. Neither means "no licence."
+- ⚠️ **AND A SELF-CONTRADICTING LICENCE, read in full because it was short (750 B) — the rule travel-44 set and `technology`-29 confirmed:** `duduluiss/geologistica-qgis` is headed **"GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"** and then grants *"either version **2** of the License, or (at your option) any later version."* **Header v3, grant v2-or-later.** And at **750 B** it is the FSF *notice stub*, not the ~35 KB body — so the repository **does not ship the terms it points to**. ⇒ **A `head` would have recorded "GPL-3.0" and been wrong twice.**
+
+### Corrections to secondary sources this pass
+
+- **Six negative controls were invented BEFORE searching and 6 of 6 are DEAD:** `europa-commission/erru-reference`, `eu-commission/erru-registry`, `fmcsa/operating-authority`, `dvsa/operator-licence-api`, `antt-gov-br/rntrc-api`, `iru/operator-compliance`. ⇒ **Neither the European Commission, nor FMCSA, nor ANTT, nor the IRU publishes anything for this plane under its obvious name.** The one state that does publish is the UK, and not under a guessable name.
+- 🔴 **`ERRU` — the EU's interconnected register of every licence holder and transport manager, carrying a penalty-point rating that can COST a licence — returns `total_count` 0 for both `ERRU road transport undertakings` and `ERRU register`.** The plane's most consequential register has **no open client anywhere on Earth**.
 
 ## 2026-12-06 (eighteenth pass, pase 28) — the driver training & testing tier: **the state's own examiner application is MIT, 2,700 files and was pushed two days ago** — and it took a query naming the statutory ROLE to find it, because every query naming the activity returns the Bee Movie script or a 724-repository swarm of coursework
 

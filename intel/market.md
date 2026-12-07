@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,17 @@ updated: 2026-12-06
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🪪 What changed on 2026-12-07 — nineteenth pass (pase 29, the **road transport operator licensing / access to the occupation** plane)
+
+**The actor nobody had measured.** Twenty-eight passes measured the **vehicle**, the **driver**, the **shipment** and the **insurer**. This one measures the **FIRM** — the undertaking that must be licensed before it may carry goods or passengers for hire. Census before searching: `operator licence` **0**, `good repute` **0**, `access to the occupation` **0**, `penalty point` **0**.
+
+- 🥇 **A 199★ artefact stopped being closed source 21 days ago and nobody announced it.** `emoss08/Trenova` is **BSL 1.1** (byte-read: 4,454 B / `145bf5f13a94`), `Change Date` **2026-11-16**, Change License **GPL v2-or-later**. **The calendar converted it; no commit did.** GitHub still labels it `NOASSERTION`.
+- 🥇 **Gate 12, the regulator's-acronym gate:** `operator licence road transport` → **1** repository; **`FMCSA`** → **575**. **Same duty, 575×.** Tools are named after the agency whose site they scrape.
+- 🔴 **The EU register that can revoke a licence has zero open-source presence** — `ERRU` returns **0** on two queries — while **the risk-rating formula behind it is PUBLISHED** in the Annex to Implementing Reg (EU) **2022/695**.
+- ⚠️ **A live scope expansion:** since **1 July 2026**, Reg (EC) 561/2006 reaches international and cabotage goods carriage **above 2.5 t** — van fleets with no compliance function, already in scope.
+- 🥇 **LATAM is the surprise:** the only region besides the UK with a live, dated, multi-artefact tier, because **ANTT publishes webservices**.
+- ⛔ **APAC is empty, and the cause is NOISE not absence:** the Chinese statutory term returns 15 repositories and **zero on-plane** — a keyword-stuffed propaganda swarm. **A drafted conclusion of "APAC has supply" was falsified by attribution.**
 
 ## 🎓 What changed on 2026-12-06 — eighteenth pass (pase 28, the **driver training, testing and instructor-accreditation** plane)
 
@@ -1725,6 +1736,16 @@ Under the **49 CFR Hazardous Materials Regulations** the obligation is discharge
 
 🔵 **And the structural note for a North American engagement:** this is the one region where the duty is heavily regulated, actively enforced, commercially significant **and has no open artefact whatsoever**. The contrast with EMEA — where the regulator publishes its own examining stack under MIT — is the sharpest region-to-region asymmetry in this KB.
 
+### 🪪 Road transport operator licensing — North America (added 2026-12-07, nineteenth pass)
+
+**The duty has no "good repute" here — it is registration plus a continuous safety rating.** Read first-hand from `operating-authority-and-registration/SKILL.md` (**5,507 B**, Apache-2.0): a **USDOT number** for every regulated carrier via the **Unified Registration System**; an **MC number** only for **for-hire** carriage, at **$300**, in three flavours — **MC** (property/general freight), **MX** (Mexican-domiciled operating in the US), **FF** (freight forwarders); **private carriers hauling their own products need no MC**; a **BOC-3** process agent designated in each state for service of process; insurance filed **by the insurer, not the carrier** — **MCS-90** endorsement on every hazmat policy, **BMC-91/91X** at **$750K** for general freight and **up to $5M** for hazmat. Ongoing: **MCS-150** updates, **CSA/BSI scoring**, the **New Entrant safety audit**, **DataQs** disputes.
+
+**The supply, and its shape is the finding (`N212`):** `FMCSA` returns **575 repositories** — the plane's most productive query by 575× (`N203`) — but the tier is **scrapers and wrappers of SAFER**, the public lookup page, **not clients of a register**: `arthurtyukayev/python-safer` (**36★, MIT, 1,063 B / `cadc7ad1a941`**, 2025-01-04), `williamhaley/dot-safer-fmcsa-api` (**21★, ISC, 724 B / `e2af7e79a1d2`**, **2018**), `brandenco/safer` (**9★, Apache-2.0, 11,343 B / `285d0076a1f7`**, 2022), `brandenco/qcmobile` (6★, same body, 2021), `mithereal/ex_fmcsa` (**6★, MIT, 1,068 B**, 2023), `loadpartner/fmcsa-safer-api-php` (**6★, NO LICENCE, 18 probes**). **Five of six last pushed between 2018 and early 2025: the newest permissive thing on this side of the plane is ten months old.**
+
+**🥇 The regional asset, and it has five stars.** [`x3allamerican/skills`](https://github.com/x3allamerican/skills) — **Apache-2.0, 11,357 B / `c71d239df917`, byte-and-hash canonical**; `v1.0.0`; **100 Agent Skills across 12 tiers**; 803 KB; agent-native in the `agentskills.io` format. US-only, and it covers the duty plus `dot-audit-readiness`, `csa-bsi-scoring`, `new-entrant-safety-audit-prep`, `fmcsa-portal-navigation`, `dot-investigation-types`, `mexico-cross-border-operations`, `canada-cross-border-operations`. ⚠️ Prose for an agent, not a library: no API, no schema, no tests.
+
+**Opportunity:** extend the 100-skill set with an evidence spine that records `skill_sha256` per answer (**P540**), and own the audit-readiness workflow for the mid-market carrier that has no compliance department. **Regulatory context:** the automotive-AI regulatory picture here remains **state-level plus federal preemption pressure** — the Alliance for Automotive Innovation pressed California over requirements it called *"technically unworkable"* effective **1 July 2026**; Foley describes AI moving *"from pilot projects to core automotive infrastructure"* and, across markets, *"a patchwork of overlapping, shifting obligations."* ⚠️ **Canada not measured — EIGHTH consecutive pass** (NSC safety fitness certificate; Ontario **CVOR**); **Mexico's SCT/SICT carrier permits** likewise.
+
 ### EMEA
 
 #### 989-M-EMEA 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **the duty bit on 5 July 2026, the paper window shut on 29 November 2026 — three days before this pass — and the entire open-source response is one MIT repo with zero stars**
@@ -2852,6 +2873,24 @@ cross-border leg that no national register can see. That is the EMEA product** (
 **The question-bank tier is EMEA's too, and it is where the legal work is.** [slaviboy/bulgarian-driving-exam-database](https://github.com/slaviboy/bulgarian-driving-exam-database) (**MIT 1,519 B** — MIT **plus a 451 B carve-out**, with a `DATA_NOTICE.md` naming ИААА, **Наредба № 38/2004 чл. 38 ал. 1**, a **SHA-256 per question**, and the honest statement that the **ЗАПСП чл. 4, т. 1** exemption *"has not been confirmed by ИААА or a court"*), [tsoukalasdennis/greek-kok-dataset](https://github.com/tsoukalasdennis/greek-kok-dataset) (**MIT**, silent on content rights), [astrapi69/alc-traffic-knowledge](https://github.com/astrapi69/alc-traffic-knowledge) (**MIT**, points at a separate content licence), [donmerendolo/anki-carnet-conducir](https://github.com/donmerendolo/anki-carnet-conducir) (**GPL-3.0, 41★** — the tier's star leader), plus Polish and Armenian trainers at 0★. ⇒ **The opportunity is the provenance ledger, not the data** (`P536`).
 
 **The opportunities, in order:** (1) **conformance to `@dvsa/mes-test-schema`** as a product for any authority or large provider recording assessments; (2) **the provenance ledger** for question content; (3) **waiting-time forecasting and readiness scoring** — the only lawful remaining answer to the UK access problem (`P538`); (4) **transposition readiness** for 2025/2205's accompanied-driving and probation regimes across 27 Member States, which is a per-state rules problem and exactly the shape of work a studio sells.
+
+### 🪪 Road transport operator licensing — EMEA (added 2026-12-07, nineteenth pass)
+
+**The region did not lead this plane — it INVENTED it.** **Regulation (EC) No 1071/2009** establishes common rules on *admission to the occupation of road transport operator* through four cumulative conditions on the **undertaking**: an **effective and stable establishment** in a Member State, **good repute**, **appropriate financial standing**, and **professional competence** — the last held by a designated **transport manager**, a natural person. Amended by **Regulation (EU) 2020/1055** (Mobility Package I), which clarified *whose* conduct counts toward good repute, the administrative procedures, and the **rehabilitation waiting periods** — harmonising to **one year** the minimum before a transport manager who lost good repute may be rehabilitated — and added **serious infringements of national tax rules** to the good-repute assessment. **Commission Regulation (EU) 2016/403** classifies the serious infringements of Union rules that may lead to **loss of good repute**.
+
+**The register is the licence.** **ERRU** — the European Registers of Road Transport Undertakings — interconnects the national registers of **all licence holders and transport managers** so authorities can exchange information; it operates as a company rating register with a **penalty-point system**, and an operator accumulating too many points **risks losing its licence to operate**.
+
+**2026 instruments, both live:**
+- **Commission Implementing Decision (EU) 2026/907 of 27 April 2026** (OJ **29 April 2026**) — the **standard reporting form** for checks on undertakings **triggered by their risk rating**, recorded under **Art. 17(1) of Reg (EC) 561/2006**, with its rationale in **Art. 9 of Directive 2006/22/EC** (risk rating *"based on relative number and gravity of any infringement"* to target checks).
+- ⚠️ **Scope expansion, already in force (`N211`): as of 1 July 2026, Reg (EC) 561/2006 also applies to the carriage of goods in international transport operations or in cabotage operations where the maximum permissible mass exceeds 2.5 tonnes.** **Light commercial vehicles entered the driver-hours and risk-rating regime five months ago.**
+- **Commission Implementing Regulation (EU) 2022/695** lays down **the common formula for calculating the risk rating of a transport undertaking**, with the requirements for its application **in its Annex**.
+- UK: the **European Registers of Road Transport Undertakings (Disclosure of Information) (Amendment) Regulations 2025** (19-11-25). Under the EU-UK arrangements the **risk rating band** is a listed exchange item, though for the UK specifically *'Number of people employed'* and *'Risk rating'* are **not required** fields.
+
+**🥇 The supply, and the UK is the only state that publishes.** [`dvsa/vol-app`](https://github.com/dvsa/vol-app) — *Vehicle Operator Licence application*, **MIT, 1,090 B / `d45268efc3e9`**, **~215 MB (219,893 KB) of PHP**, pushed **2026-12-06**, **3★ / 2 forks**. The licensing authority's own live application, permissively licensed, effectively unstarred — **the second consecutive pass where the institutional tier is the obligee's own production code under MIT (`N209`), which makes it a pattern rather than an anomaly.** Doctrinal artefacts exist outside GitHub: **CORTE** publishes *HOW TO #4 — Differentiate between ERRU, Risk Rating and Good Repute* and *HOW TO #5 — Implement ERRU in 3 Steps*; **ESTA has warned its members over "unclear" ERRU rules.** ⚠️ Both unreachable this pass (HTTP 000).
+
+🔴 **And the hole is the register itself:** `ERRU road transport undertakings` **0**, `ERRU register` **0**, `operator licence self service` **0**, `OLBS operator licence` **0**. **Six zero-counts, 6 of 6 invented negative controls dead — including `europa-commission/erru-reference` and `eu-commission/erru-registry`. The Commission publishes the FORMULA and does not publish an implementation; nobody else has either.**
+
+**Opportunity (the highest-value one on this plane):** build the risk-rating engine and the 2026/907 standard form from the published Annex — **a ~5-field model plus arithmetic that decides a licence** (**P541**) — and lead with the 2.5-tonne population that is newly in scope and least prepared. **Regional AI context:** the **EU AI Act** is the overlay, with **2028** the date for high-risk AI embedded in regulated products; **CLEPA** argues it must avoid duplicating Regs **2018/858** and **2019/2144**. ⛔ **BLOCKING: the Annex to 2022/695 was NOT read — `eur-lex.europa.eu` HTTP 000 (`1069-G7`). Start that engagement from the Official Journal, not from this KB.**
 
 ### APAC
 
@@ -3985,6 +4024,18 @@ or register client exists.**
 **The region's own open artefacts are two, and both are the candidate's side.** [celiarozalenm/taiwan-driving-test-dataset](https://github.com/celiarozalenm/taiwan-driving-test-dataset) — Taiwan's official theory exam as **2,172 questions in 8 languages**, with a **740 B "CC BY 4.0" summary** granting rights over *"a re-packaging of open materials published by the Directorate General of Highways (公路局), MOTC Taiwan"*, i.e. **licensing content it does not own** (`N190`); and [sbmkvp/rta_booking_information](https://github.com/sbmkvp/rta_booking_information) — **40★ GPL-3.0**, a scraper and time-series store of car driving-test slot availability across **all Service NSW RTA centres**, with an `aws_lambda_implementation` branch showing it ran as a service. ⇒ **Australia's contribution to the plane is the same artefact as Great Britain's, built against a different state.** Plus [SkylineStudio12/Thai-Driving-Licence](https://github.com/SkylineStudio12/Thai-Driving-Licence) (435 bilingual questions, **no licence, absence proven**) and the NSW **120-supervised-hour** logbook pair — one recorder and **one published generator of fakes**, both unlicensed.
 
 🔴 **`1066-G6`: Japan and Korea were not reached at all on this plane.** The APAC searches returned China and India only. **An informed gap, stated so the silence is not read as coverage.**
+
+### 🪪 Road transport operator licensing — APAC (added 2026-12-07, nineteenth pass)
+
+⛔ **ZERO on-plane artefacts, and the cause is NOISE, not absence — this is an informed gap, stated as one.** The Chinese statutory term for the operator permit, **`道路运输经营许可证`**, returns **`total_count` 15 and ZERO on-plane repositories**. The hits are a **keyword-stuffing swarm**: `Dujltqzv/Some-Many-Books` **26,992★**, `cirosantilli/china-dictatorship` **3,398★ (CC-BY-SA-4.0)** with near-identical clones at **402★** and **224★** under deliberate misspellings, `gege-circle/.github` **2,143★**, `cirosantilli/x86-bare-metal-examples` **5,479★** — repositories carrying vast Chinese-language text blocks that match essentially any Chinese query. **The same 26,992★ repository is also hit #2 for the Japanese term `貨物自動車運送事業`.**
+
+⇒ 🔴 **`N205`: a conclusion of "APAC has supply" was drafted from the count of 15 and FALSIFIED by attributing the matches. For CJK statutory terms, `total_count` carries less information than no measurement, because it points the wrong way. Never report a CJK-term count without attributing the top ten.**
+
+**Japan — one artefact, on-plane, and unusable.** [`Yibooo/black-number-app`](https://github.com/Yibooo/black-number-app) — *黒ナンバー書類自動生成アプリ*, an automatic generator of the **貨物軽自動車運送事業届出書類**, i.e. the notification documents for the light-cargo-vehicle transport business (the "black number" plate). Pushed **2026-06-01**, **0★**, and **no licence**. ⇒ **It generates the operator-registration FILING itself — squarely the duty — and it cannot be built on.** `貨物自動車運送事業` returned **2** repositories, of which this is the only real one.
+
+**Not measured at all, and named rather than left to look like coverage:** **Korea, India, ASEAN (Indonesia, Vietnam, Thailand, Malaysia, the Philippines), Australia, New Zealand and Taiwan** (`1069-G4`). `road transport permit India` → **1**; `transport permit RTO India` → **0**; `national permit goods vehicle` → **0**; `trucking permit APAC` → **0**. India's **National Permit** regime and the state **RTO** permit systems were **not** reached; Australia's **NHVR** operator accreditation likewise.
+
+**Opportunity:** the region's gap is **discoverability before it is supply** — the first deliverable for an APAC engagement is a term-and-register inventory in the local language, because the search channel is poisoned and the statutory vocabulary is the only reliable key. **Regional AI context (secondary):** PwC puts AI adoption across the automotive value chain rising **47% → 72% by 2030** (global, not APAC); vendor reports name Toyota, Baidu, NVIDIA, Honda, Hyundai, Denso, Pony.ai and Zoox; **China's C-NCAP** and the **EU's GSR II** are the mandates pushing L2 functions into new cars. ⚠️ No country-by-country APAC regulatory picture for automotive AI was found for Japan, Korea, ASEAN or India.
 
 ### LATAM
 
@@ -5225,6 +5276,24 @@ America, the Caribbean.**
 
 **Opportunities, in order:** (1) **the autonomous-instructor spine** created by 1.020/25; (2) **content delivery with per-candidate evidence** instead of hour-counting, built on `simulador-detran-mg` with `P536` applied to its content; (3) **exam-integrity at the DETRAN** — with schools no longer gatekeeping, identity at the test becomes the control point, and DVSA's schema already names the fields (`identification`, `trueLikeness`); (4) **a provenance ledger for the BNQ**, which is the precondition for any lawful product using it.
 
+### 🪪 Road transport operator licensing — LATAM (added 2026-12-07, nineteenth pass)
+
+🥇 **The surprise of the pass, and it inverts this file's usual regional finding: LATAM is the only region besides the UK with a live, dated, multi-artefact tier on this plane — and the reason is structural, not accidental.** **ANTT publishes webservices.** The EU has a register with no client; the United States has a lookup page with scrapers that rot; **Brazil has an interface, so somebody wrapped it** (`N213`).
+
+**The artefacts, all three pushed within the last three months:**
+- 🥇 [`stoix-dev/antt-webservices-postman`](https://github.com/stoix-dev/antt-webservices-postman) — *"Coleção Postman dos webservices da ANTT: CIOT (pefServices), RNTRC e dados abertos"*. **MIT, 1,079 B / `908e8a10ab15`**, © **2026 Facilisys LTDA (Stoix)**, pushed **2026-09-13**, 0★. **The best LATAM artefact on the plane: a runnable collection covering CIOT, the RNTRC haulier register and ANTT open data. Generate the client from it rather than hand-writing the HTTP layer.**
+- [`duduluiss/geologistica-qgis`](https://github.com/duduluiss/geologistica-qgis) — QGIS plugin spatialising official Brazilian transport, cargo, fleet and logistics data. Pushed **2026-11-30**, 0★. ⚠️ **Licence is copyleft AND self-contradictory: GitHub says `NOASSERTION`; the 750 B file is headed "Version 3, 29 June 2007" and grants "either version 2 of the License, or (at your option) any later version"; and at 750 B it is the FSF notice stub, not the ~35 KB body, so the repository does not ship the terms it invokes (`N214`).** Lawyer's question, not an engineer's.
+- ⛔ [`AurocaAmaFarofa/Automacao-Antt`](https://github.com/AurocaAmaFarofa/Automacao-Antt) — Python automation querying vehicles in ANTT's **RNTRC**. Pushed **2026-10-26**, 0★, and **NO LICENCE, absence proved by 18 probes**. On-plane and unusable: read it for endpoint shapes, write your own.
+- [`willian2s/rntrc-scraping`](https://github.com/willian2s/rntrc-scraping) — **MIT, 1,070 B / `f294017bd1d4`**, 1★, **2020-08-19**. Six years stale.
+
+⚠️ **The honest qualifier: two of the four are unlicensed or licence-ambiguous, so the tier is real but half-usable** — and every one of them has **zero or one star**.
+
+⛔ **And a noise species the region generated (`#28`): `RNTRC` returns 10 repositories and the MAJORITY ARE UKRAINIAN TAX NUMBERS.** `dnrovs/rntrc-js` (*"Ukrainian taxpayer identification numbers"*, MIT) and `driversti/ua-rntrc-generator` (*"РНОКПП"*, Apache-2.0) are not Brazil's road-haulier register. ⇒ **Two state registers on two continents sharing four letters. `RNTRC` is retired as a search term: query `ANTT` instead.** `transportador rodoviario cadastro` → **0**; `licencia transporte carga` → **1**.
+
+**Not measured:** **Argentina, Chile, Colombia, Peru, Mexico and Uruguay** have no artefact on this plane, and **no Mercosur instrument on operator admission was read**. Mexico's **SCT/SICT** carrier permits: not reached (`1069-G8`).
+
+**Opportunity:** the ANTT integration is the cheapest real deliverable on this plane in any region (**P542**) — MIT, current, and the collection does the discovery for you. Pair it with the `mexico-cross-border-operations` skill from the Apache-2.0 set for USMCA lanes. **Regional AI context (secondary):** CMS describes LATAM autonomous-driving regulation as having *"more questions than answers"*, still *"being studied at the institutional level"* — **Colombia** regulates ADS circulation up to **SAE level 3**; **Brazil** expects an **AI bill** to serve as the normative basis for autonomous-vehicle regulation; **Peru's** EV/hybrid rules are *"paving the way"*. **Baker McKenzie: no Latin American country has a fully mature, harmonised AI regime**, and AI in *"recruitment, performance scoring, workplace monitoring"* is treated as high-risk across the region — which bites on **plant and depot operations**, not just vehicles. KPMG (via Bloomberg Línea): the industry is accelerating AI use but integration is held back because **data is fragmented across systems and supply-chain players**.
+
 ### Global
 
 #### 989-M-Global 🆕 2026-12-02 (eleventh pass) — the conformity certificate: **one duty, three incompatible sovereign designs, and a 842-to-1 ratio between the substrate and the obligation**
@@ -6152,6 +6221,64 @@ Three independent houses size the software within **1.77x**: *dangerous goods so
 - **`1066-G7`** — no third-party code was executed: `des-mobile-app` (2,700 files) and the 113-file schema tarball were read **statically**.
 - **`1066-G8`** — whether DVSA is the only licensing authority publishing its examining stack, or merely the only one discoverable in English, **was not established**. Non-English-language national authorities were not swept.
 - 🔵 **`1066-R1` — RETIRED, NOT DEFERRED: the FINOS / Linux Foundation 2026 report** (*AI and Open Source in Financial Services — Mitigating Machine-Scale Cyber*, sixth annual edition, `FINOS_2026_Report_083126.pdf`), carried unread through eleven fleet passes. **Its host `www.linuxfoundation.org` does not resolve here either**, so the deferral was never closable by reading in this environment. Headline figures recorded as **secondary** in `N202`; ownership passes to `financial` (index 2).
+
+### 🪪 Road transport operator licensing — Global (added 2026-12-07, nineteenth pass)
+
+**The duty exists in every region and NO instrument harmonises it.** There is no UNECE regulation, no treaty and no global standard for admission to the occupation of road transport operator: the EU has a four-condition regime with an interconnected register, the United States has registration plus a continuous safety rating with no concept of good repute, Japan has a notification regime per business class, Brazil has a register with public webservices. **A multinational operator holds four unrelated licences under four unrelated theories of the same duty.**
+
+### 🪪 Who holds this plane
+
+| Tier | Holders | Shape |
+|---|---|---|
+| **The licensing authority** | DVSA & the Traffic Commissioners (UK), Member State competent authorities + **ERRU** (EU), **FMCSA** (US), **ANTT** (BR), **MLIT** (JP), NHVR (AU) | 🥇 **The only tier that publishes production code is the UK — `dvsa/vol-app`, MIT, ~215 MB, 3★** |
+| **The register** | ERRU (EU, penalty points → licence withdrawal), SAFER/SMS (US, public lookup), RNTRC (BR, webservices) | 🔴 **ERRU: 0 repositories. US: scrapers only. BR: the one real interface** |
+| **The published formula** | **Implementing Reg (EU) 2022/695**, Annex — the common risk-rating formula | 🥇 **Published, computable, and NOT implemented anywhere in the open. The plane's biggest gap** |
+| **Standard-setters / doctrine** | **CORTE** (HOW TO #4, #5), **ESTA**, **IRU** | ⚠️ **PDFs outside GitHub; all unreachable this pass (HTTP 000). `iru/operator-compliance` invented and dead** |
+| **The knowledge layer** | **`x3allamerican/skills`** — 100 Agent Skills, Apache-2.0 canonical | 🥇 **The plane's most composable artefact, US-only, 5★** |
+| **The operations platform** | **`emoss08/Trenova`** — 199★ TMS | ⚠️ **BSL 1.1 → GPL-2.0-or-later as of 2026-11-16. Copyleft, and per-version unknown** |
+| **Commercial** | Compliance vendors and filing agents; Samsara / Motive / Geotab on the safety-score side | ⚠️ Closed, real, and the open set even ships a comparison skill for them |
+| **Open source overall** | **14 real repos**, 14/14 alive, 11 licences byte-read, 3 absences proved | 🔴 **Four of 14 are unusable (no licence or ambiguous copyleft); five of the permissive ones are 2018–2022** |
+
+### 🪪 The transferable law of this pass — Gate 12, the acronym gate, and a licence that moves on its own
+
+🥇 **`N203`, the first law: after the activity and the statutory role, query the ACRONYM OF THE ENFORCING BODY.** `operator licence road transport` → **1**; `FMCSA` → **575**. **575× on one duty.** Tools are named after the website they scrape, not the obligation they serve.
+
+🥇 **`N206`, the second, and it is new to the fleet: a licence can convert by the passage of a DATE.** Trenova's BSL `Change Date` fired **2026-11-16** — 21 days before this pass — turning `main` into GPL-2.0-or-later with **no commit, no tag and no announcement**. ⇒ **Grep every `LICENSE` for `Change Date`. No SPDX tag, API field, star count or push date encodes it, and a published conclusion goes stale while the repository sits untouched.**
+
+🔵 **`N204`, the third, and it is metrological: a 422 from the search API's `repo:` qualifier is not absence, and a licence sha256 is what proves two names are one artefact.** Preventing one double-count on a 14-row tier.
+
+🔴 **`N205`, the fourth, and it is a refusal to trust a number: a CJK statutory term is unsearchable on GitHub because the corpus is keyword-stuffed.** The count said 15 and the truth was zero. **Attribution is not optional on CJK terms; it is the measurement.**
+
+⚠️ **`N214`, the fifth, and it is the cheapest check on this list: does the licence HEADER version match the GRANT version?** One repository this pass says v3 in its heading and v2-or-later in its sentence, in a 750 B stub that omits the licence body entirely.
+
+### 🔴 Declared gaps — nineteenth pass (pase 29)
+
+- **`1069-G1` — no primary regulatory text, 23rd consecutive fleet pass, and FOUR vias failed on the same plane.** `eur-lex.europa.eu` (both Implementing Decision **2026/907** and Implementing Reg **2022/695**), `transport.ec.europa.eu` and `corte.be` all returned **HTTP 000**. **Every EU article number, date and instrument above is SECONDARY-SOURCED.** What is **not** affected, and it is most of this pass: all `total_count` figures, all licence bytes and sha256 values, the 14 existence probes, the 6 negative controls, the three noise attributions and the two documents read in full (`SKILL.md` 5,507 B, Trenova `LICENSE` 4,454 B) are **first-hand**.
+- **`1069-G2`** — **which Trenova versions carry which `Change Date` was NOT established.** `LICENSE` did not resolve at `v0.9.9`, `v0.9.6`, `v0.5.0` or `v0.1.0` of 102 refs / 51 tags. **The GPL-2.0-or-later conversion is asserted for `main` as read on 2026-12-07 and for nothing else.** ⚠️ **This gap expires: re-measure before any engagement relies on it.**
+- **`1069-G3`** — 🔴 **`ERRU` = 0 repositories** on two independent queries, and **whether any Member State other than the UK publishes its national register client was not established.**
+- **`1069-G4`** — **Korea, India, ASEAN, Australia, New Zealand and Taiwan were not measured on this plane at all.** APAC yielded China (noise only) and Japan (one unlicensed artefact). India's **National Permit** and state **RTO** regimes, and Australia's **NHVR** accreditation, were not reached.
+- **`1069-G5`** — **563 of the 575 `FMCSA` repositories were counted and never attributed** (top 12 only). `fleet compliance` (**506**), `trucking compliance` (**76**) and `motor carrier` (**145**) were counted but **not swept**. **The largest unattributed volume this KB has carried forward in one pass.**
+- **`1069-G6`** — **no third-party code was executed.** `dvsa/vol-app` (~215 MB PHP) was read **statically**; of the 100 `SKILL.md` files, **one was read in full (5,507 B) and 99 by title only**.
+- **`1069-G7`** — ⛔ **BLOCKING FOR P541: the common risk-rating formula in the Annex to Implementing Reg (EU) 2022/695 was NOT read.** It is the single highest-value unread document on this plane — a published, computable formula that decides a licence. **Start that engagement from the Official Journal, not from this KB.**
+- **`1069-G8`** — **Canada not measured — EIGHTH consecutive pass** (NSC safety fitness certificate, Ontario **CVOR**); **Mexico's SCT/SICT** carrier permits likewise; **no Mercosur instrument on operator admission was read.**
+- **`1069-G9`** — the **2.5-tonne scope expansion of 1 July 2026** is secondary-sourced and **its transitional provisions were not read**. It is the pass's most commercially significant date and the least verified.
+- **`1069-G10`** — **`OFBiz`, `Odoo`, `Fleetbase` and `ERPNext` licences were NOT byte-read** this pass, although they are named as the adjacent ERP/TMS bases. **NINTH consecutive fleet pass deferring OFBiz and Dolibarr module-by-module.**
+- **`1069-G11`** — **no market-size figure exists for operator-licensing compliance software**, 17th consecutive fleet pass without a figure for the duty. **The right denominator is the number of licensed undertakings per jurisdiction, and no source in this pass gave it.**
+
+#### Gap register — pase 29
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Primary regulatory text (EUR-Lex, ec.europa.eu, corte.be) | 🔴 **HTTP 000 ×4. 23rd consecutive fleet pass.** Network items now: `eur-lex.europa.eu`, `transport.ec.europa.eu`, `corte.be` (new), plus the fleet's inherited list |
+| 2 | Annex to Implementing Reg (EU) 2022/695 — the risk-rating formula | ⛔ **UNREAD AND BLOCKING. Highest-value document on the plane. Nominated #1 for pase 30** |
+| 3 | Trenova per-version `Change Date` | ⚠️ **Open and TIME-SENSITIVE.** Re-measure; do not inherit |
+| 4 | ERRU open-source presence beyond the UK | 🔴 Zero found; not exhaustively established |
+| 5 | Korea / India / ASEAN / Australia / NZ / Taiwan on this plane | 🔴 Unmeasured |
+| 6 | Canada (NSC, CVOR) + Mexico (SCT/SICT) | 🔴 **Unmeasured, 8th consecutive pass** |
+| 7 | 563 unattributed `FMCSA` repos + `fleet compliance` 506 + `trucking compliance` 76 | ⚠️ Counted, unswept |
+| 8 | OFBiz / Odoo / Fleetbase / ERPNext licence byte-reads | ⚠️ **9th consecutive deferral** |
+| 9 | 2.5 t scope expansion (1 July 2026) transitional provisions | ⚠️ Secondary-sourced |
+| 10 | FINOS / Linux Foundation 2026 report | 🔵 **RETIRED by pase 28 (`1066-R1`) — NOT reopened** |
 
 ## Globant positioning
 

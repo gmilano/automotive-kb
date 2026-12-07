@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,71 @@ updated: 2026-12-06
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🪪 New on 2026-12-07 (nineteenth pass, pase 29) — **P540–P544**, the road transport operator licensing plane. **Every recipe below is shaped by `N206` (a licence can convert by date, so the licence is measured at the commit, not at the project) and by `N203` (the supply is named after the enforcing agency, not the duty). The first recipe is unusual for this KB: the knowledge layer is already written, Apache-2.0 and 100 files deep — the work is EXTENSION and EVIDENCE, not construction.**
+
+## P540 🆕 — The operator-licence compliance agent, extended from the only permissive skill set on the plane (North America first, and the hard part is already done) *(nueva, pase 29 — base)*
+
+**The base, and do not rebuild it:** [`x3allamerican/skills`](https://github.com/x3allamerican/skills) — **Apache-2.0, 11,357 B / `c71d239df917` (canonical, byte-and-hash verified)**, `v1.0.0`, **100 `SKILL.md` files in 12 tiers**, 803 KB. It already contains the duty: **`operating-authority-and-registration`** (read in full, 5,507 B: USDOT via the Unified Registration System; **MC / MX / FF** at **$300**; private carriers MC-exempt; **BOC-3** process agent per state; **MCS-90** on every hazmat policy; **BMC-91/91X** at **$750K** general freight and up to **$5M** hazmat), plus `dot-audit-readiness`, `new-entrant-safety-audit-prep`, `csa-bsi-scoring`, `dataq-disputes`, `fmcsa-portal-navigation`, `dot-investigation-types`.
+
+**Wiring:**
+1. **Fork and keep the Apache-2.0 NOTICE.** Drop `skills/` into the agent's skill directory (`.claude/skills/`, `~/.cursor/skills/`), or `npx skills add x3fleetsafety/skills` — ⚠️ **that owner 422s in the search API but is live by `git ls-remote`, and its `LICENSE` hash is identical: it is the same repository behind a rename redirect (`N204`).**
+2. **Register access:** [`arthurtyukayev/python-safer`](https://github.com/arthurtyukayev/python-safer) (**MIT, 1,063 B**) as the SAFER client. ⚠️ **Last pushed 2025-01-04 — pin it, write your own contract test against the live page, and expect to maintain the scrape (`N212`).**
+3. **Evidence spine:** every answer the agent gives is written to an append-only record carrying `{usdot, mc, question, skill_file, skill_sha256, answer, retrieved_at, source_url}`. **The `skill_sha256` is not decoration — it is what lets you prove in an audit which version of the guidance you acted on.**
+4. **Boundary (the rule P19 set and this plane does not relax):** the agent **computes, assembles and recommends**; **FMCSA grants authority**. Never render an agent output as a determination.
+
+**Why it is worth doing:** the knowledge layer that would normally cost the engagement its first six weeks already exists under a licence Globant can build on, and it has **five stars** — so no client has seen it.
+
+## P541 🆕 — The ERRU risk-rating engine, built from a formula the regulator published and nobody implemented (EMEA, and it is the highest-value gap on the plane) *(nueva, pase 29 — regional)*
+
+**The gap, measured:** `ERRU road transport undertakings` **0** · `ERRU register` **0** · `OLBS operator licence` **0** · `carrier safety measurement system` **0**; **6 of 6 invented negative controls dead**. **No open client, schema, mock or fixture exists for the register that decides whether a European haulier may trade.**
+
+**The asset nobody used:** **Commission Implementing Regulation (EU) 2022/695** lays down *the common formula for calculating the risk rating of a transport undertaking* **in its Annex**; **Commission Implementing Decision (EU) 2026/907 (27 Apr 2026, OJ 29 Apr 2026)** sets the standard reporting form for checks triggered by that rating, under **Art. 17(1) of Reg (EC) 561/2006** and **Art. 9 of Directive 2006/22/EC**; **Commission Reg (EU) 2016/403** classifies the serious infringements that lead to loss of **good repute**; **Reg (EC) 1071/2009** (as amended by **Reg (EU) 2020/1055**) sets the four conditions — establishment, good repute, financial standing, professional competence.
+
+**Wiring:**
+1. **Read the Annex of 2022/695 FIRST and transcribe the formula with its article number beside each term.** ⛔ **BLOCKING PREREQUISITE: this pass could NOT read it — `eur-lex.europa.eu` returned HTTP 000 (`1069-G7`). Do not start this recipe from the KB; start it from the Official Journal.**
+2. **Domain model, ~5 fields per infringement:** `{undertaking_id, infringement_class (per 2016/403), gravity, date, check_type}` + derived `risk_band`. Lift the surrounding entity shapes from [`dvsa/vol-app`](https://github.com/dvsa/vol-app) (**MIT, 1,090 B / `d45268efc3e9`**, ~215 MB PHP, pushed 2026-12-06) — **the only public example on Earth of what an operator-licensing system actually holds.** Read it as a model; do not deploy it.
+3. **Output the 2026/907 standard form**, not a dashboard. The form is the deliverable because the form is what the enforcement authority must record.
+4. **Guardrail:** the engine produces a **band and an evidence pack**; the Member State's competent authority rules on good repute and withdrawal.
+
+**Target scope expansion to lead with (`N211`):** **since 1 July 2026, Reg 561/2006 reaches international and cabotage goods carriage above 2.5 t** — a population of van operators with no compliance function, already in scope. ⚠️ Secondary-sourced.
+
+## P542 🆕 — The ANTT/RNTRC integration, because Brazil is the one jurisdiction on this plane with an actual interface (LATAM) *(nueva, pase 29 — regional)*
+
+**Why LATAM leads here and nowhere else (`N213`):** ANTT **publishes webservices**, so someone wrapped them. The EU has a register with no client; the US has a lookup with rotting scrapers; Brazil has an API.
+
+**Wiring:**
+1. **Start from** [`stoix-dev/antt-webservices-postman`](https://github.com/stoix-dev/antt-webservices-postman) — **MIT, 1,079 B / `908e8a10ab15`**, © 2026 Facilisys LTDA (Stoix), pushed **2026-09-13**. It is a runnable Postman collection for **CIOT (`pefServices`)**, **RNTRC** and ANTT open data. **Generate the client from the collection; do not hand-write the HTTP layer.**
+2. **Geospatial layer, optional:** [`duduluiss/geologistica-qgis`](https://github.com/duduluiss/geologistica-qgis) (pushed 2026-11-30) spatialises official Brazilian transport/cargo/fleet data. ⚠️ **Copyleft AND ambiguous: header says GPL v3, grant says "version 2 or later", and the 750 B file is a notice stub, not the licence body (`N214`). Keep it in a separate process behind an interface, or get a lawyer's read first.**
+3. ⛔ **Do NOT vendor** [`AurocaAmaFarofa/Automacao-Antt`](https://github.com/AurocaAmaFarofa/Automacao-Antt) — on-plane, pushed 2026-10-26, and **no licence, proved by 18 probes**. Read it for the endpoint shapes; write your own.
+4. **Cross-border value:** pair with the `mexico-cross-border-operations` skill from P540's base for USMCA lanes.
+
+## P543 🆕 — The TMS build on Trenova, with the licence measured at the commit (global, and the recipe exists because the answer changed three weeks ago) *(nueva, pase 29)*
+
+**The base:** [`emoss08/Trenova`](https://github.com/emoss08/Trenova) — **199★**, pushed 2026-12-03, AI-driven asset-based TMS. **GitHub says `NOASSERTION`. It is Business Source License 1.1 — 4,454 B / `145bf5f13a94` — with `Change Date` 2026-11-16 and Change License GPL v2-or-later. The date fired 21 days before this pass, so `main` as read on 2026-12-07 is GPL-2.0-or-later (`N206`).**
+
+**Wiring, and step 1 is not optional:**
+1. **On the day you commit: `curl` the `LICENSE` at your exact pinned SHA, record bytes + sha256 + the `Change Date` line in the engagement file.** The licence says the Change Date *"may vary for each version"*, and `LICENSE` did **not** resolve at `v0.9.9`, `v0.9.6`, `v0.5.0` or `v0.1.0` (`N207`). **"Trenova is GPL now" is not a property of the project.**
+2. **Decide the deliverable shape from that measurement, not from the star count.** GPL-2.0-or-later ⇒ fine for an **internally operated platform**; **not** for proprietary software shipped to a client. If the client needs proprietary, use Trenova as the reference implementation and build on Apache **OFBiz** instead. ⚠️ **OFBiz, Odoo, Fleetbase and ERPNext licences were NOT byte-read this pass — gap carried.**
+3. **Compose the compliance layer from P540** on top, keeping the Apache-2.0 skills in a separate module so the copyleft boundary is a process boundary.
+
+## P544 🆕 — The guardrail recipe: the licence-drift monitor that prevents the incident this plane is built to cause *(nueva, pase 29 — guardrail, "la receta que evita el incidente")*
+
+**The incident this prevents, and it is not hypothetical — it is this pass:** a KB, a proposal or an architecture document asserts "repo X is open source / is not open source", and **the statement silently becomes false** because (a) a **BSL `Change Date` fired** with no commit (`N206`), (b) a **per-version Change Date differs** from `main` (`N207`), (c) **GitHub's classifier says `NOASSERTION`** over a real and restrictive licence (fleet corrections 15 and 16 landed this pass), (d) the **header version contradicts the grant version** (`N214`), or (e) **two repository names are one artefact** and the tier is double-counted (`N204`).
+
+**Wiring — a scheduled job, ~60 lines, no dependencies:**
+1. **Inventory:** every third-party repo in the engagement, pinned to a commit SHA.
+2. **Per repo, per run:** `curl -sL -o f https://raw.githubusercontent.com/{repo}/{sha}/LICENSE` over the probe matrix this KB uses — **branches `main`/`master`/`develop` × names `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `LICENCE`, `license`, `apache-2.0.LICENSE`, `LICENSE-MIT`** (pase 28 and `technology`-29 each added a name and a branch to this matrix). Record **`stat -c%s`** bytes — **never `$(...)`, which eats the trailing newline and shifts every count by one (`technology`-29's law, confirmed again this pass on Trenova: 4,454 vs 4,453)** — plus **sha256**.
+3. **Assert five things, and fail the build on any of them:**
+   - the **sha256 changed** since the last run;
+   - the file contains **`Change Date`** and that date is **≤ today** (⚠️ or is within 90 days — warn before it fires, not after);
+   - the **header licence version ≠ the version in the grant sentence**;
+   - the file is **< 2,000 B while naming GPL/AGPL/EPL/MPL** (a notice stub, not the body — the repository is not shipping the terms);
+   - **two inventory entries share a licence sha256 and a byte count** (likely one artefact under two names — reconcile before counting either).
+4. **Also record the absence positively:** when all probes 404, write **"NO LICENCE — absence proved by N probes"** with the matrix size, exactly as this pass did for three repositories. **An unproved absence and a proved absence are different facts.**
+5. **Output:** a dated line per repo in the engagement file. **The artefact is the history, not the current state** — it is what lets you say which licence you relied on in which month.
+
+**Why this is the guardrail of the pass:** every other recipe here depends on a licence statement, and this plane proved that a licence statement can go stale **while the repository sits untouched**. ⇒ **Measure licences on a schedule, not at the start of a project.**
 
 ## 🎓 New on 2026-12-06 (eighteenth pass, pase 28) — **P535–P539**, the driver training, testing and instructor-accreditation plane. **Every recipe below is shaped by `N186` (ask what the duty's actor is CALLED before concluding there is no supply) and by `N190` (on a plane whose payload is the state's own examination content, the repository's licence covers the code and says nothing about the data). The first recipe is unusual for this KB in that the hard part is already built and MIT: the work is conformance, not construction.**
 
