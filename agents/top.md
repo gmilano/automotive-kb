@@ -3121,3 +3121,97 @@ defective and the anchored column, because older rows in this KB were recorded n
   (Tapák et al., *Energies* 2023, 16(19):6861) was **read only through secondary summaries**. Its headline
   figures are attributed, not verified. **Escalate as an environment request** — cumulative with passes
   29–38 of the fleet.
+
+## 🛑 New on 2026-12-08 (**twenty-fifth pass**, pase 35) — the **mandated automatic-emergency-braking** plane: the duty's own regulator **proposed postponing it eleven days ago**, the instrument number `FMVSS 127` returns **ZERO repositories**, and the best artefact on the plane has **zero stars** and reproduces the exact failure mode the regulator cites
+
+🥇🥇 **The first plane in this KB whose compliance artefact is not a FILE.** Every plane measured so far —
+OBFCM counters, odometer registers, tachograph records, mileage certificates, recall notices — produces a
+**document or a data readout**, and the question was always *"who may receive it, and is the encoding
+published?"* **Mandated AEB produces a stopped car.** The duty binds the vehicle manufacturer, is verified
+on a **test track with robot platforms and soft targets**, and emits **no artefact anybody can parse**.
+⇒ ***!!! **`1078-G3` — THIS IS THE CONTROL CASE THAT FALSIFIES THE INHERITED "FORMAT GATE" AS A GENERAL
+LAW.** Pase 31 measured a **372×** supply difference and attributed it to **permission**. Pase 34 corrected
+that to **"format dominates permission — ask whether the ENCODING is published."** On this plane **neither
+variable is binding**: no permission is required of anyone, and the test procedures are published (US
+**Federal Register**, **Euro NCAP** protocol PDFs, **UNECE** R152 text) — ⚠️ *attributed, not verified; all
+three domains returned HTTP 000 this pass.* **And open supply is still three repositories at 0–1★.**
+📌 **§174 — ask FIRST whether the compliance artefact is a FILE. If the duty's output is a physical event,
+open supply will be absent no matter how open the permission and the format are — and what the client needs
+is not a reader but the EVIDENCE PIPELINE wrapped around a physical test.*** !!!
+
+🥇 **`1078-G1` — THE REGULATOR IS RETREATING, AND IT IS THE ONLY REGION WHERE THE DUTY WAS NEVER IN FORCE.**
+**NHTSA published an NPRM on 2026-11-27** (**91 FR 76683**, Docket **NHTSA-2026-2476**, RIN **2127-AM69**)
+proposing to move **FMVSS 127** from **2029-09-01 → 2031-09-01**, with small-volume manufacturers,
+final-stage manufacturers and alterers to **2032-09-01**; **comments close 2027-01-26**. The stated
+rationale includes uncertainty about real-world safety effect and **concern that the requirements produce
+FALSE ACTIVATIONS which could themselves cause rear-end crashes**, and it follows Alliance for Automotive
+Innovation litigation **held in abeyance** in the D.C. Circuit. **The 2029-09-01 date remains in force until
+a final rule changes it.** **Eleven days old at measurement.**
+
+### The agent tier of the mandated-AEB plane — **eight real rows, and the best one has zero stars**
+
+All eight verified on **2026-12-08** through `search/repositories` with `repo:<slug>` (stars, SPDX,
+`archived`, `pushed_at` in one call — still the best channel). **Licence files byte-read**; constants in
+`compose/code/p1078-mit-grant-reconciler/constants.tsv`.
+
+| Artefact | Repo | Licence | ★ | Last push | What it actually is |
+|---|---|---|---|---|---|
+| **`r152-aeb-scenario-tests`** 🥇 | https://github.com/LUOaini1213/r152-aeb-scenario-tests | **MIT** (1,067 B / `b8706e9c1630`) | **0** | 2026-11-08 | **The only artefact on the plane that starts from the regulation.** Runs R152 + Euro NCAP CCRs/CCRm/CCRb in **esmini**, requirements clause-annotated in `aebtest/regulations.py` |
+| `openpilot` | https://github.com/commaai/openpilot | **MIT** (1,059 B / `716ce815a046`) | **64,343** | 2026-12-08 | A shipping ADAS stack — **not a compliance artefact**, and not a vehicle manufacturer's submission |
+| `carla-aebs` | https://github.com/kpandey008/carla-aebs | **MIT** (1,072 B / `88a3e4f84892`) | 48 | 2021-01-31 | AEB implemented inside CARLA. **Stale 5 years** |
+| `Automatic-Emergency-Braking` | https://github.com/kuldeepbishnoi/Automatic-Emergency-Braking | **MIT** | 40 | 2021-02-24 | Deep-learning AEB coursework. **The most-starred thing named after the duty.** Stale 5 years |
+| `Dual-AEB` | https://github.com/ChipsICU/Dual-AEB | **MIT** (1,065 B / `0b8946a4e4fa`) | 23 | 2025-02-27 | Research code accompanying a Dual-AEB paper |
+| `EmergencyBrakingSystem.jl` | https://github.com/sisl/EmergencyBrakingSystem.jl | **MIT** | 16 | 2020-04-03 | Stanford ISL pedestrian-avoidance AEB in Julia. **Stale 6 years** |
+| `evidence-trail` | https://github.com/qianyi0206/evidence-trail | **MIT** (1,056 B / `1126322e2cc8`) | 1 | 2026-09-16 | Document-evidence agent, ships a **GB 39901 demo** — the only artefact naming China's instrument |
+| `warrant` | https://github.com/PDGamerSG/warrant | 🔴 **NONE** | 0 | 2026-11-30 | *"Which braking tests still count after this software change?"* — **asks exactly the right question and cannot be used: no licence** |
+
+🔴 **Read the column, not the rows: the tier named after the duty is STUDENT WORK.** Excluding `openpilot`
+(which is a product, not a compliance artefact) the **entire** open AEB tier peaks at **48★**, and the two
+highest-starred entries have been **stale for five years**. Nothing here is a manufacturer's evidence
+pipeline, a technical service's dossier builder, or a track-test harness.
+
+🥇🥇 **`1078-A1` — THE BEST ARTEFACT ON THE PLANE HAS ZERO STARS, IS WRITTEN IN CHINESE, AND INDEPENDENTLY
+REPRODUCES THE EXACT FAILURE MODE THE US REGULATOR CITES AS ITS REASON TO POSTPONE.**
+`LUOaini1213/r152-aeb-scenario-tests` sources its requirements from **EUR-Lex consolidated text OJ L
+2024/2497 (UN R152, 02-series, Supplement 3)** and **Euro NCAP *Crash Avoidance — Frontal Collisions*
+Protocol v1.2 (2026-07)**, cites the clause for every number in code, and measures:
+
+| What it measured | Result |
+|---|---|
+| R152 §5.2.1.2 braking demand ≥ 5 m/s² (literal reading) | **12 of 19 points fail** on the upstream default parameters |
+| R152 collision-speed limits, 6 official points | all within limits on both parameter sets |
+| Pressure angle at +0.2 s added latency, τ 0.4 s | **4 of 6 official points exceed** the limit before re-tuning; 0 after |
+| **1-frame phantom target at TTC 1.8 s** | **6 m/s² false braking, 10.8 km/h speed lost** |
+| Single-bit frame corruption, signal level | **313 false/early brakings without AUTOSAR E2E; 0 with it** |
+| 100 ms full-bus burst near brake onset | 30 of 330 combinations exceed (worst 38.0 km/h vs 35 limit) |
+
+⚠️⚠️ **NOT CITABLE AS EVIDENCE ABOUT REAL VEHICLES, AND THE AUTHOR SAYS SO FIRST.** Thresholds and plant
+model are the author's own project assumptions, the README **explicitly disclaims any R152 or Euro NCAP
+conformity claim**, and **AI-assisted authorship is declared**. **Cite it as an artefact and as a method —
+never as a measurement of how real AEB behaves.** 🔵 **What is nonetheless remarkable is the coincidence of
+direction:** a 0★ repository and a US federal rulemaking **independently identify false activation as the
+binding problem**, and the repository is the one with a reproducible harness attached.
+
+🔵 **`1078-M3` — star count is misleading on this layer for the THIRD distinct reason.** Pase 34 found a
+**1★** repo was the only licence-clean path. Here the figure is **0★** — and the artefact is not merely
+licence-clean, it is the only one that **starts from the regulation's text instead of from a dataset**.
+📌 **On regulated planes, popularity measures reuse by hobbyists; it does not measure proximity to the duty.**
+
+### 🔴 Declared gaps — twenty-fifth pass (pase 35)
+
+- 🔴 **ZERO agents for the duty's actual buyers.** Nothing open addresses the **technical service's dossier**
+  (EMEA type approval) or the **manufacturer's self-certification evidence file** (North America). The
+  plane's only artefact asking that question, `PDGamerSG/warrant`, is **unlicensed**.
+- 🔴 **`"FMVSS 127"` → 0 repositories; `"FMVSS127"` → 0.** The duty governing light vehicles in the largest
+  single auto market by revenue has **no open artefact that names it**. Measured, not inferred.
+- 🔴 **openPASS — the one open platform purpose-built for prospective ADAS/AEB effectiveness assessment —
+  could not be measured at all.** See `repos/foundations.md` Layer AC: absent from GitHub under three
+  probed names, and its canonical host returned HTTP 000.
+- ⚠️ **No LATAM- or North-America-origin artefact on this plane.** The eight rows are US, Spanish, Indian
+  and Chinese in origin; **Brazil, which has the earliest live stage of the duty, publishes nothing.**
+  **Declared, not inferred.**
+- ⚠️ **The Brazilian CONTRAN resolution NUMBER was not identified**, and its normative status is
+  **conflicted** in sources — see `intel/market.md` LATAM. Dates used here are **attributed**.
+- ⚠️ **`www.federalregister.gov`, `www.govinfo.gov`, `cdn.euroncap.com`, `unece.org`, `www.gov.br` and
+  `gitlab.eclipse.org` all failed DNS resolution (HTTP 000 / ENOTFOUND)**, so **every regulatory text in
+  this section is attributed to secondary coverage, not read.** **Eleventh consecutive fleet pass.**

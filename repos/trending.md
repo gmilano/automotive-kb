@@ -8,6 +8,98 @@ updated: 2026-12-08
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-08 (twenty-fifth pass, pase 35) — the AEB substrate: **pase 34's refutation of N138's MIT constant was itself wrong, and the mechanism is 12 bytes of title line** — plus a new licence family (MPL-2.0), a 50-byte gap decomposed to the byte, and the first time `ls-remote` and a 422 AGREE about absence
+
+🥇🥇🥇 **`1078-R1` — THE INHERITED CONSTANT WAS RIGHT AND THE PASS THAT REFUTED IT WAS SAMPLE-BOUND. THIS IS
+THE MOST REUSABLE THING THIS PASS MEASURED.** `intel/trends.md` **N138** (pase 23) published the MIT grant
+as **1,020 B / `fe2a9817987f`**. Pase 34 shipped `p1077-mit-grant-normaliser` and concluded: *"None of the
+six is 1,020 B. N138's constant is not reproducible from N138's own sentence."* **Run pase 34's OWN
+`anchored_ws` recipe on this pass's seven-file corpus and it returns exactly 1,020 B / `fe2a9817987f`.** The
+classes separate with no residue:
+
+| structural class | inherited `anchored_ws` | the measured difference |
+|---|---|---|
+| **untitled** — `commaai/openpilot`, `commaai/opendbc` | **1,020 B / `fe2a9817987f`** | **N138's constant, reproduced** |
+| **titled** — 4 repos | 1,032 B / `7c9b48b52dec` | **+12 B, and 12 B is exactly `MIT License\n`** |
+| **wrapped notice** — `carla-simulator/carla` | 1,049 B / `1353ed3fa3ae` | **+17 B, and it is the HOLDER's name**: `Barcelona (UAB).` |
+
+**Pase 34's three files were all titled.** Its refutation was **sample-local** — the exact failure mode N138
+itself warned about, one level up. 📌 **§175 — BEFORE DECLARING AN INHERITED CONSTANT UNREPRODUCIBLE,
+CLASSIFY THE SAMPLE. A constant that holds on 2 of 7 files is not broken, it is SCOPED.** Pase 34's §171
+said *"suspect the RECIPE before the licence"*; **the missing third option is the SAMPLE.**
+
+🥇🥇 **`1078-R2` — AND THERE *IS* A REAL DEFECT IN THE INHERITED RECIPE, WHICH ONLY THE THIRD CLASS
+EXPOSES.** The copyright anchor is **line-oriented**. CARLA's notice **wraps onto a second line**, so the
+anchor strips line one and **`Barcelona (UAB).` survives into what the tool calls "the grant"** — the
+normalised constant silently carries the copyright holder, which is the one thing normalisation exists to
+remove. 📌 **§176 — A LINE-ORIENTED ANCHOR CANNOT SEE A WRAPPED FIELD, and the holder names long enough to
+wrap are precisely the institutional ones: universities, research centres, agencies.** 🔵 **Third industry,
+same defect family: education-p1076's oracle priced the title line at 10 bytes (`The MIT License (MIT)` vs
+`MIT License`); here it is 12. The title line has now broken licence identity in THREE industries — treat
+it as a known class, not a discovery.**
+
+✅✅ **Shipped and green: `compose/code/p1078-mit-grant-reconciler/` — stdlib only, `python3 -I`, **34
+invariants, exit 0**, and it **IMPORTS** the pase 34 module via `importlib` instead of copying it**, so a
+correction there propagates here. **Four of the 34 invariants assert the inherited module's behaviour
+directly**, including that it leaks the holder on a wrapped notice and that this recipe does not. With the
+optional title and the **whole notice block** removed: **7 files, 7 unrelated owners, 3 continents, 3
+structural classes → ONE normalised class at 1,020 B / `fe2a9817987f`, attribution clause kept on every
+row.** ⚠️ **`constants.tsv` carries BOTH the v1077 and v1078 grant columns — DO NOT reassign the old
+column; this KB has rows recorded against it.**
+
+🟢🟢 **`1078-M1` — NEW LICENCE FAMILY ANCHORED: MPL-2.0, the first file-level-reciprocal family in this KB.**
+Two copies, one grant, **50 bytes apart**, decomposed **exactly**: **+52 B** for an appended
+`\n\nCopyright (c) 2022 The scenariogeneration Authors.`, **−1 B** for a **trailing space on line 38** of
+esmini's copy, **−1 B** because pyoscx's file has **no final newline**. Net **+50**. Raw:
+**`esmini/esmini` 16,726 B / `fab3dd6bdab2`** and **`pyoscx/scenariogeneration` 16,776 B / `0ed72e9a9ccd`**;
+**both normalise to 15,565 B / `a7fae6cb34ec`**. 📌 **Two of the three non-appended bytes are INVISIBLE in
+every diff viewer and every review — a trailing space and an absent final newline. Same lesson as
+education-p1076's UTF-8 BOM, different disguise.** ⚠️ **MPL-2.0 is NOT MIT/Apache/BSD and the two most
+useful rows on this layer carry it: modifications to those files must be published. Say so in the proposal.**
+
+🔴 **`1078-M2` — AN IDENTITY TRAP, MEASURED DIRECTLY.** `commaai/openpilot` and `commaai/opendbc` have
+licence files of **identical length, 1,059 B**, and **different hashes** (`716ce815a046` vs `6543c4a66b46`).
+**The entire difference is the year — 2018 vs 2020 — which has the same width.** 📌 **BYTE COUNT IS NOT AN
+IDENTITY. Always carry the hash.** 🟢 **Inherited constant reproduced from a third owner: Apache-2.0
+canonical 11,357 B / `c71d239df917`** in `autowarefoundation/autoware` (education-p1076 anchored it in
+`ethyca/fides` and `walt-id/waltid-identity`).
+
+🔴🔴 **`1078-X1` — THE FIRST TIME `ls-remote` AND A 422 AGREE ABOUT ABSENCE, AND IT EXPOSES A METHOD DEFECT
+IN THIS WHOLE KB.** `eclipse-openpass/opSimulation` returned **422 from `search/repositories`** *and*
+**`git ls-remote` exit=128**, identical to an invented control — as did `eclipse/openpass` and
+`openPASS-Project/openPASS`. Pase 34's §172 warns that a 422 is not evidence of non-existence; **here the
+second channel concurs**, which is new: in education-p1076 the two channels *disagreed* and that disagreement
+was the rename detector. 📌 **Refined rule: `ls-remote` exit=0 + 422 ⇒ RENAMED. `ls-remote` exit=128 + 422
+⇒ NOT ON GITHUB AT ALL — which is not the same as "does not exist."** 🔴 **openPASS is an Eclipse project;
+its canonical GitLab host returned HTTP 000, so its licence and activity are UNMEASURED and declared.
+⇒ EVERY CENSUS IN THIS KB IS GITHUB-ONLY, so openPASS, openMDM, Kuksa and the Eclipse SDV projects have
+never been visible to any of them. A method defect, not a supply finding.**
+
+🔴 **`1078-N1` — NOISE SERIES #37** (education-p1076 closed at **#36** — **do not reassign**). `AEBS` → **387
+repositories**, and the collision is **an acronym from an unrelated domain**:
+**`OleksandrKucherenko/binding-tc`, 32★, is "AEB — Android Easy Binding"**, a view-property binding library.
+Also in the top results: **`Don-No7/Hack-SQL` at 155★** (an SQLite dump that matched on incidental text) and
+an inventory of **Tunisian-Arabic NLP resources**. 🔵 **Distinct from #35 (a personal first name, `APAAR`)
+and #36 (an OR'd unquoted common noun): here the acronym is a REAL acronym — of something else.**
+🟢 **Clean contrast from the same pass: `"UN R152"` → 2 at ~100 % precision, `"GB 39901"` → 1,
+`"FMVSS 127"` → 0.**
+
+🔵 **Channel status, reconfirmed and unchanged.** **`curl -sI` is still dead — EIGHTH consecutive pass, and
+the scheduled prompt still prescribes it.** Files: `curl -s -o FILE -w '%{http_code}'`. Repos: the **exit
+code** of `git ls-remote -h "$URL" >/dev/null 2>&1`, **never piped through `wc -l`**, which nullifies `$?`.
+`search/repositories` with `repo:<slug>` remains the best single channel — stars, SPDX, `archived`, `fork`
+and `pushed_at` in one call — while `gh api repos/<owner>/<repo>` still returns "not enabled" for
+non-attached repositories. 🔴 **Primary-source gap, ELEVENTH consecutive fleet pass: HTTP 000 / ENOTFOUND on
+`www.federalregister.gov`, `www.govinfo.gov`, `cdn.euroncap.com`, `unece.org`, `www.gov.br` and
+`gitlab.eclipse.org`. Escalate cumulatively with passes 29–39.**
+
+🔵 **Nominations for pase 36, from the metrology side:** **(a)** **extend the reconciler to the MPL-2.0
+path** — it converges at 15,565 B / `a7fae6cb34ec` but is **not yet invariant-covered**; **(b)** **a notice
+block with no blank line separator, and `SPDX-License-Identifier:` headers in place of a notice** — the two
+structural classes the reconciler does not yet classify; **(c)** **read `nutonomy/nuscenes-devkit`'s licence
+by hand** (2,826★ reporting NOASSERTION), and **(d)** **re-measure `ApolloAuto/apollo`**, the only
+permissive row on Layer AC with no push since 2026-04-16.
+
 ## 2026-12-08 (twenty-fourth pass, pase 34) — the OBFCM substrate: **the 1★ artefact is the ONLY licence-clean path and it has `dependencies = []`, while the layer's most-cited library is GPL-2.0** — and an inherited MIT constant turns out to be **unreproducible from its own published sentence**
 
 🥇🥇 **`1077-M1` — STAR COUNT IS ACTIVELY MISLEADING ON THIS LAYER, AND THE MEASUREMENT IS CHEAP.**

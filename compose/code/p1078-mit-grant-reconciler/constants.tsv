@@ -1,0 +1,35 @@
+# p1078-mit-grant-reconciler — licence constants measured on the mandated-AEB plane
+# automotive pase 35 (twenty-fifth pass), 2026-12-08. Channel: raw.githubusercontent.com/<slug>/HEAD/<file>
+# fetched with `curl -s -o FILE -w '%{http_code}'` (curl -sI is dead in this environment, 11th consecutive pass)
+#
+# grant_v1077_* = pase 34's inherited `anchored_ws` recipe (p1077-mit-grant-normaliser).
+# grant_v1078_* = this pass's title-aware + wrapped-notice-aware recipe.
+# BOTH COLUMNS ARE KEPT ON PURPOSE. Do NOT reassign v1077 values to v1078: the KB
+# carries rows written against the v1077 constants and they must stay auditable.
+slug	licence_file	spdx_api	raw_bytes	raw_sha12	structural_class	grant_v1077_bytes	grant_v1077_sha12	grant_v1078_bytes	grant_v1078_sha12	stars	pushed
+commaai/openpilot	LICENSE	MIT	1059	716ce815a046	untitled	1020	fe2a9817987f	1020	fe2a9817987f	64343	2026-12-08
+commaai/opendbc	LICENSE	MIT	1059	6543c4a66b46	untitled	1020	fe2a9817987f	1020	fe2a9817987f	3631	2026-12-08
+carla-simulator/carla	LICENSE	MIT	1133	41dfdc66f64b	wrapped-notice	1049	1353ed3fa3ae	1020	fe2a9817987f	14788	2026-12-08
+LUOaini1213/r152-aeb-scenario-tests	LICENSE	MIT	1067	b8706e9c1630	titled	1032	7c9b48b52dec	1020	fe2a9817987f	0	2026-11-08
+kpandey008/carla-aebs	LICENSE	MIT	1072	88a3e4f84892	titled	1032	7c9b48b52dec	1020	fe2a9817987f	48	2021-01-31
+ChipsICU/Dual-AEB	LICENSE	MIT	1065	0b8946a4e4fa	titled	1032	7c9b48b52dec	1020	fe2a9817987f	23	2025-02-27
+qianyi0206/evidence-trail	LICENSE	MIT	1056	1126322e2cc8	titled	1032	7c9b48b52dec	1020	fe2a9817987f	1	2026-09-16
+#
+# Non-MIT families anchored this pass (not inputs to the MIT recipe above).
+# MPL-2.0 is NEW to this KB: first file-level-reciprocal family anchored here.
+esmini/esmini	LICENSE	MPL-2.0	16726	fab3dd6bdab2	mpl-canonical	-	-	15565	a7fae6cb34ec	958	2026-12-08
+pyoscx/scenariogeneration	LICENSE	MPL-2.0	16776	0ed72e9a9ccd	mpl-plus-appended-copyright	-	-	15565	a7fae6cb34ec	393	2026-12-02
+autowarefoundation/autoware	LICENSE	Apache-2.0	11357	c71d239df917	apache-canonical	-	-	-	-	12304	2026-12-08
+#
+# Identity notes measured this pass:
+#  * openpilot and opendbc are BOTH 1059 raw bytes with DIFFERENT hashes. The whole
+#    difference is the year (2018 vs 2020), which has the same width. Byte count
+#    alone is not an identity; always carry the hash.
+#  * the MPL-2.0 50-byte gap decomposes EXACTLY as:
+#       +52 B  appended "\n\nCopyright (c) 2022 The scenariogeneration Authors."
+#        -1 B  trailing space present on line 38 of esmini's copy, absent in pyoscx's
+#        -1 B  pyoscx's file has no final newline
+#       = +50 B net. Both normalise to 15565 B / a7fae6cb34ec.
+#  * Apache-2.0 11357 B / c71d239df917 is an INHERITED constant (education p1076
+#    anchored it in ethyca/fides and walt-id/waltid-identity). Reproduced here from a
+#    third, unrelated owner.

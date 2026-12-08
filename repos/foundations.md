@@ -2518,3 +2518,85 @@ precision, while the acronym `OBFCM` drags in VR game mod menus. **Consistent wi
 - ⚠️ **`www.mdpi.com` failed DNS resolution**, so the Slovak field-test paper (Tapák et al., *Energies*
   2023, 16(19):6861) could not be read directly. Its figures below are from secondary summaries and are
   **attributed, not verified**.
+
+## 🛑 Layer AC — the **AEB scenario-and-evidence** substrate (added 2026-12-08, twenty-fifth pass, pase 35)
+
+**The inversion of every previous layer in this file.** Layers AA and AB were *empty at the top* — a
+mileage-register client tier of twelve repositories with zero stars between them, an OBFCM reader tier of
+one MIT repository at 1★. **Layer AC is the opposite: the substrate is enormous, permissive, and pushed
+today — and none of it is admissible as compliance evidence.**
+
+| Repo | Licence (byte-read) | ★ | Last push | Role on this layer |
+|---|---|---|---|---|
+| https://github.com/commaai/openpilot | **MIT** — 1,059 B / `716ce815a046` | **64,343** | 2026-12-08 | A real ADAS stack in real cars. **Aftermarket: outside the duty's scope, which binds manufacturers** |
+| https://github.com/ApolloAuto/apollo | **Apache-2.0** | **26,938** | 2026-04-16 | Full AD stack with planning/control. **Only layer member not pushed within the week** |
+| https://github.com/carla-simulator/carla | **MIT** — 1,133 B / `41dfdc66f64b` | **14,788** | 2026-12-08 | The simulator the AEB research tier actually builds on |
+| https://github.com/autowarefoundation/autoware | **Apache-2.0** — 11,357 B / `c71d239df917` | **12,304** | 2026-12-08 | Reference AD stack; **reproduces the fleet's canonical Apache constant from a third owner** |
+| https://github.com/commaai/opendbc | **MIT** — 1,059 B / `6543c4a66b46` | **3,631** | 2026-12-08 | The CAN signal layer — **the bus half of any AEB evidence chain** |
+| https://github.com/esmini/esmini | **MPL-2.0** — 16,726 B / `fab3dd6bdab2` | **958** | 2026-12-08 | **The OpenSCENARIO/OpenDRIVE player the plane's one regulation-first artefact runs on** |
+| https://github.com/pyoscx/scenariogeneration | **MPL-2.0** — 16,776 B / `0ed72e9a9ccd` | **393** | 2026-12-02 | Generates OpenSCENARIO/OpenDRIVE programmatically — **how you sweep a regulation's parameter grid** |
+| https://github.com/nutonomy/nuscenes-devkit | 🔴 **NOASSERTION** from the API | **2,826** | 2026-08-06 | Perception datasets. **Licence unreadable by the API: audit before any deliverable** |
+
+🥇 **The usable composition is the bottom two rows, not the top two.** `esmini` + `scenariogeneration`
+together give a **programmatically generated, standards-formatted scenario set with a player**, which is
+exactly what a regulation's test matrix is. **The 64,343★ row cannot be used for the duty at all** —
+`openpilot` is aftermarket software and the duty binds the **vehicle manufacturer** at type approval or
+self-certification. 📌 **The star ranking of this layer is inversely related to its regulatory usefulness.**
+
+### 🟢 Licence metrology this pass — **a new family, and an exact decomposition**
+
+🟢 **MPL-2.0 is NEW to this KB: the first file-level-reciprocal family anchored here.** Two copies, one
+grant, **50 bytes apart**, and the gap decomposes **exactly**:
+
+| component | bytes |
+|---|---|
+| appended `\n\nCopyright (c) 2022 The scenariogeneration Authors.` | **+52** |
+| trailing space on **line 38** of esmini's copy, absent in pyoscx's | **−1** |
+| pyoscx's file has **no final newline** | **−1** |
+| **net** | **+50** |
+
+**Both normalise to 15,565 B / `a7fae6cb34ec`.** 📌 **Two of the three bytes of difference outside the
+appended block are INVISIBLE in every diff viewer and every code review** — a trailing space and an absent
+final newline. **This is the same lesson education-p1076 learned from a UTF-8 BOM, in a different disguise.**
+
+🔴 **And an identity trap measured directly: `commaai/openpilot` and `commaai/opendbc` have licence files of
+IDENTICAL length — 1,059 B — and DIFFERENT hashes** (`716ce815a046` vs `6543c4a66b46`). The whole difference
+is the year, **2018 vs 2020, which has the same width**. 📌 **Byte count is not an identity. Always carry
+the hash.**
+
+### 🥇🥇 The constant this layer settles — **an inherited refutation, itself refuted**
+
+Pase 34 shipped `compose/code/p1077-mit-grant-normaliser/` and concluded that **N138's MIT constant
+(1,020 B / `fe2a9817987f`) was not reproducible**. **On this layer's corpus the inherited recipe reproduces
+it exactly** — for the two files that carry **no title line**. The three structural classes:
+
+| class | inherited `anchored_ws` | the difference, measured |
+|---|---|---|
+| **untitled** (`openpilot`, `opendbc`) | **1,020 B / `fe2a9817987f`** | **N138's constant, reproduced** |
+| **titled** (4 repos) | 1,032 B / `7c9b48b52dec` | **+12 B = exactly `MIT License\n`** |
+| **wrapped notice** (`carla`) | 1,049 B / `1353ed3fa3ae` | **+17 B of the HOLDER's name** (`Barcelona (UAB).`) |
+
+**Shipped as `compose/code/p1078-mit-grant-reconciler/` — stdlib only, `python3 -I`, 34 invariants, exit 0,
+and it IMPORTS the pase 34 module instead of copying it.** With the title line and the **whole wrapped
+notice block** removed, **all seven files from seven unrelated owners on three continents converge on
+1,020 B / `fe2a9817987f`.** `constants.tsv` carries **both** the v1077 and v1078 columns — **do not reassign
+the old column.** 📌 **§175 — before declaring an inherited constant unreproducible, classify the SAMPLE.
+A constant that holds on 2 of 7 files is not broken, it is scoped.** 📌 **§176 — a line-oriented anchor
+cannot see a wrapped field, and the holder names that wrap are precisely the institutional ones.**
+
+### 🔴 Declared channel gaps — Layer AC
+
+- 🔴🔴 **`openPASS` IS NOT ON GITHUB, AND A GITHUB-ONLY CENSUS STRUCTURALLY MISSES IT.** The one open
+  platform purpose-built for **prospective ADAS/AEB effectiveness assessment** was probed at
+  `eclipse-openpass/opSimulation`, `eclipse/openpass` and `openPASS-Project/openPASS` — **all three
+  `git ls-remote` exit=128, identical to an invented control**. Its canonical Eclipse GitLab host returned
+  **HTTP 000**, so **its licence, activity and scope are UNMEASURED and declared as a gap, not reported.**
+  📌 **Every census in this KB is GitHub-only. Eclipse-hosted automotive software — openPASS, openMDM,
+  Kuksa, SDV — is therefore systematically invisible to it. This is a method defect, not a supply finding.**
+- 🔴 **`eclipse-openpass/opSimulation` also returned 422 from `search/repositories`.** Per pase 34's §172 a
+  422 is not evidence of non-existence — **and here the `ls-remote` exit code agrees with the 422**, which
+  is the first time in this KB the two channels have **concurred on absence** rather than conflicted.
+- ⚠️ **`nutonomy/nuscenes-devkit` reports NOASSERTION.** Its 2,826★ are real; its licence is not machine-
+  readable. **Not usable in a client deliverable until read by hand.**
+- ⚠️ **`ApolloAuto/apollo` has not been pushed since 2026-04-16** — nearly eight months, while every other
+  permissive row on the layer was pushed within the week. **Reported as measured; no cause asserted.**

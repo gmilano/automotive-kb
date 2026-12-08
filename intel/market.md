@@ -10,6 +10,48 @@ updated: 2026-12-08
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🛑 What changed on 2026-12-08 — twenty-fifth pass (pase 35, the **mandated automatic-emergency-braking** plane: the first duty in this KB whose compliance artefact is a **physical event**, the regulator **proposed postponing it eleven days ago**, and the instrument number returns **ZERO repositories**)
+
+- 🥇🥇 **The control case that falsifies this KB's own supply law.** Pase 31 blamed **permission** for a
+  372× supply gap; pase 34 corrected it to **format**. Mandated AEB holds **both open** — no permission
+  needed, test procedures published — **and supply is three repositories at 0–1★**, because the duty's
+  output is **a stopped car, not a file**. 📌 **§174: ask first whether the compliance artefact is a FILE.**
+- 🥇 **Eleven-day-old news: the regulator is retreating.** NHTSA's **2026-11-27** NPRM (**91 FR 76683**,
+  Docket **NHTSA-2026-2476**, RIN **2127-AM69**) proposes **FMVSS 127** move from **2029-09-01 → 2031-09-01**
+  (small-volume/final-stage/alterers **2032-09-01**), comments closing **2027-01-26**, citing **false
+  activations**. ⚠️ **The 2029 date is still in force.**
+- 🥇 **The regional ordering inverts, and LATAM is second-earliest.** EMEA **in force** (last phase
+  **2026-07-07**, already past) · **Brazil new projects 2026-01-01** · China **GB 39901-2025** from
+  **2028-01-01** · North America **2029-09-01**, proposed **2031**. **Four different speed envelopes, so no
+  single calibration satisfies all four.**
+- 🥇 **Census: `"FMVSS 127"` → 0 · `"UN R152"` → 2 · `"GB 39901"` → 1, against 95 + 68 under the common
+  nouns.** 📌 **Second mode for the instrument-number rule: the noun finds CAPABILITY, the number finds
+  COMPLIANCE.**
+- 🥇 **The plane's best artefact has 0★, is written in Chinese, and independently reproduces the exact
+  failure mode NHTSA cites** (`LUOaini1213/r152-aeb-scenario-tests`, MIT). ⚠️⚠️ **Model-internal, all
+  conformity claims disclaimed by its author, AI-assisted authorship declared — method only.**
+- 🥇 **Same test, two products, split at the regional boundary:** EMEA a **technical service** signs ⇒ a
+  **dossier builder**; North America the manufacturer **self-certifies** ⇒ an **internal evidence file**
+  nobody external ever validates.
+- 🥇🥇 **An inherited refutation, itself refuted.** N138's MIT constant **1,020 B / `fe2a9817987f`** **IS**
+  reproducible; pase 34's refutation was **sample-bound**. The split is **exactly 12 bytes = `MIT License\n`**,
+  plus **+17 B of leaked holder name** on a **wrapped** notice. Shipped:
+  **`compose/code/p1078-mit-grant-reconciler/`**, **34 invariants, exit 0**, **7 owners → 1 class**.
+  📌 **§175 classify the SAMPLE; §176 a line-oriented anchor cannot see a wrapped field.**
+- 🟢 **New licence family: MPL-2.0** — and it is the licence of the **two most useful artefacts** on the
+  plane (`esmini`, `scenariogeneration`). **50-byte gap decomposed to the byte; both normalise to 15,565 B /
+  `a7fae6cb34ec`.**
+- 🔴 **A method defect in this whole KB: every census here is GitHub-only, and openPASS — the one open
+  platform for prospective ADAS/AEB effectiveness assessment — is not on GitHub** (exit=128 + 422) and was
+  **unreachable at its Eclipse host (HTTP 000)**. **UNMEASURED and declared.**
+- 🔴 **Noise series #37:** `AEBS` → **387**, because **`AEB` is also "Android Easy Binding"**.
+- 🔴 **Primary-source gap, eleventh consecutive fleet pass:** HTTP 000 / ENOTFOUND on
+  `www.federalregister.gov`, `www.govinfo.gov`, `cdn.euroncap.com`, `unece.org`, `www.gov.br`,
+  `gitlab.eclipse.org`. **Every regulatory text in this pass is attributed, not read.**
+- 🔴 **Brazil's CONTRAN resolution NUMBER was not identified and its status is conflicted** (*minuta* vs in
+  force). **The first LATAM deliverable is a legal reading, not code.**
+
+
 ## 🛢️ What changed on 2026-12-08 — twenty-fourth pass (pase 34, the **OBFCM / real-world fuel-and-energy counter** plane: the duty whose output the regulator orders to be free, and whose *schema* a private standards body sells)
 
 **The plane.** Every new EU M1/N1 since **2021-01-01** carries **on-board fuel and energy consumption
@@ -2227,6 +2269,38 @@ observable technical and operational variables.
 **Declared, not inferred.** ⚠️ **Do not cite a February 2026 repeal of US vehicle GHG regulation** — found in
 a single secondary source, not confirmed in the Federal Register.
 
+### 🛑 Mandated automatic emergency braking — North America (added 2026-12-08, twenty-fifth pass, pase 35)
+
+🥇🥇 **The only region in this KB where a regulator is proposing to move a safety mandate BACKWARD — and the
+only one where this duty was never in force.** NHTSA published an **NPRM on 2026-11-27** (**91 FR 76683**,
+Docket **NHTSA-2026-2476**, RIN **2127-AM69**) proposing to shift **FMVSS 127** from **2029-09-01 to
+2031-09-01**, with **small-volume manufacturers, final-stage manufacturers and alterers to 2032-09-01**.
+**Comments close 2027-01-26.** Stated grounds: uncertainty about the real-world safety effect and **concern
+that the requirements produce FALSE ACTIVATIONS which could themselves cause rear-end crashes**. The notice
+follows **Alliance for Automotive Innovation** litigation **held in abeyance** in the D.C. Circuit.
+⚠️ **The 2029-09-01 date remains legally in force until a final rule changes it. Do not tell a client the
+date has moved.**
+
+🥇 **The structural fact that makes this region's product different: the manufacturer SELF-CERTIFIES.** No
+technical service, no approval authority, nobody external signs. ⇒ ***!!! **The artefact North America needs
+is an INTERNAL EVIDENCE FILE whose only future audience is a defect investigation or a plaintiff's expert,
+years later — software build identity, calibration lineage, test configuration, and the recorded reason each
+test was or was not re-run. Its quality stays invisible until the worst possible moment, which is exactly
+why it is a liability argument rather than a compliance one.*** !!!
+
+**Scope, which must be settled before anything is built:** FMVSS 127 applies to light vehicles **under
+10,000 lb GVWR**. **Heavy trucks are out of scope** and the proposed delay does not touch them.
+
+🔴 **Supply: `"FMVSS 127"` → ZERO repositories. `"FMVSS127"` → ZERO.** The duty governing light vehicles in
+the largest single auto market by revenue has **no open artefact that names it**, and **no
+North-America-origin artefact appears anywhere on this plane**. Measured 2026-12-08, not inferred.
+
+**Opportunity.** The **two-date evidence programme** (P578) and the **regression-scope warden** (P581): one
+pipeline scheduled against both 2029 and 2031 so a final rule in either direction does not invalidate the
+investment. 🔵 **The live comment period to 2027-01-26 is itself billable work** — a client with test data
+has standing to comment, and nobody open has tooling to assemble that submission.
+
+
 ### EMEA
 
 ### 🧠 Driver-state monitoring — EMEA (added 2026-12-08, twenty-third pass)
@@ -3545,6 +3619,43 @@ manufacturer's average specific CO₂ from 2030** using OBFCM data was due **Dec
 searched and did not find it published.** ICCT (June 2026) argues the correction could start as early as
 **2027**. **An informed gap, not coverage.**
 
+### 🛑 Mandated automatic emergency braking — EMEA (added 2026-12-08, twenty-fifth pass, pase 35)
+
+🥇 **The duty here is IN FORCE and its last deadline is already PAST — so the EMEA buyer is in remediation,
+not planning.** Under Reg (EU) **2019/2144** with **UN R152 (02-series)** for M1/N1:
+
+| Phase | New types | All new registrations |
+|---|---|---|
+| **Car-to-car** | **2022-07-06** | **2024-07-07** |
+| **Car-to-pedestrian / car-to-cyclist** | **2024-07-07** | **2026-07-07** — *five months before this pass* |
+
+**Trucks and buses fall under UN R131, not R152** — a scope boundary this pass deliberately did not measure.
+⚠️ **All dates are attributed to secondary coverage: `unece.org`, `eur-lex.europa.eu` and `cdn.euroncap.com`
+all returned HTTP 000 this pass.**
+
+🥇 **The structural difference from North America: a THIRD PARTY SIGNS.** A **technical service / approval
+authority** issues the type approval. ⇒ **The EMEA artefact is a DOSSIER BUILDER** — test plan per R152
+clause, instrumentation traceability, witnessed-run records, variant/version family coverage, and a delta
+report per software version (**P577**). **The approval is recurring: every new type and every family
+extension reopens it.**
+
+🟢 **This is the one region whose instrument has any open artefact at all.** `"UN R152"` → **2
+repositories**, of which **one is real and is the best thing on the plane**:
+`LUOaini1213/r152-aeb-scenario-tests` (**MIT**, **0★**, pushed **2026-11-08**), which runs R152 and Euro
+NCAP **CCRs/CCRm/CCRb** in **esmini** and cites **EUR-Lex consolidated OJ L 2024/2497 (R152 02-series
+Suppl. 3)** and **Euro NCAP *Crash Avoidance — Frontal Collisions* v1.2 (2026-07)** clause by clause in
+code. ⚠️⚠️ **Its numbers are model-internal, the author disclaims all conformity claims and declares
+AI-assisted authorship: adopt the METHOD, never the measurements.**
+
+🔵 **Euro NCAP is the commercial lever that the regulation is not.** The consumer protocol runs ahead of the
+mandate and its scenario vocabulary (**CCRm, CCRb, CCRcut-in, CCRcut-out, CCFhos, CCFhol, CCFtap**) is what
+OEM programmes are actually scored on. **A client chasing stars needs the same pipeline as a client chasing
+approval, with a different scoring layer on top — sell it once, bill it twice.**
+
+**Opportunity.** Remediation dossiers for the **2026-07-07** phase, plus the pre-screen harness (**P576**)
+for OEMs whose pedestrian/cyclist performance is marginal.
+
+
 ### APAC
 
 ### 🧠 Driver-state monitoring — APAC (added 2026-12-08, twenty-third pass)
@@ -4847,6 +4958,42 @@ about regulatory direction, not a measured Chinese duty.**
 Indian or Japanese onboard-monitoring duty either way. **Declared as a gap, because silence reads exactly
 like coverage.** 🔴 **And no APAC-origin artefact exists on this plane** — all four real repositories are
 EU/UK-facing.
+
+### 🛑 Mandated automatic emergency braking — APAC (added 2026-12-08, twenty-fifth pass, pase 35)
+
+🥇 **China converted AEB from a RECOMMENDED standard to a MANDATORY one, and that transition is the whole
+story of this leg.** **GB 39901-2025**, published **2025-12-31**, effective **2028-01-01**, is reported as
+**China's first mandatory national standard in the driver-assistance field**. It revises the *recommended*
+**GB/T 39901-2021** — the `GB/T` → `GB` change is the regulatory event. Reported content: AEB becomes
+**standard equipment on light-duty vehicles**, with automatic activation required across **10–80 km/h**, and
+**scope extended to N1** light commercial vehicles (pickups, mini-trucks ≤ 3.5 t), reported to widen
+coverage by roughly **30 %**.
+
+🔴 **Supply: `"GB 39901"` → ONE repository.** `qianyi0206/evidence-trail` (**MIT**, **1★**, pushed
+2026-09-16) — a document-evidence agent shipping a **GB 39901 demo**. It is the only artefact on Earth, by
+this census, that names China's instrument. **One repository for a mandatory standard covering the world's
+largest vehicle market.**
+
+🥇 **The envelope is the engagement.** China requires **10–80 km/h**; Brazil is reported at **10–60 km/h**;
+FMVSS 127 reaches higher and adds **night pedestrian** cases; R152 is staged by target type. ⇒ ***!!! **No
+single AEB calibration satisfies all four envelopes. The deliverable APAC makes unavoidable is the
+FOUR-COLUMN CONFORMANCE MATRIX (P579) that says which tuning decisions are regional and which are global —
+and an envelope conflict is settled in calibration and track hours, which cost an order of magnitude more
+than a schema mapping.*** !!!
+
+⚠️ **NOT CITABLE:** **`GB 47955-2026`** (combined driving assistance, reported approved **2026-06-27** and
+effective **2027-01-01**) — **its scope was NOT verified to cover AEB**; do not fold it into the matrix
+without reading it. **"AEBS fitted to over 60 % of new Chinese passenger cars by 2025"** — secondary.
+
+🔵 **Japan and India were not measured on this plane.** Japan is described in secondary sources as having a
+comparatively mature AV certification regime; India's AEB position was **not covered by any source this
+pass**. **Declared as a gap — silence here is not coverage.** APAC is reported as the largest automotive-AI
+region (**>50 %** or **56.7 %** of 2025 revenue depending on publisher), with China at **USD 8.53 bn in
+2025**; ⚠️ **vendor figures, ~4× dispersion across publishers, none AEB-specific.**
+
+**Opportunity.** The conformance matrix (**P579**), and the **N1 extension** — a newly in-scope vehicle class
+whose makers are typically smaller and far less likely to own a validation pipeline.
+
 
 ### LATAM
 
@@ -6263,6 +6410,45 @@ flex-fuel market in the world.**
 averaged.** 🔴 **No LATAM-origin artefact exists on this plane**, and **Argentina, Chile and Colombia were
 not measured** for efficiency-labelling duties this pass. **Declared.**
 
+### 🛑 Mandated automatic emergency braking — LATAM (added 2026-12-08, twenty-fifth pass, pase 35)
+
+🥇🥇 **BRAZIL'S LIVE STAGE OF THIS DUTY STARTED BEFORE CHINA'S AND BEFORE NORTH AMERICA'S — LATAM IS NOT THE
+LAGGARD ON THIS PLANE.** Reported CONTRAN staging, in two steps: **from 2026-01-01** the system is required
+on **new vehicle projects** for cars and light commercial vehicles launched in Brazil; **in 2029** it extends
+to **all new vehicles manufactured or imported**, including models already in production. Reported operating
+band: **10–60 km/h**. ⇒ **Brazil's first stage is two years ahead of China's 2028-01-01 and three ahead of
+North America's 2029-09-01.**
+
+🔴🔴 **AND THE INSTRUMENT ITSELF IS THE GAP. This pass could NOT identify the CONTRAN resolution by NUMBER,
+and the sources conflict on whether it is in force.** The `gov.br/participamaisbrasil` page for *"a
+obrigatoriedade e os requisitos técnicos do sistema automático de frenagem de emergência (AEBS)"* presents
+as a **minuta de resolução** — a draft under consultation — while trade coverage treats the rule as settled.
+⚠️ **A reported third phase in 2031 with stationary-obstacle detection rests on a single outlet.**
+📌 ***!!! **THE FIRST LATAM DELIVERABLE HERE IS A LEGAL READING, NOT CODE: identify the resolution by number
+and confirm its publication in the *Diário Oficial da União*. It is hours of work, it is the cheapest item
+in this file, and every build decision for the region depends on it. Nothing else starts until it is
+done.*** !!! (`www.gov.br` returned **HTTP 000** this pass, so this could not be settled here.)
+
+🔴 **Supply: ZERO Brazilian artefacts on this plane, and zero LATAM-origin artefacts of any kind.** The
+region with the **earliest live stage of the duty anywhere publishes nothing**. ⇒ **This is CONSTRUCTION,
+not adaptation — there is nothing to fork.**
+
+🥇 **A second structural trap specific to Brazil: the first stage is a PROJECT-DATE test, not a model-year
+test.** "New projects launched from 2026-01-01" cannot be evaluated against a fleet list or a model year; it
+needs a **project register** with launch dates. 📌 **Every other region in this section partitions by
+vehicle class or mass. Brazil partitions by the DATE A PROJECT BEGAN, which is an internal fact the
+regulator cannot observe and the OEM must be able to evidence.**
+
+📌 **The assumption this KB has now falsified twice in two days.** education-p1076 found Brazil **eighteen
+months ahead of Europe** on digital academic credentials; this pass finds Brazil **two to three years ahead
+of APAC and North America** on mandated AEB. **Stop pricing LATAM as a follower engagement.**
+
+**Wider regional context (attributed).** Autonomous-driving law remains thin: Brazil's **Bill 1317/2023** is
+still pending in the National Congress; **Colombia** regulates ADS circulation up to **SAE level 3**;
+**Mexico** has no federal AV bill and no AI-specific statute. **None of this governs AEB**, which is a
+type-approval/conformity matter, not an automation one — **do not conflate the two in a proposal.**
+
+
 ### Global
 
 ### 🧠 Driver-state monitoring — Global (added 2026-12-08, twenty-third pass)
@@ -7439,6 +7625,78 @@ capture** to `Anush-aj/obfcm` and close the plane's only blocking unknown; **(c)
 attribution** problem, a physics gap with nothing to fork. **Carried forward from pase 33 and still
 unmeasured:** the i.MX93/HI3516 embedded DMS targets, the DMS *dataset* plane, and occupant/child-presence
 detection.
+
+### 🛑 Mandated automatic emergency braking — Global (added 2026-12-08, twenty-fifth pass, pase 35)
+
+🥇🥇🥇 **THE CROSS-REGIONAL STATEMENT, IN ONE LINE: this is the first duty in this KB whose compliance
+artefact is not a FILE, and it is the control case that falsifies the explanation the last two passes
+built.** Pase 31 measured a **372×** supply difference and attributed it to **permission**. Pase 34
+corrected that to **format** — *"do not infer open supply from legal openness; ask whether the ENCODING is
+published."* **Mandated AEB holds both variables open**: nobody needs permission (the duty binds the
+manufacturer, not a data holder) and the test procedures are published (Federal Register, Euro NCAP
+protocols, UNECE R152 text — ⚠️ *attributed, HTTP 000 on all three*). **And open supply is three
+repositories at 0–1★.** ⇒ ***!!! **§174 — ASK FIRST WHETHER THE COMPLIANCE ARTEFACT IS A FILE. OBFCM's
+output is a file; AEB's output is a stopped car. A duty whose output is a PHYSICAL EVENT has no open
+software tier regardless of permission and format. On file-duties the client's alternative is forking an
+open reader, so the work is INTEGRATION; on physical-event duties there is nothing to fork, so the work is
+CONSTRUCTION — and it prices differently.*** !!!
+
+**The four-region timeline on one line, which is the slide that sells the matrix:**
+
+| Region | Instrument | Live stage | Who signs | Envelope |
+|---|---|---|---|---|
+| **EMEA** | UN R152 (02-series) / Reg (EU) 2019/2144 | **in force; last phase 2026-07-07, past** | technical service | staged by target type |
+| **LATAM / Brazil** | CONTRAN (⚠️ number unidentified) | **new projects 2026-01-01**; all new 2029 | *to be established* | reported **10–60 km/h** |
+| **APAC / China** | **GB 39901-2025** (was GB/T) | **2028-01-01** | type approval | **10–80 km/h**, incl. N1 |
+| **North America** | **FMVSS 127** | **2029-09-01**, proposed **2031-09-01** | **manufacturer self-certifies** | higher band + night pedestrian |
+
+🥇 **Two orderings worth stating plainly.** **(a)** The region with the **most numerically demanding**
+requirement is the **only one proposing to retreat**, and the **only one where the duty was never in force**.
+**(b)** **LATAM's live stage is the second-earliest of the four** — ahead of both APAC and North America.
+
+🥇 **The census, and the refinement it forces on the fleet's own rule.** `"FMVSS 127"` **0** ·
+`"FMVSS127"` **0** · `"UN R152"` **2** · `"GB 39901"` **1** · `"Euro NCAP"` **34** ·
+`"automatic emergency braking"` **95** · `"autonomous emergency braking"` **68** · `AEBS` **387 (polluted:
+"AEB" also means *Android Easy Binding*)**. 📌 **education-p1076 and pase 34 both concluded "census by
+INSTRUMENT NUMBER." That holds, and gains a second mode: the common noun finds CAPABILITY, the instrument
+number finds COMPLIANCE. 163 repositories under the nouns and 3 under the numbers means the technology is
+everywhere and the duty is nowhere.**
+
+🔴 **The method defect this plane exposed, which affects every census in this KB.** **openPASS — the one
+open platform purpose-built for prospective ADAS/AEB effectiveness assessment — is NOT ON GITHUB** (three
+names probed, `ls-remote` exit=128 identical to an invented control, `search/repositories` 422) and its
+canonical **Eclipse GitLab** host returned **HTTP 000**. **Its licence, activity and scope are UNMEASURED
+and declared.** ⇒ **Every census in this KB is GitHub-only, so openPASS, openMDM (ASAM ODS — the natural
+home of track-test evidence), Kuksa and the Eclipse SDV projects have never been visible to any of them.**
+📌 **Refined identity rule: exit=0 + 422 ⇒ RENAMED; exit=128 + 422 ⇒ NOT ON GITHUB, which is not the same as
+"does not exist."**
+
+🧪 **Method shipped this pass, reusable by every industry in the fleet:**
+**`compose/code/p1078-mit-grant-reconciler/`** — stdlib only, `python3 -I`, **34 invariants, exit 0**,
+**importing** pase 34's module rather than copying it. It settles an inherited contradiction: **N138's MIT
+constant (1,020 B / `fe2a9817987f`) IS reproducible**, by pase 34's own `anchored_ws` recipe, on the files
+that carry **no title line**; the titled class is **+12 B = exactly `MIT License\n`**, and a **wrapped**
+copyright notice leaks **+17 B of the holder's name** into the "grant". Fixing both ⇒ **7 files, 7 unrelated
+owners, 3 continents → ONE class.** 📌 **§175 — classify the SAMPLE before declaring an inherited constant
+unreproducible; a constant that holds on 2 of 7 files is scoped, not broken.** 📌 **§176 — a line-oriented
+anchor cannot see a wrapped field, and the holder names long enough to wrap are the institutional ones.**
+🟢 **New family anchored: MPL-2.0** (esmini **16,726 B / `fab3dd6bdab2`**, scenariogeneration **16,776 B /
+`0ed72e9a9ccd`**, **50 B apart, decomposed to the byte**, both normalising to **15,565 B /
+`a7fae6cb34ec`**) — and **MPL-2.0 is the licence of the two most useful artefacts on the plane**, which must
+be declared in any proposal.
+
+🔵 **Nominations for pase 36, census anchored:** **(a)** 🥇 **MEASURE openPASS** — it may already occupy the
+empty evidence-platform category, and proposing to build that category before measuring it would be
+negligent; reaching `gitlab.eclipse.org` is the blocker. **(b)** 🥇 **IDENTIFY THE BRAZILIAN CONTRAN
+RESOLUTION BY NUMBER** and settle in-force vs *minuta* — hours of work, and the earliest live stage of this
+duty anywhere currently rests on secondary coverage. **(c)** **the heavy-vehicle AEB leg under UN R131**,
+deliberately unmeasured here (R152 is M1/N1 only; FMVSS 127 is under 10,000 lb) — **it pairs with pase 34's
+HDV OBFCM nomination into a single heavy-vehicle engagement**. **(d)** **Japan and India on this plane**,
+both unmeasured. **(e)** **extend the reconciler to MPL-2.0** (converges at 15,565 B but not yet
+invariant-covered) and to `SPDX-License-Identifier:`-only repositories. **Carried forward from pase 34:** the
+HDV OBFCM leg, the European capture for `Anush-aj/obfcm`, flex-fuel attribution. **From pase 33:** the
+i.MX93/HI3516 embedded DMS targets, the DMS *dataset* plane, occupant/child-presence detection.
+
 
 ## Globant positioning
 

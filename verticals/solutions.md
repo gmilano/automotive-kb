@@ -1868,3 +1868,61 @@ platform anywhere implements the **opt-out** or the **cascading deletion** chain
 category — workshop diagnostic equipment and the data-transfer agents between the bay and the
 administration — is proprietary**, exactly as `carVertical`/`CARFAX` closed the mileage plane's commercial
 category.
+
+## 🛑 New on 2026-12-08 (twenty-fifth pass, pase 35) — mandated AEB: **the platform tier is the SIMULATOR tier, and a simulator is not admissible evidence** — while the category the duty actually creates (the homologation evidence platform) has **no open member this pass could measure**
+
+**The platform question on this plane is different from every previous pass, because the duty has no data
+product.** There is no counter to read, no register to query, no certificate to issue. There is a **vehicle
+behaviour**, verified by **physical test**, and two completely different buyers of software around it.
+
+### The platforms that exist, and what they are actually good for
+
+| Platform | Repo | Licence | ★ | What a studio can build on it |
+|---|---|---|---|---|
+| **esmini** | https://github.com/esmini/esmini | **MPL-2.0** | 958 | **The closest thing to a regulation runner.** Plays OpenSCENARIO/OpenDRIVE; the plane's one regulation-first artefact targets it |
+| **scenariogeneration** | https://github.com/pyoscx/scenariogeneration | **MPL-2.0** | 393 | Generates the scenario set **programmatically** — one regulation clause → a parameter sweep |
+| **CARLA** | https://github.com/carla-simulator/carla | **MIT** | 14,788 | Sensor-realistic closed loop; where perception-level false-activation work is feasible |
+| **Autoware** | https://github.com/autowarefoundation/autoware | **Apache-2.0** | 12,304 | A full stack to instrument when the client has no stack of their own |
+| **Apollo** | https://github.com/ApolloAuto/apollo | **Apache-2.0** | 26,938 | As above, APAC-weighted; ⚠️ **no push since 2026-04-16** |
+| **openpilot** | https://github.com/commaai/openpilot | **MIT** | 64,343 | A shipping ADAS stack — **customisable, and outside the duty's scope** |
+
+🔴 **MPL-2.0 is the licence of the two most useful rows, and it is NOT MIT/Apache/BSD.** File-level
+reciprocity: **modifications to esmini's and scenariogeneration's own files must be published**, while a
+client's separate files may stay closed. 📌 **This is workable for a studio and must be said out loud in
+the proposal — the composition that is most useful on this plane is the one with the strongest licence
+condition on it.** `pyoscx/scenariogeneration` additionally appends its own copyright line to the licence
+text (see `repos/foundations.md` Layer AC).
+
+### 🔴 The category the duty creates, and nobody open has built
+
+**A mandated performance test produces an evidence problem, and the evidence problem is where the two
+regions diverge completely:**
+
+| Region | Who signs off | The software the duty actually implies |
+|---|---|---|
+| **EMEA** | A **technical service / approval authority** issues the type approval | A **dossier builder**: test plans, witnessed-run records, instrumentation traceability, R152-clause coverage, variant/version families |
+| **North America** | The **manufacturer self-certifies** — no third party signs | An **internal evidence file** that must survive a defect investigation years later: test configuration, software build identity, retest triggers |
+
+🥇 **The same physical test implies two different products, and the North American one is the harder sell
+and the larger liability.** Self-certification means **nobody external ever validates the file**, so its
+only audience is a future NHTSA investigation or a plaintiff's expert. ⇒ ***!!! **No open platform in this
+category was found. `PDGamerSG/warrant` (0★, 🔴 **no licence**) asks precisely the right question — *"which
+braking tests still count after this software change?"* — and cannot be adopted. **The regression-scope
+question for a mandated physical test is an unoccupied software category with a dated duty behind it in
+four regions.*** !!!
+
+### 🔴 What this pass could NOT measure, and will not pretend to
+
+- 🔴🔴 **openPASS, the one open platform built specifically for prospective ADAS/AEB effectiveness
+  assessment, is UNMEASURED.** Absent from GitHub under three probed names (`ls-remote` exit=128, control-
+  equal) and its canonical Eclipse GitLab host returned **HTTP 000**. **This is the single most important
+  gap in this section**, because it is the only candidate that may already occupy the category above.
+  📌 **Next pass: reach `gitlab.eclipse.org` and measure openPASS's licence, activity and scope before
+  proposing to build anything in this category.**
+- 🔴 **Eclipse-hosted automotive platforms are invisible to this KB's method.** openMDM (measured-data
+  management, the ASAM ODS world — the natural home of track-test evidence), Kuksa and the SDV projects are
+  **all outside GitHub** and have therefore **never appeared in any census in this file**. **Declared as a
+  method defect.**
+- ⚠️ **No commercial homologation-management platform is named here.** Such products exist in the
+  type-approval services market; **this pass did not verify any of them**, and names them as **absent from
+  this measurement**, not absent from the world.

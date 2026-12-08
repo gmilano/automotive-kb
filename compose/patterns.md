@@ -19,6 +19,155 @@ updated: 2026-12-08
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🛑 New on 2026-12-08 (twenty-fifth pass, pase 35) — **P575–P581**, the mandated-AEB plane (the compliance artefact is a physical event, so every recipe here builds EVIDENCE around a track test rather than a reader for a file)
+
+**Read before using any of these.** The duty binds the **vehicle manufacturer** and is verified by
+**physical test**. Nothing below claims to establish conformity; a simulator run is **not** admissible
+evidence in any of the four regions. What the recipes build is the **evidence, scoping and pre-screening**
+layer that makes a physical campaign cheaper and defensible. The licence of the two most useful components
+(`esmini`, `scenariogeneration`) is **MPL-2.0 — file-level reciprocal**: modifications to **their** files
+must be published, a client's separate files need not be. **Say this in the proposal.**
+
+## P575 🆕 — The regulation-to-scenario compiler, with the clause carried as data *(nueva, pase 35 — base, global)*
+
+**What it is.** A scenario set generated from the regulation's own parameter grid, where every generated
+case **carries the clause it came from**.
+
+**Wire it.**
+1. `pyoscx/scenariogeneration` (**MPL-2.0**, 393★) — generate OpenSCENARIO/OpenDRIVE **programmatically**
+   rather than by hand. One clause → one parameter sweep.
+2. `esmini/esmini` (**MPL-2.0**, 958★) — play them, headless, in CI.
+3. Copy the **requirements-as-data** idea from `LUOaini1213/r152-aeb-scenario-tests` (**MIT**, 0★): it keeps
+   requirement constants in `aebtest/regulations.py` **with the clause cited next to each number**. Read its
+   approach, **not** its numbers.
+4. Emit, per case: clause reference, parameter vector, pass/fail, and the **software build identity** of the
+   system under test.
+
+**Why it earns its place.** The deliverable is not "we simulated AEB." It is **a matrix that says which
+regulation clauses are currently covered by evidence and which are not** — which is the artefact both an
+EMEA technical service and a North American self-certifier actually need. 📌 **The clause reference is the
+product; the simulation is the means.**
+
+## P576 🆕 — The false-activation pre-screen, built from the CAN frame up *(nueva, pase 35 — global, and it is the recipe the regulator's own notice points at)*
+
+**Why now.** NHTSA's **2026-11-27** NPRM gives **false activation** as a stated ground for proposing to
+delay FMVSS 127 by two years. **False activation is therefore not a quality concern, it is a regulatory
+one** — and it is reachable from a **single corrupted CAN frame**.
+
+**Wire it.**
+1. `commaai/opendbc` (**MIT**, 3,631★) — the DBC/signal layer; decode and **re-encode** the bus.
+2. A fault-injection harness on top: dropped frames, bursts, added latency, **single-bit flips**, bus-off.
+3. **AUTOSAR E2E (Profile 1-like: CRC-8 `0x1D` + 4-bit counter)** on the safety-relevant signals, with
+   per-message timeout monitoring and a declared degradation path.
+4. Score the phantom-activation rate with and without E2E, at several added latencies.
+
+**The measurement that motivates it** (⚠️ **model-internal, from a 0★ repo whose author disclaims all
+conformity claims — method only, never cited as vehicle behaviour**): **313 false/early brakings from
+single-bit corruption without E2E, 0 with it**; a **1-frame phantom target at TTC 1.8 s** producing
+**6 m/s² of false braking and 10.8 km/h of speed loss**; a **100 ms full-bus burst near brake onset**
+putting 30 of 330 parameter combinations over the limit, closed by changing one fault-recovery constant
+from 1.0 s to 0.2 s. 📌 **A single integrity constant moved the outcome more than the brake tuning did.
+Measure integrity before re-tuning the controller.**
+
+## P577 🆕 — EMEA: the R152 type-approval dossier builder *(nueva, pase 35 — EMEA)*
+
+**The regional fact.** EMEA's duty is **in force, not coming**: UN **R152 02-series** under Reg (EU)
+2019/2144 — new types **2022-07-06**, all new registrations **2024-07-07**; the **pedestrian/cyclist** phase
+reached all new registrations on **2026-07-07**, *five months before this pass*. **A third party signs.**
+
+**Wire it.** P575's clause-indexed matrix → a dossier that a **technical service** can witness: test plan
+per R152 clause, instrumentation traceability, witnessed-run records, variant/version family coverage, and a
+**delta report** for each software version. Use `esmini` runs **only** as pre-screening evidence that the
+physical campaign is likely to pass, and **label them as such inside the dossier**.
+
+**The commercial point.** The approval is **recurring**, not one-off: every new type and every family
+extension reopens it. 📌 **In EMEA the buyer has a deadline that has already passed, which means the buyer
+is in remediation, not planning — price accordingly.**
+
+## P578 🆕 — North America: the self-certification evidence file for a duty whose date is now a RANGE *(nueva, pase 35 — North America)*
+
+**The regional fact.** **No third party signs.** The manufacturer **self-certifies** against FMVSS 127, and
+the compliance date is currently **2029-09-01 with a live proposal to move it to 2031-09-01** (small-volume,
+final-stage and alterers **2032-09-01**); comments close **2027-01-26**.
+
+**Wire it.**
+1. A **scope memo** first: FMVSS 127 applies **under 10,000 lb GVWR**, so the fleet must be partitioned
+   before anything is built.
+2. An **evidence file** designed for an audience years away — a defect investigation or a plaintiff's expert:
+   test configuration, **software build identity**, calibration lineage, and the reason each test was or was
+   not re-run.
+3. A **two-date plan**: the same evidence pipeline, scheduled against 2029 and 2031, so a final rule in
+   either direction does not invalidate the programme.
+
+📌 **Because nobody external validates a self-certification, the file's quality is invisible until the worst
+possible moment. That is the whole value proposition, and it is a liability argument, not a compliance one.**
+⚠️ **Do not tell a client the date has moved. It has not — only a proposal has been published.**
+
+## P579 🆕 — APAC / China: the GB 39901-2025 envelope conformance matrix *(nueva, pase 35 — APAC)*
+
+**The regional fact.** **GB 39901-2025**, published **2025-12-31**, effective **2028-01-01**, is reported as
+**China's first mandatory standard in the driver-assistance field**: AEB becomes standard equipment on
+light-duty vehicles, with activation required across **10–80 km/h**, and the scope **includes N1** light
+commercial vehicles (pickups, mini-trucks ≤ 3.5 t). It revises the recommended **GB/T 39901-2021**.
+
+**Wire it.** Run P575's generator across **all four regional envelopes at once** — China **10–80**, Brazil
+**10–60**, FMVSS 127's higher band with **night pedestrian** cases, R152's staged vehicle/pedestrian/cyclist
+set — and produce a **single matrix with one column per region**. 📌 **A calibration that satisfies one
+envelope will fail another, and the matrix tells the client WHICH tuning decisions are regional and which
+are global. That is the one artefact that cannot be bought and cannot be guessed.**
+⚠️ **`GB 47955-2026` (combined driving assistance, reported effective 2027-01-01) was NOT verified to cover
+AEB — do not fold it into this matrix without reading it.**
+
+## P580 🆕 — LATAM / Brazil: establish the instrument before building anything *(nueva, pase 35 — LATAM, and the first deliverable is a legal reading, not code)*
+
+**The regional fact, and its defect.** Brazil's AEB duty is reported in **two stages — new vehicle projects
+from 2026-01-01, all new vehicles manufactured or imported in 2029** — at a reported **10–60 km/h**. That
+makes **Brazil's live stage earlier than China's and North America's.** 🔴 **But this pass could not identify
+the CONTRAN resolution by NUMBER, and the sources conflict**: one describes the text as a *minuta* still
+under consultation at `gov.br/participamaisbrasil`, others treat it as settled. A reported **2031 third
+phase** rests on a single outlet.
+
+**Wire it — in this order.**
+1. **Identify the resolution by number and confirm its publication in the *Diário Oficial da União*.**
+   Nothing else starts until this is done; it is hours of work.
+2. Only then: the envelope column for Brazil in P579's matrix, and the **new-project** boundary — which is a
+   *project-date* test, not a model-year test, and therefore needs a project register, not a fleet list.
+3. **Zero Brazilian artefacts exist on this plane.** The region with the earliest live stage publishes
+   nothing — so this is **construction, not adaptation**, and there is nothing to fork.
+
+📌 **This KB has now recorded LATAM AHEAD of EMEA on academic credentials (education-p1076) and ahead of
+APAC and North America on AEB. The "LATAM lags" assumption has been falsified twice in two days. Stop
+pricing it as a follower engagement.**
+
+## P581 🆕 — The regression-scope warden for a mandated physical test *(nueva, pase 35 — global, and it is an unoccupied category)*
+
+**The question.** *"Which mandated braking tests must be re-run after this software change?"* With OTA
+updates routine and the duty verified on a track, **every release reopens it** — and a wrong answer is
+either a six-figure re-test or an undefended compliance claim.
+
+**Wire it.**
+1. Change-impact input: the diff, the build identity, and which ECUs/signals it touches.
+2. A **coverage graph** linking regulation clause → scenario case → signal/component (built from P575).
+3. A rule layer that classifies each change as **no re-test / pre-screen only / physical re-test**, and
+   **records the justification** — because the justification is the artefact that survives an audit.
+4. Keep P576's integrity harness in the loop: a change that touches bus timing is a **false-activation**
+   risk even when it does not touch the controller.
+
+🔴 **Why it is unoccupied.** Exactly one repository on the plane asks this question — `PDGamerSG/warrant`
+(0★, pushed 2026-11-30) — and it has **no licence**, so it cannot be adopted or extended.
+📌 **A dated duty in four regions, a question every OEM must answer at every release, and no open artefact
+that can legally be used. This is the clearest build-versus-adopt call on the plane.**
+
+## 🧭 Cross-cutting lesson (pase 35) — **before asking who may receive the data, ask whether there IS any data**
+
+This KB has twice explained supply with a gate: pase 31 blamed **permission** (a 372× gap), pase 34 blamed
+**format** (*"is the ENCODING published?"*). **Mandated AEB holds both variables open and supply is still
+three repositories at 0–1★**, because the duty's output is **a stopped car**. 📌 **§174 — the first question
+is whether the compliance artefact is a FILE. If it is a physical event, expect no open tier, and sell the
+evidence pipeline wrapped around the test.** 🔵 **The corollary is the commercially useful half: on
+file-duties the client's alternative is forking an open reader, so the work is integration. On
+physical-event duties there is nothing to fork, so the work is construction — and it prices differently.**
+
 ## 🛢️ New on 2026-12-08 (twenty-fourth pass, pase 34) — **P568–P574**, the OBFCM plane (the duty is conjunctive, open source covers one conjunct of four, and the gate is the SCHEMA not the data)
 
 ## P568 🆕 — The conjunctive OBFCM station: **read + inform + forward + delete**, because the regulation is all four *(nueva, pase 34 — base, global)*
