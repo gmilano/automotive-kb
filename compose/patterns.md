@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,150 @@ updated: 2026-12-07
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🚦 New on 2026-12-08 (twenty-second pass, pase 32) — **P556–P561**, the intelligent speed assistance plane (one duty, five regional shapes, and an input nobody publishes). **`P556` was EXECUTED: 14 cases, 0 failures, exit 0, against the real dataset.**
+
+## P556 🆕 — The three-valued speed-limit resolver, EXECUTED against the rule base's own data *(nueva, pase 32 — base, global)*
+
+**Problem.** A type-approved ISA must answer *"what is the limit here?"* continuously. Two-valued answers
+lie: a system that returns a number when it does not know one is worse than a system that says it does not
+know, because the number is acted on. `autowarefoundation/vision_pilot` currently answers with a **config
+constant** (issue #395); `osm-legal-default-speeds` can answer correctly but is a **library**, not a decision
+procedure, and it does not model *"no answer"* as a first-class result.
+
+**Wiring, concretely.**
+
+1. **Data.** `westnordost/osm-legal-default-speeds` (**BSD-3-Clause**, 31★), file
+   `demo/distribution/legal_default_speeds.json` — **265.124 B**, `sha256 52942db4f1bd…`, **242
+   jurisdictions** (158 country + 84 subdivision), **188 road types**, `meta.revisionId 2951812`,
+   `meta.timestamp 2026-02-04T12:09:41+00:00`. **The data is `CC BY-SA 2.0`, not BSD — pin the revision and
+   carry the attribution** (`P561`).
+2. **Explicit value.** If OSM carries an explicit `maxspeed` for the segment → **`BINDS`**, value as tagged,
+   **including its unit** (`25 mph` ≠ `25`).
+3. **Legal default.** Else, look up `(jurisdiction, road_type)` in the rule base → **`INFERRED`**, and record
+   the wiki revision as the provenance of that number.
+4. **Refusal.** Else → **`NOT_VERIFIABLE`**, with a reason string. Four distinct reasons occur in the real
+   data: *jurisdiction absent*; *jurisdiction devolved to subdivisions* (Belgium); *jurisdiction present but
+   declares no default* (the `US` entry is literally `[{"tags": {}}]`); *no default for this road type*.
+5. **Invariant.** `NOT_VERIFIABLE` must never carry a number. Assert it, do not assume it.
+
+**Executed, with the results.** 14 cases, **0 failures, exit 0**, and the invariant held across **245**
+jurisdiction lookups. Cases included: explicit tag beats default (`DE` + tag → `BINDS 30`); `DE` urban →
+`INFERRED 50`; **`BE` → `NOT_VERIFIABLE` naming its three regions**; `BE-BRU` → `INFERRED 30` vs `BE-VLG` →
+`INFERRED 50`; **`US` → `NOT_VERIFIABLE` ("no federal default")**; `US-CA` → `INFERRED 25 mph`; `US-HI` →
+`NOT_VERIFIABLE`; unknown jurisdiction → `NOT_VERIFIABLE`; unknown road type → `NOT_VERIFIABLE`.
+
+🥇 **TWO CASES FAILED ON THE FIRST RUN AND THAT IS WHERE `P559` CAME FROM.** I had asserted Japan and Brazil
+would carry an `urban` default. **Both failed.** Japan carries **two rows only**; Brazil's are **Portuguese
+and country-prefixed**. ⇒ **Converges with travel-45's Receta 142 and its Patrón 59: a compliance engine
+needs THREE truth values. Fifth independent confirmation in the fleet — and here the third value is not a
+nicety, it is the only honest answer in Belgium and in the United States.**
+
+⚠️ **Declared limit, in the same words travel-45 used:** the tests prove the implementation respects **the
+rule I gave it**; they do **not** prove the rule is the one in force. The rule base is a secondary source and
+its own source is a wiki. **And `osm-legal-default-speeds`' own inference engine was NOT run and NOT compared
+against this resolver** (`1076-G9`) — that comparison is the first item for pase 33.
+
+## P557 🆕 — The multi-state speed-compliance programme for the party that actually carries the liability *(nueva, pase 32 — North America)*
+
+**Problem.** There is no US ISA duty — **SB 961 was vetoed on 2024-09-28** — so there is no compliance buyer.
+But the **51 subdivision rule sets** in the rule base (50 states + DC, `US` itself deliberately empty) are
+real, and somebody carries the cost of speeding: the **fleet operator and the insurer**.
+
+**Wiring.** `P556` as the resolver, keyed on `US-XX` and never on `US`. Serve geometry with
+**`Project-OSRM/osrm-backend`** (**BSD-2-Clause**, 1.297 B · `df207517bc08` at `LICENSE.TXT`, 8.276★) — the
+most permissive large base in the category. Hold the 51 rule sets **as data**, never as code branches, since
+`US-CA` alone carries five distinct named classes (`California: alley` 15 mph, `school zone` /
+`residential district` / `business district` / `urban` 25 mph). **Parse and keep the unit: the rule base
+stores `25 mph` as a string, and an engine that casts to int and drops the suffix is wrong by a factor of
+1,609.** Output an evidence record per event: position, resolved status, source, revision.
+
+**Why it sells without a mandate.** The deliverable is an **underwriting-grade** record, not a compliance
+certificate. ⚠️ **Do not pitch it as ISA compliance** — see `P560`, because the client may already believe
+the Californian duty exists.
+
+## P558 🆕 — The Belgium resolver, because a country-code lookup returns nothing in the Commission's own country *(nueva, pase 32 — EMEA)*
+
+**Problem, measured.** `BE` has **no country-level entry** in the rule base. Belgium is the **only one of the
+EU-27** without one, because speed limits are devolved to Brussels, Flanders and Wallonia — which
+**disagree**: urban **30 / 50 / 50**, next class **70 / 70 / 90**. Any ISA keyed on ISO-3166-1 alpha-2
+resolves to **nothing** for Belgium.
+
+**Wiring.** (1) Resolve the vehicle's position to a **subdivision** (ISO-3166-2) before the limit lookup, not
+after. (2) Where the subdivision is ambiguous — near a regional boundary, or where the position's accuracy
+spans two regions — return **`NOT_VERIFIABLE`**, never the stricter or the looser value. **Choosing the
+stricter value is a design decision that a court may read as an admission that you knew you did not know.**
+(3) Carry `(country, subdivision)` as the lookup key for **all 84** subdivision entries, which is the same
+code path that makes the 51 US entries work (`P557`).
+
+🟢 **Why this is a strong EMEA opener.** It is a defect you can demonstrate in one command against a public
+file, in the client's own jurisdiction, in a system that has been **compulsory since 2024-07-07**. **It
+establishes that you read the data rather than the datasheet.**
+
+## P559 🆕 — The road-type reconciliation layer, and Brazil is the case that proves it *(nueva, pase 32 — LATAM)*
+
+**Problem, and it is the inverse of the usual one.** The road-type vocabulary is **not closed**: `urban`
+exists in only **197 of 242** entries. **Brazil's rows are Portuguese and country-prefixed** —
+`Brasil: Via urbana local` (**30 km/h**), `Via urbana coletora`, `Via urbana arterial`,
+`Via urbana de trânsito rápido`, plus `Rodovia rural de pista simples`, `de pista dupla`, `Estrada rural`.
+**That is four urban classes against Germany's one, in the vocabulary of the CTB itself** — and an
+English-keyed consumer returns **nothing**, silently.
+
+**Wiring.** (1) A mapping table from each jurisdiction's **own** road-type names to your internal classes,
+generated by enumerating the rule base per jurisdiction rather than assuming the English tokens. (2) For
+Brazil, seed it from the **CTB's `via urbana` taxonomy**, which the data already mirrors. (3) **Fail loudly**
+when a jurisdiction has no row matching the requested class — the silent empty result is the actual bug.
+(4) **Procurement mode:** because the Brazilian obligation is a **bid requirement** (`N250`) — the FNDE
+*Caminho da Escola* specification's **limiter set to 70 km/h** — emit a **tender-compliance pack**
+(specification line → evidence → device certificate), not a compliance dashboard. **The counterparty is a
+procurement office, and `CTB art. 136 IV` mandates the tacógrafo, which records rather than limits.**
+
+🥇 **The upside, stated plainly for a sales conversation:** once the lookup speaks Portuguese, **a Brazilian
+ISA can be more precise than a German one.** That is a rare LATAM engagement with a technical advantage
+instead of a maturity discount.
+
+## P560 🆕 — The scope memo of duties that do not exist *(nueva, pase 32 — North America)*
+
+**Problem.** A **January-2026** legal guide still describes ISA as a California requirement before correcting
+itself; a legislative tracker still labels **SB 961** *"vetoed, governor's veto pending consideration"*. **A
+client brief can arrive asserting a duty that was vetoed on 2024-09-28.**
+
+**Wiring.** A one-page, cited memo stating: no FMVSS ISA standard; SB 961 vetoed **2024-09-28** (Assembly
+**47-17**, Senate **26-9**), would have bound **MY2030** at **>10 mph** over the limit with exemptions for
+emergency vehicles, motorcycles and vehicles lacking GPS or a front camera; **and** that the rule base's `US`
+entry is **explicitly empty**, which is the data model agreeing. Then the positive scope: 51 subdivision rule
+sets, fleet/insurer buyer, `P557`.
+
+🥇 **This KB has now measured the same shape on three North American planes — recall, odometer and ISA: the
+recurring first deliverable in NA is a NEGATIVE finding, and it is billable precisely because the
+alternative is engineering against a vetoed bill.** **Pair it with `P549`'s licence audit: both are
+"establish what is actually true" artefacts, and both are cheap.**
+
+## P561 🆕 — The data-licence register, because on this plane the licence is not on the code *(nueva, pase 32 — global, and it supersedes nothing: it extends `P549`)*
+
+**Problem.** `P549` audits **code** licences. On a Gate 15 plane the code licences are clean —
+**BSD-3-Clause, BSD-2-Clause, MIT, ISC, Apache-2.0, all byte-read this pass** — and **every one of them sits
+over `CC BY-SA 2.0` or `ODbL` data that GitHub's licence field does not report.**
+
+**Wiring: one page per artefact, with these fields.**
+
+| Field | Why, with the specimen that proves it |
+|---|---|
+| Repo + pinned commit | Baseline |
+| **Licence path** | `osm-legal-default-speeds` → `master/LICENSE.txt`; **`osrm-backend` → `LICENSE.TXT`, UPPERCASE extension, and `raw.githubusercontent.com` is case-sensitive** |
+| Bytes + `sha256` | For reproduction only — **never for identification** (`N251`) |
+| **Grant clause, read** | Three −2 B deficits in this KB with three different causes, all grants intact |
+| **Is the licence file a POINTER?** | `valhalla/valhalla`'s `LICENSE.md` is **44 B**: *"For license information see [here](COPYING)"*. **That is why GitHub says `NOASSERTION` on a 6.522★ project whose grant is MIT** |
+| **DATA licence, read from README + dataset metadata** | `speedTrapNG-maps`: *"code is MIT… databases are also ODbL"*. `glanceboard-limits`, `OSM_RoadSpeedLimits`: **no licence file, ODbL in prose** |
+| **Dataset provenance** | `meta.revisionId 2951812`, `meta.timestamp 2026-02-04`, `meta.license CC BY-SA 2.0` |
+| Channel used | `git ls-remote` for liveness (**16/16 alive, 3/3 fabricated controls dead**); `raw.githubusercontent.com` 200 for text. **`curl -sI` is unusable here — fourth industry confirming** |
+
+**The APAC variant, because the artefact is different.** Where the duty is a sealed limiter (India **CMVR
+Rule 118 / AIS-018** at **80 km/h**, **60** for school buses, tankers and hazardous goods, certified by
+**ARAI/ICAT**; Japan **90 km/h ≥8 t since 2003**; China **GB 7258-2017** at annual inspection), **there is no
+map licence to audit at all.** The register becomes a **calibration-and-certificate chain**:
+`(category, cargo) → permitted maximum`, device certificate, calibration date, inspection record. ⚠️ **All
+three regimes are vendor-guide sourced and `AIS-018` vs BIS `IS 14382` is unresolved** (`1076-G5`).
 
 ## 🛞 New on 2026-12-07 (twenty-first pass, pase 31) — **P550–P555**, the tyre plane (eight regulated moments, four duty-bearers, one object). **Every recipe below is shaped by `N229` (Gate 14, the broadcast gate: the open tier forms only where the duty's output is radiated in the clear — so scope the moments that produce documents and declarations, and treat the broadcast tier as a SIGNAL SOURCE you must re-implement rather than adopt) and by `N231` (the 538★ at the top of the plane carry no licence at all: nothing in the TPMS tier may be shipped). The first recipe is the one the plane actually lacks: nobody on Earth holds the eight-moment × four-region matrix, and every other recipe here is a column of it.**
 

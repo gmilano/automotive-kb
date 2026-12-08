@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,73 @@ updated: 2026-12-07
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🚦 New on 2026-12-08 (twenty-second pass, pase 32) — the **intelligent speed assistance** category: the platform tier is **large, mature and almost entirely COPYLEFT**, and the two biggest members cannot be read from their licence badge at all
+
+**Why this category looks unlike the rest of the KB.** On a normal plane the platforms are vertical business
+systems (an ERP, a DMS, a workshop tool) and the question is whether one can be customised. Here the duty's
+input is a public database, so **the platforms that matter are the OpenStreetMap toolchain** — the editors
+that collect speed limits, the engines that serve them, and the logistics platforms that would consume them.
+**They are big, actively maintained, and the licence tier is the problem rather than the maturity tier.**
+
+### The platform tier — eight real platforms, every licence byte-read, every URL verified ALIVE
+
+| Platform | Repo | Licence (byte-read) | ★ | Pushed | Role, and the catch |
+|---|---|---|---|---|---|
+| **Valhalla** | [valhalla/valhalla](https://github.com/valhalla/valhalla) | 🥇 **MIT** — but see below: `LICENSE.md` is a **44-byte pointer**, the grant is in `COPYING` (1.135 B · `8bdb14aebb00`, **three copyright holders**) | **6.522** | 2026-12-07 | Routing engine over OSM. **GitHub reports `NOASSERTION` — and the cause is the pointer file** |
+| **OSRM** | [Project-OSRM/osrm-backend](https://github.com/Project-OSRM/osrm-backend) | 🥇 **BSD-2-Clause** — 1.297 B · `df207517bc08`, found **only at `LICENSE.TXT` (UPPERCASE extension)** | **8.276** | 2026-12-06 | Routing engine over OSM. **The most permissive large base in the category** |
+| **StreetComplete** | [streetcomplete/StreetComplete](https://github.com/streetcomplete/StreetComplete) | **GPL-3.0** — 35.147 B · `8ceb4b9ee5ad` (**2 B under canonical; cause located below**) | **5.181** | 2026-12-07 | The Android/iOS editor through which speed limits are actually **collected**. Copyleft |
+| **iD editor** | [openstreetmap/iD](https://github.com/openstreetmap/iD) | **ISC** — 744 B · `529e9838cff9` | **3.944** | 2026-12-07 | The browser editor where `maxspeed` is tagged. **Permissive, and the one WizoneDE extends** |
+| **Overpass API** | [drolbr/Overpass-API](https://github.com/drolbr/Overpass-API) | **AGPL-3.0** — 34.520 B · `57c8ff33c9c0` at `COPYING` | 950 | 2026-02-19 | The query engine for live OSM. ⚠️ **AGPL *and* rate-limited — issue #395 rejects it for production for the second reason, and the first matters more** |
+| **Fleetbase** | [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | **AGPL-3.0** — 34.353 B · `cf968c541adc`, **Markdown-reformatted** | **5.098** | 2026-12-07 | Logistics OS — the plausible host for a fleet speed-compliance programme. **AGPL: network copyleft** |
+| **OSM Legal Default Speeds** | [westnordost/osm-legal-default-speeds](https://github.com/westnordost/osm-legal-default-speeds) | **BSD-3-Clause** 1.500 B · `e8af0c5c435b` — **data CC BY-SA 2.0** | 31 | 2026-02-04 | Not a platform but the **rule base every platform above lacks** |
+| **NAPCORE tools catalogue** | [napcore-tools/web-awesome_napcore_tools](https://github.com/napcore-tools/web-awesome_napcore_tools) | **MIT** 1.130 B · `15b39ca85980` | 8 | 2026-12-03 | The institutional index of European mobility-data tools |
+
+### 🥇🥇 TWO LICENCE MODES FOUND IN THE TOP TWO PLATFORMS, 14.798★ BETWEEN THEM, AND EACH WOULD HAVE BEEN PUBLISHED WRONG
+
+**Mode A — the POINTER licence, and it explains `NOASSERTION`.** `valhalla/valhalla`'s `LICENSE.md` is
+**44 bytes** and its entire content is *"For license information see [here](COPYING)"*. **GitHub's classifier
+reads that file and reports `NOASSERTION`**; the actual grant — **MIT**, 1.135 B, with **three copyright
+holders** (Valhalla contributors, Mapillary AB, Mapzen) — is in `COPYING`. ⇒ ***!!! **A `NOASSERTION` BADGE
+ON A 6.522★ PLATFORM WAS CAUSED BY AN INDIRECTION FILE, NOT BY AN UNCLEAR LICENCE. This retires the KB's
+standing `medusajs/medusa` NOASSERTION-vs-MIT question as a CLASS: before treating NOASSERTION as a risk,
+check whether the licence file is a POINTER.** And it reproduces travel-45's law that MIT's byte size tracks
+the length of the copyright line — three holders here, 1.135 B.*** !!!***
+
+**Mode B — the CASE-SENSITIVE EXTENSION, and it is a correction to this fleet's own method.** The fleet rule
+is "probe a **list** of licence filenames". My list had 11 stems including `LICENSE.txt`.
+**`Project-OSRM/osrm-backend` stores its BSD-2-Clause at `LICENSE.TXT` — uppercase extension — and
+`raw.githubusercontent.com` is case-sensitive, so all 22 of my probes returned 404 on an 8.276★ repository
+with a perfectly ordinary licence.** ⇒ ***!!! **THE PATH LIST MUST VARY THE CASE OF THE EXTENSION, NOT ONLY
+THE STEM. travel-45 measured that a single filename costs you two false absences over 10.171★; this pass
+measures that a single CASE costs you one false absence over 8.276★. Add `LICENSE.TXT`, `LICENCE.TXT`,
+`License.txt`, `COPYING.TXT` to the list.*** !!!***
+
+### 🥇 And a third licence result: the SAME 2-byte deficit, a DIFFERENT cause
+
+`StreetComplete`'s GPL-3.0 is **35.147 B** against the canonical **35.149 B · `3972dc9744f6`** that this pass
+reproduced twice independently. Tested the same way as the Apache case: **word counts identical (5.644 =
+5.644), but four words differ — and every one is a URL edit**: `http://fsf.org/` → `https://fsf.org/`,
+two instances of `http://www.gnu.org/licenses/` → `https://`, and `gnu.org/philosophy/why-not-lgpl.html` →
+`gnu.org/licenses/why-not-lgpl.html`. **All substantive clauses present and verified.** ⇒ ***!!! **THREE
+DISTINCT CAUSES OF A LICENCE-SIZE DEFICIT MEASURED IN ONE PASS: pure layout (Apache, −2 B, word sequence
+identical), URL modernisation (GPL, −2 B, four words differ), and removed list enumerators (travel-45's
+Apache, four words). **TWO OF THEM ARE THE SAME −2 BYTES WITH DIFFERENT CAUSES, SO THE SIZE DOES NOT EVEN
+IDENTIFY THE CAUSE.** Only reading the clause decides** (`N251`).*** !!!***
+
+### What a Globant engagement should actually customise here
+
+🔴 **Not Valhalla or OSRM, and the reason is the duty, not the licence.** Both are **routing** engines: they
+consume speed limits to estimate travel time. **ISA needs the limit at the vehicle's current position, with
+provenance — a different query and a different evidence requirement.** Pase 30 already overlays regional mass
+limits on Valhalla (`P545`); **a speed-limit overlay is NOT the same job and should not be sold as one.**
+
+🟢 **The permissive seam is `OSRM` (BSD-2) for serving, `iD` (ISC) for the tagging-gap workflow, and
+`osm-legal-default-speeds` (BSD-3) for the legal fallback — three permissive licences covering the three
+stages of the chain.** ⚠️ **`StreetComplete` (GPL-3.0), `Overpass-API` (AGPL-3.0) and `Fleetbase` (AGPL-3.0)
+are the mature members, and all three are copyleft — AGPL twice, which for a hosted compliance service is
+the licence that bites hardest.** 🔴 **And whatever the code licence, the speed-limit data stays `ODbL` and
+the legal-default data stays `CC BY-SA 2.0`** (Gate 15, `P561`).
 
 ## 🛞 New on 2026-12-07 (twenty-first pass, pase 31) — the **tyre compliance** category: the platform tier is **neither a desert nor a minefield but a THIRD failure mode this file has not recorded before** — **54 real platforms across the shop, inventory and fleet layers, and NOT ONE OF THEM CARRIES A LICENCE FILE**; the category's star ceiling is a **7★ Python/TkInter till program**, and the only platform-grade artefact on the whole plane is a **1★ government research model**
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,81 @@ updated: 2026-12-07
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🚦 New on 2026-12-08 (**twenty-second pass**, pase 32) — the **intelligent speed assistance (ISA)** plane (type approval, the speed-limit value, map vs camera, the legal default): the duty is 17 months old and **the 936★ implementation reads a constant out of a config file**
+
+### 🥇🥇 THE FINDING OF THE PASS: THE FEATURE LIST SAYS ISA AND THE ISSUE TRACKER SAYS OTHERWISE
+
+`autowarefoundation/vision_pilot` — **936★, 198 forks, Apache-2.0, pushed 2026-12-07 (the day before this
+pass)** — lists **"ISA — intelligent speed assist"** among its features on **line 56 of its README**. Its own
+**open issue #395**, *"feature: map-based intelligent speed assist"*, opened **2026-07-29** and still open at
+the time of this pass, states that the stack **"currently assumes a fixed speed limit as set in the Vision
+Pilot config file"**, that this **"does not account for sections of the road where the speed may be reduced…
+or roads where the speed limit changes"**, and that consequently **"the Vision Pilot system may violate"** the
+limit.
+
+⇒ ***!!! **THE WHOLE OPEN STAR-WEIGHT OF THIS PLANE RESTS ON A CONSTANT IN A CONFIGURATION FILE.** The README
+is not lying — "ISA" is the feature's name — but the mechanism the EU type-approval regime contemplates
+(a location-resolved limit) is **filed as a wish against the project by its own maintainers.** ***METHOD,
+TRANSFERABLE AND NEARLY FREE: DIFF THE FEATURE LIST AGAINST THE ISSUE TRACKER.** travel-45 read the
+"not handled" sections of the two best artefacts; this pass reads the gap between what a README advertises
+and what its maintainers have filed against themselves. **It cost two API calls and it reversed the
+conclusion of the pass.*** !!!***
+
+🟢 **And issue #395 is also the best free design document on the plane**: it specifies the intended route —
+Overpass is rejected for rate limits, `.osm.pbf` via **libosmium/protozero**, strip everything but roads with
+speed limits, index into an **R-tree** for GPS lookup, develop against the **OpenLane** dataset. **A client
+asking "how would you build map-based ISA?" can be answered out of the upstream project's own issue, which
+means the design is not the differentiator — the DATA and its provenance are** (`P556`, `P561`).
+
+### 🥇 GATE 15 — THE PUBLIC-DATABASE GATE, and it is the first gate in this KB where the licence is not on the code
+
+Gate 13 (pase 30) asked what **instrument** a duty needs. Gate 14 (pase 31) asked what the duty's **output**
+looks like. **Gate 15 asks what the duty's INPUT is.** Where the input is a public database, supply forms
+around **data**, and the binding licence becomes a **database or content** licence — **CC BY-SA 2.0, ODbL** —
+which **GitHub's licence field does not report**. On this plane every code licence is clean and permissive and
+**every single one of them sits on share-alike data** (`N244`, `N245`, `P561`).
+
+### The agent tier — eight real rows, every licence byte-read, every URL verified ALIVE by `git ls-remote`
+
+| Agent / implementation | Repo | Licence (byte-read) | ★ | Last push | What it actually does |
+|---|---|---|---|---|---|
+| **Vision Pilot** (ISA as a feature name) | [autowarefoundation/vision_pilot](https://github.com/autowarefoundation/vision_pilot) | **Apache-2.0** — 11.356 B · `43070e2d4e53`, word sequence identical to canonical | **936** | 2026-12-07 | Open L2 ADAS stack. Lists ISA; **issue #395 confirms the limit is a config constant** |
+| **OSM Legal Default Speeds** | [westnordost/osm-legal-default-speeds](https://github.com/westnordost/osm-legal-default-speeds) | **BSD-3-Clause** — 1.500 B · `e8af0c5c435b` at `master/LICENSE.txt`; **data CC BY-SA 2.0** | **31** | 2026-02-04 | Kotlin multiplatform rule base: infers the **legal default** limit where OSM has no explicit tag. **The only one of its kind on Earth** |
+| **ISA in CARLA** (traffic-sign path) | [CamilaNChavez/intelligent-speed-assistance](https://github.com/CamilaNChavez/intelligent-speed-assistance) | **NONE** — 11 filenames × `main`,`master` = 404; `README.md` 200 | 0 | 2026-08-13 | AI-based ISA in CARLA with sign recognition, a state machine and driver feedback (German) |
+| **Camera-based ISA** | [Magz94/carla-intelligent-speed-assistance](https://github.com/Magz94/carla-intelligent-speed-assistance) | **NONE** — proven absent, `README.md` 200 | 0 | 2026-11-24 | YOLOv3-tiny + OpenCV + CARLA. **Created 2026-11-24 — fourteen days before this pass** |
+| **ISA regulation study** | [michaelmnemonic/intelligent-speed-assistance-system](https://github.com/michaelmnemonic/intelligent-speed-assistance-system) | **NONE** — proven absent, `README.md` 200 | 0 | 2026-06-07 | *"Exploring the EU's regulation of intelligent speed assistance systems"*. **HTML — a study, not a system** |
+| **Speed Limit Display** | [sroddier/Speed-Limit-Display](https://github.com/sroddier/Speed-Limit-Display) | **MIT** — 1.065 B · `b27dce8aaf03` | 3 | 2023-05-15 | Web app: current limit + nearby cameras from OSM. **The only permissive end-user ISA-shaped app measured** |
+| **Home Assistant road limits** | [taisau/ha-road-speed-limits](https://github.com/taisau/ha-road-speed-limits) | **NONE** — proven absent, `README.md` 200 | 0 | 2026-03-01 | Resolves the limit at a position from **OSM, TomTom and HERE** — the only artefact that treats the source as pluggable |
+| **Speed-limit ETA** | [Bosaj/speed-limit-eta](https://github.com/Bosaj/speed-limit-eta) | **NOASSERTION** — non-informative in both directions (travel-45) | 0 | 2026-11-15 | Route travel-time from OSM posted limits. **Consumes the value for a non-safety purpose** |
+
+🔴 **The shape of that table is the plane.** **One artefact above 31★, and it is not an ISA — it advertises
+one. Three repositories actually named "intelligent speed assistance": ZERO stars between all three, ZERO
+licence files between all three.** The usable artefact on the plane is a **jurisdictional rule base**, and it
+exists because the regulator did not publish the numbers.
+
+### 🀄 `N253` — on this plane, star-rank is ANTI-correlated with relevance, and the noise has three species
+
+`intelligent speed assistance` returns **59** repositories. Sorted by stars, the top of its own distribution
+is: a **Git CLI tool** (4★, matched on "intelligent…assistant"), a **cluster of eight Mercedes-Benz Kaggle
+homework repos** (1★ each, matched because the boilerplate description contains "automobile" and
+"intelligence"), and a **router tech-support spam repo** (2★). **The three real implementations rank last.**
+⇒ **Count with the API; never rank with stars on a multi-word query.** Companion counts, all unqualified:
+`speed limit assistance` **19**, `overspeed warning` **15**, `speed limit inference` **14**,
+`ISA type approval` **0**.
+
+### 🔴 Declared gaps this pass
+
+- 🔴 **No primary regulatory text read** — 2019/2144, 2021/1958, 2023/1675, CMVR Rule 118, AIS-018, GB 7258
+  and the Article 14 review are **all secondary** (`1076-G2`, 24th consecutive fleet pass).
+- 🔴 **`osm-legal-default-speeds` was READ, NOT RUN.** It is Kotlin/Maven; this pass executed **its published
+  dataset** against **my own** resolver instead (`P556`, 14/14). **The library's own inference engine remains
+  unverified against mine — that is item (a) for pase 33** (`1076-G9`).
+- 🔴 **`maxspeed` coverage not independently measured.** The "47 % of segments untagged" figure is one city
+  (Phoenix, AZ) from a secondary source (`1076-G3`).
+- ⚠️ **The camera path was not measured as a population.** `speed limit recognition` **93**,
+  `speed limit sign detection` **90**, `traffic sign recognition GTSRB` **571** — **counted and unswept**, and
+  the GTSRB figure is certainly dominated by coursework. **Do not quote it as supply.**
 
 ## 🛞 New on 2026-12-07 (**twenty-first pass**, pase 31) — the **tyre** plane (type approval, label, pressure, tread depth, abrasion, retreading, end-of-life): the duty on **ONE PHYSICAL OBJECT GOVERNED AT EIGHT SEPARATE MOMENTS BY FOUR DIFFERENT PARTIES** — and it is the first plane in 31 passes where **the agent tier forms at exactly one of the eight moments, the one whose artefact is BROADCAST IN THE CLEAR (372★), while the moment next to it — the same object, the same instant, the same duty-bearer — tops out at ONE STAR**
 

@@ -1,12 +1,49 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-08 (twenty-second pass, pase 32) — the ISA substrate: **the duty's input is a public database, so the whole trending tier is a DATA pipeline — and two of its three freshest members ship no licence file while declaring ODbL in prose**
+
+**Trending, by actual push date, measured this pass:**
+
+| Repo | Licence (byte-read) | ★ | Pushed | Why it is moving |
+|---|---|---|---|---|
+| [autowarefoundation/vision_pilot](https://github.com/autowarefoundation/vision_pilot) | **Apache-2.0** 11.356 B · `43070e2d4e53` | **936** | **2026-12-07** | Pushed the day before this pass; **ISA still an open issue (#395)** |
+| [napcore-tools/web-awesome_napcore_tools](https://github.com/napcore-tools/web-awesome_napcore_tools) | **MIT** 1.130 B · `15b39ca85980` | 8 | **2026-12-03** | EU National Access Point coordination body, permissive, actively maintained |
+| [JHarding86/speedTrapNG-maps](https://github.com/JHarding86/speedTrapNG-maps) | **MIT** 1.070 B · `949748238c9a` — **data ODbL** | 0 | **2026-12-03** | Offline OSM speed-limit databases, **rebuilt monthly** |
+| [wattboard/glanceboard-limits](https://github.com/wattboard/glanceboard-limits) | **NONE** (proven) — **ODbL declared in README** | 0 | **2026-12-03** | Speed-limit tiles derived from OSM |
+| [Magz94/carla-intelligent-speed-assistance](https://github.com/Magz94/carla-intelligent-speed-assistance) | **NONE** (proven) | 0 | **2026-11-24** | **Created 14 days before this pass.** Camera-only ISA in CARLA |
+| [AnRoViaDev/OSM_RoadSpeedLimits](https://github.com/AnRoViaDev/OSM_RoadSpeedLimits) | **NONE** (proven) — **ODbL 1.0 in README** | 0 | 2026-10-29 | Monthly speed-limit extracts via Geofabrik |
+| [WizoneDE/osm-maxspeed-colors](https://github.com/WizoneDE/osm-maxspeed-colors) | **MIT** 1.065 B · `681bca7f3676` | 2 | 2026-10-30 | Chrome extension for the iD editor: colours roads by `maxspeed` — **a tagging-gap visualiser** |
+| [williamchong/hk-traffic-sign-map](https://github.com/williamchong/hk-traffic-sign-map) | **GPL-3.0** 35.149 B · `3972dc9744f6` | 5 | 2026-10-05 | Hong Kong road rules incl. speed limits. **Reference, not a base** |
+
+🥇 **THE PATTERN IN THAT TABLE IS THE TREND: FOUR OF THE EIGHT WERE PUSHED IN THE FIVE DAYS BEFORE THIS PASS,
+AND THREE OF THOSE FOUR ARE DATA PIPELINES RATHER THAN SYSTEMS.** Independent people, unaware of each other,
+are **rebuilding monthly snapshots of OSM speed limits** — because the EU made the value mandatory and
+nobody published it. **That is supply forming at the INPUT of a duty instead of at the duty** (Gate 15).
+
+⚠️ **The licence hazard is concentrated exactly in the fresh rows.** `glanceboard-limits` and
+`OSM_RoadSpeedLimits` have **no licence file** (11 filenames × 2 branches = 404, with `README.md` at 200
+proving the reader works) and **declare ODbL in prose**. `speedTrapNG-maps` has **MIT on the code and ODbL on
+the database, stated explicitly in the same README**. ⇒ **Three fresh, useful artefacts and not one of them
+can be assessed from its GitHub licence badge** (`P561`).
+
+🟢 **`WizoneDE/osm-maxspeed-colors` deserves a note out of proportion to its 2★:** it colours roads by
+`maxspeed` inside the OSM editor, which makes it **a tool for finding the untagged segments** — the precise
+gap that `osm-legal-default-speeds` fills by inference and that `1076-G3` says nobody has measured properly.
+**It is the cheapest instrument on the plane for the measurement my successor should make.**
+
+🔴 **Counted and unswept, stated so it does not look like coverage:** `maxspeed` **92**,
+`speed limit map` **92**, `speed limit api` **84**, `openstreetmap speed limit` **34**, `TN-ITS` **33**,
+`StreetComplete` **38**, `road sign speed limit dataset` **6**. **The `TN-ITS` figure is mostly noise — a
+78★ LGPL-2.1 media-catalogue repo tops it, and "tn" matches Tamil Nadu and Tunisia throughout.** The
+acronym trap fires for the sixth consecutive fleet pass.
 
 ## 2026-12-07 (twenty-first pass, pase 31) — the tyre substrate: **there is no substrate** — the plane's own standard (`UNECE R117`) returns **0 repositories**, its reference test tyre (`SRTT`) returns **0**, its circularity carrier (`tyre digital product passport`) returns **0**, and the only institutional artefact on all eight regulated moments is a **1★ EUPL-1.2 model from a Dutch government institute**; meanwhile the **97 %-effective** end-of-life duty has **2 repositories, last pushed 2017**
 

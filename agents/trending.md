@@ -1,12 +1,49 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-08 (twenty-second pass, pase 32) — the ISA agent tier: **three repositories carry the plane's name, and between all three they hold zero stars and zero licence files** — while the 936★ that advertises ISA has an open issue admitting it is a config constant
+
+**What is new this week on the plane.** The freshest artefact is **14 days old**:
+`Magz94/carla-intelligent-speed-assistance` (**created and pushed 2026-11-24**, Python, YOLOv3-tiny + OpenCV
++ CARLA, **no licence**). The second, `CamilaNChavez/intelligent-speed-assistance` (**2026-08-13**, German,
+sign recognition + state machine + driver feedback, **no licence**). The third,
+`michaelmnemonic/intelligent-speed-assistance-system` (**pushed 2026-06-07**), is **HTML** — it explores the
+EU's ISA regulation rather than implementing it, and it is the only one of the three that is honest about
+being a study.
+
+🥇 **The movement that matters is not a new repo — it is an issue that has stayed open for four months.**
+`autowarefoundation/vision_pilot` #395, *"feature: map-based intelligent speed assist"*, **opened 2026-07-29,
+still open**, with the stack pushed as recently as **2026-12-07**. The project is extremely active and the
+map-based ISA has not been built. ⇒ **An open issue with a design in it, on a 936★ Apache-2.0 base, four
+months stale, is the single clearest contribution opportunity this KB has measured on any plane** (`P556`).
+
+🟢 **And the data tier IS moving, weekly, while the agent tier does not.** Three independent monthly-rebuild
+speed-limit database projects were pushed within days of this pass: `JHarding86/speedTrapNG-maps`
+(**2026-12-03**, *"rebuilt monthly"*, MIT code / **ODbL data**), `wattboard/glanceboard-limits`
+(**2026-12-03**, tiles, **no licence file / ODbL declared in README**), `AnRoViaDev/OSM_RoadSpeedLimits`
+(**2026-10-29**, monthly from Geofabrik, **no licence file / ODbL 1.0 declared**). ⇒ ***!!! **THE TREND OF THE
+WEEK IS THAT THE SPEED-LIMIT **DATA** PIPELINE IS A LIVE, RECURRING, INDEPENDENTLY REPLICATED ACTIVITY WHILE
+THE ISA **AGENT** TIER IS THREE UNLICENSED STUDENT PROJECTS. Supply went to the input, not to the duty**
+(`N244`, Gate 15).*** !!!***
+
+🟢 **Institutional movement, five days before this pass:**
+`napcore-tools/web-awesome_napcore_tools` pushed **2026-12-03** — **MIT**, byte-read 1.130 B ·
+`15b39ca85980`, copyright **"2025-2026 NAPCORE – National Access Point Coordination Organisation for
+Europe"**, 8★ and 5 forks. **A European coordination body for the Member States' National Access Points
+publishing a permissive catalogue of mobility-data tools is the most promising institutional counterparty
+the plane has.** Contrast `ERTICO-TN-ITS/TN-ITS-Open`: **5★, VBScript, last pushed 2025-12-12, no licence
+file at all** (`N252`).
+
+⚠️ **Nothing was retired this week and nothing was found archived.** All **16** URLs published this pass are
+ALIVE by `git ls-remote`, verified against **3/3 fabricated controls that came back DEAD**, controls run
+first.
 
 ## 2026-12-07 (twenty-first pass, pase 31) — the tyre agent tier: **the whole plane's open supply sits at ONE of the tyre's EIGHT regulated moments, and it is the one that broadcasts** — `TPMS` **372★** against **1★** for tread depth, the same object at the same instant for the same duty-bearer; and **the 538★ at the top of that tier has NO LICENCE AT ALL**, absence proved with 14 filenames × both cases × three repos
 

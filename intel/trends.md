@@ -1,13 +1,126 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🚦 New on 2026-12-08 (**twenty-second pass**, pase 32) — twelve trends (**N242–N253**) from the **intelligent speed assistance** plane (type approval, the speed-limit value, legal defaults, map vs camera)
+
+### N242 — The feature list and the issue tracker disagree, and the issue tracker is right
+
+`autowarefoundation/vision_pilot` (**936★, Apache-2.0, pushed 2026-12-07**) lists **"ISA — intelligent speed
+assist"** on README line 56. Its **open issue #395** (2026-07-29) states the stack **"currently assumes a
+fixed speed limit as set in the Vision Pilot config file"** and that therefore **"the Vision Pilot system may
+violate"** the limit. **The plane's entire open star-weight is a constant in a config file.** Neither
+statement is false: the feature has that name, and the mechanism is not there.
+
+### N243 — Diffing a README against its own issue tracker is a first-class measurement instrument
+
+travel-45 established that the best artefacts' *"not handled"* lists map the gap. **This generalises: where
+there is no "not handled" section, the ISSUE TRACKER is the maintainers' own defect register.** Two API calls
+reversed this pass's conclusion about a 936★ repository. **`N243` is the cheapest method trend this KB has
+added: for any advertised capability, search the project's open issues for that capability's name.**
+
+### N244 — Gate 15, the public-database gate: when the duty's INPUT is public, supply forms around data, not around the duty
+
+Gate 13 asked what instrument a duty needs; Gate 14 asked what its output looks like. **Gate 15 asks what its
+input is.** Measured: the ISA **agent** tier is three unlicensed zero-star projects, while the speed-limit
+**data** tier saw **four pushes in the five days before this pass**, three of them independent monthly-rebuild
+pipelines. **Mandating a value that the regulator does not publish creates a data industry, not a compliance
+industry.**
+
+### N245 — On a data-duty plane, GitHub's licence field describes the wrapper and not the cargo — and errs in BOTH directions
+
+Three byte-read specimens: `osm-legal-default-speeds` (**BSD-3-Clause code, CC BY-SA 2.0 data**),
+`speedTrapNG-maps` (**MIT code, ODbL database, both stated in one README**), and
+`glanceboard-limits` / `OSM_RoadSpeedLimits` (**no licence file at all, ODbL declared in prose**). ⇒ **The
+badge understates the obligation twice and overstates it once. The only valid check is the README's licence
+section plus the dataset's own metadata.**
+
+### N246 — The legal fallback for a compulsory EU safety system is a pinned revision of a community wiki page
+
+The rule base's distributed dataset carries its own provenance: source **`wiki.openstreetmap.org/wiki/Default_speed_limits`**,
+**`revisionId 2951812`**, **`timestamp 2026-02-04T12:09:41+00:00`**, licence **CC BY-SA 2.0**. **242
+jurisdictions, 188 road types, 265.124 B.** ⇒ **ISA is compulsory on every new EU vehicle since 2024-07-07;
+where OSM is silent the number comes from a wiki revision ten months old. This is a statement about the
+regulator's omission, not about the project, which is the most careful artefact on the plane.**
+
+### N247 — The jurisdiction key is not uniform, and the exception is the EU's own host country
+
+**`BE` has no country-level entry.** Belgium exists only as `BE-BRU`, `BE-VLG`, `BE-WAL` — **the sole
+exception among the EU-27** — because Belgium devolved speed limits to its regions, and they **disagree**:
+urban **30** (Brussels) vs **50** (Flanders) vs **50** (Wallonia); next class **70 / 70 / 90**. ⇒ **An ISA
+keyed on ISO country code resolves to nothing in Belgium. And there is no national average to fall back on,
+because there is no national rule.**
+
+### N248 — The road-type vocabulary is not closed, and LATAM is where that bites hardest — by being BETTER specified
+
+`urban` exists in only **197 of 242** entries. **Japan carries two rows total** (`_other`, `motorway`).
+**Brazil's rows are Portuguese and country-prefixed** — `Brasil: Via urbana local` (**30**), `coletora`,
+`arterial`, `de trânsito rápido`, plus three rural classes — **the finest urban taxonomy in the file, four
+classes against Germany's one**, matching the CTB's own vocabulary. ⇒ ***!!! **AN ENGLISH-KEYED CONSUMER
+RETURNS NOTHING FOR THE COUNTRY WITH THE BEST DATA, AND FAILS SILENTLY. The usual LATAM failure mode is
+under-specification; here it is over-specification against a lingua franca.*** !!!***
+
+### N249 — APAC regulates a different magnitude, so the EU engine does not localise — it gets replaced
+
+EU ISA = **speed ASSISTANCE**: a location-resolved limit, requiring a map, a matcher and a database. APAC's
+measured regimes = **speed LIMITER**: **one constant, sealed in a device, proved at inspection.** India
+**CMVR Rule 118 / AIS-018**, from **2015-10-01**, **80 km/h** (**60** for school buses, tankers, hazardous
+goods), certified by **ARAI/ICAT**. Japan **90 km/h** on trucks **≥8 t since 2003** (expressway limit raised
+**80→90 in April 2024** — *the law moved up to meet the device*). China **GB 7258-2017**, enforced at
+**annual inspection**. ⇒ **Zero map, zero matching, and no `NOT_VERIFIABLE` case at all. Same shape as
+travel-45's 拘束時間: a different primary quantity means reimplementing the domain.**
+
+### N250 — In Brazil the speed-limiting duty is a PROCUREMENT clause, so the counterparty is a buying office
+
+No CONTRAN speed-limiter mandate was found. What exists: the **FNDE *Caminho da Escola*** specification
+requiring rural school buses to carry a **limiter set to 70 km/h** — a **condition of sale to a federal
+programme** — while **CTB art. 136 IV** mandates the **tacógrafo**, which *records* and does not *limit*.
+⇒ ***!!! **BEFORE ASKING "WHO MUST COMPLY?", ASK "WHO MUST BUY?". A procurement specification is an
+enforceable duty with a different counterparty, a different acceptance test (a spec line, not an inspection)
+and a much shorter sales cycle. New question for the fleet repertoire.*** !!!***
+
+### N251 — Three distinct causes of a licence-size deficit, two of them the SAME size, measured in one pass
+
+| Specimen | Licence | Deficit | Cause, established by test | Grant intact? |
+|---|---|---|---|---|
+| `autowarefoundation/vision_pilot` | Apache-2.0 | **−2 B** (11.356 vs 11.358) | **Pure layout** — word sequences identical (1.581 = 1.581), whitespace-normalised texts byte-identical | **Yes**, (a)–(d) all present |
+| `streetcomplete/StreetComplete` | GPL-3.0 | **−2 B** (35.147 vs 35.149) | **URL modernisation** — 5.644 = 5.644 words, four differ: `http`→`https` ×3 and one moved path | **Yes**, all clauses present |
+| `Axxiss/driving-time` (travel-45) | Apache-2.0 | −1.085 B | **Removed list enumerators** — four words `(a)`–`(d)` absent, text intact | **Yes** |
+
+⇒ ***!!! **`§297` IS NOW CONFIRMED FROM THREE DIRECTIONS. Neither byte size nor `sha256` identifies a grant —
+and since two different causes produce the IDENTICAL −2 B, the size does not even identify the CAUSE. Only
+reading the clause decides.*** !!!*** ⚠️ **Instrument self-check to copy: my first grant probe returned False
+on the specimen AND on the canonical reference, because the clause wraps a line. The control caught the
+probe. A probe that fails its own control is broken — normalise whitespace before matching.**
+
+### N252 — The standards body publishes its own open repository without a licence
+
+**TN-ITS** is the European specification for exchanging road attributes (speed limits included) between road
+authorities and map makers — the institutional channel that *should* feed ISA. **`ERTICO-TN-ITS/TN-ITS-Open`:
+5★, written in VBScript, last pushed 2025-12-12, and NO licence file** (11 filenames × `main`,`master` = 404,
+with `master/README.md` at 200 proving the reader works). **The right abstraction, published unusably.**
+🟢 Contrast `napcore-tools/web-awesome_napcore_tools`: **MIT**, 1.130 B · `15b39ca85980`, copyright
+*"2025-2026 NAPCORE – National Access Point Coordination Organisation for Europe"*, **pushed five days before
+this pass.** ⇒ **Two European institutional bodies on one plane; one publishes permissively and recently, the
+other does not publish a licence at all. Check the body, not the sector.**
+
+### N253 — On a multi-word GitHub query, star-rank is anti-correlated with relevance, and the noise has species
+
+`intelligent speed assistance` → **59** repositories. Sorted by stars: a **Git CLI tool** (4★, matched on
+"intelligent…assistant"), **eight Mercedes-Benz Kaggle homework repos** (1★ each, matched on boilerplate
+containing "automobile"/"intelligence"), and a **router tech-support spam repo** (2★). **The three genuine ISA
+implementations rank last with zero stars each.** ⇒ **Count with the API; never RANK by stars on a multi-word
+query — the query matches fragments, so the head of the distribution is the noise.** Companion zeros that
+*are* assertable: **`ISA type approval` → 0.** ⚠️ **And the acronym trap fires for the sixth consecutive
+fleet pass: `TN-ITS` → 33 is topped by a 78★ LGPL-2.1 media catalogue, with "tn" matching Tamil Nadu and
+Tunisia throughout.**
 
 ## 🛞 New on 2026-12-07 (**twenty-first pass**, pase 31) — thirteen trends (**N229–N241**) from the **tyre** plane (type approval, label, pressure, tread depth, abrasion, retreading, end-of-life). **The headline is a fourteenth gate type and it is the first one an OEM creates BY ACCIDENT: the broadcast gate. One physical object is regulated at EIGHT moments by FOUR parties; seven of those moments produce a document, a lab result, a declaration or a gauge reading and top out between 0★ and 7★; the eighth produces an UNENCRYPTED RADIO FRAME and tops out at 372★. Tread depth and tyre pressure are the same object, the same instant and the same duty-bearer, and they differ by 372× — the only variable is whether a third party can receive the duty's output without permission. And the sting: all 538★ at the top of that tier carry NO LICENCE AT ALL.**
 

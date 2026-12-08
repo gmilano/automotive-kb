@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,73 @@ updated: 2026-12-07
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🚦 Added 2026-12-08 (**twenty-second pass**, pase 32) — **Layer AH: the ISA / speed-limit substrate**, and it is the **first layer in this KB whose binding licence is on the DATA rather than on the code**
+
+**What the layer is for.** A type-approved ISA must answer one question continuously: *what is the speed limit
+here?* The EU made the system compulsory (**2019/2144** + **2021/1958**, every new registration since
+**2024-07-07**) and **published no machine-readable register of speed limits**. So the substrate of this
+plane is not an ISA framework — it is **the chain that produces a defensible number**: a public database, a
+rule base for when the database is silent, and a redistribution pipeline. **Every element of that chain is
+measured below.**
+
+### The substrate — ten repositories, every licence byte-read, every URL `git ls-remote`-verified ALIVE
+
+| # | Repo | Licence (byte-read) | ★ | Pushed | Role in the chain |
+|---|---|---|---|---|---|
+| 1 | [westnordost/osm-legal-default-speeds](https://github.com/westnordost/osm-legal-default-speeds) | **BSD-3-Clause** 1.500 B · `e8af0c5c435b` (`master/LICENSE.txt`) — **data CC BY-SA 2.0** | **31** | 2026-02-04 | 🥇 **The rule base.** Kotlin multiplatform (JVM/native/JS); infers the **legal default** where `maxspeed` is absent, and supplements limits for buses, goods vehicles and motorcycles that are **never tagged unless signed** |
+| 2 | [napcore-tools/web-awesome_napcore_tools](https://github.com/napcore-tools/web-awesome_napcore_tools) | **MIT** 1.130 B · `15b39ca85980` | 8 | **2026-12-03** | 🟢 **The institutional index.** EU National Access Point coordination body's catalogue of mobility-data tools |
+| 3 | [ERTICO-TN-ITS/TN-ITS-Open](https://github.com/ERTICO-TN-ITS/TN-ITS-Open) | **NONE** — 11 filenames × `main`,`master` = 404; `master/README.md` = 200 | 5 | 2025-12-12 | 🔴 **The standard itself, unusable as-is.** TN-ITS is the European specification for exchanging road attributes between road authorities and map makers. **VBScript, no licence** (`N252`) |
+| 4 | [JHarding86/speedTrapNG-maps](https://github.com/JHarding86/speedTrapNG-maps) | **MIT** 1.070 B · `949748238c9a` — **database ODbL** | 0 | **2026-12-03** | The redistribution tier, done honestly: *"The databases published here are derived databases and are also ODbL… The code is MIT licensed."* |
+| 5 | [AnRoViaDev/OSM_RoadSpeedLimits](https://github.com/AnRoViaDev/OSM_RoadSpeedLimits) | **NONE** (proven) — **ODbL 1.0 in README** | 0 | 2026-10-29 | Monthly speed-limit extraction via Geofabrik |
+| 6 | [wattboard/glanceboard-limits](https://github.com/wattboard/glanceboard-limits) | **NONE** (proven) — **ODbL in README** | 0 | **2026-12-03** | Speed-limit tiles as a derived database |
+| 7 | [WizoneDE/osm-maxspeed-colors](https://github.com/WizoneDE/osm-maxspeed-colors) | **MIT** 1.065 B · `681bca7f3676` | 2 | 2026-10-30 | The **tagging-gap visualiser**: colours roads by `maxspeed` inside the iD editor |
+| 8 | [Zverik/kiirus](https://github.com/Zverik/kiirus) | **ISC** 729 B · `d18e13a59e70` | 0 | 2024-12-18 | Speed-limits map. **First ISC specimen measured in this KB** |
+| 9 | [vgXhc/tertiary_speeds](https://github.com/vgXhc/tertiary_speeds) | **GPL-3.0** 35.149 B · `3972dc9744f6` | 0 | 2026-02-03 | Analysis of OSM speed-limit data on tertiary roads — **the quality question asked quantitatively** |
+| 10 | [williamchong/hk-traffic-sign-map](https://github.com/williamchong/hk-traffic-sign-map) | **GPL-3.0** 35.149 B · `3972dc9744f6` | 5 | 2026-10-05 | Hong Kong road rules incl. speed limits — the one APAC substrate artefact, **copyleft** |
+
+### 🥇 The layer's defining measurement: I downloaded the rule base's own data and counted it
+
+`demo/distribution/legal_default_speeds.json`, **265.124 B**, `sha256 52942db4f1bd…`, fetched at HTTP 200.
+Contents, measured rather than described:
+
+- **242 jurisdiction entries** = **158 country-level** + **84 subdivision-level**
+- **188 road types**
+- **`meta`**: source **`wiki.openstreetmap.org/wiki/Default_speed_limits`**, **`revisionId 2951812`**,
+  **`timestamp 2026-02-04T12:09:41+00:00`**, **`license` "Creative Commons Attribution-ShareAlike 2.0"**
+- **26 self-declared parse `warnings`** (unrecognised jurisdictions: Northern Cyprus, Transnistria, …)
+- **16 near-empty entries**, including **`US` (14 B, `[{"tags": {}}]`)**, **`US-HI`**, **`CA-SK`**, `AF`, `HT`,
+  `MC`, `SD`, `SS`
+
+⇒ ***!!! **THE SUBSTRATE OF A COMPULSORY EU SAFETY SYSTEM IS A PINNED REVISION OF A COMMUNITY WIKI PAGE UNDER
+A SHARE-ALIKE CONTENT LICENCE, AND ITS AUTHOR SAYS SO IN THE FILE** (`N246`). **It is also, measurably, the
+most carefully built thing on the plane — 242 jurisdictions, its own warnings, and an explicit empty entry
+where a country has no federal default. The criticism belongs to the regulator, not the project.*** !!!***
+
+### 🔴 The two structural defects of the layer, both found by MY OWN FAILING TESTS
+
+1. **The jurisdiction key is not uniform.** **`BE` has no country-level entry** — Belgium exists only as
+   `BE-BRU` / `BE-VLG` / `BE-WAL`, **the sole exception among the EU-27** — because Belgium devolved speed
+   limits to its regions, which **disagree** (urban **30** / **50** / **50**). **A country-code lookup
+   resolves to nothing in Belgium.**
+2. **The road-type vocabulary is not closed.** `urban` appears in only **197 of 242** entries. **Japan carries
+   two rows (`_other`, `motorway`)**; **Brazil's rows are Portuguese and country-prefixed**
+   (`Brasil: Via urbana local` = **30**, plus `coletora`, `arterial`, `de trânsito rápido` and three rural
+   classes) — **the finest urban taxonomy in the file, invisible to an English-keyed consumer, failing
+   silently** (`N247`, `N248`).
+
+**Both defects were discovered because two of my fourteen test cases failed.** I had asserted Japan and
+Brazil would carry an `urban` default. **They do not.** ⇒ **Write the test with the expectation you believe,
+then let the data correct you: that is how this layer's two real defects surfaced, and neither is visible
+from a README.**
+
+### What this layer is NOT
+
+🔴 **It is not an ISA framework, and there isn't one.** `ISA type approval` → **0 repositories**. The
+substrate produces a *number*; the system that consumes it under type approval is, in open source, three
+unlicensed student projects and a config constant (`agents/top.md`, pase 32). ⚠️ **`osm-legal-default-speeds`
+was read, not executed** — Kotlin/Maven; this pass ran **its dataset** against **my own** resolver
+(`P556`, 14/14, exit 0) and **the library's inference engine remains unverified against mine** (`1076-G9`).
 
 ## 🛞 Added 2026-12-07 (**twenty-first pass**, pase 31) — **Layer AG: the tyre substrate**, and it is the **first layer in this KB that has to be declared ABSENT rather than described** — the plane's own standard (`UNECE R117`) returns **0 repositories**, its reference tyre (`SRTT`) returns **0**, its circularity carrier returns **0**, and the single institutional artefact across all **eight** regulated moments is a **1★ EUPL-1.2 model from a Dutch government institute**
 

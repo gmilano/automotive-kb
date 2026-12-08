@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,118 @@ updated: 2026-12-07
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🚦 What changed on 2026-12-08 — twenty-second pass (pase 32, the **intelligent speed assistance (ISA)** plane: the duty on every new EU vehicle, and the speed-limit value it needs)
+
+**The plane.** ISA is compulsory equipment. Regulation (EU) **2019/2144** (GSR2) carries it in Annex II, and
+Delegated Regulation (EU) **2021/1958** sets the technical requirements and test procedures — **including ISA
+approved as a *separate technical unit*, which is the clause that makes a third-party supplier legally
+possible.** It was corrected by Delegated Regulation (EU) **2023/1675** (language versions only). Dates:
+**new vehicle types 2022-07-06**, **every new registration 2024-07-07**. So unlike almost every plane in this
+KB, the duty is not coming — **it has been fully in force for 17 months.**
+
+🥇🥇 **THE FINDING OF THE PASS, AND IT IS ONE SENTENCE FROM THE BEST ARTEFACT'S OWN ISSUE TRACKER.**
+`autowarefoundation/vision_pilot` (**936★, 198 forks, Apache-2.0, pushed 2026-12-07**) lists
+**"ISA — intelligent speed assist"** as a shipped feature on **line 56 of its README**. Its own open issue
+**#395** (*"feature: map-based intelligent speed assist"*, opened **2026-07-29**, still open) says the stack
+**"currently assumes a fixed speed limit as set in the Vision Pilot config file"**, and that therefore
+**"the Vision Pilot system may violate"** the limit where it changes. ⇒ ***!!! **THE 936★ OPEN ISA ON THIS
+PLANE IS A CONSTANT IN A CONFIGURATION FILE. The feature list is accurate about the name and silent about
+the mechanism, and only the issue tracker discloses the difference** (`N242`, `N243`). **Method, transferable
+and nearly free: read the FEATURE LIST against the ISSUE TRACKER. travel-45 read the "not handled" lists; this
+pass reads the gap between what a README advertises and what its maintainers have filed against
+themselves.*** !!!***
+
+🥇 **And the structural reason the gap exists: the duty needs a NUMBER THAT NO REGULATOR PUBLISHES.** A
+type-approved ISA must know the limit where the vehicle is. The EU mandated the system; **it did not publish a
+machine-readable register of speed limits.** So the only openly auditable source is **OpenStreetMap**, where
+the `maxspeed` tag is frequently absent (one measured city, Phoenix AZ: **47 % of road segments carried no
+speed-limit tag** — secondary, `1076-G3`), and the gap is filled by **inference**. The inference rules exist
+in **exactly one** repository on Earth.
+
+🥇🥇 **GATE 15 — THE PUBLIC-DATABASE GATE, and it moves the licence off the code.** Previous gates asked what
+the duty's *output* looks like (Gate 14, radiated in the clear) or what instrument it needs (Gate 13,
+physics). **This plane asks about the duty's INPUT.** When the input is a public database, open supply forms
+around **data**, and the binding licence stops being a code licence. Measured on three independent
+specimens, and **GitHub's licence field is wrong in BOTH directions**:
+
+| Artefact | GitHub licence field says | What actually binds the payload | Direction of the error |
+|---|---|---|---|
+| `westnordost/osm-legal-default-speeds` | **BSD-3-Clause** (byte-read, 1.500 B · `e8af0c5c435b`, at `LICENSE.txt`) | **CC BY-SA 2.0** — the rule data comes from the OSM wiki, stated by the author in the README and in the dataset's own `meta.license` | Understates: permissive badge, **share-alike data** |
+| `JHarding86/speedTrapNG-maps` | **MIT** (byte-read, 1.070 B · `949748238c9a`) | **ODbL** — README: *"The databases published here are derived databases and are also ODbL… The code is MIT licensed."* | Understates: **MIT badge on a share-alike database** |
+| `wattboard/glanceboard-limits`, `AnRoViaDev/OSM_RoadSpeedLimits` | **no licence** (11 filenames × `main`,`master` = 404; `README.md` 200, so the reader works) | **ODbL 1.0**, declared in the README | **Overstates the risk**: looks unlicensed, is actually licensed |
+
+⇒ ***!!! **ON A PLANE WHOSE DUTY IS ABOUT DATA, THE LICENCE FIELD DESCRIBES THE WRAPPER AND NOT THE CARGO. Read
+the README's licence section and the dataset's own metadata, never the badge** (`N244`, `N245`, `P561`).*** !!!***
+
+🟢 **RECIPE EXECUTED, NOT JUST WRITTEN — `P556`, 14 cases, 0 failures, exit 0, against the real dataset.** The
+pass downloaded the rule base's own data (`demo/distribution/legal_default_speeds.json`, **265.124 B**,
+`sha256 52942db4f1bd…`) and implemented the three-valued resolver. Measured contents: **242 jurisdiction
+entries = 158 country-level + 84 subdivision-level**, **188 road types**, and the file's `meta` block pins it
+to **OSM wiki revision `2951812`, timestamped `2026-02-04T12:09:41+00:00`**, licence **CC BY-SA 2.0**. ⇒
+***!!! **THE LEGAL FALLBACK SPEED LIMIT FOR A TYPE-APPROVED EU SAFETY SYSTEM IS A PINNED REVISION OF A
+COMMUNITY-EDITED WIKI PAGE, TEN MONTHS OLD, UNDER A SHARE-ALIKE CONTENT LICENCE** (`N246`).*** !!!*** 🟢 **And
+the artefact is honest about itself: the dataset ships 26 of its own parse `warnings` (unrecognised
+jurisdictions such as Northern Cyprus and Transnistria). Fifth independent confirmation of the fleet's
+"the good ones publish their uncertainty" pattern.**
+
+🥇 **TWO OF MY OWN TEST EXPECTATIONS WERE FALSIFIED BY THE DATA, AND THAT IS WHERE THE REGIONAL PRODUCT CAME
+FROM.** I asserted that Japan and Brazil would carry an `urban` default. **Both failed.** Cause, located by
+listing the road-type names per jurisdiction: the road-type vocabulary is **NOT closed across
+jurisdictions** — `urban` exists in only **197 of 242** entries. **Japan carries two rows in total
+(`_other`, `motorway`)**, and **Brazil's rows are in Portuguese and country-prefixed**: `Brasil: Via urbana
+local` (**30**), `Via urbana coletora`, `Via urbana arterial`, `Via urbana de trânsito rápido`, plus three
+rural classes. ⇒ ***!!! **BRAZIL IS NOT UNDER-SPECIFIED — IT IS SPECIFIED MORE FINELY THAN THE SCHEMA'S
+LINGUA FRANCA CAN ADDRESS. A country-code + English-road-type lookup returns NOTHING for the country with the
+best urban taxonomy in the file, and it fails SILENTLY** (`N247`, `N248`, `P559`). **This is the inverse of
+the usual LATAM failure mode and it is the most commercially useful thing this pass measured.*** !!!***
+
+**Market size — no ISA-specific figure found, and the KB's rule applies: read the conflict.** No market
+estimate for ISA or speed-limit-data compliance exists in anything measured this pass (`1076-G8`, and the
+18th consecutive fleet pass without a figure for the duty itself). The only cross-cutting adoption benchmark
+that reproduces is **PwC's 47 % of automotive-value-chain companies today → 72 % by 2030**, which is the same
+figure pase 31 carried — **reproduced, not re-sourced.** Regional AI-market splits conflict by vendor
+(APAC share quoted at **56,7 %** of 2025 revenue by one house while another puts North America at
+**37,16 %**); **shown rather than reconciled.**
+
+### Opportunities by region (pase 32) — *the canonical per-region entries are filed below under the single `## Opportunities by region` heading, one `###` per region. **This pass FILED them; pase 31 wrote this same sentence and did not** (`1076-G1`).*
+
+#### 🚦 Pase 32 — North America · **there is no duty, and the live risk is a client who believes there is one.** No federal ISA mandate exists. California's **SB 961 — the first-in-nation speed-warning bill — was VETOED by Governor Newsom on 2024-09-28**, after passing 47-17 in the Assembly and 26-9 in the Senate; it would have bound **model-year 2030** vehicles to warn above **10 mph** over the limit, exempting emergency vehicles, motorcycles and any vehicle without GPS or a front-facing camera. 🔴 **And the myth outlived the veto: a January-2026 legal guide still describes ISA as a California requirement.** The dataset agrees structurally: the **`US` country-level entry is explicitly EMPTY (`[{"tags": {}}]`)** — not missing, *empty* — while **51 US subdivisions** are present and **`US-HI` is empty too**. ⇒ **Sell the fleet/insurer-side speed-compliance programme and a scope memo that says in writing which US duties do not exist (`P557`, `P560`).** 🔴 **Canada not measured — ninth consecutive pass** (`1076-G7`).
+
+#### 🚦 Pase 32 — EMEA · **the duty is 17 months old, and the single best EMEA artefact of the pass is a defect in the regulator's own country.** ISA binds every new registration since **2024-07-07** under **2019/2144** + **2021/1958**, and the **separate-technical-unit** route in 2021/1958 is what makes a supplier engagement legally possible at all. 🥇 **`BE` has NO country-level entry in the rule base. Belgium exists only as `BE-BRU`, `BE-VLG`, `BE-WAL` — and they genuinely disagree: urban default 30 (Brussels) vs 50 (Flanders) vs 50 (Wallonia), and the next class 70 / 70 / 90.** This is **not a data gap — it is devolved law**, so any ISA keyed on ISO country code resolves to nothing **in the country where the Commission sits** (`P558`). ⚠️ **The UK is a dated open question: one secondary source reports a 2026-07-16 confirmation that ISA will be added to GB type approval with NO entry-into-force date set — single-sourced, labelled `unmeasured`, do not sell a date** (`1076-G4`). 🔴 **The Article 14 review of 2019/2144 was NOT located** (`1076-G2`). 🟢 **The one institutional permissive base is here: `napcore-tools/web-awesome_napcore_tools`, MIT, byte-read 1.130 B · `15b39ca85980`, copyright "2025-2026 NAPCORE – National Access Point Coordination Organisation for Europe", pushed 2026-12-03 — five days before this pass.**
+
+#### 🚦 Pase 32 — APAC · **the duty exists and it is a DIFFERENT DUTY — a sealed device, not a map lookup, so an EU ISA engine does not transfer at all.** India: **CMVR Rule 118** requires a speed-limiting device to **AIS-018** on transport vehicles manufactured from **2015-10-01**, preset **80 km/h** generally and **60 km/h** for school buses, tankers and hazardous-goods vehicles, type-approved by **ARAI / ICAT**. Japan: **90 km/h** limiter on trucks **≥8 t GVW since 2003**, with the expressway limit for those trucks **raised 80 → 90 km/h in April 2024**. China: **GB 7258-2017**, enforced through **annual inspection**. ⇒ ***!!! **THE MAGNITUDE IS PRIMARY AND DIFFERENT: ONE CONSTANT, SEALED IN HARDWARE, PROVED AT AN INSPECTION — ZERO MAP, ZERO GEOCODING, ZERO SPEED-LIMIT DATABASE. Nothing in the EU ISA stack is reusable; the APAC deliverable is a calibration-and-certificate evidence chain** (`N249`, `P561`).*** !!!*** 🟢 **The dataset confirms it from the other side: Japan carries TWO rows only (`_other`, `motorway`) — an ISA in Japan could distinguish only "motorway" from "everything else".** ⚠️ **All three regimes are secondary-sourced from vendor guides; one source adds BIS `IS 14382` beside AIS-018 — conflict registered, not averaged** (`1076-G5`). 🔴 **Korea, ASEAN, Australia and New Zealand not measured.**
+
+#### 🚦 Pase 32 — LATAM · **the duty-bearer is not the regulator — it is the PURCHASER, and that changes the entire deliverable.** Searched in Portuguese for a CONTRAN speed-limiter mandate and **found none**. What exists instead: the **FNDE *Caminho da Escola*** technical specification requires rural school buses to carry **"dispositivo limitador de velocidade máxima ajustado para 70 km/h"** — a **federal procurement clause**, and **CTB art. 136 IV** lists the **tacógrafo**, not a limiter, among mandatory school-transport equipment. ⇒ ***!!! **IN BRAZIL THE SPEED-LIMITING OBLIGATION IS A BID REQUIREMENT, NOT A TYPE-APPROVAL REQUIREMENT. The artefact to sell is a tender-compliance pack, and the counterparty is a procurement office** (`N250`, `P559`).*** !!!*** 🥇 **And the inversion measured above: Brazil has the FINEST urban road-type taxonomy in the whole rule base (four `Via urbana` classes, `local` = 30 km/h, matching the CTB's own vocabulary) and an English-keyed consumer sees NONE of it.** 🔴 **Mexico, Argentina, Chile, Colombia and Peru not measured on the duty** — all six are present in the rule base, which is **data coverage, not regulatory measurement** (`1076-G6`).
+
+#### 🚦 Pase 32 — Global · **the first billable artefact is the licence audit again, and this plane finally explains why that keeps being true: the audit target moved.** `P549` asked which *code* licence binds. Here the code licences are clean and permissive — **BSD-3-Clause, MIT, ISC, Apache-2.0, all byte-read** — and **every one of them sits over data under `CC BY-SA 2.0` or `ODbL`**, which GitHub's licence field cannot see (`P561`). ⚠️ **Census noise, measured and reported honestly: `intelligent speed assistance` returns 59 repositories, and sorting by stars puts a Git CLI tool, a cluster of Mercedes-Benz Kaggle homework repos and a router-support spam repo at the top. ALL THREE real ISA implementations have ZERO stars and NO licence.** 🟢 **Instrument confirmations this pass: `git ls-remote` discriminated 16/16 published URLs ALIVE against 3/3 fabricated controls DEAD; `curl -sI` remains unusable here, now the FOURTH industry to confirm it — the fleet prompt still says `curl -sI` and should be corrected.** 🥇 **Apache-2.0 cross-KB reproduction, and a NEW result: `vision_pilot`'s Apache is 11.356 B · `43070e2d4e53` against the canonical 11.358 B · `cfc7749b96f6` that travel-45 recorded and that I re-derived INDEPENDENTLY from two repos (`traccar/traccar`, `TimefoldAI/timefold-solver`). A 2-byte deficit — and the WORD SEQUENCES ARE IDENTICAL (1.581 = 1.581) with all four redistribution conditions (a)–(d) present. ⇒ travel-45 found a deficit that WAS textual (4 missing enumerators, obligations intact); this one is PURE LAYOUT. Two deficits, two different causes, the same grant: `§297` is now confirmed from both directions — byte size and `sha256` are uninformative about a grant, in either direction** (`N251`). 🟢 **GPL-3.0 at 35.149 B · `3972dc9744f6` reproduced on two more repos (`williamchong/hk-traffic-sign-map`, `vgXhc/tertiary_speeds`) ⇒ twelve repos, five industries.**
+
+### 🔴 Declared gaps — twenty-second pass (pase 32)
+
+- **`1076-G1`** — 🟢 **CLOSED BY THIS PASS, and it was pase 31's defect, not mine:** pase 31 wrote *"the canonical per-region entries are filed under `## Opportunities by region` below"* and **filed nothing** — its five region blocks existed only inside its own top block, and no `### 🛞 Tyre … — <Region>` entry exists anywhere in this file. **Verified by exact heading count before writing.** This pass filed all five. **Successor: do not trust a pointer sentence; count the headings it points at.**
+- **`1076-G2`** — **no primary regulatory text was read — 24th consecutive fleet pass.** 2019/2144, 2021/1958, 2023/1675 and the **Article 14 review** are all secondary here. Network items unchanged: `eur-lex.europa.eu`, `transport.ec.europa.eu`, `ecfr.gov`, `gov.uk`, `planalto.gov.br`, `morth.nic.in`.
+- **`1076-G3`** — **the "47 % of segments untagged" figure is from ONE city (Phoenix, AZ) in a secondary source.** No independent measurement of `maxspeed` coverage was made this pass. **It is the single cheapest high-value measurement available to my successor: the Geofabrik extracts are public and the arithmetic is one pass over a `.pbf`.**
+- **`1076-G4`** — **UK/GB ISA type approval: single secondary source, no entry-into-force date.** Commercially the most load-bearing unverified claim on the plane.
+- **`1076-G5`** — **India, Japan and China limiter regimes are vendor-guide sourced.** `AIS-018` vs BIS `IS 14382` unresolved; no primary CMVR, MLIT or GB text read.
+- **`1076-G6`** — **Mexico, Argentina, Chile, Colombia, Peru and Canada not measured on this duty.** Their presence in the rule base is data coverage and nothing more.
+- **`1076-G7`** — **Canada: ninth consecutive unmeasured pass.**
+- **`1076-G8`** — **no market-size figure for ISA or speed-limit data compliance**, 18th consecutive fleet pass without a figure for the duty.
+- **`1076-G9`** — **no third-party code was executed.** `osm-legal-default-speeds` is Kotlin/Maven and was **read**, not run; the only code executed was **two files written in this session** against that project's published dataset. **The library's own inference engine remains unverified against my resolver — that comparison is item (a) for my successor and it is maybe an hour.**
+
+#### Gap register — pase 32
+
+| # | Item | Status |
+|---|---|---|
+| 1 | pase 31's unfiled region entries | 🟢 **CLOSED — five canonical entries filed this pass** |
+| 2 | Primary regulatory text (EUR-Lex, GOV.UK, MoRTH, MLIT) | 🔴 **Unread. 24th consecutive fleet pass** |
+| 3 | `maxspeed` coverage measured independently from a Geofabrik extract | 🔴 **Not done. Cheapest high-value item for pase 33** |
+| 4 | UK/GB ISA type approval date | ⚠️ **Single-sourced, no date. Re-measure; do not inherit** |
+| 5 | India `AIS-018` vs BIS `IS 14382` | ⚠️ **Conflict registered, not resolved** |
+| 6 | Mexico / Argentina / Chile / Colombia / Peru / Canada | 🔴 **Unmeasured on the duty** |
+| 7 | Article 14 review of (EU) 2019/2144 | 🔴 **Not located** |
+| 8 | `osm-legal-default-speeds` engine run and compared against `P556` | 🔴 **Not executed — item (a) for pase 33** |
+| 9 | ISA / speed-limit-data market figure | 🔴 **None exists in anything measured** |
+| 10 | OFBiz / Odoo / Fleetbase / ERPNext licence byte-reads | ⚠️ **10th consecutive deferral — and NOT this plane's adjacency** |
 
 ## 🛞 What changed on 2026-12-07 — twenty-first pass (pase 31, the **tyre** plane: type approval, label, pressure, tread depth, abrasion, retreading, end-of-life)
 
@@ -861,6 +973,49 @@ adoption figures instead — they are more consistent and more useful in a sales
 ## Opportunities by region
 
 ### North America
+
+### 🚦 Intelligent speed assistance — North America (added 2026-12-08, twenty-second pass)
+
+**The duty, stated precisely: there isn't one.** No US federal requirement obliges a passenger vehicle to
+know, display or act on the posted speed limit. FMVSS contains no ISA standard. The nearest thing to a
+mandate was **California SB 961**, and **Governor Newsom vetoed it on 2024-09-28** — after it had passed the
+Assembly **47-17** and the Senate **26-9**. The veto reasoning was pre-emption-shaped: federal rules already
+cover vehicle safety standards, and a California-specific requirement would create a patchwork.
+
+**What the bill would have required, because clients ask and the detail decides scope.** Model-year **2030**
+passenger vehicles, trucks and buses would have had to **warn the driver each time the vehicle exceeded the
+posted limit by more than 10 mph** — a *passive* warning, not a *speed-capping* system. Exempted: emergency
+vehicles, motorcycles, and **any passenger vehicle without either a GPS or a front-facing camera** — an
+exemption that is itself a statement about where the speed-limit value was expected to come from.
+
+🔴🔴 **THE LIVE COMMERCIAL RISK IS A FALSE BELIEF, AND IT IS DATED.** A **January-2026** legal guide still
+describes intelligent speed assistance as a California requirement before correcting itself. A legislative
+tracker still shows SB 961 as *"vetoed, governor's veto pending consideration"* — a stale 2024-session label.
+⇒ **A North America engagement can arrive with "we must comply with the California ISA law" already in the
+brief. The first deliverable is a one-page scope memo that says, in writing and with citations, which duties
+do not exist** (`P560`). **This KB has now measured the same shape on three planes — recall, odometer and
+ISA: in North America the recurring deliverable is a NEGATIVE finding, and clients will pay for it because
+the alternative is building to a vetoed bill.**
+
+🥇 **The rule base agrees, structurally and in a way worth showing a client.** In
+`westnordost/osm-legal-default-speeds`' dataset the **`US` country-level entry is `[{"tags": {}}]`** — present
+and **deliberately empty**, which is the data model's way of saying *there is no federal default speed limit*.
+Meanwhile **51 US subdivisions** are present (50 states + DC), each with its own vocabulary —
+`US-CA` carries `California: alley` **15 mph**, `school zone` **25 mph**, `residential district` **25 mph**,
+`business district` **25 mph**, `urban` **25 mph** — and **`US-HI` is empty as well**. ⇒ **Fifty-one rule sets
+and no federal floor is the same shape as pase 30's fifty permit portals and pase 31's fifty tread-depth
+thresholds. North America's cost driver on every one of these planes is CARDINALITY, not stringency.**
+
+**The opportunity: the fleet and the insurer, never the regulator.** With no public duty there is no
+compliance buyer, but the **speed-compliance programme** is still worth money to whoever carries the
+liability — a multi-state programme that holds 51 rule sets **as data**, resolves a limit with an explicit
+*"not verifiable"* answer rather than a guess (`P556`, `P557`), and produces an evidence trail an insurer
+will accept. **Units are part of the value: `25 mph` and `25` are different data, and the rule base stores
+the unit in the string** — a detail that silently breaks any engine that parses the number and drops the suffix.
+
+🔴 **Declared gap: Canada was not measured — ninth consecutive pass** (`1076-G7`). No provincial speed-limit
+regime, no Transport Canada position on ISA, and `CA-SK` is one of the 16 near-empty entries in the rule base.
+**The North America picture here is a US picture, and it is named rather than left to look like coverage.**
 
 ### 🏋️ Heavy-vehicle mass & dimension compliance — North America (added 2026-12-07, twentieth pass)
 
@@ -1897,6 +2052,62 @@ Under the **49 CFR Hazardous Materials Regulations** the obligation is discharge
 **Opportunity:** extend the 100-skill set with an evidence spine that records `skill_sha256` per answer (**P540**), and own the audit-readiness workflow for the mid-market carrier that has no compliance department. **Regulatory context:** the automotive-AI regulatory picture here remains **state-level plus federal preemption pressure** — the Alliance for Automotive Innovation pressed California over requirements it called *"technically unworkable"* effective **1 July 2026**; Foley describes AI moving *"from pilot projects to core automotive infrastructure"* and, across markets, *"a patchwork of overlapping, shifting obligations."* ⚠️ **Canada not measured — EIGHTH consecutive pass** (NSC safety fitness certificate; Ontario **CVOR**); **Mexico's SCT/SICT carrier permits** likewise.
 
 ### EMEA
+
+### 🚦 Intelligent speed assistance — EMEA (added 2026-12-08, twenty-second pass)
+
+**The duty, and it is already fully in force.** Regulation (EU) **2019/2144** (GSR2) makes ISA mandatory
+equipment via Annex II; Delegated Regulation (EU) **2021/1958** supplies the technical requirements and test
+procedures; Delegated Regulation (EU) **2023/1675** corrected certain language versions and nothing
+substantive. The two dates that matter: **new vehicle types from 2022-07-06**, and **every newly registered
+car, van, bus and truck from 2024-07-07**. **This plane has no window to land before — it closed 17 months
+ago, which makes the engagement remediation rather than readiness.**
+
+🥇 **The clause that makes a supplier engagement legally possible, and it is easy to miss.** 2021/1958 sets
+requirements for whole-vehicle approval **and for ISA approved as a *separate technical unit*.** ⇒ **A third
+party can hold an approval for the ISA itself rather than for the vehicle around it.** On most planes in this
+KB the duty-bearer is the OEM and a supplier can only subcontract; here the regulation names a route to
+**being the approved thing**. That is the single most commercially consequential sentence of the delegated act.
+
+🥇🥇 **THE BEST EMEA ARTEFACT OF THE PASS IS A LOOKUP DEFECT IN THE COMMISSION'S OWN COUNTRY, AND IT IS
+DEVOLVED LAW RATHER THAN MISSING DATA.** Measured directly in the rule base: **`BE` has no country-level
+entry.** Belgium exists **only** as `BE-BRU`, `BE-VLG` and `BE-WAL` — **the only EU member state of the 27
+with no country-level record** — and the three regions **genuinely disagree**:
+
+| Jurisdiction | `urban` default | next class up |
+|---|---|---|
+| `BE-BRU` (Brussels) | **30** | **70** |
+| `BE-VLG` (Flanders) | **50** | **70** |
+| `BE-WAL` (Wallonia) | **50** | **90** |
+
+⇒ ***!!! **AN ISA KEYED ON ISO COUNTRY CODE RESOLVES TO NOTHING IN BELGIUM — in the country where the
+regulator that mandated ISA sits. And the correct fix is NOT to invent a national average: there is no
+national rule to average, because Belgium devolved speed limits to its regions. The engine must either
+resolve to a region or REFUSE** (`P558`, `P556`).*** !!!*** 🟢 **26 of the EU-27 are present at country level;
+Belgium is the single exception, and I verified it by listing every `BE*` key rather than by a membership
+test on one string.**
+
+⚠️ **The United Kingdom is the plane's dated open question and it is SINGLE-SOURCED.** One secondary source
+reports that on **2026-07-16** the UK government confirmed it will add ISA to **GB type approval**, and
+explicitly that **no entry-into-force date has been set.** ⇒ **Structure the GB work as an option with the
+date as a parameter; label the requirement `unmeasured` and do not sell a deadline** (`1076-G4`). **This KB
+has been bitten by exactly this before: pase 31 flagged a single-sourced CCC amendment the same way.**
+
+🟢 **The one institutional permissive base, and it is fresh.** `napcore-tools/web-awesome_napcore_tools` —
+**MIT, byte-read 1.130 B · `15b39ca85980`, copyright "2025-2026 NAPCORE – National Access Point Coordination
+Organisation for Europe", 8★, 5 forks, pushed 2026-12-03** — a public catalogue of mobility-data tools for
+European transport systems. **NAPCORE is the coordination body for the Member States' National Access
+Points, which is precisely the institutional channel through which authoritative speed-limit data would
+flow.** Compare the standards body itself: **`ERTICO-TN-ITS/TN-ITS-Open` is 5★, written in VBScript, last
+pushed 2025-12-12, and carries NO licence file** (11 filenames × `main`,`master` = 404, with `master/README.md`
+at 200 proving the reader works). ⇒ **The European standard for exchanging road attributes between road
+authorities and map makers publishes its open repository without a licence. The standard is the right
+abstraction and its reference material is unusable as-is** (`N252`).
+
+**The opportunity:** **the evidence chain for the speed-limit value, not the ISA function.** The function is
+type-approved and shipping; what no one can currently produce is a defensible account of **where each limit
+came from, which revision, and what happened when the data was silent.** Sell provenance: pinned data
+revision, per-segment source attribution, an explicit third truth value, and a share-alike licence register
+(`P561`). 🔴 **The Article 14 review of 2019/2144 was not located** (`1076-G2`); **no primary text read.**
 
 ### 🏋️ Heavy-vehicle mass & dimension compliance — EMEA (added 2026-12-07, twentieth pass)
 
@@ -3072,6 +3283,56 @@ cross-border leg that no national register can see. That is the EMEA product** (
 **Opportunity (the highest-value one on this plane):** build the risk-rating engine and the 2026/907 standard form from the published Annex — **a ~5-field model plus arithmetic that decides a licence** (**P541**) — and lead with the 2.5-tonne population that is newly in scope and least prepared. **Regional AI context:** the **EU AI Act** is the overlay, with **2028** the date for high-risk AI embedded in regulated products; **CLEPA** argues it must avoid duplicating Regs **2018/858** and **2019/2144**. ⛔ **BLOCKING: the Annex to 2022/695 was NOT read — `eur-lex.europa.eu` HTTP 000 (`1069-G7`). Start that engagement from the Official Journal, not from this KB.**
 
 ### APAC
+
+### 🚦 Intelligent speed assistance — APAC (added 2026-12-08, twenty-second pass)
+
+🥇🥇 **THE DUTY EXISTS HERE AND IT IS A DIFFERENT DUTY. NOTHING FROM THE EU ISA STACK TRANSFERS.** The EU
+regulates **speed ASSISTANCE**: a location-aware system that must know the limit *where the vehicle is*, which
+requires a map, a geocoder and a speed-limit database. APAC's measured regimes regulate a **speed LIMITER**:
+**one constant, sealed in a device, proved at an inspection.**
+
+| Jurisdiction | Instrument | The number | Proved by | Scope |
+|---|---|---|---|---|
+| **India** | **CMVR Rule 118** + **AIS-018** | **80 km/h**; **60 km/h** for school buses, tankers, hazardous goods | Type approval by **ARAI / ICAT** | Transport vehicles manufactured from **2015-10-01** |
+| **Japan** | MLIT limiter rule | **90 km/h** | Fitment at manufacture | Trucks **≥ 8 t GVW**, **since 2003** |
+| **China** | **GB 7258-2017** | Set by vehicle class | **Annual inspection** | Commercial vehicles |
+
+⇒ ***!!! **THE PRIMARY MAGNITUDE IS DIFFERENT, SO THE SOFTWARE IS DIFFERENT: ZERO MAP, ZERO MAP-MATCHING,
+ZERO SPEED-LIMIT DATABASE, AND NO `NOT_VERIFIABLE` CASE AT ALL — the value is known at manufacture and never
+changes. The APAC deliverable is a calibration-and-certificate evidence chain, not a compliance engine**
+(`N249`, `P561`). **This is the same shape travel-45 measured in Japan's 拘束時間: when a region regulates a
+different quantity, you reimplement the domain rather than localise the engine.*** !!!***
+
+🟢 **THE RULE BASE CONFIRMS IT FROM THE DATA SIDE, AND THE NUMBER IS STARK: JAPAN CARRIES TWO ROWS IN
+TOTAL** — `_other` and `motorway`. Against Germany's ten (`living street`, `pedestrian zone`, `footway`,
+`cycle street`, `urban`, `_other`, `rural`, `rural dual carriageway`, `rural road with 2+ lanes each
+direction`, `motorway`). ⇒ **A map-based ISA in Japan could distinguish only "motorway" from "everything
+else". It is not that the data is poor — it is that nobody built a map-based ISA for Japan, because Japan's
+duty never asked for one.** 🥇 **And this is why one of my own test cases failed: I asserted Japan would have
+an `urban` default. It does not. The failure was the finding.**
+
+**Japan's second detail, which is a product signal rather than a compliance one.** The expressway limit for
+trucks **≥ 8 t was raised from 80 to 90 km/h in April 2024**, while the mandated limiter has sat at **90 km/h
+since 2003**. ⇒ **The limiter did not move; the law moved up to meet it. For two decades the device was
+stricter than the statute, and operators planned around the device.** **Where a sealed device is the
+constraint, the saleable artefact is scheduling and routing against the DEVICE's number, not the statute's**
+(`P561`).
+
+**India is the sharpest commercial target in the region, and the reason is the certificate.** `AIS-018`
+conformity is established by a **test agency (ARAI, ICAT)**, and the differentiated preset — **60 km/h for
+school buses, tankers and hazardous-goods vehicles against 80 km/h generally** — means the compliant speed is
+a function of **vehicle category and cargo**, which is fleet-master data rather than map data. ⇒ **A
+`(category, cargo) → permitted maximum` resolver plus the certificate evidence trail is implementable today,
+needs no map licence at all, and is the cheapest entry on the plane** (`P561`).
+
+⚠️⚠️ **EVERY REGIME IN THE TABLE ABOVE IS SECONDARY-SOURCED FROM VENDOR GUIDES, and the sources conflict.**
+One adds BIS **`IS 14382`** alongside AIS-018 as the governing standard; another's country list for limiter
+mandates does not match the first's. **Registered, not averaged** (`1076-G5`). **No primary CMVR, MLIT or GB
+text was read** (`1076-G2`). 🔴 **Korea, ASEAN, Australia and New Zealand were not measured on this plane at
+all** — present in the rule base as data, unmeasured as regulation. ⚠️ **Hong Kong supplies the region's one
+substantive open artefact — `williamchong/hk-traffic-sign-map`, an interactive map of HK road rules including
+speed limits, 5★, pushed 2026-10-05 — and it is GPL-3.0 (byte-read 35.149 B · `3972dc9744f6`), so it is a
+reference and not a base.**
 
 ### 🏋️ Heavy-vehicle mass & dimension compliance — APAC (added 2026-12-07, twentieth pass)
 
@@ -4252,6 +4513,58 @@ or register client exists.**
 **Opportunity:** the region's gap is **discoverability before it is supply** — the first deliverable for an APAC engagement is a term-and-register inventory in the local language, because the search channel is poisoned and the statutory vocabulary is the only reliable key. **Regional AI context (secondary):** PwC puts AI adoption across the automotive value chain rising **47% → 72% by 2030** (global, not APAC); vendor reports name Toyota, Baidu, NVIDIA, Honda, Hyundai, Denso, Pony.ai and Zoox; **China's C-NCAP** and the **EU's GSR II** are the mandates pushing L2 functions into new cars. ⚠️ No country-by-country APAC regulatory picture for automotive AI was found for Japan, Korea, ASEAN or India.
 
 ### LATAM
+
+### 🚦 Intelligent speed assistance — LATAM (added 2026-12-08, twenty-second pass)
+
+🥇🥇 **THE DUTY-BEARER IS NOT THE REGULATOR. IT IS THE PURCHASER — AND THAT CHANGES THE DELIVERABLE, THE
+COUNTERPARTY AND THE SALES MOTION.** Searched in Portuguese for a CONTRAN resolution mandating a speed
+limiter and **found none**. Two things exist instead, and they are different in kind:
+
+1. **A federal procurement clause.** The **FNDE *Caminho da Escola*** technical specification for rural school
+   buses requires the vehicle to be **"equipado com dispositivo limitador de velocidade máxima ajustado para
+   70 km/h"**. This is a **condition of sale to a federal programme**, not a traffic rule.
+2. **A different instrument in the traffic code.** **CTB art. 136, IV** lists the **tacógrafo** — *"equipamento
+   registrador instantâneo inalterável de velocidade e tempo"* — among mandatory school-transport equipment.
+   **It records; it does not limit.**
+
+⇒ ***!!! **IN BRAZIL THE SPEED-LIMITING OBLIGATION IS A BID REQUIREMENT AND THE RECORDING OBLIGATION IS A
+LEGAL ONE. A vendor who arrives with a compliance engine is selling to the wrong office: the artefact is a
+TENDER-COMPLIANCE PACK, the buyer is a procurement authority, and the acceptance test is a specification
+line rather than an inspection** (`N250`, `P559`). **New shape for this KB's repertoire, and it generalises
+beyond LATAM: before asking "who must comply?", ask "who must BUY?" — a procurement specification is an
+enforceable duty with a different counterparty and a much shorter sales cycle.*** !!!***
+
+🥇🥇 **AND THE MEASUREMENT THAT INVERTS THE USUAL LATAM STORY.** My test asserted Brazil would carry an
+`urban` default in the rule base. **It failed.** The cause is not absence — it is that **Brazil's road-type
+rows are written in Portuguese and prefixed with the country name**:
+
+| Row name in the rule base | Default |
+|---|---|
+| `Brasil: Via urbana local` | **30** |
+| `Brasil: Via urbana coletora` | measured, present |
+| `Brasil: Via urbana arterial` | measured, present |
+| `Brasil: Via urbana de trânsito rápido` | measured, present |
+| `Brasil: Rodovia rural de pista simples` / `de pista dupla` / `Estrada rural` | measured, present |
+
+**`Via urbana local` = 30 km/h matches the CTB's own urban classification.** ⇒ ***!!! **BRAZIL IS NOT
+UNDER-SPECIFIED — IT HAS THE FINEST-GRAINED URBAN TAXONOMY IN THE ENTIRE 242-JURISDICTION FILE, four urban
+classes against Germany's one, expressed in the vocabulary of its own traffic code. A consumer keyed on the
+English token `urban` returns NOTHING for it, AND FAILS SILENTLY.** The token `urban` exists in only **197 of
+242** entries, so this is a schema-wide defect that happens to hit LATAM hardest** (`N247`, `N248`,
+`P559`).*** !!!*** **The deliverable follows directly: a road-type reconciliation layer keyed on the
+jurisdiction's own vocabulary, with the CTB classes as its first mapping.**
+
+**Why this is worth more than it looks.** The same inversion means a Brazilian ISA can be **more precise**
+than a German one — four distinct urban defaults instead of one — **once the lookup speaks Portuguese.**
+That is a rare case in this KB of a LATAM engagement having a *technical* advantage rather than a
+compliance-maturity discount, and it is checkable in one command against a public file.
+
+🔴 **Declared gaps, named rather than left to look like coverage** (`1076-G6`): **Mexico, Argentina, Chile,
+Colombia and Peru were NOT measured on this duty.** All six LATAM countries are present in the rule base —
+**that is data coverage and says nothing about whether a speed-limiting or ISA obligation exists.** Mexico is
+the most expensive of these gaps, as it was on pase 30 and pase 31. **No primary Brazilian text (CONTRAN
+resolutions, CTB, FNDE edital) was read** (`1076-G2`); everything above is from the specification document
+and secondary commentary.
 
 ### 🏋️ Heavy-vehicle mass & dimension compliance — LATAM (added 2026-12-07, twentieth pass)
 
@@ -5540,6 +5853,74 @@ America, the Caribbean.**
 **Opportunity:** the ANTT integration is the cheapest real deliverable on this plane in any region (**P542**) — MIT, current, and the collection does the discovery for you. Pair it with the `mexico-cross-border-operations` skill from the Apache-2.0 set for USMCA lanes. **Regional AI context (secondary):** CMS describes LATAM autonomous-driving regulation as having *"more questions than answers"*, still *"being studied at the institutional level"* — **Colombia** regulates ADS circulation up to **SAE level 3**; **Brazil** expects an **AI bill** to serve as the normative basis for autonomous-vehicle regulation; **Peru's** EV/hybrid rules are *"paving the way"*. **Baker McKenzie: no Latin American country has a fully mature, harmonised AI regime**, and AI in *"recruitment, performance scoring, workplace monitoring"* is treated as high-risk across the region — which bites on **plant and depot operations**, not just vehicles. KPMG (via Bloomberg Línea): the industry is accelerating AI use but integration is held back because **data is fragmented across systems and supply-chain players**.
 
 ### Global
+
+### 🚦 Intelligent speed assistance — Global (added 2026-12-08, twenty-second pass)
+
+🥇🥇 **GATE 15 — THE PUBLIC-DATABASE GATE. The licence audit is the first billable artefact again, and this
+plane explains why: the audit TARGET moved from the code to the data.** Gate 13 asked what instrument the duty
+needs (physics). Gate 14 asked what the duty's output looks like (radiated in the clear). **Gate 15 asks what
+the duty's INPUT is.** When the input is a public database, the open tier forms around **data**, and the
+licence that binds is a **database or content** licence that **GitHub's licence field cannot see**.
+
+**Three specimens, all byte-read, and the field errs in BOTH directions:**
+
+| Artefact | Licence field | Byte-read code licence | What binds the payload | Error |
+|---|---|---|---|---|
+| `westnordost/osm-legal-default-speeds` | BSD-3-Clause | **1.500 B · `e8af0c5c435b`** at `master/LICENSE.txt`, all three BSD clauses read and present | **CC BY-SA 2.0** (OSM wiki), in the README *and* in the dataset's `meta.license` | **Understated** |
+| `JHarding86/speedTrapNG-maps` | MIT | **1.070 B · `949748238c9a`** | **ODbL** — *"derived databases and are also ODbL… The code is MIT licensed."* | **Understated** |
+| `wattboard/glanceboard-limits`, `AnRoViaDev/OSM_RoadSpeedLimits` | *none* | **absent** (11 names × `main`,`master` = 404; `README.md` = 200) | **ODbL 1.0**, declared in README | **Overstated** |
+
+⇒ ***!!! **THE ONE VALID CHECK IS TO READ THE README'S LICENCE SECTION AND THE DATASET'S OWN METADATA. On a
+plane whose duty is about data, the badge describes the wrapper and not the cargo — and an engagement that
+ships a derived speed-limit database under a client's proprietary terms has breached a share-alike licence
+while every GitHub badge in the repository said MIT** (`P561`, `N244`, `N245`).*** !!!***
+
+🥇 **THE PROVENANCE FACT, AND IT IS THE ONE TO PUT IN FRONT OF A CLIENT.** The dataset the rule base
+distributes carries its own `meta`: **source = the OpenStreetMap wiki page `Default_speed_limits`,
+`revisionId` = `2951812`, `timestamp` = `2026-02-04T12:09:41+00:00`, licence = CC BY-SA 2.0**. ⇒ **The legal
+fallback speed limit used where OSM has no explicit tag — for a safety system that is compulsory equipment on
+every new vehicle in the European Union — is a PINNED REVISION OF A COMMUNITY-EDITED WIKI PAGE, ten months
+old at the time of this pass** (`N246`). **That is not a criticism of the project, which is the most useful
+artefact on the plane and is transparent about exactly this. It is a statement about where the regulator left
+a hole.**
+
+🟢 **The project's honesty is itself a measured datum.** The file ships **26 of its own parse `warnings`**
+(unrecognised jurisdictions: *the Turkish Republic of Northern Cyprus*, *Transnistria*, and others). **Fifth
+independent confirmation across five industries of the fleet's pattern: the good ones publish their
+uncertainty.** Converges with `Mi-Tacografo`'s "No verificado", `dddparser`'s "indicative, not certified",
+`Tacho-Command`'s unimplemented signature validation, and retail's `legal_review_status: "draft"` in 215/215
+rows.
+
+🥇 **APACHE-2.0 CROSS-KB REPRODUCTION, AND A NEW RESULT THAT CLOSES `§297` FROM THE OTHER DIRECTION.**
+`vision_pilot`'s Apache-2.0 measures **11.356 B · `43070e2d4e53`**, against the canonical **11.358 B ·
+`cfc7749b96f6`** that travel-45 recorded — which I **re-derived independently this pass from two unrelated
+repositories** (`traccar/traccar`, `TimefoldAI/timefold-solver`), both exact. **A 2-byte deficit. I tested
+whether the text differed: word sequences are IDENTICAL (1.581 = 1.581), whitespace-normalised texts are
+byte-identical, the grant clause resolves once, and all four redistribution conditions (a)–(d) are present.**
+⇒ ***!!! **travel-45 found a deficit that WAS textual (four missing list enumerators, obligations intact);
+this one is PURE LAYOUT. Two deficits, two different causes, the same substantive grant. `§297` is now
+confirmed from both directions: NEITHER byte size NOR `sha256` is informative about a grant, and only reading
+the clause decides** (`N251`).*** !!!*** ⚠️ **Instrument self-check worth copying: my first grant probe
+returned False on BOTH the specimen and the canonical reference, because the clause wraps across a line.
+The CONTROL caught my probe, not the file. A probe that fails its own control is a broken probe — normalise
+whitespace first.**
+
+🟢 **GPL-3.0 reproduced again at 35.149 B · `3972dc9744f6`**, on `williamchong/hk-traffic-sign-map` and
+`vgXhc/tertiary_speeds` ⇒ **twelve repositories across five industries. Adopting the raw figures is
+confirmed by reproduction, not by argument.** 🟢 **ISC measured for the first time in this KB:
+`Zverik/kiirus`, 729 B · `d18e13a59e70`.**
+
+⚠️ **CENSUS NOISE, MEASURED AND REPORTED.** `intelligent speed assistance` → **59** repositories, and sorting
+by stars puts a **Git CLI tool (4★)**, a **cluster of Mercedes-Benz Kaggle homework repos (1★ each)** and a
+**router-support spam repo** above everything real. **All three genuine ISA implementations have ZERO stars
+and NO licence file.** ⇒ **A multi-word GitHub query matches on fragments, so on this plane star-rank is
+anti-correlated with relevance. Counting is fine; ranking by stars is not** (`N253`).
+
+🟢 **Liveness instrument: `git ls-remote --exit-code <url> HEAD` discriminated 16/16 published URLs ALIVE
+against 3/3 fabricated controls DEAD, controls run FIRST.** 🔴🔴 **`curl -sI` remains unusable in this
+environment — this is the FOURTH industry to confirm it. The fleet prompt in all twelve industries still
+instructs `curl -sI`; it should say `git ls-remote` for liveness and a 200 from `raw.githubusercontent.com`
+for licence text.**
 
 ### 🏋️ Heavy-vehicle mass & dimension compliance — Global (added 2026-12-07, twentieth pass)
 
