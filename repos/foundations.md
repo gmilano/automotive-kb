@@ -23,6 +23,58 @@ updated: 2026-12-08
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🧠 Added 2026-12-08 (**twenty-third pass**, pase 33) — **Layer AI: the driver-state-monitoring substrate**, and it is the **first layer in this KB where every permissive base is permissive on the CODE and silent on the WEIGHTS**
+
+**What the layer is for.** A type-approved DDAW/ADDW must answer, continuously and on-device: *where are the
+driver's eyes, and for how long have they been off the road?* The EU made the warning compulsory on **every new
+vehicle from 2026-07-07** (Reg. (EU) **2019/2144**) and — exactly as with the ISA plane of pase 32 — **published
+no reference implementation and no reference model**. So the substrate is **the general-purpose face/gaze
+toolchain**, and the layer's risk is not maturity: these are among the largest, best-maintained repositories in
+open source. **The risk is that the licence you verified is not the licence that governs what you ship.**
+
+### Layer AI — **8 real bases**, every licence byte-read this pass, every URL probed ALIVE
+
+| Base | Repo | Licence (byte-read, bytes · sha256-12) | ★ | Pushed | What it gives the plane |
+|---|---|---|---|---|---|
+| **MediaPipe** | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) | 🥇 **Apache-2.0** 12.331 B · `8707eef05339` | **38.070** | 2026-12-08 | Face mesh, iris and blendshapes, **on-device by design** — the right base for a duty that must not retain images |
+| **OpenCV** | [opencv/opencv](https://github.com/opencv/opencv) | **Apache-2.0** 11.358 B · `cfc7749b96f6` — canonical **+ one leading blank line** | **91.904** | 2026-12-08 | The capture/processing floor under everything else on the plane |
+| **dlib** | [davisking/dlib](https://github.com/davisking/dlib) | **BSL-1.0** 1.337 B · `8d8291caf1ce` | 14.487 | 2026-11-17 | The 68-landmark model behind the classic eye-aspect-ratio drowsiness detector |
+| **Open Model Zoo** | [openvinotoolkit/open_model_zoo](https://github.com/openvinotoolkit/open_model_zoo) | **Apache-2.0** 11.357 B · `c71d239df917` — **the fleet's canonical Apache constant** | 4.451 | 2026-12-04 | Pre-trained gaze-estimation and driver-action models **with an actual licence on the models** |
+| **DeepFace** | [serengil/deepface](https://github.com/serengil/deepface) | **MIT** 1.077 B · `7359d8df0376` | 23.781 | 2026-12-07 | Face attribute/emotion wrapper; ⚠️ wraps backends whose **weights** carry their own terms |
+| **openpilot** | [commaai/openpilot](https://github.com/commaai/openpilot) | **MIT** 1.059 B · `716ce815a046` | **64.342** | 2026-12-08 | The only base that actually **runs a driver monitor in a moving car**, on 300+ models |
+| **opendbc** | [commaai/opendbc](https://github.com/commaai/opendbc) | **MIT** 1.059 B · `6543c4a66b46` | 3.631 | 2026-12-08 | The CAN side — **where the mandated warning has to be delivered to the cluster** |
+| **DMD dataset** | [Vicomtech/DMD-Driver-Monitoring-Dataset](https://github.com/Vicomtech/DMD-Driver-Monitoring-Dataset) | 🔴 **NO licence file** | 96 | 2026-08-28 | The plane's reference driver-monitoring dataset — **and it is unlicensed** |
+
+🥇🥇 **A FLEET CONSTANT REPRODUCED BY TWO MORE OWNERS, ON A THIRD PLANE — AND A SECOND CONSTANT THAT IS A VARIANT.**
+**(a)** The canonical Apache-2.0 **11.357 B · `c71d239df917`** — anchored in the education KB at `ethyca/fides`
+(p1073) and `walt-id/waltid-identity` (p1076) — is **byte-identical** here in **`openvinotoolkit/open_model_zoo`**
+and **`autowarefoundation/autoware`**. Four unrelated owners, three planes, two industries, one hash.
+**(b)** 🆕 **A NEW CIRCULATING VARIANT, PROVEN BY `cmp`: 11.358 B · `cfc7749b96f6` is the canonical text plus ONE
+LEADING BLANK LINE**, and it appears in **`opencv/opencv`** and **`traccar/traccar`** — `diff` against the canonical
+reports exactly `0a1 >` (one empty line), and `cmp` of the two files **exits 0: byte-identical to each other**.
+⇒ 📌 **Two owners with nothing in common do not independently prepend the same newline. One byte, a different
+hash, an identical grant — the same shape the education KB measured on its EUPL-1.2/BOM pair, found here on
+Apache-2.0 and in a different industry** (`N258`).
+
+🔴 **THE LAYER'S REAL HOLE IS THE DATASET, NOT THE CODE, AND IT IS WHERE THE DUTY LIVES.** The plane's named
+reference corpus, **`Vicomtech/DMD-Driver-Monitoring-Dataset` (96★)**, carries **no licence file** — and it was
+only findable at all by the **rename detector** (below). ⇒ **Every permissive base in the table above is a
+*mechanism*; not one of them ships a lawfully-redistributable driver-state *model*. The substrate for a
+type-approvable DDAW/ADDW is code-complete and data-empty** (`N259`).
+
+🟢 **RENAME DETECTOR RE-RUN, AND IT BOTH WORKED AND NEEDED A CORRECTION — the correction is the more useful half.**
+The inherited rule (education-p1076) was: `git ls-remote` exit=0 **+** `search/repositories repo:` → 422 ⇒ **the
+repo exists under another name**. **It held once and broke once, measured the same minute:**
+- ✅ **Held:** `Vicomtech/DMD` → search **422**, `ls-remote` exit=**128** (same as both invented controls);
+  `Vicomtech/DMD-Driver-Monitoring-Dataset` → `ls-remote` exit=**0**. Renamed, and now anchored.
+- 🔴 **Broke:** `openremote/openremote` → search **422**, but `ls-remote` exit=**0 AT THE SAME NAME**, HEAD
+  `752c4bded06e`, raw `README.md` **200** (6.025 B) and `LICENSE.txt` **200** (172.958 B).
+⇒ 📌 **REFINEMENT: 422 alone does not mean "renamed". 422 + resolvable at the SAME name = a SEARCH-INDEX DEFECT.
+Probe the original name BEFORE you go looking for a new one, or you will invent a rename that never happened**
+(`N260`). ⚠️ And `openremote/openremote`'s **172.958-byte** `LICENSE.txt` is a composite (first licence heading
+`GNU GENERAL PUBLIC LICENSE`, **4 `AFFERO` occurrences**, plus third-party notices) — **neither channel can hand
+you an SPDX id for it**: search cannot see the repo and the file is not a single licence.
+
 ## 🚦 Added 2026-12-08 (**twenty-second pass**, pase 32) — **Layer AH: the ISA / speed-limit substrate**, and it is the **first layer in this KB whose binding licence is on the DATA rather than on the code**
 
 **What the layer is for.** A type-approved ISA must answer one question continuously: *what is the speed limit

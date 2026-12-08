@@ -8,6 +8,65 @@ updated: 2026-12-08
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-08 (twenty-third pass, pase 33) — the driver-state-monitoring agent tier: **the duty's legal name returns ZERO repositories and the hobby name returns 13.925** — and the freshest, best-licensed, most actively maintained artefact on the whole plane exists to **switch the mandated system OFF**
+
+**What is new this week on the plane.** The plane is **churning at the bottom and empty at the top.** Of the
+twelve most recently pushed repositories matching the plane (all pushed **2026-12-08**, the day of this pass),
+**ten have 0★ and no licence file**, and **four were created within two days of the pass**
+(`prajwalherala/Driver-Drowsiness-Detection`, `ashikasanraj-2006/DriveSafe`, `annquiachon123-ux/MANibela`,
+`Ananyashree-gif/Drowsiness_Detection` created 2026-12-06). This is **coursework weather, not supply**: the
+same detector, the same eye-aspect-ratio recipe, re-uploaded weekly by different people, none of it licensed.
+
+🥇🥇 **THE MOVEMENT THAT MATTERS, AND IT POINTS THE WRONG WAY — WHICH IS EXACTLY WHY IT IS THE FINDING.**
+The one repository on this plane that has **stars, a real licence, tagged releases, download counters and a push
+hours before this pass** is **[`jasoisjaso/byd-nag-killer`](https://github.com/jasoisjaso/byd-nag-killer)** —
+**MIT, 17★, created 2026-10-18, pushed 2026-12-08 12:55Z**. It is an **Android app that runs on the BYD Sealion 7's
+own head unit** and, in its own description, *"keeps driver monitoring and the other nags switched off at every
+start"*, **no root required**, shipping via GitHub Releases with a public download count.
+⇒ ***!!! **ON A PLANE WHERE THE DUTY HAS BEEN MANDATORY ON EVERY NEW EU VEHICLE FOR FIVE MONTHS, THE ONLY OPEN
+SUPPLY THAT IS ACTUALLY MOVING IS COUNTER-COMPLIANCE — AND IT IS BETTER ENGINEERED THAN THE COMPLIANT TIER.**
+Read it as a **demand signal, never as a recipe**: the measurable thing is that drivers of a specific EU-homologated
+car found the warning intrusive enough to install a third-party app on the head unit to suppress it. **The sellable
+work is the FALSE-POSITIVE RATE.** A DDAW/ADDW that does not cry wolf leaves this market with nothing to sell;
+every nuisance warning funds the opposite.*** !!! (`N261`, `P566`.)
+
+🔴🔴 **THE TIER CENSUS, AND THE ASYMMETRY IS THE LARGEST THIS KB HAS MEASURED ON ANY PLANE.** Counts are
+`search/repositories` `total_count`, taken this pass:
+
+| Query | Repositories | What it is |
+|---|---|---|
+| `"advanced driver distraction warning"` | **0** | 🔴 **The duty's own legal name. ZERO.** Mandatory on every new EU vehicle since 2026-07-07 |
+| `"2023/2590"` | **0** | The instrument number as commonly cited for ADDW |
+| `"driver drowsiness and attention warning"` | **1** | DDAW's full legal name |
+| `ADDW driver distraction` | **1** | And it is a 0★ HTML page (below) |
+| `"AIS-184" OR "AIS 184"` | **1** | India's DDAW standard — **the same 0★ HTML page** |
+| `"GB 47955"` | **2** | China's L2 standard; `WhatRemainsX/hi3516-dms` (C, pushed **2026-12-04**) and `Cindy9110/gb47955-knowledge` |
+| `DDAW driver` | **3** | Incl. `xarlord/imx-93-dms-application` (i.MX93 target, 1★, no licence) |
+| `"in-cabin monitoring"` | **7** | The industry's own term for the category |
+| `"driver state monitoring"` | **32** | The Euro NCAP / China term |
+| `"driver distraction"` | **539** | Star leader **GPL-3.0, dormant since 2022** |
+| `"driver monitoring system"` | **976** | Star leader **84★** |
+| `"drowsiness detection"` | **13.925** | 🟢 **The hobby name** |
+
+📌 **THE RATIO IS THE FINDING: 0 : 13.925.** The regulated name finds nothing; the coursework name finds fourteen
+thousand. **And a single 0★ HTML repository — [`arunjeeva90/dms-decision-matrix`](https://github.com/arunjeeva90/dms-decision-matrix)
+(pushed 2026-07-27) — is the ONLY repository returned for ADDW *and* for AIS-184**, i.e. **one hobby page is the
+entire open-source representation of two jurisdictions' driver-monitoring duties** (`N262`).
+
+🥇 **THE REGIONAL INVERSION THAT CHANGES THE ARCHITECTURE, NOT JUST THE PAPERWORK: same input, different
+ACTUATOR.** The EU's ADDW duty terminates in a **warning** — visual, plus acoustic and/or haptic. **China's
+`GB 47955-2026` makes driver-state monitoring standard equipment and ties it to a tiered escalation that ends in
+SYSTEM INTERVENTION**, effective **2027-01-01**, with `GB 44721-2026` (L3/L4, approved 2026-07-30, effective
+2027-07-01) requiring driver-readiness monitoring. ⇒ **The sensor stack is identical and the legal output is not.
+A single DMS codebase cannot serve both unless the escalation policy is CONFIGURATION rather than code** — which
+is precisely what none of the 13.925 repositories treats as a first-class concern (`N263`, `P564`).
+
+🔵 **Nominations for pase 34, with the census already anchored:** **(a)** the **i.MX93 / HI3516 embedded DMS
+targets** (`xarlord/imx-93-dms-application`, `WhatRemainsX/hi3516-dms`, pushed 2026-12-04) — the only two
+artefacts on the plane aimed at the chip a type-approved unit would actually run on, both **0–1★ and unlicensed**;
+**(b)** the **DMS *dataset* plane**, since Layer AI is code-complete and data-empty and `Vicomtech/DMD-Driver-Monitoring-Dataset`
+is unlicensed; **(c)** the **occupant/child-presence detection** duty, adjacent to this one and uncounted here.
+
 ## 2026-12-08 (twenty-second pass, pase 32) — the ISA agent tier: **three repositories carry the plane's name, and between all three they hold zero stars and zero licence files** — while the 936★ that advertises ISA has an open issue admitting it is a config constant
 
 **What is new this week on the plane.** The freshest artefact is **14 days old**:

@@ -26,6 +26,82 @@ updated: 2026-12-08
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🧠 New on 2026-12-08 (**twenty-third pass**, pase 33) — the **driver-state monitoring** plane (DDAW + ADDW): the first plane in this KB whose regulated output is an **inference about a human being**, and the first where **the binding licence is on the WEIGHTS and is not in a licence file at all**
+
+**The plane.** Two duties, both carried by Regulation (EU) **2019/2144** (GSR2): **DDAW** (driver drowsiness and
+attention warning) and **ADDW** (advanced driver distraction warning). ADDW became compulsory for **new types on
+2024-07-07** and for **every new vehicle on 2026-07-07** — so the duty has been fully in force for **five months**
+at the date of this pass. Unlike every earlier plane in this KB, the regulated artefact does not measure the
+vehicle: it measures **the driver's eyes, head and attention**, and emits a warning.
+
+🥇🥇 **THE FINDING OF THE PASS, AND IT INVERTS THE WAY THIS KB HAS READ LICENCES FOR THIRTY-TWO PASSES.**
+On this plane **the licence that binds is on the model weights, not on the code — and the plane's largest base
+does not carry a licence file at all.** `deepinsight/insightface` (**30.392★, 6.143 forks, pushed 2026-10-19**)
+has **no licence file**: I probed **20 filename variants × 3 refs (`HEAD`, `master`, `main`) = 60 requests, every
+one 404**, with the same instrument returning `commaai/openpilot/LICENSE` at HTTP 200 as its control. GitHub
+reports `NONE`. The grant exists **only as prose in README §License**, and **it splits in two**:
+
+> *"The code of InsightFace is released under the MIT License. There is no limitation for both academic and
+> commercial usage."* — and — *"The training data containing the annotation (**and the models trained with these
+> data**) are available for **non-commercial research purposes only**."*
+
+⇒ ***!!! **THE CODE IS COMMERCIAL-FRIENDLY AND THE WEIGHTS ARE NOT, THE SPLIT IS DECLARED NOWHERE A MACHINE CAN
+READ IT, AND `buffalo_l` REQUIRES AN EMAIL TO `recognition-oss-pack@insightface.ai` BEFORE USE.** On a plane whose
+whole function is face inference, **the repo's SPDX field is the wrong field to read** (`N254`, `N255`).*** !!!
+
+🟢 **And the plane has one scrupulously honest counter-example, which is the artefact to copy the PRACTICE from.**
+`cosanlab/py-feat` (**404★, pushed 2026-12-07**) ships **MIT** (3.731 B · `4d093ef08d07`) and then spends the rest
+of the file saying what MIT does *not* cover: *"An MIT implementation license does not establish every checkpoint's
+commercial-use or redistribution permissions."* It names the exact trap — its ArcFace ResNet50 checkpoint
+(`w600k_r50.onnx`, repackaged `arcface_r50.safetensors`) **inherits InsightFace's non-commercial terms**, and
+WebFace600K/WebFace260M are **non-commercial research only** — and tells commercial users they *"may need to
+substitute a different identity model."* 📌 **py-feat also links `insightface/blob/master/LICENSE` and annotates
+it "(MIT)" — and that file 404s.** Even the careful downstream believes in a licence file that does not exist.
+
+🔴 **The second-largest base is not open either, and it says so in a file nobody reads.**
+`TadasBaltrusaitis/OpenFace` (**7.807★, 1.909 forks, last push 2024-06-01**, GitHub `NOASSERTION`) carries **two**
+licence artefacts and **no `LICENSE`**: `Copyright.txt` (3.896 B · `2a9a446fd827`) and `OpenFace-license.txt`
+(7.450 B · `36c3769073a6`), whose first line is **"OPENFACE SOFTWARE LICENSE AGREEMENT — ACADEMIC OR NON-PROFIT
+ORGANIZATION NONCOMMERCIAL RESEARCH USE ONLY"**; commercial enquiries go to CMU. ⇒ **30.392★ + 7.807★ = 38.199★
+of this plane's face-inference weight is commercially unusable, and NEITHER states it in a licence file.**
+
+### The agent/model tier — **13 real rows**, every licence byte-read this pass, every URL probed live
+
+| Artefact | Repo | Licence (byte-read, bytes · sha256-12) | ★ | Pushed | Role on the plane, and the catch |
+|---|---|---|---|---|---|
+| **ai-driver-safety** | [Inferensys/ai-driver-safety](https://github.com/Inferensys/ai-driver-safety) | 🥇 **Apache-2.0** 9.004 B · `2ef0ad0d74bb` — GitHub says **NOASSERTION**, wrongly (see below) | **84** | 2026-11-13 | **Star leader for the duty's common name.** Fully operative Apache grant; the SPDX field would make you discard it |
+| **openpilot** | [commaai/openpilot](https://github.com/commaai/openpilot) | **MIT** 1.059 B · `716ce815a046` | **64.342** | 2026-12-08 | Ships a real driver monitor — but for **L2 engagement**, a *different* regulated object than ADDW |
+| **GazeTracking** | [antoinelame/GazeTracking](https://github.com/antoinelame/GazeTracking) | **MIT** 1.069 B · `c2dc89b8c04b` | 2.652 | 2026-04-27 | Pupil/gaze direction — the ADDW input, webcam-grade |
+| **head-pose-estimation** | [yinguobing/head-pose-estimation](https://github.com/yinguobing/head-pose-estimation) | **MIT** 1.068 B · `4bec7eec4a58` | 1.358 | 2024-09-02 | Head pose; the "eyes off road" geometry |
+| **L2CS-Net** | [Ahmednull/L2CS-Net](https://github.com/Ahmednull/L2CS-Net) | **MIT** 1.074 B · `fee4412d8f04` | 540 | 2024-02-02 | Published gaze-angle model; the closest thing to an ADDW-grade estimator under MIT |
+| **py-feat** | [cosanlab/py-feat](https://github.com/cosanlab/py-feat) | **MIT** 3.731 B · `4d093ef08d07` **+ explicit non-commercial WEIGHTS notice** | 404 | 2026-12-07 | 🥇 **The honest one.** Copy its licence-disclosure practice, not just its code |
+| **pytorch_mpiigaze** | [hysts/pytorch_mpiigaze](https://github.com/hysts/pytorch_mpiigaze) | **MIT** 1.062 B · `c6e3b4d167f3` | 381 | 2026-10-13 | MPIIGaze appearance-based gaze; **check the dataset terms, not the repo** |
+| **ViT-DD** | [PurdueDigitalTwin/ViT-DD](https://github.com/PurdueDigitalTwin/ViT-DD) | **MIT** 1.080 B · `0c25a7b291b5` | 33 | 2023-04-04 | Multi-task vision transformer for **driver distraction** — academic, dormant |
+| **DMS-YOLOv8** | [Arrowes/DMS-YOLOv8](https://github.com/Arrowes/DMS-YOLOv8) | **Apache-2.0** 11.558 B · `1eb85fc97224` | 19 | 2024-04-15 | Driver-behaviour detection. ⚠️ `requirements.txt` read this pass: **torch/torchvision/opencv, NO ultralytics** — it is *not* AGPL by dependency |
+| **Driver-Drowsiness-Detector** | [GTruf/Driver-Drowsiness-Detector](https://github.com/GTruf/Driver-Drowsiness-Detector) | **MIT** 1.098 B · `68cea25557ca` (title `The MIT License (MIT)`) | 9 | 2024-07-04 | C++ EAR + YOLO thesis prototype; the only C++ member with a real licence |
+| **OpenFace** | [TadasBaltrusaitis/OpenFace](https://github.com/TadasBaltrusaitis/OpenFace) | ⛔ **NONCOMMERCIAL RESEARCH ONLY** — `OpenFace-license.txt` 7.450 B · `36c3769073a6` + `Copyright.txt` 3.896 B · `2a9a446fd827` | 7.807 | 2024-06-01 | **Not usable by Globant.** The most-cited toolkit on the plane, and it is not open source |
+| **insightface** | [deepinsight/insightface](https://github.com/deepinsight/insightface) | ⛔ **NO LICENCE FILE** (60 probes) — README: **code MIT, weights non-commercial** | **30.392** | 2026-10-19 | Code usable, **weights not**. The plane's biggest trap |
+| **volvo-ddd** | [vtl/volvo-ddd](https://github.com/vtl/volvo-ddd) | **GPL-3.0** 35.141 B · `589ed823e9a8` | 74 | 2022-01-10 | Star leader for `"driver distraction"`; **copyleft and dormant four years** |
+
+🥇🥇 **THE SECOND FINDING, AND IT IS A FREE CORRECTION TO EVERY STAR-AND-SPDX SCREEN THIS KB HAS RUN.**
+`Inferensys/ai-driver-safety` is the **#1 result for the plane's common name** and GitHub reports **`NOASSERTION`**.
+Its `LICENSE` is **Apache-2.0 with all nine operative sections present, in order** — Definitions, Grant of Copyright
+License, Grant of Patent License, Redistribution, Submission of Contributions, Trademarks, Disclaimer of Warranty,
+Limitation of Liability, Accepting Warranty or Additional Liability. What is missing is the **APPENDIX ("how to apply
+the licence"), 0 occurrences**, and the canonical **three-space indent** on the section headers. **11.357 − 9.004 =
+2.353 bytes, and not one of them is operative.** ⇒ ***!!! **`NOASSERTION` HERE IS A FORMATTING ARTEFACT, NOT A LEGAL
+ONE. A pipeline that filters on `license.spdx_id` DISCARDS THE BEST ARTEFACT ON THE PLANE and KEEPS the two whose
+weights cannot be used. The SPDX field is wrong in both directions on this plane, and the only fix is to read the
+file** (`N256`).*** !!!
+
+⚠️ **AN INSTRUMENT FALSE NEGATIVE I CAUGHT ON MYSELF, WRITTEN DOWN BECAUSE IT WOULD HAVE BECOME DATA.** My first
+licence probe reported *"NO LICENCE FILE"* for `frappe/hrms`. That was **my bug, not the repo's**: the file is
+**lowercase `license.txt`** (34.916 B · `f333043685c8`, GPL-3.0) and my 7-path probe only tried `LICENSE`,
+`LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.txt`, `licence`, `LICENSE.rst`. **`raw.githubusercontent.com` is
+case-sensitive.** The insightface headline above was re-run at **20 variants × 3 refs with a passing control**
+precisely because of this (`N257`). 📌 **Probe case variants, and always carry a repo you KNOW has a licence as a
+control, or "absent" means "absent from my list".**
+
 ## 🚦 New on 2026-12-08 (**twenty-second pass**, pase 32) — the **intelligent speed assistance (ISA)** plane (type approval, the speed-limit value, map vs camera, the legal default): the duty is 17 months old and **the 936★ implementation reads a constant out of a config file**
 
 ### 🥇🥇 THE FINDING OF THE PASS: THE FEATURE LIST SAYS ISA AND THE ISSUE TRACKER SAYS OTHERWISE

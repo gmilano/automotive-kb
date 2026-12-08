@@ -9,6 +9,122 @@ updated: 2026-12-08
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🧠 New on 2026-12-08 (**twenty-third pass**, pase 33) — thirteen trends (**N254–N266**) from the **driver-state monitoring** plane (DDAW, ADDW, GB 47955, AIS-184). **The headline is that this is the first plane in this KB where the binding licence is on the WEIGHTS, is declared only in prose, and the API's SPDX field is wrong in BOTH directions.**
+
+### N254 — The first duty in this KB whose regulated output is an inference about a human being
+
+Thirty-two passes have measured duties on *objects*: a tyre, an odometer, a mass, a speed limit, a licence. **DDAW
+and ADDW regulate an inference about a person** — eyes on/off road, attention, drowsiness — emitted as a warning.
+Everything downstream changes: the artefact must run **on-device** (the data is biometric), its failure mode is
+**nuisance** rather than inaccuracy, and its substrate is the **face/gaze** toolchain rather than anything
+automotive. **The KB's licence method has to change with it: the thing that is licensed is a model, not a program.**
+
+### N255 — On an inference plane, read the WEIGHTS' provenance, not the repository's SPDX field
+
+`deepinsight/insightface` (**30.392★**) has **no licence file** (20 filename variants × 3 refs = **60 probes**, all
+404, control passing) and grants, **in README prose only**, *"MIT"* on the code with *"non-commercial research
+purposes only"* on **the training data and every model trained from it**; `buffalo_l` requires an email to
+`recognition-oss-pack@insightface.ai`. `cosanlab/py-feat` is **MIT** and states that its ArcFace checkpoint
+inherits exactly that restriction. ⇒ **New gate: on any plane whose artefact is a model, the repo licence governs
+the CODE and tells you nothing about the deliverable.** Two questions, not one: *what licenses the program?* and
+*what licenses the weights, and the data behind the weights?*
+
+### N256 — `NOASSERTION` is a statement about a classifier, not about a grant (2.353 non-operative bytes)
+
+`Inferensys/ai-driver-safety` (**84★**, star leader for `"driver monitoring system"`) is reported `NOASSERTION` and
+carries **Apache-2.0 with all nine operative sections present and in order**, including the **patent grant**. What
+is missing is the **APPENDIX (0 occurrences)** and the canonical **three-space indent**: **11.357 − 9.004 = 2.353
+bytes, not one of them operative.** **A screen on `license.spdx_id` discards the plane's best artefact and keeps
+the two whose weights are non-commercial.** Measure the normalised difference before accepting a label.
+
+### N257 — `raw.githubusercontent.com` is case-sensitive, so "no licence file" is a claim about your path list
+
+My own 7-path probe returned *"NO LICENCE FILE"* for `frappe/hrms`. The file is **lowercase `license.txt`**
+(34.916 B · `f333043685c8`, GPL-3.0). **The false negative was the instrument's, not the repo's.** Two rules,
+both cheap: **probe case variants**, and **carry a repo you know has a licence as a live control in the same run**.
+The insightface headline (`N255`) was re-measured at 60 probes for this reason, and only then written down.
+
+### N258 — A circulating one-byte Apache-2.0 variant, proven by `cmp` rather than inferred
+
+**11.358 B · `cfc7749b96f6`** is the canonical Apache-2.0 **plus one leading blank line** (`diff` → exactly
+`0a1 >`), and it is **byte-identical between `opencv/opencv` and `traccar/traccar`** (`cmp` exit 0, same sha256).
+The canonical **11.357 B · `c71d239df917`** appears in `openvinotoolkit/open_model_zoo` and
+`autowarefoundation/autoware`, reproducing the constant the education KB anchored in `ethyca/fides` and
+`walt-id/waltid-identity`. ⇒ **Two unrelated owners do not independently prepend the same newline: one byte, two
+hashes, one grant.** The same shape as education's EUPL-1.2 BOM pair, now on Apache-2.0 in a second industry.
+
+### N259 — Layer AI is code-complete and data-empty, and the duty lives in the missing half
+
+Eight permissive bases (MediaPipe Apache-2.0, OpenCV Apache-2.0, dlib BSL-1.0, Open Model Zoo Apache-2.0, DeepFace
+MIT, openpilot MIT, opendbc MIT) give every *mechanism* a DDAW/ADDW needs. **Not one ships a lawfully
+redistributable driver-state model**, and the plane's named reference corpus
+`Vicomtech/DMD-Driver-Monitoring-Dataset` (96★) carries **no licence file**. **The gap on this plane is data, and
+no amount of star-weight on the code closes it.**
+
+### N260 — Refinement of the rename detector: 422 alone does not mean renamed
+
+education-p1076 established `ls-remote` exit 0 **+** `search/repositories repo:` → 422 ⇒ renamed. Measured again
+here, it **held once and broke once in the same minute**: `Vicomtech/DMD` (422, `ls-remote` **128**, both invented
+controls 128) really was renamed to `Vicomtech/DMD-Driver-Monitoring-Dataset` (exit 0); but
+**`openremote/openremote` returns 422 while resolving at that exact name** (`ls-remote` exit 0, HEAD
+`752c4bded06e`, raw README 200, `LICENSE.txt` 200 / 172.958 B). ⇒ **422 + resolvable at the SAME name = a
+search-index defect. Probe the original name BEFORE hunting a new one, or you will invent a rename.**
+
+### N261 — The nuisance rate is the market: the plane's healthiest repository suppresses the mandated warning
+
+`jasoisjaso/byd-nag-killer` — **MIT** (1.067 B · `2390841187f1`), **17★**, created **2026-10-18**, pushed
+**2026-12-08 12:55Z** — is an Android app for the **BYD Sealion 7's own head unit** that *"keeps driver monitoring
+and the other nags switched off at every start"*, no root, with tagged releases and download counters. It is the
+only artefact on the plane with stars, a licence, releases and current activity at once. ⇒ **Where a duty
+terminates in a warning, its false-positive rate creates a counter-market, and the counter-market out-engineers the
+compliant tier.** Read as demand, never as a recipe: **the sellable work is driving nuisance alerts down**, because
+every spurious warning funds suppression.
+
+### N262 — `total_count == 1` deserves the same suspicion as `total_count == 300.000`
+
+A single 0★ HTML repository, `arunjeeva90/dms-decision-matrix`, is the **sole** hit for **ADDW** and for
+**AIS-184**, and appears under **DDAW**: one hobby page is the entire open-source representation of two
+jurisdictions' duties. **A one-result census looks like precision and can be a single acronym in an HTML file.**
+Previous noise series recorded over-broad queries; **this is the inverse failure and needs the same discipline.**
+
+### N263 — Same input, different actuator: the EU warns, China intervenes
+
+The EU's ADDW duty terminates in a **warning** (visual + acoustic and/or haptic). **China's `GB 47955-2026`** makes
+driver-state monitoring **standard equipment** and ties it to a **tiered escalation ending in system
+intervention**, effective **2027-01-01**; **`GB 44721-2026`** (L3/L4, approved 2026-07-30, effective 2027-07-01)
+requires driver-readiness monitoring. ⇒ **Identical sensing, divergent legal output.** A DMS codebase serving both
+must treat **escalation policy as configuration**, which none of the 13.925 `"drowsiness detection"` repositories
+does. **This is the architectural requirement the regional spread imposes, and it is invisible from any one region.**
+
+### N264 — The duty's legal name finds zero repositories; the coursework name finds 13.925
+
+`"advanced driver distraction warning"` → **0**. `"2023/2590"` → **0**. `"driver drowsiness and attention
+warning"` → **1**. `"GB 47955"` → **2**. `"in-cabin monitoring"` → **7**. `"driver state monitoring"` → **32**.
+`"driver distraction"` → **539** (star leader **GPL-3.0, dormant since 2022**). `"driver monitoring system"` →
+**976** (star leader **84★**). `"drowsiness detection"` → **13.925**. ⇒ **Census by instrument number, never by
+the duty's English name** — and accept that the regulated name may be genuinely empty rather than mis-queried.
+
+### N265 — North America has a recommendation and an information collection where the EU has a duty
+
+No FMVSS requires a driver monitoring system. **NHTSA gave notice on 2026-06-10** that it intends to seek approval
+for a **new information collection to assess *contextual* driver monitoring systems** (comments closed
+**2026-08-10**), and separately runs a voluntary study of driver interaction with SAE **Level 2** systems; the
+same notice records that the agency **has not promulgated** the impaired-driving-prevention FMVSS its statutory
+directive calls for. **The NTSB**, after a March 2026 report on two fatal crashes involving **Ford Mustang Mach-E
+BlueCruise**, **recommended** that NHTSA require driver monitoring on all new L2-capable passenger vehicles and
+work with SAE on performance standards (docket **NHTSA-2025-0056**). ⇒ **Sell assurance and evidence in the EU and
+China; sell evidence-generation and readiness in North America, where the standard does not exist yet.**
+
+### N266 — LATAM has no embedded driver-state duty, and the nearest instrument binds the officer, not the vehicle
+
+Searched this pass: CONTRAN resolutions, Latin NCAP, and `fadiga`/`sonolência` driver-monitoring terms. **No
+in-vehicle driver-state-monitoring obligation was found.** The nearest instrument, **Resolução CONTRAN
+1.031/2026** (in force **2026-08-18**, revoking 432/2013), governs **roadside human assessment** of alcohol and
+drugs and lists fatigue among the conditions — **it binds the enforcing officer, not the vehicle.** CONTRAN
+1.032/2026 is vehicle-identity inspection. Older fatigue control is hours-of-service (Res. 525/2015, Portaria MTE
+945/2017). ⇒ **The LATAM engagement is not compliance: it is fleet risk, driven by insurers and operators**, and
+an EU-homologated DDAW/ADDW arriving in Brazil on imported vehicles **answers to no local standard at all.**
+
 ## 🚦 New on 2026-12-08 (**twenty-second pass**, pase 32) — twelve trends (**N242–N253**) from the **intelligent speed assistance** plane (type approval, the speed-limit value, legal defaults, map vs camera)
 
 ### N242 — The feature list and the issue tracker disagree, and the issue tracker is right

@@ -15,6 +15,43 @@ updated: 2026-12-08
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🧠 New on 2026-12-08 (twenty-third pass, pase 33) — the **driver-state monitoring** category: the platform tier is **real, large and overwhelmingly AGPL**, and the one place a DMS event can lawfully land is **Apache-2.0 with 8.284★**
+
+**Why this category looks the way it does.** A DDAW/ADDW warning is consumed in the cabin and then, for a fleet,
+**somewhere else**: a telematics back end that records the event, scores the driver and triggers coaching. The
+in-cabin half is type-approval work. **The back-end half is a platform-integration engagement, and that is the
+part Globant can win this quarter.** The tier below is mature — these are running systems, not demos — but
+**five of the eight most relevant platforms are AGPL-3.0 or GPL-3.0**, which for a client that wants to ship a
+hosted service is the whole decision.
+
+### The platform tier — **8 real platforms**, every licence byte-read this pass, every URL probed ALIVE
+
+| Platform | Repo | Licence (byte-read, bytes · sha256-12) | ★ | Pushed | Role, and the catch |
+|---|---|---|---|---|---|
+| **Traccar** | [traccar/traccar](https://github.com/traccar/traccar) | 🥇 **Apache-2.0** 11.358 B · `cfc7749b96f6` | 8.284 | 2026-12-08 | **The one permissive landing zone for a DMS event.** Mature GPS/telematics server; add the driver-state event type and the scoring layer |
+| **Autoware** | [autowarefoundation/autoware](https://github.com/autowarefoundation/autoware) | 🥇 **Apache-2.0** 11.357 B · `c71d239df917` | 12.304 | 2026-12-08 | The AD stack to host an in-cabin perception node permissively |
+| **openpilot** | [commaai/openpilot](https://github.com/commaai/openpilot) | 🥇 **MIT** 1.059 B · `716ce815a046` | **64.342** | 2026-12-08 | The only platform here that **already ships driver monitoring in production vehicles** |
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ 43.529 B · `abc09dad5f84` — GitHub **NOASSERTION**; file opens *"please see the COPYRIGHT file"* | **56.375** | 2026-12-08 | Fleet module = the vehicle/driver master data a DMS programme needs. **Resolve the licence before you quote** |
+| **OpenRemote** | [openremote/openremote](https://github.com/openremote/openremote) | ⚠️ 172.958 B · `c6b373c3f20f` — composite, `GNU GENERAL PUBLIC LICENSE` heading + 4 `AFFERO` hits | n/a — **search 422, repo verified alive by `ls-remote`** | HEAD `752c4bded06e` | IoT/asset platform for fleet telemetry; **no channel yields an SPDX id** (see `N260`) |
+| **Fleetbase** | [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | 🔴 **AGPL-3.0** 34.353 B · `cf968c541adc` | 5.105 | 2026-12-08 | Modular fleet/TMS. Strong fit, **copyleft reaches a hosted service** |
+| **Frappe HR** | [frappe/hrms](https://github.com/frappe/hrms) | 🔴 **GPL-3.0** 34.916 B · `f333043685c8` — file is **lowercase `license.txt`** | 9.220 | 2026-12-08 | Driver rostering / hours — the HR side of a fatigue programme |
+| **Ultralytics** | [Ultralytics/ultralytics](https://github.com/Ultralytics/ultralytics) | 🔴 **AGPL-3.0** 34.523 B · `0d96a4ff68ad` | **64.088** | 2026-12-08 | The detector the hobby tier reaches for by default. **AGPL on 64k★ is the single most common licence accident on this plane** |
+
+🥇 **THE CATEGORY'S DECISION, IN ONE LINE.** **`traccar/traccar` (Apache-2.0) + `mediapipe` (Apache-2.0) is the
+only pairing in this file that gets a fleet driver-state programme from camera to dashboard without copyleft and
+without a non-commercial weight** — and it is the spine of `P562`. Every AGPL row above is a better product and a
+worse engagement, and the difference is not technical.
+
+⚠️ **TWO LICENCES IN THIS TABLE CANNOT BE REDUCED TO AN SPDX ID, AND I AM NOT GUESSING THEM.** `odoo/odoo`
+(43.529 B, GitHub `NOASSERTION`, opens by deferring to a separate `COPYRIGHT` file) and `openremote/openremote`
+(172.958 B composite). **Both are listed with the bytes and the hash and no SPDX claim.** Odoo is widely
+described as LGPLv3 and OpenRemote as AGPLv3; **this pass did not verify either, so neither is written as fact.**
+
+🔴 **`openalpr/openalpr` was considered and REJECTED, which is worth recording rather than omitting.**
+**AGPL-3.0** (34.520 B · `57c8ff33c9c0`), **11.498★** — and **last pushed 2024-01-11**, i.e. **dormant for
+23 months**. It is the reflex answer for "open-source vision in a vehicle" and on this plane it is both the
+wrong licence and an unmaintained one.
+
 ## 🚦 New on 2026-12-08 (twenty-second pass, pase 32) — the **intelligent speed assistance** category: the platform tier is **large, mature and almost entirely COPYLEFT**, and the two biggest members cannot be read from their licence badge at all
 
 **Why this category looks unlike the rest of the KB.** On a normal plane the platforms are vertical business

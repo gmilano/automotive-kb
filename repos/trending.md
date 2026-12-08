@@ -8,6 +8,67 @@ updated: 2026-12-08
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-08 (twenty-third pass, pase 33) — the driver-state-monitoring substrate: **`NOASSERTION` on the plane's star leader is a FORMATTING artefact worth 2.353 non-operative bytes**, a 30.392★ base ships **no licence file at all**, and a 1-byte Apache variant is proven to CIRCULATE by `cmp`
+
+**Trending, by actual push date, measured this pass:**
+
+| Repo | Licence (byte-read, bytes · sha256-12) | ★ | Pushed | Why it is moving |
+|---|---|---|---|---|
+| [commaai/openpilot](https://github.com/commaai/openpilot) | **MIT** 1.059 B · `716ce815a046` | **64.342** | **2026-12-08** | The only driver monitor on the plane running in real cars; pushed the day of the pass |
+| [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) | **Apache-2.0** 12.331 B · `8707eef05339` | **38.070** | **2026-12-08** | Face mesh / iris on-device — the substrate the duty's privacy shape demands |
+| [opencv/opencv](https://github.com/opencv/opencv) | **Apache-2.0** 11.358 B · `cfc7749b96f6` | **91.904** | **2026-12-08** | The floor; and one half of this pass's licence-variant proof |
+| [traccar/traccar](https://github.com/traccar/traccar) | **Apache-2.0** 11.358 B · `cfc7749b96f6` | 8.284 | **2026-12-08** | The permissive landing zone for a DMS event; **same hash as OpenCV** |
+| [jasoisjaso/byd-nag-killer](https://github.com/jasoisjaso/byd-nag-killer) | **MIT** 1.067 B · `2390841187f1` | 17 | **2026-12-08** | 🔴 Suppresses the mandated warning on a specific EU-homologated car. **The plane's healthiest repo is counter-compliance** |
+| [cosanlab/py-feat](https://github.com/cosanlab/py-feat) | **MIT** 3.731 B · `4d093ef08d07` **+ weights notice** | 404 | 2026-12-07 | The only project on the plane that documents its **weight** restrictions |
+| [Inferensys/ai-driver-safety](https://github.com/Inferensys/ai-driver-safety) | **Apache-2.0** 9.004 B · `2ef0ad0d74bb` — GitHub **NOASSERTION** | 84 | 2026-11-13 | Star leader for the duty's common name, **mislabelled by the API** |
+| [deepinsight/insightface](https://github.com/deepinsight/insightface) | 🔴 **NO licence file** — 60 probes | **30.392** | 2026-10-19 | Code MIT **in prose only**; weights non-commercial |
+| [WhatRemainsX/hi3516-dms](https://github.com/WhatRemainsX/hi3516-dms) | **NONE** (proven) | 0 | **2026-12-04** | 🆕 One of only two repos matching `"GB 47955"`; C, on real DMS silicon |
+| [Vicomtech/DMD-Driver-Monitoring-Dataset](https://github.com/Vicomtech/DMD-Driver-Monitoring-Dataset) | 🔴 **NO licence file** | 96 | 2026-08-28 | The plane's reference dataset; **found only via the rename detector** |
+
+🥇🥇 **LICENCE METROLOGY OF THE PASS, AND IT CUTS BOTH WAYS ON THE SAME PLANE.**
+**(1) A FALSE NEGATIVE OF THE API.** `Inferensys/ai-driver-safety` reports **`NOASSERTION`** and carries a
+**complete, operative Apache-2.0**: sections **1–9 all present, in order** (Definitions · Copyright Grant ·
+**Patent Grant** · Redistribution · Contributions · **Trademarks** · Warranty Disclaimer · Liability Limitation ·
+Accepting Warranty). Absent: the **APPENDIX (0 occurrences)** and the canonical **three-space header indent**.
+**11.357 − 9.004 = 2.353 bytes, none operative.** ⇒ 📌 **`NOASSERTION` is a statement about a CLASSIFIER, not
+about a GRANT. Measure the difference before you believe it** (`N256`).
+**(2) A FALSE POSITIVE OF THE API, AND IT IS BIGGER.** `deepinsight/insightface` (**30.392★**) reports `NONE`,
+which is *correct about the file* and **badly misleading about the risk**: there is no licence file in **20
+filename variants × 3 refs = 60 probes** (control: `openpilot/LICENSE` → 200), and the README grants **MIT on the
+code and NON-COMMERCIAL RESEARCH ONLY on the training data and every model trained from it**. **`NONE` reads as
+"unknown"; the truth is "split, and half of it forbids your use case."**
+
+🥇 **A CIRCULATING APACHE-2.0 VARIANT, PROVEN THE HARD WAY (`cmp` exit 0).** **11.358 B · `cfc7749b96f6`** is the
+canonical Apache-2.0 **plus a single leading blank line** (`diff` reports exactly `0a1 >`), and it is
+**byte-identical between `opencv/opencv` and `traccar/traccar`** — `cmp` of the two downloads **exits 0**, same
+sha256. Meanwhile the canonical **11.357 B · `c71d239df917`** appears here in **`openvinotoolkit/open_model_zoo`**
+and **`autowarefoundation/autoware`**, reproducing byte-for-byte the constant the education KB anchored in
+`ethyca/fides` (p1073) and `walt-id/waltid-identity` (p1076). ⇒ **Four owners on the canonical, two on the
+variant, across two industries. One byte, two hashes, one grant** (`N258`).
+
+🔴 **SERIES OF NOISE #37 AND #38 (education-p1076 closed at #36 — DO NOT REASSIGN).**
+**#37 — THE REGULATED NAME IS THE *QUIET* QUERY, WHICH IS THE OPPOSITE OF EVERY NOISE SERIES SO FAR.** Previous
+series recorded queries that return *too much*. Here `"advanced driver distraction warning"` returns **0** and
+`"drowsiness detection"` returns **13.925**: **the defect is that the useful query is unpopulated while the
+useless one is saturated.** 📌 Budget for it: on a duty plane, **census by instrument number first** (`"GB 47955"`
+→ 2, precision high), **never by the duty's English name**, which may be genuinely empty.
+**#38 — ONE HOBBY PAGE SATISFYING THREE JURISDICTIONS' QUERIES.** `arunjeeva90/dms-decision-matrix` (0★, HTML,
+pushed 2026-07-27) is the sole hit for **ADDW** and for **AIS-184**, and appears under **DDAW**. A query that
+returns exactly one repository looks like precision and is here a **single mention of an acronym in an HTML file**.
+📌 **`total_count == 1` deserves the same suspicion as `total_count == 300.000`.**
+
+⚠️ **INSTRUMENT CORRECTIONS THIS PASS — ONE OF THEM MINE.**
+**(a) `raw.githubusercontent.com` IS CASE-SENSITIVE, AND MY OWN 7-PATH PROBE PRODUCED A FALSE "NO LICENCE FILE"
+FOR `frappe/hrms`.** The file is **lowercase `license.txt`** (34.916 B · `f333043685c8`, GPL-3.0). **Probe case
+variants and carry a known-good control**, or "absent" means "absent from my list" (`N257`). The insightface
+headline was re-run at 60 probes *because* of this.
+**(b) `curl -sI` REMAINS DEAD — EIGHTH CONSECUTIVE PASS, and the scheduled prompt still prescribes it.** Working
+form for files: `curl -s -o FILE -w '%{http_code}'`. For repos: the **exit code** of
+`git ls-remote -h "$URL" >/dev/null 2>&1` — **never piped to `wc -l`, which nullifies `$?`**.
+**(c) `search/repositories` with `repo:` CAN 422 ON A REPO THAT EXISTS AT THAT EXACT NAME** (`openremote/openremote`:
+422, yet `ls-remote` exit 0, HEAD `752c4bded06e`, raw README 200). **This refines the inherited rename rule** —
+see `N260`. It remains the best channel otherwise: stars, SPDX, `archived`, `pushed_at` and `fork` in one call.
+
 ## 2026-12-08 (twenty-second pass, pase 32) — the ISA substrate: **the duty's input is a public database, so the whole trending tier is a DATA pipeline — and two of its three freshest members ship no licence file while declaring ODbL in prose**
 
 **Trending, by actual push date, measured this pass:**

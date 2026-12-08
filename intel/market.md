@@ -10,6 +10,62 @@ updated: 2026-12-08
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🧠 What changed on 2026-12-08 — twenty-third pass (pase 33, the **driver-state monitoring** plane: DDAW and ADDW, the duty on an inference about the driver rather than about the vehicle)
+
+**The plane.** Regulation (EU) **2019/2144** (GSR2) carries two driver-state duties: **DDAW** (drowsiness and
+attention) and **ADDW** (advanced driver distraction warning). ADDW applied to **new types from 2024-07-07** and to
+**every new vehicle from 2026-07-07** — **fully in force for five months** at this pass. The warning must be
+**visual, plus acoustic and/or haptic**. This is the first plane in 33 passes where the regulated output is an
+**inference about a human being**, which changes the substrate (face/gaze, not automotive), the architecture
+(on-device, because the input is biometric) and above all **the licence question**.
+
+🥇🥇 **THE FINDING OF THE PASS, AND IT INVALIDATES A SCREEN THIS KB HAS RUN SINCE PASE 1.** On this plane
+**the binding licence is on the model WEIGHTS, not on the code, and it is declared only in prose.**
+`deepinsight/insightface` (**30.392★**) has **no licence file** — **20 filename variants × 3 refs = 60 probes, all
+404**, control passing — and its README splits the grant: **MIT on the code**, *"non-commercial research purposes
+only"* on **the training data and every model trained with it**, with `buffalo_l` gated behind an email.
+`TadasBaltrusaitis/OpenFace` (**7.807★**) carries no `LICENSE` either, but two files whose text reads **"ACADEMIC
+OR NON-PROFIT ORGANIZATION NONCOMMERCIAL RESEARCH USE ONLY"**. ⇒ ***!!! **38.199★ OF THIS PLANE'S FACE-INFERENCE
+WEIGHT IS COMMERCIALLY UNUSABLE AND NEITHER REPOSITORY SAYS SO IN A LICENCE FILE.** And the API's SPDX field is
+wrong in **both** directions: it reports `NOASSERTION` for `Inferensys/ai-driver-safety` (84★, the plane's star
+leader) whose Apache-2.0 is **complete across all nine operative sections** — the 2.353-byte delta is the
+**appendix and the indentation** — so a screen on `license.spdx_id` **discards the best artefact and keeps the two
+that forbid the use case** (`N255`, `N256`, gate `P563`).*** !!!
+
+🥇 **THE REGIONAL INVERSION IS ARCHITECTURAL, NOT ADMINISTRATIVE: THE EU WARNS, CHINA INTERVENES.** The EU duty
+terminates in a warning. China's **`GB 47955-2026`** makes driver-state monitoring **standard equipment** and ties
+it to a **tiered escalation ending in system intervention**, effective **2027-01-01**; **`GB 44721-2026`** (L3/L4,
+approved 2026-07-30, effective 2027-07-01) requires driver-readiness monitoring. **Identical sensing, divergent
+actuator** ⇒ escalation policy must be **configuration**, which nothing in the open tier treats as such
+(`N263`, `P564`). Meanwhile **North America has no FMVSS at all**: NHTSA's **2026-06-10** notice seeks a new
+**information collection** on *contextual* driver monitoring (comments closed 2026-08-10), the
+impaired-driving-prevention FMVSS remains **unpromulgated**, and the **NTSB** — after a March 2026 report on two
+fatal **Ford Mustang Mach-E BlueCruise** crashes — **recommended** that NHTSA require DMS on all L2-capable
+vehicles (docket **NHTSA-2025-0056**).
+
+🔴 **THE SUPPLY SIGNAL IS NEGATIVE, AND IT IS THE MOST COMMERCIALLY USEFUL THING ON THIS PLANE.** The duty's own
+legal name, `"advanced driver distraction warning"`, returns **0 repositories**; `"drowsiness detection"` returns
+**13.925**. One 0★ HTML page (`arunjeeva90/dms-decision-matrix`) is the **only** hit for **ADDW** and for
+**AIS-184**. And the single repository on the plane with stars, a real MIT licence, tagged releases, download
+counters and a push **hours before this pass** is **`jasoisjaso/byd-nag-killer`** — an app for the **BYD Sealion 7's
+own head unit** that keeps driver monitoring *"switched off at every start"*. ⇒ **Where a duty terminates in a
+warning, its false-positive rate creates a counter-market that out-engineers the compliant tier. The nuisance rate
+is the product** (`N261`, `N264`, `P566`).
+
+### Market size — recorded with its dispersion, and none of it is this plane
+
+| Figure | Source type | What it actually measures |
+|---|---|---|
+| **USD 20,31 bn (2026)** | commercial research vendor | "automotive AI", whole-industry |
+| **USD 6,19 bn (2026) → 18,16 bn (2031)** | commercial research vendor | "automotive AI", different definition |
+| **~USD 5,8 bn (2026)** | secondary press citation | "automotive AI", third definition |
+| **> USD 80 bn announced 2021-2025, ~USD 30 bn more in early 2026** | consultancy | **AI investment announcements**, not market size |
+| **47% → 72% by 2030** | consultancy | share of firms using AI across the value chain, **global** |
+
+🔴 **More than 3× dispersion between the three "2026 automotive AI market" figures, and NOT ONE of them is
+driver-state monitoring.** No DMS-specific market figure was found this pass. **Quote the duty dates, the census
+and the nuisance rate — they are measured. Do not quote these.**
+
 ## 🚦 What changed on 2026-12-08 — twenty-second pass (pase 32, the **intelligent speed assistance (ISA)** plane: the duty on every new EU vehicle, and the speed-limit value it needs)
 
 **The plane.** ISA is compulsory equipment. Regulation (EU) **2019/2144** (GSR2) carries it in Annex II, and
@@ -973,6 +1029,38 @@ adoption figures instead — they are more consistent and more useful in a sales
 ## Opportunities by region
 
 ### North America
+
+### 🧠 Driver-state monitoring — North America (added 2026-12-08, twenty-third pass)
+
+**Status: no duty, and an unusually visible appetite for one.** There is **no FMVSS requiring a driver monitoring
+system**. What is on the record this year: NHTSA's **2026-06-10** notice that it intends to seek approval for a
+**new information collection to assess *contextual* driver monitoring systems** — examining effectiveness *and
+driver acceptance*, comments closed **2026-08-10**; a separate voluntary NHTSA study of how drivers interact with
+**SAE Level 2** systems that have driver monitoring, intended to produce a technical report; and the same notice's
+record that the agency **has not promulgated** the impaired-driving-prevention FMVSS its statutory directive
+requires. The **NTSB**, after its **March 2026** report on two fatal crashes involving **Ford Mustang Mach-E**
+with hands-free **BlueCruise**, **recommended** that NHTSA require driver monitoring on **all new SAE L2-capable
+passenger vehicles** and work with SAE on performance standards (docket **NHTSA-2025-0056**).
+
+**What that means commercially.** A North American client **cannot buy compliance on this plane**, so the
+engagement is **evidence and readiness**: characterise the fleet, measure the nuisance rate against video review,
+and hold the artefacts for the rulemaking that the NTSB recommendation and the open dockets both point at. The
+reference implementation to characterise against is `commaai/openpilot` (**MIT**, 64.342★, pushed 2026-12-08) —
+the only open artefact actually running a driver monitor in production vehicles, across 300+ models. **See `P565`.**
+
+**Opportunity, ranked.**
+1. **Evidence-generation harness** (`P565`) — log-only driver-state estimation on a fleet, with
+   `traccar/traccar` (**Apache-2.0**) as the event store, producing per-1.000 km event distributions and a
+   **measured false-positive rate**. Doubles as a docket comment and as the client's head start.
+2. **L2 misuse characterisation** — the NTSB finding is specifically about **hands-free L2 and driver
+   disengagement**; an OEM or supplier with an L2 product has a defensible reason to fund this now.
+3. **Fleet/insurance telematics integration** — the commercial-vehicle market here is driven by insurers and
+   operators rather than regulators, and it is already buying.
+
+🔴 **Declared gap, North America.** `nhtsa.gov`, `ntsb.gov` and `federalregister.gov` were **all unreachable
+(HTTP 000)** this pass, so the NHTSA notice, the NTSB report and the docket were read **only through secondary
+summaries**. The **docket number, the comment deadline and the crash-report month are therefore secondary-sourced
+and must be confirmed** before they appear in a client document.
 
 ### 🚦 Intelligent speed assistance — North America (added 2026-12-08, twenty-second pass)
 
@@ -2052,6 +2140,51 @@ Under the **49 CFR Hazardous Materials Regulations** the obligation is discharge
 **Opportunity:** extend the 100-skill set with an evidence spine that records `skill_sha256` per answer (**P540**), and own the audit-readiness workflow for the mid-market carrier that has no compliance department. **Regulatory context:** the automotive-AI regulatory picture here remains **state-level plus federal preemption pressure** — the Alliance for Automotive Innovation pressed California over requirements it called *"technically unworkable"* effective **1 July 2026**; Foley describes AI moving *"from pilot projects to core automotive infrastructure"* and, across markets, *"a patchwork of overlapping, shifting obligations."* ⚠️ **Canada not measured — EIGHTH consecutive pass** (NSC safety fitness certificate; Ontario **CVOR**); **Mexico's SCT/SICT carrier permits** likewise.
 
 ### EMEA
+
+### 🧠 Driver-state monitoring — EMEA (added 2026-12-08, twenty-third pass)
+
+**Status: the duty is in force, and it is five months old.** Regulation (EU) **2019/2144** (GSR2) carries both
+**DDAW** and **ADDW**. **ADDW: new types 2024-07-07, every new vehicle 2026-07-07.** The warning must be
+**visual, plus acoustic and/or haptic**. This is one of the few planes in this KB where there is nothing to
+anticipate — **the obligation has already bitten**, and every new vehicle registered in the EU since July carries
+a driver-state system that someone has to tune, evidence and defend.
+
+🥇 **The EMEA opportunity is not the build — it is the NUISANCE RATE, and there is now a measured market signal
+for it.** `jasoisjaso/byd-nag-killer` (**MIT** 1.067 B · `2390841187f1`, **17★**, created **2026-10-18**, pushed
+**2026-12-08 12:55Z**) is an Android app for the **BYD Sealion 7's own head unit** that, in its own words, *"keeps
+driver monitoring and the other nags switched off at every start"* — no root, tagged releases, public download
+counter. It is the **only** repository on this plane with stars, a licence, releases and current activity at once.
+⇒ **Drivers of an EU-homologated vehicle are installing third-party software to suppress a mandatory warning.**
+That is a quantified defect in a warning strategy, **invisible to the OEM from inside the vehicle**, and the
+OEM is the buyer. **See `P566`.**
+
+**Opportunity, ranked.**
+1. **Nuisance-rate reduction programme** (`P566`) — instrument the shipped DMS, label every warning by video
+   review into true positive / nuisance / **context error** (mirror check, instrument glance, junction scan),
+   build the context discriminator the open tier does not have, and report nuisance rate as the primary KPI with
+   sensitivity held fixed.
+2. **Weights-provenance audit** (`P563`) — for any OEM or Tier-1 that assembled its prototype from the open tier,
+   this is a short, high-value engagement: **two of the plane's three biggest bases forbid commercial use of their
+   weights and neither says so in a licence file.**
+3. **Separate-technical-unit supply** — as recorded for ISA in pase 32, GSR2's structure makes third-party
+   supply legally possible; the same question is worth asking for driver-state units.
+4. **EU AI Act interaction** — a driver-state inference is an AI system inside a type-approved product; CLEPA is
+   publicly pressing to avoid duplication with type approval (2018/858, 2019/2144). **Positioning work, not
+   compliance work, until the overlap is settled.**
+
+🔴 **Declared gaps and conflicts, EMEA — recorded, not resolved.**
+- **The ADDW delegated act's number is NOT confirmed.** It is commonly cited as **Delegated Regulation (EU)
+  2023/2590**; the search channel **explicitly could not confirm** it, and the EUR-Lex result carried only
+  **`C(2023)4523`**. `"2023/2590"` also returns **0 repositories**. **Do not cite the number as fact.**
+- **DDAW's implementing act is unverified** — commonly cited as **(EU) 2021/1341**; not confirmed this pass.
+- **ADDW vehicle scope conflicts between secondary sources:** "cars, vans, trucks and buses" vs **passenger cars
+  and light commercial vehicles only**. Not averaged.
+- **ADDW warning timings** (warning within **6 s** of continuous distraction at **≥20 km/h**, **3,5 s** at
+  **≥50 km/h**) come from **vendor/marketing pages only**.
+- **Euro NCAP**: the Driver Engagement protocol is reported effective **2026-01-01**, with driver monitoring
+  scored **25 of 30** engagement points and transient driver states at **15** — **secondary summary**; the
+  protocol PDFs were unreachable.
+- `eur-lex.europa.eu`, `unece.org` and `euroncap.com` all returned **HTTP 000**.
 
 ### 🚦 Intelligent speed assistance — EMEA (added 2026-12-08, twenty-second pass)
 
@@ -3284,6 +3417,49 @@ cross-border leg that no national register can see. That is the EMEA product** (
 
 ### APAC
 
+### 🧠 Driver-state monitoring — APAC (added 2026-12-08, twenty-third pass)
+
+**Status: the strictest version of the duty in the world is arriving here, and it is a different duty.** China's
+**`GB 47955-2026`**, the mandatory national standard for combined (L2) driving assistance, reportedly requires
+**driver state monitoring as standard equipment on all models** and establishes a **tiered warning mechanism for
+hands-off and gaze deviation that escalates into SYSTEM INTERVENTION**, effective **2027-01-01**;
+**`GB 44721-2026`** (L3/L4, approved **2026-07-30** by MIIT and SAMR) requires **driver-readiness monitoring**,
+effective **2027-07-01**. In China's system a **`GB` standard is mandatory** while **`GB/T` is recommended** — and
+the older DMS reference, **`GB/T 41797-2022`**, is `GB/T`, i.e. advisory.
+
+🥇 **THE ARCHITECTURAL CONSEQUENCE, WHICH IS THE REASON THIS REGION MATTERS TO AN EU PROGRAMME.** The EU duty
+terminates in a **warning**; the Chinese standard continues into **intervention**. **The sensor stack is identical
+and the legal output is not.** A single DMS codebase can serve both **only if the escalation policy is a signed
+configuration file per market rather than code** — and **none** of the 13.925 `"drowsiness detection"`
+repositories treats escalation as a first-class, externalised concern. **See `P564`** (`N263`).
+
+**India** is the region's second duty and its date is **in dispute**. **AIS-184** covers Driver Drowsiness and
+Attention Warning for **M2, M3, N2 and N3** categories (buses and heavy goods vehicles). A draft notification
+**G.S.R. 184(E)** amending the CMVR implied **2026-04-01** (new models) / **2026-10-01** (existing); two secondary
+sources instead report a final notification **G.S.R. 834(E) dated 2025-11-11** setting **2028-01-01** for all new
+commercial vehicles. **Both dates are recorded; neither is averaged.** The open-source footprint is **one 0★ HTML
+page** (`"AIS-184" OR "AIS 184"` → **1**).
+
+**Opportunity, ranked.**
+1. **The dual-market DMS core** (`P564`) — one homologation-grade estimator, two signed escalation tables, plus a
+   conformance report showing identical estimator output under both. This is the **highest-value thing on this
+   plane anywhere**, because only a vendor serving both markets needs it and almost nobody has built it.
+2. **China L2 homologation support** ahead of **2027-01-01** — thirteen months at this pass, on a standard that
+   makes the function standard equipment across a model range.
+3. **India commercial-vehicle DDAW** for M2/M3/N2/N3 — a **fleet** duty, not a passenger-car one, which makes it
+   a telematics-integration engagement; the date uncertainty is itself a reason clients want advice.
+4. **Embedded targets are the uncontested gap**: the only two repositories aimed at the silicon a type-approved
+   unit would run on — `xarlord/imx-93-dms-application` (i.MX93, 1★) and `WhatRemainsX/hi3516-dms` (C, pushed
+   **2026-12-04**) — are **both unlicensed and effectively unstarred**.
+
+🔴 **Declared gaps, APAC — the evidence here is the weakest in this pass and is labelled accordingly.** Every
+Chinese and Indian primary source was unreachable: `unece.org` and `morth.nic.in` returned **HTTP 000**. The
+**GB standard numbers, their effective dates, the escalation-to-intervention characterisation and the MIIT
+interpretation date (2026-07-02, from an encyclopedia entry)** are **all secondary-sourced**. **Japan, Korea and
+ASEAN were NOT measured** — they apply UNECE regulations through their own type-approval systems and this pass
+did not verify which driver-state regulations they have adopted. **Stated as a gap, because silence reads exactly
+like coverage.**
+
 ### 🚦 Intelligent speed assistance — APAC (added 2026-12-08, twenty-second pass)
 
 🥇🥇 **THE DUTY EXISTS HERE AND IT IS A DIFFERENT DUTY. NOTHING FROM THE EU ISA STACK TRANSFERS.** The EU
@@ -4513,6 +4689,46 @@ or register client exists.**
 **Opportunity:** the region's gap is **discoverability before it is supply** — the first deliverable for an APAC engagement is a term-and-register inventory in the local language, because the search channel is poisoned and the statutory vocabulary is the only reliable key. **Regional AI context (secondary):** PwC puts AI adoption across the automotive value chain rising **47% → 72% by 2030** (global, not APAC); vendor reports name Toyota, Baidu, NVIDIA, Honda, Hyundai, Denso, Pony.ai and Zoox; **China's C-NCAP** and the **EU's GSR II** are the mandates pushing L2 functions into new cars. ⚠️ No country-by-country APAC regulatory picture for automotive AI was found for Japan, Korea, ASEAN or India.
 
 ### LATAM
+
+### 🧠 Driver-state monitoring — LATAM (added 2026-12-08, twenty-third pass)
+
+**Status: searched, and no embedded duty found — the informed negative is the finding.** This pass searched
+CONTRAN resolutions, Latin NCAP and Portuguese/Spanish fatigue-monitoring vocabulary
+(`fadiga`, `sonolência`, `monitoramento do motorista`). **No in-vehicle driver-state-monitoring obligation was
+found anywhere in the region.** The nearest instrument is **Resolução CONTRAN nº 1.031/2026** (in force
+**2026-08-18**, revoking **432/2013**): it governs the **roadside human assessment** of alcohol and psychoactive
+substances, requires **at least two signs** to establish impaired psychomotor capacity, and **lists fatigue among
+the conditions** — but **it binds the enforcing officer, not the vehicle.** **Resolução CONTRAN nº 1.032/2026** is
+vehicle-identity inspection. Driver fatigue is otherwise handled as **hours of service** (Res. **525/2015**,
+Portaria MTE **945/2017**). On autonomy more broadly, Colombia regulates automated driving up to **SAE level 3**,
+Brazil's AI bill would classify AVs as **high-risk AI systems**, and **no country in the region has a harmonised
+AI regime**, so automotive AI falls under privacy, consumer-protection, labour and cybersecurity law.
+
+⇒ ***!!! **SO THE LATAM ENGAGEMENT IS NOT COMPLIANCE — IT IS FLEET RISK, AND THE BUYER IS THE OPERATOR OR THE
+INSURER, NOT A HOMOLOGATION DEPARTMENT.** This **removes** the most expensive component of the EU engagement
+(type approval) and **replaces the KPI**: the deliverable is an hours-of-service and fatigue-risk report in the
+vocabulary of Res. 525/2015 and Portaria 945/2017, not a DDAW conformance claim. **And note the asymmetry with
+the education KB's finding that LATAM ran AHEAD of Europe on credentials: on this plane it is the reverse — EU
+vehicles arrive in the region already carrying a DDAW/ADDW that answers to no local standard at all**, so the
+hardware is present and the obligation is absent.*** !!! **See `P567`.**
+
+**Opportunity, ranked.**
+1. **Retrofit fleet driver-state programme** (`P567`) — commodity in-cab hardware, `P562` estimator, no type
+   approval engaged, `traccar/traccar` (**Apache-2.0**) as the event store.
+2. **Insurance-linked pricing** — premium or claims-frequency improvement evidenced by the event series; the
+   region's AV/AI market analyses consistently name **data privacy and cost** as the blockers, both of which an
+   on-device, no-retention architecture answers directly.
+3. **Imported-vehicle DMS data governance** — EU-homologated vehicles entering the region carry driver-state
+   sensing with **no local rule on retention or access**. A data-governance position is sellable to importers and
+   fleet buyers *before* any regulator asks.
+4. **Readiness for the Brazilian AI bill** — if AVs are classified high-risk with risk-management, transparency,
+   cybersecurity and human-supervision duties, a driver-state inference sits squarely inside that scope.
+
+🔴 **Declared gaps, LATAM — explicit, because silence looks like coverage.** **Chile, Argentina and Mexico were
+NOT measured on this plane**; only Brazil's instruments were read, and those **through secondary sources**, since
+`gov.br` returned **HTTP 000**. **Latin NCAP's current protocol treatment of driver monitoring was not
+established** — the search returned nothing on it, which is **not** evidence that it has none. The CONTRAN
+1.031/2026 in-force date and its revocation of 432/2013 come from a law-firm summary, not the DOU text.
 
 ### 🚦 Intelligent speed assistance — LATAM (added 2026-12-08, twenty-second pass)
 
@@ -5853,6 +6069,52 @@ America, the Caribbean.**
 **Opportunity:** the ANTT integration is the cheapest real deliverable on this plane in any region (**P542**) — MIT, current, and the collection does the discovery for you. Pair it with the `mexico-cross-border-operations` skill from the Apache-2.0 set for USMCA lanes. **Regional AI context (secondary):** CMS describes LATAM autonomous-driving regulation as having *"more questions than answers"*, still *"being studied at the institutional level"* — **Colombia** regulates ADS circulation up to **SAE level 3**; **Brazil** expects an **AI bill** to serve as the normative basis for autonomous-vehicle regulation; **Peru's** EV/hybrid rules are *"paving the way"*. **Baker McKenzie: no Latin American country has a fully mature, harmonised AI regime**, and AI in *"recruitment, performance scoring, workplace monitoring"* is treated as high-risk across the region — which bites on **plant and depot operations**, not just vehicles. KPMG (via Bloomberg Línea): the industry is accelerating AI use but integration is held back because **data is fragmented across systems and supply-chain players**.
 
 ### Global
+
+### 🧠 Driver-state monitoring — Global (added 2026-12-08, twenty-third pass)
+
+**What is true regardless of region.** The duty is an **inference about a person**, so three constraints hold
+everywhere and none of them is regional.
+
+**1. The architecture is forced on-device.** The input is biometric. Retention or transmission of facial data
+turns a safety function into a data-protection liability in every jurisdiction examined. **This is why
+`google-ai-edge/mediapipe` (Apache-2.0, 12.331 B · `8707eef05339`) is the correct base and a cloud inference
+service is the wrong one** — and it is also the constraint that the 13.925 `"drowsiness detection"` repositories,
+almost all notebooks, systematically ignore.
+
+**2. The licence that governs the deliverable is on the WEIGHTS, and it is not in a licence file.** Measured this
+pass, globally:
+
+| Artefact | ★ | Licence file | Code grant | Weights / data grant |
+|---|---|---|---|---|
+| [deepinsight/insightface](https://github.com/deepinsight/insightface) | **30.392** | 🔴 **none** — 60 probes | MIT (**prose only**) | 🔴 **non-commercial research only** |
+| [TadasBaltrusaitis/OpenFace](https://github.com/TadasBaltrusaitis/OpenFace) | **7.807** | `OpenFace-license.txt` 7.450 B · `36c3769073a6` | 🔴 **noncommercial research only** | 🔴 noncommercial |
+| [cosanlab/py-feat](https://github.com/cosanlab/py-feat) | 404 | `LICENSE` 3.731 B · `4d093ef08d07` | **MIT** | 🔴 **ArcFace checkpoint inherits non-commercial terms — stated by the project** |
+| [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) | **38.070** | `LICENSE` 12.331 B · `8707eef05339` | **Apache-2.0** | 🟢 ships its own task bundles |
+| [openvinotoolkit/open_model_zoo](https://github.com/openvinotoolkit/open_model_zoo) | 4.451 | `LICENSE` 11.357 B · `c71d239df917` | **Apache-2.0** | 🟢 **licensed pre-trained gaze/driver-action models** |
+| [Vicomtech/DMD-Driver-Monitoring-Dataset](https://github.com/Vicomtech/DMD-Driver-Monitoring-Dataset) | 96 | 🔴 **none** | — | 🔴 **the plane's reference dataset is unlicensed** |
+
+⇒ **`P563` is the gate**: four questions (licence file? label-vs-file delta? weights grant? data grant?) and
+**`SHIPPABLE` requires all four, not the first.** The two genuinely clean sources of *licensed models* on this
+plane are **Open Model Zoo** and **MediaPipe**; everything else is a mechanism.
+
+**3. The duty's name does not exist in open source, and the counter-duty does.** `"advanced driver distraction
+warning"` → **0** repositories. `"drowsiness detection"` → **13.925**. The only plane artefact with stars, a
+licence, releases and current activity is **`jasoisjaso/byd-nag-killer`**, which suppresses the warning. ⇒
+**Globally: there is no open starting point for a compliant DDAW/ADDW, the substrate is general-purpose CV, and
+the differentiator is the nuisance rate rather than the detector.**
+
+**Globant positioning on this plane, in one paragraph.** The build is not the opportunity — it is type-approval
+work with a thin, licence-encumbered open tier. **The three sellable engagements are a weights-provenance audit
+(`P563`, days, high margin, immediately defensible), a nuisance-rate reduction programme (`P566`, EMEA, where the
+duty is already in force and drivers are demonstrably suppressing the warning), and a dual-market escalation core
+(`P564`, APAC, the only genuinely hard problem here and the one with the fewest competitors).**
+
+🔴 **Declared gaps, global.** **Nine primary-source domains returned HTTP 000** this pass:
+`eur-lex.europa.eu`, `unece.org`, `euroncap.com`, `federalregister.gov`, `nhtsa.gov`, `ntsb.gov`,
+`gov.br/transportes`, `morth.nic.in`, and the Chinese standards bodies were not reachable at all. **Every
+regulatory date, instrument number and threshold in this pass is therefore secondary-sourced**, and the specific
+items that conflict or could not be confirmed are listed per region above. **The repository, licence, byte-count
+and hash measurements are first-hand and reproducible; the regulatory text is not.**
 
 ### 🚦 Intelligent speed assistance — Global (added 2026-12-08, twenty-second pass)
 

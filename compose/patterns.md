@@ -19,6 +19,138 @@ updated: 2026-12-08
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🧠 New on 2026-12-08 (twenty-third pass, pase 33) — **P562–P567**, the driver-state monitoring plane (one duty, two legal outputs, and a licence that lives on the weights). **`P563` is the gate the other five depend on: on this plane the repo licence is not the deliverable's licence.**
+
+## P562 🆕 — The fully permissive, on-device driver-state pipeline *(nueva, pase 33 — base, global)*
+
+**Problem.** A DDAW/ADDW is biometric inference. It must run in the cabin without retaining or transmitting
+images, and the client needs to ship it commercially. The plane's two largest bases (`insightface` 30.392★,
+`OpenFace` 7.807★) are **both unusable for weights**, and the default detector reflex (`Ultralytics` 64.088★) is
+**AGPL-3.0**. So the pipeline has to be assembled from the permissive subset deliberately.
+
+**Wiring.**
+1. **Perception, on-device:** `google-ai-edge/mediapipe` (**Apache-2.0**, 12.331 B · `8707eef05339`) — Face Mesh +
+   iris landmarks + blendshapes. This is the only base in Layer AI that is **Apache-2.0 on the code *and* ships its
+   own task bundles**, rather than pointing at a non-commercial checkpoint.
+2. **Geometry → state:** eyes-off-road angle from `yinguobing/head-pose-estimation` (**MIT** · `4bec7eec4a58`)
+   and/or gaze from `antoinelame/GazeTracking` (**MIT** · `c2dc89b8c04b`); where a published gaze-angle model is
+   needed, `Ahmednull/L2CS-Net` (**MIT** · `fee4412d8f04`) — **and run `P563` on its checkpoint before shipping.**
+3. **Classical fallback, no weights at all:** `davisking/dlib` (**BSL-1.0** · `8d8291caf1ce`) 68-landmark
+   eye-aspect-ratio. Unfashionable, **licence-clean end to end**, and sufficient for the drowsiness half.
+4. **Warning delivery:** `commaai/opendbc` (**MIT** · `6543c4a66b46`) for the CAN frames that put the visual +
+   acoustic/haptic warning where the regulation requires it — the cluster, not a phone.
+5. **Event sink:** `traccar/traccar` (**Apache-2.0** · `cfc7749b96f6`) with a driver-state event type. **The only
+   permissive landing zone in `verticals/solutions.md`**; every richer fleet platform there is AGPL or GPL.
+
+**Why this and not the obvious stack.** Substituting `insightface` for step 1 buys better face recognition and
+**forfeits commercial use of the weights**; substituting `ultralytics` buys faster detection and **makes the
+hosted service AGPL**. **Assumption stated:** MediaPipe's bundled model terms must be re-read per release — this
+pass verified the repository licence, not every task bundle.
+
+## P563 🆕 — The weights-provenance gate, which this plane makes mandatory *(nueva, pase 33 — base, global)*
+
+**Problem.** Every licence screen this KB has run for thirty-two passes reads `license.spdx_id` or a `LICENSE`
+file. **On an inference plane that is the wrong field**, and it fails in both directions at once:
+`Inferensys/ai-driver-safety` is **discarded** as `NOASSERTION` though its Apache grant is complete, while
+`insightface`/`py-feat` **pass** as MIT though the weights are non-commercial research only.
+
+**The gate — four questions per artefact, in order, each with a measurement.**
+1. **Is there a licence file at all?** Probe **≥20 filename variants × {`HEAD`,`master`,`main`}**, case-sensitive,
+   **with a known-licensed control in the same run** (`N257`). `insightface`: 60 probes, 0 hits.
+2. **If the API label and the file disagree, measure the difference.** Normalise whitespace, diff against the
+   canonical text, and **count operative sections**. `Inferensys`: 9/9 sections present, delta 2.353 bytes, all
+   appendix/indent ⇒ **the label is wrong, the grant is good** (`N256`).
+3. **What licenses the WEIGHTS, separately from the code?** Read README §License and any `LICENSES/` directory.
+   `insightface`: code MIT, **data and all models trained on it non-commercial**; `py-feat`: MIT code, ArcFace
+   `w600k_r50.onnx` **inherits** that restriction, WebFace600K/WebFace260M non-commercial research only.
+4. **What licenses the DATA behind the weights?** If the answer is a research dataset, **the checkpoint is not
+   shippable** regardless of the repo licence, and the deliverable needs a substituted or self-trained model.
+
+**Output.** A per-artefact row: `(repo, file-or-absent, bytes, sha256-12, operative-sections, code-grant,
+weights-grant, data-grant, verdict)`. **Verdict `SHIPPABLE` requires all four to be permissive — not the first.**
+
+## P564 🆕 — The DMS core whose escalation policy is configuration, because the EU warns and China intervenes *(nueva, pase 33 — APAC)*
+
+**Problem.** The EU's ADDW duty ends in a **warning**. China's **`GB 47955-2026`** (effective **2027-01-01**)
+makes driver-state monitoring standard equipment and ties it to a **tiered escalation into system intervention**;
+**`GB 44721-2026`** (L3/L4, effective 2027-07-01) requires driver-readiness monitoring. **Same sensing, different
+actuator.** A codebase that hard-codes "raise warning" cannot be homologated in China; one that hard-codes
+"intervene" is wrong for the EU.
+
+**Wiring.** Take `P562` steps 1–3 unchanged as the **state estimator**, then put a **declarative escalation
+table** between estimator and actuator: `(state, confidence, duration, speed_band) → action`, where `action` is
+drawn from `{none, visual, visual+acoustic, visual+haptic, escalate, intervene}` and **the table is a data file
+per market**, not code. The EU table terminates at `visual+acoustic|haptic`; the China table continues into
+`escalate → intervene` and binds to the ADAS state machine (`autowarefoundation/autoware`, **Apache-2.0** ·
+`c71d239df917`). **Deliverable:** two signed configuration files and **one** homologation-grade estimator, plus a
+conformance report showing the estimator's outputs are identical under both tables.
+
+**Stated assumptions, because the sources are secondary.** The GB numbers, effective dates and the
+escalation-to-intervention characterisation come from **aggregator reporting, not the official text** — all
+Chinese and UNECE primary domains were **unreachable this pass** (HTTP 000). **Confirm against SAMR/MIIT before
+committing a homologation plan.**
+
+## P565 🆕 — The evidence-generation harness for a standard the regulator has not written yet *(nueva, pase 33 — North America)*
+
+**Problem.** North America imposes **no** driver-monitoring FMVSS. What exists is **demand for evidence**: NHTSA's
+**2026-06-10** notice of a new information collection to assess **contextual** driver monitoring (comments closed
+2026-08-10), its voluntary study of driver interaction with **SAE L2** systems, the still-unpromulgated
+impaired-driving-prevention FMVSS, and the **NTSB's** post-Mach-E-BlueCruise recommendation that NHTSA require DMS
+on all L2-capable vehicles (docket **NHTSA-2025-0056**). An OEM or fleet here cannot buy compliance; **it can buy
+readiness.**
+
+**Wiring.** Run the `P562` estimator in **log-only** mode on a fleet, with `traccar/traccar` (**Apache-2.0**) as
+the event store, and emit the artefacts the open dockets are asking for: distribution of driver-state events per
+1.000 km, **false-positive rate measured against video review**, time-to-attention after a warning, and
+driver-acceptance survey linkage. Use `commaai/openpilot` (**MIT** · `716ce815a046`) as the **reference L2
+implementation** to characterise against, since it is the only open artefact actually running a driver monitor in
+production vehicles. **Deliverable:** a dataset and methodology note that doubles as a **docket comment** and as
+the client's head start when the FMVSS lands. **The false-positive number is the asset** — see `P566`.
+
+## P566 🆕 — The nuisance-rate reduction programme, priced against the counter-market *(nueva, pase 33 — EMEA)*
+
+**Problem.** ADDW has been mandatory on every new EU vehicle since **2026-07-07**, and the open artefact on this
+plane with stars, an MIT licence, tagged releases, download counters and a push **hours before this pass** is
+`jasoisjaso/byd-nag-killer` — an app for the **BYD Sealion 7's own head unit** that keeps driver monitoring
+*"switched off at every start"*. **Drivers of an EU-homologated car are installing software to suppress a
+mandatory safety warning.** That is a measured statement about nuisance, not about safety appetite.
+
+**Wiring.** This is an evaluation-and-tuning engagement, not a greenfield build.
+1. **Instrument the existing production DMS** for warnings per hour, and label each with video review:
+   true positive, nuisance (driver was attentive), or context error (checking a mirror, a passenger, a junction).
+2. **Build the context discriminator**, which is where the open tier has nothing: the duty is about attention to
+   *the driving task*, so mirror checks, instrument glances and junction scanning must not count. `py-feat`
+   (**MIT** · `4d093ef08d07`) for expression/AU features and `L2CS-Net` for gaze angle, **both passed through
+   `P563`**, feeding a context model over speed, steering and map class.
+3. **Re-tune against the regulated thresholds** rather than a research metric, and report the nuisance rate as the
+   primary KPI with detection sensitivity held fixed.
+4. **Close the loop:** a monthly nuisance-rate report is the artefact that justifies the programme's budget.
+**Why it sells:** every suppression install is a quantified defect in the OEM's warning strategy, and **the OEM
+cannot see it from inside the vehicle.**
+
+## P567 🆕 — The LATAM fleet-risk driver-state programme, where no local standard exists to anchor it *(nueva, pase 33 — LATAM)*
+
+**Problem.** This pass searched CONTRAN resolutions, Latin NCAP and `fadiga`/`sonolência` terms and found **no
+in-vehicle driver-state-monitoring duty in the region**. The nearest instrument, **Resolução CONTRAN 1.031/2026**
+(in force **2026-08-18**, revoking 432/2013), governs **roadside human assessment** of alcohol and drugs and lists
+fatigue among the conditions — **it binds the officer, not the vehicle**; fatigue is otherwise handled as
+hours-of-service (Res. 525/2015, Portaria MTE 945/2017). **So there is nothing to certify against, and the buyer
+is therefore not a homologation department: it is the operator and the insurer.**
+
+**Wiring.** Deliberately *not* a type-approval build.
+1. **Retrofit, not homologation:** `P562` steps 1–3 on commodity in-cab hardware; no type approval is engaged
+   because no local duty exists, which **removes** the most expensive part of the EU engagement.
+2. **Anchor the KPI to hours-of-service, which IS regulated:** join driver-state events to journey records so the
+   output is an **hours-of-service and fatigue-risk** report (Res. 525/2015 / Portaria 945/2017 vocabulary), not a
+   DDAW conformance claim.
+3. **Event store and fleet model:** `traccar/traccar` (**Apache-2.0**) for telemetry; `frappe/hrms`
+   (**GPL-3.0**, lowercase `license.txt` · `f333043685c8`) *only* if the client accepts copyleft on the HR side —
+   otherwise keep rostering in the client's existing system and integrate.
+4. **Sell the insurance outcome:** premium or claims-frequency improvement, evidenced by the event series.
+**Stated gap:** **Chile, Argentina and Mexico were NOT measured this pass** — only Brazil's instruments were
+read, and those via secondary sources because `gov.br` was unreachable (HTTP 000). **Treat the regional claim as
+Brazil-anchored and verify per country before quoting.**
+
 ## 🚦 New on 2026-12-08 (twenty-second pass, pase 32) — **P556–P561**, the intelligent speed assistance plane (one duty, five regional shapes, and an input nobody publishes). **`P556` was EXECUTED: 14 cases, 0 failures, exit 0, against the real dataset.**
 
 ## P556 🆕 — The three-valued speed-limit resolver, EXECUTED against the rule base's own data *(nueva, pase 32 — base, global)*
