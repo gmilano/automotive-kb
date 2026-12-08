@@ -2430,3 +2430,91 @@ series and derive the verdict from it. Do not copy this half of the Dutch design
   **`quilometragem` 163/0, `odometro` 89/0, `kilometraje adulterado` 0/0.**
 - ⚠️ **RDW field names were not verified against the live API** — the dataset id `jqs4-4kvw` and its CC0
   status are from the dataset's catalogue metadata, not from a response this pass read.
+
+## 🛢️ Layer AB — the **OBFCM counter-readout** substrate (added 2026-12-08, twenty-fourth pass, pase 34)
+
+**What this layer is.** Everything needed to get the EU-mandated **on-board fuel and energy consumption
+monitoring (OBFCM)** counters out of a vehicle, check them, forward them and analyse them. The duty:
+**Regulation (EU) 2018/1832** inserted **Annex XXII** into **Regulation (EU) 2017/1151**; devices required on
+new M1/N1 from **1 January 2021**; collection and reporting under **Implementing Regulation (EU) 2021/392**;
+Member States collecting **at roadworthiness tests since 20 May 2023**; reporting to the Commission
+**annually by 1 April**.
+
+**Verification this pass (2026-12-08).** Liveness by `git ls-remote` **exit code** (never piped to
+`wc -l`, which nullifies `$?`), two invented controls at `exit=128`. Metadata from
+`gh api -X GET search/repositories` with `repo:`. Licences **byte-read** from `raw.githubusercontent.com`
+via `curl -s -o FILE -w '%{http_code}'`. 🔴 **`curl -sI` is still dead — eighth consecutive pass of this
+KB, and the scheduled prompt still prescribes it.**
+
+### AB.1 — The duty-specific tier (**4 real artefacts; this is the entire world supply**)
+
+| Repo | Licence (byte-read) | ★ | Pushed | Role on the duty |
+|---|---|---|---|---|
+| https://github.com/Anush-aj/obfcm | **MIT** 1,075 B / `47a371dfed86` | **1** | 2026-08-28 | **The reader.** Service 09 / InfoType `0x17`, ISO-TP reassembly (8/8 tests), plausibility (70/70), layout solver. |
+| https://github.com/camilofdlr/LDV_OBFCM | **MIT** 1,067 B / `368a1dfb492a` | 0 | **2026-11-13** | ML on the determinants of the real-world gap by powertrain. Freshest on the plane. |
+| https://github.com/philipposk/obfcmQualityChecker | **MIT** 1,086 B / `1634c0caeb96` | 0 | 2025-12-24 | Record quality checking — the step before a Member State forwards anything. |
+| https://github.com/crautenberg/VID-115747-OBFCM-Standardwerte-automatisch-auslesen-und-an-FSD-bertragen | 🔴 **NONE** (5 filenames probed) | 0 | **2020-07-30** | The German **FSD forwarding leg**. Only artefact for the Member-State transmission step; untouched for six years. |
+
+**Four rows, because four exist.** The five-row minimum is **not met on the duty-specific tier and is not
+padded** — AB.2 below carries the transport substrate it must sit on, which is where the row count comes from.
+
+### AB.2 — The transport substrate, and 🥇 **the licence news is the headline**
+
+| Repo | Licence (byte-read / SPDX) | ★ | Forks | Pushed | Note |
+|---|---|---|---|---|---|
+| https://github.com/pylessard/python-udsoncan | **MIT** | **752** | 236 | 2026-10-26 | UDS (ISO 14229). **The permissive anchor of this layer.** Already recorded in Layer H. |
+| https://github.com/brendan-w/python-OBD | 🔴 **GPL-2.0** — 18,027 B / `a45d0bb572ed`, byte-read | — | — | — | **The most-cited open OBD library in Python is COPYLEFT.** See the identity note below. |
+| https://github.com/fr3ts0n/AndrOBD | 🔴 **GPL-3.0** | **2,222** | 432 | **2026-12-04** | The reference open Android OBD app. Copyleft, and **returns 0 for `OBFCM`**. |
+| https://github.com/hardbyte/python-can | ⚠️ **LGPL-3.0** | 1,632 | 728 | **2026-12-07** | CAN transport. Weak copyleft — linkable, but the terms must reach the SOW. |
+| https://github.com/linux-can/can-utils | 🔴 **NONE** (no SPDX from the API) | **2,985** | 799 | **2026-12-08** | The SocketCAN userland tools. Most-starred artefact in the layer and **the API asserts no licence**. |
+| https://github.com/OBDb/.github | ⚠️ **CC-BY-SA-4.0** | 3 | 3 | 2026-11-30 | The community PID database org. **A content licence, not a software licence** — and per the reader project, OBDb **lacks OBFCM**. |
+
+🥇🥇 **THE DECISION-RELEVANT FINDING OF THIS LAYER: the 1★ artefact is the only licence-clean path, and
+it has NO DEPENDENCIES.** `Anush-aj/obfcm`'s `pyproject.toml` declares **`dependencies = []`** —
+pure stdlib, `requires-python >=3.9`, `license = {text = "MIT"}`. ⇒ ***!!! **The instinct to "build on the
+big library" is wrong on this plane. `python-OBD` is GPL-2.0 and `AndrOBD` is GPL-3.0, so the popular
+route contaminates a proprietary deliverable; the unpopular route is MIT with an EMPTY dependency list and
+therefore nothing to audit. On this layer, 1★ with zero dependencies outranks 2,222★ with copyleft, and
+star count is actively misleading as a selection signal.*** !!!
+
+🔵 **Identity mode #5 — a repo that git serves under TWO names and the search index serves under NEITHER.**
+`brendan-w/python-OBD` and `brendanwhitfield/python-OBD` both answer `git ls-remote` with the **same HEAD
+`a378bdd81d58c67d08050e4244173a9a7dbda73d`** and `raw.githubusercontent.com` serves a **byte-identical**
+18,027 B licence from both — yet `search/repositories` with `repo:` returns **HTTP 422** for *both* slugs,
+and a name search returns nothing. **So stars, forks and `pushed_at` are unobtainable for the layer's most
+cited library.** 🟢 **And note the channel disagreement: `search/code` ACCEPTED `repo:brendan-w/python-OBD`
+and answered `0`, while `search/repositories` rejected the identical slug with 422.**
+📌 **§172 — the two search indices do not agree on what a repository is. A 422 from one channel is not
+evidence of non-existence; confirm with `git ls-remote` exit code before writing "does not exist," and
+never report a star count you could not retrieve.**
+
+📌 **Refines the identity rule a fourth time.** travel-46 saw **one repo with two names**; technology-31 saw
+**two repos with one name**; education-p1076 saw **`owner/name` itself change** under a transfer. **Here
+both names are live simultaneously and the metadata channel knows neither.** ⇒ **cite `owner/name` + HEAD +
+measurement date, and say which channel answered.**
+
+### 🔴 Negative results settled this pass — do not re-search these
+
+| Query (`search/repositories`, 2026-12-08) | Repos |
+|---|---|
+| `OBD fuel consumption PID` | **0** |
+| `utility factor plug-in hybrid` | **0** |
+| `WLTP CO2` | **1** |
+| `on-board fuel consumption monitoring` | **2** |
+| `OBFCM` | **6** → really **4 real + 1 noise artefact in 2 byte-identical copies** |
+| `2021/392` | **15** (instrument-number precision, far better than the acronym) |
+| `real-world fuel consumption` | **43** (mostly unrelated) |
+
+🟢 **Censusing by instrument number beats censusing by acronym again** — `2021/392` → 15 with usable
+precision, while the acronym `OBFCM` drags in VR game mod menus. **Consistent with education-p1076's
+"census by instrument number, not programme acronym."**
+
+### 🔴 Declared channel gaps
+
+- 🔴 **No artefact exists for the forwarding or consent legs** outside the single unlicensed German repo,
+  dead since 2020. The duty is **conjunctive** and open source covers **one conjunct of four**.
+- 🔴 **No Member-State OBFCM ingestion endpoint is published anywhere** as an open client. Norway, Slovakia
+  and Germany all run the collection operationally; **zero of the three publishes a client.**
+- ⚠️ **`www.mdpi.com` failed DNS resolution**, so the Slovak field-test paper (Tapák et al., *Energies*
+  2023, 16(19):6861) could not be read directly. Its figures below are from secondary summaries and are
+  **attributed, not verified**.

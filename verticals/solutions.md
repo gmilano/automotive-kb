@@ -1797,3 +1797,74 @@ copyleft obligation on the service; built on Traccar it does not. Quote accordin
 - 🔴 **carVertical, CARFAX, CARFAX Canada, AutoCheck and Car-Pass are all proprietary.** The plane's entire
   commercial category is closed; **`FrancoisChastel/OpenVIN` (MIT, 2★) is the only open artefact that even
   claims the category**, and it is one person's project.
+
+## 🛢️ New on 2026-12-08 (twenty-fourth pass, pase 34) — OBFCM / real-world consumption: **the EU put the collection point at the PTI station, and the PTI station is the emptiest software category this KB has measured — `periodic technical inspection station software` returns ZERO repositories**
+
+**The duty.** Member States collect the OBFCM counters **at periodic roadworthiness tests since
+20 May 2023** (Implementing Regulation **(EU) 2021/392**) and report to the Commission **annually by
+1 April**. So the regulated moment happens in a **workshop**, on **workshop diagnostic equipment**, in front
+of a **vehicle owner who must be told they may refuse**.
+
+| Query (`search/repositories`, 2026-12-08) | Repos |
+|---|---|
+| `periodic technical inspection station software` | 🔴 **0** |
+| `workshop management vehicle` | 223 (generic, no duty awareness) |
+| `garage management system` | 2,135 (generic; acronym-level noise) |
+
+🔴 **There is no open platform for the place where the duty is performed.** Not thin — **zero**. Every
+earlier plane in this KB found *something* at the point of performance; this one does not.
+
+### The customisable bases that do exist — verified this pass
+
+| Platform | Repo | Licence | ★ | Pushed | Fit for this plane |
+|---|---|---|---|---|---|
+| **Traccar** | https://github.com/traccar/traccar | ✅ **Apache-2.0** | **8,284** | **2026-12-08** | **The one permissive base.** Already models the duty's two quantities as first-class attributes. |
+| **Odoo** (Fleet) | https://github.com/odoo/odoo | ⚠️ **NOASSERTION** from the API | 56,377 | **2026-12-08** | Ships a fleet module — `fleet_vehicle_odometer` returns **126** code hits. Workshop/ERP wrapper, **licence must be read before use**. |
+| **ERPNext** | https://github.com/frappe/erpnext | 🔴 **GPL-3.0** | 41,987 | **2026-12-08** | Viable as a workshop back office; **copyleft, so it belongs behind a process boundary**, per this KB's standing rule. |
+
+🥇 **THE FINDING THAT MAKES THIS BUILDABLE: Traccar already has the data model and none of the duty.**
+Measured by `search/code` on 2026-12-08:
+
+| Probe in `traccar/traccar` | Hits |
+|---|---|
+| `KEY_ODOMETER` | **137** |
+| `KEY_FUEL_USED` | **29** |
+| `fuelConsumption` | 7 |
+| `OBFCM` | 🔴 **0** |
+
+⇒ ***!!! **Traccar carries BOTH quantities OBFCM mandates — cumulative distance and cumulative fuel — as
+first-class, named attributes, and has ZERO awareness of the regulation that makes them a legal record.
+The gap is therefore NOT a data-model gap. It is a PROVENANCE gap: the platform cannot say where a number
+came from, whether the owner consented to it, or that it must be deleted after forwarding. That is the
+entire product, and it is the part no platform has.*** !!!
+
+📌 **Consistent with the mileage-integrity plane (pase 25), which found Traccar already treats odometer as a
+first-class field.** **The same base serves both planes, and for the same reason: Traccar models the
+*reading* and nobody models the *duty around the reading*.**
+
+### What the AI layer is actually for here — and what it is not
+
+🔵 **It is not for reading the counter.** That is deterministic byte decoding, and
+`Anush-aj/obfcm` (MIT, zero dependencies) does it. **Putting a model between the OBD connector and a legal
+record would be a defect, not a feature.** The regulated value must be exact.
+
+🟢 **It is for the three jobs around the reading, all of which are judgement under conflicting evidence:**
+
+1. **Plausibility triage at the bay.** A counter can return an all-bits-set *"not available"* sentinel, a
+   frozen value, or a value inconsistent with the vehicle's recorded mileage. `obfcmQualityChecker` (MIT)
+   is the deterministic half; deciding **re-read / accept / flag** while the car is still on the ramp,
+   in seconds, against the station's own history, is the agentic half.
+2. **Consent and storage-limitation enforcement as code.** Norway's model: the workshop **must inform** the
+   owner of the right to opt out; the workshop, its **diagnostic-equipment supplier**, the **data transfer
+   agent** and the **road administration** may each hold the data **only until it has been passed on**.
+   **That is four actors, four retention clocks and a refusal path — and it has zero open artefacts.**
+3. **Explaining the gap to the fleet that pays for it.** `camilofdlr/LDV_OBFCM` (MIT, pushed 2026-11-13)
+   is the published starting point: how much of the real-world gap is explained by observable technical and
+   operational variables, by powertrain.
+
+🔴 **Declared platform gaps.** No open PTI-station platform (0 repos). No open client for any Member-State
+OBFCM ingestion endpoint, though **Norway, Slovakia and Germany all run the collection operationally**. No
+platform anywhere implements the **opt-out** or the **cascading deletion** chain. **The entire commercial
+category — workshop diagnostic equipment and the data-transfer agents between the bay and the
+administration — is proprietary**, exactly as `carVertical`/`CARFAX` closed the mileage plane's commercial
+category.

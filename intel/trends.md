@@ -9,6 +9,205 @@ updated: 2026-12-08
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🛢️ New on 2026-12-08 (**twenty-fourth pass**, pase 34) — thirteen trends (**N267–N279**) from the **OBFCM / real-world fuel-and-energy counter** plane (Annex XXII, Implementing Reg (EU) 2021/392, PTI collection, the CO₂ correction mechanism). **The headline is a fifteenth gate type and it is the first one the REGULATOR TRIES TO PREVENT: the schema gate. The law orders the readout to be "free of charge and not subject to any specific conditions" on ~60–70 million vehicles, and then defers byte order, field widths and scaling to a PAID private standards annex. Permission is mandated; supply is one MIT repository at 1★. So FORMAT dominates PERMISSION — and pase 31's broadcast-gate thesis, which could not separate the two variables, is now resolved by a control case.**
+
+### N267 — The **schema gate**: the fifteenth gate type, and the only one that survives a legal order to open
+
+Fourteen gate types have been recorded, and every one of them was a gate someone *wanted*: a trust list, a
+copyrighted table, a calibrated instrument, a paywalled standard a regulator merely *referenced*. **OBFCM is
+the first plane where the regulator affirmatively DE-GATES the duty's output and the gate survives anyway.**
+
+**Reg (EU) 2018/1832** inserted **Annex XXII** into **Reg (EU) 2017/1151**. Point 3 requires the OBFCM signals
+be available **through the standard diagnostic connector, answerable to a GENERIC scan tool**, and the readout
+be *"free of charge and not subject to any specific conditions."* Devices are mandatory on new M1/N1 from
+**2021-01-01**. **And the entire open reader tier is `Anush-aj/obfcm`, MIT, 1★.**
+
+**Cause, measured:** Annex XXII publishes **which** quantities the counter holds. It does **not** publish
+**byte order, field widths or scaling** — those are deferred to **SAE J1979-DA**, the *Digital Annex of E/E
+Diagnostic Test Modes*, a **paid** standards product (latest edition **`J1979DA_202607`**). SAE's own product
+description confirms the split: the Digital Annex is what maintains the registry of **PIDs**, **Unit and
+Scaling Identifiers (UASIDs)** and **INFOTYPEs**.
+
+> **Rule:** **A duty can be legally open and practically closed at the same time.** When a mandate says the
+> data must be free, ask the second question immediately: **is the ENCODING free?** A public parameter list
+> plus a paywalled encoding is, in supply terms, indistinguishable from a prohibition.
+
+### N268 — **Format dominates permission** — pase 31's broadcast-gate thesis, resolved by a control case
+
+Pase 31 (tyres) found the same object at the same instant for the same duty-bearer differing **372×** in open
+supply, and attributed it to whether a third party can **receive** the output **without permission** (TPMS
+broadcasts; tread depth does not). **That measurement could not separate "permission" from "format," because
+a broadcast frame is both permitted and self-describing.**
+
+**OBFCM separates them.** Permission is **mandated in law**, in writing, free of charge, on ~60–70 M vehicles.
+Format is **withheld**. Supply: **4 repositories, 1★ at the top.**
+
+> **Rule, superseding the narrow reading of pase 31:** **permission is necessary and nowhere near
+> sufficient. The published FORMAT is the moat.** This KB's own cross-cutting lesson —
+> *"the published format is the moat, and only a format invites open source"* — is now demonstrated against
+> a case where permission is maximal and format is absent. **Do not infer supply from legal openness.**
+
+### N269 — The duty is **conjunctive**, and open source covers **one conjunct of four**
+
+Norway's implementation states the whole obligation most clearly: OBFCM readout at **periodic roadworthiness
+tests from 2025-01-01**, **electric cars excluded**, the workshop **required to inform the owner of the right
+to opt out**, and the **workshop**, its **diagnostic-equipment supplier**, the **data transfer agent** and the
+**road administration (NPRA)** each permitted to store the data **only until it has been passed on** — NPRA
+itself only until it has reported to the European Commission.
+
+⇒ **read + inform + forward + delete.** Four actors, four retention clocks, one refusal path. **All four open
+artefacts on the plane implement only the READ.** Consent capture: **0**. Forwarding: **1 unlicensed
+repository, last pushed 2020-07-30**. Storage-limitation enforcement: **0**.
+
+> **Rule:** ask of every duty not *"is there an artefact?"* but **"how many conjuncts does the duty have, and
+> which ones have artefacts?"** **A plane can look 25 % served and be 0 % compliant.**
+
+### N270 — The regulator chose the **workshop** as the collection point, and the workshop is the emptiest software category this KB has measured
+
+Member States have collected OBFCM data **at roadworthiness tests since 2023-05-20**. The regulated moment is
+therefore in a **service bay**, on **workshop diagnostic equipment**, in front of an **owner who must be told
+they may refuse**. Census 2026-12-08: **`periodic technical inspection station software` → 0 repositories.**
+`workshop management vehicle` → 223 (generic, no duty awareness); `garage management system` → 2,135
+(acronym-level noise).
+
+> **Rule:** **when a duty is performed at a counter, a bay or a window, census the PLACE, not just the duty.**
+> Zero platforms at the point of performance is a far stronger commercial signal than a thin artefact tier.
+
+### N271 — The data model already exists and the **provenance** model does not
+
+`traccar/traccar` — **Apache-2.0, 8,284★, pushed 2026-12-08** — carries the duty's two exact quantities as
+first-class named attributes: **`KEY_ODOMETER` 137** code hits and **`KEY_FUEL_USED` 29**. And **`OBFCM` → 0**.
+
+⇒ **The gap is not schema. It is provenance:** nothing records *where* a number came from, *whether the owner
+consented*, or *that it must be deleted once forwarded*. **The same base already served pase 25's
+mileage-integrity plane for the same reason** — Traccar models the *reading* and nobody models the *duty
+around the reading*.
+
+> **Rule:** when a permissive platform already names the regulated quantity, **stop evaluating data models
+> and start evaluating provenance, consent and retention.** That is the part that is never there.
+
+### N272 — **Star count inverts the licence outcome on this layer**, and the measurement costs one file read
+
+`Anush-aj/obfcm` declares **`dependencies = []`** in `pyproject.toml` — pure stdlib, `requires-python >=3.9`,
+MIT. The popular transport tier is copyleft nearly throughout: **`brendan-w/python-OBD` GPL-2.0** (licence
+byte-read, **18,027 B / `a45d0bb572ed`**), **`fr3ts0n/AndrOBD` GPL-3.0** (2,222★), **`hardbyte/python-can`
+LGPL-3.0** (1,632★), **`linux-can/can-utils`** 🔴 **NONE per the API** (2,985★ — the layer's star leader
+asserts no licence). The only other permissive anchor: **`pylessard/python-udsoncan`, MIT, 752★**.
+
+> **Rule:** **1★ with an empty dependency list outranks 2,222★ with GPL-3.0 for a proprietary deliverable,
+> and there is nothing to audit.** On this layer **the permissive option is the unpopular one**, so star
+> count is not merely a weak selection signal — it points the wrong way. **Read `pyproject.toml` before
+> reading the star count.**
+
+### N273 — **Identity mode #5**: git serves two names, the metadata index serves neither
+
+`brendan-w/python-OBD` and `brendanwhitfield/python-OBD` both answer `git ls-remote` with the **same HEAD
+`a378bdd81d58c67d08050e4244173a9a7dbda73d`**, and `raw.githubusercontent.com` serves a **byte-identical**
+18,027 B licence from both. Yet **`search/repositories` with `repo:` returns HTTP 422 for BOTH slugs**, and a
+name search returns nothing — so **stars, forks and `pushed_at` are unobtainable for the layer's most-cited
+library.** Channel disagreement, measured: **`search/code` ACCEPTED `repo:brendan-w/python-OBD` and answered
+`0`, while `search/repositories` REJECTED the identical slug with 422.**
+
+> **Rule (§172):** **the two search indices do not agree on what a repository is.** A **422 is not evidence
+> of non-existence** — confirm with `git ls-remote` exit code before writing *"does not exist"* — and
+> **never report a metric you could not retrieve.** Fourth refinement of the identity rule: travel-46 = one
+> repo, two names; technology-31 = two repos, one name; education-p1076 = `owner/name` itself changed;
+> **here both names are live simultaneously and the metadata channel knows neither.**
+
+### N274 — An inherited licence constant is **not reproducible from its own published sentence**
+
+**N138** (pase 23) tells successors to *"strip the `Copyright (c) <year> <holder>` line and collapse all
+whitespace"* and expect **1,020 B / `fe2a9817987f`**. Three MIT files on this plane — **1,086 / 1,075 /
+1,067 B**, three distinct raw hashes, **grants genuinely identical** — were run through **six** faithful
+implementations of that sentence. **None returns 1,020 B:** `raw` 3 classes; `collapse_only` 3 classes;
+`grep_copyright` **886 B / `0cf9c32c0a77`**; `grep_copyright_ws` **882 B / `0639e2b4373c`**; `anchored`
+**1036 B / `ac94220a7c12`**; `anchored_ws` **1032 B / `7c9b48b52dec`**.
+
+> **Rule (§171): PUBLISH THE NORMALISER, NOT THE NUMBER.** A licence constant is meaningless without the
+> byte-exact function that produced it. **When a later pass cannot reproduce an inherited constant, the first
+> hypothesis is a different RECIPE, not a different licence.** N138 was right about the principle and
+> sample-local about the number — **the same error it diagnosed in pase 23, one level up.**
+
+### N275 — The obvious normaliser **destroys an operative clause**, and the failure is wrap-sensitive
+
+`grep -v -i copyright` is the natural shell reading of N138. It **deletes MIT's binding clause** — *"The
+**above copyright notice** and this permission notice shall be included in all copies or substantial portions
+of the Software"* — **because the clause contains the word.** That clause is what makes MIT
+attribution-preserving, so the recipe **cannot distinguish MIT from a no-attribution grant.**
+
+Two consequences, both asserted as executable tests in
+`compose/code/p1077-mit-grant-normaliser/` (**13 invariants, exit 0**): **(a) wrap-sensitivity** — the clause
+spans two lines, so dropping the line with the word leaves the orphan *"copies or substantial portions of the
+Software."*, and **re-wrapping the same clause changes the "normalised" hash of a byte-identical grant**;
+**(b) collision** — on one wrap, a file **with** the clause and one **without** it normalise to the **same**
+hash, while the anchored recipe separates them.
+
+> **Rule:** normalise with an **anchored** pattern — `^\s*copyright\b` — never a substring match. **A
+> normaliser that silently deletes a licence's operative text is a licence-identity failure with contractual
+> consequences, not a formatting nit.**
+
+### N276 — **Noise series #37**: the acronym collides with a CamelCase prefix, and the census double-counts
+
+(Pase 33 closed at **#36** — do not reassign.) Two of the six `OBFCM` hits are **`obfcdk/obfcMenu`** and
+**`nightterm/ObfcMenu`**: **mod menus for the VR game *Gorilla Tag***. **Cause is new in this series: a
+CamelCase PREFIX collision** — `OBFC` opens *obfuscated*, so `ObfcMenu` reads as the duty's acronym to a
+substring matcher. **And both READMEs are byte-identical — 1,037 B / `eac2edea1f14`** — so **one artefact is
+counted twice.**
+
+> **Rule:** **deduplicate by content hash before reporting a census total.** Six on this plane is really
+> **4 real + 1 noise artefact in 2 copies** — the raw count overstates **both** the supply and the noise.
+> And census by **instrument number**, not acronym: `2021/392` → **15** with usable precision, while `OBFCM`
+> → 6 polluted by VR game menus. `OBD fuel consumption PID` → **0**; `utility factor plug-in hybrid` → **0**.
+
+### N277 — The regional split is the cleanest in this KB: **the EU regulates the vehicle's memory; everyone else regulates the laboratory**
+
+- **EMEA:** the only statutory in-vehicle counter. Operationally proven — **Slovakia** reads it at inspection
+  stations with **≈€10 ELM327 Bluetooth adaptors**, **>1,000 cars over 9 months (Aug 2022–Apr 2023)**.
+- **North America:** **no onboard reporting duty at all.** EPA's published *"real-world"* figures are a
+  **5-cycle laboratory adjustment** (2-cycle plus three tests for higher speeds, A/C and cold), not vehicle
+  telemetry; NHTSA CAFE compliance uses 2-cycle values. **The US "real-world" number is a laboratory number.**
+- **APAC:** **China** brought **three mandatory national standards into force on 2026-01-01** — per-vehicle
+  passenger-car limits ~**18 %** tighter (a ~1.5 t automatic capped at **7.74 L/100 km**), a **2030 CAFC target
+  of 3.3 L/100 km**, the **first-ever** corporate average for **light commercial vehicles** (2030: **5.7
+  L/100 km** for gasoline trucks), and a **mandatory BEV energy cap of 15.1 kWh/100 km** for ~2 t cars
+  (~11 % tighter, reported as a world first). **Compliance basis remains type-approval**, with a measured
+  real-world gap of **~15 %**. **No onboard reporting duty found.**
+- **LATAM:** **Brazil's PBEV** (Inmetro) is mandatory for sale under **Rota 2030** — **794 models from 39
+  brands** in the 2026 table, metric **MJ/km** (2022 target **1.62 MJ/km**, 11 % over 2017). **Laboratory,
+  not onboard.** **Mexico:** NOM-163-SEMARNAT-ENER modification **proposed, final status unconfirmed**.
+
+> **Rule:** **a real-world-consumption product has a statutory data source in exactly one region.** Outside
+> EMEA the same product must be built on **telematics**, which is **contractual, not statutory** — different
+> consent basis, different coverage, different evidentiary weight. **Price and scope accordingly.**
+
+### N278 — The gap figures **disagree by a factor of 1.6**, and the dispersion is the finding
+
+Recorded rather than averaged: Commission **SWD(2024) 59** — fleet-wide gap **23.7 %** (**34.5 g CO₂/km**,
+**1.51 l/100 km**); the **first** report covered 2021 data from **988,231 vehicles**; a **2026** peer-reviewed
+analysis — M1 petrol+diesel **arithmetic-average 21.4 %**, **km-weighted 18.3 %**; the **Slovak** field test —
+**35 %** above manufacturer specification. **18.3 % to 35 % is a 1.9× spread on the same phenomenon.**
+
+> **Rule:** the spread is not noise — **arithmetic vs km-weighted averaging alone moves the number by 3.1
+> percentage points** on the same dataset. **Never quote a real-world gap without its weighting basis and its
+> population.** ⚠️ The Slovak figure is from secondary summaries: **`www.mdpi.com` failed DNS resolution**,
+> so the primary paper (**Tapák et al., *Energies* 2023, 16(19):6861**) could not be read this pass.
+
+### N279 — The duty's **money leg has a date and no artefacts**, in both the light and heavy segments
+
+**Light duty:** the CO₂ standards require the Commission to assess using OBFCM data to **adjust each
+manufacturer's average specific CO₂ from 2030**; a report on that method was due **December 2026** — 🔴 **this
+pass searched and did not find it published.** ICCT (June 2026) argues the correction could begin as early as
+**2027**. **Heavy duty:** a **draft** implementing regulation (**`Ares(2026)3995778`**, opened for comment
+**2026-04-20**) would require OBFCM on most new HDVs from **2027-07-01** and PTI collection from
+**2028-01-01**, with a **1 July–30 June** reporting year; **Commission Regulation (EU) 2026/361** (19 Feb
+2026) adds verification of **OBFCM accuracy during on-road testing**. ⚠️ **Adoption of the HDV draft is NOT
+confirmed — the dates are provisional and are not to be inherited as settled.**
+
+> **Rule:** **the moment a counter's output starts adjusting a manufacturer's compliance balance, its
+> plausibility and provenance stop being hygiene and become money.** The HDV leg is the rare case of a dated
+> duty with **zero** artefacts and a lead time measured in months — **the cheapest position this KB has
+> identified in several passes.**
+
 ## 🧠 New on 2026-12-08 (**twenty-third pass**, pase 33) — thirteen trends (**N254–N266**) from the **driver-state monitoring** plane (DDAW, ADDW, GB 47955, AIS-184). **The headline is that this is the first plane in this KB where the binding licence is on the WEIGHTS, is declared only in prose, and the API's SPDX field is wrong in BOTH directions.**
 
 ### N254 — The first duty in this KB whose regulated output is an inference about a human being

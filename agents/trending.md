@@ -8,6 +8,92 @@ updated: 2026-12-08
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-08 (twenty-fourth pass, pase 34) — the OBFCM agent tier: **the regulation itself orders the readout to be "free of charge and not subject to any specific conditions" on ~60–70 M vehicles, and the entire open tier is ONE MIT repository at 1★** — because Annex XXII publishes the parameter list and defers the byte layout to a paid SAE annex
+
+🥇 **The duty that de-gates itself and still has no supply.** Since **2021-01-01** every new EU M1/N1 carries
+**OBFCM** lifetime counters (fuel burned, energy consumed, distance). **Reg (EU) 2018/1832 → Annex XXII of
+Reg (EU) 2017/1151**; collection/reporting under **Implementing Reg (EU) 2021/392**; Member States collecting
+**at roadworthiness tests since 2023-05-20**; reporting to the Commission **annually by 1 April**. Annex XXII
+point 3 requires the signals on the **standard diagnostic connector, answerable to a GENERIC scan tool**, and
+the readout *"free of charge and not subject to any specific conditions."* **Census `OBFCM` on 2026-12-08:
+6 repositories.**
+
+⇒ ***!!! **`1077-G1` — THE GATE IS THE SCHEMA, NOT THE DATA. Annex XXII publishes WHICH quantities the counter
+holds and defers byte order, field widths and scaling to SAE J1979-DA, the paid Digital Annex (latest edition
+`J1979DA_202607`). SAE's own product description confirms the split: the Digital Annex is what maintains the
+registry of PIDs, Unit and Scaling Identifiers (UASIDs) and INFOTYPEs. So a duty can be legally OPEN and
+practically CLOSED at once, and the variable is not permission — it is whether the FORMAT is published.
+The regulator de-gated the data; a private standards body re-gated the schema; the effect on open supply is
+indistinguishable from a prohibition.*** !!!
+
+📌 **`1077-G2` — this is the CONTROL CASE for this KB's own cross-cutting lesson** (*"the published format is
+the moat, and only a format invites open source"*). Pase 31's tyre plane argued open supply follows whether a
+third party can **receive** the output without permission (TPMS broadcast 372★ vs tread depth 1★). **OBFCM
+separates the two variables cleanly: permission is MANDATED and supply is still ~zero.** ⇒ **Permission is
+necessary and nowhere near sufficient. FORMAT dominates PERMISSION.**
+
+🔴 **`1077-G3` — THE TIER IS FOUR REPOSITORIES AND THE CENSUS OF SIX IS WRONG IN BOTH DIRECTIONS.** Real:
+**`Anush-aj/obfcm`** (MIT 1,075 B, **1★**, push 2026-08-28 — the reader, *"the first open-source
+implementation"*); **`camilofdlr/LDV_OBFCM`** (MIT 1,067 B, 0★, **push 2026-11-13**, freshest — ML on the
+determinants of the gap by powertrain); **`philipposk/obfcmQualityChecker`** (MIT 1,086 B, 0★, push
+2025-12-24); **`crautenberg/VID-115747-OBFCM-Standardwerte-…-an-FSD-bertragen`** (🔴 **NO licence file**,
+0★, **push 2020-07-30** — the German FSD forwarding leg, dead six years). **Four real rows written, and the
+five-row minimum deliberately NOT padded.**
+
+🔴 **`1077-G4` — NOISE SERIES #37, AND IT IS THE SAME ARTEFACT TWICE** (pase 33 closed at **#36** — do not
+reassign). `obfcdk/obfcMenu` and `nightterm/ObfcMenu` are **mod menus for the VR game *Gorilla Tag***.
+**Cause is NEW: a CamelCase PREFIX collision** — `OBFC` opens *obfuscated*, so `ObfcMenu` reads as the duty's
+acronym. 🟢 **And both READMEs are BYTE-IDENTICAL, 1,037 B / `eac2edea1f14`** ⇒ **one artefact, two owners,
+counted twice.** 📌 **New census rule: DEDUPLICATE BY CONTENT HASH BEFORE REPORTING A TOTAL. Six is really
+4 real + 1 noise artefact in 2 copies — the raw count overstates the supply AND the noise.**
+
+🥇🥇 **`1077-G5` — THE DUTY IS CONJUNCTIVE AND OPEN SOURCE COVERS EXACTLY ONE CONJUNCT OF FOUR.** Norway's
+implementation (readout at PTI from **2025-01-01**, **EVs excluded**) is the clearest statement of the whole
+obligation: the workshop **must inform the owner of the right to OPT OUT**, and the **workshop**, its
+**diagnostic-equipment supplier**, the **data transfer agent** and the **road administration (NPRA)** may each
+store the data **only until it has been passed on** — NPRA itself only until it has reported to the
+Commission. ⇒ **read + inform + forward + delete = four actors, four retention clocks and a refusal path.
+All four open artefacts do only the READ.** 📌 **§173 — ask of every duty not "is there an artefact?" but
+"how many conjuncts does the duty have, and which ones have artefacts?" A plane can look 25 % served and be
+0 % compliant.**
+
+🔵 **`1077-G6` — the reader is ONE CAPTURE SHORT AND SAYS SO, which is the most honest status table on any
+plane in this KB.** Protocol, ISO-TP reassembly (**8/8 tests**), decoding, plausibility (**70/70 tests**) and
+the constraint solver are marked **done**; record shape, scales and sentinel **known**; *"confirmation on a
+European vehicle"* **❌ "one capture away."** Its layout was solved from a paired raw/decoded capture of a
+**2020 Ford E-350**. ⚠️ **So the single artefact governing an EU duty is unconfirmed on the EU vehicle
+population.**
+
+🟢 **`1077-G7` — what it pinned down WITHOUT buying the standard, from VCDS output for 14 vehicles** (VW,
+Audi, Škoda, SEAT, a MAN truck; petrol, diesel, hybrid, BEV): **(1)** every parameter is a **Recent/Lifetime
+pair** ⇒ **four values, not two**; **(2)** order is **distance before fuel, Recent before Lifetime**;
+**(3)** scales **1/10 km, 1/100 L**; **(4)** **all-bits-set is a "not available" SENTINEL that VCDS renders
+SIGNED**, so empty windows print `-0.1 km` / `-0.01 L`. 📌 **(4) is the expensive one: decode the sentinel as
+a number and every downstream average is silently corrupted.** Largest values observed — **6,886.07 L**,
+**59,663.0 km** — force **≥3-byte fields**.
+
+🔴 **`1077-G8` — THE ESTABLISHED OPEN OBD TIER RETURNS ZERO FOR THIS DUTY.** `search/code` 2026-12-08:
+`OBFCM repo:brendan-w/python-OBD` → **0**; `OBFCM repo:fr3ts0n/AndrOBD` → **0** (2,222★, pushed 2026-12-04);
+`InfoType+17 fuel` → **0**. `obfcm elm327` → **2** and `lifetimeFuelConsumed` → **12**, where the project
+itself measured **0** for both on **2026-08-28** — ⚠️ **the non-zero hits are consistent with the project's
+own files now being indexed; I did not attribute them owner by owner.** 🔵 **Treat repo-scoped zeroes as
+CONSISTENT WITH the claim, not proof: education-p1076 showed `path:` is unreliable and repo-scoped queries
+share that machinery.**
+
+🟢 **`1077-G9` — censusing by INSTRUMENT NUMBER beats the acronym, again.** `2021/392` → **15** with usable
+precision; `OBFCM` → 6 polluted by VR game menus; `OBD fuel consumption PID` → **0**;
+`utility factor plug-in hybrid` → **0**; `WLTP CO2` → **1**. **Consistent with education-p1076.**
+
+🔵 **Nominations for pase 35, census already anchored:** **(a)** 🥇 **the HDV leg, which has a DATE AND NO
+ARTEFACTS** — a draft implementing regulation (`Ares(2026)3995778`, opened for comment **2026-04-20**) would
+require OBFCM on most new heavy-duty vehicles from **2027-07-01** and PTI collection from **2028-01-01**, with
+a **1 July–30 June** reporting year; ⚠️ **adoption NOT confirmed, so the dates are provisional** — but
+**nobody has built for it, and the lead time is measured in months**; **(b)** **supply the missing European
+capture** to `Anush-aj/obfcm` and close the plane's only blocking unknown for the price of one OBD session;
+**(c)** **the fuel-type attribution problem for FLEX-FUEL fleets** (see `intel/market.md` LATAM), which is a
+*physics* gap, not a format gap. **Carried forward from pase 33, unmeasured here:** the i.MX93/HI3516 embedded
+DMS targets, the DMS *dataset* plane, and occupant/child-presence detection.
+
 ## 2026-12-08 (twenty-third pass, pase 33) — the driver-state-monitoring agent tier: **the duty's legal name returns ZERO repositories and the hobby name returns 13.925** — and the freshest, best-licensed, most actively maintained artefact on the whole plane exists to **switch the mandated system OFF**
 
 **What is new this week on the plane.** The plane is **churning at the bottom and empty at the top.** Of the

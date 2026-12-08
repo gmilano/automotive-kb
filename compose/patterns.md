@@ -19,6 +19,177 @@ updated: 2026-12-08
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🛢️ New on 2026-12-08 (twenty-fourth pass, pase 34) — **P568–P574**, the OBFCM plane (the duty is conjunctive, open source covers one conjunct of four, and the gate is the SCHEMA not the data)
+
+## P568 🆕 — The conjunctive OBFCM station: **read + inform + forward + delete**, because the regulation is all four *(nueva, pase 34 — base, global)*
+
+**Problem.** Member States collect OBFCM counters **at periodic roadworthiness tests since 2023-05-20**
+(Implementing Reg **(EU) 2021/392**). Norway's implementation shows the full obligation: readout at PTI from
+**2025-01-01**, **EVs excluded**, the workshop **must inform the owner of the right to opt out**, and the
+**workshop**, its **diagnostic-equipment supplier**, the **data transfer agent** and the **road
+administration** may each store the data **only until it has been passed on**. **Every open artefact on the
+plane implements only the read.**
+
+**Wiring.**
+1. **Read** — `Anush-aj/obfcm` (**MIT**, `dependencies = []`, Service 09 / InfoType `0x17`). Use it as a
+   library, not a fork: it is stdlib-only, so it adds **nothing** to the licence surface. **Do not reach for
+   `brendan-w/python-OBD` (GPL-2.0) or `fr3ts0n/AndrOBD` (GPL-3.0)** — they would contaminate a proprietary
+   deliverable and **neither knows the acronym** (`OBFCM` → 0 in both).
+2. **Validate** — `philipposk/obfcmQualityChecker` (**MIT**) for record quality, plus a hard guard on the
+   **all-bits-set "not available" sentinel**: `FieldSpec.decode()` must return null, never a number.
+   **Decoding the sentinel silently corrupts every downstream average** — this is the defect to write a test
+   against before anything else.
+3. **Inform & record refusal** — the conjunct with **zero** open artefacts. A consent record per readout:
+   who was told, when, in what language, and the outcome (**accept / refuse**). **A refusal must be a
+   first-class, forwardable outcome, not a missing row** — an empty record is indistinguishable from a
+   workshop that never asked.
+4. **Forward** — to the national authority. The only precedent is
+   `crautenberg/VID-115747-OBFCM-Standardwerte-…-an-FSD-bertragen` (German FSD leg): **unlicensed and last
+   pushed 2020-07-30.** Read it for the shape of the transfer, **do not depend on it**.
+5. **Delete** — a retention clock **per actor**, not per record: four actors, four clocks, each expiring on
+   *"passed on,"* not on a calendar. **Proof of deletion is part of the deliverable.**
+
+**Stop line.** The agent **never** mediates the counter value itself. Reading the register is deterministic
+byte decoding; **putting a model between the OBD connector and a legal record is a defect, not a feature.**
+The agent's judgement belongs to steps 2, 3 and 5.
+
+**Licence posture.** MIT throughout (three byte-read MIT grants on the plane, grant-identical). **Verify with
+`compose/code/p1077-mit-grant-normaliser/` before the dependency reaches a client deliverable.**
+
+## P569 🆕 — Close the plane's only blocking unknown for the price of one OBD session *(nueva, pase 34 — global, and it is the cheapest item in this file)*
+
+**Problem.** `Anush-aj/obfcm`'s own status table marks protocol, ISO-TP reassembly (**8/8 tests**), decoding,
+plausibility (**70/70 tests**) and the layout solver **done**, record shape/scales/sentinel **known**, and
+*"confirmation on a European vehicle"* **❌ — "one capture away."** Its layout was solved from a **2020 Ford
+E-350**. ⚠️ **So the only reader for an EU duty is unconfirmed on the EU vehicle population.**
+
+**Wiring.** A **€10 ELM327** clone, one EU-registered post-2021 vehicle, and the repo's own
+`tools/obd_probe.py` to produce a **paired capture** — raw hex **and** the decoded values from the same car
+(VCDS or an equivalent marque tool). Feed both into the repo's solver; the layout drops into
+`obfcm/layouts.py`. **Slovakia already does this at scale with the same hardware**, so feasibility is not in
+question — **only the capture is missing.**
+
+**Why it is worth a studio's afternoon.** It converts the plane's single artefact from *unconfirmed* to
+*confirmed*, and the contributor is **the** named reference for an EU-wide duty. **Cost: one afternoon and a
+tenner. There is no cheaper position in this KB.**
+
+**Stop line.** Publish the capture and the layout; **do not** publish the paid standard's tables, and do not
+reconstruct them from a licensed copy. **The whole point is that the layout was solved from examples.**
+
+## P570 🆕 — The provenance layer on a platform that already has the schema *(nueva, pase 34 — EMEA)*
+
+**Problem.** `traccar/traccar` (**Apache-2.0, 8,284★, pushed 2026-12-08**) already carries the duty's two
+quantities as first-class attributes — **`KEY_ODOMETER` 137**, **`KEY_FUEL_USED` 29** — and **`OBFCM` → 0**.
+And **`periodic technical inspection station software` → 0 repositories**: the place the EU chose to collect
+the data has **no open platform at all**.
+
+**Wiring.** Traccar as the base (Apache-2.0 — the only permissive platform on the plane), extended with the
+three fields it lacks, which are the entire product: **(a) source** — was this value read from the OBFCM
+register over Service 09, or inferred from a telematics stream? **(b) consent** — which consent record
+authorises it? **(c) retention** — which actor holds it and when does its clock expire? Workshop back office
+on **Odoo** (fleet module confirmed: `fleet_vehicle_odometer` → **126** hits) ⚠️ **but the API reports
+`NOASSERTION`, so read Odoo's licence before it reaches a deliverable**; **`frappe/erpnext` is GPL-3.0** and
+belongs **behind a process boundary**, per this KB's standing rule.
+
+**Why it sells.** The buyer is a **PTI network or a data-transfer agent**, who today runs this on proprietary
+diagnostic equipment and a spreadsheet. **The data model is free and the compliance model does not exist.**
+
+**Stop line.** The agent computes, assembles and recommends; **the accountable human — the inspector —
+issues.** Unchanged across P62–P65, pase 19 and education's pass 19.
+
+## P571 🆕 — The heavy-duty OBFCM readiness position: **a dated duty with zero artefacts** *(nueva, pase 34 — EMEA, and the lead time is months)*
+
+**Problem.** A **draft** implementing regulation (**`Ares(2026)3995778`**, opened for comment **2026-04-20**)
+would require OBFCM on most newly registered **heavy-duty** vehicles from **2027-07-01** and roadworthiness
+collection from **2028-01-01**, on a **1 July–30 June** reporting year. **Commission Regulation (EU)
+2026/361** (19 Feb 2026) already requires **OBFCM accuracy to be verified during on-road testing**.
+**Artefact count for the HDV leg: zero.**
+
+**Wiring.** Take P568's four conjuncts and re-anchor them on HDV transport: UDS over CAN via
+**`pylessard/python-udsoncan`** (**MIT, 752★**) rather than ELM327, with **`hardbyte/python-can`**
+⚠️ **(LGPL-3.0 — linkable, but the terms must reach the SOW)** and **`linux-can/can-utils`**
+🔴 **(2,985★ and the API asserts NO licence — read the tree before depending on it)**. The reference capture
+already includes **a MAN truck**, so the record shape is not starting from zero.
+
+⚠️ **Adoption of the draft is NOT confirmed.** Quote this as a **readiness** engagement against a
+**provisional** date — never as a compliance deadline. **Write the provisionality into the proposal**; that is
+the honest version and it is also the one that survives the date moving.
+
+**Why now.** A dated duty with no artefacts and a sub-year lead time is the rarest position this KB
+measures. **The light-duty equivalent was taken by one person with 1★.**
+
+## P572 🆕 — North America: the scope memo of a duty that does not exist, then the telematics build *(nueva, pase 34 — North America)*
+
+**Problem.** There is **no onboard fuel-consumption reporting duty in the United States.** EPA's published
+*"real-world"* figures are a **5-cycle laboratory adjustment** (2-cycle plus three tests for higher speeds,
+A/C and cold); NHTSA CAFE compliance runs on **2-cycle** values. **The US "real-world" number is a laboratory
+number.** A client who read about OBFCM will ask for "the same thing here," and **the same thing does not
+exist.**
+
+**Wiring.** Two artefacts, in this order. **(1) The scope memo**, billable on its own: there is no statutory
+in-vehicle counter, therefore no free read channel, therefore no statutory consent basis — so the product is
+**telematics-based and contractual**, with different coverage, a different consent basis and **different
+evidentiary weight** than an EU OBFCM record. **(2) The build:** `traccar/traccar` (Apache-2.0) for
+acquisition, `camilofdlr/LDV_OBFCM` (**MIT**, pushed 2026-11-13) as the published starting point for
+**explaining the gap by powertrain** from observable technical and operational variables.
+
+**Why the memo comes first.** It is the deliverable that prevents a fixed-price build against an imagined
+regulation. **Pase 32's P560 made the same move on the ISA plane; this is the second instance, so treat
+"the scope memo of a duty that does not exist" as a repeatable North American pattern rather than a one-off.**
+
+⚠️ **Do not cite a February 2026 repeal of US vehicle GHG regulation in a client document** — this pass found
+it in a **single secondary source** and did not confirm it in the Federal Register.
+
+## P573 🆕 — LATAM / Brazil: **flex-fuel attribution, which is a PHYSICS gap and not a format gap** *(nueva, pase 34 — LATAM)*
+
+**Problem.** Brazil's **PBEV** (Inmetro) is mandatory for sale under **Rota 2030** — **794 models from 39
+brands** in the 2026 table, measured in **MJ/km** (2022 target **1.62 MJ/km**, 11 % over 2017), reported
+**urban and highway** and **separately per fuel** for flex-fuel models. It is a **laboratory** programme:
+**no onboard duty exists anywhere in the region.**
+
+🥇 **And here is the structural point no European artefact addresses.** An OBFCM-style counter accumulates
+**litres**. In a flex-fuel fleet those litres are **a mixture of ethanol and petrol in a ratio the driver
+chose at the pump and never recorded.** Total litres and total kilometres are **not sufficient** to compute
+energy or CO₂ for a flex vehicle — you need the **fuel-type attribution**, and **the counter does not carry
+it.** ⇒ **The European format, even once decoded, under-determines the Brazilian question.**
+
+**Wiring.** Counter acquisition from P568's step 1 (`Anush-aj/obfcm`, MIT). Then the part that must be
+**built, because there is nothing to fork**: a fuel-attribution estimator combining fill events, price
+series, regional ethanol availability and the vehicle's own closed-loop fuel-trim behaviour, bounded by the
+**MJ/km** metric PBEV already uses so the output speaks the regulator's unit. `camilofdlr/LDV_OBFCM` (MIT)
+supplies the powertrain-determinants method.
+
+📌 **The LATAM engagement on this plane is not compliance — there is no duty to comply with. It is
+CONSTRUCTION, and the thing to construct is the attribution step that the EU never had to solve.**
+**Structurally identical to education-p1076's Brazilian finding: the duty's shape is genuinely different, so
+there is nothing to fork.** ⚠️ **The 2026 PBEV update date is in conflict — 2 March 2026 vs June 2026 — and
+is recorded unresolved.**
+
+## P574 🆕 — APAC / China: the real-world evidence harness for a target that is still laboratory-based *(nueva, pase 34 — APAC)*
+
+**Problem.** China brought **three mandatory national standards** into force on **2026-01-01**: per-vehicle
+passenger-car limits ~**18 %** tighter (a ~1.5 t automatic capped at **7.74 L/100 km**), a **2030 CAFC target
+of 3.3 L/100 km**, the **first-ever** corporate average for **light commercial vehicles** (2030: **5.7
+L/100 km** for gasoline trucks), and a **mandatory BEV energy cap of 15.1 kWh/100 km** for ~2 t cars
+(~11 % tighter, reported as a world first, and **EV/PHEV energy now counts in the corporate calculation**).
+**Compliance remains type-approval based**, and the measured real-world gap is **~15 %**.
+
+**Wiring.** The deliverable is **not** a compliance system — the duty is discharged at type approval. It is
+an **internal evidence harness** for the manufacturer who must hit a **corporate average** and currently
+cannot see its own in-use fleet: acquisition via `traccar/traccar` (Apache-2.0), gap attribution via
+`camilofdlr/LDV_OBFCM` (MIT), and a per-model **reconciliation** between the certified value and the in-use
+distribution, reported in the regulator's own units.
+
+**Why it is worth building before it is required.** The EU is **mid-stream in exactly this transition** — a
+Commission report on using OBFCM data to **adjust each manufacturer's average specific CO₂ from 2030** was
+due **December 2026** (🔴 **not found published as of this pass**), and ICCT argues the correction could start
+as early as **2027**. **A manufacturer whose corporate average is already graded on a laboratory number and
+who can measure its own in-use gap is the one that is not surprised when the basis moves.** 🔵 **This is a
+forecast about a regulatory direction, explicitly labelled as such — not a measured Chinese duty.**
+
+🔴 **India and Japan were NOT measured on this plane. Declared as a gap, because silence reads exactly like
+coverage.**
+
 ## 🧠 New on 2026-12-08 (twenty-third pass, pase 33) — **P562–P567**, the driver-state monitoring plane (one duty, two legal outputs, and a licence that lives on the weights). **`P563` is the gate the other five depend on: on this plane the repo licence is not the deliverable's licence.**
 
 ## P562 🆕 — The fully permissive, on-device driver-state pipeline *(nueva, pase 33 — base, global)*

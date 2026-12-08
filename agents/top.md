@@ -2975,3 +2975,149 @@ overstates supply roughly 3×; counting stars reports it correctly as **nil**.
 - 🔴 **China returned nothing** on this plane despite a targeted bilingual query. **Declared, not inferred.**
 - ⚠️ **The Japanese Odometer Management System (走行管理システム) integration route was not investigated** —
   it decides whether `P523` is an API build or a document pile. **The highest-value unknown left open.**
+
+## 🛢️ New on 2026-12-08 (**twenty-fourth pass**, pase 34) — the **OBFCM / real-world fuel-and-energy counter** plane: the regulator **de-gates the data and a private standards body re-gates the schema**, so ~60–70 M vehicles carry a mandated counter and the entire open reader tier is **one MIT repository at 1★**
+
+**The plane.** Since **1 January 2021** every new M1/N1 type-approved in the EU must carry an **on-board
+fuel and energy consumption monitoring (OBFCM)** device: a set of lifetime counters for fuel burned,
+energy consumed and distance travelled. Introduced by **Regulation (EU) 2018/1832**, which inserted
+**Annex XXII** into **Regulation (EU) 2017/1151**; collection and reporting procedures in **Implementing
+Regulation (EU) 2021/392**. Manufacturers and Member States report to the Commission **annually by
+1 April**; Member States have collected the data **at periodic roadworthiness tests since 20 May 2023**.
+
+**Why this plane is different from the thirty-three before it.** On every earlier plane the duty's output
+was gated *against* us — a trust list, a paywalled standard, a register with no endpoint, a calibrated
+sensor. Here the regulation does the **opposite**: Annex XXII point 3 requires the signals be available
+**through the standard diagnostic connector to a generic scan tool**, and the readout be
+*"free of charge and not subject to any specific conditions."* **The law explicitly creates a public read
+channel on tens of millions of vehicles.** And the open tier is four repositories.
+
+🥇 **The cause, and it is the finding: the duty publishes the PARAMETER LIST and defers the ENCODING.**
+Annex XXII names *which* quantities the counter holds. It does **not** publish byte order, field widths or
+scaling — those live in **SAE J1979-DA**, the *Digital Annex* of E/E Diagnostic Test Modes, a **paid**
+standards product (latest edition **`J1979DA_202607`**). SAE's own description confirms the split: the
+Digital Annex is what "maintains a global registry of … **PIDs** … **Unit and Scaling Identifiers
+(UASIDs)**, and **INFOTYPEs**." ⇒ ***!!! **A duty can be legally open and practically closed at the same
+time, and the variable is not permission — it is whether the FORMAT is published. The regulator de-gated
+the data; a private standards body re-gated the schema; the net effect on open supply is
+indistinguishable from a prohibition.*** !!!
+
+📌 **This confirms and sharpens this file's own cross-cutting lesson** (`compose/patterns.md`: *"the
+published format is the moat, and only a format invites open source"*). OBFCM is the **control case**: the
+same duty, with access *mandated free*, still produces near-zero supply **because the format is split in
+two and only the cheap half is public.** Format beats permission.
+
+### The agent tier — **4 real repositories, and that is the whole tier**
+
+Census run **2026-12-08** with `gh api -X GET search/repositories`. `OBFCM` returns **6**, and the 6 are
+**4 real artefacts + 1 noise artefact counted twice** (see the duplicate note below). Liveness by
+`git ls-remote` exit code (all `exit=0`; two invented controls `exit=128`). Licences **byte-read** from
+`raw.githubusercontent.com` with `curl -s -o FILE -w '%{http_code}'` — all **HTTP 200**.
+
+| Agent / tool | Repo | Licence (byte-read) | ★ | Pushed | What it actually does |
+|---|---|---|---|---|---|
+| **obfcm** — the only reader | https://github.com/Anush-aj/obfcm | **MIT**, 1,075 B / `47a371dfed86` | **1** | 2026-08-28 | Reads the lifetime counters over **Service 09, InfoType `0x17`**. ISO-TP reassembly (multi-frame, multi-ECU, 11- and 29-bit headers) **8/8 tests**; plausibility validation **70/70 tests**; a constraint **layout solver**. Self-describes as *"the first open-source implementation."* |
+| **LDV_OBFCM** — the analysis side | https://github.com/camilofdlr/LDV_OBFCM | **MIT**, 1,067 B / `368a1dfb492a` | 0 | **2026-11-13** | Machine learning on the **determinants of real-world emissions by powertrain** — how far the gap is explained by observable technical and operational variables. **Freshest artefact on the plane.** |
+| **obfcmQualityChecker** | https://github.com/philipposk/obfcmQualityChecker | **MIT**, 1,086 B / `1634c0caeb96` | 0 | 2025-12-24 | Data-quality checking of OBFCM records — the step a Member State needs before it forwards anything. |
+| **FSD transfer leg** (German) | https://github.com/crautenberg/VID-115747-OBFCM-Standardwerte-automatisch-auslesen-und-an-FSD-bertragen | 🔴 **NO LICENCE FILE** (5 filenames probed) | 0 | **2020-07-30** | *"OBFCM-Standardwerte automatisch auslesen und an FSD übertragen"* — read the values and transmit them to the German PTI data centre. **The only artefact anywhere for the Member-State forwarding leg, and it has not been touched in six years.** |
+
+**Four rows, because four real repositories exist. The minimum of five is not met and is not padded.**
+
+🔴 **The reader is one capture short of working, and says so.** `Anush-aj/obfcm`'s own status table marks
+protocol, ISO-TP reassembly, decoding, plausibility and the solver **done**, the record shape, scales and
+sentinel **known**, and *"confirmation on a European vehicle"* **❌ — "one capture away."** Its layout was
+solved from a paired raw/decoded capture of a **2020 Ford E-350** (CarDAQ-Plus 3, Mode 9 InfoType 17).
+⚠️ **So the single artefact on the plane is unconfirmed on the vehicle population the duty actually
+governs.** That is the most precise statement of the gap available, and it is the project's own.
+
+🟢 **What it pinned down without buying the standard, from VCDS output for 14 vehicles** (VW, Audi, Škoda,
+SEAT and a MAN truck, across petrol, diesel, hybrid and BEV — Ross-Tech forum thread 36805, recorded in
+the repo as a reference capture): **(1)** every parameter is a **Recent/Lifetime pair**, so there are
+**four values, not two**; **(2)** order is **distance before fuel, Recent before Lifetime**; **(3)** scales
+are **1/10 for km and 1/100 for litres**; **(4)** **all-bits-set is a "not available" sentinel**, which
+VCDS renders *signed*, so unpopulated windows print as `-0.1 km` and `-0.01 L`. 📌 **Point (4) is the
+expensive one: decoding the sentinel as a number silently corrupts every average computed downstream.**
+Largest values observed — **6,886.07 L** and **59,663.0 km** — require **≥3-byte fields**.
+
+### 🔴 The established open OBD tier does not carry this duty at all
+
+| Probe (`search/code`, 2026-12-08) | Result |
+|---|---|
+| `OBFCM repo:brendan-w/python-OBD` | **0** |
+| `OBFCM repo:fr3ts0n/AndrOBD` | **0** |
+| `InfoType+17 fuel` | **0** |
+| `obfcm elm327` | **2** — the project itself measured **0** on 2026-08-28 |
+| `lifetimeFuelConsumed` | **12** — the project itself measured **0** on 2026-08-28 |
+
+⚠️ **The two non-zero rows are consistent with the project's own files now being indexed; I did not
+attribute the hits owner by owner.** The direction is nevertheless measured: **the two most-used open OBD
+libraries in existence return zero for the acronym of a duty that covers every new EU car since 2021.**
+🔵 Treat the repo-scoped zeroes as *consistent with* the project's claim rather than as proof — the
+education pass (`p1076`) demonstrated that code search's `path:` qualifier is unreliable, and repo-scoped
+queries share that machinery.
+
+### 🔴 Noise series #37 — `ObfcMenu`, and it is the **same artefact twice**
+
+(Pase 33 closed at **#36** — do not reassign.) Two of the six `OBFCM` hits are
+**`obfcdk/obfcMenu`** and **`nightterm/ObfcMenu`**: **mod menus for the VR game *Gorilla Tag***, nothing to
+do with vehicles. **Cause: a CamelCase prefix collision** — `OBFC` is the opening of *obfuscated*, so
+`ObfcMenu` reads as the duty's acronym to a substring matcher. 🟢 **And the two READMEs are
+BYTE-IDENTICAL — 1,037 B / `eac2edea1f14` on both** — so one artefact is counted twice.
+📌 **New census rule: deduplicate by content hash before reporting a total. A census of 6 on this plane is
+really 4 real + 1 noise artefact in 2 copies, and the raw count overstates both the supply and the noise.**
+
+### 🧪 Licence metrology — this plane **falsifies the reproducibility of N138's constant**, and the
+### defective recipe destroys an operative clause
+
+Three MIT files, **three distinct raw sizes** (1,086 / 1,075 / 1,067 B) and **three distinct raw hashes**,
+whose **grants are genuinely identical**. `intel/trends.md` **N138** tells successors to *"strip the
+`Copyright (c) <year> <holder>` line and collapse all whitespace"* and expect **1,020 B / `fe2a9817987f`**.
+**Six implementations of that sentence were measured and none returns 1,020 B:**
+
+| recipe | result | converges? | keeps MIT's attribution clause? |
+|---|---|---|---|
+| `raw` | 1086 / 1075 / 1067 B | ❌ 3 classes | ✅ |
+| `collapse_only` | 1080 / 1070 / 1062 B | ❌ 3 classes | ✅ |
+| `grep_copyright` | 886 B / `0cf9c32c0a77` | ✅ | 🔴 **destroyed** |
+| `grep_copyright_ws` | **882 B / `0639e2b4373c`** | ✅ | 🔴 **destroyed** |
+| `anchored` | 1036 B / `ac94220a7c12` | ✅ | ✅ |
+| **`anchored_ws`** ← use this | **1032 B / `7c9b48b52dec`** | ✅ | ✅ |
+
+🥇 **The defect is substantive.** The natural shell reading — `grep -v -i copyright` — deletes MIT's own
+binding clause, *"The **above copyright notice** and this permission notice shall be included in all copies
+or substantial portions of the Software"*, **because the clause contains the word.** That clause is what
+makes MIT attribution-preserving, so a normaliser that drops it **cannot distinguish MIT from a
+no-attribution grant.** Two consequences, both asserted as executable tests: **(a) wrap-sensitivity** — the
+clause spans two lines, dropping the one with the word leaves the orphan *"copies or substantial portions
+of the Software."*, so **re-wrapping the same clause changes the "normalised" hash of a byte-identical
+grant**; **(b) collision** — on one wrap, a file **with** the clause and a file **without** it normalise to
+the **same** hash. The fix is one anchor: `^\s*copyright\b`.
+
+📌 **§171 — PUBLISH THE NORMALISER, NOT THE NUMBER.** A licence constant is meaningless without the
+byte-exact function that produced it. **When a later pass cannot reproduce an inherited constant, the first
+hypothesis is a different recipe, not a different licence.** Shipped as
+**`compose/code/p1077-mit-grant-normaliser/`** (stdlib only, `python3 -I`, **13 invariants, exit 0**, both
+constants pinned and re-verified against the three real files). `constants.tsv` carries **both** the
+defective and the anchored column, because older rows in this KB were recorded nearer the first —
+**do not reassign the old column to the new one.**
+
+### 🔴 Declared gaps — twenty-fourth pass (pase 34)
+
+- 🔴 **No agent exists for the three conjuncts that are not "read the counter."** The duty is
+  **conjunctive** — read **+ inform the owner of the opt-out right + forward to the authority + delete at
+  each hop** — and **all four open artefacts address only the reading.** Consent capture, the forwarding
+  leg and storage-limitation enforcement have **zero** artefacts (the one forwarding repo is unlicensed and
+  dead since 2020).
+- 🔴 **No APAC-, LATAM- or North-America-origin artefact on this plane.** All four real repos are
+  EU/UK-facing. **Declared, not inferred.**
+- 🔴 **The Commission report due in December 2026** — the method for adjusting each manufacturer's average
+  specific CO₂ from 2030 using OBFCM data — **was not found published** as of this pass. Searched; not
+  located. **An informed gap, not coverage.**
+- ⚠️ **The SAE J1979-DA price (reported as $100–300) is the reader project's figure, not one this pass
+  read.** The *structural* claim — that scaling and INFOTYPEs live in the paid Digital Annex — **is**
+  confirmed by SAE's own product description. **Quote the structure, not the price.**
+- ⚠️ **"~60–70 million vehicles" is the project's estimate, not a registration-register figure.**
+- ⚠️ **`www.mdpi.com` failed DNS resolution (HTTP 000)**, so the Slovak field-test paper
+  (Tapák et al., *Energies* 2023, 16(19):6861) was **read only through secondary summaries**. Its headline
+  figures are attributed, not verified. **Escalate as an environment request** — cumulative with passes
+  29–38 of the fleet.

@@ -8,6 +8,92 @@ updated: 2026-12-08
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-08 (twenty-fourth pass, pase 34) — the OBFCM substrate: **the 1★ artefact is the ONLY licence-clean path and it has `dependencies = []`, while the layer's most-cited library is GPL-2.0** — and an inherited MIT constant turns out to be **unreproducible from its own published sentence**
+
+🥇🥇 **`1077-M1` — STAR COUNT IS ACTIVELY MISLEADING ON THIS LAYER, AND THE MEASUREMENT IS CHEAP.**
+`Anush-aj/obfcm`'s `pyproject.toml` declares **`dependencies = []`** — pure stdlib, `requires-python >=3.9`,
+`license = {text = "MIT"}`. Meanwhile the incumbent transport tier is copyleft throughout:
+**`brendan-w/python-OBD` is GPL-2.0** (licence **byte-read**: **18,027 B / `a45d0bb572ed`**),
+**`fr3ts0n/AndrOBD` GPL-3.0** (2,222★, push 2026-12-04), **`hardbyte/python-can` LGPL-3.0** (1,632★),
+**`linux-can/can-utils`** 🔴 **NONE from the API** (2,985★ — the layer's most-starred artefact asserts no
+licence), **`OBDb/.github` CC-BY-SA-4.0** (a *content* licence, not a software one). The only permissive
+anchor besides the reader is **`pylessard/python-udsoncan`, MIT, 752★**. ⇒ ***!!! **The instinct to build on
+the big library inverts the licence outcome here: 1★ with an EMPTY dependency list beats 2,222★ with GPL-3.0
+for any proprietary deliverable, and there is nothing to audit. On this layer the permissive option is the
+UNPOPULAR one.*** !!!
+
+🔵 **`1077-M2` — IDENTITY MODE #5: A REPO GIT SERVES UNDER TWO NAMES AND THE SEARCH INDEX SERVES UNDER
+NEITHER.** `brendan-w/python-OBD` and `brendanwhitfield/python-OBD` both answer `git ls-remote` with the
+**same HEAD `a378bdd81d58c67d08050e4244173a9a7dbda73d`**, and `raw.githubusercontent.com` serves a
+**byte-identical** 18,027 B licence from both — yet **`search/repositories` with `repo:` returns HTTP 422 for
+BOTH slugs** and a name search returns nothing. **Stars, forks and `pushed_at` are therefore UNOBTAINABLE for
+the layer's most-cited library, and I did not invent them.** 🟢 **Channel disagreement measured: `search/code`
+ACCEPTED `repo:brendan-w/python-OBD` and answered `0`, while `search/repositories` REJECTED the identical slug
+with 422.** 📌 **§172 — the two search indices disagree about what a repository is. A 422 from one channel is
+NOT evidence of non-existence; confirm with `git ls-remote` exit code before writing "does not exist," and
+never report a metric you could not retrieve.** 📌 **Fourth refinement of the identity rule: travel-46 = one
+repo two names; technology-31 = two repos one name; education-p1076 = `owner/name` itself changed; HERE both
+names are live at once and the metadata channel knows neither.**
+
+🥇🥇 **`1077-M3` — AN INHERITED LICENCE CONSTANT IS NOT REPRODUCIBLE FROM ITS OWN SENTENCE, AND THE OBVIOUS
+IMPLEMENTATION DESTROYS AN OPERATIVE CLAUSE.** `intel/trends.md` **N138** (pase 23) instructs successors to
+*"strip the `Copyright (c) <year> <holder>` line and collapse all whitespace"* and expect **1,020 B /
+`fe2a9817987f`**. Three MIT files on this plane — **1,086 / 1,075 / 1,067 B**, three distinct raw hashes,
+**grants genuinely identical** — were run through **six** implementations of that sentence and **none returns
+1,020 B**:
+
+| recipe | result | converges? | keeps MIT's attribution clause? |
+|---|---|---|---|
+| `raw` | 1086 / 1075 / 1067 B | ❌ 3 classes | ✅ |
+| `collapse_only` | 1080 / 1070 / 1062 B | ❌ 3 classes | ✅ |
+| `grep_copyright` | 886 B / `0cf9c32c0a77` | ✅ | 🔴 **destroyed** |
+| `grep_copyright_ws` | **882 B / `0639e2b4373c`** | ✅ | 🔴 **destroyed** |
+| `anchored` | 1036 B / `ac94220a7c12` | ✅ | ✅ |
+| **`anchored_ws`** ← use this | **1032 B / `7c9b48b52dec`** | ✅ | ✅ |
+
+🔴 **`1077-M4` — THE DEFECT IS SUBSTANTIVE, NOT COSMETIC.** The natural shell reading `grep -v -i copyright`
+**deletes MIT's binding clause** — *"The **above copyright notice** and this permission notice shall be
+included in all copies or substantial portions of the Software"* — **because the clause contains the word.**
+That clause is what makes MIT attribution-preserving, so the recipe **cannot distinguish MIT from a
+no-attribution grant.** Two consequences, both now **executable assertions**: **(a) WRAP-SENSITIVITY** — the
+clause spans two lines, dropping the one with the word leaves the orphan *"copies or substantial portions of
+the Software."*, so **re-wrapping the same clause changes the "normalised" hash of a byte-identical grant**;
+**(b) COLLISION** — on one wrap, a file **with** the clause and a file **without** it normalise to the
+**same** hash, while the anchored recipe separates them. **Fix: anchor it — `^\s*copyright\b`.**
+
+📌 **§171 — PUBLISH THE NORMALISER, NOT THE NUMBER.** A licence constant is meaningless without the
+byte-exact function that produced it. **When a later pass cannot reproduce an inherited constant, the first
+hypothesis is a DIFFERENT RECIPE, not a different licence.** Shipped as
+**`compose/code/p1077-mit-grant-normaliser/`** — stdlib only, `python3 -I`, **13 invariants, exit 0**, both
+constants pinned and re-verified against the three real files, and `report()` **exits non-zero on drift** so
+it doubles as a regression check. `constants.tsv` carries **both** the defective and the anchored column,
+because older rows in this KB sit nearer the first — **do not reassign the old column to the new one.**
+
+🟢 **`1077-M5` — the licence spread on this plane is unusually clean where it exists.** The three live
+duty-specific artefacts are **MIT, 3 of 3**, byte-read and grant-identical. **The only unlicensed one is the
+Member-State FORWARDING leg** (`crautenberg/VID-115747-…`, 5 filenames probed, 0 hits, dead since
+2020-07-30). 📌 **The pattern repeats from pase 33 and from education: the artefact nearest the REGULATOR is
+the one with no licence.**
+
+🔴 **`1077-M6` — TWO DEFECTIVE CHANNELS, ONE OF THEM INHERITED AND STILL PRESCRIBED.** **(a) `curl -sI` is
+dead — EIGHTH consecutive pass of this KB, and the scheduled prompt still prescribes it.** Working form for
+files: `curl -s -o FILE -w '%{http_code}'` (all licence probes **HTTP 200**). Working form for repos: the
+**exit code** of `git ls-remote -h "$URL" >/dev/null 2>&1; e=$?` — **never piped to `wc -l`, which nullifies
+`$?`**; 8 real repos at `exit=0`, **two invented controls at `exit=128`**. **(b) `www.mdpi.com` failed DNS
+resolution (HTTP 000)**, so the Slovak field-test paper (**Tapák et al., *Energies* 2023, 16(19):6861**) was
+read only through secondary summaries and its figures are **attributed, not verified**. 📌 **Escalate as an
+environment request, cumulative with fleet passes 29–38: add `www.mdpi.com`, `doi.org`,
+`eur-lex.europa.eu`, `climate.ec.europa.eu`, `theicct.org`.**
+
+🟢 **`1077-M7` — the platform substrate already has the DATA MODEL and none of the DUTY.** `traccar/traccar`
+(**Apache-2.0, 8,284★, pushed 2026-12-08**) carries **`KEY_ODOMETER` 137** and **`KEY_FUEL_USED` 29** code
+hits — the duty's exact two quantities as first-class named attributes — and **`OBFCM` → 0**. **So the gap is
+PROVENANCE, not schema:** no platform can say where a number came from, whether the owner consented, or that
+it must be deleted after forwarding. Also measured: `odoo/odoo` **NOASSERTION** 56,377★ with a real fleet
+module (`fleet_vehicle_odometer` → **126**), `frappe/erpnext` **GPL-3.0** 41,987★, and
+🔴 **`periodic technical inspection station software` → 0 repositories** — the place the EU chose to collect
+the data has **no open platform at all**.
+
 ## 2026-12-08 (twenty-third pass, pase 33) — the driver-state-monitoring substrate: **`NOASSERTION` on the plane's star leader is a FORMATTING artefact worth 2.353 non-operative bytes**, a 30.392★ base ships **no licence file at all**, and a 1-byte Apache variant is proven to CIRCULATE by `cmp`
 
 **Trending, by actual push date, measured this pass:**

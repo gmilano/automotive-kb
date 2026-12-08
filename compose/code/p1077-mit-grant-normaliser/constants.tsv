@@ -1,0 +1,7 @@
+# p1077 MIT grant constants — automotive KB, pase 34, 2026-12-08
+# grant_defective = grep_copyright_ws  (CONVERGES but DESTROYS the attribution clause; kept only to read older rows)
+# grant_anchored  = anchored_ws        (CONVERGES and PRESERVES the clause; use this one)
+repo	raw_bytes	raw_sha12	grant_defective	grant_anchored	spdx	stars	pushed
+philipposk/obfcmQualityChecker	1086	1634c0caeb96	0639e2b4373c	7c9b48b52dec	MIT	0	2025-12-24
+Anush-aj/obfcm	1075	47a371dfed86	0639e2b4373c	7c9b48b52dec	MIT	1	2026-08-28
+camilofdlr/LDV_OBFCM	1067	368a1dfb492a	0639e2b4373c	7c9b48b52dec	MIT	0	2026-11-13
