@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -2600,3 +2600,112 @@ cannot see a wrapped field, and the holder names that wrap are precisely the ins
   readable. **Not usable in a client deliverable until read by hand.**
 - ⚠️ **`ApolloAuto/apollo` has not been pushed since 2026-04-16** — nearly eight months, while every other
   permissive row on the layer was pushed within the week. **Reported as measured; no cause asserted.**
+
+## 🆘 Layer AJ — the **emergency-call transport & PSAP** substrate (added 2026-12-09, twenty-sixth pass, pase 36)
+
+**What this layer is, and what it is not.** The mandated eCall duty has two halves, and open source
+sits almost entirely on the half the duty does **not** bind. Regulation (EU) **2015/758** puts the
+in-vehicle obligation on the **manufacturer** and the Public Safety Answering Point obligation on
+the **member state**. This layer is the **receiving and transport** substrate — SIP, IMS, location
+and PSAP software. 🔴 **There is no in-vehicle substrate to list.** The in-vehicle side is five
+repositories, **123★ of them with no licence file at all**, and is catalogued in `agents/top.md`
+rather than here, because a substrate you cannot license is not a foundation.
+
+### The substrate, licences read from the file where marked ✅
+
+| repo | ★ | licence | pushed | role, and the licence TRIGGER |
+|---|---|---|---|---|
+| [signalwire/freeswitch](https://github.com/signalwire/freeswitch) | 5,358 | ⚠️ API `NOASSERTION` — **not read** (`G1079-7`) | **2026-12-08** | Software-defined telecom stack; the media layer an NG eCall PSAP terminates on. **Licence UNRESOLVED — do not quote it.** |
+| [kamailio/kamailio](https://github.com/kamailio/kamailio) | 3,019 | ✅ **GPL-2.0** — 16,405 B / `baabeacd7179` (API says `NOASSERTION`) | **2026-12-09 (today)** | The SIP server. **Trigger: DISTRIBUTION.** ⇒ a **hosted** PSAP may carry private modifications without publishing them. |
+| [open5gs/open5gs](https://github.com/open5gs/open5gs) | 2,839 | ⚠️ API **AGPL-3.0** — not read (`G1079-7`) | **2026-12-09 (today)** | 5G core **and IMS** — the packet-switched transport the **2026-01-01** duty requires. **Trigger: SERVING (AGPL §13).** ⇒ the **opposite** architecture to Kamailio. |
+| [herlesupreeth/docker_open5gs](https://github.com/herlesupreeth/docker_open5gs) | 598 | ⚠️ API **BSD-2-Clause** — not read (`G1079-7`) | 2026-11-14 | open5gs + IMS + eNB/gNB/NR-UE in Docker. **The cheapest standing NG-eCall bench that exists.** |
+| [freeswitch/sofia-sip](https://github.com/freeswitch/sofia-sip) | 360 | ⚠️ API **LGPL-2.1** — not read (`G1079-7`) | **2026-12-09 (today)** | SIP user-agent library — the plausible vehicle-side SIP stack in an NG eCall client. |
+| [dec112/ng112-js](https://github.com/dec112/ng112-js) | 6 | ✅ **AGPL-3.0** — 34,520 B / `57c8ff33c9c0` | 2026-10-09 | **The only purpose-built NG112 client library measured anywhere.** **Trigger: SERVING.** |
+| [nadsat/ecall_audio](https://github.com/nadsat/ecall_audio) | 6 | ✅ **Apache-2.0** — normative 10,174 B / `69849221bfb9` | 2019-06-30 | Audio over a serial device: the in-band audio path. **The only Apache-2.0 artefact on the plane.** |
+| [nemergent/NG112LIS](https://github.com/nemergent/NG112LIS) | 5 | ✅ **GPL-3.0** — 35,141 B / `589ed823e9a8` | 2016-06-30 | NG112 **Location Information Server**. ⚠️ **Ten years without a push.** |
+| [IETF-Hackathon/webrtc-e911-psap](https://github.com/IETF-Hackathon/webrtc-e911-psap) | 2 | ✅ **Apache-2.0** (`{}` variant) — normative 10,174 B / `69849221bfb9` | 2017-03-30 | WebRTC emergency services with indoor location. |
+| [dec112/pidf-lo-javascript](https://github.com/dec112/pidf-lo-javascript) | 1 | ✅ **MIT** — 1,075 B / `5be5aa380eef` | 2026-08-20 | **PIDF-LO / GEOPRIV**: the location format an emergency call carries. |
+| [dec112/vcard-xml-javascript](https://github.com/dec112/vcard-xml-javascript) | 1 | ✅ **MIT** — 1,075 B / `5be5aa380eef` | **2026-12-07** | vCard-XML handling. **Byte-identical MIT file to the row above** (same owner). |
+| [dec112/viewer](https://github.com/dec112/viewer) | 1 | ✅ **GPL-3.0** — 32,472 B / `5220a7ab700b` | 2026-11-19 | Lightweight control-centre client — the PSAP operator's screen. |
+| [dec112/app](https://github.com/dec112/app) | 1 | ✅ **MIT** — 1,082 B / `e14f396c7e75` | 2022-12-08 | The mobile client. |
+| [ellanetworks/psap](https://github.com/ellanetworks/psap) | 1 | 🔴 **BUSL-1.1** — 2,724 B / `316d2fbdb28a` (API: `NOASSERTION`) | **2026-12-08** | A PSAP for calls and texts. **Source-available, NOT open source.** |
+
+**Fourteen real rows; nine had their licence file fetched and hashed this pass.** All fourteen URLs
+resolve by `git ls-remote` **exit code**, with **two invented controls at exit=128**.
+
+### 🟢 The layer's one coherent institution, and its deliberate licence split
+
+**`dec112` — 15 repositories, Austrian NG112 work, three pushed in the last three months — is the
+only institutional org on this plane.** Its licensing is split by **artefact kind, not by accident**:
+
+- **libraries → MIT**: `pidf-lo-javascript`, `vcard-xml-javascript`, `app`
+- **systems → copyleft**: `ng112-js` **AGPL-3.0**, `viewer` **GPL-3.0**
+
+🔵 **This is the same `libraries = permissive / applications = reciprocal` rule education `p1076`
+found in the EU identity-wallet org and `p1077` reproduced in a second holder — now a THIRD
+independent sighting, by an unrelated owner in an unrelated industry.** 📌 **Planning consequence:
+on this layer you can take the data-format libraries into a client's proprietary build, and you
+cannot take the systems. The split is predictable before you read a single licence file.**
+
+### 🥇🥇 The licence trigger selects the architecture, and this layer puts the two triggers side by side
+
+Education `§174` established that the trigger verb — **distribute** vs **serve** — decides `fork`
+vs `sidecar`. This layer is the cleanest demonstration the fleet has, because the two leading
+components trigger **oppositely** on the same deliverable:
+
+| component | family | trigger | what a studio may do |
+|---|---|---|---|
+| `kamailio/kamailio` (3,019★) | **GPL-2.0** | **DISTRIBUTION** | A **hosted** PSAP may run a private fork. Nothing is distributed, so nothing must be published. **`fork` is available.** |
+| `open5gs/open5gs` (2,839★) | **AGPL-3.0** (API) | **SERVING** | Operating it over a network **is** the triggering act. **`fork` is NOT available; `sidecar` only.** |
+| `dec112/ng112-js` (6★) | **AGPL-3.0** (read) | **SERVING** | Same: `sidecar`. |
+
+📌 **Decidable with one command before any estimate is written:
+`grep -c "Remote Network Interaction" LICENSE` — 2/2 on the AGPL files read this pass, 0/3 on the
+GPL files. And never `grep Affero`: GPL-2.0 titles its own §13 "Use with the GNU Affero General
+Public License", so the NAME appears in both families. Confirmed on real files here.**
+
+### 🔴 Two licence-metrology corrections this layer forced
+
+1. **Size is not an identity, even inside one family.** `nadsat/ecall_audio` and
+   `IETF-Hackathon/webrtc-e911-psap` are **both exactly 11,357 B** Apache-2.0 files with
+   **different sha256**. The whole difference is **4 bytes on 2 lines** (`"[]"` vs `"{}"`), **both
+   inside the non-normative `APPENDIX: How to apply the Apache License to your work.`** Strip it and
+   both are **10,174 B / `69849221bfb9`**, byte-identical. ⇒ **New appendix-invariant constant, and
+   the inherited `11357 / c71d239df917` is now known to be one of ≥2 equal-length variants. Both are
+   recorded in `compose/code/p1079-licence-identity/constants.tsv`.**
+2. **Name the hash function or the constant is a trap.** The inherited column `raw_sha12` is
+   **sha256[:12]** — settled by reproducing `c71d239df917` exactly. An **md5** comparison against it
+   reads as "same size, different file" and **was nearly published this pass**.
+
+### ⚠️ Declared gaps on Layer AJ
+
+- 🔴 **`G1079-8` — whether ANY of Kamailio, FreeSWITCH or Open5GS implements eCall/MSD-specific
+  handling is UNMEASURED.** `gh api search/code` reaches only the repositories attached to this
+  session, so **no `repo:`-scoped code search against them is possible**, and
+  `gh api repos/{owner}/{repo}` returns **HTTP 403** for unattached repositories. **They are listed
+  as SIP/IMS transport — which is established — and no eCall capability is claimed for them.**
+  📌 **This is a method defect of the same class as pase 35's "every census here is GitHub-only":
+  this KB can count repositories it cannot read inside.**
+- ⚠️ **`G1079-7` — five rows carry the API's licence label unread**, including the two largest
+  (FreeSWITCH 5,358★, Open5GS 2,839★). Marked, not promoted. **Reading them is four `curl` calls
+  and is the cheapest item nominated for pase 37.**
+- 🔴 **The entire in-vehicle substrate is missing, not thin.** `"in-band modem"` → **0**
+  repositories, `"NG eCall"` → **0**, `"EN 16454"` / `"EN 17184"` / `"EN 17240"` → **0 each**,
+  `"EN 15722"` → **1**, `"EN 16072"` → **1**. **Five standard numbers, two repositories between
+  them** — and the cause is measured: **EN 15722:2020 is paywalled** (1,385 SEK, SIS).
+- ⚠️ **`nemergent/NG112LIS` has not been pushed since 2016-06-30** — ten years — while the DEC112
+  rows were pushed this quarter. **Reported as measured; no cause asserted.**
+- 🔴 **Eclipse-hosted automotive software remains invisible to this KB** (pase 35's standing
+  defect): `gitlab.eclipse.org` is **outside this session's egress allowlist**, so **openPASS is
+  still UNMEASURED for a second consecutive pass**, and the reason is now correctly attributed.
+- 🔴 **THE LAYER-LETTER NAMESPACE IN THIS FILE IS CORRUPT, AND IT WAS CORRUPT BEFORE THIS PASS.**
+  Measured over **all** `## … Layer X` headings rather than the file's tail: **`Layer Q`, `Layer R`,
+  `Layer AB` and `Layer AC` each appear TWICE**, assigned by different earlier passes. **`Layer AD`
+  was already taken** by pase 28 (the driver-testing substrate). ⚠️ **I appended as `AD` first and
+  had to correct it to `AJ`** — the first genuinely free label, measured across the whole namespace.
+  📌 **The structural cause is the same one that collided the fleet-wide noise-series counter: the
+  sections in this file are NOT in letter order, so a pass that greps the last few headings sees
+  `AA, AB, AC` and concludes `AD` is free. ALWAYS enumerate the full namespace:
+  `grep -oE '^## .*Layer [A-Z]+' repos/foundations.md | grep -oE 'Layer [A-Z]+$' | sort | uniq -c`.**
+  🔵 **The four pre-existing duplicates are left as published — renaming another pass's section
+  would break every cross-reference pointing at it — but they are now recorded rather than silent.**

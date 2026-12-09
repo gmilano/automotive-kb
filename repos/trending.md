@@ -1,12 +1,198 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-09 (twenty-sixth pass, pase 36) — the mandated-eCall substrate: **two authentic Apache-2.0 files, BOTH exactly 11,357 bytes, with DIFFERENT hashes** — size is not an identity even inside one family; plus the gate on open supply is **PRICE, not publication**, and the fleet-wide noise-series counter has **collided**
+
+🔴 **`1079-N1` — SIZE IS NOT AN IDENTITY, AND IT BREAKS *INSIDE* ONE LICENCE FAMILY, FROM ONE
+ISSUER, IN ONE LANGUAGE.** Two Apache-2.0 files read from bytes this pass:
+
+| repo | file | raw bytes | raw sha256[:12] |
+|---|---|---|---|
+| [nadsat/ecall_audio](https://github.com/nadsat/ecall_audio) | `LICENSE` | **11,357** | `c71d239df917` |
+| [IETF-Hackathon/webrtc-e911-psap](https://github.com/IETF-Hackathon/webrtc-e911-psap) | `LICENSE.txt` | **11,357** | `b40930bbcf80` |
+
+**Equal length, different bytes.** `cmp` puts the first difference at **char 10368, line 181**, and
+the whole difference is **4 bytes on 2 lines**:
+
+```
+line 181:  boilerplate notice, with the fields enclosed by brackets "[]"
+           boilerplate notice, with the fields enclosed by brackets "{}"
+line 189:  Copyright [yyyy] [name of copyright owner]
+           Copyright {yyyy} {name of copyright owner}
+```
+
+Each substitution is **one byte for one byte**, so the file length is unchanged. 🟢 **And both
+lines are inside the section that begins at line 178, `APPENDIX: How to apply the Apache License
+to your work.` — which is instructions to the licensee and carries NO terms.** Strip it and the
+normative texts are **BYTE-IDENTICAL: 10,174 B / `69849221bfb9`**, proven by `cmp`.
+
+⇒ ***!!! A detector keyed on file SIZE calls these the same file. A detector keyed on the
+WHOLE-FILE hash calls them different licences. BOTH ARE WRONG: they are the same licence and they
+are not the same bytes. The identity of a licence is its NORMATIVE text, and for Apache-2.0 that
+means excluding the appendix. New constant: **Apache-2.0 normative = 10,174 B / `69849221bfb9`**,
+which is appendix-invariant and therefore strictly better than the whole-file constant. !!!***
+
+📌 **This CORRECTS the inherited constant's status, without contradicting its value.** `p1078`'s
+`constants.tsv` records `Apache-2.0 11357 B / c71d239df917` (anchored in `autowarefoundation/autoware`,
+and in education-`p1076`'s `ethyca/fides` and `walt-id/waltid-identity`). That value is **right**, and
+this pass reproduces it on a **fifth** unrelated owner across a **third** industry. But it is **one of
+at least two equal-length canonical variants**, and a future pass that measures `11357 / b40930bbcf80`
+and concludes "not Apache-2.0" would be **wrong**. Both variants are now in
+`compose/code/p1079-licence-identity/constants.tsv`. 🔵 **Extends education's EUPL finding — ≥4
+canonical byte sequences for one licence — from *across languages* to *within one language from one
+issuer*, where it is far cheaper to trip over.**
+
+🔴 **`1079-N2` — AND I NEARLY PUBLISHED THE OPPOSITE, BY COMPARING THE WRONG HASH FUNCTION.** My
+first measurement of `nadsat/ecall_audio` printed `md5[:12] = 86d3f3a95c32` against the inherited
+`c71d239df917` and read as **"same size, different file"** — a false negative on a file that is in
+fact byte-identical to the constant. The inherited column name **`raw_sha12` is ambiguous** (sha1?
+sha256?). 🟢 **Settled by measuring all three: `sha256[:12] = c71d239df917` matches exactly;
+`md5[:12]` and `sha1[:12]` do not.** 📌 **A constant without its hash function named is a trap. The
+fleet's licence constants are `sha256[:12]`; `p1079/constants.tsv` now says so in the header.**
+
+### 🥇🥇🥇 `1079-N3` — THE GATE ON OPEN SUPPLY IS **PRICE**, NOT PUBLICATION. This unifies three passes
+
+Pase 34 proposed the **format law**: open supply follows where the *encoding is published*. Pase 35
+**falsified** it from one side — the AEB plane's procedures are published and supply is still three
+repos at 0–1★, because the compliance artefact is a **physical event**, not a file. This plane holds
+the **opposite** configuration and the law fails again:
+
+- The compliance artefact **IS a file** — the **MSD**.
+- Its encoding **IS published and formally specified** — **EN 15722:2020**, ASN.1 **PER**.
+- Open supply is still **one encoder, 10★, with no licence file at all** (`jonesir/ecallmsdperencoder`,
+  last pushed **2017-09-29**).
+
+**The variable neither earlier pass isolated is PRICE.** EN 15722:2020 is **paywalled at every
+national body**; the only figure located is **SIS (Sweden) at 1,385 SEK** for the PDF (2,216 SEK on
+paper), and the BSI and ANSI preview pages show **front matter only**. Census of the standards that
+define this duty: `"EN 15722"` → **1**, `"EN 16072"` → **1**, `"EN 16454"` → **0**, `"EN 17184"` → **0**,
+`"EN 17240"` → **0**. ⇒ **Five standard numbers, two repositories between them.**
+
+⇒ ***!!! Restated as a two-gate law, and all three passes now fit it: open supply requires BOTH
+(a) the compliance artefact is a FILE, and (b) its encoding is FREE TO READ. Pase 35 fails (a).
+Pase 34 fails (b) — the parameter list is free in Annex XXII and the byte layout is in a paid SAE
+annex, and the open tier is one MIT repo at 1★. Pase 36 fails (b) — paid CEN standard, one
+unlicensed encoder. "Published" was never the operative word. !!!*** 🔵 **Commercially: where gate
+(b) fails, the first line item of the engagement is BUYING THE STANDARD, and the studio's edge is
+that it has read a document the open-source world structurally has not.**
+
+### 🔴 `1079-N4` — `NOASSERTION` IS NOT A LICENCE STATE. Four files, one plane, one pass, four incompatible commercial positions
+
+| repo | API `spdx_id` | what the FILE says, read from bytes | commercial position |
+|---|---|---|---|
+| [Yeely0162/Ecall](https://github.com/Yeely0162/Ecall) | `NOASSERTION` | **PolyForm Noncommercial 1.0.0**, 4,709 B / `272193c86b16` | 🔴 **forbidden outright** |
+| [NhanLa13688/eCall](https://github.com/NhanLa13688/eCall) | `NOASSERTION` | **counterfeit MIT** with a field-of-use clause, 1,257 B / `8c2e4475a002` | 🔴 **not open source at all** |
+| [ellanetworks/psap](https://github.com/ellanetworks/psap) | `NOASSERTION` | **Business Source License 1.1**, 2,724 B / `316d2fbdb28a` | ⚠️ **source-available, on a clock** |
+| [kamailio/kamailio](https://github.com/kamailio/kamailio) | `NOASSERTION` | **GPL-2.0**, 16,405 B / `baabeacd7179` | 🟢 **ordinary, usable copyleft** |
+
+⇒ ***!!! The field spans "commercially forbidden" and "plain GPL-2.0" — the worst and the most
+ordinary case — on the same plane in the same pass. `NOASSERTION` reports the absence of a MATCH,
+not the content of a file. It has ZERO information about usability, and the discriminator costs one
+`curl`. !!!*** 📌 **Never let a `NOASSERTION` row reach a client deliverable unread, in either
+direction: it hides licences that are better than expected as readily as worse.**
+
+🔵 **And the tempting mechanism for it is FALSE — measured, not assumed.** "A bespoke preamble
+defeats GitHub's matcher" was this pass's first explanation, and it dies on its own evidence:
+`dec112/ng112-js` carries **1,900 B** of prepended text and is **still reported AGPL-3.0**;
+`dec112/viewer` and `nemergent/NG112LIS` both **lack** the "How to Apply These Terms" appendix and
+are **still reported GPL-3.0**. `kamailio/kamailio` has **both** defects at once — **1,283 B
+prepended AND 3,637 B shorter than the `git/git` GPL-2.0 reference copy (18,765 B / `5b2198d1645f`),
+missing the entire "How to Apply These Terms" section** — and it is the one reported `NOASSERTION`.
+⚠️ **Which factor is decisive is UNMEASURED and is NOT asserted** (`G1079-6`). The tool reports both
+deviations and claims neither.
+
+### 🔴 `1079-N5` — `grep Affero` fails on GPL, and so does lowercase. The defect is CASE this time
+
+Education's `§171` established that `grep Affero` cannot separate AGPL from GPL, because GPL titles
+its §13 *"Use with the GNU Affero General Public License"*. **Confirmed here on real files.** But a
+second, independent defect bit first: my probe for `version 2, June 1991` returned **0** on
+Kamailio's `COPYING`, and so did `GNU General Public License`. **The canonical GPL header is CAPS:**
+`GNU GENERAL PUBLIC LICENSE` / `Version 2, June 1991`.
+
+| probe | hits on a real GPL-2.0 file |
+|---|---|
+| `version 2, June 1991` (lowercase v) | **0** |
+| `Version 2, June 1991` (canonical) | **1** |
+| `GNU General Public License` (mixed) | **0** |
+| `GNU GENERAL PUBLIC LICENSE` (caps) | **2** |
+| case-insensitive `-i` | **2** |
+
+📌 **Same defect class as education's §173 diacritics finding — one byte of CASE instead of one byte
+of ACCENT, and the same clean-zero symptom. Match the differential clause, case-insensitively. The
+valid discriminator remains `Remote Network Interaction`: present in AGPL-3.0, absent from both GPL
+versions, verified both ways on five real files this pass.**
+
+### ⛔ `1079-N6` — NOISE SERIES **#38**, and the counter itself has COLLIDED
+
+The bare four-letter acronym is unusable, and the inflation is quantified both ways:
+
+| query | repos | the same query, qualified | noise ratio |
+|---|---|---|---|
+| `PSAP` | **461** | `PSAP emergency` → **4** | **115×** |
+| `ESInet` | **6** | `ESInet emergency` → **0** | all of it |
+| `"26.267"` (the 3GPP in-band modem spec) | **46** | — | **all 46 are repository names containing those digits** |
+| `"D-Call"` (Japan's AACN network) | **3,207** | — | overwhelmingly unrelated |
+
+`PSAP` is also **prosaposin / prostatic acid phosphatase** in biology; `esinet` is **EEG source
+imaging**; `"26.267"` matches `260702-267`, `cc-267-267`, `dbpro_261_267_273`. ⚠️ **I drafted "the
+receiving side has a large substrate (PSAP = 461)" before qualifying the query. It was wrong by
+115×. The real receiving-side substrate is large for a different reason — Kamailio, FreeSWITCH and
+Open5GS — and had I not re-run it, this file would carry a number built entirely from an enzyme.**
+
+🔴 **AND THE SERIES NUMBER ITSELF IS A FINDING.** This KB's `repos/trending.md` already contains
+**`NOISE SERIES #37`**, written by automotive **pase 35** on 2026-12-08, which states
+*"education-p1076 closed at #36 — do not reassign"*. But education **`p1077`**, written 2026-12-09,
+**also claimed #37**, with the identical justification *"p1076 cerró en la #36 — NO REASIGNES"*.
+⇒ ***!!! The noise-series counter is FLEET-WIDE, but every pass clones exactly ONE industry KB, so
+no pass can observe the fleet maximum. Two passes read #36 in their own repo and both wrote #37.
+"Do not reassign" is unenforceable by construction, not by carelessness. !!!*** 🟢 **I am taking
+#38 and recording the duplicate rather than renumbering anyone's published section.** 📌 **The fix
+is structural: the counter has to live in `rotation.json`, which every pass already reads and
+writes, not inside the industry KBs that no pass can see across.**
+
+### 🟢 The substrate that DOES exist, licences read from the file
+
+| repo | ★ | licence, read from bytes | pushed | role on this plane |
+|---|---|---|---|---|
+| [signalwire/freeswitch](https://github.com/signalwire/freeswitch) | 5,358 | ⚠️ API `NOASSERTION` — **not read this pass** (`G1079-7`) | **2026-12-08** | Software-defined telecom stack; the media/SIP layer an NG eCall PSAP terminates on |
+| [kamailio/kamailio](https://github.com/kamailio/kamailio) | 3,019 | ✅ **GPL-2.0**, 16,405 B / `baabeacd7179` | **2026-12-09 (today)** | The SIP server. **Copyleft triggers on DISTRIBUTION, not on serving** ⇒ a hosted PSAP can carry private modifications. |
+| [open5gs/open5gs](https://github.com/open5gs/open5gs) | 2,839 | ⚠️ API **AGPL-3.0** — not read this pass (`G1079-7`) | **2026-12-09 (today)** | 5G core + IMS: the **packet-switched transport** the 2026-01-01 duty requires. **AGPL triggers on SERVING** ⇒ opposite architecture to Kamailio. |
+| [herlesupreeth/docker_open5gs](https://github.com/herlesupreeth/docker_open5gs) | 598 | ⚠️ API **BSD-2-Clause** — not read this pass (`G1079-7`) | 2026-11-14 | open5gs **+ IMS** + eNB/gNB/NR-UE in Docker — the cheapest standing NG-eCall bench. |
+| [freeswitch/sofia-sip](https://github.com/freeswitch/sofia-sip) | 360 | ⚠️ API **LGPL-2.1** — not read this pass (`G1079-7`) | **2026-12-09 (today)** | SIP user-agent library; the vehicle-side SIP stack in an NG eCall client. |
+| [dec112/ng112-js](https://github.com/dec112/ng112-js) | 6 | ✅ **AGPL-3.0**, 34,520 B / `57c8ff33c9c0` | 2026-10-09 | **The only purpose-built NG112 client library measured.** |
+| [nemergent/NG112LIS](https://github.com/nemergent/NG112LIS) | 5 | ✅ **GPL-3.0**, 35,141 B / `589ed823e9a8` | 2016-06-30 | NG112 **Location Information Server**. Ten years stale. |
+| [nadsat/ecall_audio](https://github.com/nadsat/ecall_audio) | 6 | ✅ **Apache-2.0**, normative 10,174 B / `69849221bfb9` | 2019-06-30 | Audio over a serial device — the in-band audio path. **The only Apache-2.0 artefact on the plane.** |
+| [dec112/pidf-lo-javascript](https://github.com/dec112/pidf-lo-javascript) | 1 | ✅ **MIT**, 1,075 B / `5be5aa380eef` | 2026-08-20 | **PIDF-LO / GEOPRIV** — the location format an emergency call carries. |
+| [dec112/vcard-xml-javascript](https://github.com/dec112/vcard-xml-javascript) | 1 | ✅ **MIT**, 1,075 B / `5be5aa380eef` | **2026-12-07** | vCard-XML handling; **byte-identical MIT file to the row above** (same owner). |
+| [IETF-Hackathon/webrtc-e911-psap](https://github.com/IETF-Hackathon/webrtc-e911-psap) | 2 | ✅ **Apache-2.0** `{}` variant, normative 10,174 B / `69849221bfb9` | 2017-03-30 | WebRTC emergency services with indoor location. |
+
+**Eleven real rows; the six marked ✅ had their licence file fetched and hashed this pass.**
+
+🟢 **`dec112` is the one coherent institutional org on this plane — 15 repositories, Austrian NG112
+work, three pushed within the last three months.** Its licensing is **deliberately split**: the
+**libraries** are MIT (`pidf-lo-javascript`, `vcard-xml-javascript`, `app`) and the **systems** are
+copyleft (`ng112-js` AGPL-3.0, `viewer` GPL-3.0). 🔵 **This is the same `apps = reciprocal /
+libraries = permissive` split education `p1076` found in the EU identity-wallet org, reproduced by
+an unrelated owner in an unrelated industry — the third independent sighting.**
+
+### ⚠️ Declared on the substrate
+
+- **All 11 URLs above resolve** by `git ls-remote` **exit code** (never piped to `wc`, which
+  nullifies `$?`), with **two invented controls at exit=128**. `curl -sI` remains **inadmissible**,
+  **twelfth consecutive fleet pass**.
+- ⚠️ **Five rows carry the API's licence label unread** (`G1079-7`). They are marked, not promoted.
+  Reading them is cheap and is nominated for pase 37.
+- 🔴 **Whether Kamailio, FreeSWITCH or Open5GS contains any eCall/MSD-specific handling is
+  UNMEASURED** (`G1079-8`): `gh api search/code` reaches only the repositories attached to this
+  session, so no `repo:`-scoped code search is possible against them. **Their presence here is as
+  SIP/IMS transport, which is established; an eCall-specific capability is not claimed.**
 
 ## 2026-12-08 (twenty-fifth pass, pase 35) — the AEB substrate: **pase 34's refutation of N138's MIT constant was itself wrong, and the mechanism is 12 bytes of title line** — plus a new licence family (MPL-2.0), a 50-byte gap decomposed to the byte, and the first time `ls-remote` and a 422 AGREE about absence
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -1926,3 +1926,84 @@ four regions.*** !!!
 - ⚠️ **No commercial homologation-management platform is named here.** Such products exist in the
   type-approval services market; **this pass did not verify any of them**, and names them as **absent from
   this measurement**, not absent from the world.
+
+## 🆘 New on 2026-12-09 (twenty-sixth pass, pase 36) — mandated eCall: **the platform tier is NOT empty, but every member of it sits on the side of the duty the client is not** — and the one category the duty actually creates, the in-vehicle eCall stack, has no open member at all
+
+**The platform question on this plane, stated precisely.** The duty (Regulation (EU) **2015/758**,
+**UN R144**) binds the **vehicle manufacturer** to emit a **Minimum Set of Data** on crash. The
+PSAP-side duty binds the **member state**. So "what platform does a client already run?" has two
+completely different answers depending on which side of the duty they are on — and open source only
+answers one of them.
+
+### The platform tier that exists — the receiving side
+
+These are real, running systems a client may already operate, customisable with AI on top in the
+same way Odoo or OpenMRS are elsewhere in this file:
+
+| platform | ★ | licence | pushed | what it is, and the licence TRIGGER |
+|---|---|---|---|---|
+| [signalwire/freeswitch](https://github.com/signalwire/freeswitch) | 5,358 | ⚠️ API `NOASSERTION` — **unresolved, do not quote** (`G1079-7`) | **2026-12-08** | Software-defined telecom stack. The media plane of a modern PSAP. |
+| [kamailio/kamailio](https://github.com/kamailio/kamailio) | 3,019 | ✅ **GPL-2.0**, read from file | **2026-12-09 (today)** | The SIP server that routes the call. **Trigger: DISTRIBUTION** ⇒ a hosted deployment may carry a **private fork**. |
+| [open5gs/open5gs](https://github.com/open5gs/open5gs) | 2,839 | ⚠️ API **AGPL-3.0** | **2026-12-09 (today)** | 5G core **+ IMS** — the packet-switched transport the **2026-01-01** duty requires. **Trigger: SERVING** ⇒ **no private fork; sidecar only.** |
+| [dec112/viewer](https://github.com/dec112/viewer) + [dec112/ng112-js](https://github.com/dec112/ng112-js) | 1 / 6 | ✅ **GPL-3.0** / **AGPL-3.0**, read from file | 2026-11-19 / 2026-10-09 | The closest thing to a **PSAP control-centre application** plus its NG112 client library. **The only purpose-built NG112 platform pair measured.** |
+| [ellanetworks/psap](https://github.com/ellanetworks/psap) | 1 | 🔴 **BUSL-1.1**, read from file (API: `NOASSERTION`) | **2026-12-08** | A PSAP for calls and texts. **Source-available, NOT open source** — it cannot be treated as a customisable base today. |
+
+🟢 **So unlike the OBFCM plane (pase 34), where `periodic technical inspection station software`
+returned ZERO repositories, this plane HAS a platform tier — and three of its members were pushed
+within two days of this pass.** 🔵 **But read the trigger column before promising anything: the two
+biggest members trigger OPPOSITELY, so "we will extend your existing stack" is a `fork` engagement
+on Kamailio and a `sidecar` engagement on Open5GS. That is a different architecture, a different
+estimate and a different SOW clause.**
+
+### 🔴 The category the duty creates has no open member
+
+**There is no open in-vehicle eCall platform.** Not a thin one — none.
+
+- `"NG eCall"` → **0** repositories. `"UNECE R144"` → **0**. `"in-band modem"` → **0**.
+- The three artefacts that *do* implement the MSD (`weltond/eCall-MSD-Decoder`,
+  `jonesir/ecallmsdperencoder`, `weltond/AutomationWithCANalyzer`) carry **no licence file at all**
+  — **123★ of supply that cannot lawfully be built on**, absence proved with 14 filenames on the
+  real default branch and controls in both directions.
+- The one permissively-licensed on-plane artefact, `rizwan3659/ecall-router` (**MIT**, 1,068 B), is
+  a **0★ routing experiment in C**, not a platform.
+
+📌 **And the cause is measured rather than guessed: `EN 15722:2020`, which defines the MSD, is
+PAYWALLED — 1,385 SEK for the PDF at SIS, with BSI and ANSI previews showing front matter only.
+`"EN 15722"` → 1 repo, `"EN 16072"` → 1, `"EN 16454"` / `"EN 17184"` / `"EN 17240"` → 0 each. Five
+standard numbers, two repositories.** 🔵 **This is a commercially attractive emptiness, not a
+discouraging one: the first line item is buying a standard, and the resulting position is defensible
+precisely because the open-source world structurally has not read it.**
+
+### What a studio can actually customise here, by region
+
+- **EMEA** — the client is almost certainly on the **compliance** side and **late**: the
+  packet-switched type-approval date was **2026-01-01** and has passed. The customisable base is the
+  **bench**, not the product: `herlesupreeth/docker_open5gs` (**598★**, API BSD-2-Clause) stands up
+  open5gs + IMS + RAN in Docker and is the cheapest standing NG-eCall test rig in existence.
+- **North America** — **there is no duty**, so there is no compliance platform to extend. The real
+  opening is the **subscription-lapse** problem: crash notification is commonly bundled into paid
+  connected-vehicle services that expire, which the American College of Surgeons has publicly
+  criticised. **That is a product opportunity requiring no regulation.**
+- **APAC** — **China GB 45672-2025** (reported mandatory **2027-07-01**, status conflicted) and
+  **India AIS-140** (VLTD + **panic button**, gated on the fitness certificate and permit) both
+  create platform demand, and **`AIS-140` returns 72 repositories** — the largest on-plane
+  population of any instrument name on this plane. **That is where a customisable base is most
+  likely to already exist, and it was not enumerated this pass** (`G1079-13`).
+- **LATAM** — **no eCall mandate was located for Brazil or Mexico**, so there is **no platform
+  category here at all** today. ⚠️ **Declared, not inferred — and see `G1079-9`: a
+  Portuguese-language item of 2026-06-17 about an SOS function possibly failing in ~6.4 M cars was
+  returned as a headline only and not read. It could change this paragraph.**
+
+### ⚠️ Declared on this section
+
+- 🔴 **No commercial eCall certification or homologation platform is named here.** Such products
+  exist (the vendor certification pages found this pass advertise exactly that service); **this pass
+  verified none of them**, and names them as **absent from this measurement**, not absent from the
+  world.
+- 🔴 **Whether any platform above handles eCall/MSD specifically is UNMEASURED** (`G1079-8`):
+  `search/code` reaches only this session's attached repositories and `repos/{owner}/{repo}` returns
+  **HTTP 403** for unattached ones. **They are listed as SIP/IMS transport, which is established.**
+- ⚠️ **Five licence labels in this section are the API's, unread** (`G1079-7`), including
+  FreeSWITCH's `NOASSERTION` — and on this very plane `NOASSERTION` covered **PolyForm
+  Noncommercial**, a **counterfeit MIT**, **BUSL-1.1** and plain **GPL-2.0**. **An unread
+  `NOASSERTION` must not reach a client deliverable in either direction.**

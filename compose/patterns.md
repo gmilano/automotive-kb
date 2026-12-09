@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,250 @@ updated: 2026-12-08
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🆘 New on 2026-12-09 (twenty-sixth pass, pase 36) — **P582–P588**, the mandated-eCall plane (the compliance artefact is a FILE and its encoding is PAYWALLED, so every recipe here starts by buying a standard — and the open supply is all on the side of the duty your client is probably not on)
+
+**Read before using any of these.** The duty (Regulation (EU) **2015/758**, **UN R144**) binds the
+**vehicle manufacturer** and its artefact is the **Minimum Set of Data**, defined by **EN
+15722:2020**, which is **paywalled** (**1,385 SEK** PDF at SIS; BSI/ANSI previews are front matter
+only). **No recipe below can be executed without purchasing EN 15722 and, for the packet-switched
+path, EN 17184 / EN 17240.** That purchase is **line item one**, and it is also the engagement's
+durable edge, because the open-source world structurally has not read those documents —
+`"EN 15722"` → **1** repository, `"EN 16454"` / `"EN 17184"` / `"EN 17240"` → **0 each**.
+
+⚠️ **Licence reality on this plane, and it is unusually hostile.** The three most-starred on-plane
+artefacts (**123★** between them) carry **no licence file at all**. Of the repositories that do
+carry files, one is **PolyForm Noncommercial** and one is a **counterfeit MIT** with a **"No evil
+use"** field-of-use clause. **The only usable on-plane permissive artefact is
+`rizwan3659/ecall-router` (MIT, 1,068 B / `9abdd54d67d6`), at zero stars.** Everything else usable
+is **receiving-side** infrastructure under **GPL-2.0 / AGPL-3.0 / LGPL-2.1**. **Say the trigger verb
+out loud in the proposal: GPL-2.0 (Kamailio) triggers on DISTRIBUTION so a hosted fork is legal;
+AGPL-3.0 (Open5GS, ng112-js) triggers on SERVING so it is not.**
+
+## P582 🆕 — The MSD conformance bench, built from the paid standard down *(nueva, pase 36 — base, global)*
+
+**The deliverable:** a reproducible bench that generates, transmits, receives and validates an MSD,
+so a manufacturer can demonstrate conformance without hand-building a test rig per campaign.
+
+**Wire it:**
+1. **Buy `EN 15722:2020`** (and `EN 16072`, `EN 16454`). Transcribe the MSD field list and its ASN.1
+   **PER** encoding into a **machine-readable schema you own** — this artefact is the engagement's
+   core IP precisely because it cannot be lifted from GitHub.
+2. **Stand up the transport** with [`herlesupreeth/docker_open5gs`](https://github.com/herlesupreeth/docker_open5gs)
+   (**598★**, API BSD-2-Clause) — open5gs + **IMS** + eNB/gNB/NR-UE in Docker. This is the cheapest
+   standing packet-switched eCall bench in existence and the **only** one measured.
+3. **Terminate the call** on [`kamailio/kamailio`](https://github.com/kamailio/kamailio) (**3,019★**,
+   **GPL-2.0** read from file, pushed the day of this pass). **GPL-2.0 triggers on distribution**, so
+   a hosted bench may carry private routing logic.
+4. **Carry location** with [`dec112/pidf-lo-javascript`](https://github.com/dec112/pidf-lo-javascript)
+   (**MIT**, 1,075 B / `5be5aa380eef`) — **PIDF-LO / GEOPRIV** is the format the call actually
+   carries, and this is a genuinely permissive library you may vendor into client code.
+5. **Validate** against your schema from step 1, and **fail the build** on any field the standard
+   marks mandatory. ⚠️ **Do not seed the validator from `weltond/eCall-MSD-Decoder` or
+   `jonesir/ecallmsdperencoder`** — they are the only open MSD implementations and **neither has a
+   licence file**. They are legitimate *reading* for an engineer; they are not inputs to a deliverable.
+
+**Boundary:** the bench demonstrates **conformance to your transcription of the standard**. It is
+not type approval, and no simulator output is admissible as approval evidence in any region.
+
+## P583 🆕 — The `NOASSERTION` triage gate, and it belongs in CI on every engagement *(nueva, pase 36 — base, global, and it is the cheapest item in this file)*
+
+**Why:** on this one plane, in this one pass, `NOASSERTION` covered **four incompatible commercial
+positions** — PolyForm Noncommercial (**forbidden**), a counterfeit MIT (**not open source**),
+BUSL-1.1 (**source-available, on a clock**) and plain GPL-2.0 (**ordinary, usable**). A dependency
+audit that trusts the field is wrong in both directions.
+
+**Wire it:** run [`compose/code/p1079-licence-identity/`](../code/p1079-licence-identity/) over every
+licence file in the dependency tree:
+
+```
+python3 -I licence_identity.py $(find vendor -iname 'LICEN[CS]E*' -o -iname COPYING)
+```
+
+It classifies by the **normative text** and the **differential clause**, not by size or name:
+- **Apache-2.0** → strips the non-normative appendix and reports the **appendix-invariant** identity
+  **10,174 B / `69849221bfb9`**. **Necessary**, because two authentic Apache files measured this pass
+  are **both exactly 11,357 B with different hashes**.
+- **MIT** → requires the **conditions sentence**, not the grant. Grant present + conditions absent ⇒
+  `MIT-LOOKALIKE`, and with a field-of-use marker ⇒ `FORBIDDEN`.
+- **GPL/AGPL/LGPL** → case-insensitive, on `Remote Network Interaction`. **Never `grep Affero`:
+  GPL-2.0 titles its own §13 "Use with the GNU Affero General Public License".**
+- **PolyForm / BUSL / SSPL / Elastic / Commons Clause** → flagged as **not OSI-approved**.
+
+**39 invariants, exit 0, stdlib only, no network.** Validated on **13 real licence files / 7
+families** this pass. **Gate the build on `FORBIDDEN`; route `REVIEW` to counsel.**
+
+## P584 🆕 — EMEA: the packet-switched eCall remediation, and the date has already passed *(nueva, pase 36 — EMEA)*
+
+**The situation:** **Delegated Regulation (EU) 2024/1180** requires eCall over **packet-switched**
+(4G/5G) networks for **new M1/N1 types from 2026-01-01** and **all new vehicles from 2027-01-01**.
+**2026-01-01 is in the past.** ⚠️ **Sources conflict** — one trade release puts existing production
+types at **2030**, vendor pages give **2026-08-01 / 2027-08-01** — so **the first deliverable is a
+dated position paper, not code** (see `intel/market.md`).
+
+**Wire it:**
+1. **Settle the date** for the client's exact vehicle categories and approval status. This is a
+   reading task on `2024/1180` and `2025/1871`, and ⚠️ **no pass of this KB has read either text** —
+   price it as legal-engineering hours, not as research.
+2. **Inventory** which of the client's live platforms still assume a **circuit-switched** bearer,
+   including the **in-band modem** path (3GPP TS 26.267). 📌 **`"in-band modem"` returns ZERO
+   repositories, so nothing here can be bought off the shelf.**
+3. **Build the IMS path** on `docker_open5gs` + Kamailio (P582) and route with
+   [`rizwan3659/ecall-router`](https://github.com/rizwan3659/ecall-router) (**MIT**) as a
+   *reference* for LRF/RDF vs cell-based PSAP routing — it is 0★ and must be read before use, but
+   it is the only permissively-licensed artefact on this plane.
+4. **Keep the circuit-switched path alive.** PSAPs must keep accepting circuit-switched calls while
+   **at least one** circuit-switched network remains in operation in that member state ⇒ **the
+   deliverable is dual-bearer, not a migration.** 🔵 **This is the single most common scoping error
+   available on this plane: "migrate to NG eCall" is the wrong brief.**
+
+## P585 🆕 — North America: there is no duty, so sell the lapse instead *(nueva, pase 36 — North America, and it is deliberately NOT a compliance engagement)*
+
+**The situation:** **no federal eCall or AACN mandate was located.** Automatic crash notification in
+the US is commonly **bundled into paid connected-vehicle subscriptions that expire**, which the
+**American College of Surgeons** has publicly criticised — noting the EU has required eCall
+**without a paid subscription** since 2018, and that US PSAP-side data transmission is
+**"underdeveloped"**. A January 2026 *Journal of the ACS* paper calls for nationwide adoption plus a
+standard way to share crash data between automakers, responders and federal agencies. A CES
+whitepaper calls adoption **stalled** and a federal mandate **plausible** via Congressional
+directive or **NCAP** inclusion.
+
+**Wire it — and note that none of this waits on a regulator:**
+1. **The lapse audit.** For a fleet or OEM client: which vehicles have crash notification, which
+   have an **expired** trial, and what fraction of the fleet is silent. This is a data exercise on
+   the client's own telematics estate and needs **no standard purchase**.
+2. **The hand-off schema.** Build the automaker→responder crash-data schema the ACS paper says does
+   not exist, using **PIDF-LO** ([`dec112/pidf-lo-javascript`](https://github.com/dec112/pidf-lo-javascript),
+   **MIT**) for location so it is interoperable with the EMEA stack rather than parallel to it.
+3. **Price it as a product, not compliance.** ⚠️ **Do not represent any of this as satisfying a US
+   requirement — there is none.** 🔵 **And position for NCAP: if the mandate arrives via NCAP
+   scoring, the client who already has the schema wins the rating, and the audit in step 1 is the
+   evidence base for it.**
+
+## P586 🆕 — APAC / China: the GB 45672-2025 readiness position, built while the status is still conflicted *(nueva, pase 36 — APAC)*
+
+**The situation:** **GB 45672-2025**, *On-board accident emergency call system*, is reported
+mandatory from **2027-07-01** for all new **M1/N1**. ⚠️ **Its status is CONFLICTED** — MIIT
+circulated mandatory automotive standard drafts for comment in **June 2026** while another source
+describes it as released. **`紧急呼叫` returns 20 repositories; `GB 45672` was not censused by number
+this pass** (`G1079-13`).
+
+**Wire it:**
+1. **Settle the instrument.** Confirm the number, status and date against MIIT directly. ⚠️ **This
+   pass could not: the egress allowlist blocks every primary source** (see `intel/trends.md` N303).
+   **Until then every date in the client deck carries an "attributed" footnote.**
+2. **Build to the EU schema, then diff.** The MSD field set is the mature one; build P582's schema
+   first and treat GB 45672 as a **delta**, not a parallel build. 🔵 **This is the same move pase 34
+   recommended for OBFCM and pase 35 for the AEB envelopes, and it has the same justification: one
+   schema, N regional profiles, because a client selling into two regions otherwise pays twice.**
+3. **Assume the schemas disagree.** Pase 35's rule stands — where two regions specify the same
+   element set independently, **one of them is guaranteed to differ**, so the conformance matrix is
+   a deliverable in its own right.
+4. ⚠️ **Do not quote the "30 % in 2024 to over 90 % by 2027" penetration figure.** It comes from a
+   single promotional source and is declared **not citable** (`G1079-12`).
+
+## P587 🆕 — APAC / India: AIS-140 is the largest on-plane population on this plane, and the gate is the fitness certificate *(nueva, pase 36 — APAC)*
+
+**The situation:** **AIS-140** mandates a **VLTD** (vehicle location tracking device) plus a **panic
+button** on covered commercial vehicles, and compliance is enforced **through the fitness
+certificate and transport permit** rather than by direct inspection. 🟢 **`"AIS-140"` returns **72
+repositories** — the largest population of any instrument name on this plane, and roughly 14× the
+whole in-vehicle eCall tier.** ⚠️ **Scope and dates conflict across vendor sources** (all commercial
+vehicles vs public-service vehicles only; a **2026-03-31** date from a vendor blog), and a reported
+Supreme Court direction said **under 1 %** of transport vehicles had a working device.
+
+**Wire it:**
+1. **Enumerate the 72.** ⚠️ **This pass did not** (`G1079-13`). This is the **cheapest high-value
+   task on the whole plane** — a population that size very likely already contains a customisable
+   base, and nothing else on this plane does.
+2. **Join it to the fitness gate.** This KB already has the VAHAN fitness-gate pre-check
+   (**P60**, pase 29). 🔵 **AIS-140 plugs straight into it: the panic-button/VLTD check becomes
+   another pre-condition on the same gate, so this is an EXTENSION of an existing recipe, not a new
+   build.**
+3. **Sell the 1 %.** If the non-compliance rate is anywhere near what that report says, the
+   addressable work is **retrofit and verification at fleet scale**, not type approval. ⚠️ **Verify
+   the figure before putting it in a deck — it rests on one report whose date the source states
+   inconsistently** (`G1079-11`).
+
+## P588 🆕 — LATAM: establish whether a duty exists at all, and bill the finding *(nueva, pase 36 — LATAM, and the honest first deliverable is a two-page memo)*
+
+**The situation:** **no eCall mandate was located for Brazil or Mexico.** Market reports call both
+"long-term opportunities" contingent on public-safety infrastructure, cellular coverage and
+regulatory prioritisation — which is a market assessment, not a legal requirement. ⚠️ **And there is
+a live unknown that could overturn this: a Portuguese-language item dated 2026-06-17 about an SOS
+function possibly ceasing to work in ~6.4 million cars was returned as a HEADLINE ONLY and not
+read** (`G1079-9`).
+
+**Wire it:**
+1. **Read that item first.** It is one document and it is the difference between "no duty" and "a
+   live 6.4-million-vehicle service failure". 📌 **The cheapest item in this entire pass.**
+2. **Search CONTRAN / SENATRAN and the Mexican NOM corpus by instrument**, not by the English word
+   "eCall". 🔵 **Pase 35 nominated identifying the Brazilian CONTRAN resolution by number for the
+   AEB plane and it is STILL open; the same reading session should settle both, which makes this
+   nomination cheaper than it looks.**
+3. **If there is no duty, say so and stop.** The deliverable is a **dated two-page position** that a
+   client can act on: no mandate, these are the adjacent duties that do bind, here is what the
+   2027 EU/China dates imply for anything they export. ⚠️ **Do not manufacture a compliance
+   programme for a duty that does not exist** — this KB has recorded a LATAM-only section as a
+   defect before, and inventing a mandate would be the worse version of it.
+
+## 🧭 Cross-cutting lesson, pase 36 — **ask whether the encoding is FREE TO READ, not whether it is published**
+
+Pase 34 proposed that open supply follows a **published** encoding. Pase 35 falsified it where the
+artefact is a **physical event**. This plane falsifies it the other way: the artefact **is** a file,
+the encoding **is** formally specified, and open supply is **one unlicensed encoder last touched in
+2017** — because the specification costs **1,385 SEK**.
+
+⇒ ***!!! Two gates, and open supply needs BOTH open: (a) is the compliance artefact a FILE?
+(b) is its encoding FREE TO READ? Pase 35 fails (a). Pase 34 fails (b) — free parameter list, paid
+SAE byte layout, one MIT repo at 1★. Pase 36 fails (b) — paid CEN standard, one unlicensed encoder.
+Ask both questions BEFORE estimating, because they predict the opposite engagements: where (a)
+fails you are selling physical-test evidence, and where (b) fails you are selling a document nobody
+else has read. !!!***
+
+**Boundary, unchanged across P582–P588 and consistent with every pass since pase 19:**
+**the agent computes, assembles and recommends; the accountable human issues.**
+
+## ⚠️ Anti-patterns added 2026-12-09 (pase 36)
+
+- 🔴 **Do not filter this plane by "permissive licence, most stars".** It returns a set that is
+  **100 % off-plane**: an Erlang library, a **RISC-V** teaching core (`ecall` is the RISC-V
+  system-call instruction), a radio-astronomy package, an Allen Institute brain-science package and
+  an epidemics app. **Licence quality and topical relevance are anti-correlated here.**
+- 🔴 **Do not treat an API `spdx_id` of `NOASSERTION` as "unknown but probably fine", or as
+  "unusable".** It was both on this plane in this pass. **Read the file.**
+- 🔴 **Do not identify a licence by file size.** Two authentic Apache-2.0 files here are **both
+  11,357 B** with different hashes, differing in **4 non-normative bytes**.
+- 🔴 **Do not identify MIT by the grant paragraph.** A counterfeit on this plane carries the exact
+  canonical grant and the exact canonical warranty with a **"No evil use"** clause substituted in
+  between. **The conditions sentence is the discriminator.**
+- 🔴 **Do not assume a repository's default branch is `main`.** Three repositories here are
+  `master`, and the assumption produces a **clean, convincing, invalid** licence-absence result
+  because every probe 404s for the wrong reason. **Resolve it with `git ls-remote --symref`, and
+  always probe a positive control that must return 200.**
+- 🔴 **Do not grep a short acronym unqualified.** `PSAP` → 461, `PSAP emergency` → **4** (115×
+  noise; `PSAP` is also an enzyme). And over this KB's own corpus `grep -i ecall` → **323** against
+  a word-bounded **3**, every false hit from "**reCall**".
+
+## 📌 Method notes added 2026-12-09 (pase 36)
+
+- **Pair every zero with a control that carries the same bytes — and make the control a
+  HIGH-FREQUENCY term.** Education's `p1077` nominated the first half; this pass learned the second
+  half the hard way. All four non-ASCII positive controls passed (`Привет` 1,537, `日本語` 8,045,
+  `中文` 88,448, `Straßenverkehr` 6) and all four negative controls returned 0 — **but my intended
+  German control `Fahrzeugüberwachung` returned 0**. It shared the byte class perfectly and proved
+  nothing, because the word is simply rare. **A control that can itself be zero is not a control.**
+- **Enumerate a whole namespace before appending to it.** `repos/foundations.md` already contained
+  **`Layer AD`** (pase 28) plus **four pre-existing duplicate letters** (Q, R, AB, AC), because the
+  sections are not in letter order and passes grep the tail. **This section's own `## P` namespace
+  contains duplicate P40–P43** for the same reason. **I appended as `Layer AD` and had to correct it
+  to `AJ`.**
+- **A fleet-wide counter cannot be maintained from inside one KB.** The noise series has **collided
+  at #37** — automotive pase 35 and education `p1077` both claimed it, each correctly observing #36
+  as the maximum **in its own repository**. **The counter belongs in `rotation.json`, which every
+  pass reads and writes.**
+- **Name the hash function next to every constant.** The inherited `raw_sha12` is **sha256[:12]**;
+  an **md5** comparison against it manufactures a false "different file", and nearly did here.
 
 ## 🛑 New on 2026-12-08 (twenty-fifth pass, pase 35) — **P575–P581**, the mandated-AEB plane (the compliance artefact is a physical event, so every recipe here builds EVIDENCE around a track test rather than a reader for a file)
 

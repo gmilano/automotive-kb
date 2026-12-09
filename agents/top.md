@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -3215,3 +3215,81 @@ licence-clean, it is the only one that **starts from the regulation's text inste
 - ⚠️ **`www.federalregister.gov`, `www.govinfo.gov`, `cdn.euroncap.com`, `unece.org`, `www.gov.br` and
   `gitlab.eclipse.org` all failed DNS resolution (HTTP 000 / ENOTFOUND)**, so **every regulatory text in
   this section is attributed to secondary coverage, not read.** **Eleventh consecutive fleet pass.**
+
+## 🆘 New on 2026-12-09 (**twenty-sixth pass**, pase 36) — the **mandated in-vehicle emergency call (eCall / UN R144)** plane: the compliance artefact is a **file** and its encoding is formally **published**, yet the open tier is **one usable repository at zero stars** — because the encoding costs **1,385 SEK**
+
+**Read this before quoting anything below.** The duty binds the **vehicle manufacturer**. It has
+been mandatory on new EU M1/N1 type approvals since **2018-03-31** (Regulation (EU) **2015/758**),
+is approved internationally under **UN R144** (AECS), and its compliance artefact is the **Minimum
+Set of Data (MSD)** defined by **EN 15722:2020**. The live obligation is the migration off
+circuit-switched networks: **Delegated Regulation (EU) 2024/1180** requires **packet-switched**
+(4G/5G) eCall for **new M1/N1 types from 2026-01-01** and **all new vehicles from 2027-01-01**.
+⚠️ **No primary legal text was read this pass** — see `intel/trends.md` **N303** for the corrected
+cause and `intel/market.md` for the date conflicts.
+
+### The agent tier — licences READ FROM THE FILE, never from the API's `spdx_id`
+
+| agent / artefact | ★ | licence, read from bytes | pushed | what it does, and whether it is usable |
+|---|---|---|---|---|
+| [weltond/AutomationWithCANalyzer](https://github.com/weltond/AutomationWithCANalyzer) | 70 | 🔴 **NO LICENCE FILE** | 2019-01-18 | Full eCall test automation driven from CANalyzer/CANoe. **The plane's star leader — and legally unusable.** Absence proved: 14 filenames on the real branch (`master`), positive control `README.md`→200, negative control→404. |
+| [weltond/eCall-MSD-Decoder](https://github.com/weltond/eCall-MSD-Decoder) | 43 | 🔴 **NO LICENCE FILE** | 2018-05-09 | Tkinter GUI that **decodes the MSD**. The most precisely on-plane artefact in existence. **Unusable.** |
+| [jonesir/ecallmsdperencoder](https://github.com/jonesir/ecallmsdperencoder) | 10 | 🔴 **NO LICENCE FILE** | 2017-09-29 | **Encodes** the MSD in ASN.1 **PER** — the actual wire format the regulation requires. **Unusable.** |
+| [rizwan3659/ecall-router](https://github.com/rizwan3659/ecall-router) | 0 | ✅ **MIT**, 1,068 B / `9abdd54d67d6` | 2026-09-22 | **IMS** emergency-call routing in C: serial LRF+RDF lookups vs cell-based PSAP routing. 🟢 **The ONLY permissively-licensed, on-plane artefact that addresses the packet-switched path the 2026-01-01 duty requires — and it has zero stars.** |
+| [ellanetworks/psap](https://github.com/ellanetworks/psap) | 1 | ⚠️ **BUSL-1.1**, 2,724 B / `316d2fbdb28a` (API: `NOASSERTION`) | **2026-12-08** | A Public Safety Answering Point for emergency calls and texts. **Freshest artefact on the plane**, and **source-available, not open source** — usable only after its change date. **Do not put it in a deliverable on the strength of the API label.** |
+| [NhanLa13688/eCall](https://github.com/NhanLa13688/eCall) | 4 | 🔴 **COUNTERFEIT MIT**, 1,257 B / `8c2e4475a002` (API: `NOASSERTION`) | 2025-01-21 | A vehicle eCall system. Canonical MIT grant **and** canonical MIT warranty, with the **conditions sentence deleted** and replaced by terms including **"No evil use"** — a field-of-use restriction. **Not open source.** |
+| [Yeely0162/Ecall](https://github.com/Yeely0162/Ecall) | 4 | 🔴 **PolyForm Noncommercial 1.0.0**, 4,709 B / `272193c86b16` (API: `NOASSERTION`) | 2026-10-13 | eCall work on a Vohive base. **Commercially forbidden outright.** |
+
+**Seven real rows. Exactly ONE is usable in a client deliverable, and it has zero stars.** Every
+licence above was fetched from `raw.githubusercontent.com` on the repository's **real** default
+branch and hashed; the figures are in `compose/code/p1079-licence-identity/constants.tsv`.
+
+### 🥇🥇🥇 The tier's defining property: the licence filter and the relevance filter are OPPOSED
+
+Rank the 12 most-starred repositories matching `eCall` and read every licence, and the result is
+not a thin tier — it is an **inverted** one:
+
+- **Every permissively-licensed repository in that top 12 is off-plane.** `vzroman/ecall` (9★, MIT)
+  is batched calls over **Erlang** distribution. `abdelazeem201/5-Stage-Pipeline-RISC-V-RV32I` (9★,
+  MIT) matches because **`ecall` is the RISC-V system-call instruction**. `i4Ds/ecallisto_ng` (3★,
+  MIT) is a **radio-astronomy** spectrometer. `charliehass/ecallen` (11★, GPL-3.0) is an **Allen
+  Institute for Brain Science** package. `eCaller/eCallerEpidemia{Web,Backend,Movil}` (3×, GPL-3.0)
+  is an **epidemics** application.
+- **Every on-plane repository is unlicensed or unusable**, as the table above shows — **123★ with no
+  licence file at all** across the three leaders.
+
+⇒ ***!!! The filter a studio applies by reflex — "MIT or Apache 2.0, most stars" — returns a set
+that is 100 % off-plane and excludes every artefact that has anything to do with a vehicle. Apply
+the two filters in series and the answer is empty; apply them in parallel and the answer is wrong.
+On this plane you must name the plane in the query and then read every licence by hand. !!!***
+
+### 🥇🥇 Where the supply actually is — and it is on the side the duty does NOT bind
+
+| side of the duty | bound by Reg. 2015/758 | open supply measured |
+|---|---|---|
+| **in-vehicle**: MSD generation, in-band / PS transmission | **the manufacturer** | 5 repos · **123★ unlicensed** · **0★ usable permissive** |
+| **receiving / transport**: SIP, IMS, PSAP, routing | the **member state** | **12,174★** — FreeSWITCH 5,358★, Kamailio 3,019★ (GPL-2.0, read from file), Open5GS 2,839★, `docker_open5gs` 598★, sofia-sip 360★ |
+
+📌 **`12,174 : 0` on usable permissive supply.** 🔵 **Engagement consequence, and it is the first
+question to ask a client on this plane: a client who must COMPLY inherits nothing and must buy a
+standard; a client who must RECEIVE inherits a mature, actively-maintained stack. Three of those
+five receiving-side repositories were pushed on the day of this pass.** See `repos/foundations.md`
+**Layer AJ** for the substrate and its licence triggers.
+
+### ⚠️ Declared on this tier
+
+- 🔴 **Nothing in this tier is an "agent" in the sense the rest of this file uses.** All seven rows
+  are decoders, encoders, routers and test harnesses. **There is no LLM-based, planning or tool-using
+  agent on the mandated-eCall plane at all**, and this section declines to promote a general-purpose
+  framework into the tier to reach a count. **Measured, not inferred.**
+- 🔴 **The in-band modem — the component every pre-2026 eCall depends on — has no measurable open
+  implementation.** `"in-band modem"` → **0** repositories, `"NG eCall"` → **0**, `"UNECE R144"` →
+  **0**, against `eCall` → **215** and `eCall in:name` → **180**. 📌 **The instrument-number rule
+  reproduces for a fourth consecutive pass: the common noun finds CAPABILITY, the number finds
+  COMPLIANCE, and here the number finds nothing.**
+- ⚠️ **No LATAM- or North-America-origin artefact on this plane**, and the only artefact of any
+  origin addressing the **packet-switched** path is the 0★ MIT router.
+- 🔴 **Every regulatory statement in this section is attributed to secondary coverage, not read.**
+  `eur-lex.europa.eu`, `unece.org`, `www.federalregister.gov` and `gitlab.eclipse.org` are **outside
+  this session's egress allowlist** — and that is a **correction**: eleven previous passes recorded
+  this as "failed DNS resolution", which the proxy's own diagnostic contradicts. **Twelfth
+  consecutive fleet pass without primary text.** See `intel/trends.md` **N303**.

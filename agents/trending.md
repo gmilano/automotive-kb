@@ -1,12 +1,128 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-09 (twenty-sixth pass, pase 36) — the mandated-eCall agent tier: **every permissively-licensed repository in the star-ranked top 12 is off-plane, and every on-plane repository is unlicensed or unusable** — licence quality and topical relevance are ANTI-CORRELATED here, and `NOASSERTION` covered four incompatible commercial positions in one pass
+
+**The duty.** An in-vehicle emergency call system has been mandatory on new EU M1/N1 type
+approvals since **2018-03-31** (Regulation (EU) 2015/758), approved internationally under
+**UN R144** (AECS). The duty binds the **vehicle manufacturer**. Its compliance artefact is a
+**file** — the **Minimum Set of Data (MSD)**, defined by **EN 15722:2020** and carried to a
+Public Safety Answering Point. The live change is the move off circuit-switched networks:
+**Delegated Regulation (EU) 2024/1180** requires eCall over **packet-switched** (4G/5G)
+networks for **new M1/N1 vehicle types from 2026-01-01** and for **all new vehicles from
+2027-01-01**. ⚠️ **All regulatory text here is from secondary coverage — see `intel/market.md`
+for the reachability finding and the date conflicts.**
+
+### The agent tier, licences READ FROM THE FILE (not from the API's `spdx_id`)
+
+| repo | ★ | licence, read from bytes | pushed | what it actually is |
+|---|---|---|---|---|
+| [weltond/AutomationWithCANalyzer](https://github.com/weltond/AutomationWithCANalyzer) | 70 | 🔴 **NO LICENCE FILE** — 14 filenames probed on the real branch (`master`), positive control `README.md`→200, negative control→404 | 2019-01-18 | Full eCall test automation driven from CANalyzer/CANoe. **The star leader of the whole plane, and it cannot be used.** |
+| [weltond/eCall-MSD-Decoder](https://github.com/weltond/eCall-MSD-Decoder) | 43 | 🔴 **NO LICENCE FILE** — same proof, same controls | 2018-05-09 | Tkinter GUI that decodes the **MSD**. The single most on-plane artefact that exists. |
+| [jonesir/ecallmsdperencoder](https://github.com/jonesir/ecallmsdperencoder) | 10 | 🔴 **NO LICENCE FILE** — same proof, same controls | 2017-09-29 | **Encodes** the MSD using ASN.1 **PER** (Packed Encoding Rules) — i.e. the actual wire format the regulation requires. |
+| [rizwan3659/ecall-router](https://github.com/rizwan3659/ecall-router) | 0 | ✅ **MIT**, 1,068 B / `9abdd54d67d6` | 2026-09-22 | **IMS** emergency-call routing in C: serial LRF+RDF lookups vs cell-based PSAP routing. **The only permissively-licensed, on-plane, NG-relevant artefact on this plane — and it has zero stars.** |
+| [ellanetworks/psap](https://github.com/ellanetworks/psap) | 1 | ⚠️ **BUSL-1.1**, 2,724 B / `316d2fbdb28a` (API: `NOASSERTION`) | **2026-12-08** | A Public Safety Answering Point for emergency calls and texts. **Freshest artefact on the plane** — and **source-available, not open source**: usable only after its change date. |
+| [NhanLa13688/eCall](https://github.com/NhanLa13688/eCall) | 4 | 🔴 **COUNTERFEIT MIT**, 1,257 B / `8c2e4475a002` (API: `NOASSERTION`) | 2025-01-21 | A vehicle eCall system. Its LICENSE opens with the canonical MIT grant and closes with the canonical MIT warranty, but the **conditions sentence is deleted** and replaced with a **"No evil use"** field-of-use clause. **Not open source.** |
+| [Yeely0162/Ecall](https://github.com/Yeely0162/Ecall) | 4 | 🔴 **PolyForm Noncommercial 1.0.0**, 4,709 B / `272193c86b16` (API: `NOASSERTION`) | 2026-10-13 | eCall work on a Vohive base. **Commercially forbidden outright.** |
+
+**Seven real rows. Of them, exactly ONE is usable in a client deliverable, and it has zero stars.**
+
+### 🥇🥇🥇 The anti-correlation, and it is the finding
+
+Rank the 12 most-starred repositories matching `eCall` and read every licence:
+
+- **Every permissively-licensed one is OFF-PLANE.** `vzroman/ecall` (9★, MIT) is batched calls
+  over **Erlang** distribution. `abdelazeem201/5-Stage-Pipeline-RISC-V-RV32I` (9★, MIT) matches
+  because **`ecall` is the RISC-V system-call instruction**. `i4Ds/ecallisto_ng` (3★, MIT) is a
+  **radio-astronomy** spectrometer. `charliehass/ecallen` (11★, GPL-3.0) is an **Allen Institute
+  for Brain Science** package. `eCaller/eCallerEpidemia*` (3×, GPL-3.0) is an **epidemics** app.
+- **Every on-plane one is unlicensed or unusable** — the three leaders carry **no licence file at
+  all** (**123★ between them**), and the two that do carry files carry a **non-commercial** licence
+  and a **counterfeit MIT**.
+
+⇒ ***!!! On this plane, sorting by stars and filtering for a permissive licence returns a set
+that is 100 % off-plane. The filter a studio would naturally apply — "MIT or Apache, most stars"
+— selects an Erlang library, a RISC-V teaching core and a radio telescope, and excludes every
+artefact that has anything to do with vehicles. !!!*** 📌 **The licence filter and the relevance
+filter are in opposition here. Apply them in series and the answer is empty; apply them in
+parallel and the answer is wrong.**
+
+### 🥇🥇 The obligated half, measured against the unobligated half
+
+Regulation (EU) 2015/758 puts the in-vehicle duty on the **manufacturer** and the PSAP-side duty
+on the **member state**. Count the open supply on each side:
+
+| side | who the duty binds | open supply measured |
+|---|---|---|
+| **in-vehicle** (MSD generation, in-band/PS transmission) | **the manufacturer** | **5 repos; 123★ with no licence file at all; 0★ of usable permissive supply** |
+| **receiving / transport** (SIP, IMS, PSAP, routing) | the member state | `signalwire/freeswitch` **5,358★**, `kamailio/kamailio` **3,019★** (GPL-2.0, read from file), `open5gs/open5gs` **2,839★** (AGPL-3.0), `herlesupreeth/docker_open5gs` **598★** (BSD-2-Clause), `freeswitch/sofia-sip` **360★** (LGPL-2.1) ⇒ **12,174★** |
+
+⇒ ***!!! `12,174 : 0` on usable permissive supply. This is the sharpest form of the obligated-half
+law this KB has measured — sharper than education's 16.50 : 1, because the obligated side's figure
+is not small, it is ZERO. !!!*** 🔵 **Engagement consequence: a client who must *comply* gets no
+starting point; a client who must *receive* inherits a mature, actively-maintained stack. Price the
+two sides differently, and say which side the client is on in the first paragraph of the proposal.**
+
+### 🔴 Four detectors of mine failed this pass. Every one produced a clean, convincing, wrong answer
+
+1. **`grep -i ecall` over this KB returns 323 hits; the word-bounded, case-sensitive count is 3.**
+   A **108× inflation**, every false hit from the substring in "**reCall**" — and this KB has a
+   *recall* plane (pase 24), so its own corpus is saturated with the superstring. Positive control
+   `automotive`=764, negative control=0.
+2. **Default branch assumed `main`.** Three of these repos are `master`. Every licence probe
+   returned 404 **for the wrong reason**, producing a perfect-looking "zero licence files" result.
+   **The `README.md` positive control returned 404 too, which is the only thing that caught it.**
+   📌 **`gh api repos/{owner}/{repo}` is DENIED in this session for unattached repos; resolve the
+   branch with `git ls-remote --symref` and never assume.**
+3. **md5 compared against an inherited sha256 constant.** Nearly published "same size, different
+   file" for an Apache-2.0 file that is **byte-identical** to the inherited one. See `repos/trending.md`.
+4. **Lowercase `version 2, June 1991`** returns **0** on a real GPL-2.0 file, because the canonical
+   header is **CAPS**. Same defect class as education's diacritics finding — **one byte of case
+   instead of one byte of accent.**
+
+📌 **The rule that survives all four: a probe that returns a clean zero has told you nothing until a
+control carrying the same shape returns non-zero.**
+
+### 🟢 The non-ASCII census, run as education's `p1077` nominated — and the channel is HEALTHY
+
+Education's §173 nearly published a false zero from de-accented queries. Run properly here, with
+every query paired to controls in the **same byte class**:
+
+| query | repos | positive control | negative control |
+|---|---|---|---|
+| `ЭРА-ГЛОНАСС` (Cyrillic) | **1** | `Привет` → **1,537** ✅ | `ЩЬЪЫЯЮЖЗнесуществуетззк` → **0** ✅ |
+| `緊急通報` (Japanese) | **16** | `日本語` → **8,045** ✅ | `ゑゐゟ存在però` → **0** ✅ |
+| `紧急呼叫` (Chinese) | **20** | `中文` → **88,448** ✅ | `囧囧囧不存在的词汇zzq` → **0** ✅ |
+| `Notruf` (German) | **107** | `Straßenverkehr` → **6** ✅ | `Zzqüäöß nichtvorhanden` → **0** ✅ |
+
+**All four positive controls non-zero, all four negative controls zero ⇒ the small counts are real
+supply, not instrument error.** 🟢 **`ЭРА-ГЛОНАСС` = 1 against latin `ERA-GLONASS` = 5: for a
+Russian-origin duty the LATIN transliteration is the better probe — the opposite of education's
+case, where only the accented native form worked. Both are now measured; neither generalises.**
+
+⚠️ **And a REFINEMENT of the inherited rule, learned the hard way: my intended German control
+`Fahrzeugüberwachung` returned 0.** It shares the byte class perfectly and still proved nothing,
+because the term is simply rare. **A positive control must be a term whose population you
+independently expect to be LARGE — not merely one that shares the encoding.** `Привет`, `日本語`
+and `中文` work because they are high-frequency words. One control is not enough; I needed two.
+
+### ⚠️ Declared on the agent tier
+
+- **No agent on this plane does anything agentic.** All seven rows are decoders, encoders, routers
+  and test harnesses. **There is no LLM-based or planning agent on the mandated-eCall plane at all**,
+  and this file says so rather than promoting a generic framework into the tier.
+- **The in-band modem is absent.** `"in-band modem"` → **0** repositories; `"NG eCall"` → **0**;
+  `"UNECE R144"` → **0**. The 3GPP in-band modem (TS 26.267) that every pre-2026 eCall depends on
+  **has no open implementation measurable here**.
+- **No LATAM- or North-America-origin artefact on this plane**, and no artefact of any origin that
+  implements the **packet-switched** path the 2026-01-01 duty requires, other than the 0★ MIT router.
 
 ## 2026-12-08 (twenty-fifth pass, pase 35) — the mandated-AEB agent tier: **the regulator proposed postponing its own rule eleven days ago, the instrument number returns ZERO repositories, and the plane's best artefact has ZERO stars** — because this is the first duty in this KB whose compliance artefact is not a file
 

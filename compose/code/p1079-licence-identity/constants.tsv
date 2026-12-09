@@ -1,0 +1,77 @@
+# p1079-licence-identity — licence constants measured on the mandated eCall plane
+# automotive pase 36 (twenty-sixth pass), 2026-12-09.
+# Channel: raw.githubusercontent.com/<slug>/<REAL default branch>/<file>, fetched with
+#   curl -s -o FILE -w '%{http_code}'   (curl -sI still inadmissible, 12th consecutive pass)
+# Default branch resolved with `git ls-remote --symref`, NOT assumed to be "main":
+#   `gh api repos/{owner}/{repo}` is DENIED in this session for unattached repos, and
+#   assuming "main" 404s every probe on a pre-2020 repo, which fabricates a clean but
+#   INVALID licence-absence result. Three repos here are "master".
+#
+# hash column = sha256 truncated to 12 hex chars. The inherited column name "raw_sha12"
+# in p1078/constants.tsv was ambiguous; it is sha256[:12]. CONFIRMED by reproducing
+# c71d239df917 on an unrelated owner. An md5[:12] comparison against these constants
+# manufactures a false "different file" — it was nearly published this pass.
+#
+# identity_* = the figure to compare. For Apache-2.0 it EXCLUDES the non-normative
+# "APPENDIX: How to apply the Apache License to your work." section, because that is
+# where two authentic variants differ while the whole-file BYTE COUNT stays equal.
+slug	licence_file	branch	api_spdx	raw_bytes	raw_sha256_12	family_read_from_file	identity_bytes	identity_sha256_12	usability	stars	pushed
+nadsat/ecall_audio	LICENSE	master	Apache-2.0	11357	c71d239df917	Apache-2.0 ("[]" appendix)	10174	69849221bfb9	PERMISSIVE	6	2019-06-30
+IETF-Hackathon/webrtc-e911-psap	LICENSE.txt	master	Apache-2.0	11357	b40930bbcf80	Apache-2.0 ("{}" appendix)	10174	69849221bfb9	PERMISSIVE	2	2017-03-30
+kamailio/kamailio	COPYING	master	NOASSERTION	16405	baabeacd7179	GPL-2.0	16405	baabeacd7179	COPYLEFT-ON-DISTRIBUTE	3019	2026-12-09
+dec112/ng112-js	LICENSE	main	AGPL-3.0	34520	57c8ff33c9c0	AGPL-3.0	34520	57c8ff33c9c0	COPYLEFT-ON-SERVE	6	2026-10-09
+dec112/viewer	LICENSE	master	GPL-3.0	32472	5220a7ab700b	GPL-3.0	32472	5220a7ab700b	COPYLEFT-ON-DISTRIBUTE	1	2026-11-19
+nemergent/NG112LIS	LICENSE	master	GPL-3.0	35141	589ed823e9a8	GPL-3.0	35141	589ed823e9a8	COPYLEFT-ON-DISTRIBUTE	5	2016-06-30
+dec112/pidf-lo-javascript	LICENSE	main	MIT	1075	5be5aa380eef	MIT	1075	5be5aa380eef	PERMISSIVE	1	2026-08-20
+dec112/vcard-xml-javascript	LICENSE	main	MIT	1075	5be5aa380eef	MIT	1075	5be5aa380eef	PERMISSIVE	1	2026-12-07
+dec112/app	LICENSE	master	MIT	1082	e14f396c7e75	MIT	1082	e14f396c7e75	PERMISSIVE	1	2022-12-08
+rizwan3659/ecall-router	LICENSE	main	MIT	1068	9abdd54d67d6	MIT	1068	9abdd54d67d6	PERMISSIVE	0	2026-09-22
+Yeely0162/Ecall	LICENSE	main	NOASSERTION	4709	272193c86b16	PolyForm-Noncommercial-1.0.0	4709	272193c86b16	FORBIDDEN	4	2026-10-13
+NhanLa13688/eCall	LICENSE	main	NOASSERTION	1257	8c2e4475a002	MIT-LOOKALIKE (counterfeit)	1257	8c2e4475a002	FORBIDDEN	4	2025-01-21
+ellanetworks/psap	LICENSE	main	NOASSERTION	2724	316d2fbdb28a	BUSL-1.1	2724	316d2fbdb28a	SOURCE-AVAILABLE	1	2026-12-08
+git/git	COPYING	master	GPL-2.0	18765	5b2198d1645f	GPL-2.0 (reference copy)	18765	5b2198d1645f	COPYLEFT-ON-DISTRIBUTE	-	-
+#
+# ---- Apache-2.0: SIZE IS NOT AN IDENTITY, proven inside one family -----------
+# Two authentic Apache-2.0 files, BOTH exactly 11357 B, DIFFERENT sha256:
+#     c71d239df917  nadsat/ecall_audio             (also autowarefoundation/autoware,
+#                                                   ethyca/fides, walt-id/waltid-identity)
+#     b40930bbcf80  IETF-Hackathon/webrtc-e911-psap
+# The whole difference is 4 bytes on 2 lines, both INSIDE the appendix:
+#     line 181:  brackets "[]"                   vs  brackets "{}"
+#     line 189:  Copyright [yyyy] [name ...]     vs  Copyright {yyyy} {name ...}
+# Each substitution is 1 byte for 1 byte, so the LENGTH is identical. Strip the
+# appendix (line 178 onward) and both are 10174 B / 69849221bfb9, BYTE-IDENTICAL.
+# => A size-keyed detector calls them the same file; a whole-file-hash detector
+#    calls them different licences. BOTH ARE WRONG. They are the same licence and
+#    they are not the same bytes. Use identity_sha256_12.
+# => The inherited constant "Apache-2.0 == 11357 B / c71d239df917" is ONE of at
+#    least two equal-length variants. A future pass measuring 11357/b40930bbcf80
+#    and concluding "not Apache-2.0" would be wrong. Both are recorded above.
+#
+# ---- NOASSERTION is not a licence state --------------------------------------
+# Four files above carry it, and they occupy four INCOMPATIBLE commercial positions:
+#     Yeely0162/Ecall     PolyForm Noncommercial 1.0.0   commercially FORBIDDEN
+#     NhanLa13688/eCall   counterfeit MIT, field-of-use  not open source at all
+#     ellanetworks/psap   Business Source License 1.1    source-available, on a clock
+#     kamailio/kamailio   GPL-2.0                        ordinary, usable copyleft
+# The field reports the absence of a MATCH, not the content of the file.
+#
+# ---- what does NOT explain the matcher failure (measured) --------------------
+# A bespoke preamble alone does NOT: dec112/ng112-js carries 1900 B of prepended
+# text and is still reported AGPL-3.0. A missing "How to Apply These Terms"
+# appendix alone does NOT: dec112/viewer and nemergent/NG112LIS both lack it and
+# are still reported GPL-3.0. kamailio/kamailio has BOTH defects at once (1283 B
+# prepended AND 3637 B shorter than the git/git reference copy) and is the one
+# reported NOASSERTION. WHICH FACTOR IS DECISIVE IS UNMEASURED AND NOT ASSERTED.
+#
+# ---- the counterfeit MIT, decomposed to the byte -----------------------------
+# NhanLa13688/eCall LICENSE opens with the canonical MIT grant paragraph and closes
+# with the canonical MIT warranty paragraph. Between them the canonical conditions
+# sentence (127 B) has been DELETED and replaced by 337 B of hand-written terms:
+#     +210 B raw   (337 - 127)
+#     +205 B after whitespace normalisation  -> 1225 B vs the KB's 1020 B constant
+# The substituted terms include a FIELD-OF-USE restriction ("4. No evil use. If you
+# use this software for unethical purposes...") and a credit-in-publications demand.
+# A field-of-use clause is not open source. Every detector keyed on the GRANT
+# ("Permission is hereby granted, free of charge") classifies this file as MIT.
+# THE DISCRIMINATOR IS THE CONDITIONS SENTENCE, NOT THE GRANT.

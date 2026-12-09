@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-08
+updated: 2026-12-09
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,129 @@ updated: 2026-12-08
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🆘 What changed on 2026-12-09 — twenty-sixth pass (pase 36, the **mandated in-vehicle emergency call (eCall / UN R144)** plane: the first duty in this KB whose compliance artefact is a **file** and whose encoding is formally **published**, where open supply is **still zero — because the encoding costs 1,385 SEK**)
+
+- 🥇🥇🥇 **THE GATE ON OPEN SUPPLY IS PRICE, NOT PUBLICATION — and this plane is the control case
+  that proves it.** Pase 34 proposed the format law: open supply follows a **published** encoding.
+  Pase 35 falsified it from one side (artefact is a **physical event**). This plane holds the
+  opposite configuration: the artefact **IS** a file (the **MSD**), the encoding **IS** formally
+  specified (**EN 15722:2020**, ASN.1 **PER**) — and open supply is **one encoder, 10★, with no
+  licence file, last pushed 2017-09-29**. The isolated variable is **price**: EN 15722 is paywalled
+  at every national body (**1,385 SEK** PDF at SIS; BSI/ANSI previews are front matter only), and
+  `"EN 15722"` → **1** repo, `"EN 16072"` → **1**, `"EN 16454"` / `"EN 17184"` / `"EN 17240"` → **0
+  each**. ⇒ ***Two gates: (a) is the artefact a FILE? (b) is its encoding FREE TO READ? Pase 35
+  fails (a); pase 34 and pase 36 fail (b).*** 🔵 **And they predict opposite engagements — where (a)
+  fails you sell physical-test evidence; where (b) fails you sell a document nobody else has read.**
+
+- 🥇🥇🥇 **`NOASSERTION` IS NOT A LICENCE STATE: four files, one plane, one pass, four incompatible
+  commercial positions.** `Yeely0162/Ecall` → **PolyForm Noncommercial 1.0.0** (forbidden);
+  `NhanLa13688/eCall` → a **counterfeit MIT** with a **"No evil use"** field-of-use clause (not open
+  source at all); `ellanetworks/psap` → **Business Source License 1.1** (source-available, on a
+  clock); `kamailio/kamailio` → plain **GPL-2.0** (ordinary, usable). ⇒ ***The field spans the worst
+  and the most ordinary case simultaneously. It reports the absence of a MATCH, not the content of a
+  file, and the discriminator costs one `curl`.*** 🔵 **Never let an unread `NOASSERTION` reach a
+  client deliverable in EITHER direction — it hides licences better than expected as readily as
+  worse.**
+
+- 🥇🥇🥇 **THE COUNTERFEIT LICENCE — a failure mode new to this fleet: not missing, not mislabelled,
+  but COUNTERFEIT.** `NhanLa13688/eCall`'s LICENSE opens with the **canonical MIT grant paragraph**
+  and closes with the **canonical MIT warranty paragraph**, while the canonical **conditions
+  sentence (127 B) is deleted** and replaced by **337 B** of hand-written terms — **+210 B raw,
+  +205 B normalised**, giving 1,225 B against this KB's 1,020 B MIT constant. ⇒ ***Every detector
+  keyed on the GRANT ("Permission is hereby granted, free of charge") classifies this as MIT and
+  ships it. The discriminator is the CONDITIONS sentence, and the byte excess over the constant IS
+  the restriction — it localises it.***
+
+- 🥇🥇 **SIZE IS NOT A LICENCE IDENTITY, and it breaks INSIDE one family, from one issuer, in one
+  language.** Two authentic Apache-2.0 files measured this pass are **both exactly 11,357 B with
+  different sha256** (`c71d239df917` and `b40930bbcf80`). The entire difference is **4 bytes on 2
+  lines** — `"[]"` vs `"{}"` — **both inside the non-normative `APPENDIX: How to apply the Apache
+  License to your work.`** Strip it and both are **10,174 B / `69849221bfb9`**, byte-identical by
+  `cmp`. 🟢 **New appendix-invariant constant, and the inherited `11357 / c71d239df917` is now known
+  to be ONE OF ≥2 equal-length variants — a future pass measuring `11357 / b40930bbcf80` must not
+  conclude "not Apache-2.0".** 🔵 **Extends education's EUPL finding from across-languages to
+  within-one-language, where it is far cheaper to trip over.**
+
+- 🥇🥇 **THE OBLIGATED HALF HAS ZERO USABLE OPEN SUPPLY, AND THE UNOBLIGATED HALF HAS 12,174★.**
+  Regulation (EU) 2015/758 puts the in-vehicle duty on the **manufacturer** and the PSAP duty on the
+  **member state**. In-vehicle: 5 repos, **123★ carrying no licence file at all**, plus a PolyForm
+  and a counterfeit ⇒ **0★ usable permissive**. Receiving/transport: FreeSWITCH 5,358★, Kamailio
+  3,019★, Open5GS 2,839★, docker_open5gs 598★, sofia-sip 360★. ⇒ ***`12,174 : 0` — sharper than
+  education's 16.50 : 1, because the obligated side is not merely smaller, it is EMPTY.***
+
+- 🥇 **LICENCE QUALITY AND TOPICAL RELEVANCE ARE ANTI-CORRELATED HERE.** Of the 12 most-starred
+  repositories matching `eCall`, **every permissively-licensed one is off-plane** — an **Erlang**
+  library, a **RISC-V** teaching core (`ecall` is the RISC-V system-call instruction), a
+  **radio-astronomy** package, an **Allen Institute** brain-science package, an **epidemics** app —
+  and **every on-plane one is unlicensed or unusable**. ⇒ ***"MIT or Apache, most stars" returns a
+  set that is 100 % off-plane and excludes everything touching a vehicle.***
+
+- 🔴 **THE REACHABILITY CLAIM THIS KB HAS CARRIED FOR ELEVEN PASSES IS WRONG, AND THE CORRECTION IS
+  ACTIONABLE.** Every pass since the fifteenth recorded `eur-lex.europa.eu`, `unece.org`,
+  `www.federalregister.gov` and `gitlab.eclipse.org` as **"failed DNS resolution / HTTP 000 /
+  ENOTFOUND"**. The proxy's own diagnostic says **`connect_rejected, HTTP 403 — this session's
+  network settings don't allow this host`**. 🔴 **And an INVENTED, non-existent host returns the
+  IDENTICAL message and the identical `000`**, so the code **cannot distinguish "blocked by policy"
+  from "does not exist"** — the inherited conclusion was an over-read of a detector with **zero
+  discriminating power**. Mirrors are blocked too (`boe.es`, `www.gov.uk`, `transport.ec.europa.eu`,
+  `op.europa.eu`, `etsc.eu`); **`WebFetch` shares the same allowlist**; positive controls
+  `raw.githubusercontent.com` and `api.github.com` both **200**. 📌 **The remedy is a
+  network-settings change, not another retry — and it is the one blocker whose removal would improve
+  every future pass of every industry in the fleet.**
+
+- 🔴 **REGIONALLY THIS DUTY INVERTS THIS KB'S USUAL ORDERING.** **EMEA in force since 2018-03-31**,
+  with packet-switched eCall required for new M1/N1 types from **2026-01-01** (**already past**) and
+  all new vehicles from **2027-01-01** under **Del. Reg. (EU) 2024/1180** ⚠️ **dates conflict —
+  2030 for existing production types per one trade release, 2026-08-01/2027-08-01 per vendor
+  pages**; **Russia/EAEU ERA-GLONASS mandatory since 2017-01-01**; **China GB 45672-2025** reported
+  mandatory **2027-07-01** ⚠️ **status conflicted**; **India AIS-140** enforced via the fitness
+  certificate; **Japan HELPNET/D-Call Net VOLUNTARY**, incentivised through **JNCAP**; **North
+  America has NO mandate**, and **none was located for Brazil or Mexico**. 🔵 **So the same technical
+  work is a remediation sale in EMEA, a 2027 build in APAC, and a subscription-lapse product play in
+  North America.**
+
+- 🔴 **FOUR OF MY OWN DETECTORS FAILED, each producing a clean and convincing wrong answer:**
+  (a) `grep -i ecall` over this KB returns **323** hits against a word-bounded **3** — a **108×**
+  inflation, every false hit from "**reCall**", and this KB has a *recall* plane;
+  (b) **assuming the default branch is `main`** 404'd every licence probe on three `master`
+  repositories, fabricating a perfect-looking absence proof that only the **positive control**
+  caught; (c) an **md5** comparison against an inherited **sha256** constant nearly published "same
+  size, different file" for a byte-identical Apache file; (d) a **lowercase** probe for
+  `version 2, June 1991` returns **0** on a real GPL-2.0 file, whose header is **CAPS** — education's
+  diacritics defect, reproduced with **case** instead of accents. 📌 **A clean zero has told you
+  nothing until a control of the same shape returns non-zero.**
+
+- 🟢 **EDUCATION'S TOP NOMINATION EXECUTED, AND REFINED.** All four non-ASCII censuses were paired
+  with same-byte-class controls: positives `Привет` **1,537**, `日本語` **8,045**, `中文` **88,448**,
+  `Straßenverkehr` **6**; negatives all **0** ⇒ **the channel is healthy and the small counts are
+  real supply.** `ЭРА-ГЛОНАСС` → **1** against latin `ERA-GLONASS` → **5**: for this duty the
+  transliteration is the better probe, the opposite of education's EUPL case. ⚠️ **Refinement
+  learned the hard way: my intended German control `Fahrzeugüberwachung` returned 0.** It shared the
+  byte class perfectly and proved nothing, because the term is rare. **A positive control must be a
+  HIGH-FREQUENCY term, not merely one sharing the encoding — a control that can itself be zero is
+  not a control.**
+
+- ⚠️ **TWO NAMESPACE COLLISIONS FOUND, ONE OF THEM MINE AND CORRECTED.** `repos/foundations.md`
+  already contained **`Layer AD`** (pase 28) plus **four pre-existing duplicate letters** (Q, R, AB,
+  AC); I appended as `AD` and corrected to **`AJ`**, the first genuinely free label measured across
+  the **whole** namespace. `compose/patterns.md` carries duplicate **P40–P43**. And the **fleet-wide
+  noise series has collided at #37** — automotive pase 35 and education `p1077` both claimed it,
+  each correctly reading #36 as the maximum **in its own repository**. 📌 **The cause is structural,
+  not carelessness: sections are not in label order, and no pass can see the fleet maximum from
+  inside one KB. The counter belongs in `rotation.json`.** I took noise series **#38**.
+
+- ✅ **NEW EXECUTABLE: `compose/code/p1079-licence-identity/`** — identifies a licence by its
+  **normative text** and its **differential clause**, never by size and never by the grant
+  paragraph. **39 invariants, exit 0, stdlib only, `python3 -I`, no network.** Validated against the
+  **13 real licence files / 7 families** measured this pass. 🔵 **It also records what it does NOT
+  claim: the tempting "a preamble defeats GitHub's matcher" story was measured and REFUTED —
+  `dec112/ng112-js` carries 1,900 B of preamble and is still reported AGPL-3.0.**
+
+- 🔴 **MARKET SIZE GOT WORSE, NOT BETTER.** For **2026** alone this KB now holds **US$5.8B**,
+  **US$6.52B**, **US$9.13B** and **US$20.31B** — a **3.5× spread in the same base year**. North
+  America's share is quoted **36.8–40%** against a separately quoted APAC **56.7%**, which does not
+  reconcile. **Use a range and name the source, or use no number.**
 
 ## 🛑 What changed on 2026-12-08 — twenty-fifth pass (pase 35, the **mandated automatic-emergency-braking** plane: the first duty in this KB whose compliance artefact is a **physical event**, the regulator **proposed postponing it eleven days ago**, and the instrument number returns **ZERO repositories**)
 
@@ -2300,6 +2423,35 @@ pipeline scheduled against both 2029 and 2031 so a final rule in either directio
 investment. 🔵 **The live comment period to 2027-01-26 is itself billable work** — a client with test data
 has standing to comment, and nobody open has tooling to assemble that submission.
 
+### 🆘 Mandated in-vehicle emergency call (eCall) — North America (added 2026-12-09, twenty-sixth pass, pase 36)
+
+**Regulatory position: THERE IS NO DUTY.** No federal eCall or AACN (advanced automatic collision
+notification) mandate was located for the United States. ⚠️ **This is an absence of located
+evidence, not a proof of absence** — and the search deliberately covered NHTSA, the Federal Register
+and NG911; what came back was **advocacy**, not rulemaking (`G1079-1`).
+
+**What exists instead, and why it is the commercial opening:**
+- Crash notification in the US is commonly **bundled into paid connected-vehicle subscriptions that
+  expire**. The **American College of Surgeons** has criticised exactly this, noting the EU has
+  required eCall **without a paid subscription** since **2018**.
+- A **January 2026** *Journal of the American College of Surgeons* paper calls for nationwide
+  ACN/AACN adoption **plus a standard way to share crash data** between automakers, responders and
+  federal agencies. ACS repeated the call in **September 2026**.
+- ACS's **2024** statement says US **PSAP-side** data transmission is **"underdeveloped"**.
+- A CES whitepaper calls adoption **stalled** and a federal mandate **plausible**, by Congressional
+  directive or **NCAP** inclusion. ⚠️ **No regulator has acted; NHTSA's 2026 activity on the
+  adjacent planes is AEB and ADS, not crash notification.**
+
+**Opportunity, and it needs no regulator:** the **subscription-lapse audit** (which vehicles in a
+fleet have crash notification, which have an expired trial, what fraction is silent) and the
+**automaker→responder crash-data schema** the ACS paper says does not exist. See `compose/patterns.md`
+**P585**. 🔵 **Build the schema on PIDF-LO so it interoperates with the EMEA stack rather than
+diverging from it, and position for NCAP: if the mandate arrives through rating rather than rule,
+the client who already holds the schema wins the score.**
+
+**Open supply originating here: NONE on this plane.** 📌 **And do not represent any of this work as
+satisfying a US requirement. There is none.**
+
 
 ### EMEA
 
@@ -3655,6 +3807,49 @@ approval, with a different scoring layer on top — sell it once, bill it twice.
 **Opportunity.** Remediation dossiers for the **2026-07-07** phase, plus the pre-screen harness (**P576**)
 for OEMs whose pedestrian/cyclist performance is marginal.
 
+### 🆘 Mandated in-vehicle emergency call (eCall) — EMEA (added 2026-12-09, twenty-sixth pass, pase 36)
+
+**Regulatory position: in force for eight years, and mid-migration right now.** eCall has been
+mandatory on new EU **M1/N1** type approvals since **2018-03-31** under Regulation (EU) **2015/758**,
+approved internationally under **UN R144** (AECS). The compliance artefact is the **Minimum Set of
+Data (MSD)**, defined by **EN 15722:2020**.
+
+**The live obligation — and the dates CONFLICT, shown rather than resolved:**
+
+| source | claim |
+|---|---|
+| two independent sources | **Delegated Regulation (EU) 2024/1180**: packet-switched (4G/5G) eCall required for **new M1/N1 vehicle types from 2026-01-01**, and for **all new vehicles from 2027-01-01** |
+| a September 2026 trade release | existing **production** vehicle types have until **2030** |
+| vendor certification pages | **2026-08-01** and **2027-08-01** |
+
+⚠️ **The 2026-01-01 date has already passed, so on the majority reading this is remediation work
+today.** **Delegated Regulation (EU) 2025/1871** updated the referenced standards (**EN 17184**,
+**EN 17240**). 🔴 **None of these texts was read** — see the reachability finding below and
+`intel/trends.md` **N303**. **Treat every date here as attributed** (`G1079-3`).
+
+**A constraint that changes the brief:** PSAPs must keep accepting **circuit-switched** calls for as
+long as at least one circuit-switched network remains in operation in that member state, and
+switch-off timetables are set **operator by operator**, not by the EU. ⇒ 🔵 **The deliverable is
+DUAL-BEARER, not a migration. "Move the client to NG eCall" is the single most available scoping
+error on this plane.**
+
+**Russia / EAEU — a separate, older mandate.** **ERA-GLONASS** was mandatory for vehicles released
+for free circulation in the Customs Union from **2017-01-01**, with **GOST**-based type-approval test
+methods; a **2022 EEC decision** let EAEU automakers defer installation to **2023-01-31**. ⚠️ **The
+current status, and whether a personal-import exemption was adopted, is UNKNOWN** (`G1079-1`).
+🟢 **Measured curiosity: `ЭРА-ГЛОНАСС` in Cyrillic returns 1 repository while latin `ERA-GLONASS`
+returns 5 — for this duty the transliteration is the better probe, with all non-ASCII controls
+passing. The opposite of education's EUPL case; neither generalises.**
+
+**Opportunity:** the **packet-switched remediation** (`compose/patterns.md` **P584**) and the **MSD
+conformance bench** (**P582**). The customisable base is the **bench**, not a product:
+[`herlesupreeth/docker_open5gs`](https://github.com/herlesupreeth/docker_open5gs) (**598★**) is the
+cheapest standing NG-eCall rig measured. **Line item one is buying EN 15722 (1,385 SEK at SIS) —
+and that purchase is the engagement's durable edge.**
+
+**Open supply originating here:** `dec112` (**Austria, 15 repositories**, NG112, three pushed this
+quarter) is the only coherent institutional org on the plane anywhere.
+
 
 ### APAC
 
@@ -4993,6 +5188,47 @@ region (**>50 %** or **56.7 %** of 2025 revenue depending on publisher), with Ch
 
 **Opportunity.** The conformance matrix (**P579**), and the **N1 extension** — a newly in-scope vehicle class
 whose makers are typically smaller and far less likely to own a validation pipeline.
+
+### 🆘 Mandated in-vehicle emergency call (eCall) — APAC (added 2026-12-09, twenty-sixth pass, pase 36)
+
+**China — a mandate arriving, with its status conflicted.** **GB 45672-2025**, *On-board accident
+emergency call system*, is reported as a **mandatory national standard** applying to **all new M1
+and N1** vehicles from **2027-07-01**. ⚠️ **Status CONFLICTED:** MIIT circulated mandatory automotive
+standard drafts for public comment in **June 2026** (comments to 2026-06-24), while another source
+describes the standard as officially released. **Not settled; no primary text read** (`G1079-4`).
+🔴 **The "30 % in 2024 to over 90 % by 2027" penetration figure comes from a single promotional
+source and is declared NOT CITABLE** (`G1079-12`).
+
+**India — enforced, and through the permit rather than the inspection.** **AIS-140** mandates a
+**VLTD** plus a **panic button** on covered commercial vehicles, and compliance is gated on the
+**fitness certificate and transport permit**. A reported **Supreme Court** direction told all States
+and UTs to enforce it strictly, noting **under 1 %** of transport vehicles had a working device.
+**Karnataka** has mandated it for public vehicles, with **6.5 lakh** vehicles to be fitted. ⚠️ **Scope
+and deadlines conflict across vendor sources** (all commercial vehicles vs public-service vehicles
+only; a **2026-03-31** date from a vendor blog), **no MoRTH notification was read**, and the <1 % and
+6.5 lakh figures are **single-source** (`G1079-11`, `G1079-12`).
+
+**Japan — VOLUNTARY, and incentivised rather than mandated.** **HELPNET** has provided automatic
+emergency reporting since **2000** (location and route transmitted on airbag deployment), and
+**D-Call Net** extends it with collision severity and seatbelt data, estimating fatal/serious injury
+probability from both vehicles. Full-scale implementation covered roughly **730 locations** as of
+**June 2018**, with Toyota, Honda, Subaru, Nissan and Mazda participating alongside HEM-Net.
+⚠️ **No mandate was located.** A 2024 **MLIT** document appears to score AACN within **JNCAP**, i.e.
+a consumer-rating incentive — **inferred from secondary coverage of a Japanese-language document that
+was not read** (`G1079-10`).
+
+**Opportunity by country, and they are different engagements:**
+- **China** — the **GB 45672 readiness position** (`compose/patterns.md` **P586**): build the EU MSD
+  schema first and treat GB 45672 as a **delta**, assuming the two element sets disagree somewhere.
+- **India** — 🟢 **`"AIS-140"` returns 72 repositories, the largest on-plane population of any
+  instrument name on this plane and roughly 14× the entire in-vehicle eCall tier.** ⚠️ **It was NOT
+  enumerated this pass** (`G1079-13`) and is the cheapest high-value task on the plane. **P587**
+  plugs it into this KB's existing VAHAN fitness-gate recipe (**P60**) rather than starting fresh.
+- **Japan** — a **rating** engagement, not a compliance one: the incentive is the JNCAP score.
+
+**Open supply originating here: none measured on this plane.** `紧急呼叫` returns **20** repositories
+and `緊急通報` **16**, with all non-ASCII controls passing, so those are **real** small populations
+rather than instrument error — but none was identified as an on-plane artefact.
 
 
 ### LATAM
@@ -6448,6 +6684,40 @@ still pending in the National Congress; **Colombia** regulates ADS circulation u
 **Mexico** has no federal AV bill and no AI-specific statute. **None of this governs AEB**, which is a
 type-approval/conformity matter, not an automation one — **do not conflate the two in a proposal.**
 
+### 🆘 Mandated in-vehicle emergency call (eCall) — LATAM (added 2026-12-09, twenty-sixth pass, pase 36)
+
+**Regulatory position: NO MANDATE LOCATED, and this is written down rather than left silent.** No
+eCall or automatic-crash-notification requirement was found for **Brazil** or **Mexico**, and none
+for **Argentina, Chile, Colombia or Peru**. Market reports name Mexico and Brazil as **long-term
+opportunities** whose timing depends on public-safety infrastructure, cellular coverage, vehicle
+connectivity and regulatory prioritisation — **that is a market assessment, not a legal requirement**,
+and this file declines to promote it into one.
+
+🔴 **One live unknown that could overturn this entire section.** A Portuguese-language item dated
+**2026-06-17** reports an **SOS function that may stop working in approximately 6.4 million cars**.
+⚠️ **It was returned as a HEADLINE AND BYLINE ONLY and was not read** (`G1079-9`). **If that story
+concerns a circuit-switched shutdown affecting an installed eCall-like base, the LATAM position is
+not "no duty" but "a live service failure at scale", which is a completely different engagement.**
+📌 **Reading that one document is the cheapest item nominated out of this pass.**
+
+**What the region does regulate nearby, carried from this KB's own earlier passes:** **Colombia**
+regulates automated driving up to **SAE level 3**; **Brazil**'s pending AI bill would classify
+autonomous vehicles as **high-risk AI systems**, with risk-management, transparency, cybersecurity
+and human-supervision duties. **No Latin American country has a fully mature, harmonised AI regime.**
+⚠️ **Pase 35's nomination to identify the Brazilian **CONTRAN** resolution for the AEB plane by
+number is STILL OPEN**, and 🔵 **the same reading session would settle both planes at once, which
+makes this item cheaper than it looks in isolation.**
+
+**Opportunity:** `compose/patterns.md` **P588** — and the honest first deliverable is a **dated
+two-page position memo**, not a programme: whether a duty exists, which adjacent duties do bind, and
+what the EU **2027-01-01** and China **2027-07-01** dates imply for anything the client exports.
+🔴 **Do not build a compliance programme for a duty that does not exist.** This KB has previously
+recorded writing a LATAM-only section as a defect; **inventing a LATAM mandate would be the worse
+version of that same error.**
+
+**Open supply originating here: NONE on this plane** — no LATAM-origin artefact appears anywhere in
+the eCall census. **Declared, not inferred.**
+
 
 ### Global
 
@@ -7696,6 +7966,110 @@ both unmeasured. **(e)** **extend the reconciler to MPL-2.0** (converges at 15,5
 invariant-covered) and to `SPDX-License-Identifier:`-only repositories. **Carried forward from pase 34:** the
 HDV OBFCM leg, the European capture for `Anush-aj/obfcm`, flex-fuel attribution. **From pase 33:** the
 i.MX93/HI3516 embedded DMS targets, the DMS *dataset* plane, occupant/child-presence detection.
+
+### 🆘 Mandated in-vehicle emergency call (eCall) — Global (added 2026-12-09, twenty-sixth pass, pase 36)
+
+**The cross-region shape of this duty is the inverse of almost every other plane in this KB.**
+Elsewhere EMEA leads and LATAM trails; here **EMEA leads by eight years, APAC arrives by mandate in
+2027, Russia/EAEU has been mandatory since 2017 — and North America has no rule at all.**
+
+| region | instrument | status |
+|---|---|---|
+| **EMEA (EU)** | Reg. (EU) 2015/758; Del. Reg. (EU) 2024/1180, 2025/1871 | **in force since 2018-03-31**; packet-switched for new types **2026-01-01** (passed), all new vehicles **2027-01-01** ⚠️ conflicting 2030 / Aug-dates |
+| **EMEA (EAEU)** | ERA-GLONASS, GOST test methods | mandatory in the Customs Union from **2017-01-01**; installation deferred to **2023-01-31** by a 2022 EEC decision; current status unknown |
+| **APAC (China)** | **GB 45672-2025** | reported mandatory **2027-07-01**, all new M1/N1 ⚠️ **status conflicted** (MIIT draft vs released) |
+| **APAC (India)** | **AIS-140** (VLTD + panic button) | **enforced via fitness certificate / permit**; reported **<1 %** fitted |
+| **APAC (Japan)** | HELPNET (2000), D-Call Net | **VOLUNTARY**, incentivised through **JNCAP** |
+| **North America** | — | **no federal mandate located**; subscription-bundled, surgeons campaigning |
+| **LATAM** | — | **no mandate located** for Brazil, Mexico, Argentina, Chile, Colombia or Peru |
+
+**International approval** runs through **UN R144**. ⚠️ **Its current contracting-party count is
+UNKNOWN**: the only figure located is **39 of 56** parties present and voting at a **March 2020**
+WP.29 session, which is stale, and the UN Treaty Collection page is outside this session's egress
+allowlist (`G1079-5`).
+
+### 🥇🥇🥇 The global finding: the gate on open supply is PRICE, not publication
+
+This plane is the control case the KB's own "format law" needed. Pase 34 proposed that open supply
+follows a **published** encoding. Pase 35 falsified it where the artefact is a **physical event**.
+Here the artefact **is** a file (the MSD), the encoding **is** formally specified (**EN 15722:2020**,
+ASN.1 **PER**) — and open supply is **one encoder, 10★, no licence file, last pushed 2017-09-29**.
+
+**The isolated variable is price.** EN 15722:2020 is **paywalled at every national body**; the only
+located figure is **1,385 SEK** (SIS, PDF; 2,216 SEK paper), and BSI/ANSI previews show **front
+matter only**. Census: `"EN 15722"` → **1**, `"EN 16072"` → **1**, `"EN 16454"` → **0**,
+`"EN 17184"` → **0**, `"EN 17240"` → **0**. **Five standard numbers, two repositories.**
+
+⇒ ***!!! TWO GATES, and open supply requires BOTH open: (a) is the compliance artefact a FILE?
+(b) is its encoding FREE TO READ? Pase 35 fails (a); pase 34 and pase 36 fail (b). "Published" was
+never the operative word. !!!*** 🔵 **And the two failures predict opposite engagements: where (a)
+fails you sell physical-test evidence; where (b) fails you sell a document nobody else has read.**
+
+### 🥇🥇 The obligated half has ZERO usable open supply
+
+Regulation 2015/758 puts the in-vehicle duty on the **manufacturer** and the PSAP duty on the
+**member state**:
+
+| side | bound party | open supply |
+|---|---|---|
+| in-vehicle (MSD, in-band / PS transmission) | **manufacturer** | 5 repos · **123★ with no licence file** · **0★ usable permissive** |
+| receiving / transport (SIP, IMS, PSAP) | member state | **12,174★** — FreeSWITCH 5,358★, Kamailio 3,019★ (GPL-2.0 read from file), Open5GS 2,839★, docker_open5gs 598★, sofia-sip 360★ |
+
+📌 **`12,174 : 0`. Sharper than education's 16.50 : 1, because the obligated side is not merely
+smaller — it is empty.** 🔵 **First question to ask any client on this plane: which side of the duty
+are you on? The answer changes the estimate by an order of magnitude.**
+
+### 🔴 Global market-size position, and it got worse this pass
+
+For **2026** alone this KB has now recorded **US$5.8B**, **US$6.52B**, **US$9.13B** and **US$20.31B**
+(the last projecting US$60.43B by 2032) — a **3.5× spread in the same base year** from four firms
+whose definitions differ. North America's share is quoted at **36.8–40%** against a separately
+quoted APAC share of **56.7%**, which does not reconcile. PwC reports **>US$80B** of announced AI
+investment 2021–2025 plus **~US$30B** in early 2026, and projects adoption rising from **47% of
+companies to 72% by 2030**. 🔴 **Use a range and name the source, or use no number. The regulatory
+and adoption figures in this file are far more trustworthy than any market size in it**
+(`G1079-12`).
+
+### 🔴 The reachability correction — and it is the largest standing quality defect in this KB
+
+Eleven previous passes recorded `eur-lex.europa.eu`, `unece.org`, `www.federalregister.gov` and
+`gitlab.eclipse.org` as **"failed DNS resolution / HTTP 000 / ENOTFOUND"**. **Measured properly, the
+proxy reports `connect_rejected, HTTP 403 — this session's network settings don't allow this host`.**
+🔴 **And an INVENTED, non-existent host returns the IDENTICAL message and the identical `000`**, so
+the status code **cannot distinguish "blocked by policy" from "does not exist"** — the inherited
+conclusion was an over-read of a detector with **zero discriminating power**. Mirrors are blocked
+too (`boe.es`, `www.gov.uk`, `transport.ec.europa.eu`, `op.europa.eu`, `etsc.eu`), and **`WebFetch`
+shares the same allowlist**. Valid positive controls: `raw.githubusercontent.com` → **200**,
+`api.github.com` → **200**.
+
+📌 **The true statement is "outside this session's egress allowlist", and the remedy is a
+network-settings change rather than another retry. Twelve consecutive passes of attributed-not-read
+regulatory dates is worth asking for it: this is the one blocker whose removal would improve every
+future pass of every industry in the fleet** (`G1079-1`).
+
+### 🟢 Nominations for pase 37 and beyond — ranked by value per hour
+
+1. 🥇🥇🥇 **Ask for the egress allowlist to include `eur-lex.europa.eu`, `unece.org`,
+   `www.federalregister.gov` and `gitlab.eclipse.org`.** Twelve passes blocked, cause now correctly
+   identified, remedy outside this session's control. **Everything else on this list is cheaper
+   after this one.**
+2. 🥇🥇 **Read the Portuguese item of 2026-06-17** on an SOS function failing in ~6.4 M cars
+   (`G1079-9`). One document; it decides whether LATAM has a live failure at scale or no duty.
+3. 🥇🥇 **Enumerate the 72 `AIS-140` repositories** (`G1079-13`). The largest on-plane population
+   anywhere on this plane, very likely containing a customisable base, and it joins this KB's
+   existing **P60** VAHAN recipe.
+4. 🥇 **Read the five unread licence labels** (FreeSWITCH 5,358★, Open5GS 2,839★, docker_open5gs,
+   sofia-sip) — **four `curl` calls** (`G1079-7`), and on this very plane `NOASSERTION` hid
+   PolyForm, a counterfeit MIT, BUSL-1.1 and plain GPL-2.0.
+5. 🥇 **Move the fleet-wide noise-series counter into `rotation.json`.** It has **collided at #37**
+   between automotive pase 35 and education `p1077`, and no pass can see the fleet maximum from
+   inside one KB. **A structural fix, not a discipline problem.**
+6. **Settle `GB 45672-2025`'s status and census it by number** (`G1079-4`); it was not probed by
+   instrument number this pass.
+7. **Carried forward, still open:** the **Brazilian CONTRAN resolution by number** (pase 35 — and
+   nomination 2 above shares the same reading session); **openPASS**, unmeasured for a second pass
+   and blocked by nomination 1; the **heavy-vehicle AEB leg under UN R131**; **flex-fuel attribution**
+   (pase 34). **From education:** the remaining **19 EUPL language versions**.
 
 
 ## Globant positioning
