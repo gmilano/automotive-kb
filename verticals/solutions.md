@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -2007,3 +2007,48 @@ precisely because the open-source world structurally has not read it.**
   FreeSWITCH's `NOASSERTION` — and on this very plane `NOASSERTION` covered **PolyForm
   Noncommercial**, a **counterfeit MIT**, **BUSL-1.1** and plain **GPL-2.0**. **An unread
   `NOASSERTION` must not reach a client deliverable in either direction.**
+
+## 🔧 New on 2026-12-10 (twenty-seventh pass, pase 37) — mandated RMI access: **the workshop-platform tier is the emptiest this KB has measured since the PTI station, and the platform that actually serves the plane is a TELEMATICS server that never mentions the regulation**
+
+**The category the duty creates** is a *garage management system that can hold an accreditation* —
+operator record, authorised-technician roster, token custody, audit trail of every security-related
+lookup. **It has no open member.** Measured rather than assumed:
+`garage management system vehicle repair` → **27 repositories**,
+`workshop management automotive repair orders` → **5**. 🔴 **Read by name, the 27 are student and
+portfolio projects: the most-starred is `Hazrat-Ali9/Car-Service-Frontend` at 87★ with NO LICENCE
+OBJECT, and the rest sit at 0–1★ (`AutoFix-Garage`, `Abe-Garage`,
+`Vehicle-Repairing-Garage-Management-System`, `smart-garage-management-system` at 5 KB). Of the 5,
+one is GPL-3.0 at 71 KB and one is `NOASSERTION`.** 🟢 **Nothing in either set is customisable
+infrastructure. This reproduces the result this KB has now published for the PTI station, the
+homologation evidence platform and the in-vehicle eCall stack.**
+
+🥇🥇 **But the platform tier is NOT empty — it is filed under another noun.** The member that
+actually serves this plane is a **telematics server**:
+
+| Platform | Repo | Licence | Stars | Size | Pushed | Why it is the one |
+|---|---|---|---|---|---|---|
+| **Traccar** | [traccar/traccar](https://github.com/traccar/traccar) | **Apache-2.0** | 8,292 | 28,808 KB | 2026-12-08 | Permissive, maintained this week, **and it already decodes India's AIS-140** (`ItsProtocolDecoder.java`, 11,928 B) |
+| Fleetbase | [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | **AGPL-3.0** | 5,115 | 31,435 KB | 2026-12-10 | Modular fleet/logistics platform — **AGPL-3.0 fires on SERVING, so a hosted offering is the trigger case** |
+| Odoo (Community) | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** (byte-read; API says `NOASSERTION`) | 56,419 | 18,851,369 KB | 2026-12-10 | The ERP the client already runs; parts, labour, invoicing. **LGPL-3.0 fires on LINKING — a shipped module is the trigger case, a hosted instance is not** |
+| Dolibarr | [Dolibarr/dolibarr](https://github.com/Dolibarr/dolibarr) | GPL-3.0 | 7,953 | 1,799,431 KB | 2026-12-10 | Lighter ERP/CRM alternative for an independent workshop chain |
+| Eclipse Leda | [eclipse-leda/leda](https://github.com/eclipse-leda/leda) | Apache-2.0 | 22 | 98,314 KB | 2026-10-12 | In-vehicle Linux distribution for the SDV side of the engagement |
+| Eclipse Velocitas | [eclipse-velocitas/vehicle-app-python-sdk](https://github.com/eclipse-velocitas/vehicle-app-python-sdk) | Apache-2.0 | 10 | 1,963 KB | 2026-12-09 | Vehicle-app SDK; permissive, low adoption, actively pushed |
+
+🟢 **Six rows, six real repositories, six licences read this pass; all six probed live by
+`git ls-remote` exit code on 2026-12-10.**
+
+📌 **The Odoo row is the one to be careful with, and the scheduled prompt names Odoo by name.**
+GitHub's API reports **`NOASSERTION`** for a repository whose `LICENSE` (43,529 B, HTTP 200,
+byte-identical on `master` and `18.0`) says **in line 3**: *"Odoo is published under the GNU LESSER
+GENERAL PUBLIC LICENSE, Version 3"*. **So the single most-named customisable platform in this whole
+knowledge base is mislabelled by the instrument this KB uses most.** ⚠️ **And the naive check makes
+it worse: `grep -c 'MIT'` on that file returns 4, every hit inside `PERMITTED` or `LIMITED` in the
+LGPL warranty boilerplate (`§184`).**
+
+🔵 **Recipe shape, so the table is actionable.** Put **Traccar (Apache-2.0)** at the data layer
+because it is the only permissive member that already speaks a mandated telematics protocol; put
+**Odoo (LGPL-3.0)** at the commercial layer for parts, labour and invoicing, and keep the studio's
+own code **out of process** from Odoo (REST/XML-RPC, not a linked module) so the LINKING trigger
+never fires; and **do not promise anything on the SERMI side of the boundary** — the operator still
+has to be accredited by a national CAB, and no software substitutes for that. Full wiring in
+`compose/patterns.md`, **P589–P595**.

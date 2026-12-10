@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,51 @@ updated: 2026-12-09
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🔧 What changed on 2026-12-10 — twenty-seventh pass (pase 37, the **mandated repair & maintenance information (RMI / SERMI) access** plane: the first duty in this KB whose gated asset is the **legal identity of the repairer**, so open supply is **structurally zero** — and the pass that caught this fleet's first **false NON-zero**, a published-looking count of **205** whose true value is **0**)
+
+**The duty.** **Regulation (EU) 2018/858, Annex X** obliges the **vehicle manufacturer** to give
+**independent operators** non-discriminatory access to repair and maintenance information. For the
+**security-related** subset — immobiliser, key coding, anti-theft — access runs through the **SERMI**
+scheme: a national **Conformity Assessment Body (CAB)** approves the operator and authorises its
+*named employees*; a **Trust Centre** then issues the certificates and security tokens.
+
+🥇🥇🥇 **The sixteenth gate type, and the first one money cannot dissolve: the ACCREDITATION GATE.**
+Every gate this KB has catalogued so far yielded to a budget (buy EN 15722 — `pase 36`), to effort
+(implement the deferred byte layout — `pase 34`), or to a calibrated instrument (`pase 30`). **This
+one does not, because the asset withheld is not information — it is permission attached to a legal
+person**, granted after conformity assessment and, in the UK implementation, after **criminal-record
+checks on technicians**. ⇒ **No fork can issue itself a SERMI token.** 🟢 **Falsifiable prediction:
+open supply on the gated half of this plane is zero and will remain zero at any budget.**
+
+🔴 **And the measurement nearly said the opposite.** The bare acronym `SERMI` returns **205
+repositories**. **It is noise with a measured floor:** invented same-shape siblings return `ZERMI`
+**31**, `QERMI` **11**, `XERMI` **9**, `VERMI` **1,711**, `KERMI` **1,092**, `JERMI` **154**; seven
+conjunctions with the duty's own domain return **0 each**; `"security-related repair and
+maintenance"` → **0**; `"Regulation (EU) 2018/858"` → **0**; `"vehiclesermi"` → **0**. Read by name,
+the population is `serminal`, `sermify`, `Serminar` (a misspelling of "seminar"), the **Sermilik
+fjord in Greenland**, and four personal profile repositories. ⇒ ***!!! **THIS IS THE FLEET'S FIRST
+DOCUMENTED FALSE NON-ZERO AND IT IS WORSE THAN THE FALSE ZEROS EDUCATION FOUND, BECAUSE A ZERO IS AN
+ANOMALY THAT INVITES INVESTIGATION WHILE A HEALTHY-LOOKING COUNT IS SELF-CONCEALING: IT IS THE SHAPE
+THE ANALYST EXPECTED, IT SURVIVES REVIEW, AND IT INVERTS THE PLANE'S CENTRAL FACT.*** !!!
+
+🥇🥇🥇 **The second structural finding, and it corrects thirty-six passes of this KB at once.** The
+customisable base `pase 36` hoped to find among its 72 `AIS-140` hits **exists, is Apache-2.0, has
+8,292 stars — and is absent from the census by construction.**
+[`traccar/traccar`](https://github.com/traccar/traccar) implements the protocol as
+`src/main/java/org/traccar/protocol/ItsProtocolDecoder.java` (**HTTP 200, 11,928 B**; invented
+sibling in the same directory **404**), and **inside the whole repository the standard's name appears
+in exactly one file, a test.** ⇒ 📌 **Platforms name PROTOCOLS; regulators name INSTRUMENTS. Every
+instrument-number census this KB has run is therefore a LOWER BOUND, and the remedy is the two-axis
+census in `compose/patterns.md` P594.**
+
+**Licence work closed this pass** (`pase 36` nomination 4): `freeswitch` **5,358★** `NOASSERTION` →
+**MPL-1.1**, declared in a **Debian DEP-5 manifest** (79,569 B — *more* machine-readable than a
+licence text, which is precisely why the detector abstained); `open5gs` **AGPL-3.0** (fires on
+SERVING); `sofia-sip` **LGPL-2.1** (fires on LINKING); `docker_open5gs` **BSD-2-Clause** — **a 750 KB
+permissive wrapper around a 91,078 KB AGPL-3.0 payload, so the permissive label buys nothing.** And
+**[`odoo/odoo`](https://github.com/odoo/odoo)**, the platform this KB's own scheduled prompt names by
+name, is **`NOASSERTION` in the API and `LGPL-3.0` in line 3 of its `LICENSE`**.
 
 ## 🆘 What changed on 2026-12-09 — twenty-sixth pass (pase 36, the **mandated in-vehicle emergency call (eCall / UN R144)** plane: the first duty in this KB whose compliance artefact is a **file** and whose encoding is formally **published**, where open supply is **still zero — because the encoding costs 1,385 SEK**)
 
@@ -2453,6 +2498,35 @@ the client who already holds the schema wins the score.**
 satisfying a US requirement. There is none.**
 
 
+
+#### 🔧 Mandated repair-information access — North America (added 2026-12-10, twenty-seventh pass, pase 37)
+
+**Where the duty stands: narrower than it looked a year ago, and that is the commercial fact.** The
+**REPAIR Act** (`H.R. 1566`) was advanced by a House subcommittee on **2026-02-10** to the full
+Energy and Commerce Committee, **and its text was then set aside in May 2026**. In its place the
+committee advanced **`H.R. 7389`, the Motor Vehicle Modernization Act, by 48–1 on 2026-05-21**. Its
+right-to-repair title **codifies the 2014 light-duty and 2015 heavy-duty MOUs and gives the FTC
+enforcement authority**, but it **drops the REPAIR Act's diagnostics data-access requirements and its
+protections for aftermarket parts production**. The Senate companion **`S. 1379`** was referred to
+Commerce, Science and Transportation on **2025-04-09** with **no later action located**. Separately, a
+**Presidential Memorandum of 2026-06-29** led to EPA **"Freedom to Fix"** guidance issued
+**2026-07-01**. ⚠️ **All of this is trade-press and law-firm reporting: `www.congress.gov` is outside
+this session's egress allowlist (`G1080-1`, `G1080-4`).**
+
+🟢 **The opportunity, and it is a different shape from EMEA's.** North America has **no accreditation
+gate** — there is no CAB, no Trust Centre and no technician authorisation register. **So the half of
+the plane that is unbuildable in Europe is buildable here**, and the binding constraint is
+contractual (the MOUs) rather than credential-based. 🔵 **Lead with the data-access layer the bill
+dropped**: if `H.R. 7389` passes as reported, OEM diagnostics data access is *not* mandated, which
+means independent-operator tooling has to work from what the MOUs already require — **and that
+gap-reading is itself a billable engagement for a parts retailer, a fleet or a tool vendor.**
+
+🔵 **Build on:** [`keenanlaws/Python-J2534-Interface`](https://github.com/keenanlaws/Python-J2534-Interface)
+(**MIT, 61★, 177 KB**) and [`NikolaKozina/j2534`](https://github.com/NikolaKozina/j2534)
+(**BSD-3-Clause, 84★, 61 KB**) for the pass-thru layer, with the GPL-3.0 tier
+(`OpenVehicleDiag` 1,047★) kept **server-side only** so DISTRIBUTION never triggers — recipe **P590**.
+🔴 **Do not size this engagement from star counts: `autoware` carries 12,308★ in 2,506 KB while
+`openpilot` carries 64,370★ in 1,613,766 KB — 5.2× the stars against 644× the bytes.**
 ### EMEA
 
 ### 🧠 Driver-state monitoring — EMEA (added 2026-12-08, twenty-third pass)
@@ -3851,6 +3925,44 @@ and that purchase is the engagement's durable edge.**
 quarter) is the only coherent institutional org on the plane anywhere.
 
 
+
+#### 🔧 Mandated repair-information access — EMEA (added 2026-12-10, twenty-seventh pass, pase 37)
+
+**This is the region where the duty is live, and the only region with an accreditation gate.** Legal
+base: **Regulation (EU) 2018/858, Annex X**, with the **SERMI** scheme governing the
+security-related subset. **Scheme mechanics that decide the engagement:** a national **Conformity
+Assessment Body** approves the independent operator *and* authorises its **named employees**, and a
+**Trust Centre** issues certificates and security tokens which the CAB distributes. **Two renewal
+clocks therefore run, and the one that actually breaks operations is the per-technician one.**
+
+**Status, single-sourced and dated (`G1080-2`).** As of **2026-11-06** a commercial tracker reports
+applications possible in **14 countries — 13 EU member states plus Norway**, with Czechia still in
+preparation. **The UK went live on 2026-04-01**, voluntary and phased, with **criminal-record checks
+on technicians** at onboarding and registration through the UK conformity body (**RMISC**).
+**Greece joins from 2027-02-01.** ⚠️ **The scheme's own registry, `www.vehiclesermi.eu`, is outside
+this session's egress allowlist, so none of this is read from primary source.**
+
+**The adjacent duty that lands next, and it is worth raising now.** The **EU battery passport**
+becomes mandatory on **2027-02-18** under **Regulation (EU) 2023/1542** for every EV battery, every
+light-means-of-transport battery and every industrial battery **above 2 kWh**, carried by a **QR
+code**, with the obligation on the **economic operator placing the battery on the market**. Its
+repair-relevant clause gives **authorised repairers** standardised technical information including
+**the battery's complete service history — subject to access conditions**, with access platforms and
+authentication procedures expected before that date. **Due-diligence obligations follow on
+2027-08-18.** ⇒ 🔵 **That is a SECOND accreditation gate arriving fourteen months out, on the same
+client, with the same question: who is allowed to look.**
+
+🔴 **Open supply on the gated half is ZERO and that is measured, not assumed:**
+`"security-related repair and maintenance"` → **0**, `"independent operator" vehicle repair` → **0**,
+`"vehiclesermi"` → **0**, `"RMI portal"` → **0**, `"Regulation (EU) 2018/858"` → **0**, against a
+positive control of `topic:automotive` → **3,755** in the same session. **The 205 hits for the bare
+acronym `SERMI` are noise — see the top of this file.**
+
+🟢 **The opportunity.** Sell the **workflow around the credential**, never the credential: the
+applicant pack, the technician roster with expiry-driven renewals, the completeness gate, and the
+audit trail of every security-related lookup — recipe **P589**. **Cost line for the client's own
+budget (vendor pricing, not a regulated tariff, `G1080-3`):** SERMA ≈ **€249/yr** per business plus
+**€49/yr** per technician; Certival ≈ **€379 + €479 + €279**.
 ### APAC
 
 ### 🧠 Driver-state monitoring — APAC (added 2026-12-08, twenty-third pass)
@@ -5231,6 +5343,50 @@ and `緊急通報` **16**, with all non-ASCII controls passing, so those are **r
 rather than instrument error — but none was identified as an on-plane artefact.
 
 
+
+#### 🔧 Mandated repair-information access — APAC (added 2026-12-10, twenty-seventh pass, pase 37)
+
+**China: the duty exists, it is dated, and it arrived through BATTERY law rather than repair law.**
+The **Interim Measures for the Recycling and Comprehensive Utilization of Waste Power Batteries of
+New Energy Vehicles** took effect **2026-04-01**, and **Article 11 requires power-battery enterprises
+to provide battery codes and the necessary disassembly technical information to motor-vehicle repair
+enterprises**, with compliant repairers reported to receive query rights on a national platform.
+Separately, a **June 2026** multi-department notice on aftermarket consumption is reported to target
+repair-technology monopolies, to bar automakers from denying warranty coverage over independent
+repairs, and to require repair-technology licensing. ⚠️ **The issuing body conflicts across sources —
+"the Ministry of Commerce and eight other departments" versus "nine departments" — and the whole item
+is secondary commentary read in translation (`G1080-5`).** 🔵 **Note the shape: China put a
+repair-information duty inside a RECYCLING instrument, so a census keyed on repair vocabulary would
+never find it.** That is the same lesson as `§182`, in regulation rather than in code.
+
+**India: no binding duty, and the lever is competition law.** Repair access rests on a **voluntary
+Right to Repair portal** run by the **Department of Consumer Affairs**, covering automobiles among
+other categories, with **TVS, Tata Motors and Honda** enrolled; participation is optional. The
+enforceable precedent is **competition law** — in the **2014 Honda Siel** case the **Competition
+Commission of India** held that denying spare parts, diagnostic tools and technical information to
+independent repairers was an **abuse of dominance**. An April 2026 analysis proposes a mandatory
+disclosure framework; **it is a proposal, not enacted law.**
+
+🥇🥇 **India is also where this pass's largest practical finding lands.** The mandated telematics
+standard **AIS-140** has a real open base, and it is **not** among the repositories that carry the
+standard's name. **[`traccar/traccar`](https://github.com/traccar/traccar) — Apache-2.0, 8,292★,
+28,808 KB, pushed 2026-12-08 — already decodes it**, filed under the protocol noun `Its`
+(`ItsProtocolDecoder.java`, **11,928 B**, HTTP 200; invented sibling in the same directory **404**).
+🔴 **By contrast the instrument-number census is a trap: `"AIS 140"` → 72, of which 34 belong to one
+training-course repository farm (`LevelUp-Applied-AI`); the honest on-plane population is 12, ALL
+TWELVE have ZERO stars, nine have no licence object, and TWO ARE `0 KB` — empty.** Permissive and
+real, but references rather than dependencies:
+[`Divyansh71421/AIS140-Telematics-Backend`](https://github.com/Divyansh71421/AIS140-Telematics-Backend)
+(Apache-2.0, 310 KB), [`cB-Sigma/trackers`](https://github.com/cB-Sigma/trackers) (Apache-2.0,
+390 KB), [`cB-Sigma/trackers-sim`](https://github.com/cB-Sigma/trackers-sim) (Apache-2.0, 142 KB).
+
+🟢 **The opportunity.** In India, build the AIS-140 engagement **from Traccar down** and make the
+**conformance audit line item one** — `G1080-8` is open and that audit is the billable finding
+(recipe **P591**). In China, the engagement is the **battery-code and disassembly-information exchange
+mandated since 2026-04-01**, which pairs directly with the EMEA battery passport arriving
+**2027-02-18** — **one data model, two jurisdictions.** ⚠️ **Regulatory players and adoption
+percentages for APAC in this file remain secondary; the KPMG ASPAC survey (November 2026) and the
+PwC 47%→72%-by-2030 adoption figure are global or cross-regional, not APAC-specific.**
 ### LATAM
 
 ### 🧠 Driver-state monitoring — LATAM (added 2026-12-08, twenty-third pass)
@@ -6719,6 +6875,43 @@ version of that same error.**
 the eCall census. **Declared, not inferred.**
 
 
+
+#### 🔧 Mandated repair-information access — LATAM (added 2026-12-10, twenty-seventh pass, pase 37)
+
+**No enacted vehicle right-to-repair duty was located anywhere in the region, and saying so is the
+finding.** 🔴 **This is an informed gap, not silence: the searches that produced it are named below so
+the next pass can extend them rather than repeat them.**
+
+**Brazil — two bills, one of them unconfirmed.** **`PL 5.092/2026`** was introduced in the **Senate on
+2026-08-17** by **Senator Leila Barros (PDT/DF)**. As reported it lets an owner choose an independent
+repairer **without automatically losing the factory warranty**, provided parts meet the
+manufacturer's technical specification and applicable technical guidance is followed; it is described
+as the **first initiative of its kind in the national legislature** and as a long-standing request of
+the **Aliança Aftermarket Automotivo Brasil**. **It has not passed.** A second bill, **`PL 927/2026`**
+in the Chamber of Deputies, reportedly obliges manufacturers and importers to make technical repair
+and maintenance information available. ⚠️ **That second number is carried by a single outlet, could
+not be confirmed, and may be a typographical error — do not cite it (`G1080-6`).**
+
+**Mexico — nothing vehicle-specific.** A global right-to-repair tracker records **federal initiatives
+mentioning the right to repair on 2026-02-17** and **repair proposals referred to committees on
+2026-03-19**. **Neither was shown to cover vehicles**, and no content or status was obtainable.
+
+**Adjacent, and on the record so it is not confused with this plane:** **Colombia** regulates
+automated driving up to **SAE level 3**; **Peru**'s electric- and hybrid-vehicle rules are reported to
+be opening the way to specific regulation; **Brazil**'s pending AI bill would classify autonomous
+vehicles as **high-risk AI systems** with risk-management, transparency, cybersecurity and
+human-supervision obligations. **No Latin American country yet has a harmonised cross-sector AI
+regime.**
+
+🟢 **The opportunity, and it is honestly billable.** **Sell the determination, then the software.**
+The aftermarket industry has been asking for this law for years and **no vendor can presently tell a
+client what it will require** — so deliverable one is a two-page memo resolving both bill numbers
+against the Senado and Câmara registries, stating that **no duty exists today**, and scoping what
+compliance would cost **if** either passes (recipe **P595**). 🔵 **Meanwhile the buildable work in the
+region is the ungated half: workshop operations, parts and labour on
+[`odoo/odoo`](https://github.com/odoo/odoo) (LGPL-3.0, kept out of process) and telematics on
+[`traccar/traccar`](https://github.com/traccar/traccar) (Apache-2.0) — neither of which depends on a
+duty existing.**
 ### Global
 
 ### 🧠 Driver-state monitoring — Global (added 2026-12-08, twenty-third pass)
@@ -8072,6 +8265,106 @@ future pass of every industry in the fleet** (`G1079-1`).
    (pase 34). **From education:** the remaining **19 EUPL language versions**.
 
 
+
+#### 🔧 Mandated repair-information access — Global (added 2026-12-10, twenty-seventh pass, pase 37)
+
+**One sentence that travels to every region: on this plane the gated asset is WHO you are, not WHAT
+you can read.** EMEA gates it with an accreditation scheme (SERMI), China gates it with a platform
+query right granted to "compliant" repairers, India gates it with nothing binding at all and leaves
+it to competition law, and North America has just narrowed its federal bill to a codification of two
+private MOUs. ⇒ 🔵 **The same software serves all four; what changes is the identity layer bolted to
+the front, and in exactly one region (EMEA) that layer cannot be built by anyone at any price.**
+
+🟢 **The cross-region build, stated once.** Data layer:
+[`traccar/traccar`](https://github.com/traccar/traccar) (**Apache-2.0, 8,292★, 28,808 KB**) — the only
+permissive platform in this file that already speaks a mandated telematics protocol. Commercial
+layer: [`odoo/odoo`](https://github.com/odoo/odoo) (**LGPL-3.0**, byte-read) for parts, labour and
+invoicing, **reached over XML-RPC/REST so the LINKING trigger never fires**. Diagnostics: the
+**GPL-3.0** tier server-side only, with **MIT/BSD** pass-thru bindings (61–177 KB) as the sole
+client-installed code. Signals: [`COVESA/vehicle_signal_specification`](https://github.com/COVESA/vehicle_signal_specification)
+(MPL-2.0) and [`eclipse-kuksa/kuksa-databroker`](https://github.com/eclipse-kuksa/kuksa-databroker)
+(Apache-2.0).
+
+🔴 **The licence gradient on this plane runs against the studio, and it is a planning input rather
+than a surprise.** The four most-starred pass-thru artefacts are all **GPL-3.0**; the permissive
+members are the small tail. **GPL-3.0 fires on DISTRIBUTION, and on this plane the client's product is
+usually a tool shipped to a workshop — so the architecture has to put the copyleft code on a server,
+or the SOW has to carry a source-offer obligation.** 🔵 **AGPL-3.0 (Fleetbase, Open5GS) fires on
+SERVING; LGPL-3.0 (Odoo) and LGPL-2.1 (sofia-sip) fire on LINKING; MPL-1.1/2.0 are file-level. Name
+the verb in the proposal.**
+
+🔴 **Global market-size position: still not citable, and it got worse again.** For the **same base
+year 2026** this KB has now recorded **US$5.8B**, **US$6.19B**, **US$6.52B**, **US$9.13B** and
+**US$20.31B** (the last projecting US$60.43B by 2032), plus **≈US$18.83B for 2025** from a sixth firm
+— which cannot be reconciled with any of the 2026 figures. **A 3.5× spread in one base year across
+definitions that differ.** PwC reports **>US$80B** of announced AI investment 2021–2025 plus
+**≈US$30B** in early 2026, and adoption rising from **47% of companies to 72% by 2030**; North
+America's share is quoted at **36.8–40%** against a separately quoted APAC share of **56.7%**, which
+does not add up. 🟢 **Use a range and name the firm, or use no number. The regulatory dates and the
+repository measurements in this file are far more trustworthy than any market size in it
+(`G1080-10`).**
+
+### 🟢 Declared in `pase 37` — the complete gap register
+
+`G1080-1` **no primary regulatory text read for any jurisdiction** (`vehiclesermi.eu` and
+`congress.gov` both outside the egress allowlist); `G1080-2` **SERMI country count single-sourced**
+(14 countries at 2026-11-06, Greece 2027-02-01, UK 2026-04-01); `G1080-3` **SERMI fees are vendor
+pricing, not regulated tariffs**; `G1080-4` **`H.R. 7389`'s content reported, not read, and `S. 1379`
+shows no action after 2025-04-09**; `G1080-5` **China's June-2026 notice has a conflicting issuing
+body (eight vs nine departments)**; `G1080-6` **`PL 927/2026` unconfirmed and possibly a typo; Mexico
+has no vehicle-specific instrument located**; `G1080-7` **`QuecPython/AIS-140`'s licence unread**;
+`G1080-8` **Traccar's AIS-140 CONFORMANCE unmeasured — existence proved, element-set coverage not**;
+`G1080-9` **the 205 `SERMI` hits audited only to the top 15 by stars — strong evidence, not an
+enumeration**; `G1080-10` **no market-size figure citable (six firms, 3.5× spread in one base year)**.
+
+### 🟢 Nominations for pase 38 and beyond — ranked by value per hour
+
+1. 🥇🥇🥇 **RE-AUDIT EVERY COUNT THIS FLEET HAS PUBLISHED FROM A QUERY SHORTER THAN SIX CHARACTERS.**
+   `§180` is not an anecdote: `SERMI` → 205 with a true value of **0**, and the invented-string floor
+   runs from **9 to 1,711** for the same five-letter shape. **This KB argues from acronyms
+   constantly** — `RMI`, `ISA`, `AEB`, `EDR`, `DSSAD`, `OBFCM`, `DDAW`, `ADDW`, `CSMS`, `PTI`, `mDL`.
+   **Any one of those counts, if it was published without a same-shape invented control, is
+   unsupported.** Cheapest high-value task available: one control query per acronym.
+2. 🥇🥇🥇 **RE-RUN THE HIGH-VALUE INSTRUMENT-NUMBER CENSUSES ON THE PROTOCOL AXIS (P594).** `§182`
+   means **every one of thirty-six passes is a lower bound**. Start where a platform most likely
+   exists: `EDR`/`DSSAD` (pase 10), `OBFCM` (pase 34), tachograph (pase 9), PTI (pase 8). **The
+   method is proved: Traccar was found by asking for the decoder, not the regulation.**
+3. 🥇🥇 **READ TRACCAR'S `ItsProtocolDecoder` AGAINST THE AIS-140 ELEMENT SET** (`G1080-8`). One file,
+   **11,928 B**, already fetched at HTTP 200. **It converts this pass's best finding from "a platform
+   exists" into "a platform conforms", which is the sentence a proposal needs**, and it is the
+   cheapest remaining item that produces client-facing value.
+4. 🥇🥇 **RE-SWEEP THIS KB'S OWN MIT CLAIMS FOR THE `grep 'MIT'` DEFECT** (`§184`). **`MIT` is a
+   substring of `PERMITTED` and `LIMITED`, both in GPL/LGPL warranty boilerplate, so the bare pattern
+   returns ≥4 on every copyleft file in existence.** Any licence conclusion in `agents/top.md`,
+   `repos/foundations.md` or `compose/code/` that rests on a bare `grep` is suspect and the fix is
+   `grep -cw 'MIT License'`.
+5. 🥇 **ASK FOR THE EGRESS ALLOWLIST — and `§187` sharpens the ask.** `pase 36` nominated this first;
+   it is now **twelve consecutive passes blocked**, and this pass proves the diagnosis cannot be
+   improved from inside: **an RFC 2606 `.invalid` host returns the IDENTICAL `000` and the IDENTICAL
+   `connect_rejected, HTTP 403` as the real blocked hosts, so neither the status code NOR the proxy
+   message has any discriminating power.** Hosts needed: `eur-lex.europa.eu`, `unece.org`,
+   `www.federalregister.gov`, `gitlab.eclipse.org`, **`www.congress.gov`**, **`www.vehiclesermi.eu`**.
+6. 🥇 **THE BATTERY PASSPORT IS THE NEXT PLANE AND THE CLOCK IS SHORT.** **Regulation (EU) 2023/1542,
+   mandatory 2027-02-18** (due diligence 2027-08-18), QR-carried, every EV battery and every
+   industrial battery **>2 kWh**, with a **repairer-access clause subject to access conditions** —
+   **i.e. a SECOND accreditation gate, fourteen months out, on the same client.** Pair it with
+   China's **2026-04-01** battery-code duty: **one data model, two jurisdictions.** ⚠️ **Check first
+   whether `pase 7` (vehicle circularity) already measured it; this pass found only scattered
+   mentions, never a dedicated plane.**
+7. 🥇 **MODEL THE ACCREDITATION GATE IN `compose/code/p1080-gate-taxonomy/`.** This KB now has
+   sixteen gate types and they are described in prose across twenty-seven passes. **The accreditation
+   gate is the first that is PROVABLY budget-proof, which makes the taxonomy a decision procedure
+   rather than a vocabulary**: given a duty, decide whether open source can reach the asset at all.
+8. **Carried forward, still open:** the **Portuguese item of 2026-06-17** on an SOS function failing
+   in ~6.4 M cars (`G1079-9`); **`GB 45672-2025`**'s status by instrument number (`G1079-4`); the
+   **Brazilian CONTRAN resolution by number**; **openPASS**, unmeasured for a third pass; the
+   **heavy-vehicle AEB leg under UN R131**; **flex-fuel attribution** (pase 34). **From education:**
+   the remaining **19 EUPL language versions**, by a channel that is **not** the filename suffix.
+
+🔵 **Nomination 5 of `pase 36` — the colliding noise-series counter — IS DONE, structurally.** This
+pass wrote **#40** and added a **per-industry** counter to `rotation.json`
+(`noise_series_by_industry.automotive`), leaving technology's `noise_series_next` untouched. **No
+future pass has to see the fleet maximum from inside one KB.**
 ## Globant positioning
 
 - **Lead with compliance in EMEA, validation in North America, jurisdictional complexity in APAC, and

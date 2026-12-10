@@ -1,12 +1,128 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-10 (twenty-seventh pass, pase 37) — the mandated-RMI substrate: **`NOASSERTION` cause #5, and it is caused by MORE machine-readability, not less** — plus `grep 'MIT'` is a broken licence detector on every GPL file ever written, a permissive wrapper that does not make a permissive path, and nomination 4 closed by reading four labels
+
+🥇🥇🥇 **`§183` — THE FIFTH CAUSE OF `NOASSERTION`, AND IT INVERTS THE INTUITION: THE FILE FAILED
+BECAUSE IT WAS *MORE* MACHINE-READABLE.** Education's `p1078` `§179` enumerated four causes
+(a second licence inside one file, Apache-2.0 plus attributive clauses, a content licence on a
+software repo, an absent file). **A fifth, read from bytes this pass:**
+
+[`signalwire/freeswitch`](https://github.com/signalwire/freeswitch) — **5,358★, 134,168 KB**, API
+`spdx_id` = **`NOASSERTION`**, `key` = `other`. Its `LICENSE` is **HTTP 200, 79,569 bytes**,
+`sha256` prefix **`a0cdbecad209`**, and **line 1 is**:
+
+```
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: freeswitch
+Source: https://freeswitch.org/
+...
+License: MPL-1.1
+```
+
+**It is a Debian DEP-5 `copyright` file — a FORMALLY SPECIFIED, MACHINE-PARSEABLE licence
+manifest.** Markers counted (never cut): `Mozilla Public License` **6**, `Version 1.1` **5**,
+`Version 2.0` **0**, `GNU GENERAL PUBLIC` **0**, `Apache License` **0**, `MIT License` **0**,
+`Permission is hereby granted` **0**. ⇒ 🟢 **FreeSWITCH is `MPL-1.1`, unambiguously, and it is NOT
+`MPL-2.0`** — which matters, because 2.0 added the GPL-compatibility secondary-licence clause and
+1.1 has no such thing. ⇒ ***!!! **GitHub's detector expects a licence TEXT and was handed a licence
+DECLARATION. The repository did the more rigorous thing and was punished for it. Every
+Debian-packaged upstream on GitHub is at risk of the same false `NOASSERTION`.*** !!!
+
+🔴 **`§184` — `grep 'MIT'` IS A BROKEN DETECTOR, AND IT FAILS ON *EVERY* GPL FILE.** While reading
+Odoo's licence I counted `MIT` → **4 hits**, which on its face says a second licence is present.
+**I read all four instead of reporting the count:**
+
+```
+773:  THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PER[MIT]TED BY
+776:OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LI[MIT]ED TO,
+786:THE PROGRAM AS PER[MIT]TED ABOVE, BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY
+788:USE OR INABILITY TO USE THE PROGRAM (INCLUDING BUT NOT LI[MIT]ED TO LOSS OF
+```
+
+⇒ ***!!! **`MIT` IS A SUBSTRING OF `PERMITTED` AND `LIMITED`, AND BOTH WORDS ARE IN THE GPL/LGPL
+WARRANTY-DISCLAIMER BOILERPLATE. SO `grep -c 'MIT'` RETURNS A NON-ZERO ON EVERY GPL, LGPL AND AGPL
+FILE IN EXISTENCE, AND IT IS ALWAYS 4 OR MORE.*** !!! 🔵 **Use `grep -cw 'MIT License'` or
+`grep -c 'Permission is hereby granted'`, never the bare three letters.** 📌 Identical class to
+education's `TODO` matching `MÉTODO`: **a case-sensitive substring that is also a fragment of a
+common word.** This KB's own `agents/top.md` and `repos/foundations.md` should be re-swept for any
+MIT claim that rests on a bare `grep`.
+
+🟢 **`§183b` — AND ODOO ITSELF IS A SIXTH `NOASSERTION` SHAPE, WHICH MATTERS BECAUSE THE SCHEDULED
+PROMPT NAMES ODOO BY NAME.** [`odoo/odoo`](https://github.com/odoo/odoo) — **56,419★,
+18,851,369 KB (18.8 GB)**, API `spdx_id` = **`NOASSERTION`**. `LICENSE` is **HTTP 200, 43,529 B** on
+both `master` and `18.0` (byte-identical), and **line 3 reads**:
+
+```
+Odoo is published under the GNU LESSER GENERAL PUBLIC LICENSE, Version 3
+```
+
+Markers: `GNU LESSER GENERAL PUBLIC LICENSE` **2**, `GNU GENERAL PUBLIC LICENSE` **1**,
+`Version 3` **3**, `GNU AFFERO` **0**, `Apache` **0**. ⇒ **Odoo Community is `LGPL-3.0`**, declared
+in prose and then followed by the bundled text, which is why the exact-match detector abstains.
+🔵 **Consistent with education `§179`, which byte-read `openeducat/openeducat_erp` — an Odoo
+module — to `LGPL-3.0`. The Odoo ecosystem is an LGPL-3.0 ecosystem and the API will not tell you
+so.** 📌 **LGPL-3.0 fires on LINKING, so an Odoo module that a studio ships to a client is the
+trigger case, while a hosted Odoo is not.**
+
+🥇🥇 **`§185` — A PERMISSIVE WRAPPER IS NOT A PERMISSIVE PATH, AND IT CORRECTS `pase 36`.**
+Nomination 4 asked for four unread labels. Read:
+
+| Repo | Stars | Label read | Trigger verb | Size |
+|---|---|---|---|---|
+| [signalwire/freeswitch](https://github.com/signalwire/freeswitch) | 5,358 | `NOASSERTION` → **MPL-1.1** (byte-read) | file-level copyleft | 134,168 KB |
+| [open5gs/open5gs](https://github.com/open5gs/open5gs) | 2,841 | **AGPL-3.0** | **SERVING** | 91,078 KB |
+| [herlesupreeth/docker_open5gs](https://github.com/herlesupreeth/docker_open5gs) | 599 | **BSD-2-Clause** | — | 750 KB |
+| [freeswitch/sofia-sip](https://github.com/freeswitch/sofia-sip) | 360 | **LGPL-2.1** | **LINKING** | 3,922 KB |
+
+⚠️ **`pase 36` wrote that on this plane "everything else usable is receiving-side infrastructure
+under GPL-2.0 / AGPL-3.0 / LGPL-2.1". `docker_open5gs` is `BSD-2-Clause`, so the sentence is wrong
+as written — and the correction does NOT help the client.** The repository is **750 KB of Dockerfiles
+and compose manifests**; the payload it assembles is **Open5GS at AGPL-3.0, 91,078 KB**. ⇒
+***!!! **THE WRAPPER'S LICENCE GOVERNS THE WRAPPER. A 750 KB BSD-2-Clause BUILD SCRIPT AROUND A
+91 MB AGPL-3.0 PAYLOAD IS AN AGPL-3.0 DEPLOYMENT, AND THE SIZE RATIO — 121× — IS THE TELL.*** !!!
+🔵 **This is education's nomination (d) answered on automotive: the third trigger is LINKING
+(`sofia-sip`, LGPL-2.1), the fourth is SERVING (`open5gs`, AGPL-3.0), and a permissive label on a
+thin wrapper models NEITHER.** 📌 **Grade the payload, not the repository you cloned.**
+
+🔴 **NOISE SERIES #40 — THE ACRONYM NOISE FLOOR, AND THIS ENTRY IS THE INSTRUMENT ITSELF.**
+`pase 36` recorded that the fleet-wide counter had **collided** (automotive's own file already
+carries #35–#39 while education's `p1077`/`p1078` independently wrote #37/#38). **This pass takes
+#40 and files the structural remedy under nomination 5 rather than re-litigating the collision.**
+
+| # | Query | Count | Of the top 10 by stars, how many are on-plane |
+|---|---|---|---|
+| 40 | `SERMI` | **205** | **0** — `serminal`, `sermify`, `Serminar`, `Sermilik` fjord, 4 profile repos |
+| 40b | `ZERMI` / `QERMI` / `XERMI` (invented) | **31** / **11** / **9** | **0** — the floor is not zero |
+| 40c | `VERMI` / `KERMI` / `JERMI` (invented) | **1711** / **1092** / **154** | **0** — the ceiling is four digits |
+| 40d | `"AIS 140"` | **72** | **1** — 34 are one course-repo farm |
+
+🟢 **Instrument census run this pass, with both-sided controls every time:** positive
+`repo:commaai/openpilot` → **1**, `topic:automotive` → **3,755**, `license:mit automotive` →
+**3,425**; negative `topic:zzzqqq-not-a-real-topic-9f3` → **0**, `ZpenMDW` → **0**; and
+`repo:<nonexistent>` → **HTTP 422**, *not* `0`. ⚠️ **Pase 36's blacklist of `gh api repos/O/N`
+stands and is now joined by a precision: the replacement
+`gh api -X GET search/repositories -f q='repo:O/N'` DOES discriminate, but it signals absence with a
+422 error rather than a zero, so a wrapper that swallows stderr turns "missing" into "ERR" and a
+wrapper that defaults on error turns it into `0`.**
+
+📌 **The plane's substrate, measured (Layer AK in `repos/foundations.md`).** The access mechanism in
+practice is **SAE J2534 pass-thru**: `J2534` → **239**, `"J2534" passthru` → **31**,
+`DoIP automotive` → **67**, `UDS automotive diagnostics` → **174**, `topic:obd2` → **881**,
+`topic:uds` → **342**, `topic:automotive-diagnostics` → **39**. 🔴 **And the licence gradient on this
+plane runs the wrong way for a studio: the top of the tier is GPL-3.0** — `OpenVehicleDiag` 1,047★,
+`OpenJ2534` 447★, `ecutools` 371★, `LibreTuner` 125★ — **while the permissive entries are the small
+tail**: `NikolaKozina/j2534` BSD-3-Clause **61 KB**, `keenanlaws/Python-J2534-Interface` MIT
+**177 KB**, `bad-antics/blackflag-ecu` MIT **74 KB**. 🔵 **GPL-3.0 fires on DISTRIBUTION, so a hosted
+diagnostic service built on the 1,047★ artefact is clean and a tool shipped to a workshop is not —
+and on this plane the client's product is usually the shipped tool.**
 
 ## 2026-12-09 (twenty-sixth pass, pase 36) — the mandated-eCall substrate: **two authentic Apache-2.0 files, BOTH exactly 11,357 bytes, with DIFFERENT hashes** — size is not an identity even inside one family; plus the gate on open supply is **PRICE, not publication**, and the fleet-wide noise-series counter has **collided**
 

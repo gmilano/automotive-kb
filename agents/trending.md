@@ -1,12 +1,123 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-10 (twenty-seventh pass, pase 37) — the mandated-RMI-access agent tier: **the plane's headline count is 205 repositories and the true count is ZERO** — this is the first **false NON-zero** this KB has caught, it is the mirror image of education's false-zero family, and it is more dangerous because a zero invites investigation while a healthy-looking count gets published
+
+**The duty.** Access to **repair and maintenance information (RMI)** is owed to independent
+operators by the vehicle manufacturer under **Regulation (EU) 2018/858, Annex X**. For the subset
+that is *security-related* (immobiliser, keys, anti-theft), access runs through the **SERMI** scheme:
+a national **Conformity Assessment Body (CAB)** approves the independent operator and authorises its
+named employees, and a **Trust Centre** then issues certificates and security tokens. **The gated
+asset is not a file, not a channel, not a format and not a price. It is the IDENTITY of the
+repairer.**
+
+🔴 **`§180` — THE FALSE NON-ZERO, AND IT IS A NEW FAILURE CLASS FOR THE FLEET.** The bare acronym
+`SERMI` returns **205 repositories**. Published as-is, that number says the plane is well supplied.
+**It is pure noise, and three controls prove it:**
+
+| Control | Query | Result | What it proves |
+|---|---|---|---|
+| The claim | `SERMI` | **205** | looks like a population |
+| Noise floor, same shape | `ZERMI` / `QERMI` / `XERMI` | **31** / **11** / **9** | invented strings also return populations |
+| Noise floor, same shape | `VERMI` / `KERMI` / `JERMI` | **1711** / **1092** / **154** | 205 sits *inside* the invented distribution |
+| Domain conjunction ×7 | `SERMI vehicle` … `SERMI Digidentity` | **0, 0, 0, 0, 0, 0, 0** | not one hit touches the duty |
+| The duty's own words | `"security-related repair and maintenance"` | **0** | the legal phrase is absent from GitHub |
+| The scheme's own domain | `"vehiclesermi"` | **0** | the scheme's registry is uncited |
+
+**Read by name, the top of the 205 is `serminal`, `sermify`, `Serminar` (a misspelling of
+"seminar"), `sermin`, `SermiCCSABD`, four personal profile repositories, and
+`sermilik_gridded_hydrography` / `SermilikIcebergsPaperCode` — the Sermilik fjord in Greenland.**
+GitHub's repository search prefix-matches inside names and descriptions, so **a five-letter acronym
+has a noise floor in the hundreds by construction.** 🟢 **Open supply on the SERMI plane is ZERO,
+and the honest sentence is "zero, measured against an invented-string control", not "205".**
+
+📌 **Why this class is worse than the false zero.** Education's `p1078` found three false zeros
+(`§175` metadata field, `§176` name structure, `§177` path anchoring) and all three had the same
+saving grace: **a zero is an anomaly, so somebody looks.** A false non-zero is **self-concealing** —
+it is the shape the analyst expected, it survives review, and it inverts the plane's central fact.
+🔵 **Rule: never publish a count whose query is shorter than six characters without an
+invented-string control of the same shape.**
+
+🔴 **`§181` — THE REPO-FARM INFLATION, AND IT CORRECTS THIS KB'S OWN NOMINATION 3.** `pase 36`
+nominated "enumerate the **72** `AIS-140` repositories — the largest on-plane population anywhere on
+this plane, very likely containing a customisable base." **The 72 reproduces EXACTLY** (`"AIS 140"`
+→ 72). **The characterisation does not survive contact with the names.**
+
+- **34 of the 72** belong to **one** organisation, `LevelUp-Applied-AI` (65 repositories in total),
+  whose names run `levelup-applied-ai-aispire-14005-m4-d4-descriptive-analytics-…`. The match is on
+  **`aispire-14005`**, tokenised to `ais` + `140…`. It is a training-course repository farm and it
+  has nothing to do with vehicles.
+- Excluding that one user: **38**. Requiring the word `vehicle`: **12**. Requiring `tracking`: **12**.
+- Invented sibling standard numbers as the noise floor: `"AIS 999"` → **7**, `"AIS 141"` → **4**,
+  `"AIS 142"` → **8**, `"AIS 777"` → **9**.
+
+🟢 **The honest on-plane population is 12 repositories, and ALL TWELVE HAVE ZERO STARS.** Licences:
+**three Apache-2.0** (`Divyansh71421/AIS140-Telematics-Backend` 310 KB, `cB-Sigma/trackers` 390 KB,
+`cB-Sigma/trackers-sim` 142 KB) and **nine with no licence object at all**. ⚠️ **Two of the nine are
+`0 KB` — `eaabhisheksharma/AIS-140-GPS-Backend` and `anuverma20990/AIS-140-GPS-Tracking-Devices` are
+EMPTY.** 📌 **Stars cannot distinguish an empty repository from a small one; `size` can, and it
+arrives in the same `search/repositories` response with no clone.** That is education's nomination
+(c) confirmed on a second industry.
+
+🥇🥇🥇 **`§182` — THE DUTY'S BEST OPEN ARTEFACT IS INVISIBLE TO THE DUTY'S OWN NAME, AND THIS IS THE
+MOST CONSEQUENTIAL FINDING OF THE PASS.** The customisable base `pase 36` hoped to find among the 72
+**exists and is excellent — and it is not in the census, and never could have been.**
+
+[`traccar/traccar`](https://github.com/traccar/traccar) — **Apache-2.0, 8,292★, 28,808 KB, pushed
+2026-12-08** — implements the AIS-140 telematics protocol. **Proved from bytes, not from the
+description:**
+
+- `src/main/java/org/traccar/protocol/ItsProtocolDecoder.java` → **HTTP 200, 11,928 B**
+- `src/main/java/org/traccar/protocol/ItsProtocol.java` → **HTTP 200, 1,639 B**
+- 🟢 **Negative control in the same directory:** `ZzzqqqProtocolDecoder.java` → **HTTP 404**
+- The test vectors carry real device payloads containing the literal token **`AIS140`**:
+  `$,LGN,MARK,000000000,358980100077446,V0.0.1,AIS140,19.804487,N,75.225876,E,*` and an iTriangle
+  header `1_37T02B0164MAIS`.
+
+⚠️ **And the exact reason the census missed it: inside the whole repository the standard's name
+appears in ONE file, a test** (`repo:traccar/traccar ais140` → **1**, path
+`src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java`; `repo:traccar/traccar "AIS 140"` →
+**0** in code search). **The implementation is filed under the protocol noun `Its`, not under the
+regulation's number.** ⇒ ***!!! **PLATFORMS NAME PROTOCOLS; REGULATORS NAME INSTRUMENTS. AN
+INSTRUMENT-NUMBER CENSUS THEREFORE SYSTEMATICALLY RETURNS THE HOBBYISTS AND OMITS THE PLATFORM. THIS
+KB HAS RUN THIRTY-SIX PASSES OF INSTRUMENT-NUMBER CENSUSES AND EVERY ONE OF THEM IS A LOWER BOUND BY
+THIS MECHANISM.*** !!!
+
+🔵 **The agent tier for this plane, verified this pass (all MIT / Apache-2.0, liveness by
+`git ls-remote` exit code, two invented controls at `rc=128`):**
+
+| Agent / model | Repo | Licence | Stars | Size | Pushed |
+|---|---|---|---|---|---|
+| openpilot — ADAS stack, 300+ vehicles | [commaai/openpilot](https://github.com/commaai/openpilot) | MIT | 64,370 | 1,613,766 KB | 2026-12-10 |
+| Autoware — AD stack (meta-repository) | [autowarefoundation/autoware](https://github.com/autowarefoundation/autoware) | Apache-2.0 | 12,308 | 2,506 KB | 2026-12-09 |
+| Alpamayo — AV reasoning VLA, inference code | [NVlabs/alpamayo](https://github.com/NVlabs/alpamayo) | Apache-2.0 | 2,088 | 632 KB | 2026-09-09 |
+| AlpaSim — end-to-end AV simulation | [NVlabs/alpasim](https://github.com/NVlabs/alpasim) | Apache-2.0 | 1,330 | 20,710 KB | 2026-12-10 |
+| Alpamayo recipes — fine-tuning / derivatives | [NVlabs/alpamayo-recipes](https://github.com/NVlabs/alpamayo-recipes) | Apache-2.0 | 263 | 7,271 KB | 2026-12-03 |
+| VIA-AI — ACC / LKAS / CAN-bus app | [via-intelligent-vision/VIA-AI](https://github.com/via-intelligent-vision/VIA-AI) | MIT | 59 | 305,808 KB | 2019-12-05 |
+| Automotive-AI — voice assistant for technicians | [Eloquent-Algorithmics/Automotive-AI](https://github.com/Eloquent-Algorithmics/Automotive-AI) | MIT | 38 | 411 KB | 2025-05-03 |
+
+⚠️ **`VIA-AI` has not been pushed since 2019-12-05 — seven years. It is listed because it is real,
+MIT and on topic, not because it is maintainable.** 🔴 **And none of the seven is on the RMI plane.
+They are driving and cabin agents. The RMI plane's agent tier is EMPTY, and `§180` is the reason the
+emptiness was hidden.**
+
+📌 **`§186` — A 422 IS NOT A ZERO, AND THE ALPAMAYO WEIGHTS PROVE IT MATTERS.** NVIDIA licenses the
+Alpamayo **code under Apache-2.0** and the **weights under OpenMDW-1.1** (a Linux Foundation model
+licence) — **a split licence, and only the code half is visible to this KB's usual instrument.**
+`license:openmdw-1.1` returns **HTTP 422 "Validation Failed"**, not `0`; the keyword `OpenMDW`
+returns **6**; `"OpenMDW-1.1"` returns **2**; and the invented control `ZpenMDW` returns **0**.
+🟢 **Three distinct response classes from one instrument — `n` (population), `0` (real absence),
+`422` (the vocabulary does not exist) — and collapsing the third into the second would have
+published "no repository uses OpenMDW" when the truth is "GitHub cannot express OpenMDW."** 🔵 Same
+family as `pase 33`'s weights finding: **on model-bearing artefacts the binding licence is on the
+weights, and the weights are the half the licence filter cannot see.**
 
 ## 2026-12-09 (twenty-sixth pass, pase 36) — the mandated-eCall agent tier: **every permissively-licensed repository in the star-ranked top 12 is off-plane, and every on-plane repository is unlicensed or unusable** — licence quality and topical relevance are ANTI-CORRELATED here, and `NOASSERTION` covered four incompatible commercial positions in one pass
 

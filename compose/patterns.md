@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,166 @@ updated: 2026-12-09
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🔧 New on 2026-12-10 (twenty-seventh pass, pase 37) — **P589–P595**, the mandated-RMI-access plane (the gated asset is the repairer's LEGAL IDENTITY, so half of this plane cannot be built at all)
+
+**Read before using any of these.** The duty is **Regulation (EU) 2018/858, Annex X**; the
+security-related subset runs through the **SERMI** scheme. **Draw the boundary in the first meeting
+and put it in the SOW:** a national **Conformity Assessment Body** accredits the independent
+operator and authorises its *named technicians*; a **Trust Centre** issues the certificates and
+tokens. ⇒ 🔴 **No software a studio writes can obtain, forge, pool or resell that credential. Every
+recipe below is on the operator's side of the gate, or it is a tool the accredited operator runs
+itself.** **Promise the workflow around the credential; never promise the credential.**
+
+⚠️ **Licence reality on this plane, and it is the inverse of the usual advice.** The most-starred
+pass-thru artefacts are **GPL-3.0** (`OpenVehicleDiag` 1,047★, `OpenJ2534` 447★, `ecutools` 371★,
+`LibreTuner` 125★); the permissive members are the small tail (`NikolaKozina/j2534` BSD-3-Clause
+**61 KB**, `keenanlaws/Python-J2534-Interface` MIT **177 KB**, `bad-antics/blackflag-ecu` MIT
+**74 KB**). **Say the trigger verb out loud: GPL-3.0 fires on DISTRIBUTION, so a hosted diagnostic
+service is clean and a tool shipped to a workshop is not — and on this plane the client's product is
+usually the shipped tool.** **LGPL-3.0 (Odoo) fires on LINKING; AGPL-3.0 (Fleetbase, Open5GS) fires
+on SERVING.**
+
+## P589 🆕 — The accreditation-readiness pack for an independent operator *(nueva, pase 37 — EMEA, and the honest first deliverable is not software)*
+
+**The situation.** A workshop chain wants security-related RMI access. **It cannot have it until a
+CAB approves it**, and the UK implementation adds **criminal-record checks on technicians** at
+onboarding.
+
+**Wire it.** (1) An intake model of the SERMI applicant record — company identity, premises,
+insurance, the technician roster, and per-technician authorisation state with expiry. Hold it in
+**[Odoo](https://github.com/odoo/odoo) (LGPL-3.0, byte-read — the API says `NOASSERTION`)** as custom
+models, reached **out of process over XML-RPC/REST so the LINKING trigger never fires**.
+(2) A document-completeness gate that refuses to submit an incomplete pack. (3) A renewal calendar
+keyed to each technician's authorisation expiry — **the operational failure mode is a lapsed
+technician, not a lapsed company**. (4) An audit log of every security-related lookup, because the
+scheme's value to the OEM is traceability.
+
+**Deliverable one is a two-page memo naming the client's national CAB and the current cost line**
+(third-party pricing seen 2026-11: SERMA ≈ **€249/yr** per business plus **€49/yr** per technician;
+Certival ≈ **€379 + €479 + €279** — **vendor figures, not regulated tariffs, `G1080-3`**).
+🔴 **Do not quote a go-live date for a country without checking the scheme's own registry: the
+country list moved twice in 2026 and this KB could not reach the primary source (`G1080-1`).**
+
+## P590 🆕 — The pass-thru diagnostic service, built on the copyleft tier *on purpose* *(nueva, pase 37 — global, and the licence choice is the architecture)*
+
+**The situation.** The client wants a diagnostic capability. The good open artefacts are GPL-3.0.
+
+**Wire it.** Deploy **[rnd-ash/OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag)
+(GPL-3.0, 1,047★, 2,799 KB)** and/or
+**[jakka351/OpenJ2534](https://github.com/jakka351/OpenJ2534) (GPL-3.0, 447★, 3,327 KB)** **as a
+hosted service the workshop reaches over the network**, with the J2534 adapter driven by a thin
+on-premises agent built from **[keenanlaws/Python-J2534-Interface](https://github.com/keenanlaws/Python-J2534-Interface)
+(MIT, 177 KB)** or **[NikolaKozina/j2534](https://github.com/NikolaKozina/j2534) (BSD-3-Clause,
+61 KB)**. ⇒ 🟢 **The copyleft code never leaves the studio's servers, so DISTRIBUTION never happens;
+the permissive code is the only thing installed on client hardware.** 🔴 **Invert this — ship the
+GPL-3.0 artefact to the workshop — and the client owes source to every workshop it ships to.**
+
+## P591 🆕 — The AIS-140 telematics build that starts from the platform, not from the standard *(nueva, pase 37 — APAC / India)*
+
+**The situation.** An Indian fleet or OEM needs AIS-140 telematics. The instinct is to search the
+standard's number. **Do not: that census returns 12 zero-star repositories, two of them empty.**
+
+**Wire it.** Start from **[traccar/traccar](https://github.com/traccar/traccar) (Apache-2.0, 8,292★,
+28,808 KB, pushed 2026-12-08)**, which already decodes the protocol as
+`src/main/java/org/traccar/protocol/ItsProtocolDecoder.java` (**11,928 B**, HTTP 200). Bench it
+against **[cB-Sigma/trackers-sim](https://github.com/cB-Sigma/trackers-sim) (Apache-2.0, 142 KB)** as
+a device simulator, and keep
+**[Divyansh71421/AIS140-Telematics-Backend](https://github.com/Divyansh71421/AIS140-Telematics-Backend)
+(Apache-2.0, 310 KB)** as a reference for the element set. **Both are 0★ — they are references, not
+dependencies.**
+
+🔴 **Line item one is a conformance audit, not a feature.** `G1080-8` is open: this pass proved the
+decoder *exists* and that its tests carry real `AIS140` device payloads; **it did not prove the full
+mandated element set is covered.** **That audit is the billable finding, and it is cheap because
+Traccar's protocol tests are already in the repository.**
+
+## P592 🆕 — The `NOASSERTION` triage gate, now with five known causes *(nueva, pase 37 — base, global, and it belongs in CI)*
+
+**The situation.** `NOASSERTION` is not "unlicensed". Across this KB it has now covered **nine**
+distinct realities. **Triage before the lawyer, not after.**
+
+**Wire it** as a CI step over the dependency manifest: for every dependency whose API `spdx_id` is
+`NOASSERTION`, fetch `LICENSE`/`COPYING`/`LICENSE.txt` with `curl -s -o FILE -w '%{http_code}'`,
+then classify by **counting markers, never by cutting on a `find()`**:
+
+| Cause | Signature in the bytes | Real licence | Seen in |
+|---|---|---|---|
+| Debian DEP-5 manifest | line 1 `Format: …copyright-format/1.0/`, `License: X` field | as declared (**MPL-1.1**) | `freeswitch` (pase 37) |
+| Prose declaration + bundled text | `"published under the … LICENSE, Version 3"` then the text | **LGPL-3.0** | `odoo` (pase 37) |
+| Permissive + attributive clauses | canonical body, extra provenance paragraphs, `you may not` = 0 | **Apache-2.0** | `OpenOLAT` (education) |
+| Two licences in one file | both families' markers > 0 | the stricter one | `openeducat` (education) |
+| File absent | all candidate names 404, with a control | **unknown — do not assume** | `openSIS` (education) |
+
+🟢 **Assertions that make this safe:** `assert j > i` after **every** `find()` (a silent `-1`
+returns a plausible-looking slice and a confident wrong verdict); `grep -cw 'MIT License'` rather
+than `grep -c 'MIT'` (**`MIT` is a substring of `PERMITTED` and `LIMITED`, so the bare form returns
+≥4 on every GPL file ever written — `§184`**); and treat **HTTP 422 as "vocabulary unknown", never
+as `0`** (`§186`).
+
+## P593 🆕 — The three-control census, promoted from a habit to a gate *(nueva, pase 37 — base, global, and it is the cheapest item in this file)*
+
+**The situation.** This fleet publishes counts as arguments. **Pase 37 caught a count of 205 whose
+true value is 0, and education's `p1078` caught three zeros whose true values were positive.**
+Neither failure had a symptom: healthy instrument, passing positive control, real population behind
+it.
+
+**Wire it** as a function every census must call, refusing to emit a number that has not passed all
+three:
+
+1. **A positive control that PASSES** in the same session (`topic:automotive` → 3,755).
+2. **A negative control with the SAME SHAPE as the query** — invented, same length, same
+   punctuation, same diacritics. For an acronym this is the whole finding: `ZERMI` **31**, `QERMI`
+   **11**, `XERMI` **9**, `VERMI` **1,711**, `KERMI` **1,092**, `JERMI` **154** against `SERMI`
+   **205**.
+3. **The suspicious clause IN ISOLATION** — drop each qualifier in turn to learn which one carries
+   the zero (education `§175`: `topic:lms` → 1, `+license:apache-2.0` → 0 ⇒ *the field*, not the
+   topic).
+
+🔴 **Plus the two rules pase 37 adds.** **(a) Any query under six characters needs rule 2 before it
+may be published at all.** **(b) Before a count becomes a claim about a population, READ THE TOP TEN
+BY STARS BY NAME** — that single step would have caught both `SERMI` (205 → 0) and `"AIS 140"`
+(72 → 12), in about ninety seconds each.
+
+## P594 🆕 — The census that asks for the protocol, not the regulation *(nueva, pase 37 — base, global, and it corrects thirty-six passes of this KB at once)*
+
+**The situation.** `pase 36` searched `"AIS 140"` and concluded the best available base was among the
+72 results. **The best base was `traccar/traccar`, which names the standard only in a test file.**
+
+**Wire it** as a two-axis census, run both ways and reconciled:
+
+- **Axis A — the instrument:** the number, the quoted number, the unhyphenated form
+  (`AIS-140` 79 / `"AIS 140"` 72 / `AIS140` 15). **Returns hobbyists and compliance scratch work.**
+- **Axis B — the protocol / the engineering noun:** the wire format, the decoder class, the
+  transport (`J2534` 239, `topic:obd2` 881, `topic:uds` 342, `DoIP automotive` 67). **Returns the
+  platforms.**
+- **The join:** for each platform on axis B, probe the instrument *inside* it with `search/code` and
+  **attribute by the PATHS the response returns, never with `path:`** — `path:` anchors to the start
+  of the repository root, so an intermediate component never matches (education `§177`).
+
+🟢 **The output is the sentence a proposal needs:** "the mandated protocol is already implemented in
+an Apache-2.0 platform with 8,292 stars, and the open repositories that carry the regulation's name
+are twelve hobby projects at zero stars, two of them empty."
+
+## P595 🆕 — LATAM: bill the determination of whether a duty exists *(nueva, pase 37 — LATAM, and the deliverable is a legal reading)*
+
+**The situation.** **Brazil has no enacted vehicle right-to-repair law.** `PL 5.092/2026` was
+introduced in the **Senate on 2026-08-17** (Sen. Leila Barros, PDT/DF) and would preserve the factory
+warranty when an owner uses an independent repairer with specification-compliant parts; a second
+bill, **`PL 927/2026`**, reportedly obliges manufacturers and importers to publish technical repair
+information — **but that number is unconfirmed and may be a typographical error in the single outlet
+that carried it (`G1080-6`)**. **Mexico: no vehicle-specific instrument located.**
+
+**Wire it.** (1) Resolve both bill numbers against the Senado and Câmara registries **by number**,
+and record which chamber, which committee and which date. (2) State plainly whether a duty exists
+**today** (it does not) and what the obligation would be **if enacted**. (3) Only then scope
+software. 🟢 **The first deliverable is a two-page memo, and it is honestly billable: the aftermarket
+alliance has been asking for this law for years and no vendor can currently tell a client what it
+requires.** 🔴 **Refusing to build until the instrument is identified is the feature, not a delay —
+the same shape as `P580` (Brazil / AEB) and `P588` (eCall).**
+
+**Boundary, unchanged across P589–P595 and consistent with pase 19 and education's pass 19:**
+**the agent computes, assembles and recommends; the accredited human is the one the scheme trusts.**
 
 ## 🆘 New on 2026-12-09 (twenty-sixth pass, pase 36) — **P582–P588**, the mandated-eCall plane (the compliance artefact is a FILE and its encoding is PAYWALLED, so every recipe here starts by buying a standard — and the open supply is all on the side of the duty your client is probably not on)
 

@@ -1,13 +1,158 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🔧 New on 2026-12-10 (**twenty-seventh pass**, pase 37) — twelve trends (**N305–N316**) from the **mandated repair & maintenance information (RMI / SERMI) access** plane. **The headline is a sixteenth gate type and the first one that money cannot dissolve: the ACCREDITATION gate, where the withheld asset is the legal identity of the repairer. And the methodological headline is bigger than the plane — this pass caught the fleet's first FALSE NON-ZERO, a published-looking count of 205 whose true value is 0, measured against an invented-string floor.**
+
+**N305 — The accreditation gate: the first gate in this KB that an unlimited budget cannot open.**
+Under **Reg (EU) 2018/858 Annex X** the OEM owes RMI to independent operators; for the
+security-related subset the **SERMI** scheme interposes a national **Conformity Assessment Body**
+that approves the *company* and authorises its *named employees*, after which a **Trust Centre**
+issues certificates and tokens. Every earlier gate in this KB yielded to money (buy EN 15722 —
+`pase 36`), to effort (implement the format — `pase 34`) or to a calibrated instrument
+(`pase 30`). 🔴 **This one does not: the asset withheld is permission attached to a legal person, and
+no fork can issue itself a token.** 🟢 **Falsifiable consequence: open supply here is zero and stays
+zero at any budget — which is exactly what `N306` measures.**
+
+**N306 — Measured open supply on the gated half: ZERO, with a positive control in the same session.**
+`"security-related repair and maintenance"` → **0**; `"independent operator" vehicle repair` → **0**;
+`"Regulation (EU) 2018/858"` → **0**; `"vehiclesermi"` → **0**; `"RMI portal"` → **0**;
+`"repair and maintenance information"` → **1**. Positive controls in the same minute:
+`topic:automotive` → **3,755**, `license:mit automotive` → **3,425**. 🟢 **A real zero, not a broken
+channel.**
+
+**N307 — 🥇🥇🥇 THE FALSE NON-ZERO, and it is a new failure class for the whole fleet.** The bare
+acronym `SERMI` returns **205 repositories**. Invented five-letter siblings of identical shape
+return **`ZERMI` 31, `QERMI` 11, `XERMI` 9, `VERMI` 1,711, `KERMI` 1,092, `JERMI` 154** — so **205
+lies inside the invented distribution**, and seven conjunctions with the duty's own domain return
+**0 each**. Read by name the population is `serminal`, `sermify`, `Serminar` (a misspelling of
+"seminar"), the **Sermilik fjord in Greenland**, and four personal profile repositories. ⇒
+***!!! **EDUCATION'S `p1078` DOCUMENTED THREE FALSE ZEROS AND ALL THREE HAD ONE SAVING GRACE: A ZERO
+IS AN ANOMALY, SO SOMEBODY LOOKS. A FALSE NON-ZERO IS SELF-CONCEALING — IT IS THE SHAPE THE ANALYST
+EXPECTED, IT SURVIVES REVIEW, AND IT INVERTS THE PLANE'S CENTRAL FACT. NEVER PUBLISH A COUNT WHOSE
+QUERY IS SHORTER THAN SIX CHARACTERS WITHOUT AN INVENTED-STRING CONTROL OF THE SAME SHAPE.*** !!!
+
+**N308 — 🥇🥇🥇 The instrument-number census is a LOWER BOUND, and thirty-six passes of this KB rest
+on it.** The customisable AIS-140 base `pase 36` hoped to find among its 72 hits exists and is
+first-rate — **[`traccar/traccar`](https://github.com/traccar/traccar), Apache-2.0, 8,292★,
+28,808 KB, pushed 2026-12-08** — and **it is not in the census and never could have been.** Proved
+from bytes: `src/main/java/org/traccar/protocol/ItsProtocolDecoder.java` **HTTP 200, 11,928 B**;
+`ItsProtocol.java` **HTTP 200, 1,639 B**; invented sibling in the same directory **HTTP 404**; test
+vectors carrying the literal device token `AIS140`. **Inside the whole repository the standard's name
+appears in ONE file, a test.** ⇒ 📌 **Platforms name PROTOCOLS; regulators name INSTRUMENTS. Census
+by instrument number and you get the hobbyists and miss the platform.**
+
+**N309 — The 72 decomposed: a repo farm, not a population.** `"AIS 140"` → **72** (reproduces
+`pase 36` exactly). **34 of the 72** belong to **one** org, `LevelUp-Applied-AI` (65 repos),
+matching on `aispire-14005`. Excluding it: **38**. With `vehicle`: **12**. Invented sibling numbers
+as floor: `"AIS 999"` **7**, `"AIS 141"` **4**, `"AIS 142"` **8**, `"AIS 777"` **9**. 🟢 **Honest
+on-plane population: 12 repositories, ALL at zero stars, three Apache-2.0 and nine unlicensed.**
+
+**N310 — Two of the twelve are `0 KB`, and only one metric can see it.**
+`eaabhisheksharma/AIS-140-GPS-Backend` and `anuverma20990/AIS-140-GPS-Tracking-Devices` are
+**empty**. Both read 0★, exactly like the eight non-empty unlicensed siblings. 📌 **`size` arrives in
+the same `search/repositories` response with no clone; stars cannot distinguish an empty repository
+from a small one.** Education's nomination (c), confirmed on a second industry.
+
+**N311 — Stars and bytes disagree by two orders of magnitude on the same layer.** `autoware`
+**12,308★ / 2,506 KB** against `openpilot` **64,370★ / 1,613,766 KB** — **5.2× the stars, 644× the
+bytes**, because `autoware` is a meta-repository. 🔵 **Size the engagement in bytes; measure adoption
+in stars. An estimate drawn from the star column would be wrong by nearly three orders of
+magnitude.**
+
+**N312 — `NOASSERTION` cause #5, and more machine-readability CAUSED it.**
+[`signalwire/freeswitch`](https://github.com/signalwire/freeswitch) (5,358★) is **MPL-1.1**, declared
+in a **Debian DEP-5 `copyright`-format** `LICENSE` (**79,569 B**, `sha256` prefix `a0cdbecad209`;
+`Mozilla Public License` ×6, `Version 1.1` ×5, `Version 2.0` ×0, GPL/Apache/MIT ×0). **The detector
+expects a licence TEXT and was handed a licence DECLARATION.** 🔵 **And `MPL-1.1` is not `MPL-2.0` —
+2.0 added the GPL-compatibility secondary-licence clause and 1.1 has none.**
+
+**N313 — A permissive wrapper is not a permissive path, and the size ratio is the tell.**
+`herlesupreeth/docker_open5gs` is **BSD-2-Clause, 599★, 750 KB** — which makes `pase 36`'s sentence
+("everything else usable is under GPL-2.0 / AGPL-3.0 / LGPL-2.1") wrong as written, **and the
+correction does not help the client**: those 750 KB are Dockerfiles assembling **Open5GS at
+AGPL-3.0, 91,078 KB**. **121× the payload.** 📌 **Grade the payload, not the repository you cloned.**
+🔵 Nomination 4 closed: `open5gs` **AGPL-3.0** (fires on SERVING), `sofia-sip` **LGPL-2.1** (fires on
+LINKING), `freeswitch` **MPL-1.1**, `docker_open5gs` **BSD-2-Clause**.
+
+**N314 — `grep 'MIT'` is a broken detector on every GPL file ever written.** Odoo's `LICENSE`
+returns **4** hits for `MIT`; all four are inside **`PERMITTED`** and **`LIMITED`** in the warranty
+boilerplate. 🔴 **So the bare three letters return a non-zero on every GPL, LGPL and AGPL file in
+existence, and it is always ≥4.** 🔵 Use `grep -cw 'MIT License'` or
+`grep -c 'Permission is hereby granted'`. Same class as education's `TODO` matching `MÉTODO`.
+
+**N315 — A 422 is not a zero, and three response classes come out of one instrument.** NVIDIA's
+Alpamayo splits its licence: **Apache-2.0 for code, OpenMDW-1.1 for weights**.
+`license:openmdw-1.1` → **HTTP 422 "Validation Failed"**; `OpenMDW` → **6**; `"OpenMDW-1.1"` → **2**;
+invented `ZpenMDW` → **0**; `repo:<nonexistent>` → **422**. 🟢 **`n` = population, `0` = real absence,
+`422` = the vocabulary does not exist. Collapsing the third into the second publishes "no repository
+uses OpenMDW" when the truth is "GitHub cannot express OpenMDW".**
+
+**N316 — `§187` — The egress instrument has ZERO discriminating power, and the proxy message is no better
+than the status code.** `pase 36` corrected eleven passes of "DNS failure" to "`connect_rejected`,
+HTTP 403, outside the egress allowlist" — implying the proxy's message was the sounder instrument.
+**It is not.** An **RFC 2606 `.invalid` host, which can never exist**
+(`zzzqqq-this-host-does-not-exist-9f3.invalid`), returns the **IDENTICAL** `000` and the **IDENTICAL**
+`connect_rejected, HTTP 403 (this session's network settings don't allow this host)` as
+`eur-lex.europa.eu`, `unece.org`, `www.federalregister.gov`, `gitlab.eclipse.org`,
+**`www.congress.gov`** and **`www.vehiclesermi.eu`**. 🔴 **So no available signal distinguishes
+"blocked by policy" from "cannot exist", and the only honest sentence is "not reachable from this
+session, and this session cannot tell which".** ⚠️ **Both primary registers for THIS plane —
+`congress.gov` for the US bills and `vehiclesermi.eu` for the scheme itself — are on the wrong side
+of that wall, so every regulatory date in this pass is attributed to secondary trade press and
+labelled as such.** Positive controls: `raw.githubusercontent.com` **301**, `api.github.com` **200**.
+
+### 🔴 Declared gaps — twenty-seventh pass (pase 37)
+
+- **`G1080-1`** **No primary text was read for ANY jurisdiction this pass.** `www.vehiclesermi.eu`
+  (the scheme's own registry, which publishes the country list and the Scheme PDF) and
+  `www.congress.gov` are both outside this session's egress allowlist. **Every date below is trade
+  press or law-firm commentary.** This is the twelfth consecutive pass blocked this way and it
+  remains nomination 1.
+- **`G1080-2`** **The SERMI country count is single-sourced and dated.** "14 countries — 13 EU member
+  states plus Norway, as of 2026-11-06" comes from one commercial tracker; the official list was
+  unreachable. Greece's **2027-02-01** start and the UK's **2026-04-01** go-live are likewise
+  secondary.
+- **`G1080-3`** **The SERMI fee figures are vendor pricing, not regulated tariffs** (SERMA ≈ €249/yr
+  per business + €49/yr per technician; Certival ≈ €379 + €479 + €279). **Not citable as the cost of
+  compliance.**
+- **`G1080-4`** **North America: H.R. 7389's content is reported, not read.** That it advanced
+  **48–1 on 2026-05-21**, codifies the **2014** light-duty and **2015** heavy-duty MOUs, grants FTC
+  enforcement, and **drops** the REPAIR Act's diagnostics data-access and aftermarket-parts
+  provisions — all secondary. **S. 1379 shows no action after its 2025-04-09 referral, and I could
+  not confirm whether anything rode the surface-transportation reauthorisation.**
+- **`G1080-5`** **APAC / China: the issuing body of the June 2026 aftermarket notice conflicts across
+  sources** — "Ministry of Commerce and eight other departments" versus "nine departments". **The
+  dated instrument I do trust is the `Interim Measures for the Recycling and Comprehensive
+  Utilization of Waste Power Batteries of NEVs`, in force 2026-04-01, whose Article 11 requires
+  battery codes and disassembly technical information to be given to repair enterprises** — and even
+  that is read in translation from commentary.
+- **`G1080-6`** **LATAM: `PL 927/2026` is UNCONFIRMED and may be a typographical error** in the one
+  outlet that mentioned it. `PL 5.092/2026` (Senate, **2026-08-17**, Sen. Leila Barros, PDT/DF) is
+  multiply reported but still only from trade press. **Mexico has no vehicle-specific instrument
+  located at all** — a global tracker mentions federal right-to-repair initiatives on **2026-02-17**
+  and a committee referral on **2026-03-19**, neither shown to cover vehicles.
+- **`G1080-7`** **`QuecPython/AIS-140`'s licence is unread** (`NOASSERTION`, 3★, 1,014 KB). Given
+  `§183`, `§185` and `pase 36`'s four incompatible positions behind one `NOASSERTION`, **do not
+  assume it either way.**
+- **`G1080-8`** **I did not read Traccar's `ItsProtocolDecoder` for AIS-140 CONFORMANCE.** I proved
+  the file exists, is 11,928 B, and that the test vectors carry the `AIS140` token. **Whether it
+  implements the full mandated element set is unmeasured, and that is the question an engagement
+  would actually be paid to answer.**
+- **`G1080-9`** **The 205 `SERMI` hits were audited only to the top 15 by stars.** The remaining ~190
+  are unread; the claim "zero on-plane" rests on the seven zero-valued conjunctions plus the
+  invented-string floor, **which is strong evidence and not an enumeration.**
+- **`G1080-10`** **No market-size figure in this pass is citable.** See the market-size block in
+  `intel/market.md`: four firms give **US$5.8B**, **US$6.52B**, **US$9.13B** and **US$20.31B** for
+  the *same* base year 2026 — a **3.5× spread** — and this pass added a fifth and sixth
+  (**US$6.19B** for 2026; **≈US$18.83B** for 2025) which do not reconcile with each other either.
 
 ## 🆘 New on 2026-12-09 (**twenty-sixth pass**, pase 36) — twelve trends (**N293–N304**) from the **mandated in-vehicle emergency call (eCall / UN R144)** plane: the first duty in this KB whose compliance artefact is a file, whose encoding is formally published, **and whose open supply is still zero — because the encoding costs 1,385 SEK**
 

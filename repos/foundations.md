@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -2709,3 +2709,56 @@ Public License", so the NAME appears in both families. Confirmed on real files h
   `grep -oE '^## .*Layer [A-Z]+' repos/foundations.md | grep -oE 'Layer [A-Z]+$' | sort | uniq -c`.**
   🔵 **The four pre-existing duplicates are left as published — renaming another pass's section
   would break every cross-reference pointing at it — but they are now recorded rather than silent.**
+
+## 🔧 Layer AK — the **repair-information access & pass-thru diagnostics** substrate (added 2026-12-10, twenty-seventh pass, pase 37)
+
+**What this layer is for.** Everything a studio needs on the **independent-operator side** of the
+RMI duty (**Regulation (EU) 2018/858 Annex X**, and the **SERMI** scheme for the security-related
+subset). **The layer splits cleanly in two, and the split is the planning input:** the *credential*
+half has **no open member at all** (the accreditation gate — see `agents/top.md`, pase 37), while the
+*transport* half is well populated and **copyleft at the top**.
+
+🔴 **Read the licence column before the star column. On this layer the gradient runs against the
+studio:** the four most-starred pass-thru artefacts are **GPL-3.0**, and the permissive members are
+the small tail. **GPL-3.0 triggers on DISTRIBUTION — a hosted diagnostic service is clean, a tool
+shipped to a workshop is not, and on this plane the client's product is usually the shipped tool.**
+
+| Repo | Licence | Stars | Size | Pushed | Role on the layer |
+|---|---|---|---|---|---|
+| [traccar/traccar](https://github.com/traccar/traccar) | **Apache-2.0** | 8,292 | 28,808 KB | 2026-12-08 | **The layer's anchor.** Telematics server; implements India's AIS-140 under the class name `Its` (`ItsProtocolDecoder.java`, 11,928 B, HTTP 200) |
+| [iDoka/awesome-canbus](https://github.com/iDoka/awesome-canbus) | CC0-1.0 | 3,609 | 300 KB | 2026-11-16 | Index, **not software** — treat as a reading list, never as a dependency |
+| [rnd-ash/OpenVehicleDiag](https://github.com/rnd-ash/OpenVehicleDiag) | **GPL-3.0** | 1,047 | 2,799 KB | 2025-07-25 | Reverse-engineered diagnostic suite; most-starred real artefact, copyleft |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | MPL-2.0 | 456 | 25,698 KB | 2026-12-01 | The signal vocabulary; file-level copyleft, safe to depend on |
+| [jakka351/OpenJ2534](https://github.com/jakka351/OpenJ2534) | **GPL-3.0** | 447 | 3,327 KB | 2026-05-19 | SAE J2534 pass-thru implementation |
+| [jeremyhahn/ecutools](https://github.com/jeremyhahn/ecutools) | **GPL-3.0** | 371 | 17,549 KB | 2024-09-28 | ECU tooling / J2534; stale by two years |
+| [LibreTuner/LibreTuner](https://github.com/LibreTuner/LibreTuner) | **GPL-3.0** | 125 | 4,816 KB | 2020-11-01 | Tuning / flashing; stale by six years |
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | Apache-2.0 | 86 | 7,384 KB | 2026-12-03 | In-vehicle signal broker; the permissive integration point |
+| [NikolaKozina/j2534](https://github.com/NikolaKozina/j2534) | **BSD-3-Clause** | 84 | 61 KB | 2025-10-03 | **Smallest permissive J2534 binding — 61 KB.** The honest permissive starting point |
+| [keenanlaws/Python-J2534-Interface](https://github.com/keenanlaws/Python-J2534-Interface) | **MIT** | 61 | 177 KB | 2026-02-09 | Python J2534 wrapper, maintained this year |
+| [bad-antics/blackflag-ecu](https://github.com/bad-antics/blackflag-ecu) | **MIT** | 53 | 74 KB | 2026-02-27 | ECU work, permissive, maintained this year |
+| [Divyansh71421/AIS140-Telematics-Backend](https://github.com/Divyansh71421/AIS140-Telematics-Backend) | Apache-2.0 | 0 | 310 KB | 2026-07-21 | The **only** permissive AIS-140-named backend of real size |
+| [cB-Sigma/trackers](https://github.com/cB-Sigma/trackers) | Apache-2.0 | 0 | 390 KB | 2026-10-11 | AIS-140 tracker code |
+| [cB-Sigma/trackers-sim](https://github.com/cB-Sigma/trackers-sim) | Apache-2.0 | 0 | 142 KB | 2026-10-11 | AIS-140 device simulator — useful for bench work |
+| [QuecPython/AIS-140](https://github.com/QuecPython/AIS-140) | `NOASSERTION` | 3 | 1,014 KB | 2025-04-30 | Vendor (Quectel) AIS-140 firmware sample; **licence unread, do not assume** |
+
+🟢 **All fifteen URLs above were probed live on 2026-12-10 by `git ls-remote --exit-code` (exit 0),
+with two invented repositories as negative controls (`rc=128`).** `curl -sI` remains **inadmissible
+in this KB for the tenth consecutive pass** even though the scheduled prompt prescribes it; file
+existence is measured with `curl -s -o FILE -w '%{http_code}'`.
+
+📌 **The AIS-140 correction, in one line, because it changes how this layer should be read.**
+`pase 36` nominated the **72** `AIS-140` repositories as "the largest on-plane population … very
+likely containing a customisable base". **The 72 reproduces exactly, 34 of them are one
+training-course repo farm (`LevelUp-Applied-AI`), the honest on-plane population is 12, all 12 have
+ZERO stars, and two of the 12 are `0 KB` — empty.** **The customisable base does exist, and it is
+`traccar/traccar` at the top of this table — which the census could never have found, because
+Traccar files the implementation under the protocol noun `Its` and names the standard only inside a
+test file** (`§182`).
+
+🔵 **What is NOT here, stated so the silence is not mistaken for coverage.** There is **no open
+member** for: SERMI operator onboarding, CAB submission packaging, Trust-Centre token handling,
+certificate lifecycle, or technician authorisation records. **Measured, not assumed:**
+`"security-related repair and maintenance"` → **0**, `"independent operator" vehicle repair` → **0**,
+`"vehiclesermi"` → **0**, `"RMI portal"` → **0**, `"Regulation (EU) 2018/858"` → **0**. **That is a
+real zero, and it is a zero with a positive control in the same session (`topic:automotive` →
+3,755).**

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -3293,3 +3293,63 @@ five receiving-side repositories were pushed on the day of this pass.** See `rep
   this session's egress allowlist** — and that is a **correction**: eleven previous passes recorded
   this as "failed DNS resolution", which the proxy's own diagnostic contradicts. **Twelfth
   consecutive fleet pass without primary text.** See `intel/trends.md` **N303**.
+
+## 🔧 New on 2026-12-10 (**twenty-seventh pass**, pase 37) — the **mandated repair & maintenance information (RMI / SERMI) access** plane: the gated asset is the **IDENTITY of the repairer**, so open supply is **structurally zero and will stay zero at any budget** — and the plane's headline count of **205 repositories** turned out to be **noise with a measured floor**
+
+**The duty and who bears it.** Under **Regulation (EU) 2018/858, Annex X** the **vehicle
+manufacturer** owes repair and maintenance information to **independent operators** on a
+non-discriminatory basis. For the **security-related** subset — immobiliser, key coding, anti-theft
+— access runs through the **SERMI** scheme: a national **Conformity Assessment Body (CAB)** approves
+the operator and authorises its *named employees*, and a **Trust Centre** issues the certificates
+and security tokens. **The duty-bearer is the OEM; the client a studio is usually hired by is the
+independent operator or the tool vendor on the other side of the gate.**
+
+🥇🥇🥇 **The new gate type: the ACCREDITATION GATE.** This KB has catalogued gates made of channel
+(`N157`), format (`pase 34`), root-of-trust (`pase 23`), instrument/physics (`pase 30`), schema
+(`pase 34`) and price (`pase 36`). **This one is made of legal identity.** The gated asset is a
+credential *about a person and a company* — issued after conformity assessment and, in the UK
+implementation, after **criminal-record checks on technicians**. ⇒ ***!!! **NO FORK CAN ISSUE ITSELF
+A SERMI TOKEN. EVERY PREVIOUS GATE IN THIS KB COULD IN PRINCIPLE BE DISSOLVED BY MONEY (BUY THE
+STANDARD) OR BY EFFORT (IMPLEMENT THE FORMAT). AN ACCREDITATION GATE CANNOT BE, BECAUSE THE THING
+WITHHELD IS NOT INFORMATION — IT IS PERMISSION ATTACHED TO A LEGAL PERSON. SO THE PREDICTION IS
+FALSIFIABLE AND SHARP: OPEN SUPPLY ON THIS PLANE IS ZERO AND WILL REMAIN ZERO REGARDLESS OF
+BUDGET.*** !!!
+
+🟢 **And the measurement agrees — once the instrument is controlled.** `SERMI` → **205**, but seven
+domain conjunctions (`SERMI vehicle`, `automotive`, `repair`, `diagnostic`, `RMI`, `accreditation`,
+`Digidentity`) return **0 each**; `"security-related repair and maintenance"` → **0**;
+`"Regulation (EU) 2018/858"` → **0**; `"vehiclesermi"` → **0**; and invented five-letter siblings
+`ZERMI`/`QERMI`/`XERMI` return **31**/**11**/**9**. **The 205 is indistinguishable from an invented
+string. See `§180` in `agents/trending.md`.**
+
+🔵 **The agent tier that DOES exist (verified this pass; all MIT or Apache-2.0; liveness by
+`git ls-remote` exit code with two invented controls at `rc=128`). None of these is on the RMI
+plane — they are driving and cabin agents, and that is the finding:**
+
+| Agent / model | Repo | Licence | Stars | Size | Pushed | On the RMI plane? |
+|---|---|---|---|---|---|---|
+| openpilot — ADAS stack, 300+ vehicles | [commaai/openpilot](https://github.com/commaai/openpilot) | MIT | 64,370 | 1,613,766 KB | 2026-12-10 | no |
+| Autoware — AD stack (meta-repository) | [autowarefoundation/autoware](https://github.com/autowarefoundation/autoware) | Apache-2.0 | 12,308 | 2,506 KB | 2026-12-09 | no |
+| Alpamayo — AV reasoning VLA (inference code) | [NVlabs/alpamayo](https://github.com/NVlabs/alpamayo) | Apache-2.0 (code) | 2,088 | 632 KB | 2026-09-09 | no |
+| AlpaSim — end-to-end AV simulation | [NVlabs/alpasim](https://github.com/NVlabs/alpasim) | Apache-2.0 | 1,330 | 20,710 KB | 2026-12-10 | no |
+| Alpamayo recipes — fine-tuning / derivatives | [NVlabs/alpamayo-recipes](https://github.com/NVlabs/alpamayo-recipes) | Apache-2.0 | 263 | 7,271 KB | 2026-12-03 | no |
+| VIA-AI — ACC / LKAS / CAN-bus app | [via-intelligent-vision/VIA-AI](https://github.com/via-intelligent-vision/VIA-AI) | MIT | 59 | 305,808 KB | 2019-12-05 | no |
+| Automotive-AI — voice assistant for technicians | [Eloquent-Algorithmics/Automotive-AI](https://github.com/Eloquent-Algorithmics/Automotive-AI) | MIT | 38 | 411 KB | 2025-05-03 | **adjacent** — workshop-side, not gated |
+
+⚠️ **`VIA-AI` last push 2026 − 7 = 2019-12-05. Real, MIT, on topic, and unmaintained; listed with
+the date attached so nobody quotes it as live.** ⚠️ **The Alpamayo row's licence is the CODE half
+only: NVIDIA licenses the weights under `OpenMDW-1.1`, which `license:` cannot express at all
+(HTTP 422, not 0 — `§186`).**
+
+📌 **STARS AND BYTES DISAGREE, AND THE DISAGREEMENT IS THE USEFUL PART** (education's nomination (c),
+confirmed here). `autoware` has **12,308★ in 2,506 KB**; `openpilot` has **64,370★ in
+1,613,766 KB**. **That is 5.2× the stars against 644× the bytes.** 🔵 **`autoware` is a
+meta-repository — a launcher and a manifest set — so an estimate that sized the engagement from its
+star count would be wrong by nearly three orders of magnitude. Size the work in bytes; measure
+adoption in stars.**
+
+🟢 **The one artefact that is genuinely on the workshop side of this plane** is
+`Eloquent-Algorithmics/Automotive-AI` (**MIT, 38★, 411 KB**) — a voice assistant for technicians.
+**It is small, permissive, and the correct starting point for the non-gated half of an RMI
+engagement.** 🔴 **There is no open artefact for the gated half, and `§180` explains why the KB could
+easily have believed otherwise.**
