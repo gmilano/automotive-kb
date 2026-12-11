@@ -10,6 +10,83 @@ updated: 2026-12-11
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🔊 What changed on 2026-12-11 — twenty-ninth pass (pase 39, the **mandated minimum-sound (AVAS)** plane: the first plane in this KB whose regulated quantity **has a conforming open implementation** — MIT, zero stars, seven days old — and which conforms by **not meeting the other jurisdiction's clause**; plus the arithmetic that two clauses of one regulation have never been checked against each other, six collision mechanisms for one four-character acronym, and `NOASSERTION` correct for the fourth time)
+
+**The duty.** An electric or hybrid vehicle must **emit** a sound at low speed so pedestrians can
+hear it. The regulated quantity is **not "a sound"**: it is a **sound-pressure level in thirteen
+named one-third-octave bands at named vehicle speeds**, plus a **pitch that shifts with road
+speed**. Instruments: **UN R138** and **Reg. (EU) 540/2014** Annex VIII as amended by **Del. Reg.
+(EU) 2019/839** (EMEA) · **FMVSS No. 141 / 49 CFR 571.141** (North America) · **AIS-173** (India) ·
+**GB/T 37153** (China). ⚠️ **Unlike the last five planes this KB mapped, every deadline here is in
+the past** — so a supply gap after five-plus years is structural, not a timing artefact.
+
+🥇🥇🥇 **THE HEADLINE BREAKS A FIVE-PASS STREAK: OPEN SUPPLY OF THE REGULATED QUANTITY IS NOT
+ZERO.** Four of the last five planes reported **exactly zero** open implementations.
+[`elecnix/ev-sound-synth`](https://github.com/elecnix/ev-sound-synth) — **MIT** (`LICENSE`
+`1 075 B`, `sha256₁₂ e16acc951fb7`), **0★**, 57 KB, pushed **2026-12-04** — implements the
+pedestrian alert **and re-measures it against the rule**: thirteen bands 315–5000 Hz, the four-band
+option at `400/800/1600/3150 Hz`, the FMVSS speed staircase, the 3 dB step rule, a distinct reverse
+alert, 69 tests, pure `numpy`. 📌 **The EMIT : CONFORM asymmetry this KB has argued from for twelve
+passes has its first genuine counter-example. The pattern was real; it is not a law.**
+
+🥇🥇 **AND IT CONFORMS BY DECLINING A CLAUSE — the pass's best result (`§211`).** UN R138
+**para 6.2.8** fixes minimum levels in named one-third-octave bands; **para 6.2.3** requires the
+pitch to shift *more than 0.8 % per km/h*. A one-third-octave band is `2**(1/3)` wide, so its
+centre sits **+12.2462 %** below its upper edge ⇒ at 0.8 %/km/h **a band-centred tone survives only
+14.4983 km/h of speed change, leaving its band at 19.4983 km/h — 0.5017 km/h before R138's own
+5–20 km/h window closes.** The one conforming implementation glides **5 % in total** (**40.8 %** of
+the half-band): **tuned to the US tables, not to the EU rate.** ⚠️ **Knife-edge and declared: the
+conclusion needs a rate above 0.77314 %/km/h and 0.8 clears it by 0.0269 pp — a 3.5 % margin. The
+0.8 % figure is SECONDARY-SOURCED because `unece.org` is DNS-dead here.** 🟢 **Computed by executed
+code, closed form cross-checked against bisection, in
+`compose/code/p1082-avas-band-retention/` (**PASS=48, FAIL=0**, four mutations each breaking it).
+
+🔴🔴 **THE REACHABILITY GAP GREW, AND IT NOW REACHES US PRIMARY LAW (`§215`, `G1082-1`).** Pase 38
+declared four dead hosts. This pass adds **three more, all carrying the same US rule**:
+`www.ecfr.gov`, `www.law.cornell.edu`, `www.nhtsa.gov` — each `ENOTFOUND`. ⇒ **Fifteenth
+consecutive pass with no primary source, and the first in which North America's register is also
+unreachable. Every regulatory figure in this pass is secondary and inherited; what I measured
+myself is bytes of repositories, not law.**
+
+🥇 **THE WORKAROUND IS A NEW CHANNEL (`§216`).** The full FMVSS 141 grid — **5 conditions × 13
+bands** — came from **a third party's committed constants**: `evsound/fmvss141.py` (**2 940 B**,
+`sha256₁₂ 0a48ab66e8f1`) at HTTP 200 from `raw.githubusercontent.com`. **Corroborated at the 315 Hz
+column across all five conditions (39/42/45/52/56) against a grid quoted from NHTSA DOT HS 812 347,
+and at three structural features of the stationary row against an unrelated consumer source.**
+⚠️ **5 of 65 cells plus 3 features. A corroborated transcription, NOT a primary reading, and
+labelled that way everywhere it appears.**
+
+🔴 **SIX COLLISION MECHANISMS FOR ONE FOUR-CHARACTER ACRONYM (`§203`), AND THE FIRST HIDES INSIDE A
+PROGRAMMING LANGUAGE.** `grep -ri avas` over this KB's 8 tracked files → **11**; `grep -riw` →
+**0**: all eleven are the substring in **`javascript`**. In the GitHub corpus the same four letters
+also resolve to the given name **Ava**, the **`AvaSys`/`AVA`** drone family, the company **AVASE
+Limited**, *"Automated Vehicle Assistance System"* and *"Air vehicle accounting system"*. 📌 **Pase
+38's headline was three mechanisms for one acronym; pase 37's `§180` said never publish a
+sub-six-character count without a same-shape invented control. Three invented strings returned
+`zqvx` 7 · `xqva` 13 · `avqz` 9, and that floor killed two of my four candidate counts before
+publication (`§204`, noise series #41).**
+
+🥇 **A NEW FALSE-POSITIVE MECHANISM HIDING A ZERO OF COMMERCIAL CONSEQUENCE (`§205`).**
+`"AIS-173"` returns **2**; both hits are the username **`Aisle173`** — a quoted hyphenated token
+matching a concatenated username. True count **0**. ⇒ **India's duty has zero open
+implementations and the naive query reports two.** 🔵 **The mirror of pase 37's false NON-zero
+(205 against 0), and more dangerous for being small: nobody investigates a 2.**
+
+🥇🥇 **THE LICENCE PAIR, AND THE CLASSIFIER IS UNINFORMATIVE IN BOTH DIRECTIONS.**
+`bkullukcu/SemanticAVAS` reports `NOASSERTION` and byte-reads as **the MIT grant verbatim plus two
+sentences carving out the experimental data** — so `NOASSERTION` is **substantively correct**, the
+**fourth** time in this KB family (`§208`, cause **#7**). `pyfar/pyfar` reports **`MIT`** on a file
+with **no header line and unfilled template placeholders** — `Copyright (c) [2020] [The pyfar
+developers]` (`§209`). 📌 **Pase 38's `§198` established that a licence's byte delta carries no
+information about its materiality. This extends it to the classifier's verdict: the defective file
+passes and the informative one fails.**
+
+🔵 **NO NEW GATE TYPE. SIXTEEN STANDS.** The gate here is the **paid-standard** gate already
+recorded at pase 36 (1 385 SEK for the eCall encoding): **ISO 16254 / SAE J2889-1** carry the
+measurement method and are priced in CHF. ⚠️ **I did not obtain the price (`G1082-10`), so the gate
+is named by analogy rather than quantified — which is weaker than pase 36's finding and is marked
+as such.**
+
 ## 🔋 What changed on 2026-12-11 — twenty-eighth pass (pase 38, the **mandated battery-durability monitoring (SOCE / SOCR)** plane: the first plane in this KB with **no gate of any kind** — no accreditation, no paid standard, no token, no register — where open supply of the regulated quantity is nevertheless **exactly zero**, because the barrier is a **definition**; plus the **regional inversion** that contradicts twelve passes of this KB's sales line, and a published claim of this KB **refuted with two API calls**)
 
 **The duty.** **UN GTR No. 22 (In-vehicle Battery Durability)** requires two on-board monitors —
@@ -2595,6 +2672,52 @@ outcome of the litigation and are *required* for the client's EU type approval a
 is the same; only the promise changes.** 🔵 **One artefact, two jurisdictions, and the North American
 pitch must not contain the word "compliant".**
 
+#### 🔊 Mandated minimum sound (AVAS / FMVSS 141) — North America (added 2026-12-11, twenty-ninth pass, pase 39)
+
+**The instrument.** **FMVSS No. 141**, codified at **49 CFR 571.141**, *Minimum Sound Requirements
+for Hybrid and Electric Vehicles*. Structure, as transcribed and corroborated (`§216`,
+`G1082-2`): **thirteen one-third-octave bands, 315 Hz to 5000 Hz**; either **two non-adjacent
+bands** from 315–3150 Hz spanning at least three, or **four non-adjacent bands** spanning at least
+**nine of the thirteen**; five operating conditions — **stationary, reverse, 10, 20 and 30 km/h**;
+**at least 3 dB more sound at each forward step**; a **distinct** sound in reverse; and the duty
+stops at roughly **32 km/h**, where tyre noise takes over. **The minima are A-weighted.**
+
+🥇🥇 **THE REGIONAL INVERSION, AND IT IS THE OPPOSITE OF PASE 38'S.** Pase 38 found North America
+holding the **capability without the duty**. Here North America holds **the widest duty on the
+plane**: its speed window runs to **30 km/h** against the EU's **20**, and it is the only
+jurisdiction whose **numeric tables** this pass could recover at all. ⚠️ **But not from the
+register: `www.ecfr.gov`, `www.law.cornell.edu` and `www.nhtsa.gov` all fail DNS from this
+environment (`§215`), so the US numbers reached this KB through a third party's committed
+constants.** 📌 **The jurisdiction with the freely-published rule is the one whose rule I could not
+open. "Free" and "reachable" are different properties and this pass is where that distinction
+became load-bearing.**
+
+🥇 **WHAT A NORTH AMERICAN ENGAGEMENT BUYS.** Not a sound — the supplier has one. **The band
+budget.** The minima being A-weighted, **315 Hz is the hardest band acoustically at all five
+conditions** while the published table makes 1250 Hz (1000 Hz at 20 km/h) look hardest; at
+stationary 315 Hz hides **4.2 dB** (`§213`, `P604`). **Amplifiers and transducers are sized in
+watts, and choosing the four bands off the A-weighted table over-specifies the low-frequency driver
+by up to 4.2 dB — in the band that is most expensive to reproduce in a small automotive speaker.**
+
+🔵 **Supply, regionally.** The plane's **compliance analyser** —
+[`csteinmetz1/ev-sound-analysis`](https://github.com/csteinmetz1/ev-sound-analysis), *"determine
+FMVSS 141 compliance"* — is **US-origin, live (`rc=0`) and carries no licence file at any of six
+names** (`§219`). **It is the single most on-target artefact on the plane and it cannot enter a paid
+engagement.** The conforming implementation
+([`elecnix/ev-sound-synth`](https://github.com/elecnix/ev-sound-synth), **MIT**) is also tuned to
+the **US** tables specifically — **so the one usable artefact on this plane is a North American
+artefact**, which is not true of any other plane in this KB.
+
+🔵 **Market and regulatory context, secondary and conflicting as always.** North America is placed
+at **37.2 %** of 2025 automotive-AI revenue by one vendor and **39.7 %** by another, on 2025 bases
+of **USD 4.99 bn** and **USD 5.34 bn** respectively; a third projects the region from **~USD 3.8 bn
+(2025) to USD 7.2 bn (2030)**. **The bases disagree by 7 % and the shares by 2.5 pp; treat none of
+them as a number.** On governance, legal commentary describes a **patchwork** in which the EU AI Act
+and **US state** laws dominate rather than any federal automotive-AI rule, and records the Alliance
+for Automotive Innovation pressing California to revise requirements **effective 2026-07-01** as
+"technically unworkable" — **the same California instrument pase 38 could not name, still unnamed
+(carried forward).**
+
 ### EMEA
 
 ### 🧠 Driver-state monitoring — EMEA (added 2026-12-08, twenty-third pass)
@@ -4071,6 +4194,56 @@ be folded into type approval to avoid duplication. **Dates conflict across secon
 **not one of them is a primary reading** (`G1081-7`). ⛔ **Do not quote an AI-Act date for a battery
 monitor to a client on this evidence.**
 
+#### 🔊 Mandated minimum sound (AVAS / UN R138) — EMEA (added 2026-12-11, twenty-ninth pass, pase 39)
+
+**The instruments.** **UN Regulation No. 138** (Quiet Road Transport Vehicles), applied in the EU
+through **Reg. (EU) 540/2014** Annex VIII, amended by **Del. Reg. (EU) 2019/839** to introduce the
+**pause-function prohibition**, within the **Reg. (EU) 2019/2144** general-safety framework
+(applicable **2022-07-06**). Secondary sources date AVAS mandatory from **2019-07-01** for new
+types and **2021-07-01** for all new vehicles. The measurement method is **ISO 16254**, mirroring
+**SAE J2889-1**. Levels cited: overall minimum **56 dB(A)**, maximum **75 dB(A)** at 2 m from the
+front or **66 dB(A)** at 7.5 m. Frequency shift: **para 6.2.3**, *more than 0.8 % per km/h*.
+
+🥇🥇🥇 **EMEA OWNS THE CLAUSE THAT CREATES THE PROBLEM, AND NOBODY HAS DONE THE ARITHMETIC.** The
+EU is the jurisdiction that requires the **pitch shift**. Checked against its own band-level clause
+(`para 6.2.8`): at 0.8 %/km/h **a band-centred tone leaves its one-third-octave band at
+19.4983 km/h — 0.5017 km/h before the 20 km/h window closes** (`§211`, `N330`). ⇒ **The two
+clauses are mutually comfortable across 97.5 % of the mandated range and in contact in the last
+2.5 %.** 📌 **The only conforming open implementation in the world sidesteps this by gliding 5 % in
+total — 40.8 % of a half-band — i.e. by satisfying the US tables and NOT the EU rate. A client
+shipping one sound into both markets owns that gap, and no source found addresses it.**
+
+⚠️ **Two source conflicts, recorded rather than resolved.** (1) **The shift window**: one source
+says *"above 5 up to 20 km/h"*, another *"0 to 20 km/h"*. **The conclusion above survives both
+readings** — the margin is 0.5017 km/h on the first and 5.5017 km/h on the second (`G1082-3`).
+(2) **The pause-function date**: Del. Reg. 2019/839 introduced the prohibition; EBU material gives
+**2019-07-01** in one place and **2021** in another; a **UK parliamentary written answer** gives
+**September 2023** for vehicles placed on the UK market, alongside **2021-07-01** for new types of
+quiet vehicle. **Four dates, three sources, one prohibition (`G1082-7`).**
+
+🔴 **THE GATE IS A PRICED STANDARD AND THE TEXT IS UNREACHABLE.** `unece.org` and
+`eur-lex.europa.eu` are **DNS-dead from this environment for the fifteenth consecutive pass**, and
+**ISO 16254** is sold in **CHF** — ISO's own pages confirm CHF-only invoicing and single-user
+watermarked PDFs, but **the price for this standard was not obtained** (`G1082-10`). ⇒ **EMEA's
+numbers are the ones this KB most needs and least has: UN R138's own band table was never read
+(`G1082-4`), so every band figure in this pass is the US table.**
+
+🔵 **Supply, regionally.** The only **automotive-grade** artefact on the plane is EMEA-origin —
+[`AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project`](https://github.com/AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project),
+a real Italian supplier's **GEN2** unit on an **NXP S32K144** MCU, 24 521 KB, live — and it carries
+**no licence file at any of six names** (`§219`). **The analysis substrate is also EMEA-origin and
+is permissive**: [`pyfar/pyfar`](https://github.com/pyfar/pyfar) (**MIT**, an acoustics institute,
+live 2026-12-04) and [`LCAV/pyroomacoustics`](https://github.com/LCAV/pyroomacoustics) (**MIT**,
+EPFL-LCAV, 2 027★). 📌 **So EMEA holds the duty, the hardware and the DSP, and the one thing it
+does not hold is a licence on the hardware project.**
+
+🔵 **Context, secondary.** PwC's 2026 outlook projects advanced-technology use across the
+automotive value chain rising **from ~47 % of companies to 72 % by 2030**; the EU AI Act's
+**high-risk obligations for AI in regulated products fall due in 2028**, with CLEPA asking that
+guidance not duplicate existing type approval. Market estimates for automotive AI diverge by more
+than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 2025 → ~75 bn by
+2032**) — **recorded as dispersion, not as a figure.**
+
 ### APAC
 
 ### 🧠 Driver-state monitoring — APAC (added 2026-12-08, twenty-third pass)
@@ -5524,6 +5697,56 @@ AI-in-automotive market (≈ **USD 1,03 B** in 2025 on one count, ~20 % CAGR) wi
 from a smaller base; **spreads across firms run from ~19 % to ~38 % CAGR**, so the figures are
 directional only. ⛔ **Consistent with `G1080-10`, this pass adds NO new market-size estimate to a KB
 that already holds a 3,5× spread for one base year.**
+
+#### 🔊 Mandated minimum sound (AVAS) — APAC (added 2026-12-11, twenty-ninth pass, pase 39)
+
+🥇🥇 **APAC CARRIES THE NEWEST DUTY ON THE PLANE AND THE ONLY APAC-ORIGIN PERMISSIVE ARTEFACT, AND
+THE TWO ARE UNRELATED.** **India — AIS-173**, aligned to UN R138: AVAS required on **new M- and
+N-category EV models from 2026-10-01** and on models already in production from **2027-10-01**;
+triggered **below 20 km/h and in reverse**, off above; **two- and three-wheelers excluded.**
+⚠️ **Status contradictory (`G1082-6`): several sources call it a MoRTH *draft* notification; one
+regulatory calendar marks it **Final** as of 2026-08-07; an S&P headline dates it "from October
+2027". Not resolved — and it decides whether the measured zero below sits against a binding duty or
+a draft one.** 🔴 **Open implementations of AIS-173: ZERO. The query `"AIS-173"` returns 2 and both
+hits are the username `Aisle173` (`§205`).**
+
+🔵 **China — the form of the instrument is the open question, and it is the one `P5` of this pass's
+sealed set turns on (`G1082-5`).** Secondary sources describe **GB/T 37153** as the AVAS standard,
+"basically mirroring UN R138" but with **all minimum levels 2 dB higher** on account of higher urban
+ambient noise, and say it **"will become mandatory"**; a trade source dates Chinese implementation
+to **September 2019**. ⛔ **`GB 42694` returned nothing on either of two query shapes, and
+`"GB/T 37153"` returns 0 repositories.** 📌 **Whether the world's largest electric fleet is governed
+by a *recommended* (`GB/T`) or *mandatory* (`GB`) instrument is UNRESOLVED here — and a `GB/T`
+prefix is itself the evidence that it is recommended, which is why the sealed prediction leaned that
+way and why I will not score it as confirmed.**
+
+🔵 **Hong Kong — the sharpest APAC date found, and it is already in force.** From **2025-03-01**,
+EVs and hybrids must carry an AVAS **that cannot be manually paused** — i.e. Hong Kong adopted the
+pause prohibition **before** the UK's September 2023→ and independently of the EU timetable, and
+`china`/`japan`-level sources did not surface it; it came out of an unrelated search. **Japan**
+adopted UN R138 by reference (secondary).
+
+🥇 **SUPPLY — AND IT IS THE ONE PLACE APAC OUTPERFORMS ON THIS PLANE.**
+[`muhammadfikri-dev/esp32-ev-avas-sound-synthesizer`](https://github.com/muhammadfikri-dev/esp32-ev-avas-sound-synthesizer)
+— **MIT** (`LICENSE` `1 071 B`, `sha256₁₂ 7d8eb4898ac3`), 14 KB, pushed **2026-09-01**, declared
+*production* firmware, **Indonesian-authored** — is **the only APAC-origin permissively-licensed
+artefact on the plane**. 📌 **An ESP32 is a USD 2 part. The gap between that and FIAMM's S32K144
+project is the whole automotive-grade question, and the cheap one is the one with the licence.**
+
+🔵 **`§220` — AND THE PLANE'S ONLY COMPLIANCE *RISK* ARTEFACT IS ALSO APAC.**
+[`zzj198998/VehicleHailer-Android`](https://github.com/zzj198998/VehicleHailer-Android)
+(11 561 KB, 2026-05-15, no licence) drives the **mandated AVAS loudspeaker** to broadcast arbitrary
+voice outside the vehicle (无心车机喊话). **Every instrument on this plane regulates what the AVAS
+must emit; none regulates what else may be emitted through the same transducer.** 📌 **First plane
+in this KB where the exposure sits in a third-party app rather than in the OEM's type-approval
+file — recipe `P607`, scoped explicitly as a named risk with a named test, not a demonstrated
+vulnerability.**
+
+🔵 **Context, secondary.** Regional analysis places **C-NCAP** alongside the EU's GSR II as the
+protocol pushing L2 functions into every new passenger car; APAC automotive-AI market figures found
+were a **USD 1.2 bn (2023)** vendor estimate and a 2028 outlook, neither reconcilable with the
+global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai. ⚠️ **Korea was
+not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
 ### LATAM
 
@@ -7077,6 +7300,50 @@ whether a duty exists, then the capability.** 🔵 **And it is worth stating why
 consolation prize here: because the EU duty binds the vehicle TYPE, a Brazilian plant exporting an
 M1/N1 type into the EU inherits the Euro 7 monitor obligation regardless of Brazilian law. The LATAM
 engagement is an EXPORT engagement.**
+
+#### 🔊 Mandated minimum sound (AVAS) — LATAM (added 2026-12-11, twenty-ninth pass, pase 39)
+
+🥇🥇🥇 **THE FINDING THAT INVERTS THIS KB'S STANDING LATAM ARGUMENT: THE CAPABILITY ARRIVED WITHOUT
+THE DUTY (`§217`, `N340`).** Searched in Portuguese and Spanish for a CONTRAN instrument on minimum
+sound / alerta sonoro / AVAS: **none found.** The closest live instrument, **Resolução CONTRAN
+nº 1 021, de 28 de maio de 2026**, governs **retrofit of heavy diesel vehicles to electric drive**
+and reaches noise only by requiring the converter to evidence compliance with pollutant and noise
+limits before the competent environmental bodies — **indirect, and not a minimum-sound duty.**
+**Resolução 996/2023** (e-bikes, mopeds, scooters; in force since **2026-01-01**) does not mention
+AVAS in anything found.
+
+📌 **But Brazilian-market EVs carry AVAS anyway** — a Brazilian technical source states plainly that
+they do so **not** because a Brazilian resolution requires it but because they are **the same
+designs homologated for Europe, China and the United States**, and that CONTRAN has been aligning
+Brazilian rules to UN regulations generally (**no instrument cited — treated as unverified**).
+⚠️ **A second Brazilian source asserting "minimum decibel rules for 2026" and a ban on switching
+AVAS off cites no resolution and presents it as expectation: NOT CITABLE, and declined.**
+
+🥇🥇 **WHY THAT IS A SALE AND NOT A SHRUG.** On **every** other plane this KB has mapped, LATAM
+shows **absent duty and absent capability** — pase 38's battery-durability plane, pase 37's RMI
+plane, pase 14's recall plane (`TOTAL=0`). **This is the first plane where the capability is present
+and the duty is not**, exported into the region by homologation. ⇒ **The client already ships a
+compliant alert into a market that does not ask for one, and has no document saying so.** Recipe
+**`P606`** runs `P602`'s harness **in reverse** to produce a **portability statement** — which
+jurisdiction's tables the shipped tuning clears, which clause it favours, and what changes if
+CONTRAN adopts UN R138 by reference. ⚠️ **Deliberately scoped as a *readiness* pack, never a
+compliance claim: there is no Brazilian duty to comply with today, and saying otherwise would be
+inventing a deadline.**
+
+🔵 **The rest of the region, as found (all secondary, and none of it about sound).** **Colombia**
+already regulates automated driving systems **up to SAE level 3**; **Peru** is moving toward
+specific rules for electric and hybrid vehicles; **Brazil's AI bill** would classify autonomous
+vehicles as **high-risk AI**, with risk-management, transparency, cybersecurity and human-oversight
+duties plus controlled testing zones; **no Latin American country yet has a harmonised
+cross-sector AI regime**, so existing privacy, consumer, labour and cybersecurity law is what
+actually bites. Regional automotive-AI market figures found were a vendor's **USD 193.5 m (2023) →
+USD 1.26 bn (2030)** — **a single uncorroborated vendor series, recorded as such.** KPMG's 2026
+tech reporting (via Brazilian press) identifies **fragmented data across systems** as the limit on
+scaling AI in the region's automakers.
+
+🔴 **Open supply on this plane, from LATAM: zero artefacts.** No LATAM-origin repository appeared in
+any of the nine on-plane hits or the six substrate bases. **Stated as a measurement of the census I
+ran, not as a claim about the region's capability.**
 
 ### Global
 
@@ -8698,6 +8965,132 @@ prefer **announced investment** (PwC: >US$80B 2021–2025; ~US$30B in early 2026
     closing it requires those hosts in the session's allowed domains, not more searching.
 
 ---
+
+#### 🔊 Mandated minimum sound (AVAS) — Global (added 2026-12-11, twenty-ninth pass, pase 39)
+
+🥇🥇🥇 **THE GLOBAL CENSUS, WITH ITS CONTROLS BESIDE IT.** Through
+`gh api -X GET search/repositories`, **one query per term, never an `OR`**:
+`"acoustic vehicle alerting"` **5** · `"acoustic vehicle alerting system"` **5** ·
+`"FMVSS 141"` **2** · `"UN R138"` **0** · `"ISO 16254"` **0** ·
+`"minimum sound requirements"` **0** · `"GB/T 37153"` **0** · `"AIS-173"` **2 → true value 0**
+(`§205`). Against the substrate: `"A-weighting"` **173** · `"psychoacoustic"` **309** ·
+`"sound pressure level"` **110** · `"octave band"` **50** · `"third octave"` **18** ·
+`"one-third octave"` **1** (`§206` — a hyphen costs 94 % of the census) · `"IEC 61672"` **16**.
+Controls: `"zzqx octave band"` **0**, `"invented sound pressure zzqx"` **0**, and for the
+four-character acronym `zqvx` **7** · `xqva` **13** · `avqz` **9** against bare `AVAS` **5 899**.
+
+🥇🥇 **THE ARITHMETIC NOBODY PERFORMED, AND IT IS THE MOST PORTABLE ASSET THIS PASS PRODUCES.** Two
+clauses of one regulation, checked against each other for the first time: a one-third-octave band's
+centre sits **+12.2462 %** below its upper edge (`2**(1/6)`), so at R138's **0.8 %/km/h** a
+band-centred tone **survives 14.4983 km/h** and **leaves its band at 19.4983 km/h — 0.5017 km/h
+before the window closes.** The four-band option is **invariant** under a uniform glide (the grid is
+geometric: `400/800/1600/3150` → `500/1000/2000/4000`, still four non-adjacent bands spanning 10 of
+13) **but the level is not — +2, 0, 0, −2 dB, net zero** (`§212`). And because the minima are
+**A-weighted** over a **7.91 dB** span, **315 Hz is the hardest band acoustically at all five
+conditions while the table makes 1250 Hz look hardest** (`§213`). 🟢 **All of it by executed code,
+`PASS=48 FAIL=0`, standard library only, constants in a pinned snapshot, **four mutations each
+breaking it**, nine negative controls each failing with its own diagnosis.**
+
+🥇 **THE SUPPLY SIDE, GLOBALLY — AND THE RANKING SIGNAL IS ABSENT RATHER THAN INVERTED (`§218`).**
+Nine on-plane artefacts, **9/9 live**, star ceiling **3★**, and the only conforming implementation
+at **0★**. **Three carry MIT; six carry no licence file at any of six candidate names** — and the
+unlicensed six include **exactly** the two a proposal would want: the FMVSS-141 **compliance
+analyser** and the only **automotive-grade** unit (`§219`). 📌 **Pase 31 found a plane whose tier
+was absent; pase 38 found one where star rank ran opposite to usability; this is the third mode —
+**flat**. Sort by licence, then by push date, and on this plane do not sort by stars at all.**
+🔵 **The substrate, by contrast, is 6/6 permissive (ISC · MIT ×3 · BSD-3-Clause ×2) with
+**14 877★** between them, five measured at zero regulated vocabulary and one
+(`python-acoustics`, not indexable) declared **UNMEASURED** rather than zero.**
+
+🔵 **AFRICA / MIDDLE EAST — NOT SEARCHED ON THIS PLANE, AND SAID SO (`G1082-11`).** Pase 38 closed
+the fleet's long-standing Africa/Middle East gap for the **battery** plane (Saudi Arabia's separate
+battery technical regulation, UAE Cabinet Resolution 175/2025, South Africa's draft APDP
+amendments). **None of that was re-run for minimum sound, and I did not search Korea either.**
+📌 **The one incidental non-core find worth carrying: a transport-research item on *road safety
+aspects of quiet electric vehicles in Africa and South Asia* surfaced in the census, which suggests
+the research literature is ahead of the instruments there — unread, and recorded as a lead rather
+than a finding.**
+
+🔵 **EMIT : CONFORM — the standing asymmetry, now with its first counter-example.** 173
+repositories implement A-weighting; 309 do psychoacoustics; **5** name the duty; **1** conforms to
+it. 📌 **The ratio is still brutal — and for the first time in five planes the numerator of
+"conforms" is not zero. The sellable sentence is no longer "nobody has built this": it is
+**"one person has built it, under MIT, seven days ago, for the wrong jurisdiction".**
+
+### 🟢 Nominations for pase 39 and beyond — ranked by value per hour
+
+1. 🥇🥇🥇 **ASK FOR THE EGRESS ALLOWLIST, AND THE ASK IS NOW BIGGER THAN A REGULATORY ONE.**
+   **Sixteen consecutive passes blocked**, and this pass extended the dead set from EU/UN hosts to
+   **US primary law**: `www.ecfr.gov`, `www.law.cornell.edu`, `www.nhtsa.gov`, on top of
+   `eur-lex.europa.eu`, `unece.org`, `www.federalregister.gov`, `huggingface.co`. 📌 **Pase 38
+   proved the diagnosis cannot be improved from inside — an RFC 2606 `.invalid` host returns the
+   identical failure. This pass proves the consequence: a 5-condition × 13-band table had to be
+   recovered from a stranger's committed constants. ADD: `www.ecfr.gov`, `www.law.cornell.edu`,
+   `www.nhtsa.gov`, `www.iso.org`, `www.gov.br`.**
+2. 🥇🥇🥇 **READ UN R138's OWN BAND TABLE AND CLOSE `G1082-4`.** Every band figure this pass
+   published is the **US** table; the analysis assumes the band *structure* is shared and never
+   verified the EU's own minima. **It is the single largest unexamined premise in the pass**, and
+   the `§211` result — the pass's headline — is stated against a US band grid and an EU shift rate.
+3. 🥇🥇 **RUN `ev-sound-synth`'s OWN VERIFIER AND CLOSE `G1082-9`.** One `pip install numpy`, one
+   `python3 -m evsound.verify`. **It converts "a repo claims to conform" into "a repo conforms",
+   which is the sentence a proposal needs** — and it is the cheapest remaining item on this plane.
+   ⚠️ **The harness I did run deliberately avoids `numpy`, so this is genuinely unmeasured and not
+   quietly assumed.**
+4. 🥇🥇 **PIN CHINA'S INSTRUMENT (`G1082-5`) — `GB/T` vs `GB` DECIDES THE REGIONAL STORY.** Search
+   the Chinese title rather than the number, and go to SAMR/SAC or MIIT. **`GB 42694` returned
+   nothing on two query shapes; `GB/T 37153` is cited only by vendor pages.** 📌 **Resolve it by the
+   register, not by search: eight English articles did not decide it, exactly as `G1080-5`
+   (SWAYAM) was not decided by eight articles.**
+5. 🥇 **RE-AUDIT THE FLEET'S SUB-SIX-CHARACTER COUNTS — NOW WITH SIX MECHANISMS, NOT THREE.**
+   Pase 38 nominated this first on the strength of three collision mechanisms for one acronym. This
+   pass measured **six** for `AVAS` and **lost two of four candidate counts** to the invented-string
+   floor. **The outstanding list is unchanged and now better motivated:** `RMI`, `ISA`, `AEB`,
+   `EDR`, `DSSAD`, `OBFCM`, `DDAW`, `ADDW`, `CSMS`, `PTI`, `mDL`, `SOCE`, `SOCR`. **One control
+   query per acronym.**
+6. 🥇 **PRICE ISO 16254 AND SAE J2889-1 (`G1082-10`).** Pase 36 quantified the eCall gate at
+   **1 385 SEK** and that number has been carried in proposals ever since. **This pass could only
+   name the gate by analogy.** `iso.org` served general purchasing pages; try a national member body
+   (DIN, SNV, BSI) whose price lists *did* appear in the census.
+7. 🥇 **THE `NOASSERTION` REGISTER NOW HAS SEVEN CAUSES AND FOUR OF THEM MEAN "CORRECT". WRITE IT
+   DOWN AS A DECISION PROCEDURE.** Causes so far: machine-readability (#5), a licence *index* file,
+   CC-BY-NC, BUSL/ELv2 commercial terms, a directory-scoped exclusion, and now **#7 — an unmodified
+   MIT grant plus a trailing scope note carving out non-code assets**. 📌 **Paired with `§209`
+   (`MIT` returned for a file with unfilled placeholders), the rule is: *the API's verdict is
+   evidence that the file is unusual, never evidence about the grant.* That belongs in
+   `compose/code/` as a gate, next to `p1082`'s.**
+8. **Carried forward, still open:** the **California instrument effective 2026-07-01**, unnamed for
+   a second consecutive pass; the Portuguese SOS item of 2026-06-17 (`G1079-9`); `GB 45672-2025` by
+   instrument number; the Brazilian CONTRAN resolution by number; **openPASS**, unmeasured for a
+   fourth pass; heavy-vehicle AEB under UN R131; flex-fuel attribution (pase 34);
+   **Traccar's `ItsProtocolDecoder` against the AIS-140 element set** (`G1080-8`), still the
+   cheapest client-facing item in the backlog; and from education, the remaining **19 EUPL language
+   versions** by a channel that is not the filename suffix.
+
+🔵 **Nomination 6 of `pase 38` — the battery passport — WAS CHECKED FIRST AND DECLINED, WHICH IS
+WHY THIS PASS EXISTS.** A single `grep` before any search: `Tractus-X` **38** hits, `tractusx`
+**57**, `digital product passport` **11**, `2023/1542` **12**, and
+`eclipse-tractusx/digital-product-pass` **already tabled in `repos/foundations.md` with its
+Apache-2.0 verified**. 📌 **`agents/top.md` line 2790 records it as "held, and deliberately not
+reopened" — so pase 38's own nomination was already satisfied and its warning ("check first whether
+pase 7 already measured it") was the correct instinct. ONE GREP, AND IT REDIRECTED THE WHOLE PASS.
+CHECK BEFORE RESEARCHING.**
+
+### 🟢 Declared in `pase 39` — the complete gap register
+
+The full eleven-row table is in `intel/trends.md`. Duplicated here on purpose are the two with
+commercial consequence:
+
+1. 🔴🔴 **`G1082-1` / `G1082-2` — NO PRIMARY SOURCE, FIFTEENTH CONSECUTIVE PASS, AND NOW INCLUDING
+   NORTH AMERICA'S REGISTER.** The FMVSS 141 grid this pass publishes is **a third party's
+   transcription**, corroborated at **5 of 65 cells** plus three structural features. **Any proposal
+   quoting a band minimum from this KB must quote it as that, or re-read 49 CFR 571.141 from a
+   reachable host.** This is the largest standing quality defect in this pass and it is not
+   closeable from inside the session.
+2. 🔴 **`G1082-3` — THE HEADLINE IS KNIFE-EDGE ON A SECONDARY FIGURE.** `§211` needs a shift rate
+   above **0.77314 %/km/h**; the sources say **"more than 0.8 %"**, a **3.5 %** margin. **If UN
+   R138's actual rate is 0.75 %/km/h, the finding reverses.** The harness prints the critical rate
+   beside every claim precisely so that a future pass can overturn it with one primary reading
+   rather than re-deriving it.
 
 ### 🔁 Safety recall / defect notification — Global (added 2026-12-04, fourteenth pass)
 

@@ -2840,3 +2840,62 @@ UN working draft states that *a battery durability family shall fail if **less t
 monitor values** meet the criteria* (`EVE-97-09e`, **draft**, so the wording is not final). That is a
 statistical acceptance test over a vehicle family — ordinary software, fully specified, and nobody's
 repository contains it.
+
+## 🔊 Layer AM — the **minimum-sound / one-third-octave** substrate (added 2026-12-11, twenty-ninth pass, pase 39)
+
+**What this layer is for.** Nothing on this plane needs new DSP. The duty asks for a
+**sound-pressure level in thirteen named one-third-octave bands**, measured at four forward
+conditions and in reverse — which is a filter bank, an A-weighting curve and an energy sum. All
+three have been commodity Python for a decade under permissive licences. **The layer is a shelf,
+not a research problem, and that is exactly why the gap is a gap.**
+
+### The substrate — six bases, all permissive, 14 877★ between them
+
+| Repo | Licence (byte-read) | ★ / size / last push | What it gives this plane | Regulated vocabulary |
+|---|---|---|---|---|
+| [librosa/librosa](https://github.com/librosa/librosa) | **ISC**, `LICENSE.md` `766 B`, `79aa4a8086d5` | **9 939★** / 46 045 KB / **2026-12-11** | STFT, spectral analysis, the general audio-feature layer | **0** (control `librosa` = 200, invented `zzqxnotatoken` = 0) |
+| [LCAV/pyroomacoustics](https://github.com/LCAV/pyroomacoustics) | **MIT**, `1 131 B`, `fd188d0c8d60` | **2 027★** / 184 504 KB / 2026-12-10 | the **test environment**: room/outdoor propagation, mic arrays, the 2 m and 7.5 m measurement geometries | **0** (control = 254) |
+| [spatialaudio/python-sounddevice](https://github.com/spatialaudio/python-sounddevice) | **MIT**, `1 063 B`, `b6eea21bbafb` | 1 292★ / 864 KB / 2026-11-14 | real-time playback/capture — the bench harness | **0** (control = 32) |
+| [bastibe/python-soundfile](https://github.com/bastibe/python-soundfile) | **BSD-3-Clause**, `1 512 B`, `0dd2e411fed5` | 877★ / 5 462 KB / 2026-10-24 | WAV I/O at defined bit depth — where a rendered alert is written and read back | **0** (control = 14) |
+| [python-acoustics/python-acoustics](https://github.com/python-acoustics/python-acoustics) | **BSD-3-Clause**, `1 492 B`, `a02eec89fc74` | 566★ / 6 466 KB / **2023-12-10** | the closest thing to a ready-made third-octave band implementation — **and three years stale** | ⚠️ **UNMEASURED** — positive control returned **0**, so the repo is not indexable; I decline to call it empty |
+| [pyfar/pyfar](https://github.com/pyfar/pyfar) | **MIT**, `1 068 B`, `55a096b21e7f` — **unfilled template placeholders** (`§209`) | 142★ / 51 999 KB / **2026-12-04** | fractional-octave filter banks and signal classes from an acoustics institute; **the live successor to the stale one above** | **0** (control = 180) |
+
+📌 **6/6 live by `git ls-remote --exit-code --symref`; 6/6 permissive (ISC · MIT ×3 ·
+BSD-3-Clause ×2); five measured at zero regulated vocabulary and one declared UNMEASURED rather
+than zero.**
+
+🥇🥇 **`§213` — THE SUBSTRATE IS RIGHT AND THE OBVIOUS WAY TO USE IT IS WRONG, AND THIS IS THE
+LAYER'S MOST SELLABLE SENTENCE.** The FMVSS 141 minima are **A-weighted**. A-weighting spans
+**7.91 dB** across the mandated 315–5000 Hz range (`A(315) = −6.60 dB`, `A(1000) = 0` by
+construction, `A(5000) = +0.55 dB` from the closed form against **+0.5 dB** in the published IEC
+61672-1 nominal table — a 0.05 dB rounding difference, both reported). So the band the published
+table makes look hardest is **not** the band that costs the most acoustic energy:
+
+| Condition | Looks hardest in dB(A) | Is hardest acoustically |
+|---|---|---|
+| stationary | 1250 Hz at 42 dB(A) | **315 Hz at 45.6 dB SPL** |
+| 10 km/h | 1250 Hz at 48 dB(A) | **315 Hz at 51.6 dB SPL** |
+| 20 km/h | **1000 Hz** at 54 dB(A) | **315 Hz at 58.6 dB SPL** |
+| 30 km/h | 1250 Hz at 59 dB(A) | **315 Hz at 62.6 dB SPL** |
+| reverse | 1250 Hz at 45 dB(A) | **315 Hz at 48.6 dB SPL** |
+
+📌 **315 Hz is the hardest band acoustically at all five conditions and never once looks it. At
+stationary it hides 4.2 dB — and the band that *appears* to bind even changes identity between
+conditions (1250 Hz, except 1000 Hz at 20 km/h), which a designer reading the table would take as
+a real signal.** 🟢 **Computed by executed code, A-weighting anchored so `A(1000) = 0` to within
+1e-6, in `compose/code/p1082-avas-band-retention/`.**
+
+🔵 **`§214` — AND THE BAND GRID IS NOT EXACTLY GEOMETRIC, WHICH MATTERS AS SOON AS A PITCH
+GLIDES.** The IEC **preferred** centre frequencies are rounded, so the thirteen regulated bands
+depart from a true `2**(1/3)` series by up to **2.01 %**, with the **1250 → 1600 Hz** step
+**1.594 %** wider than a true third octave. 📌 **A glide mapped onto preferred centres is therefore
+not a whole number of bands, and the widest step sits in the middle of the range the four-band
+option is obliged to cross.**
+
+🥇 **ONE SUBSTRATE IS MISSING, AND IT IS SMALL ENOUGH TO NAME.** There is no permissive
+implementation of **ISO 16254 / SAE J2889-1** — the *measurement method* the duty points at. Two
+of the six bases above can already do the filtering; what nobody has published is the **test
+procedure**: the microphone geometry, the run-up, the window, the pass criterion. ⛔ **ISO 16254
+itself is priced in CHF and `unece.org` is DNS-dead from here (`§215`), so the gate on this layer
+is the **paid-standard** gate recorded at pase 36 (1 385 SEK for the eCall encoding) — a
+**recurrence**, not a seventeenth gate type. **Sixteen types stands.**

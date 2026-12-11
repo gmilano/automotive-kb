@@ -2095,3 +2095,63 @@ to the number the type-approval authority accepts**, plus the monitor-accuracy e
 **5 pp** from MY2029, and the UN draft fails a family below **90 %** of monitor values in spec). **That
 mapping is a document and a test harness, not a research project** — and `§188` says nobody has
 published one.
+
+## 🔊 New on 2026-12-11 (twenty-ninth pass, pase 39) — the **minimum-sound compliance** category: the platform tier is **a fourth failure mode** — there is no platform at all, and the plane's *whole* population would fit in one repository
+
+**What a platform would be here.** On every other plane in this KB the platform tier is a running
+system an AI layer can sit on: a DMS, a workshop system, a fleet manager, a BMS. On this plane the
+equivalent would be an **acoustic type-approval bench** — capture, band analysis, pass/fail against
+the tables, a report an approval authority accepts. **It does not exist in open source, in any
+licence, at any star count.**
+
+📌 **Measured, not assumed:** `"ISO 16254"` **0** · `"minimum sound requirements"` **0** ·
+`"UN R138"` **0** · `"GB/T 37153"` **0** · `"acoustic vehicle alerting"` **5** ·
+`"FMVSS 141"` **2**, against controls `"zzqx octave band"` **0** and
+`"invented sound pressure zzqx"` **0**. **The entire on-plane population is nine repositories, of
+which the largest two are a 24.5 MB vendor project dump and a 17.7 MB 2021 repo, and the only one
+that conforms is 57 KB.**
+
+🔵 **The four failure modes this file has now recorded, in order of discovery.** Pase 31 (tyres):
+**54 real platforms, not one with a licence file**. Pase 32 (ISA): **large, mature, almost entirely
+copyleft**. Pase 37 (RMI): **the emptiest tier measured** — a handful of shop systems behind an
+accreditation gate. Pase 39 (minimum sound): **no tier at all**, and the reason is different from
+all three — **the artefact a platform would wrap is a 20-line pass/fail test, so nobody built a
+platform around it.** ⇒ **Absence here is not a market signal about demand; it is a statement about
+how small the deliverable is.**
+
+### What to start from instead — and this is a genuinely short list
+
+- 🥇 **[elecnix/ev-sound-synth](https://github.com/elecnix/ev-sound-synth)** — **MIT**
+  (`1 075 B`, `e16acc951fb7`), **pushed 2026-12-04**. Not a platform, but it already contains the
+  regulated tables (`evsound/fmvss141.py`, `2 940 B`, `0a48ab66e8f1`), the four-band decision
+  procedure, the speed staircase and a `verify` entry point that re-measures rendered files. **It
+  is the nearest thing to a bench that exists, and its licence lets a studio sell work built on
+  it.**
+- 🥇 **[pyfar/pyfar](https://github.com/pyfar/pyfar)** — **MIT**, fractional-octave filter banks
+  from an acoustics institute, live (2026-12-04). **The analysis half of the bench.** ⚠️ Its
+  `LICENSE` still carries the template's unfilled `[2020] [The pyfar developers]` placeholders
+  (`§209`) — the grant is MIT and the copyright holder is a placeholder; worth a client's legal
+  team knowing before it goes into a deliverable.
+- 🥇 **[LCAV/pyroomacoustics](https://github.com/LCAV/pyroomacoustics)** — **MIT**, 2 027★, live.
+  **The measurement geometry**: R138's 2 m and 7.5 m microphone positions are propagation
+  problems, and this models them.
+- 🔵 **[python-acoustics/python-acoustics](https://github.com/python-acoustics/python-acoustics)**
+  — **BSD-3-Clause**, 566★, but **last pushed 2023-12-10** and **not indexable** by code search.
+  Usable, and not maintained; `pyfar` is the live alternative.
+
+⛔ **What NOT to start from, and the reason is licence, not quality.** **Six of the nine on-plane
+artefacts carry no licence file at any of six candidate names** — including
+[csteinmetz1/ev-sound-analysis](https://github.com/csteinmetz1/ev-sound-analysis), which is
+*precisely* the FMVSS-141 compliance analyser a client would ask for, and
+[AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project](https://github.com/AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project),
+the only automotive-grade unit on the plane (`§219`). **All six are live — `git ls-remote` `rc=0` —
+so this is a licence absence, not a dead-repo absence.** Without a licence grant neither can enter
+a paid engagement, whatever their technical merit.
+
+🔵 **The honest sales line for this tier.** The client is not buying sound design — their supplier
+already has a tuned alert, and the standards body already fixed the numbers. **They are buying the
+evidence that the sound they ship clears the table of the jurisdiction they are shipping into**,
+and the awkward part is that **the jurisdictions disagree**: the only conforming open
+implementation passes the US tables by using a **5 % total** pitch glide, which is **40.8 %** of a
+one-third-octave half-band and **below** the rate UN R138 para 6.2.3 asks for (`§211`). **That
+gap — one sound, two type approvals — is a document and a test harness, not a research project.**

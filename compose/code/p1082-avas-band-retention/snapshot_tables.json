@@ -1,0 +1,41 @@
+{
+  "provenance": {
+    "what": "FMVSS No. 141 (49 CFR 571.141) minimum A-weighted one-third-octave band SPL, five operating conditions",
+    "channel": "THIRD-PARTY TRANSCRIPTION, not a primary register",
+    "source_repo": "https://github.com/elecnix/ev-sound-synth",
+    "source_path": "evsound/fmvss141.py",
+    "source_bytes": 2940,
+    "source_sha256_12": "0a48ab66e8f1",
+    "read_at": "2026-12-11",
+    "why_not_primary": "www.ecfr.gov, www.law.cornell.edu and www.nhtsa.gov all fail DNS from this environment",
+    "corroboration": "the 315 Hz column (39/42/45/52/56) matches the grid quoted from NHTSA DOT HS 812 347 at all five conditions; the stationary row's endpoints (39 at 315 Hz, 31 at 5000 Hz) and peak (42 at 1250 Hz) match an unrelated secondary summary",
+    "weighting": "A-weighted, per the rule's own wording",
+    "caveat": "a third party's transcription corroborated at 5 of 65 cells plus 3 structural features; NOT a primary reading"
+  },
+  "bands_hz": [315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000],
+  "tables_dba": {
+    "stationary": [39, 39, 40, 40, 41, 41, 42, 39, 39, 37, 34, 32, 31],
+    "reverse":    [42, 41, 43, 43, 44, 44, 45, 41, 42, 40, 37, 35, 33],
+    "10 km/h":    [45, 44, 46, 46, 47, 47, 48, 44, 45, 43, 40, 38, 36],
+    "20 km/h":    [52, 51, 52, 53, 53, 54, 54, 51, 51, 50, 47, 45, 43],
+    "30 km/h":    [56, 55, 57, 57, 58, 58, 59, 55, 55, 54, 51, 49, 47]
+  },
+  "r138_secondary": {
+    "shift_rate_pct_per_kmh": 0.8,
+    "shift_rate_wording": "more than 0.8 per cent per km/h",
+    "shift_clause": "para 6.2.3 of UN R138, as cited by an EU implementing text",
+    "band_level_clause": "para 6.2.8 of UN R138, as cited by the same EU text",
+    "shift_speed_window_kmh": [5, 20],
+    "shift_window_conflict": "one source says 'above 5 up to 20 km/h', another says '0 to 20 km/h'",
+    "overall_min_dba": 56,
+    "overall_max_dba": 75,
+    "sources": "vendor and trade secondary sources only; unece.org is DNS-dead from this environment"
+  },
+  "implementation_under_test": {
+    "repo": "https://github.com/elecnix/ev-sound-synth",
+    "licence": "MIT, LICENSE 1075 B, sha256_12 e16acc951fb7",
+    "chosen_bands_hz": [400, 800, 1600, 3150],
+    "declared_glide_pct_total": 5.0,
+    "declared_fadeout_kmh": 34.0
+  }
+}

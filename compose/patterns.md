@@ -19,6 +19,151 @@ updated: 2026-12-11
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🔊 New on 2026-12-11 (twenty-ninth pass, pase 39) — **P602–P607**, the mandated minimum-sound (AVAS) plane (**the first plane where the regulated quantity has a conforming open implementation — so for once the recipes start from something that works rather than from an absence**)
+
+> **Every repo named below was probed live this pass** (`git ls-remote --exit-code --symref`,
+> 15/15 `rc=0`, two invented controls `rc=128`) and **every licence was byte-read** from
+> `raw.githubusercontent.com` with its size and `sha256₁₂` recorded in `agents/top.md` and
+> `repos/foundations.md`. ⚠️ **Six of the nine on-plane artefacts carry NO licence file at any of
+> six candidate names, so the recipes below use only the three that do.**
+
+## P602 🆕 — The two-approval AVAS evidence pack *(nueva, pase 39 — EMEA **and** North America together, because the whole value is that they disagree)*
+
+**The problem the client actually has.** One vehicle, one alert sound, **two type approvals**. The
+US measures **thirteen one-third-octave bands** against **FMVSS No. 141**'s five tables; the EU
+requires, on top of band levels, that the pitch **shift with road speed** (UN R138 **para 6.2.3**,
+*more than 0.8 % per km/h*). **These two pull in opposite directions** and the only conforming open
+implementation in the world resolves the conflict by ignoring one of them (`§211`, `N330`).
+
+**Wiring.**
+1. **Generator + reference tables** —
+   [`elecnix/ev-sound-synth`](https://github.com/elecnix/ev-sound-synth) (**MIT**, `1 075 B`,
+   `e16acc951fb7`). Take `evsound/fmvss141.py` as the table of record (**2 940 B**,
+   `0a48ab66e8f1`) and `evsound/verify.py` as the pass/fail shape. It already encodes the four-band
+   option, the ≥9-of-13 span rule and the 3 dB step.
+2. **Analysis** — [`pyfar/pyfar`](https://github.com/pyfar/pyfar) (**MIT**, `1 068 B`) for the
+   fractional-octave filter bank; it is the live successor to the three-years-stale
+   `python-acoustics`.
+3. **Measurement geometry** —
+   [`LCAV/pyroomacoustics`](https://github.com/LCAV/pyroomacoustics) (**MIT**, `1 131 B`, 2 027★)
+   to model R138's **2 m** and **7.5 m** microphone positions.
+4. **I/O** — [`bastibe/python-soundfile`](https://github.com/bastibe/python-soundfile)
+   (**BSD-3-Clause**, `1 512 B`) for WAV at a declared bit depth.
+5. **The gate** — `compose/code/p1082-avas-band-retention/` (this pass, 48/0) answers the one
+   question the client cannot answer: **at what road speed does our glide carry a tone out of the
+   band we certified it in?**
+
+**The deliverable is two documents and one harness**, not a sound: a US band-table conformance
+report, an EU shift-rate conformance report, and **a written statement of which clause the shipped
+tuning favours**. ⚠️ **Assumption that must be stated to the client: the EU band minima were never
+read (`G1082-4`) — only the US tables were, and only as a third party's transcription
+(`G1082-2`).**
+
+## P603 🆕 — The band-retention gate as a CI check *(nueva, pase 39 — base, global, and it is 48 assertions of pure standard library)*
+
+**What it is.** `python3 -I avas_band_retention.py` from
+`compose/code/p1082-avas-band-retention/`. **PASS=48, FAIL=0.** No network, no dependencies, every
+regulatory constant in `snapshot_tables.json` (**2 293 B**, `82425d1b5223`) and none in the code,
+so a mutation has exactly one place to bite.
+
+**What it decides, for any candidate tuning:**
+
+| Input | Output |
+|---|---|
+| a shift rate in %/km/h | the speed change a band-centred tone survives — **14.4983 km/h** at 0.8 %/km/h |
+| a mandated speed window | whether the tone leaves its band **inside** the window, and by what margin — **0.5017 km/h** for R138's 5–20 |
+| a window width | **the critical rate** above which the exit is unavoidable — 0.77314 / 0.57929 / 0.38582 %/km/h for 15 / 20 / 30 km/h |
+| a chosen four-band set | non-adjacency, span ≥ 9 of 13, and **the per-band dB cost of gliding into the next set** (`+2, 0, 0, −2`, net zero) |
+
+🟢 **Mutation-tested, because a test that never fails is not a test**: rate `0.8 → 0.77` → **FAIL=4**;
+window `[5,20] → [0,20]` → **FAIL=3**; 315 Hz stationary `39 → 44` → **FAIL=6**; the chosen set made
+adjacent → **FAIL=2**; restored byte-identically → **48/0**. **Nine negative controls each fail with
+their own diagnosis**, including the fraction-for-percentage slip that would otherwise have returned
+**1 445 km/h** with a straight face.
+
+**Where it goes in an engagement:** the supplier's tuning changes, the harness runs, and the
+question *"does this still pass the band we certified?"* is answered in milliseconds instead of a
+bench booking.
+
+## P604 🆕 — Pick the four bands by acoustic cost, not by how the table looks *(nueva, pase 39 — global, and it is the cheapest engineering win on the plane)*
+
+**The trap.** FMVSS 141's minima are **A-weighted**. A designer reading the table picks the bands
+with the lowest printed numbers and the apparent hard band is **1250 Hz** (1000 Hz at 20 km/h).
+**Remove the weighting and 315 Hz is the hardest band at all five conditions**, hiding **4.2 dB**
+at stationary (`§213`, `N333`).
+
+**Wiring.** `pyfar` for the filter bank; the A-weighting closed form from
+`avas_band_retention.py` (anchored so `A(1000) = 0` to within `1e-6`; `A(315) = −6.60 dB`,
+`A(5000) = +0.55 dB` against **+0.5** in the published IEC 61672-1 nominal table — a 0.05 dB
+rounding difference, **both reported**); then rank the thirteen bands by `minimum_dBA − A(f)` and
+choose four non-adjacent ones spanning ≥ 9.
+
+**Why it is billable.** The amplifier, the transducer and the thermal budget are all sized in
+**watts**, not in dB(A). **Choosing the four bands on the A-weighted table over-specifies the
+low-frequency driver by up to 4.2 dB** — and the 315 Hz band is the expensive one to reproduce in a
+small automotive speaker, which is exactly where that error lands.
+
+## P605 🆕 — The `NONE-OF-6` licence gate, and why it needs TWO instruments *(nueva, pase 39 — base, global, and it generalises off this plane)*
+
+**The finding it comes from.** Six of nine on-plane artefacts have **no licence file at any of**
+`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `COPYING`, `LICENSE.rst` — and they include the
+two a proposal would most want: the **FMVSS-141 compliance analyser**
+([`csteinmetz1/ev-sound-analysis`](https://github.com/csteinmetz1/ev-sound-analysis)) and the only
+**automotive-grade** unit
+([`AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project`](https://github.com/AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project))
+(`§219`).
+
+**The gate, and the trap inside it.**
+1. `raw.githubusercontent.com` over the six names → `NONE-OF-6` or a byte-read file.
+2. ⚠️ **`NONE-OF-6` alone is not a finding** — an invented repository returns `NONE-OF-6` too. **It
+   must be paired with an independent `git ls-remote --exit-code`**: `rc=0` + `NONE-OF-6` = *alive
+   and unlicensed*; `rc=128` + `NONE-OF-6` = *not there*. (Pase 38's `§199`, now load-bearing.)
+3. Then **read the bytes, never the API label**. This pass: `NOASSERTION` on a correct MIT grant
+   with a scope note (`§208`), and **`MIT` on a file whose copyright holder is still
+   `[The pyfar developers]`** (`§209`). **Neither size, nor hash, nor the API verdict substitutes
+   for reading the tramo.**
+4. Use the byte-band `1 032–1 094 B` **only** as an *appended-text* detector — it flagged the file
+   with the material carve-out and cleared the one with unfilled placeholders (`§210`).
+
+## P606 🆕 — The "compliance without duty" evidence pack *(nueva, pase 39 — LATAM first, and it inverts this KB's standing LATAM argument)*
+
+**The situation, measured.** No Brazilian minimum-sound instrument was found; CONTRAN Res.
+**1 021/2026** (**2026-05-28**) governs heavy diesel→electric **retrofit** and reaches noise only
+by reference to environmental limits. **Yet Brazilian-market EVs carry AVAS** — because they are
+the same designs homologated for the EU, the US and China (`§217`, `N340`).
+
+**Why that is a sale rather than a shrug.** On every other plane this KB has mapped, LATAM shows
+**absent duty and absent capability**. Here the **capability arrived without the duty**, exported by
+homologation. So the client already ships a compliant alert into a market that does not ask for
+one — and **has no document saying so**.
+
+**Wiring.** `P602`'s harness, run **in reverse**: instead of proving conformance to a local rule,
+produce the **portability statement** — which jurisdiction's tables the shipped tuning clears, which
+clause it favours, and what would change if CONTRAN adopts UN R138 by reference (which a trade
+source says it has been trending toward, **unverified, `G1082-11`-adjacent**). ⚠️ **Deliberately
+scoped as a *readiness* pack, not a compliance claim: there is no Brazilian duty to comply with
+today, and saying otherwise would be inventing a deadline.**
+
+## P607 🆕 — The AVAS-actuator misuse audit *(nueva, pase 39 — APAC first, and the compliance risk is a third-party app rather than the OEM's design)*
+
+**What surfaced.** [`zzj198998/VehicleHailer-Android`](https://github.com/zzj198998/VehicleHailer-Android)
+(11 561 KB, pushed 2026-05-15, **no licence file**) drives the **mandated AVAS loudspeaker** to
+broadcast arbitrary voice outside the vehicle (无心车机喊话). **Every instrument on this plane
+regulates what the AVAS must emit; none regulates what else may be emitted through the same
+transducer** (`§220`).
+
+**The audit.** For a connected vehicle whose AVAS amplifier is reachable from the infotainment
+domain: enumerate what can address that transducer, and test whether third-party audio can (a)
+**mask** the mandated alert, (b) **replace** it, or (c) make it **confusable** — the R138 clause
+that would bite. Build it on `pyfar` (band analysis of what actually leaves the speaker) +
+`python-sounddevice` (**MIT**, `1 063 B`) for capture, with `P603`'s gate as the pass criterion.
+
+⚠️ **Scope honestly.** I did **not** read this app's code to establish *how* it reaches the
+speaker, and **no source found addresses the confusability clause** for third-party audio. **This
+recipe is a named risk with a named test, not a demonstrated vulnerability** — and it is the first
+plane in this KB where the compliance exposure sits in an app store rather than in a type-approval
+file.
+
 ## 🔋 New on 2026-12-11 (twenty-eighth pass, pase 38) — **P596–P601**, the mandated battery-durability (SOCE / SOCR) plane (**a plane with no gate: the barrier is a definition, so the margin decays faster than on any plane this KB has mapped**)
 
 **Read before using any of these.** The duty is **UN GTR No. 22** (two on-board monitors, **SOCE** and

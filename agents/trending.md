@@ -8,6 +8,98 @@ updated: 2026-12-11
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-11 (twenty-ninth pass, pase 39) — the mandated minimum-sound (AVAS) agent tier: **the regulated quantity finally HAS a conforming open implementation — it is MIT, it has ZERO stars, it was pushed seven days ago, and it passes by declining to meet the EU's pitch-shift rate**
+
+> **Plane:** the sound an electric vehicle is *required by law* to emit at low speed. UN R138 /
+> Reg. (EU) 540/2014 (EMEA), FMVSS No. 141 / 49 CFR 571.141 (North America), AIS-173 (India),
+> GB/T 37153 (China). Unlike the last five planes this KB mapped, **every deadline here is in the
+> past** — which makes the supply question sharper, not softer.
+>
+> **Virginity measured in code before the first search:** `one-third octave` **0**, `octave band`
+> **0**, `sound pressure` **0**, `acoustics` **0**, `R51` **0**, `540/2014` **0**, `FMVSS 141`
+> **0**, `minimum sound` **0**, `acoustic vehicle alerting` **0**, `R138` **0**, with two invented
+> controls at **0**. ⚠️ **`AVAS` case-insensitive returned 11 and its word-boundary count was 0.**
+
+🥇🥇🥇 **THE HEADLINE, AND IT BREAKS THIS KB'S FIVE-PASS STREAK OF ZEROES.** Four of the last five
+planes reported **open supply = 0** for the regulated quantity. This one does not.
+**[`elecnix/ev-sound-synth`](https://github.com/elecnix/ev-sound-synth)** — **MIT** (`LICENSE`
+`1 075 B`, `sha256₁₂ e16acc951fb7`), **0★**, `57 KB`, pushed **2026-12-04** — implements the
+pedestrian alert *and re-measures it against the rule*: thirteen one-third-octave bands 315 Hz to
+5 000 Hz, the four-band option at `400/800/1600/3150 Hz`, the FMVSS speed staircase
+(stationary → 10 → 20 → 30 km/h), the 3 dB step rule, a distinct reverse alert, `69 tests`, pure
+`numpy`. 📌 **It is the first artefact in five passes that both EMITS and CONFORMS, and the
+EMIT : CONFORM asymmetry this KB has run on for twelve passes has its first genuine
+counter-example.**
+
+🥇🥇 **AND THE WAY IT PASSES IS THE PASS'S BEST FINDING (`§211`).** Its README states the alert
+*"pitch glides 5 % with speed"*. That is **40.8 %** of a one-third-octave half-band
+(`2**(1/6) − 1` = **+12.2462 %**). **UN R138 para 6.2.3 asks for more than 0.8 % per km/h**, which
+across its own 5–20 km/h window is **+12.70 %** — past the band edge. ⇒ **The only conforming
+open implementation in the world satisfies the US band tables by NOT meeting the EU's pitch-shift
+rate.** ⚠️ **The 0.8 %/km/h figure is SECONDARY-SOURCED and `unece.org` is DNS-dead here, so the
+executable harness publishes the critical rate beside the claim: the conclusion needs a rate above
+0.77314 %/km/h, and 0.8 clears that by 0.0269 pp — a 3.5 % margin. Knife-edge, and declared.**
+
+🔴🔴 **`§203` — THE SIXTH COLLISION MECHANISM FOR ONE FOUR-CHARACTER ACRONYM, AND THE FIRST THAT
+HIDES INSIDE A PROGRAMMING LANGUAGE.** `grep -ri avas` over this KB's 8 tracked files returns
+**11**; `grep -riw` returns **0**. All eleven are the substring in **`javascript`**
+(`j-a-v-a-s-cript`). 📌 **Pase 38 published "three distinct collision mechanisms for ONE
+four-character acronym" as its headline. This pass measures SIX for `AVAS`:** (1) `javascript`;
+(2) the **given name Ava** + `S` (three repos, one literally *"Ava, Thomas, and Christian"*);
+(3) **`AvaSys`/`AvaSeek`/`AVA`** — drone ground-control stations and an autonomous-car project;
+(4) the company **AVASE Limited** (two repos); (5) a **different expansion of the same acronym** —
+*"Automated Vehicle Assistance System (AVAS)"*, twice; (6) a **third** expansion — *"Air vehicle
+accounting system (AVAS)"*. ⇒ **`MIT`-inside-`PERMITTED` (`§184`) was not a one-off defect class:
+it is the default state of any token under six characters.**
+
+🔴 **`§204` — AND THE INVENTED-CONTROL FLOOR DISQUALIFIES TWO COUNTS I WOULD OTHERWISE HAVE
+PUBLISHED.** Three invented four-character strings returned **`zqvx` 7 · `xqva` 13 · `avqz` 9**
+through `search/repositories`. Against that floor: bare `AVAS` **5 899** (pure noise),
+**`AVAS pedestrian` 2 and `AVAS electric` 4 are BELOW the floor and are therefore not signal**,
+and only `AVAS vehicle` **21** clears it. 📌 **Pase 37's `§180` said never publish a count from a
+query under six characters without a same-shape control. Two of my four candidate counts died on
+that rule.**
+
+🥇 **`§205` — A NEW FALSE-POSITIVE MECHANISM, AND IT CONCEALS A GENUINE ZERO OF COMMERCIAL
+CONSEQUENCE.** `"AIS-173"` — India's AVAS standard — returns **2**. Both hits are the user
+**`Aisle173`** (`Aisle173/Aisle173`, `Aisle173/Aisle173.github.io`): **a quoted hyphenated token
+matched a concatenated username.** True on-plane count **0**. ⇒ **India's duty, in force for new
+M/N EV models since 2026-10-01, has ZERO open implementations — and the naive query would have
+reported two.**
+
+## Agents and models on this plane — nine artefacts, every URL probed live
+
+`git ls-remote --exit-code --symref` on every slug (15/15 `rc=0`; two invented controls
+`gmilano/invented-control-p1082-aaa` and `gmilano/zzqx-avas-nonexistent` → `rc=128`). Metadata via
+`gh api -X GET search/repositories -f q=repo:<slug>` — **`repos/{owner}/{repo}` is refused by this
+session's scope and the `repo:` search qualifier is not (`§207`)**. Licences **byte-read** from
+`raw.githubusercontent.com` over six candidate filenames.
+
+| Repo | Licence (byte-read) | ★ / size / last push | Role on this plane |
+|---|---|---|---|
+| [elecnix/ev-sound-synth](https://github.com/elecnix/ev-sound-synth) | **MIT**, `1 075 B`, `e16acc951fb7` | **0★** / 57 KB / **2026-12-04** | 🥇 the only artefact that implements **and verifies** the regulated quantity; 13 bands, four-band option, speed staircase, 69 tests, pure `numpy` |
+| [csteinmetz1/ev-sound-analysis](https://github.com/csteinmetz1/ev-sound-analysis) | ⛔ **NONE-OF-6** — no licence file at `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `COPYING`, `LICENSE.rst` | 1★ / 884 KB / 2019-06-09 | the *compliance analyser* — "determine FMVSS 141 compliance"; exactly the billable artefact, and **unusable without a licence** |
+| [bkullukcu/SemanticAVAS](https://github.com/bkullukcu/SemanticAVAS) | **MIT + a trailing scope note**, `1 212 B`, `5cb56f21d54c` — API says `NOASSERTION` (`§208`) | 0★ / 329 KB / **2026-12-10** | perceptual/semantic prediction for warning sounds; pushed **yesterday** |
+| [muhammadfikri-dev/esp32-ev-avas-sound-synthesizer](https://github.com/muhammadfikri-dev/esp32-ev-avas-sound-synthesizer) | **MIT**, `1 071 B`, `7d8eb4898ac3` | 0★ / 14 KB / 2026-09-01 | ESP32 AVAS synthesiser, production firmware; **Indonesian-authored → the only APAC-origin permissive artefact here** |
+| [AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project](https://github.com/AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project) | ⛔ **NONE-OF-6** | 0★ / **24 521 KB** / 2025-09-12 | the only **automotive-grade** artefact: a real supplier's GEN2 unit on an **NXP S32K144** MCU — and no licence at all |
+| [adamlauming/AVAS](https://github.com/adamlauming/AVAS) | ⛔ **NONE-OF-6** | **3★** / 17 705 KB / 2021-03-11 | the plane's star ceiling, at **three stars**, and unlicensed |
+| [toneauaudio/AURAS](https://github.com/toneauaudio/AURAS) | ⛔ **NONE-OF-6** | 1★ / **7 KB** / 2024-02-02 | declared AVAS prototype; 7 KB is the whole repository |
+| [ebok0292-code/Emoto-speed](https://github.com/ebok0292-code/Emoto-speed) | ⛔ **NONE-OF-6** | 1★ / 208 KB / 2026-04-26 | AVAS for electric **bikes** — L-category, i.e. **outside** the M/N scope of every instrument on this plane |
+| [zzj198998/VehicleHailer-Android](https://github.com/zzj198998/VehicleHailer-Android) | ⛔ **NONE-OF-6** | 0★ / 11 561 KB / 2026-05-15 | 🔵 `§220` — **repurposes the mandated AVAS speaker as an outdoor PA system** (无心车机喊话). The regulated actuator has an unregulated secondary use, and there is code for it |
+
+📌 **Nine rows, nine live URLs, no row is a header, a placeholder or an example.** ⚠️ **Three are
+MIT and six carry NO licence file at any of six names — and the two that matter most commercially
+(the FMVSS compliance analyser and the only automotive-grade unit) are both in the unlicensed
+six (`§219`).**
+
+🔴 **`§218` — STAR RANK HAS NO DISCRIMINATING POWER ON THIS PLANE, AND THAT IS A DIFFERENT DEFECT
+FROM PASE 38's.** The whole on-plane population tops out at **3★**; the single conforming
+implementation has **0★**. Pase 38 found star rank running *opposite* to usability (a 1 148★
+non-commercial BMS ranked first). Here it is **flat**: there is no ranking signal at all, so a
+star-sorted shortlist returns the 2021 unlicensed repo and a licence-aware one returns a
+seven-day-old repo with zero stars. 📌 **Sort by licence, then by push date, and do not sort by
+stars at all.**
+
 ## 2026-12-11 (twenty-eighth pass, pase 38) — the regulated-battery-health agent tier: **a duty that went live twelve days ago, whose quantity has ZERO open implementations worldwide — and the only region whose numbers are stricter than the EU's has had them legally suspended**
 
 **The duty.** **UN GTR No. 22** obliges two on-board monitors, **SOCE** (*State of Certified Energy*)

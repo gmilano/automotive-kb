@@ -3461,3 +3461,62 @@ repository's own positive controls returned non-zero.
 `git ls-remote` — the slug I was given does not resolve, so it is **not** in the table rather than in
 it with a guess. 📌 **Eight rows, every URL probed live, two of them declared UNMEASURED rather than
 zero. No row is a header, a placeholder or an example.**
+
+## 🔊 New on 2026-12-11 (**twenty-ninth pass**, pase 39) — the **mandated minimum-sound (AVAS)** plane: the first plane in this KB where the regulated quantity **HAS a conforming open implementation** — and it conforms by **declining to meet the other jurisdiction's clause**
+
+The duty: an electric or hybrid vehicle must *emit* a sound at low speed so pedestrians can hear
+it. The regulated quantity is **not "a sound"** — it is a **sound-pressure level in named
+one-third-octave bands at named vehicle speeds**, plus a **pitch that shifts with road speed**.
+Instruments: **UN R138** + **Reg. (EU) 540/2014** Annex VIII as amended by **Del. Reg. (EU)
+2019/839** (EMEA), **FMVSS No. 141 / 49 CFR 571.141** (North America), **AIS-173** (India, new M/N
+EV models since **2026-10-01**), **GB/T 37153** (China). **Every deadline on this plane is in the
+past.**
+
+⚠️ **Verification method, pase 39.** Liveness by `git ls-remote --exit-code --symref`, **15/15
+`rc=0`**, against two invented controls at **`rc=128`**. Metadata by
+`gh api -X GET search/repositories -f q=repo:<slug>`, because **`gh api repos/{owner}/{repo}` is
+refused by this session's GitHub scope while the `repo:` search qualifier is not** — a new channel,
+filed as `§207`, and the reason every figure below is a search-API figure. Licences **byte-read**
+from `raw.githubusercontent.com` across **six** candidate filenames, sizes and `sha256₁₂`
+published. ⛔ **`curl -sI` remains unusable here — now the fifth industry to confirm it; the fleet
+prompt still says `curl -sI` and still should be corrected.** Regulated vocabulary counted with a
+**positive control token per repository**, and reported **only** where that control returned
+non-zero.
+
+### The agent tier — nine artefacts, and the ranking signal is absent rather than inverted
+
+| Repo | Licence (byte-read) | ★ / size / last push | Role on this plane | Regulated vocabulary |
+|---|---|---|---|---|
+| [elecnix/ev-sound-synth](https://github.com/elecnix/ev-sound-synth) | **MIT**, `1 075 B`, `e16acc951fb7` | **0★** / 57 KB / **2026-12-04** | 🥇 the **only** artefact that implements *and re-measures* the regulated quantity: 13 bands 315–5000 Hz, four-band option at `400/800/1600/3150`, speed staircase, 3 dB step, reverse alert, 69 tests, pure `numpy` | **carries the FMVSS 141 tables in code** (`evsound/fmvss141.py`, `2 940 B`, `0a48ab66e8f1`) |
+| [csteinmetz1/ev-sound-analysis](https://github.com/csteinmetz1/ev-sound-analysis) | ⛔ **NONE-OF-6** | 1★ / 884 KB / 2019-06-09 | the **compliance analyser** — the billable artefact itself | `FMVSS 141` in its description |
+| [bkullukcu/SemanticAVAS](https://github.com/bkullukcu/SemanticAVAS) | **MIT + trailing scope note**, `1 212 B`, `5cb56f21d54c`; API says `NOASSERTION` (`§208`) | 0★ / 329 KB / **2026-12-10** | perceptual / semantic prediction for warning sounds | — |
+| [muhammadfikri-dev/esp32-ev-avas-sound-synthesizer](https://github.com/muhammadfikri-dev/esp32-ev-avas-sound-synthesizer) | **MIT**, `1 071 B`, `7d8eb4898ac3` | 0★ / 14 KB / 2026-09-01 | ESP32 AVAS synthesiser, declared production firmware; **the only APAC-origin permissive artefact** | — |
+| [AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project](https://github.com/AKNIN2001/FIAMM-AVAS---GEN2-S32K144-Project) | ⛔ **NONE-OF-6** | 0★ / **24 521 KB** / 2025-09-12 | the only **automotive-grade** unit: a supplier GEN2 AVAS on an **NXP S32K144** | — |
+| [adamlauming/AVAS](https://github.com/adamlauming/AVAS) | ⛔ **NONE-OF-6** | **3★** / 17 705 KB / 2021-03-11 | the plane's **entire star ceiling**, at three stars | — |
+| [toneauaudio/AURAS](https://github.com/toneauaudio/AURAS) | ⛔ **NONE-OF-6** | 1★ / **7 KB** / 2024-02-02 | declared AVAS prototype; 7 KB is the whole repo | — |
+| [ebok0292-code/Emoto-speed](https://github.com/ebok0292-code/Emoto-speed) | ⛔ **NONE-OF-6** | 1★ / 208 KB / 2026-04-26 | AVAS for electric **bikes** — **L-category, outside M/N scope** of every instrument here | — |
+| [zzj198998/VehicleHailer-Android](https://github.com/zzj198998/VehicleHailer-Android) | ⛔ **NONE-OF-6** | 0★ / 11 561 KB / 2026-05-15 | 🔵 repurposes the **mandated** AVAS speaker as an outdoor **PA system** (`§220`) | — |
+
+📌 **Nine rows, nine URLs probed live. Three MIT, six with no licence file at any of six names. No
+row is a header, a placeholder or an example.**
+
+🔴🔴 **`§219` — THE UNLICENSED SIX CONTAIN EXACTLY THE TWO ARTEFACTS A PROPOSAL WOULD WANT.** The
+FMVSS-141 **compliance analyser** and the only **automotive-grade** unit (a real supplier's GEN2 on
+an NXP S32K144) are both `NONE-OF-6`. 📌 **The probe cannot by itself distinguish "no licence file"
+from "repository does not exist" — my invented control also returned `NONE-OF-6` — so the
+discrimination comes from the *independent* `git ls-remote` result, `rc=0` for all nine. Pase 38's
+`§199` demanded exactly that pairing and it is what makes these six absences publishable.**
+
+🔴 **`§218` — STAR RANK HAS NO DISCRIMINATING POWER HERE, AND THAT IS A THIRD FAILURE MODE.** Pase
+31 found a plane whose tier was *absent*; pase 38 found one where star rank ran *opposite* to
+usability. This one is **flat**: the maximum is **3★**, the conforming implementation has **0★**,
+and there is no ordering to exploit. 📌 **Sort by licence, then by push date, and on this plane do
+not sort by stars at all.**
+
+🥇 **`§220` — THE REGULATED ACTUATOR HAS AN UNREGULATED SECOND USE, AND THERE IS OPEN CODE FOR
+IT.** `VehicleHailer-Android` (11 561 KB, pushed 2026-05-15) drives the **AVAS loudspeaker** to
+broadcast arbitrary voice outside the vehicle. 📌 **Every instrument on this plane regulates what
+the AVAS must emit and none of them regulates what else may be emitted through the same
+transducer. R138's requirement that the alert be continuous and not confusable is the clause this
+would reach, and no source found addresses it. The first plane in this KB where the compliance risk
+is a THIRD-PARTY APP rather than the OEM's own design.**

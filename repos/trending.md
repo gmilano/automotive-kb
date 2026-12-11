@@ -8,6 +8,93 @@ updated: 2026-12-11
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-11 (twenty-ninth pass, pase 39) — the minimum-sound substrate: **the licence classifier clears the file with UNFILLED template placeholders and rejects the one with a correct grant — `NOASSERTION` cause #7, and it is CORRECT for the fourth time**
+
+> **Census instrument this pass:** `gh api -X GET search/repositories`, **one query per term,
+> never an `OR`** (education `§194`: `repo:moodle/moodle license OR zzqxnotatoken` → 0 against
+> 52 224 for the same term alone). Liveness by `git ls-remote --exit-code --symref`. Licences
+> **byte-read** from `raw.githubusercontent.com` over six candidate filenames, with sizes and
+> `sha256₁₂` published. **Metadata via the `repo:` search qualifier, because
+> `gh api repos/{owner}/{repo}` is refused by this session's scope (`§207`).**
+
+🔴 **NOISE SERIES #41 — THE ACRONYM NOISE FLOOR, MEASURED AGAIN AND WORSE THAN #40's.** Three
+invented four-character strings: **`zqvx` 7 · `xqva` 13 · `avqz` 9**. #40 recorded a floor running
+9 → 1 711 for a five-letter shape; for a **four**-letter shape the floor is lower in absolute terms
+but **bare `AVAS` reads 5 899**, so the signal-to-floor problem is worse, not better. 📌 **Two of
+my four acronym counts fell below the invented floor and were not published (`§204`).**
+
+🥇🥇🥇 **`§208` + `§209` — THE SHARPEST LICENCE PAIR THIS KB HAS RECORDED, BECAUSE THE TWO FILES
+FAIL IN OPPOSITE DIRECTIONS AND THE CLASSIFIER GETS BOTH "WRONG" IN THE USEFUL SENSE.**
+
+| Repo | What the API says | What the bytes say | Verdict |
+|---|---|---|---|
+| [bkullukcu/SemanticAVAS](https://github.com/bkullukcu/SemanticAVAS) | `NOASSERTION` | `LICENSE` **1 212 B** `5cb56f21d54c` — the MIT grant **verbatim**, header line present, copyright filled in, **plus two appended sentences**: *"This license covers newly written software only. Imported experimental data and third-party source documents retain their original rights."* | 🟢 **`NOASSERTION` IS CORRECT.** The file is not an MIT grant over the repository — the **experimental data**, which is the entire point of a perceptual-prediction repo, is carved out |
+| [pyfar/pyfar](https://github.com/pyfar/pyfar) | **`MIT`** | `LICENSE` **1 068 B** `55a096b21e7f` — **no `MIT License` header line at all**, and the template's square brackets were **never substituted**: `Copyright (c) [2020] [The pyfar developers]` | 🔵 **classified MIT with confidence, on a file whose copyright holder is still a placeholder** |
+
+📌 **So the classifier tolerates an unfilled copyright holder and rejects a correctly-filled grant
+with a trailing scope note. The verdict carries no information about the quality of the grant IN
+EITHER DIRECTION.** 🔵 **This extends pase 38's `§198` — which established that the byte delta of
+a licence carries no information about its materiality — to the classifier's own output. Neither
+the size, nor the hash, nor the API's verdict is a substitute for locating and reading the tramo.**
+🥇 **And `NOASSERTION` meaning "correct" is now the FOURTH occurrence in this family of KBs
+(education `p1080` recorded the third). It is not an anomaly; it is the modal case. Cause #7
+joins the register: _an unmodified MIT grant plus a trailing scope note that carves out
+non-code assets._**
+
+🥇 **`§210` — THE MIT BYTE-BAND REPRODUCED FOUR TIMES IN ONE PASS, AND IT WORKS AS AN "APPENDED
+TEXT" DETECTOR RATHER THAN A "SOUND GRANT" DETECTOR.** This KB's published MIT band is
+**1 032–1 094 B**. Inside it, this pass: `spatialaudio/python-sounddevice` **1 063 B**
+(`b6eea21bbafb`), `pyfar/pyfar` **1 068 B** (`55a096b21e7f`),
+`muhammadfikri-dev/esp32-ev-avas-sound-synthesizer` **1 071 B** (`7d8eb4898ac3`),
+`elecnix/ev-sound-synth` **1 075 B** (`e16acc951fb7`). Outside it: `SemanticAVAS` **1 212 B**.
+📌 **The band flagged the one file with material appended text and cleared the one with unfilled
+placeholders — i.e. it detects ADDITION, not defect. Useful, and only for that.**
+
+🔵 **`§206` — A HYPHEN COSTS 94 % OF A CENSUS.** `"one-third octave"` returns **1**;
+`"third octave"` returns **18**. Same concept, same corpus, one query apart. 📌 **Add it to the
+instrument register beside `grep 'MIT'` and the `OR` operator: the tokenizer is a source of
+false zeroes that looks exactly like an absence of supply.**
+
+🔴 **`§215` — THE REACHABILITY GAP GREW THIS PASS, AND IT NOW REACHES US PRIMARY LAW.** Pase 38
+declared four dead hosts (`eur-lex.europa.eu`, `unece.org`, `www.federalregister.gov`,
+`huggingface.co`). This pass adds **three more, all carrying the same US rule**:
+`www.ecfr.gov`, `www.law.cornell.edu` and `www.nhtsa.gov` — each `ENOTFOUND`. ⇒ **Fifteen
+consecutive passes without a primary source, and the first in which the *North American* register
+is also unreachable.** 📌 **Every regulatory figure in this pass is secondary and inherited. What
+I measured myself is bytes of repositories, not law.**
+
+🥇🥇 **`§216` — AND THE WORKAROUND IS A NEW CHANNEL WORTH ADDING TO THE INSTRUMENT REGISTER: A
+THIRD PARTY'S COMMITTED CONSTANTS.** The full FMVSS 141 grid — **5 conditions × 13 bands** — was
+recovered not from a register and not from an article, but from
+`elecnix/ev-sound-synth`'s `evsound/fmvss141.py` (**2 940 B**, `sha256₁₂ 0a48ab66e8f1`), read at
+HTTP 200 from `raw.githubusercontent.com`. **Corroborated at the 315 Hz column across all five
+conditions (39 / 42 / 45 / 52 / 56) against a grid quoted from NHTSA DOT HS 812 347, and at three
+structural features of the stationary row (39 at 315 Hz, peak 42 at 1250 Hz, 31 at 5000 Hz)
+against an unrelated consumer source.** ⚠️ **That is 5 of 65 cells plus 3 features. It is a
+transcription with three independent corroborations — NOT a primary reading, and it is labelled
+that way everywhere it appears, including inside the pinned snapshot's `provenance` block.**
+
+## Layer AM substrate — the one-third-octave machinery, and it is permissive, huge and silent
+
+| Repo | Licence (byte-read) | ★ / size / last push | Regulated vocabulary |
+|---|---|---|---|
+| [librosa/librosa](https://github.com/librosa/librosa) | **ISC**, `LICENSE.md` `766 B`, `79aa4a8086d5` | **9 939★** / 46 045 KB / **2026-12-11** | **0** (control `librosa` = 200; invented `zzqxnotatoken` = 0) |
+| [LCAV/pyroomacoustics](https://github.com/LCAV/pyroomacoustics) | **MIT**, `1 131 B`, `fd188d0c8d60` | **2 027★** / 184 504 KB / 2026-12-10 | **0** (control = 254) |
+| [spatialaudio/python-sounddevice](https://github.com/spatialaudio/python-sounddevice) | **MIT**, `1 063 B`, `b6eea21bbafb` | 1 292★ / 864 KB / 2026-11-14 | **0** (control = 32) |
+| [bastibe/python-soundfile](https://github.com/bastibe/python-soundfile) | **BSD-3-Clause**, `1 512 B`, `0dd2e411fed5` | 877★ / 5 462 KB / 2026-10-24 | **0** (control = 14) |
+| [python-acoustics/python-acoustics](https://github.com/python-acoustics/python-acoustics) | **BSD-3-Clause**, `1 492 B`, `a02eec89fc74` | 566★ / 6 466 KB / 2023-12-10 | ⚠️ **UNMEASURED** — its positive control returned **0**, so the repository is not indexable and I decline to call it empty |
+| [pyfar/pyfar](https://github.com/pyfar/pyfar) | **MIT** with unfilled placeholders, `1 068 B`, `55a096b21e7f` (`§209`) | 142★ / 51 999 KB / 2026-12-04 | **0** (control = 180) |
+
+📌 **Six rows, 6/6 live, 6/6 permissive (ISC · MIT ×3 · BSD-3-Clause ×2), 14 877★ between them —
+and five of the six measured at ZERO for `FMVSS`, `AVAS` and `R138`, with the sixth declared
+UNMEASURED rather than zero.** 🥇 **The census confirms the shape: `A-weighting` **173**,
+`psychoacoustic` **309**, `sound pressure level` **110**, `octave band` **50**, `IEC 61672` **16**
+against `"acoustic vehicle alerting"` **5**, `"FMVSS 141"` **2**, `"UN R138"` **0**,
+`"ISO 16254"` **0**, `"minimum sound requirements"` **0**, `"GB/T 37153"` **0**, with controls
+`"zzqx octave band"` **0** and `"invented sound pressure zzqx"` **0**.** ⇒ **The DSP the duty
+needs is sitting there under permissive licences with five figures of stars. What is missing is
+the twenty lines that know what the rule asks for.**
+
 ## 2026-12-11 (twenty-eighth pass, pase 38) — the regulated-battery-health substrate: **three distinct collision mechanisms for ONE four-character acronym, a false non-zero that the fleet's own control VALIDATES, `NOASSERTION` cause #6, and a published claim of this KB refuted with two API calls**
 
 🔴🔴🔴 **`§190` — A FALSE NON-ZERO WHOSE MECHANISM IS GENERATOR REPLICATION, AND pase 37'S
