@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,130 @@ updated: 2026-12-10
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🔋 New on 2026-12-11 (twenty-eighth pass, pase 38) — **P596–P601**, the mandated battery-durability (SOCE / SOCR) plane (**a plane with no gate: the barrier is a definition, so the margin decays faster than on any plane this KB has mapped**)
+
+**Read before using any of these.** The duty is **UN GTR No. 22** (two on-board monitors, **SOCE** and
+**SOCR**) as implemented in the EU by **Regulation (EU) 2024/1257 (Euro 7)**: **80 % SOCE to
+5 y/100 000 km and 72 % to 8 y/160 000 km** for M1, **75 %/67 %** for N1, applying to **new types from
+2026-11-29**. ⚠️ **No primary normative text was read this pass** — `eur-lex.europa.eu` is unreachable
+on both available channels (`G1081-1`) — **so put the threshold table in the SOW as a client-confirmed
+input, not as a Globant assertion.** 🔵 **And draw this boundary in the first meeting: we are not
+selling a battery model. We are selling the mapping from the number the client's BMS already computes
+to the number a type-approval authority accepts, plus the evidence that the mapping holds within a
+stated tolerance.**
+
+## P596 🆕 — The SOCE monitor as an extension of a BMS the client already runs *(nueva, pase 38 — EMEA first, and it is deliberately NOT a greenfield build)*
+
+**When.** The client has an electrified M1/N1 programme facing Euro 7 type approval, and a BMS.
+
+**Wiring, named concretely.** Start from **[foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)**
+(**BSD-3-Clause** software, 525★, 22 874 KB, pushed 2026-10-08) — or
+**[LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware)** (**Apache-2.0**, 280★, pushed
+2026-12-08) where the target is Zephyr and a bq769x2/ISL94202 front-end. foxBMS already carries **two**
+state-estimation tables, `se_tableSocEstimation` and `se_tableSohEstimation`, in
+`src/app/application/algorithm/state_estimation/` — **so the monitor is a THIRD table beside two that
+exist, not new architecture** (`§199`). Feed its calibration from
+**[pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM)** (BSD-style) for the physics and
+**[TRI-AMDD/beep](https://github.com/TRI-AMDD/beep)** (Apache-2.0) + **[jepegit/cellpy](https://github.com/jepegit/cellpy)**
+(MIT) for the cycling-test ingestion that a durability family needs.
+
+**What makes it billable.** `"state of certified energy"` returns **0 repositories worldwide** and
+`SOCE SOCR` returns **0** (`§188`): there is no reference implementation to be compared against, and
+the client's own engineers will have searched for `SOH` and concluded the opposite (`N318`).
+⛔ **Do NOT start from [diyBMSv4](https://github.com/stuartpittaway/diyBMSv4)** however high it ranks —
+**Creative Commons Attribution-NonCommercial** (`§194`) — **or from [vesc_bms_fw](https://github.com/vedderb/vesc_bms_fw)**
+unless copyleft is a deliberate architectural choice (GPL-3.0, and ECU firmware is exactly what it
+reaches).
+
+## P597 🆕 — The short-token audit: three collision mechanisms, and the fleet's own control catches only one *(nueva, pase 38 — base, global, and it supersedes the habit it came from)*
+
+**Why.** pase 37 `§180` established the invented-same-shape control for queries under six characters.
+This pass measured **three** mechanisms for one four-character acronym and the control sees only the
+second:
+
+1. **Domain-internal prefix.** `SOCE` in battery code is always `SocEstimation` — state of **charge**
+   estimation — because the index is **case-insensitive** (`§189`).
+2. **Word-prefix in unrelated domains.** `SOCEval`, `SOCEntity`, `SoCET`, `socelec`, `LaserWebSocekt`
+   — this is what the invented-string floor was built for, and `SOCE` 1 015 vs `KOCE` 333 still clears
+   it (`§191`).
+3. **Generator replication.** One accidental substring inside a shared embedded asset, copied by a
+   generator into N files, reports as **N** (`§190`). **Invented controls return 0 here, so the floor
+   certifies the false non-zero as signal.**
+
+**The gate, in order, and it is three cheap steps:**
+```
+1. QUERY THE WORDS, NEVER THE ACRONYM.      "state of certified energy", not SOCE
+2. READ THE PATHS BEFORE THE COUNT.          all hits under one generated path pattern => count is 1
+3. TWO POSITIVE CONTROLS PER REPOSITORY.     one name-derived, one domain-derived
+                                             both 0 => UNMEASURED, never "empty"
+```
+🟢 **Step 3 removed a third of my sample this pass** (`microsoft/BatteryML` and `NREL/BLAST-Lite`: both
+live, both unindexable, denominator 6 → 4 — `§192`). 🟢 **Step 2 is new and no earlier pass has it.**
+
+## P598 🆕 — The binding-checkpoint calculator, shipped and re-run *(nueva, pase 38 — global, and it is the cheapest technical deliverable on the plane)*
+
+**Ship `compose/code/p1081-soce-checkpoints/`** — standard library only, **no network call, no
+credentials**, one **pinned threshold snapshot**, re-run from its committed path. It answers two
+questions a cell-selection meeting actually asks:
+
+- **Which limb governs?** All eight checkpoints of all four regimes lie on **one ray of 20 000 km/y**,
+  so one crossover mileage decides it for both checkpoints at once (`§195`).
+- **Which checkpoint binds?** `p* = ln(fade₂/fade₁)/ln(t₂/t₁)` — **0.7159** for Euro 7 cars, **0.5907**
+  for vans, **0.8627** for the UN baseline (`§196`). Feed the client's own measured fade exponent and
+  the answer is immediate; at `p = 0.5` the 5-year checkpoint binds, at `p = 1.0` the 8-year one does.
+
+**How to sell it.** Not as a tool — as **the first slide**: *"your 8-year number and your 5-year number
+are not two requirements, and which one your programme is actually optimising against depends on a
+number nobody has written down. Here it is for your chemistry."* 🔵 **It also prices the van programme
+correctly, which a threshold table read naively gets backwards (`N322`).**
+
+## P599 🆕 — The `NOASSERTION` triage gate, now with six causes and one new false-positive class *(nueva, pase 38 — base, global; extends P592)*
+
+**P592 shipped five causes. Add the sixth and re-run the gate over this KB's `NOASSERTION` rows:**
+
+| # | Cause | Example found | What the file actually is |
+|---|---|---|---|
+| 6 | **Licence *index*** | `foxBMS/foxbms-2`, 525★, `1 185 B`, `0a8714c7c7eb` | **no licence text at all** — SPDX ids + pointers to `BSD-3-Clause.txt` (software) and `CC-BY-4.0.txt` (hardware/docs) |
+
+**And the class that matters commercially more than the cause:** `NOASSERTION` concealed a
+**Creative Commons Attribution-NonCommercial** licence on the plane's most-starred artefact
+(`diyBMSv4`, 1 148★ — `§194`). 📌 **The gate must therefore be: `NOASSERTION` ⇒ read the file ⇒ and
+classify into {permissive, copyleft, **non-commercial / not-open-source**, index, declaration}. The
+fourth bucket is the one that kills an engagement, and the API never shows it.** 🔵 **Every cause found
+so far is a file MORE structured than a pasted blob — rigour is what breaks the classifier.**
+
+## P600 🆕 — One artefact, four regional arguments, and two of them are arguments NOT to sell conformance *(nueva, pase 38 — global, and it is a sales-qualification pattern)*
+
+| Region | Instrument | What to sell |
+|---|---|---|
+| **EMEA** | Euro 7 / Reg (EU) 2024/1257, new types **2026-11-29** | **Conformance.** The only regime in force, and the deadline has passed for new types |
+| **North America** | ACC II — stricter numbers (80 % of certified range at 10 y/150 000 mi for MY2030+) **and a monitor accuracy tolerance (8 pp → 5 pp)**; waiver disapproved under the CRA in 2025, litigation pending | ⛔ **Not conformance — READINESS.** Build the instrument, do not promise the legal outcome (`N323`, `N324`) |
+| **APAC** | China GB 38031-2025 is **safety**, not durability; Japan/Korea/India transposition **unsearchable** | ⛔ **Do not sell GTR 22 conformance here.** Sell safety-standard work where it exists and say plainly that the durability duty was not established (`N327`) |
+| **LATAM** | **No enacted duty.** Rota 2030 has no BEV battery-health requirement; INMETRO Portaria 301/2021 is battery *safety* | **Bill the determination** (see `P595`), then the capability — not the compliance |
+
+📌 **The same SOCE monitor serves all four. Only one of the four is a compliance sale, and saying so in
+the first meeting is what distinguishes this from a vendor pitch.**
+
+## P601 🆕 — The monitor-accuracy evidence harness *(nueva, pase 38 — North America + global, and it is the clause that is actually hard)*
+
+**The insight.** Every regime states a **threshold**; only North America states a **tolerance on the
+estimate**, and the UN draft states a **family acceptance rule**. Those two are the engineering work:
+
+```
+ACC II (drafted, enforceability contested):
+    MY2026-2028  <=30% of the test sample may report SOH more than 8 pp above measured UBE
+    MY2029+      the same bound tightens to 5 pp
+UN GTR 22 (EVE-97-09e, DRAFT wording):
+    a battery durability family FAILS if <90% of monitor values meet the criteria
+```
+
+**The harness.** Ingest cycling data with `beep`/`cellpy`; compute the reference quantity from measured
+usable energy; compute the monitor's reported value from the BMS under test; emit the **sample
+distribution of (reported − measured)** and the **family pass/fail at the 90 % rule**. 🟢 **Zero open
+implementations exist (`§200`)**, the procedures are published, and the output is exactly the evidence
+pack a type-approval authority asks for. ⚠️ **Both quoted rules are from secondary sources or draft
+documents — carry the citation, never present the numbers as settled (`G1081-1`, `G1081-6`).**
 
 ## 🔧 New on 2026-12-10 (twenty-seventh pass, pase 37) — **P589–P595**, the mandated-RMI-access plane (the gated asset is the repairer's LEGAL IDENTITY, so half of this plane cannot be built at all)
 

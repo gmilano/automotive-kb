@@ -1,12 +1,101 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-11 (twenty-eighth pass, pase 38) — the regulated-battery-health substrate: **three distinct collision mechanisms for ONE four-character acronym, a false non-zero that the fleet's own control VALIDATES, `NOASSERTION` cause #6, and a published claim of this KB refuted with two API calls**
+
+🔴🔴🔴 **`§190` — A FALSE NON-ZERO WHOSE MECHANISM IS GENERATOR REPLICATION, AND pase 37'S
+INVENTED-STRING CONTROL CERTIFIES IT AS SIGNAL.** `repo:stuartpittaway/diyBMSv4 SOCE` → **6 files**,
+all `*/export/*-bom.html` (generated KiCad bills of materials), the literal hit being
+`rr13HYe8IUSOCEK4IsmJgd09` **inside a base64 blob**. 🟢 **I proved the six are ONE fact: the identical
+substring is in the `ModuleV450`, `ModuleV440` and `TemperaturePCB` BOMs — a single embedded asset that
+the generator copies into every export.** ⚠️ **Now the dangerous part: invented four-character controls
+`SOCZ`, `ZOCE`, `QXZE`, `JQVE`, `BTWE` all return **0** in that same repository. So the pase-37 floor
+says "6 is real".** 🟢 **And I tested and REFUTED my own explanation too: I hypothesised a
+size-proportional base64 floor (diyBMS is 177 638 KB, 28× LibreSolar) — but the invented strings return
+0 at every size, so there is no generic floor. The mechanism is replication of a FIXED blob, not
+randomness.** 📌 **RULE FOR THE FLEET: `search/code` counts FILES, not facts. Read the PATHS first —
+when every hit shares one generated path pattern, the count is 1 however large it reads. This is the
+first false non-zero in this KB that an invented-string control cannot catch.**
+
+🔴🔴 **`§189` — AND THE WORST COLLISION IS DOMAIN-INTERNAL: THE REGULATED ACRONYM IS A PREFIX OF THE
+MOST COMMON PHRASE IN ITS OWN FIELD.** GitHub's code index is **case-insensitive**, and in battery
+firmware `SocE…` is always **`SocEstimation`** — state of **charge** estimation. Byte-read proof in
+`foxBMS/foxbms-2`: uppercase `SOCE` appears **0** times; all 8 mixed-case occurrences are
+`se_tableSocEstimation` / `TEST_SE_GetTableSocEstimation`. The two repositories matching `SOCE battery`
+are `SOCEstimation` and `socestimator`; all seven matching `SOCE EV` are `socEvidence`,
+`SocEventCalendar`, `SocEvoSims` and the like. 📌 **Three mechanisms, one acronym, measured in one pass:
+(1) domain-internal prefix — `SoC Estimation`; (2) word-prefix in unrelated domains — `SOCEval`,
+`SOCEntity`, `SoCET`, `socelec`, `LaserWebSocekt`; (3) generator replication of an embedded blob
+(`§190`). Only mechanism (2) is what pase 37's `SERMI` floor was built for.**
+
+🥇🥇 **`§191` — SO THE INVENTED-STRING FLOOR IS NECESSARY AND NOT SUFFICIENT.** `SOCE` = **1 015**
+against `ZOCE` 31, `QOCE` 19, `XOCE` 69, `SOQE` 34, `SOCZ` 67, `KOCE` 333 — **3× the highest control,
+15–30× the typical one, and 100 % off-plane.** What established the zero was nine **domain
+conjunctions** (`vehicle` 0, `automotive` 0, `BMS` 0, `durability` 0, `state of health` 0,
+`electric vehicle` 0, **`SOCR` 0**) plus **21 hits read by name**. 📌 **The floor tests SHAPE; it
+cannot test DOMAIN. An acronym that is a PREFIX of real words inflates past any single-character
+substitution control, and the only instruments that see it are the conjunction and the eye.**
+
+🥇🥇 **`§192` — THE POSITIVE CONTROL PER REPOSITORY REMOVED A THIRD OF MY SAMPLE, AND TWO CONTROLS BEAT
+ONE.** `microsoft/BatteryML` → `batteryml` **0** AND `battery` **0**. `NREL/BLAST-Lite` → `blastlite`
+**0** AND `battery` **0**. Both live by `git ls-remote` (rc=0), **both unindexable**, so their zeros are
+**UNMEASURED**. **Denominator 6 → 4 by the control, not by choice** — education's `§184` reproduced on a
+second industry and twice in one sample. 📌 **Use TWO controls per repository, one name-derived and one
+domain-derived: a name can legitimately tokenise away (`BLAST-Lite` → `blast`,`lite`) but a word as
+central as `battery` cannot, so a single control cannot distinguish "not indexed" from "name is not a
+token".**
+
+🥇🥇 **`§193` — `NOASSERTION` CAUSE #6: THE LICENCE *INDEX*.** `foxBMS/foxbms-2` (525★) ships a
+`LICENSE.md` (`1 185 B`, `0a8714c7c7eb`) containing **no licence text** — only SPDX short identifiers
+and pointers to sibling files: **CC-BY-4.0** for hardware/documentation, **BSD-3-Clause** for software.
+📌 **pase 37's cause #5 was a Debian DEP-5 declaration; this is a table of contents. The pattern holds:
+every cause of `NOASSERTION` found so far is a file that is MORE structured than a pasted blob.** 🔵
+**And the API understates the good news — the software payload is BSD-3-Clause.**
+
+🔴🔴🔴 **`§194` — 1 148★ AND COMMERCIALLY UNUSABLE.** `stuartpittaway/diyBMSv4`, reported
+`NOASSERTION`, is byte-read **Creative Commons Attribution-NonCommercial** (`1 431 B`,
+`3fc4ad60cf3a`) — **not an OSI licence, and the non-commercial term excludes a paid engagement in
+terms.** 📌 **Star rank runs opposite to usability in this tier: 1 148★ non-commercial · 758★ stale
+19 months · 525★ BSD-3 behind an index · 380★ abandoned 7 years · and the only live permissive artefact
+is FIFTH at 280★ (`LibreSolar/bms-firmware`, Apache-2.0, pushed 2026-12-08).** 🔵 **Sort by licence,
+then by push date, then by stars. Third consecutive industry where the plane's most popular artefact is
+its least usable.**
+
+🔴🔴 **`§198` — AND I CHECKED THIS KB AGAINST ITSELF AND IT LOST.** Three files here state
+*"`battery state of health license:mit` → 98 repos, every one of the top ten is 0–2★"*. Today: **112
+repositories; top ten 320 / 87 / 78 / 43 / 36 / 18 / 16 / 10 / 9 / 9★.** 🟢 **Hypothesis "missing
+`sort=stars`": REFUTED (unsorted first ten are 320/78/43/36/87/6/5/16/18/6). Hypothesis "quoted
+phrase": REFUTED (`"battery state of health" license:mit` = 62, top 87★).** 📌 **Two candidate causes
+tested, both dead, and I publish the correction WITHOUT a cause rather than guessing one. What survives
+is the original JUDGEMENT — four of the top six were last pushed in 2025 or earlier, two of them five
+and eight years ago. The claim stood three passes because refuting it cost two API calls that nobody
+spent.**
+
+🔵 **METROLOGY, calibrated before use.** Licences byte-read from `raw.githubusercontent.com` with a
+404 negative control on an invented path. **MIT band, 2 new reads inside this KB's published
+`1 032–1 094 B`: `cellpy` `1 078 B`/`4fbc7ed118d3`, and `BatteryML` `1 141 B`/`c2cfccb812fe` which sits
+**47 B ABOVE** the band — Microsoft's copyright line, not a modified grant, but recorded as outside the
+band rather than quietly rounded in.** ⚠️ **`TRI-AMDD/beep`'s Apache-2.0 reads `10 777 B` /
+`b9f985489aac` against this KB's canonical `11 357 B` / `c71d239df917` — **580 B short**, consistent
+with the appendix being stripped, and **I did NOT run the word-level diff** that education's `P625`
+prescribes. That is `G1081-8` and it is the one gap here a lawyer would care about.**
+
+⚠️ **EGRESS, and pase 37's `§187` reproduced with a SECOND instrument.** `eur-lex.europa.eu` is
+unreachable: `curl` returns `000` with `connect_rejected, HTTP 403`, **and an RFC 2606 `.invalid` host
+returns the IDENTICAL code and the IDENTICAL message**. 🟢 **New this pass: `WebFetch` is a DIFFERENT
+channel and it also fails — with a DIFFERENT signature (`getaddrinfo ENOTFOUND`) — but it too returns
+that signature for the invented `.invalid` control.** 📌 **So two independent channels now agree that
+the host is unreachable, and NEITHER can distinguish blocked from nonexistent. The honest sentence is
+unchanged and is now twice as well supported; the fleet's 14-pass "no primary text" claim is NOT a
+single-instrument artefact.** Hosts added to the blocked register this pass: `eur-lex.europa.eu`,
+`wiki.unece.org`. Positive control: `raw.githubusercontent.com` 200 on 9 files.
 
 ## 2026-12-10 (twenty-seventh pass, pase 37) — the mandated-RMI substrate: **`NOASSERTION` cause #5, and it is caused by MORE machine-readability, not less** — plus `grep 'MIT'` is a broken licence detector on every GPL file ever written, a permissive wrapper that does not make a permissive path, and nomination 4 closed by reading four labels
 

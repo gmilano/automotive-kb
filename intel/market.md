@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,42 @@ updated: 2026-12-10
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🔋 What changed on 2026-12-11 — twenty-eighth pass (pase 38, the **mandated battery-durability monitoring (SOCE / SOCR)** plane: the first plane in this KB with **no gate of any kind** — no accreditation, no paid standard, no token, no register — where open supply of the regulated quantity is nevertheless **exactly zero**, because the barrier is a **definition**; plus the **regional inversion** that contradicts twelve passes of this KB's sales line, and a published claim of this KB **refuted with two API calls**)
+
+**The duty.** **UN GTR No. 22 (In-vehicle Battery Durability)** requires two on-board monitors —
+**SOCE** (*State of Certified Energy*) and **SOCR** — on light-duty electrified vehicles.
+**Regulation (EU) 2024/1257 (Euro 7)** implements it with minimum thresholds and obliges the
+manufacturer to surface the SOCE reading **to the driver**: **80 % to 5 y/100 000 km and 72 % to
+8 y/160 000 km** for M1 cars, **75 %/67 %** for N1 vans, against a UN light-duty baseline of
+**80 %/70 %**. It binds **new M1/N1 types from 2026-11-29** — twelve days before this pass — all new
+M1/N1 from **2027-11-29**, and small-volume M1/N1 makers from **2030-07-01**.
+
+⚠️ **PROVENANCE, STATED FIRST BECAUSE EVERYTHING BELOW DEPENDS ON IT.** **No primary normative text
+was read** (`G1081-1`): `eur-lex.europa.eu` is unreachable from this session on **both** available
+channels — `curl` gives `000` / `connect_rejected, HTTP 403`, `WebFetch` gives
+`getaddrinfo ENOTFOUND` — and **each channel returns its own signature identically for an RFC 2606
+`.invalid` control**, so neither can distinguish blocked from nonexistent. 🟢 **What is new is that the
+unreachability is now attested by two INDEPENDENT instruments rather than one, so the fleet's 14-pass
+"no primary text" record is not a single-instrument artefact.** `wiki.unece.org` is blocked the same
+way. **Every threshold and every date in this pass is secondary.**
+
+**What this pass can defend** are the repository measurements: taken twice, with controls in both
+directions, negative controls written down beside the positives, and every licence **byte-read** with
+its size and `sha256` prefix recorded.
+
+🥇🥇🥇 **The finding, in one line: `"state of certified energy"` → 0 repositories;
+`battery state of health license:mit` → 112.** The open world has built a great deal of battery-health
+software and **none of the quantity the law asks for** (`§188`). There is no gate here — the method is
+published, the substrate is Apache-2.0 and BSD-3-Clause, nothing is withheld. **The barrier is that
+"state of health" and "state of certified energy" are different measurements with confusable names.**
+📌 **Which makes this the cheapest plane this KB has mapped and the one whose advantage decays
+fastest: knowledge barriers fall the moment somebody reads the definition.**
+
+🔴🔴🔴 **And the regional sign is INVERTED relative to this KB's standing sales line (`§197`).** The
+strictest numbers on this plane are **North American**, and they are the least enforceable; the EU's
+are weaker and are the ones in force. **Four regions, four different commercial arguments for one
+engineering artefact — and two of them are arguments NOT to sell compliance** (recipe `P600`).
 
 ## 🔧 What changed on 2026-12-10 — twenty-seventh pass (pase 37, the **mandated repair & maintenance information (RMI / SERMI) access** plane: the first duty in this KB whose gated asset is the **legal identity of the repairer**, so open supply is **structurally zero** — and the pass that caught this fleet's first **false NON-zero**, a published-looking count of **205** whose true value is **0**)
 
@@ -2527,6 +2563,38 @@ gap-reading is itself a billable engagement for a parts retailer, a fleet or a t
 (`OpenVehicleDiag` 1,047★) kept **server-side only** so DISTRIBUTION never triggers — recipe **P590**.
 🔴 **Do not size this engagement from star counts: `autoware` carries 12,308★ in 2,506 KB while
 `openpilot` carries 64,370★ in 1,613,766 KB — 5.2× the stars against 644× the bytes.**
+#### 🔋 Regulated battery health (SOCE / SOH monitoring) — North America (added 2026-12-11, twenty-eighth pass, pase 38)
+
+🔴🔴🔴 **`§197` — THE INVERSION: NORTH AMERICA HAS THE STRICTEST NUMBERS ON THIS PLANE AND THE WEAKEST
+LEGAL FOOTING, AND IT IS THE ONLY REGION THAT REGULATED THE INSTRUMENT RATHER THAN THE QUANTITY.**
+
+**The numbers (California ACC II).** Battery **durability**: retain **70 % of certified range at
+10 years / 150 000 miles** for MY2026–29, with at least 70 % of vehicles in a test group, rising to
+**80 % for MY2030+** as a test-group average. Battery **warranty**: **70 % state of health at 8 years /
+100 000 miles** for MY2026–30, rising to **75 % for MY2031+**. 📌 **A 10-year / 150 000-mile constraint
+at 80 % is materially beyond Euro 7's 8-year / 160 000-km constraint at 72 % — on a distance limb
+within 1 % of the EU's (100 000 mi = 160 934 km vs 160 000 km).**
+
+🥇 **And the clause no other regime has: a tolerance on the ESTIMATE.** For MY2026–28 **no more than
+30 % of a test sample** may report an SOH more than **8 percentage points** above the value measured
+from usable battery energy; **from MY2029 the bound tightens to 5 pp**. 🔵 **This is what converts the
+plane from "estimate the health" into "estimate it within a stated tolerance and prove it over a
+sample" — i.e. into an engagement with a measurable acceptance criterion (`P601`).**
+
+⚠️ **AND IT MAY NOT BE ENFORCEABLE.** **Congress disapproved the ACC II waiver under the Congressional
+Review Act in 2025**; California's challenge is **pending in federal court**. Separately, **EPA
+reclassified four other California waivers as CRA-reviewable rules in June 2026 and was
+preliminarily enjoined on 2026-09-02** (D.D.C.), with the appeal pending. **Federal law does not fill
+the gap:** NHTSA's settled light-duty mandates on the adjacent planes are AEB (September 2029) and the
+ADAS/ADS Standing General Order, extended unchanged in May 2026; **I searched for a federal
+battery-health rule and found none.**
+
+📌 **SO THE COMMERCIAL ADVICE INVERTS THE DEFAULT.** ⛔ **Do not sell ACC II conformance.** Sell
+**readiness**: build the monitor and the accuracy-evidence harness, which are valuable under any
+outcome of the litigation and are *required* for the client's EU type approval anyway. **The artefact
+is the same; only the promise changes.** 🔵 **One artefact, two jurisdictions, and the North American
+pitch must not contain the word "compliant".**
+
 ### EMEA
 
 ### 🧠 Driver-state monitoring — EMEA (added 2026-12-08, twenty-third pass)
@@ -3963,6 +4031,46 @@ applicant pack, the technician roster with expiry-driven renewals, the completen
 audit trail of every security-related lookup — recipe **P589**. **Cost line for the client's own
 budget (vendor pricing, not a regulated tariff, `G1080-3`):** SERMA ≈ **€249/yr** per business plus
 **€49/yr** per technician; Certival ≈ **€379 + €479 + €279**.
+#### 🔋 Regulated battery health (SOCE / SOCR) — EMEA (added 2026-12-11, twenty-eighth pass, pase 38)
+
+🥇🥇🥇 **THE ONLY REGIME IN FORCE ON THIS PLANE, AND THE DEADLINE FOR NEW TYPES HAS ALREADY PASSED.**
+**Regulation (EU) 2024/1257 (Euro 7)** applies to **new M1/N1 types from 2026-11-29** (twelve days
+before this pass), to **all new M1/N1 from 2027-11-29**, and to small-volume M1/N1 manufacturers from
+**2030-07-01** (German text of Implementing Regulation **(EU) 2025/1706**, which also sets the exhaust
+and evaporative test procedures). Thresholds: **M1 80 % / 72 %**, **N1 75 % / 67 %**, PHEV reported
+**75 % / 65 %**, at **5 y/100 000 km** and **8 y/160 000 km**. The SOCE reading must be available to
+the driver — in-car display or connected app.
+
+🥇🥇 **`§201` — AND THE EU REGULATES THE SAME PHYSICAL QUANTITY THREE TIMES, UNDER TWO NAMES AND THREE
+DATES. THE DEFINITION GAP IS NOT EU-VERSUS-CALIFORNIA; IT IS INTERNAL.**
+
+| Instrument | Name of the quantity | Date |
+|---|---|---|
+| Reg (EU) **2024/1257** (Euro 7), type approval | **SOCE** — state of certified energy | **2026-11-29** (new types) |
+| Reg (EU) **2023/1542** (Batteries), battery passport | passport data incl. health parameters | **2027-02-18** |
+| Reg (EU) **2023/1542**, state-of-health reporting, EV + industrial > 2 kWh | **state of health** | reported **August 2028** (`G1081-9`) |
+
+📌 **One cell, one degradation curve, three instruments, two vocabularies, three deadlines — and a
+client who builds for one has not built for the others.** 🔵 **This is the single most sellable
+sentence of the pass in EMEA, because it is an integration problem the client cannot see from inside
+any one compliance project.**
+
+⚠️ **UN-level status is UNCONFIRMED and it matters.** **GTR 22 Amendment 2** was adopted by **GRPE at
+its 94th session (March 2026)** and referred to **WP.29/AC.3 in November 2026**; one tracker lists it
+as adopted while **UNECE had not published the session report or the established text**
+(`G1081-4`). **OICA proposes removing the SOCR minimum requirement from the Phase 4 workplan** (running
+to **March 2028**) — ⚠️ **if that carries, half the mandated monitor pair loses its minimum, and the
+`SOCE SOCR` conjunction that is the sharpest conformance probe today (`§188`) stops being a
+requirement.** 🔵 **Watch that vote; it changes what the deliverable is.**
+
+🔵 **The AI-Act interaction, recorded as contested rather than resolved.** Commentary places
+automotive AI inside the **type-approval route** of Reg (EU) **2024/1689** (Annex I Section B,
+Articles 107–109) rather than under a separate filing, with the VDA arguing the AI requirements should
+be folded into type approval to avoid duplication. **Dates conflict across secondary sources
+(2 August 2026 for high-risk placement obligations versus 2 August 2028 for the Annex I route)** and
+**not one of them is a primary reading** (`G1081-7`). ⛔ **Do not quote an AI-Act date for a battery
+monitor to a client on this evidence.**
+
 ### APAC
 
 ### 🧠 Driver-state monitoring — APAC (added 2026-12-08, twenty-third pass)
@@ -5387,6 +5495,36 @@ mandated since 2026-04-01**, which pairs directly with the EMEA battery passport
 **2027-02-18** — **one data model, two jurisdictions.** ⚠️ **Regulatory players and adoption
 percentages for APAC in this file remain secondary; the KPMG ASPAC survey (November 2026) and the
 PwC 47%→72%-by-2030 adoption figure are global or cross-regional, not APAC-specific.**
+#### 🔋 Regulated battery health (SOCE / SOCR) — APAC (added 2026-12-11, twenty-eighth pass, pase 38)
+
+🔵 **ONE MEASURED ABSENCE AND THREE UNSEARCHABLE JURISDICTIONS — STATED THAT WAY ON PURPOSE, BECAUSE
+SILENCE LOOKS EXACTLY LIKE COVERAGE.**
+
+**China — the instrument exists and it is the wrong instrument.** **GB 38031-2025** was issued
+**2025-03-28** and is in force from **2026-07-01** for new model approvals and **2027-07-01** for
+models already approved. Its content is **safety**: no fire and no explosion for **two hours** after
+thermal runaway (surface temperature ≤ 60 °C), plus **300 ultra-fast-charge cycles at 20–80 % SOC**
+followed by a short-circuit test. ⚠️ **I searched for an SOH or durability floor inside it and found
+none.** ⚠️ **Sources conflict on the fire interval (two hours vs 60 minutes) and one adds a 125 Wh/kg
+LFP energy-density minimum that I could not corroborate — recorded as conflict, not averaged
+(`G1081-10`).** 📌 **So China presses on the battery's SAFETY while the EU presses on its DURABILITY.
+Selling "GTR 22 conformance" into China mistakes one duty for another; sell the safety-standard work
+that is actually mandated.**
+
+⚠️ **Japan, Korea and India — SEARCHED, NOTHING FOUND (`G1081-5`).** All are UN Global Registry
+participants and took part in the 2025 heavy-duty GTR proposal; one secondary source says every country
+that adopted the GTR is **expected to transpose it "in the coming months"**, with **no dates and no
+instrument numbers for any of the three**. India's binding vehicle-safety driver remains **Bharat
+NCAP** (launched 2023), which incentivises camera-based ADAS and **says nothing about battery
+durability**. 🔵 **This is an informed gap, not coverage: the duty may well exist in one of the three
+and I did not find it. Do not bid APAC battery-durability conformance off this KB.**
+
+🔵 **Market context, carried without new numbers.** Forecast houses place China as the largest
+AI-in-automotive market (≈ **USD 1,03 B** in 2025 on one count, ~20 % CAGR) with India fastest-growing
+from a smaller base; **spreads across firms run from ~19 % to ~38 % CAGR**, so the figures are
+directional only. ⛔ **Consistent with `G1080-10`, this pass adds NO new market-size estimate to a KB
+that already holds a 3,5× spread for one base year.**
+
 ### LATAM
 
 ### 🧠 Driver-state monitoring — LATAM (added 2026-12-08, twenty-third pass)
@@ -6912,6 +7050,34 @@ region is the ungated half: workshop operations, parts and labour on
 [`odoo/odoo`](https://github.com/odoo/odoo) (LGPL-3.0, kept out of process) and telematics on
 [`traccar/traccar`](https://github.com/traccar/traccar) (Apache-2.0) — neither of which depends on a
 duty existing.**
+#### 🔋 Regulated battery health (SOCE / SOCR) — LATAM (added 2026-12-11, twenty-eighth pass, pase 38)
+
+🔵 **NO ENACTED DUTY, AND I SAY SO AS A MEASUREMENT RATHER THAN LEAVING A BLANK.**
+
+**Brazil.** **Rota 2030** carries labelling, energy-efficiency and structural-safety/ADAS pillars and
+**no BEV battery-health requirement**; one academic review states plainly that it contains no
+BEV-specific policy. **INMETRO's Portaria 301/2021** (and successors) governs lithium-ion battery
+**safety** certification — mechanical integrity, thermal-runaway prevention, electrical safety — **not
+durability or state of health**. End-of-life rules are described as early-stage, and a **Senate bill of
+May 2025 proposed a battery passport** carrying composition, origin and reuse data. **Mexico:** nothing
+vehicle-battery-specific found; the state-backed **Olinia** EV programme is in a pilot/framework phase.
+
+⛔ **`§202` — AND ONE CLAIM I DECLINE TO CARRY, WHICH IS ITSELF THE FINDING.** A trade site reports
+that **ANVISA Resolution RDC 47/2026 classifies in-vehicle AI voice modules and V2X terminals as
+Class II medical devices**, subjecting them to medical-grade cybersecurity validation. **It is
+single-sourced, it is implausible on its face — a health regulator reclassifying infotainment as a
+medical device — and I could not corroborate it in any official gazette reachable from here.** 📌 **It
+is recorded as a DECOY, not as intelligence, because it is exactly the kind of claim that survives
+review by being surprising and specific.** 🔵 **The adjacent, plausible item is a vehicle-cybersecurity
+bill, `PL 298/2024`, under review in the lower house — also unverified here.**
+
+📌 **SO THE LATAM PATTERN OF pase 37 REPRODUCES EXACTLY ON A DIFFERENT PLANE: the duty is absent, the
+conformance sale is unavailable, and the honest first deliverable is `P595` — bill the determination of
+whether a duty exists, then the capability.** 🔵 **And it is worth stating why that is not a
+consolation prize here: because the EU duty binds the vehicle TYPE, a Brazilian plant exporting an
+M1/N1 type into the EU inherits the Euro 7 monitor obligation regardless of Brazilian law. The LATAM
+engagement is an EXPORT engagement.**
+
 ### Global
 
 ### 🧠 Driver-state monitoring — Global (added 2026-12-08, twenty-third pass)
@@ -8365,6 +8531,111 @@ enumeration**; `G1080-10` **no market-size figure citable (six firms, 3.5× spre
 pass wrote **#40** and added a **per-industry** counter to `rotation.json`
 (`noise_series_by_industry.automotive`), leaving technology's `noise_series_next` untouched. **No
 future pass has to see the fleet maximum from inside one KB.**
+
+#### 🔋 Regulated battery health (SOCE / SOCR) — Global (added 2026-12-11, twenty-eighth pass, pase 38)
+
+🥇🥇🥇 **THE GLOBAL CENSUS, WITH ITS CONTROLS BESIDE IT.** Through
+`gh api -X GET search/repositories`: `"state of certified energy"` **0** · `"state of certified range"`
+**0** · `"UN GTR 22"` **0** · `"GTR 22" battery` **0** · `"Euro 7" battery` **0** · `"2024/1257"` **0**
+· `"battery durability"` **5** · **`SOCE SOCR` 0** and `"SOCE" "SOCR"` **0** (the sharpest probe, since
+the regulation mandates **both** monitors) · against `battery state of health license:mit` **112** and
+`"battery state of health"` **280**. **Bare `SOCE` reads 1 015 and its true on-plane count is 0**,
+established by nine domain conjunctions at zero plus **21 hits read by name** (`§189`, `§191`).
+
+🥇🥇 **THE ARITHMETIC NOBODY PERFORMED, AND IT IS THE PASS'S MOST PORTABLE ASSET.** All eight
+checkpoints of all four regimes lie on **one ray of 20 000 km/y**, so a single crossover mileage
+decides the "whichever comes first" limb at both checkpoints simultaneously (`§195`). And **which
+checkpoint binds is set by the fade exponent**, with `p* = ln(fade₂/fade₁)/ln(t₂/t₁)` = **0.7159**
+(EU cars), **0.5907** (EU vans), **0.8627** (UN baseline) — so the EU's extra **2 pp** at eight years
+does not merely raise a floor, it **relocates the binding constraint** for every chemistry with an
+exponent between 0.7159 and 0.8627 (`§196`, `N321`). 🟢 **Computed by executed code with a pinned
+snapshot, closed form cross-checked against bisection, in
+`compose/code/p1081-soce-checkpoints/`.**
+
+🔵 **AFRICA / MIDDLE EAST — SEARCHED THIS PASS, WHICH CLOSES A LONG-STANDING FLEET GAP AT LEAST TO THE
+LEVEL OF "LOOKED".** **Saudi Arabia:** the **EV technical regulation, Version 3** was approved
+**2024-10-03** and published **2025-01-03**, and **batteries fall under a SEPARATE Technical Regulation
+for Electrical Batteries — approval of the vehicle does not cover the battery or its charger.** 📌
+**That separation is structurally interesting: it is the one jurisdiction found where the battery is a
+distinct approval object, which is the natural home for a durability duty if one is ever added.**
+**UAE:** **Cabinet Resolution No. 175 of 2025** on EV charging equipment took effect **2026-05-27**.
+**South Africa:** no vehicle SoH duty found; the May 2026 item is **draft APDP amendments** offering
+production credits and customs rebates to battery makers — **industrial incentive, not type approval**.
+⛔ **AND A SECOND DECOY DECLINED (`§202` family): two vendor blogs claim the UAE requires a
+"battery health certificate" or ≥ 80 % SoH check for used EVs from 2026 — published by a company that
+SELLS those certificates, uncorroborated by any official source reachable here. NOT CITABLE.** 🔵
+**Export-side note that is citable as a date to verify: a compliance tracker places EU state-of-health
+reporting for EV and industrial batteries > 2 kWh at August 2028, which is what reaches a South African
+or Moroccan exporter regardless of local law.**
+
+🥇 **THE SUPPLY SIDE, GLOBALLY.** Only **two** live permissive artefacts can host the monitor:
+**`LibreSolar/bms-firmware`** (Apache-2.0, 280★, pushed **2026-12-08**) and **`foxBMS/foxbms-2`**
+(BSD-3-Clause software, 525★). **The most-starred open BMS in the world, `diyBMSv4` at 1 148★, is
+Creative Commons Attribution-NonCommercial and cannot be used in a paid engagement** — and the GitHub
+API reports it `NOASSERTION`, so it ranks **first** on a star-sorted shortlist and **disappears** from
+a licence-aware one (`§194`). 📌 **EMIT : CONFORM remains the fleet's standing asymmetry and this plane
+is its purest case — 112 repositories compute a health number, 0 compute the regulated one, and the
+gap is one definition wide.**
+
+### 🟢 Declared in `pase 38` — the complete gap register
+
+`G1081-1` **NO PRIMARY NORMATIVE TEXT READ — FOURTEENTH CONSECUTIVE PASS.** `eur-lex.europa.eu` and
+`wiki.unece.org` are unreachable on **both** channels (`curl`: `000`/`connect_rejected, HTTP 403`;
+`WebFetch`: `getaddrinfo ENOTFOUND`), **and each channel gives its own signature identically for an
+RFC 2606 `.invalid` control**, so blocked and nonexistent are indistinguishable by either. 🟢 **Two
+instruments now attest the unreachability instead of one — the record is no longer a single-instrument
+artefact — but it is still not primary text. Every threshold and date in this pass is secondary.**
+
+`G1081-2` **THE PHEV THRESHOLD PAIR (75 % / 65 %) IS THE WEAKEST-SOURCED OF THE FOUR REGIMES** — one
+outlet, no corroboration. The M1 and N1 pairs are corroborated across several secondary sources; the
+PHEV row is carried in the pinned snapshot **because the arithmetic needed a fourth regime**, and its
+`p*` of 0.7159 should not be quoted to a client.
+
+`G1081-3` **THE 72 % VERSUS 70 % CONFLICT AT EIGHT YEARS IS RECORDED, NOT RESOLVED.** One secondary
+summary gives **70 %** for UN GTR 22 light-duty while the same page's Euro 7 table gives **72 %** for
+cars. I treat them as **two regimes** rather than averaging — and the whole `§196` finding about the
+EU's extra 2 pp **depends on that reading being right**. If the EU figure is in fact 70 %, `p*` for EU
+cars is 0.8627 and `N321` evaporates.
+
+`G1081-4` **GTR 22 AMENDMENT 2'S ADOPTION IS UNCONFIRMED.** GRPE March 2026 → WP.29/AC.3 November 2026;
+one tracker says adopted, UNECE had not published the session report or established text. **And OICA
+proposes deleting the SOCR minimum from Phase 4 (to March 2028)** — unresolved, and it would change the
+deliverable.
+
+`G1081-5` **JAPAN, KOREA AND INDIA: GTR 22 TRANSPOSITION SEARCHED AND NOT FOUND.** No instrument
+numbers, no dates. **Unsearchable, not absent** — and the largest single regional hole in this pass.
+
+`G1081-6` **THE ACC II FIGURES ARE FROM A CARB SUMMARY AND SECONDARY ANALYSES, AND THEIR LEGAL STATUS
+IS ACTIVELY CONTESTED.** The 8 pp / 5 pp monitor tolerance and the MY2030/MY2031 steps are the numbers
+the whole `§197` inversion rests on, and **I did not read CCR title 13 directly** (the relevant primary
+hosts are blocked).
+
+`G1081-7` **THE AI-ACT ROUTE FOR AUTOMOTIVE AI IS CONTESTED IN MY OWN SOURCES** (Annex I Section B /
+Arts 107–109; 2 August 2026 vs 2 August 2028) and **all of it is law-firm and vendor commentary**.
+
+`G1081-8` **`TRI-AMDD/beep`'S APACHE-2.0 IS `580 B` SHORT OF THIS KB'S CANONICAL `11 357 B` AND I DID
+NOT RUN THE WORD-LEVEL DIFF.** Consistent with a stripped appendix; **education's `P625` exists
+precisely because a byte deficit on an Apache file has already concealed a mutated trademark clause.**
+📌 **One command would close it; it is the cheapest open item in this register and the one a legal
+department would care about most.**
+
+`G1081-9` **THE AUGUST 2028 EU STATE-OF-HEALTH REPORTING DATE IS FROM ONE COMPLIANCE TRACKER.** It
+carries a third of `§201`'s force and is uncorroborated.
+
+`G1081-10` **CHINA'S GB 38031-2025 CONTENT HAS AN INTERNAL CONFLICT IN MY SOURCES** (two hours vs
+60 minutes for the no-fire interval; an uncorroborated 125 Wh/kg LFP minimum), and **the absence of an
+SOH floor inside it is MY reading of secondary summaries, not of the standard**.
+
+`G1081-11` **I MEASURED SUPPLY, NOT CONDUCT — and this is the method gap worth more than the other
+ten.** I do not know whether a single manufacturer on earth has shipped a conforming SOCE monitor, nor
+what any production BMS reports today. **The census says what is PUBLIC, and on a plane whose artefact
+ships inside proprietary ECU firmware, public and existent are very different sets.** 🔵 **Every zero
+in this pass is a zero of OPEN supply.**
+
+`G1081-12` **`Green-bms/SmartBMS` AND `DieBieEngineering/DieBieMS` LICENCES WERE NOT READ** (both
+`NOASSERTION`, 758★ and 380★). Two file reads; each is directly a table row, and given `§194` either
+could be another non-commercial surprise.
+
 ## Globant positioning
 
 - **Lead with compliance in EMEA, validation in North America, jurisdictional complexity in APAC, and

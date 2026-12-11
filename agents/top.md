@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -3353,3 +3353,111 @@ adoption in stars.**
 **It is small, permissive, and the correct starting point for the non-gated half of an RMI
 engagement.** 🔴 **There is no open artefact for the gated half, and `§180` explains why the KB could
 easily have believed otherwise.**
+
+## 🔋 New on 2026-12-11 (**twenty-eighth pass**, pase 38) — the **mandated battery-durability monitoring (SOCE / SOCR)** plane: the duty went live twelve days ago, the regulated quantity returns **zero** repositories worldwide, and the quantity the open world *does* build is **a different quantity with a similar name**
+
+**The duty.** **UN GTR No. 22 (In-vehicle Battery Durability**, finalised 2021) requires a light-duty
+electrified vehicle to carry **two on-board monitors**: **SOCE** (*State of Certified Energy* — usable
+energy now, as a percentage of the energy certified at type approval) and **SOCR** (the range-based
+counterpart). The EU implements it through **Regulation (EU) 2024/1257 (Euro 7)**, which attaches
+**minimum performance thresholds** to the SOCE monitor and obliges the manufacturer to make the reading
+available **to the driver** (in-car display or connected app). The thresholds reported for the EU are:
+
+| Vehicle class | SOCE floor to 5 y / 100 000 km | SOCE floor to 8 y / 160 000 km |
+|---|---|---|
+| M1 passenger cars | **80 %** | **72 %** |
+| N1 light commercial | **75 %** | **67 %** |
+| Plug-in hybrids (reported) | 75 % | 65 % |
+| *UN GTR 22 light-duty baseline* | *80 %* | ***70 %*** |
+
+**Dates.** Euro 7 applies to **new types** of M1/N1 from **2026-11-29** — **twelve days before this
+pass** — and to **all new M1/N1 vehicles** from **2027-11-29**; the German text of Implementing
+Regulation **(EU) 2025/1706** gives small-volume M1/N1 manufacturers until **2030-07-01**. ⚠️ **Every
+date and every threshold in this section is from SECONDARY sources** — `eur-lex.europa.eu` is
+unreachable from this session on **both** available channels (see `G1081-1`).
+
+🥇🥇🥇 **`§188` — THE DEFINITION GAP, AND IT IS NOT A SUPPLY GAP. THE REGULATED QUANTITY HAS ZERO
+OPEN IMPLEMENTATIONS; THE UNREGULATED QUANTITY WITH THE SIMILAR NAME HAS 112.** Measured today through
+`gh api -X GET search/repositories`: `"state of certified energy"` → **0 repositories**.
+`"state of certified range"` → **0**. `"UN GTR 22"` → **0**. `"Euro 7" battery` → **0**. `"2024/1257"`
+→ **0**. And the sharpest probe available, because the regulation mandates **both** monitors so any
+conforming implementation must name both: **`SOCE SOCR` → 0** and **`"SOCE" "SOCR"` → 0**. Meanwhile
+`battery state of health license:mit` → **112**. 📌 **The open world has built a great deal of battery
+software. It has built none of the quantity the law asks for, and the reason is not effort — it is that
+"state of health" and "state of certified energy" are different measurements, and only one of them is
+in the regulation.** 🔵 This is why the plane is worth an engagement: the gap is a **definition**, which
+is cheap to close for whoever knows it exists, and invisible to whoever greps for `SOH`.
+
+🔴🔴🔴 **`§189` · THE REGULATED ACRONYM IS UNSEARCHABLE IN ITS OWN DOMAIN, AND THE COLLISION IS NOT
+NOISE — IT IS THE SINGLE MOST COMMON PHRASE IN BATTERY SOFTWARE.** Bare `SOCE` returns **1 015
+repositories**. GitHub's code index is **case-insensitive**, and in battery firmware the four
+characters `SocE` are always the start of **`SocEstimation`** — *state of **charge** estimation*. Proven
+by byte-read, not inferred: in `foxBMS/foxbms-2`, `SOCE` matches 4 files, uppercase `SOCE` appears
+**0** times, and all 8 mixed-case occurrences are `se_tableSocEstimation` /
+`TEST_SE_GetTableSocEstimation`. The two repositories returned by `SOCE battery` are
+`VarshiniPoreddy/SOCEstimation` ("Soc Estimation of Li-Po Battery") and `aeronautjohn/socestimator`.
+📌 **So the acronym of the regulated quantity is a prefix of the name of the *adjacent, unregulated*
+quantity, inside the very domain where you must search. There is no query shape that separates them —
+`SOCE` in battery code means state of charge, every time.** ⛔ **Never report a `SOCE` count as a
+measurement of this plane. Query the words (`"state of certified energy"`), never the acronym.**
+
+🥇🥇 **`§190` · A FALSE NON-ZERO WITH A MECHANISM NOBODY HAS FILED, AND THE INVENTED-STRING CONTROL
+WOULD HAVE *VALIDATED* IT.** `repo:stuartpittaway/diyBMSv4 SOCE` → **6 files**. All six are
+`*/export/*-bom.html` — **generated KiCad bills of materials** — and the literal match is inside a
+base64 blob: `rr13HYe8IUSOCEK4IsmJgd09`. 🟢 **I then proved the six are ONE fact: the identical
+substring is present in `ModuleV450`, `ModuleV440` and `TemperaturePCB` BOMs — a single embedded asset
+replicated by the generator.** ⚠️ **And the pase-37 control FAILS here: invented four-character strings
+`SOCZ`, `ZOCE`, `QXZE`, `JQVE`, `BTWE` all return 0 in the same repository, so the invented-string floor
+says "6 is signal". It is not.** 📌 **THE RULE: `search/code` counts FILES, and a generator turns one
+accidental substring into N files. READ THE PATHS BEFORE THE COUNT — when every hit shares one generated
+path pattern, the count is 1, whatever the number says.**
+
+🥇🥇 **`§191` · SO THE INVENTED-STRING FLOOR IS NECESSARY AND NOT SUFFICIENT, AND THIS REFINES pase 37
+`§180` RATHER THAN REPEATING IT.** `SOCE` = 1 015 against invented same-shape controls `ZOCE` 31,
+`QOCE` 19, `XOCE` 69, `SOQE` 34, `SOCZ` 67, `KOCE` 333. **1 015 is 3× the highest control and ~15–30×
+the typical one, so the floor classifies it as SIGNAL — and the true on-plane count is 0.** What killed
+it was the other two instruments: **nine domain conjunctions** (`vehicle` 0, `automotive` 0, `BMS` 0,
+`durability` 0, `state of health` 0, `electric vehicle` 0, `SOCR` 0) and **21 hits read by name**, of
+which zero are on-plane. 📌 **The floor tests SHAPE. It cannot test DOMAIN, and an acronym that is a
+PREFIX of real words inflates past any single-character substitution control.**
+
+🥇🥇 **`§192` · THE POSITIVE CONTROL PER REPOSITORY SILENCED A THIRD OF MY SAMPLE, AND TWO CONTROLS
+BEAT ONE.** Following pase 37's nomination (b) I ran a control token for **each** repository, and used
+**two**: one derived from the name and one from the domain. **`microsoft/BatteryML` returns 0 for
+`batteryml` AND 0 for `battery`; `NREL/BLAST-Lite` returns 0 for `blastlite` AND 0 for `battery`.**
+Both are live (`git ls-remote` rc=0) and both are **unindexable by this token**, so their zeros are
+**UNMEASURED, not empty**. My denominator fell from **6 to 4 measurable repositories by the control,
+not by choice** — education's `§184` reproduced on a second industry, twice in one sample. 📌 **Use
+TWO controls: a name can legitimately tokenise away (`BLAST-Lite` → `blast`,`lite`), but a domain word
+as central as `battery` cannot. One control alone cannot tell "not indexed" from "name not a token".**
+
+🔵 **`§199` — AND THE GAP IS NOMENCLATURE, NOT CAPABILITY.** `foxBMS/foxbms-2` already maintains
+**both** a `se_tableSocEstimation` and a `se_tableSohEstimation`: the architecture for a second,
+independent health monitor is in place. What is absent is the regulated *definition* — `certified` 0,
+`SOCR` 0, `durability` 0, `Euro 7` 0, `GTR` 0, `1257` 0 across both state-estimation sources. **The
+client does not need a new estimator. The client needs the estimator it has to emit the quantity the
+type-approval authority asks for.**
+
+### The agent / artefact tier on this plane, measured today
+
+Liveness by `git ls-remote --exit-code` (invented control `gmilano/invented-control-p1081` → rc=128);
+stars, size and `pushed_at` from `gh api -X GET search/repositories`; **every licence byte-read from
+`raw.githubusercontent.com`** with its size and `sha256` prefix. "Regulated vocabulary" is the count of
+`"state of certified energy"` / `SOCE` / `SOCR` inside the repository, reported **only** where that
+repository's own positive controls returned non-zero.
+
+| Repo | Licence (byte-read) | ★ / size / last push | Role on this plane | Regulated vocabulary |
+|---|---|---|---|---|
+| [foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2) | **BSD-3-Clause** (software) + CC-BY-4.0 (hw/docs), via a licence *index* — `1 185 B`, `0a8714c7c7eb` | 525★ / 22 874 KB / 2026-10-08 | the only automotive-grade open BMS firmware here; Fraunhofer IISB | **0** — 4 `SOCE` hits are all `SocEstimation` |
+| [LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware) | **Apache-2.0** | 280★ / 6 275 KB / **2026-12-08** | Zephyr-based BMS firmware (bq769x0/bq769x2/ISL94202); the most recently pushed artefact on the plane | **0** (control `battery` = 21) |
+| [pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM) | BSD-style, `LICENSE.txt` `1 494 B`, `e32e218b9184` | — / — / live | physics-based degradation modelling; where a fade exponent would come from | **0**; `state of health` appears 9× and **only in notebooks/citations** |
+| [TRI-AMDD/beep](https://github.com/TRI-AMDD/beep) | **Apache-2.0**, `10 777 B`, `b9f985489aac` ⚠️ `580 B` short of this KB's canonical `11 357 B` | — / — / live | battery cycling-data pipeline (Toyota Research) | **0** (control `beep` = 199) |
+| [jepegit/cellpy](https://github.com/jepegit/cellpy) | **MIT**, `1 078 B`, `4fbc7ed118d3` — inside this KB's published MIT band `1 032–1 094 B` | — / — / live | cell-test data wrangling | **0** (control `cellpy` = 862) |
+| [microsoft/BatteryML](https://github.com/microsoft/BatteryML) | **MIT**, `1 141 B`, `c2cfccb812fe` | — / — / live | ML on battery degradation (SOC/SOH/RUL) | **UNMEASURED** — both controls 0, repo not indexable |
+| [NREL/BLAST-Lite](https://github.com/NREL/BLAST-Lite) | `1 521 B`, `89e665ed7949`, reads `Copyright (c) 2023, Alliance for Energy Innovation, LLC`; SPDX id **not** classified by me | — / — / live | battery lifetime / degradation model library | **UNMEASURED** — both controls 0, repo not indexable |
+| [stuartpittaway/diyBMSv4](https://github.com/stuartpittaway/diyBMSv4) | ⛔ **CC Attribution-NonCommercial**, `1 431 B`, `3fc4ad60cf3a` — **not an open-source licence; unusable in a paid engagement** | **1 148★** / 177 638 KB / 2026-10-25 | the most-starred open BMS; DIY pack monitor | **0** — the 6 `SOCE` hits are one base64 blob × 6 generated BOMs (`§190`) |
+
+⚠️ **`EN-NOID/ENNOID-BMS-Firmware` is named in the trade write-ups and returned `rc=128`** on
+`git ls-remote` — the slug I was given does not resolve, so it is **not** in the table rather than in
+it with a guess. 📌 **Eight rows, every URL probed live, two of them declared UNMEASURED rather than
+zero. No row is a header, a placeholder or an example.**

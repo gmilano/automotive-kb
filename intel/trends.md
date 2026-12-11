@@ -1,13 +1,111 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🔋 New on 2026-12-11 (**twenty-eighth pass**, pase 38) — twelve trends (**N317–N328**) from the **mandated battery-durability monitoring (SOCE / SOCR)** plane. **The headline is a plane with NO gate at all — no accreditation, no paid standard, no token — where open supply of the regulated quantity is nevertheless exactly ZERO, because the barrier is a DEFINITION rather than a permission. And the arithmetic headline is bigger than the plane: which of the two regulatory checkpoints actually binds a cell-selection decision is decided by ONE number that appears in no regulation, and the EU's two extra percentage points move it by 0.147.**
+
+**N317 — The duty is twelve days old and the open world has not noticed.** **Regulation (EU) 2024/1257
+(Euro 7)** applies to **new M1/N1 types from 2026-11-29**, and to all new M1/N1 from **2027-11-29**
+(small-volume manufacturers **2030-07-01**, per the German text of Implementing Regulation (EU)
+2025/1706). It obliges an on-board **SOCE** monitor whose reading must reach the driver. Measured the
+same week: `"state of certified energy"` → **0 repositories**, `"Euro 7" battery` → **0**,
+`"2024/1257"` → **0**, `"UN GTR 22"` → **0**.
+
+**N318 — The gap is a definition, not a scarcity (`§188`).** `battery state of health license:mit` →
+**112 repositories**. The regulated quantity → **0**. **SOH and SOCE are different measurements with
+confusable names**; the regulation uses the one nobody builds, precisely *because* "state of health"
+has no single agreed definition. 📌 **A client who greps for `SOH` concludes the problem is solved. A
+client who greps for the regulated words concludes nothing exists. Both greps are correct.**
+
+**N319 — `§195` — THE RAY: the two checkpoints are not two constraints, they are one ray, and it is
+exactly 20 000 km/year.** Each checkpoint is a `(years, km)` pair applied **whichever comes first**.
+Cars: 5 y / 100 000 km and 8 y / 160 000 km. **100 000/5 = 160 000/8 = 20 000 km/y — and the same
+quotient holds for vans, for plug-in hybrids and for the UN baseline: all eight checkpoints of all four
+regimes lie on ONE ray.** ⇒ **Below 20 000 km/y the TIME limb governs at both checkpoints; above it the
+DISTANCE limb governs at both. There is no mileage band in which the two checkpoints disagree about
+which limb applies.** 🟢 Computed and asserted in `compose/code/p1081-soce-checkpoints/`.
+
+**N320 — `§196` — THE BINDING CHECKPOINT IS DECIDED BY A NUMBER THAT IS IN NO REGULATION.** Model fade as
+`SOCE(t) = 100 − k·t^p` and calibrate `k` so the 5-year floor is met **exactly**. The 8-year floor then
+binds **iff `p > p*`**, where **`p* = ln(fade₂/fade₁) / ln(t₂/t₁)`**. For Euro 7 cars
+`p* = ln(28/20)/ln(8/5) = **0.7159**` (closed form and bisection agree to 1e-6). ⇒ **At the textbook
+calendar-ageing exponent `p = 0.5` the FIVE-year checkpoint binds and the 8-year one is cleared with
+2.7 pp to spare; at cycle-dominated linear wear `p = 1.0` the EIGHT-year checkpoint binds and is failed
+by 4.0 pp.** 📌 **So "which Euro 7 number do we design to?" has no fixed answer — it is a property of
+the chemistry's fade exponent, and the exponent is the thing no threshold mentions.**
+
+**N321 — The EU's extra two percentage points RELOCATE the constraint rather than merely raising it.**
+UN GTR 22's light-duty baseline is **70 %** at 8 years; Euro 7 for cars is **72 %**. `p*` falls from
+**0.8627** to **0.7159**, a move of **0.1468**. ⇒ **For any battery whose fade exponent lies in
+(0.7159, 0.8627) the binding checkpoint CHANGES IDENTITY between the two regimes: under the UN baseline
+the 5-year checkpoint governs the design, under Euro 7 the 8-year one does.** 📌 **Two points of
+threshold is not two points of margin; it is a different optimisation target for a specific band of
+chemistries. A supplier qualifying one cell for both regimes is qualifying against two different
+binding constraints.**
+
+**N322 — AND THE NUMERICALLY LAXER CLASS IS THE HARDER ONE: vans have the narrowest band on the
+plane.** N1 floors (75 % / 67 %) look easier than M1's (80 % / 72 %), and `p*` for vans is **0.5907** —
+**the lowest of the four regimes and only 0.09 above the textbook 0.5.** At `p = 0.6`, a van battery
+calibrated to meet its 5-year floor reaches **66.9 % against a 67 % requirement and FAILS**, while the
+identical fade law in a car reaches 73.5 % against 72 % and passes. 🔵 **The mechanism in one sentence:
+vans are allowed 5.00 pp/y of fade for five years and then only 2.67 pp/y — a 47 % deceleration —
+against the car's 4.00 → 2.67 pp/y, a 33 % one. The bigger early allowance compounds into the later
+checkpoint.** 📌 **Never read these pairs as "cars strict, vans lenient".**
+
+**N323 — `§197` THE REGIONAL INVERSION: North America has the strictest numbers on this plane and the
+weakest legal footing.** California ACC II: battery durability **70 % of certified range at 10 y /
+150 000 mi** (MY2026–29, at least 70 % of vehicles in a test group) rising to **80 % for MY2030+**
+(test-group average); warranty floor **70 % SOH at 8 y / 100 000 mi** (MY2026–30) rising to **75 % for
+MY2031+**. **A 10-year/150 000-mile constraint at 80 % is materially beyond Euro 7's 8-year/160 000-km
+constraint at 72 %.** ⚠️ **Congress disapproved the ACC II waiver under the Congressional Review Act in
+2025; California's challenge is pending; a separate EPA attempt to reclassify four other waivers as
+CRA-reviewable rules was preliminarily enjoined on 2026-09-02 and is on appeal.** 📌 **Twelve passes of
+this KB have sold the EU as the strict region. On this plane the EU floor is the WEAKEST of the two that
+exist — and the only one in force.**
+
+**N324 — And only North America regulated the INSTRUMENT, not just the quantity.** ACC II places an
+**accuracy tolerance on the monitor itself**: for MY2026–28 no more than **30 % of a test sample** may
+report an SOH more than **8 percentage points** above the value measured from usable battery energy,
+tightening to **5 pp from MY2029**. 🔵 **No other regime found this pass bounds the monitor's error.
+That is the clause an engineering engagement is actually priced against, because it converts "estimate
+the health" into "estimate it within a stated tolerance, and prove it over a sample".**
+
+**N325 — `§200` The acceptance test is a published statistical procedure and nobody has implemented
+it.** The UN working draft states that a **battery durability family shall fail if less than 90 per
+cent of monitor values meet the criteria** (`EVE-97-09e`, **draft** — wording not final). ⇒ **Ordinary,
+fully-specified software: a family-level acceptance test over monitor readings. Zero open
+implementations.**
+
+**N326 — `§201` THE EU REGULATES THE SAME PHYSICAL QUANTITY THREE TIMES, UNDER TWO NAMES AND THREE
+DATES.** (1) **Euro 7 / Reg (EU) 2024/1257** — `SOCE`, type approval, **2026-11-29**. (2) **Battery
+Regulation / Reg (EU) 2023/1542** — the **battery passport**, **2027-02-18** (already held in this KB).
+(3) The same Battery Regulation's **state-of-health reporting** for EV and industrial batteries over
+2 kWh, reported as **August 2028** (secondary tracker, `G1081-9`). 📌 **So the definition gap is not
+merely EU-versus-California: it is INSIDE the EU. One cell, one degradation curve, three instruments,
+two vocabularies, three deadlines — and a client who builds for one has not built for the others.**
+
+**N327 — APAC is a measured absence in one jurisdiction and an unsearchable one in three.**
+**China's GB 38031-2025** (issued 2025-03-28; in force **2026-07-01** for new models, **2027-07-01**
+for existing approvals) is a **safety** instrument — two hours without fire or explosion after thermal
+runaway, 300 fast-charge cycles at 20–80 % SOC — with **no SOH or durability floor found**. ⚠️
+**Japan, Korea and India: searched for GTR 22 transposition, NOTHING FOUND.** They are UN Global
+Registry participants and one secondary source says transposition is expected "in the coming months"
+with no dates. **Recorded as `G1081-5`: unsearchable, not absent.**
+
+**N328 — The licence inversion of this substrate (`§194`).** Of the open BMS tier: **1 148★ is
+Creative Commons Attribution-NonCommercial** (unusable in a paid engagement, and reported
+`NOASSERTION` by the API), 758★ has not been pushed since **2024-05-22**, 525★ is BSD-3-Clause behind
+a licence *index* (`§193`, `NOASSERTION` cause #6), 380★ has not been pushed since **2019-01-07**, and
+**the only live permissive artefact is fifth at 280★** — `LibreSolar/bms-firmware`, Apache-2.0, pushed
+**2026-12-08**. 📌 **Sort by licence, then by push date, then by stars. The ranking that a star count
+produces is, on this plane, almost exactly backwards.**
 
 ## 🔧 New on 2026-12-10 (**twenty-seventh pass**, pase 37) — twelve trends (**N305–N316**) from the **mandated repair & maintenance information (RMI / SERMI) access** plane. **The headline is a sixteenth gate type and the first one that money cannot dissolve: the ACCREDITATION gate, where the withheld asset is the legal identity of the repairer. And the methodological headline is bigger than the plane — this pass caught the fleet's first FALSE NON-ZERO, a published-looking count of 205 whose true value is 0, measured against an invented-string floor.**
 

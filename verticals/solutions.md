@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -2052,3 +2052,46 @@ own code **out of process** from Odoo (REST/XML-RPC, not a linked module) so the
 never fires; and **do not promise anything on the SERMI side of the boundary** — the operator still
 has to be accredited by a national CAB, and no software substitutes for that. Full wiring in
 `compose/patterns.md`, **P589–P595**.
+
+## 🔋 New on 2026-12-11 (twenty-eighth pass, pase 38) — regulated battery health: **the platform tier exists, is permissive and live, and is one definition away from being the compliance product**
+
+**The shape of this plane is the opposite of pase 37's.** The repair-information plane had an
+**accreditation gate**: open supply was structurally zero because no fork can issue itself a legal
+identity. Here there is **no gate at all** — no accreditation, no paid standard, no token, no register.
+The artefact is a **number computed on board**, the method is published, and the substrate is
+**Apache-2.0 and BSD-3-Clause**. 📌 **So the reason open supply is zero is not permission and not
+money. It is that nobody has read the definition.** That makes this the **cheapest plane this KB has
+measured** — and the one where first-mover advantage decays fastest, because the barrier is knowledge.
+
+**Platforms that can carry an AI/analytics layer on top, in the sense this file means it:**
+
+- **[foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)** (BSD-3-Clause software, 525★, pushed
+  2026-10-08) — the Odoo of this plane: a complete, documented, automotive-grade BMS platform that a
+  client can deploy and that a studio can extend. It **already has two independent state-estimation
+  tables** (`se_tableSocEstimation`, `se_tableSohEstimation`), so adding a third that emits **SOCE** to
+  the regulated definition is an extension of an existing pattern, not new architecture (`§199`).
+- **[LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware)** (Apache-2.0, 280★, pushed
+  **2026-12-08**) — the lighter alternative, on Zephyr, with real battery front-ends. **Most recently
+  pushed artefact on the whole plane.**
+- **[TRI-AMDD/beep](https://github.com/TRI-AMDD/beep)** (Apache-2.0) + **[jepegit/cellpy](https://github.com/jepegit/cellpy)**
+  (MIT) — the data layer: cycling-test ingestion and cell-data wrangling, which is what a **durability
+  family** acceptance test consumes.
+- **[pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM)** (BSD-style) — the physics layer, and
+  the only principled way to obtain the **fade exponent** that decides which Euro 7 checkpoint actually
+  binds (`§195`, `§197`, and the executable recipe `P598`).
+
+⛔ **What NOT to start from, and the reason is licence, not quality:**
+**[diyBMSv4](https://github.com/stuartpittaway/diyBMSv4)** is the most-starred open BMS (1 148★) and is
+**Creative Commons Attribution-NonCommercial** (`§194`) — excluded from any paid engagement by the
+licence's own words, and reported as `NOASSERTION` by the GitHub API, so a star-ranked shortlist puts it
+first and a licence-aware shortlist removes it. **[vesc_bms_fw](https://github.com/vedderb/vesc_bms_fw)**
+is live and mature but **GPL-3.0**, and firmware linked into a vehicle ECU is precisely the distribution
+GPL-3.0 reaches.
+
+🔵 **The honest sales line for this tier.** The client is not buying a battery model — they already have
+one, or can have `PyBaMM` for nothing. **They are buying the mapping from the number their BMS computes
+to the number the type-approval authority accepts**, plus the monitor-accuracy evidence
+(`§197`: California's revoked-but-drafted rule tolerates an **8 pp** over-report for MY2026–28 and
+**5 pp** from MY2029, and the UN draft fails a family below **90 %** of monitor values in spec). **That
+mapping is a document and a test harness, not a research project** — and `§188` says nobody has
+published one.

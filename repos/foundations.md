@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -2762,3 +2762,81 @@ certificate lifecycle, or technician authorisation records. **Measured, not assu
 `"vehiclesermi"` → **0**, `"RMI portal"` → **0**, `"Regulation (EU) 2018/858"` → **0**. **That is a
 real zero, and it is a zero with a positive control in the same session (`topic:automotive` →
 3,755).**
+
+## 🔋 Layer AL — the **regulated battery-health monitoring (SOCE / SOCR)** substrate (added 2026-12-11, twenty-eighth pass, pase 38)
+
+**What this layer is.** Everything that could carry a **UN GTR No. 22 / Euro 7** battery-durability
+monitor: the BMS firmware that would host it, the data pipelines that would feed it, and the research
+estimators that already compute *a* health number — just not **the** health number. The layer splits
+cleanly in two, and the split is the whole commercial point: **the firmware tier is small, permissive
+and live; the estimator tier is large, MIT and mostly abandoned; and neither names the regulated
+quantity** (`§188`).
+
+### Tier 1 — firmware that could host the monitor (the small, usable half)
+
+| Repo | Licence (byte-read) | ★ / size | Last push | Why it is the substrate |
+|---|---|---|---|---|
+| [LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware) | **Apache-2.0** | 280★ / 6 275 KB | **2026-12-08** | Zephyr RTOS, real BMS front-ends (bq769x0/bq769x2/ISL94202); permissive, tiny, and pushed three days before this pass |
+| [foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2) | **BSD-3-Clause** software (CC-BY-4.0 hardware/docs) — `1 185 B`, `0a8714c7c7eb` | 525★ / 22 874 KB | 2026-10-08 | automotive-grade, Fraunhofer IISB, OSHWA-certified hardware; already carries **separate SoC and SoH estimation tables** (`§199`) |
+| [vedderb/vesc_bms_fw](https://github.com/vedderb/vesc_bms_fw) | **GPL-3.0** | 344★ / 6 695 KB | 2026-06-23 | mature and live, but copyleft — **grade the payload, not the wrapper** (pase 37 `§185`): firmware linked into a vehicle ECU is the exact case GPL-3.0 is written to reach |
+| [stuartpittaway/diyBMSv4](https://github.com/stuartpittaway/diyBMSv4) | ⛔ **CC Attribution-NonCommercial** — `1 431 B`, `3fc4ad60cf3a` | **1 148★** / 177 638 KB | 2026-10-25 | the most-starred open BMS in existence and **the least usable**: a non-commercial licence excludes the studio's business model outright |
+| [Green-bms/SmartBMS](https://github.com/Green-bms/SmartBMS) | `NOASSERTION` (unread this pass) | 758★ / 30 542 KB | **2024-05-22** | second by stars, **19 months without a push** |
+| [DieBieEngineering/DieBieMS](https://github.com/DieBieEngineering/DieBieMS) | `NOASSERTION` (unread this pass) | 380★ / 73 639 KB | **2019-01-07** | **abandoned for seven years**; stars do not decay |
+
+### Tier 2 — the MIT estimator tier (the large, misaligned half)
+
+Drawn from the `battery state of health license:mit` population (**112** repositories today) sorted
+explicitly by stars. All six live by `git ls-remote`.
+
+| Repo | Licence | ★ / size | Last push | Note |
+|---|---|---|---|---|
+| [standing-o/SoH_estimation_of_Lithium-ion_battery](https://github.com/standing-o/SoH_estimation_of_Lithium-ion_battery) | MIT | **320★** / 18 098 KB | 2025-01-12 | the top of the population, and **23 months without a push** |
+| [HoraceLiu1010/Multi-modal-SOH-estimation-framework](https://github.com/HoraceLiu1010/Multi-modal-SOH-estimation-framework) | MIT | 87★ / 313 403 KB | 2026-03-09 | peer-review companion repo; **306 MB** — dimension in bytes, not stars (pase 37 nomination (d)) |
+| [DariusRoman/Machine-learning-pipeline-for-battery-state-of-health-estimation](https://github.com/DariusRoman/Machine-learning-pipeline-for-battery-state-of-health-estimation) | MIT | 78★ / 105 KB | **2021-11-19** | five years stale, 105 KB |
+| [QinganZhao/Cycle-life-model-for-graphite-LiFePO4-cells](https://github.com/QinganZhao/Cycle-life-model-for-graphite-LiFePO4-cells) | MIT | 43★ / 14 885 KB | **2018-05-07** | **eight years stale** |
+| [BEEMB/Battery-Health-Monitor](https://github.com/BEEMB/Battery-Health-Monitor) | MIT | 36★ / 17 462 KB | 2025-04-01 | device-oriented monitor |
+| [ROVI-org/auto-soh](https://github.com/ROVI-org/auto-soh) | MIT | 6★ / 120 161 KB | 2025-09-10 | the only one whose *name* is the task; 6★ |
+
+🔴🔴 **`§198` · A PUBLISHED CLAIM OF THIS KB IS WRONG, AND I TESTED TWO EXPLANATIONS AND REFUTED BOTH.**
+`repos/trending.md`, `verticals/solutions.md` and `intel/trends.md` all carry
+*"`battery state of health license:mit` → **98 repos**, and **every one of the top ten is 0–2★**"*.
+Measured today: **112 repositories, and the top ten are 320 / 87 / 78 / 43 / 36 / 18 / 16 / 10 / 9 / 9
+stars.** 🟢 **Hypothesis 1 — the earlier pass omitted `sort=stars` and read GitHub's best-match order:
+REFUTED, the unsorted first ten are 320 / 78 / 43 / 36 / 87 / 6 / 5 / 16 / 18 / 6.** 🟢 **Hypothesis 2 —
+it used the quoted phrase: REFUTED, `"battery state of health" license:mit` gives 62 repositories
+topping out at 87★.** 📌 **Three query shapes, none reproduces "all 0–2★". I record the correction and
+I do NOT invent a cause. What survives of the original claim is its JUDGEMENT, not its numbers: four of
+the top six were last pushed in 2025 or earlier, two of them five and eight years ago.** ⚠️ **And note
+the asymmetry of effort: refuting a number of my own KB cost two API calls; it had stood for three
+passes because nobody spent them.**
+
+🥇🥇 **`§193` · `NOASSERTION` CAUSE #6: THE LICENCE *INDEX*.** `foxBMS/foxbms-2` is reported
+`NOASSERTION` at 525★. Its `LICENSE.md` (`1 185 B`, `0a8714c7c7eb`) contains **no licence text at
+all** — it is a dispatcher: hardware and documentation under **CC-BY-4.0**, software under
+**BSD-3-Clause**, each named by **SPDX short identifier** and each deferred to a sibling file
+(`CC-BY-4.0.txt`, `BSD-3-Clause.txt`). 📌 **pase 37's cause #5 was a Debian DEP-5 *declaration*; this
+is a human-readable *table of contents*. Both are MORE rigorous than a pasted blob and both are
+punished by the classifier.** 🔵 **Practical consequence, and it is favourable: the software half is
+BSD-3-Clause, so the usable payload here is permissive — the API's `NOASSERTION` understates it.**
+⚠️ The file also carries a **trademark/attribution *request*** ("We kindly request you to use one or
+more of the following phrases"), with a registered mark `foxBMS®`. **A request is not a condition** —
+it does not restrict use — but it is the sentence a legal department will ask about, so it is recorded
+here verbatim rather than paraphrased.
+
+🔴🔴🔴 **`§194` · THE MOST-STARRED ARTEFACT ON THE PLANE IS LICENSED SO THE STUDIO CANNOT SELL IT, AND
+THE API HIDES IT.** `stuartpittaway/diyBMSv4`, **1 148★**, reports `NOASSERTION`. Byte-read, its
+`LICENSE` (`1 431 B`, `3fc4ad60cf3a`) is a **Creative Commons Attribution-NonCommercial** licence.
+**CC-BY-NC is not an open-source licence and the non-commercial term excludes a paid engagement by its
+own words.** 📌 **In this tier star rank runs almost exactly opposite to usability: 1 148★
+non-commercial, 758★ unread and 19 months stale, 525★ BSD-3 behind a licence index, 380★ abandoned
+seven years, and the ONLY live permissive artefact is FIFTH at 280★.** 🔵 **Education's `p1079` found a
+BUSL that named the studio's service as a prohibition; this is the same shape with a blunter
+instrument, and it is the third consecutive industry in which the plane's most popular artefact is its
+least usable. Sort by licence, then by push date, and only then by stars.**
+
+🔵 **`§200` — AND ONE SUBSTRATE IS MISSING ENTIRELY, WHICH IS WHY THIS LAYER IS AN OPPORTUNITY RATHER
+THAN A SHELF.** There is no open implementation of the **monitor verification** procedure either: the
+UN working draft states that *a battery durability family shall fail if **less than 90 per cent of
+monitor values** meet the criteria* (`EVE-97-09e`, **draft**, so the wording is not final). That is a
+statistical acceptance test over a vehicle family — ordinary software, fully specified, and nobody's
+repository contains it.

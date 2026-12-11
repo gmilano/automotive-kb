@@ -1,12 +1,63 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-11 (twenty-eighth pass, pase 38) — the regulated-battery-health agent tier: **a duty that went live twelve days ago, whose quantity has ZERO open implementations worldwide — and the only region whose numbers are stricter than the EU's has had them legally suspended**
+
+**The duty.** **UN GTR No. 22** obliges two on-board monitors, **SOCE** (*State of Certified Energy*)
+and **SOCR**. **Regulation (EU) 2024/1257 (Euro 7)** attaches minimum thresholds to SOCE — **80 % to
+5 y/100 000 km and 72 % to 8 y/160 000 km for cars**, 75 %/67 % for vans — and requires the reading to
+be shown **to the driver**. It applies to **new M1/N1 types from 2026-11-29**, i.e. **twelve days
+before this pass**, and to all new M1/N1 from **2027-11-29**.
+
+🥇🥇🥇 **THE HEADLINE IS A DEFINITION, NOT A SCARCITY (`§188`).** `"state of certified energy"` → **0
+repositories**. `"UN GTR 22"` → **0**. `"Euro 7" battery` → **0**. `"2024/1257"` → **0**. And because
+the regulation mandates **both** monitors, the sharpest probe is the conjunction — **`SOCE SOCR` → 0**.
+Meanwhile `battery state of health license:mit` → **112**. 📌 **The open world has built a great deal of
+battery health software and none of the regulated quantity. "State of health" and "state of certified
+energy" are different measurements with confusable names, and only one of them is in the law.**
+
+🔴🔴🔴 **THE REGIONAL INVERSION, AND IT IS THE OPPOSITE OF THE ONE THIS KB KEEPS SELLING (`§197`).**
+**North America has the strictest numbers on this plane and the weakest legal footing.** California's
+ACC II carries a battery-durability floor of **70 % of certified range at 10 years / 150 000 miles**
+for MY2026–29 rising to **80 % for MY2030+**, a warranty floor of **70 % SOH at 8 y/100 000 mi**
+(MY2026–30) rising to **75 % for MY2031+**, and — uniquely in the world — an **accuracy tolerance on the
+monitor itself**: for MY2026–28 no more than 30 % of a test sample may report an SOH more than **8
+percentage points** above measured, tightening to **5 pp from MY2029**. ⚠️ **But Congress disapproved
+the ACC II waiver under the Congressional Review Act in 2025; California's challenge is pending; and a
+separate EPA attempt to reclassify four other waivers as CRA-reviewable rules was preliminarily
+enjoined on 2026-09-02 with the appeal pending.** 📌 **So the only region that regulated the monitor's
+ACCURACY is the region whose rule may not be enforceable. The EU's floor is weaker and is the one that
+is actually in force. Sell conformance in EMEA; sell readiness, not conformance, in North America.**
+
+🔵 **APAC is a measured absence, not a silence.** **China's GB 38031-2025** (issued 2025-03-28, in force
+**2026-07-01** for new models and **2027-07-01** for existing approvals) is a **safety** standard — two
+hours without fire or explosion after thermal runaway, 300 fast-charge cycles at 20–80 % SOC — and
+**contains no SOH or durability floor that I could find**. ⚠️ **Japan, Korea and India: I searched for
+GTR 22 transposition and found NOTHING — they are Global Registry participants and one source says
+transposition is expected "in the coming months", with no dates. Declared as `G1081-5`, UNSEARCHABLE
+rather than absent.** **LATAM: no enacted battery-durability or SOH duty** — Rota 2030 carries
+labelling, efficiency and safety pillars but no BEV battery-health requirement, and INMETRO's
+Portaria 301/2021 is battery *safety* certification (`§197`).
+
+🥇 **THE AGENT TIER, AND IT IS SHORTER THAN THE STAR COUNTS SUGGEST.** The only live, permissive BMS
+firmware that could host the monitor is **[LibreSolar/bms-firmware](https://github.com/LibreSolar/bms-firmware)**
+(Apache-2.0, 280★, pushed **2026-12-08**) and **[foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2)**
+(BSD-3-Clause software, 525★). **The most-starred open BMS, [diyBMSv4](https://github.com/stuartpittaway/diyBMSv4)
+at 1 148★, is Creative Commons Attribution-NonCommercial and therefore unusable in a paid engagement
+(`§194`) — and the GitHub API reports it as `NOASSERTION`, so it ranks FIRST on a star-sorted shortlist
+and vanishes from a licence-aware one.**
+
+🔵 **AND THE CAPABILITY IS ALREADY THERE (`§199`).** foxBMS maintains both a `se_tableSocEstimation`
+and a `se_tableSohEstimation`; what is missing is the regulated **definition**, not the architecture.
+`certified` 0, `SOCR` 0, `durability` 0, `Euro 7` 0, `GTR` 0, `1257` 0 across both state-estimation
+sources. **The engagement is a mapping and a test harness, not a research project.**
 
 ## 2026-12-10 (twenty-seventh pass, pase 37) — the mandated-RMI-access agent tier: **the plane's headline count is 205 repositories and the true count is ZERO** — this is the first **false NON-zero** this KB has caught, it is the mirror image of education's false-zero family, and it is more dangerous because a zero invites investigation while a healthy-looking count gets published
 

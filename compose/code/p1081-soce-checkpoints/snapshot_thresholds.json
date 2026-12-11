@@ -1,0 +1,19 @@
+{
+  "_what": "Minimum battery-durability thresholds as reported for UN GTR No. 22 and Regulation (EU) 2024/1257 (Euro 7). PINNED so the arithmetic below survives upstream drift and editorial change.",
+  "_captured": "2026-12-11",
+  "_provenance": "SECONDARY SOURCES ONLY. eur-lex.europa.eu is unreachable from this session by BOTH available channels (curl: connect_rejected/403; WebFetch: ENOTFOUND), so no primary normative text was read. See gap G1081-1.",
+  "_checkpoint_definition": "Each checkpoint is a pair (years, km) applied on a 'whichever comes first' basis, and the threshold is a minimum SOCE (State of Certified Energy) expressed as a percentage of the energy certified at type approval.",
+  "regimes": [
+    {"id": "UN-GTR22-LDV",  "label": "UN GTR No. 22, light-duty baseline",        "c1": {"years": 5, "km": 100000, "min_pct": 80.0}, "c2": {"years": 8, "km": 160000, "min_pct": 70.0}},
+    {"id": "EU-EURO7-M1",   "label": "Euro 7, passenger cars (M1)",               "c1": {"years": 5, "km": 100000, "min_pct": 80.0}, "c2": {"years": 8, "km": 160000, "min_pct": 72.0}},
+    {"id": "EU-EURO7-N1",   "label": "Euro 7, light commercial vehicles (N1)",    "c1": {"years": 5, "km": 100000, "min_pct": 75.0}, "c2": {"years": 8, "km": 160000, "min_pct": 67.0}},
+    {"id": "EU-EURO7-PHEV", "label": "Euro 7, plug-in hybrids (reported figures)","c1": {"years": 5, "km": 100000, "min_pct": 75.0}, "c2": {"years": 8, "km": 160000, "min_pct": 65.0}}
+  ],
+  "_disputed": "One secondary summary of UN GTR 22 gives 70% at the 8-year checkpoint while the same page's Euro 7 comparison gives 72% for cars; both numbers are carried here as DIFFERENT REGIMES rather than averaged or resolved.",
+  "fade_exponents_of_interest": {
+    "0.5": "textbook calendar-ageing / square-root-of-time law",
+    "1.0": "linear wear (cycle-dominated)",
+    "0.3": "strongly decelerating fade",
+    "1.2": "accelerating fade (knee)"
+  }
+}
