@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,78 @@ updated: 2026-12-11
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🫧 What changed on 2026-12-12 — thirtieth pass (pase 40, the **mandated brake-particle (brake PM₁₀ / Euro 7 / UN R179)** plane: the first plane in this KB whose open supply is **neither zero nor usable** — five repositories measure brake particulate matter and **none produces the regulated number**, because the gate is the **UNIT**; plus `license.spdx_id` proved **systematically wrong for an entire language ecosystem** and systematically **right** on the same plane for the opposite reason, and a published legal text found carrying **an unfilled `XX` placeholder** where its own date should be)
+
+**The duty.** A vehicle's **brakes** must shed no more than a stated mass of **PM₁₀ per kilometre**,
+summed across all four corners, measured on a dynamometer. Instruments: **Reg. (EU) 2024/1257**
+(Euro 7) for the limit · **UN GTR No. 24**, replaced for M1/N1 by **UN R179** via **Del. Reg. (EU)
+2026/1214 of 9 June 2026**, for the method. **Limits live for new types since 2026-11-29 — thirteen
+days before this pass.** ⚠️ **Everything legal in this section is secondary-sourced: `unece.org` and
+`eur-lex.europa.eu` both returned `403 connect_rejected` (`N352`, `G1083-1`).**
+
+🥇🥇🥇 **HEADLINE ONE — THE FOURTEENTH GATE TYPE, AND IT IS MADE OF NOTHING: THE UNIT GATE.**
+`pase 36` found a plane gated by **price**, `pase 37` by **accreditation**, `pase 38` by a
+**definition**, `pase 39` found a plane with a **conforming implementation**. This plane has **no gate
+at all and no conforming implementation either.** Five real repositories measure brake PM — a
+modified **MOVES4** inventory (`QiuziChen/brake-wear-emission-modeling`, 2★, **no licence**), a Julia
+**agent-based intersection model** (`Msturroc/NEE_abm`, MIT), a **large-eddy simulation** of a braking
+vehicle (`stafforj/vehicle-PM-emission`, GPL-3.0), and two **city-scale emission inventories**
+(`atmoschem/vein` 51★, `atmoschem/eixport` 29★). 🔴 **Not one emits mg/km over the R179 cycle.**
+⇒ **Absence was the wrong model. The right one is MIS-SPECIFICATION: the quantity is measured
+constantly, by three other communities, in three other units, for three other purposes.** ✅ **This
+failed the pass's own sealed prediction `P1083-2` (which bet on a price gate) and the failure is what
+found the gate.**
+
+🥇🥇🥇 **HEADLINE TWO — `license.spdx_id` IS WRONG FOR AN ENTIRE LANGUAGE ECOSYSTEM, AND RIGHT ON THE
+SAME PLANE FOR THE OPPOSITE REASON.** Both of this plane's emission-inventory repositories read
+`NOASSERTION`. So do **5 of 5** R/CRAN packages tested, including **`tidyverse/ggplot2` (7,034★)**,
+`tidyverse/dplyr` (5,090★) and `r-lib/testthat` (945★) — **13,149★ of genuinely MIT code** that a
+one-field licence filter discards, because CRAN splits the grant between a **43–62 byte `LICENSE`
+stanza** and a `License: MIT + file LICENSE` line in `DESCRIPTION` (`NOASSERTION` **cause #8**, the
+first cause that is a property of a **language ecosystem** rather than an author).
+🔴 **And `USEPA/EPA_MOVES_Model` (109★) — the US regulator's own brake-wear model — also reads
+`NOASSERTION`, where the classifier is CORRECT for the fifth time: its licence is 183 bytes naming
+"the GNU General Public License (GPL)" with NO VERSION** (**cause #9**). **GPL-2.0 is incompatible
+with Apache-2.0 and GPL-3.0 is compatible, so the one character the file omits is the one that decides
+whether North America's reference brake-wear code can enter a commercial stack.** ⇒ **One API field,
+one plane, two opposite truths: it hides a usable artefact and a blocking defect behind the same
+string.** Recipe `P608` separates them in 32 passing assertions, standard library only.
+
+🥇🥇 **HEADLINE THREE — THE LAW HAS THE SAME DEFECT THIS KB KEEPS FINDING IN LICENCE FILES.**
+`pase 39` caught a classifier **clearing** a licence file that still contained **unfilled template
+placeholders**. This pass finds the identical failure in a **published legal instrument**: UN R179's
+entry-into-force date has **four conflicting values** — UNECE says "by the end of 2026", the WP.29
+status document is reported as **2026-10-20**, a pre-adoption trade piece assumed **January 2027**,
+and **the EUR-Lex text carries `XX September 2026 (TBC)`** (`N346`). ⇒ **A placeholder is not a date.
+Both artefacts fail the same way: they look authoritative because they are formatted like it.**
+
+🪙 **AND THE LIMIT LADDER HAS A FIVE-YEAR HOLE.** **3 mg/km** BEV M1 · **7 mg/km** ICE/HEV/FCEV M1 ·
+**5 / 11 mg/km** N1 Class III (BEV / other), **to 2029-12-31**; **3 mg/km for every powertrain from
+2035-01-01**; **2030–2034 reported blank pending Commission review.** ⇒ **A 57% cut for combustion
+vehicles with no published intermediate step, so a programme launching in 2031 has no number to design
+to (`N345`, `G1083-3`).**
+
+🌍 **THE REGIONAL READ, AND IT INVERTS THIS KB'S STANDING LATAM ARGUMENT.**
+• **NORTH AMERICA owns the authoritative model and cannot license it, and has no duty to use it for.**
+No US federal brake-PM limit exists; brake wear is an **inventory factor in MOVES**, never a limit.
+⇒ **Sell the licence determination on a 183-byte file, plus a clean-room factor module if the answer
+is GPL-2.0.** Share-of-global-revenue estimates conflict across three houses — **36.8% / ~39.7% /
+42%** — and one widely-cited agentic-AI report still lists **Cruise**, which shut robotaxi operations
+in late 2024, as a current deployer. • **EMEA is the only region with a number, a date and a method,
+and all three are unstable** — duty 13 days old, method swapped 6 months ago, ladder blank for five
+years. ⚠️ **Moving parts worth watching, not arguing from: Digital Omnibus Reg. (EU) 2026/1744 pushes
+automotive (Annex I, type-approved products) AI Act duties to 2028-08-02; Product Liability Directive
+transposition fell due 2026-12-09, three days ago.** • **APAC: nothing found, and this KB does not
+claim nothing exists** (`G1083-4`). 🥇 **But the structural answer needs no research: R179 is a
+1958-Agreement UN Regulation, so the duty can arrive by ADOPTION rather than by drafting — the
+one-page per-market question nobody has written.** • **LATAM: the inversion. No national instrument,
+and the region SUPPLIES the plane's only usable open artefact** — `vein` and `eixport` both carry
+`COPYRIGHT HOLDER: SERGIO ALEJANDRO IBARRA ESPINOSA`, read from the bytes, both genuinely MIT, **both
+invisible to every licence filter in the industry because of a 62-byte file.** ⇒ **For twelve passes
+the LATAM leg was "you inherit the EU duty by exporting". That is still true and it is no longer the
+interesting half: the interesting half is a production emission-inventory codebase in the exact
+domain, under MIT, that gets no credit.** Recipes `P608`, `P612`.
 
 ## 🔊 What changed on 2026-12-11 — twenty-ninth pass (pase 39, the **mandated minimum-sound (AVAS)** plane: the first plane in this KB whose regulated quantity **has a conforming open implementation** — MIT, zero stars, seven days old — and which conforms by **not meeting the other jurisdiction's clause**; plus the arithmetic that two clauses of one regulation have never been checked against each other, six collision mechanisms for one four-character acronym, and `NOASSERTION` correct for the fourth time)
 
@@ -1416,6 +1488,42 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **North America has the authoritative model and no duty, and cannot license its own model**
+
+🔴 **There is no US federal brake-particulate limit.** EPA regulates exhaust; brake wear enters US
+practice only as an **inventory factor inside MOVES**, never as a type-approval limit. So the region
+that owns the reference model has nothing to comply with. ⚠️ Secondary-sourced; `federalregister.gov`
+was not reachable (`G1083-1`).
+
+🥇 **The opportunity is a licence question worth real money.**
+[USEPA/EPA_MOVES_Model](https://github.com/USEPA/EPA_MOVES_Model) (109★) is the authoritative North
+American brake-wear factor source, and its entire licence is **183 bytes naming "the GNU General
+Public License (GPL)" with no version** (`N343`). **GPL-2.0 is incompatible with Apache-2.0,
+GPL-3.0 is compatible** — so any supplier wanting to put MOVES factors inside a commercial Apache-2.0
+toolchain has **no answer available from the repository**. ⇒ **Sell the resolution: a written licence
+determination plus, if the answer is GPL-2.0, a clean-room reimplementation of the brake-wear factor
+module.** That is a scoped, defensible engagement with a named artefact.
+
+**Adoption and players (all secondary, and the estimates conflict).** Market share of global
+automotive AI revenue in 2026 is given as **36.8%**, **~39.7%** and **42%** by three different
+research houses — **a 5.2-point spread, so never quote one without naming it.** PwC reports **>$80bn**
+of automotive AI investment announced 2021–2025 and **~$30bn more committed in early 2026** alone.
+Named repeatedly: **NVIDIA, Qualcomm, Aptiv, Denso, Ambarella, Mobileye**; on the vehicle side
+**Tesla, Ford, GM**; **Honda with Helm.ai** for next-generation ADAS across North America and Japan.
+At **CES 2026**, **Lucid, Uber and Waymo** showed robotaxi platforms. Dealer-side: **~52% of
+dealerships** report some AI use, **mostly website chatbots**, and **Canadian dealers trail US
+adoption by ~18–24 months** (single-source).
+
+⚠️ **One source burned, recorded so it is not re-used:** a 2026 "State of Agentic AI in Automotive"
+report lists **Cruise** as a current North American deployer. **Cruise shut down robotaxi operations
+in late 2024.** ⇒ **Treat that publisher's deployment claims as unreliable.**
+
+**Regulatory shape:** federal/state split — **NHTSA** on vehicle safety, states on testing and
+operation, with NHTSA's **Standing General Order** as the live reporting instrument. Driver-monitoring
+and in-cabin AI mandates remain **less settled than in the EU**, which is the opposite of the brake
+story: on brakes the EU has the number, on cabin AI the EU has the duty, and **North America has
+neither — but it has the buyers.**
+
 ### 🧠 Driver-state monitoring — North America (added 2026-12-08, twenty-third pass)
 
 **Status: no duty, and an unusually visible appetite for one.** There is **no FMVSS requiring a driver monitoring
@@ -2719,6 +2827,49 @@ for Automotive Innovation pressing California to revise requirements **effective
 (carried forward).**
 
 ### EMEA
+
+#### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **the duty is thirteen days old, its measurement method was swapped six months ago, and its own limit ladder has a five-year hole**
+
+🥇 **EMEA is the only region on this plane with a number, a date and a method — and all three are
+unstable in a way a client can be sold a fix for.**
+
+**The number.** Euro 7 (**Reg. (EU) 2024/1257**) brake PM₁₀, per vehicle, all four corners:
+**3 mg/km** battery-electric M1 · **7 mg/km** combustion / hybrid / fuel-cell M1 · **5 mg/km** N1
+Class III BEV · **11 mg/km** N1 Class III other. **In force for new types since 2026-11-29 —
+thirteen days before this pass.** Initial limits run **to 2029-12-31**; from **2035-01-01 every
+powertrain must meet 3 mg/km**. 🔴 **The 2030–2034 values await a Commission review and are reported
+blank in the text (`G1083-3`).** ⇒ **A chassis programme starting today for a 2031 launch has no
+number to design to, and the ICE trajectory is a 57% cut with no published intermediate step
+(`N345`).**
+
+**The method, and it changed under everyone's feet.** Euro 7 originally referenced **UN GTR No. 24**;
+**Del. Reg. (EU) 2026/1214 of 9 June 2026** substitutes **UN R179** for M1/N1 brake-particle testing.
+🔴 **So a test report written in the first half of 2026 and one written now cite different
+instruments for the same duty.** That is an evidence-trail problem, and it is `P611`.
+
+**The date nobody can state.** UN R179 was adopted by **WP.29 at its 198th session (March 2026)**;
+Supplement 1 went to the 199th (June 2026) with entry into force recorded as **unknown**. Four
+conflicting values for the base regulation: UNECE's own page says **"by the end of 2026"**; the WP.29
+status document is reported as **2026-10-20**; **the EUR-Lex text carries `XX September 2026 (TBC)`**;
+a pre-adoption trade piece assumed **January 2027**. 🥇 **An unfilled placeholder in a published legal
+text — the identical defect `pase 39` found in a licence file that a classifier nevertheless
+cleared.** ⇒ **`G1083-2`: unresolved, needs `TRANS/WP.29/343`, and `unece.org` is blocked from this
+harness (`N352`).**
+
+**The rest of the EMEA AI stack, for context (secondary).** **Digital Omnibus, Reg. (EU) 2026/1744**,
+in force **2026-07-27**, moves AI Act high-risk duties: stand-alone **Annex III → 2027-12-02**, and
+**AI embedded in type-approved products → Annex I, 2028-08-02** — *that second date is the automotive
+one*. **Art. 50 transparency duties have applied since 2026-08-02.** **WP.29 adopted the first
+international framework for fully driverless ADS in June 2026**, with Commission integration into the
+**General Safety Regulation planned for Q4 2026**. The revised **Product Liability Directive** had a
+transposition deadline of **2026-12-09 — three days before this pass**. **Cyber Resilience Act**
+reporting duties started **2026-09-11**. On the market side, **Wayve** (with **Uber** and
+**Stellantis**) is the region's leading homegrown AV contender, and **London's first commercial
+autonomous ride-hailing service launched in early September 2026**.
+
+🥇 **The sale: an evidence pack for a duty that is thirteen days old, whose method changed six months
+ago, and whose ladder is blank for 2030–2034. The client is not buying compliance — they are buying a
+defensible position in a period the regulator has not finished drafting.** Recipes `P610` and `P611`.
 
 ### 🧠 Driver-state monitoring — EMEA (added 2026-12-08, twenty-third pass)
 
@@ -4246,6 +4397,38 @@ than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 
 
 ### APAC
 
+#### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **no APAC instrument was found, and this file does NOT claim there is none**
+
+🔴 **Declared gap, stated plainly: this pass did not find a brake-particulate limit in any APAC
+jurisdiction, and it did not establish absence either.** China's GB standards were **not searched**
+for a brake-PM number; Japan's and Korea's adoption status was **not checked** (`G1083-4`). ⇒ **An
+informed gap, recorded as a gap. Do not read the silence above as coverage.**
+
+🥇 **What is nevertheless actionable, and it is structural rather than researched: the duty can arrive
+in APAC without any APAC legislature drafting it.** **UN R179 is a UN Regulation under the 1958
+Agreement**, so contracting parties — **Japan and Korea among them** — can bring it into national law
+**by adopting the UN instrument**, not by writing their own. ⇒ **For an APAC OEM the question is not
+"will our government regulate brake dust", it is "is our government a contracting party, and has it
+adopted R179 yet". That is a one-page answer per market and nobody has written it.**
+
+**The regional AI picture (secondary, and the automotive-specific material is thin).**
+**China** has the most layered regime — Algorithm Recommendation Regulation (2022), Deep Synthesis
+(2023), generative-AI rules — with a **comprehensive AI law on the legislative work plan**; it is also
+described as the largest near-term automotive AI revenue opportunity on manufacturing scale and
+intelligent-driving penetration, with **BYD, NIO and XPeng** characterised as most aggressive on
+agentic deployment (**single-source characterisation**). **Japan** is promotion-first: the **AI Basic
+Plan, "Revitalizing Japan through Trustworthy AI", approved by Cabinet 2025-12-23**, a binding statute
+**without penalties**; **Level-4 deployments stay tightly bounded by operating design domain**.
+**India** signalled in **July 2026** that it may pursue dedicated AI legislation, has issued
+**synthetic-content labelling rules**, and its automotive growth is tied to **Bharat NCAP** plus the
+**PLI scheme for automotive electronics**. ⚠️ **One India market figure found ("$4.7bn by 2028, 312%
+growth from a 2025 baseline") is inconsistent with every other source on the same page — discarded,
+not carried.**
+
+⚠️ **China, and separately sub-Saharan Africa and the Middle East, are now unmeasured for a
+SIXTEENTH consecutive pass (`G1083-5`). That is the fleet's oldest standing gap and it should be
+measured deliberately rather than declared again.**
+
 ### 🧠 Driver-state monitoring — APAC (added 2026-12-08, twenty-third pass)
 
 **Status: the strictest version of the duty in the world is arriving here, and it is a different duty.** China's
@@ -5749,6 +5932,41 @@ global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai
 not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
 ### LATAM
+
+#### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **the inversion — LATAM has no duty and OWNS the plane's only usable open artefact**
+
+🥇🥇🥇 **This is the first plane in thirty passes of this KB where LATAM SUPPLIES the open artefact
+instead of inheriting the duty by export, and it was found in the licence bytes rather than in any
+market report.** [atmoschem/vein](https://github.com/atmoschem/vein) (51★, R+Fortran+OpenMP vehicular
+emission inventories) and [atmoschem/eixport](https://github.com/atmoschem/eixport) (29★) both carry
+**`COPYRIGHT HOLDER: SERGIO ALEJANDRO IBARRA ESPINOSA`** in their 62-byte licence stanzas — read
+directly from `raw.githubusercontent.com`, not inferred. **Both are genuinely MIT.** 🔴 **And both
+read `NOASSERTION` on GitHub's API, because the grant is split across `LICENSE` and `DESCRIPTION` in
+the CRAN manner (`N342`).** ⇒ **The region's contribution to this plane is invisible to every licence
+filter in the industry, for a packaging reason that has nothing to do with the code.**
+
+🔴 **No LATAM national brake-particle instrument was found.** Brazil's PROCONVE and Mexico's NOMs
+regulate exhaust emissions; neither sets a brake PM₁₀ number. ✅ **`P1083-6` scored PARTIAL for
+exactly this reason: the "no duty" half held, and the "therefore the region only inherits duties by
+export" half was wrong.**
+
+🥇 **So the sale here is the opposite of this KB's standing LATAM argument.** For twelve passes the
+LATAM leg has been "the supplier inherits the EU duty by exporting". On this plane that is still true
+— a Brazilian or Mexican supplier shipping brake components into the EU is bound by Euro 7 whatever
+Brasília or Mexico City says — **but it is no longer the interesting half.** ⇒ **The interesting half
+is that the regional team already maintains a production emission-inventory codebase in the exact
+domain, under MIT, and cannot get credit for it because of a 62-byte file.** The engagement:
+**make it visible and supportable** (a resolved licence statement, an SPDX declaration the industry's
+tools can read, a maintained build) **and wrap the EMEA conformance question around a LATAM-authored
+core.** Recipes `P608` and `P612`.
+
+**Market, secondary and conflicting.** LATAM AI-in-automotive **~USD 160M (2025)** with a projected
+**19.11% CAGR 2026–2035**; **Brazil ~USD 100M, 18.65%**. ⚠️ **Shares conflict badly: one house gives
+Brazil 34% / Mexico 26%, another gives Brazil 62.5% — a 28.5-point disagreement on the same quantity.
+Never quote a LATAM share without naming the house.** Entry points are **fleet management and
+predictive maintenance**; **Latin NCAP** five-star protocols are pulling ADAS into mainstream
+segments; **NVIDIA** is reported strong in automotive simulation across the region. **Fleet LatAm
+Summit 2026: 22–23 September, Mexico City.**
 
 ### 🧠 Driver-state monitoring — LATAM (added 2026-12-08, twenty-third pass)
 
@@ -7346,6 +7564,41 @@ any of the nine on-plane hits or the six substrate bases. **Stated as a measurem
 ran, not as a claim about the region's capability.**
 
 ### Global
+
+#### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **the global shape is a harmonised method, an unharmonised number, and a supply tier that measures the wrong thing**
+
+**The method is global; the limit is not.** **UN R179** (WP.29, 198th session, March 2026) is the
+first internationally harmonised **laboratory procedure** for brake particulate emissions from
+light-duty vehicles, built on **UN GTR No. 24**; **PM₁₀** is defined as particulate with aerodynamic
+diameter ≲10 µm. 🔴 **Particle-NUMBER limits are reported as not yet specified.** ⇒ **The world now
+agrees how to measure brake dust and only the EU has said how much is too much.** That asymmetry is
+the whole commercial geometry of this plane: **one method to build to, one jurisdiction to be
+compliant in, and every exporter bound by the second through the first.**
+
+🥇 **The global supply finding, and it is a new failure mode for this KB: the fourteenth gate type is
+the UNIT gate, and it is made of nothing.** Five repositories measure brake particulate matter. Zero
+produce **mg/km over the prescribed cycle**. Nobody is withholding anything — no accreditation
+(`pase 37`), no paid standard (`pase 36`), no definitional void (`pase 38`). **The quantity is simply
+measured by a different community for a different purpose: inventory modellers in g/vehicle-mile,
+air-quality modellers in ambient concentration, mitigation engineers in collected mass** (`N341`).
+📌 **This is why `P609` adds a fourth question — CYCLE — to `education`'s three-question `P631` gate.
+A repository can pass UNIT, SCOPE and VERB and still be worthless here, because Euro 7 binds the
+number to a named braking cycle.**
+
+**Industry context (secondary).** PwC: **>$80bn** automotive AI investment announced 2021–2025,
+**~$30bn more in early 2026**. At **CES 2026** the framing moved from "software-defined" to
+**"AI-defined" vehicle** (HCLTech). ⚠️ **Market-size estimates are irreconcilable: one house gives
+USD 20.31bn in 2026 → USD 60.43bn by 2032; another gives ~USD 5.8bn in 2026 — a 3.5× disagreement on
+the same year, which is a definitional gap, not a forecasting one. Quote the definition or quote
+neither.** **NVIDIA's Alpamayo** family of open AV models is reported released in early 2026;
+**this pass could not locate it as a repository and its licence is unknown (`G1083-9`)**.
+
+🥇 **The cross-plane lesson worth carrying to every industry in this fleet: `license.spdx_id` is not a
+licence.** On this one plane it is **wrong for 5 of 5** R/CRAN packages (13,149★ of genuinely MIT code,
+`tidyverse/ggplot2` among them) and **right, for an invisible reason**, on a 183-byte file that names
+"the GPL" without a version. ⇒ **A studio's licence gate must read two files for any repository with a
+root `DESCRIPTION`, and must escalate — never filter — any grant that names a licence family without a
+version.** That is `P608`, and it is 32 passing assertions in the standard library.
 
 ### 🧠 Driver-state monitoring — Global (added 2026-12-08, twenty-third pass)
 

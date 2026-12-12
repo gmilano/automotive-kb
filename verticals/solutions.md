@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,42 @@ updated: 2026-12-11
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🫧 New on 2026-12-12 (thirtieth pass, pase 40) — the **brake-particle compliance** category: the platform tier for this duty is **ZERO**, and the zero is not a gap in open source — **it is a gap in the market**, because the thing a platform would manage is a dynamometer booking and a PDF
+
+**What a platform would have to do, and why none exists.** Euro 7's brake PM₁₀ duty produces exactly
+one artefact per brake variant: **a test-house report**. There is no fleet of devices to manage, no
+stream to ingest, no register to file to, no certificate to renew. 🔴 **Searched: `UN R179` **0**
+repositories, `GTR 24 brake` **0**, `brake emission factor` **0**, `PM10 brake` **0**. No brake
+dynamometer bench software exists in the open at all — proprietary, academic or otherwise
+(`G1083-11`).** ⇒ **The platform tier is empty because the duty is too small to platform. Anyone
+proposing "a brake-emissions compliance platform" is proposing a document store.**
+
+🥇 **The honest commercial read: the platform opportunity on this plane is NOT the duty, it is the
+EVIDENCE TRAIL AROUND the duty** — which brake variant, on which vehicle configuration, tested on
+which cycle, under which of the two measurement regimes (GTR 24 before the substitution,
+R179 after), yielding which number against which of the **four** limits. That is a data-model problem
+on a platform a client already runs. The tier below is where it lands.
+
+### Where a brake-PM evidence trail can actually live — verified 2026-12-12
+
+| platform | repo | licence (API) | ★ | why it is the right host |
+|---|---|---|---|---|
+| Traccar | [traccar/traccar](https://github.com/traccar/traccar) | **Apache-2.0** | 8,305 | Mature self-hostable fleet/telematics platform, 200+ device protocols. **The one row here that is both permissive and production-grade.** Brake-variant and test-report metadata attach to the vehicle record it already owns |
+| Odoo | [odoo/odoo](https://github.com/odoo/odoo) | ⚠️ `NOASSERTION` | 56,445 | ERP with a Fleet app; the natural home for a supplier-side evidence register (type approval ↔ part number ↔ purchase order). 🔴 **The badge is unreadable — Odoo's split Community/Enterprise licensing is exactly what `NOASSERTION` hides. Resolve before quoting** |
+| OpenRemote | [openremote/openremote](https://github.com/openremote/openremote) | — | — | Asset/IoT management platform, used for fleet and mobility deployments. ⚠️ **`search/repositories` returned **422** for it while `git ls-remote` confirms it LIVE (`N351c`) — so stars and licence are deliberately left blank here rather than guessed** |
+| Eclipse Kuksa | [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | **Apache-2.0** | 86 | In-vehicle VSS broker. Included to mark a boundary, not an opportunity: **there is no brake-particulate VSS signal to broker** |
+| VEIN | [atmoschem/vein](https://github.com/atmoschem/vein) | ⚠️ `NOASSERTION` → **MIT** | 51 | The closest thing to a *domain* platform: a full vehicular emission-inventory system, LATAM-authored. **Use it for the city/fleet question, never for the type-approval question** |
+| EPA MOVES | [USEPA/EPA_MOVES_Model](https://github.com/USEPA/EPA_MOVES_Model) | 🔴 `NOASSERTION` | 109 | The North American reference inventory model. 🔴 **Licence names "the GPL" with no version — unusable until the owner says which (`N343`)** |
+
+**6 platforms. 1 permissive and production-grade (Traccar). 1 with a 56,445★ badge nobody can read.
+1 the search API cannot even see. 2 that are the right tool for the wrong question. 1 legally stuck.**
+
+📌 **Category conclusion, and it is a new shape for this file: this is the first category where the
+right advice is "do not build a vertical platform". The deliverable is a data model and an evidence
+pack on a platform the client already has — `P611` — and the reason that is worth money is in
+`intel/market.md`: the duty went live thirteen days ago and its own limit ladder has a five-year hole
+in it.**
 
 ## 🧠 New on 2026-12-08 (twenty-third pass, pase 33) — the **driver-state monitoring** category: the platform tier is **real, large and overwhelmingly AGPL**, and the one place a DMS event can lawfully land is **Apache-2.0 with 8.284★**
 

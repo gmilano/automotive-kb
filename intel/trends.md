@@ -1,13 +1,208 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🫧 New on 2026-12-12 (**thirtieth pass**, pase 40) — twelve trends (**N341–N352**) from the **mandated brake-particle (brake PM₁₀ / Euro 7 / UN R179)** plane. **The headline is that open supply here is NOT zero and NOT a supply at all: five repositories measure brake particulate matter and not one of them produces the regulated number, because every one of them measures it in the wrong UNIT, over the wrong CYCLE, for the wrong SCOPE. The second headline is bigger than the plane: `license.spdx_id` is systematically WRONG for an entire language ecosystem — 5 of 5 R/CRAN packages read `NOASSERTION` while being genuinely MIT, `tidyverse/ggplot2` (7,034★) among them — and systematically RIGHT, on the same plane, for a 183-byte file that names "the GPL" with no version.**
+
+**The plane.** Euro 7 (**Reg. (EU) 2024/1257**) is the first vehicle-emissions law anywhere to put a
+number on **particulate matter shed by brakes**: **mg PM₁₀ per km**, per vehicle, summed across all
+four corners, measured on a dynamometer by a method the law does not itself contain. Limits **took
+effect 2026-11-29 for new types — thirteen days before this pass**. The method was **UN GTR No. 24**
+and is now **UN R179**, substituted for M1/N1 by **Del. Reg. (EU) 2026/1214 of 9 June 2026**.
+⚠️ Every figure in this section is **secondary** (see `N352`).
+
+**N341 — OPEN SUPPLY IS NOT ZERO, AND THAT IS THE BAD NEWS.** Four of the last six planes in this KB
+reported **exactly zero** open implementations of the regulated quantity; `pase 39` broke the streak
+with a conforming MIT AVAS implementation. This plane breaks it differently and worse. The census:
+`brake particulate emissions` **1**, `brake wear particles` **2**, `brake dust emissions` **1**,
+`non-exhaust emissions` **5**, `WLTP-Brake` **4**, `UN R179` **0**, `GTR 24 brake` **0**,
+`PM10 brake` **0**, `brake emission factor` **0** (negative controls
+`brake particulate zebra quixote pelican p1083` **0** and
+`automotive brake unicorn quantum p1083` **0**, both run *before* any number above was recorded).
+Deduplicated, **five real repositories measure brake PM**. 🔴 **Not one of them emits mg/km over the
+R179 cycle.** `QiuziChen/brake-wear-emission-modeling` (2★, **no licence file**) is a modified
+**MOVES4** — an *inventory* factor, grams per vehicle-mile, fleet-averaged.
+`Msturroc/NEE_abm` (MIT, 0★, Julia) is an **agent-based model of an urban intersection** — ambient
+concentration, not vehicle emission. `stafforj/vehicle-PM-emission` (GPL-3.0, 1★) is a **large-eddy
+simulation** of flow around a braking vehicle with PM as a passive scalar — dispersion, not mass.
+`atmoschem/vein` (51★) and `atmoschem/eixport` (29★) are **city-scale emission inventories**.
+📌 **A fourteenth gate type, and it is the first one made of nothing: the UNIT gate. Nobody is
+withholding anything. The quantity is simply never measured in the units the law uses.**
+
+**N342 — 🥇🥇🥇 `license.spdx_id` IS WRONG FOR AN ENTIRE LANGUAGE ECOSYSTEM, 5 OF 5.** Both of this
+plane's emission-inventory repositories read **`NOASSERTION`**. The cause is neither obscurity nor
+mutation: it is **R/CRAN packaging convention**, in which a package's `LICENSE` file holds *only* the
+copyright stanza and the licence NAME lives in `DESCRIPTION` as `License: MIT + file LICENSE`.
+**The grant is split across two files and neither file alone is a grant.** Measured, bytes read from
+`raw.githubusercontent.com` on 2026-12-12:
+
+| repo | ★ | `license.spdx_id` | `LICENSE` | `DESCRIPTION` | truth |
+|---|---|---|---|---|---|
+| `tidyverse/ggplot2` | 7,034 | 🔴 `NOASSERTION` | **57 B** | `License: MIT + file LICENSE` | **MIT** |
+| `tidyverse/dplyr` | 5,090 | 🔴 `NOASSERTION` | **43 B** | `License: MIT + file LICENSE` | **MIT** |
+| `r-lib/testthat` | 945 | 🔴 `NOASSERTION` | **46 B** | `License: MIT + file LICENSE` | **MIT** |
+| `atmoschem/vein` | 51 | 🔴 `NOASSERTION` | **62 B** / `4afdb6ec62bc` | `License: MIT + file LICENSE` | **MIT** |
+| `atmoschem/eixport` | 29 | 🔴 `NOASSERTION` | **62 B** | `License: MIT + file LICENSE` | **MIT** |
+
+**13,149★ of genuinely MIT code that a licence filter built on one API field discards.** ⇒ This is
+`NOASSERTION` **cause #8**, it is the **first cause that is a property of a LANGUAGE ECOSYSTEM rather
+than of an author**, and it is therefore the first one that can be **predicted from the file tree
+without reading anything**: if `DESCRIPTION` exists at the repository root, `spdx_id` is unreliable.
+
+**N343 — AND THE SAME FIELD IS RIGHT, ON THE SAME PLANE, FOR THE OPPOSITE REASON.**
+`USEPA/EPA_MOVES_Model` (109★) — **the US federal regulator's own mobile-source emission model, the
+authoritative North American source of brake-wear factors** — also reads `NOASSERTION`. Its licence
+file is **`License.txt`, 183 bytes, two lines**, read in full:
+
+> `Copyright U.S. Environmental Protection Agency` /
+> `Licensed for use pursuant to the GNU General Public License (GPL)` /
+> `For information about the GPL see http://www.gnu.org/licenses/gpl.html`
+
+🔴 **It names no version.** `Permission is hereby granted` **0**, `TERMS AND CONDITIONS` **0**,
+`MIT` **0**, `Apache` **0**. ⇒ `NOASSERTION` **cause #9**, and the classifier is **CORRECT for the
+fifth time**. 🥇 **The commercial point is the missing digit: GPL-2.0 is incompatible with
+Apache-2.0 and GPL-3.0 is compatible, so the one character the file omits is exactly the one that
+decides whether EPA's brake-wear code may be combined with an Apache-2.0 stack.** A studio cannot
+answer that from the repository at all. 📌 **Two `NOASSERTION`s, one plane, opposite truths: one
+hides a usable MIT artefact, the other hides a blocking defect. The field cannot tell them apart and
+neither can a filter built on it.**
+
+**N344 — SO THE PLANE'S REGIONAL SYMMETRY IS AN ACCIDENT OF LICENSING, NOT OF ENGINEERING.**
+North America **has** the authoritative brake-wear factor model and **cannot license it**.
+LATAM **has** a usable MIT one and **nobody can see it**: `atmoschem/vein` and `atmoschem/eixport`
+both carry `COPYRIGHT HOLDER: SERGIO ALEJANDRO IBARRA ESPINOSA` in their 62-byte stanzas — read from
+the bytes, not inferred. 🥇 **This is the first plane in thirty passes where LATAM SUPPLIES the
+open artefact instead of inheriting the duty by export**, and the reason the region gets no credit
+for it is a packaging convention.
+
+**N345 — THE LAW HAS A FIVE-YEAR HOLE IN THE MIDDLE OF ITS OWN LADDER.** Euro 7's brake PM₁₀ limits:
+**3 mg/km** (battery-electric M1), **7 mg/km** (combustion, hybrid, fuel-cell M1), **5 / 11 mg/km**
+(N1 Class III, BEV / other). Those **apply until 2029-12-31**. From **2035-01-01 every powertrain
+must meet 3 mg/km**. 🔴 **The values for 2030–2034 await a Commission review and are reported as
+blank in the regulation text.** ⇒ The ICE trajectory is a **57% cut (7 → 3 mg/km) with no published
+intermediate step**, and a chassis programme starting today for a 2031 launch **has no number to
+design to**. 📌 That is a procurement question, not a legal one, and it is answerable: the recipe is
+`P610`.
+
+**N346 — THE REGULATION'S OWN ENTRY-INTO-FORCE DATE HAS FOUR CONFLICTING VALUES, AND ONE OF THEM IS
+AN UNFILLED PLACEHOLDER.** For **UN R179**, adopted by **WP.29 at its 198th session, March 2026**:
+UNECE's own press page says **"by the end of 2026"**; the WP.29 status document is reported as giving
+**2026-10-20**; the EUR-Lex text carries **`XX September 2026 (TBC)`**; and a pre-adoption DieselNet
+piece assumed **January 2027**. Supplement 1 went to the 199th session (June 2026) and its
+entry-into-force is recorded as **unknown**. 🥇 **`pase 39` found a licence file that a classifier
+cleared *with unfilled template placeholders in it*. This pass finds the same defect in the
+LAW: a published instrument whose date field still reads `XX`.** ⇒ **A placeholder is not a date,
+and the failure mode is identical in both artefacts: a document that looks authoritative because it
+is formatted like one.** Resolving this needs `TRANS/WP.29/343` — unreachable (`N352`).
+
+**N347 — THE PLANE'S OWN REGULATION NUMBER IS A NOISE GENERATOR, AND THE MECHANISM IS NUMERIC
+PREFIXING.** `R179` returns **15** repositories and the top five are
+`maher3100/r179` (**a GTA San Andreas car mod**), `Jackbage/R1791_Progamming_Languages`,
+`devbriantaylor17986/assets-r17986`, `flpa/r179-roguelike` and
+`pmpetertaylor17900/assets-r17900`. **0 of 5 on-plane.** ⇒ The collision is **substring matching on
+a longer numeric token**: `R179` is a prefix of `R1791`, `r17986`, `r17900`. 🔴 **And the top hit is
+a CAR MOD — on-industry, off-plane, which is the worst case, because it makes the corpus look
+relevant.** Compare `Euro 7` → **346** repositories, top five a crypto audit, a FOSS4G conference
+site, a EuroPython talk, a Drupal theme and `euromap77`: **0 of 5 on-plane**. ✅ **`P1083-5` HIT.**
+
+**N348 — THE VOCABULARY LAW GAINS A FOURTH QUESTION, AND IT COMES FROM ANOTHER INDUSTRY'S RECIPE.**
+`education`'s `P631` gates a found control with three questions — **UNIT? SCOPE? VERB?** Applied
+here it catches four of the five repositories on UNIT alone. 🥇 **But it misses the one that matters
+most**: a repo could emit mg/km, for a vehicle, by measuring — and still be non-conforming, because
+Euro 7 binds the number **to a named braking cycle**. ⇒ **The fourth question is CYCLE: under what
+prescribed condition was the number produced?** `P609` is that four-question gate, and it is the
+first recipe in this KB imported from another industry's KB and then corrected by it.
+
+**N349 — SIZE IS NOT AN IDENTITY, AND NOW THE MECHANISM IS FULLY DECOMPOSED TO TWO CHARACTERS.**
+`pase 36` found two authentic Apache-2.0 files of **identical 11,357 B** with **different hashes** and
+could not say why. This pass closes it on a clean case: `commaai/openpilot` (`1,059 B` /
+`e887da78698c`) and `commaai/opendbc` (`1,059 B` / `8784798b9dfd`) — same organisation, same licence,
+**same byte count, different md5**. `diff` returns **one line**:
+`Copyright (c) 2018` against `Copyright (c) 2020`. ⇒ **Two characters. Identical length because both
+years are four digits. Zero semantic difference.** 📌 **Hash inequality is not a semantic
+difference, and byte-count equality is not identity. Both instruments fail in the same pair.**
+
+**N350 — THE MIT BAND HOLDS A FOURTEENTH CONSECUTIVE INDUSTRY, AND A SECOND BAND APPEARS BENEATH
+IT.** Six authentic full-text MIT grants read this pass: `commaai/openpilot` **1,059**,
+`commaai/opendbc` **1,059**, `Msturroc/NEE_abm` **1,070**, `GaneshDola-Dev/Bionic_brake_dust_collector`
+**1,071**, `eriettahaji-jpg/tyre-wear-ml-framework` **1,077**, `carla-simulator/carla` **1,133** —
+**all inside 1,048–1,184 B. ✅ `P1083-4` HIT.** 🥇 **And the five CRAN stanzas of `N342` are NOT
+counter-examples, they are a SECOND BAND: 43, 46, 57, 62, 62 B — a 19-byte-wide band roughly 17–27×
+below the grant band.** ⇒ **A file that size is not a short MIT; it is not a grant at all.** The two
+bands do not overlap, so a size test alone separates "grant" from "stanza" — which is precisely what
+makes `P608` implementable.
+
+**N351 — INSTRUMENT FAILURES, FOUR OF THEM, ALL CHEAP TO AVOID.**
+🔴 **(a) `curl -sI https://github.com/…` returned HTTP 403 for 31 of 31 repositories — including every
+one that exists.** `git ls-remote` returned **LIVE for 31 of 31** and **DEAD for the invented control**
+`gmilano/definitely-not-real-p1083`. **The two instruments are fully dissociated on one sample**, which
+re-confirms this KB's 2026-11-13 note in its strongest form yet: **`curl -sI` cannot verify a GitHub URL
+in this harness at all, and a pass that "verified URLs" with it verified nothing.**
+🔴 **(b) `raw.githubusercontent.com` is CASE-SENSITIVE.** EPA's licence is `License.txt`; a probe list
+carrying `LICENSE`, `LICENSE.txt` and `license.txt` across `main` and `master` — 16 requests — returned
+**16 silent 404s** and would have been published as "no licence file". It was found only by
+`search/code … filename:LICENSE`, which named it. **Ninth filename for the probe list, and the first
+one that is a CASE variant rather than a new name.**
+🔴 **(c) `search/repositories` returned **422** for `openremote/openremote`, which `git ls-remote`
+confirms is **LIVE**. Fourth confirmation that a 422 means "do not exist **OR** you do not have
+permission" and cannot establish absence.**
+🔴 **(d) The `OR` defect reproduces 3 of 3** — `commaai/openpilot` `45`→**0**,
+`carla-simulator/carla` `167`→**0**, `ApolloAuto/apollo` `438`→**0** on appending
+` OR zzqxwzpelican1083`. ✅ **`P1083-3` HIT, and it is NOT corpus-specific.** ⚠️ **A fourth case was
+VOID and the control caught it: `autowarefoundation/autoware` returned `0` on the POSITIVE baseline
+(it is a meta-repository of submodules), so its `0`→`0` proves nothing.** 📌 **One query per term, and
+a positive token control per repository — that is what stopped a false 3-of-4 being published as 4-of-4.**
+
+**N352 — SIXTEENTH CONSECUTIVE PASS WITH ZERO PRIMARY-VERIFIED SOURCES, AND THIS TIME IT BITES.**
+`unece.org` and `eur-lex.europa.eu` both returned **`403 connect_rejected`** (host not permitted by
+this session's network policy). ⚠️ **`curl` cannot distinguish blocked from nonexistent, so a 403 does
+not even prove the page exists.** ⇒ **Every limit value, every date and the entire `N346` conflict in
+this section is secondary-sourced, from trade press and summary pages.** 🔴 **Do not put `3 mg/km`,
+`7 mg/km` or any R179 date in a client deliverable without pulling Reg. (EU) 2024/1257, Del. Reg. (EU)
+2026/1214 and `TRANS/WP.29/343` from the Official Journal and the UNECE register first.** The one
+thing this pass *can* vouch for first-hand is the **bytes**: licence files, sizes, hashes and
+repository metadata, all read directly.
+
+### 📊 Sealed-envelope score — `pase 40` (`compose/predictions_pase40.md`, 4,632 B / `b98ad48e4782`, sealed before the first search)
+
+**6 HIT · 1 PARTIAL · 1 FAIL — and the failure is the pass's gate taxonomy result.**
+
+| id | claim | outcome |
+|---|---|---|
+| `P1083-1` | open supply of the regulated quantity = 0 | ✅ **HIT**, and sharper than written: 0 conforming, but **5 real repos** — absence was the wrong model, **mis-specification** is the right one (`N341`) |
+| `P1083-2` | the gate is PRICE, on the measurement method | ❌ **FAIL.** UN R179 and GTR 24 are published free by UNECE; nothing is sold. The gate is the **UNIT** (`N341`) — a fourteenth type, and the second gateless plane after `pase 38` |
+| `P1083-3` | `OR` defect reproduces 3/3 on automotive repos | ✅ **HIT** 3/3, plus one void case the control caught (`N351d`) |
+| `P1083-4` | MIT band holds a 14th industry | ✅ **HIT** 6/6, and yielded a second band (`N350`) |
+| `P1083-5` | plane token collides, <1 in 3 on-plane | ✅ **HIT**, 0/5 twice over (`N347`) |
+| `P1083-6` | no LATAM brake-particle instrument | ⚠️ **PARTIAL.** None found — but the prediction's framing ("inherited duty, not local") is **wrong in the interesting direction**: LATAM has no duty and **supplies the plane's only usable artefact** (`N344`) |
+| `P1083-7` | `gh api repos/{owner}/{repo}` still 403 | ✅ **HIT**, 19th consecutive confirmation; `search/repositories -f q='repo:…'` substituted cleanly |
+| `P1083-8` | zero primary-source hosts reachable | ✅ **HIT**, 16th consecutive pass (`N352`) |
+
+✅ **Keep the rule.** Three predictions were written so that already-published fleet material would
+refute them, and **the one that failed is the one that moved the taxonomy**: `P1083-2` bet against
+`pase 38`'s gateless plane and lost, which is how the UNIT gate got found. Fifth consecutive pass in
+which the sealed envelope paid for itself.
+
+### 🔴 Declared gaps — thirtieth pass (pase 40)
+
+- **`G1083-1`** No primary sources, 16th consecutive pass (`N352`). Every legal figure here is secondary.
+- **`G1083-2`** **UN R179's actual entry-into-force date is unresolved**, four conflicting values (`N346`). Needs `TRANS/WP.29/343`.
+- **`G1083-3`** **Euro 7's 2030–2034 brake PM₁₀ values** — reported blank; *not verified against the OJ text*, so "blank" is itself secondary (`N345`).
+- **`G1083-4`** **No APAC brake-particle instrument was found, and absence was NOT established.** China's GB standards were not searched for a brake-PM limit. Japan and Korea are 1958-Agreement parties and may adopt R179 by reference — unchecked.
+- **`G1083-5`** **China, sub-Saharan Africa and the Middle East unmeasured for a sixteenth consecutive pass.** Still the fleet's oldest standing gap.
+- **`G1083-6`** `stafforj/vehicle-PM-emission`'s GPL-3.0 file is **35,149 B** against the **35,121 B** this fleet published as canonical — a **+28 B** discrepancy, uninvestigated. One of the two figures is wrong.
+- **`G1083-7`** `eclipse-lmos/lmos-runtime` (47★) and `nutonomy/nuscenes-devkit` (2,832★) both read `NOASSERTION` and **neither was byte-read**. nuScenes is believed non-commercial, which if true is a hard commercial blocker on a 2,832★ artefact.
+- **`G1083-8`** **Not one repository was RUN.** Every verdict in `N341` comes from descriptions, licences and metadata — not from executing a model and inspecting its output units.
+- **`G1083-9`** NVIDIA's **Alpamayo** open AV model family (reported early 2026) was not located as a repository and its licence is unknown.
+- **`G1083-10`** The `NOASSERTION` **cause #8** generalisation is tested on **5 R packages**. The claim "any repo with a root `DESCRIPTION` is unreliable under `spdx_id`" deserves a 50-repo census; it would be cheap.
+- **`G1083-11`** **No brake-dynamometer test-bench software was found in the open at all** — neither proprietary-adjacent nor academic. The capital-equipment side of this plane is entirely unmeasured.
 
 ## 🔊 New on 2026-12-11 (**twenty-ninth pass**, pase 39) — twelve trends (**N329–N340**) from the **mandated minimum-sound (AVAS)** plane. **The headline is that this KB's five-pass streak of "open supply = 0" BREAKS: the regulated quantity has a conforming open implementation, it is MIT, it has zero stars and it is seven days old. And the arithmetic headline is that it conforms by NOT meeting the other jurisdiction's clause — UN R138's own pitch-shift rate walks a tone out of its one-third-octave band at 19.4983 km/h, 0.5017 km/h before its own 20 km/h window closes.**
 

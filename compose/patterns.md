@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,143 @@ updated: 2026-12-11
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🫧 New on 2026-12-12 (thirtieth pass, pase 40) — **P608–P613**, the mandated brake-particle plane (**the first plane whose recipes start from a supply that EXISTS and measures the wrong thing — so five of the six are about separating what looks usable from what is**)
+
+> **Every repo named below was probed live this pass** (`git ls-remote` — **31 of 31 LIVE**, invented
+> control **DEAD**) **and every licence claim was byte-read** from `raw.githubusercontent.com` with the
+> HTTP code compared to `200`. 🔴 **`curl -sI` on `github.com` returns 403 for everything and was not
+> used as evidence (`N351a`).**
+
+## P608 🆕 — Resolve the grant from the bytes, not from `license.spdx_id` *(nueva, pase 40 — base, global, and it is EXECUTABLE: `compose/code/p1083-grant-resolver/`, PASS=32 FAIL=0)*
+
+**The problem, measured.** On this plane, two repositories read `NOASSERTION` and the string covers
+**opposite truths**: `atmoschem/vein` is genuinely **MIT** (CRAN split grant), and
+`USEPA/EPA_MOVES_Model` is genuinely **unusable** ("the GPL", no version). A filter on one API field
+drops the first and mishandles the second.
+
+**Wiring.**
+1. `gh api -X GET search/repositories -f q='repo:<owner>/<name>'` → take `license.spdx_id`. **Never
+   `gh api repos/{owner}/{repo}` — 403 for unattached repos, 19 consecutive confirmations.**
+2. Probe the root licence file over **9 names × the repo's real default branch**:
+   `LICENSE`, `LICENSE.md`, `LICENSE.txt`, **`License.txt`**, `license.txt`, `COPYING`, `LICENCE`,
+   `mit.LICENSE`, `DESCRIPTION`. 🔴 **`raw.githubusercontent.com` is CASE-SENSITIVE — EPA's file is
+   `License.txt` and a 16-probe sweep missed it entirely (`N351b`).** Use
+   `curl -sS -f -w '%{http_code}'` and compare to `200`; **never infer existence from `wc -c`.**
+3. Feed `(repo, spdx_id, bytes, text, description_text)` to
+   [`grant_resolver.resolve()`](code/p1083-grant-resolver/grant_resolver.py). It returns one of
+   `AUTHENTIC_FULL_TEXT` / `CRAN_SPLIT_GRANT` / `UNVERSIONED_REFERENCE` / `INCOMPLETE_GRANT` /
+   `NO_LICENCE_FILE`, a resolved SPDX id, a `usable` boolean **and a reason string**.
+4. Gate the pipeline on `kind`, not on `usable` alone: **`UNVERSIONED_REFERENCE` must ESCALATE to a
+   human, never silently filter** — that is the row that blocks the engagement.
+
+**Run it:** `python3 -I grant_resolver.py` (11 repositories, verdict + reason each) ·
+`python3 -I grant_resolver_test.py` → **PASS=32 FAIL=0**, including **9 mutation controls**.
+🥇 **Two guards worth copying into every KB:** `mutate()` **asserts the mutation landed** before the
+verdict is read (a mutation that does not apply is indistinguishable from a resolver that ignores it —
+the fleet's `education` KB nearly published that exact false conclusion), and **`M7` proves the MIT
+byte band is evidence, not the test**: an out-of-band real grant is still `AUTHENTIC` and the reason
+string says `OUTSIDE`.
+
+**Deliverable:** an SPDX-resolved dependency inventory with a **reasons column**, and a short escalation
+list. **Sell it on the number: 13,149★ of MIT code on this one sample that the client's current filter
+is throwing away, and one 183-byte file that their filter is treating as merely "unknown".**
+
+## P609 🆕 — The four-question conformance gate: UNIT? SCOPE? VERB? **CYCLE?** *(nueva, pase 40 — base, global; imported from another industry's KB and corrected by this plane)*
+
+**Provenance, stated.** The fleet's `education` KB (`pase 43`, recipe `P631`) built a three-question
+gate — **UNIT? SCOPE? VERB?** — after finding a platform with a module literally named
+`dataRetention.php` whose field was the wrong unit, the wrong scope and the opposite verb. **This is
+the first recipe in this KB imported from another industry's, and this plane breaks it.**
+
+**Apply it to the five brake-PM repositories and four fall at UNIT:** MOVES4 gives **g/vehicle-mile**,
+the ABM gives **ambient µg/m³**, the LES gives **a dispersion field**, the collector gives
+**collected mass**. 🔴 **But the gate would PASS a repository that emitted mg/km, for a vehicle, by
+measuring — and that repository could still be worthless, because Euro 7 binds the number to a
+**named braking cycle**.** ⇒ **Fourth question: CYCLE — under what prescribed condition was the number
+produced?** On this plane the answer must be the **WLTP-Brake cycle per UN R179** (or **GTR 24** for
+reports written before **Del. Reg. (EU) 2026/1214**, 9 June 2026).
+
+**Wiring.** Four questions, in order, each answered with a file-and-line citation from the candidate
+repo. **Any unanswered question is a FAIL, not a "probably".** Ship the four answers as the first page
+of the technical annex — it is the page that distinguishes a studio from a vendor.
+
+## P610 🆕 — The blank-ladder procurement brief *(nueva, pase 40 — EMEA first, and the whole value is that the regulator has not finished writing)*
+
+**The fact.** Euro 7 brake PM₁₀ is **3 mg/km** (BEV M1) and **7 mg/km** (ICE/HEV/FCEV M1) **to
+2029-12-31**, then **3 mg/km for every powertrain from 2035-01-01**, with **2030–2034 reported blank
+pending Commission review** (`N345`, and `G1083-3` — "blank" is itself secondary).
+
+**Why a client pays for this.** A chassis or friction-material programme starting now for a **2031**
+launch **has no number to design to**, and the combustion trajectory is a **57% cut** with no published
+step. The wrong response is to wait. The right one is a **designed-to range with a documented
+rationale**, because that is what survives a review that lands mid-programme.
+
+**Wiring.** 1. Fix the two known anchors (7 → 3 mg/km) and the two dates. 2. Build the friction-pair
+cost curve between them from the client's own dyno history. 3. Identify the **decision points that
+become irreversible before the Commission publishes** — material qualification, supplier tooling,
+homologation slots — and date them. 4. Deliver a one-page **"what we must choose before the law
+tells us"** brief plus the sensitivity table. **This is the plane's cheapest high-value deliverable
+and it requires no open source at all.**
+
+## P611 🆕 — The dual-method brake-PM evidence trail *(nueva, pase 40 — EMEA, and it exists because the method changed mid-year)*
+
+**The fact.** Euro 7 originally referenced **UN GTR No. 24**; **Del. Reg. (EU) 2026/1214 of 9 June
+2026** substitutes **UN R179** for M1/N1. 🔴 **A test report from H1 2026 and one from today cite
+different instruments for the same duty**, and UN R179's own entry-into-force date has **four
+conflicting values, one of which is the literal placeholder `XX September 2026 (TBC)`** (`N346`).
+
+**Wiring.** On a platform the client already runs — **[traccar/traccar](https://github.com/traccar/traccar)**
+(Apache-2.0, 8,305★) for the vehicle-side register, or the Fleet app of
+**[odoo/odoo](https://github.com/odoo/odoo)** for the supplier-side one (🔴 **resolve Odoo's
+`NOASSERTION` badge with `P608` before quoting it**) — model **one row per (brake variant × vehicle
+configuration × test event)** carrying: method instrument (**GTR 24 | R179**), instrument version,
+test date, cycle, measured mg/km, **which of the four limits applies**, and the report artefact hash.
+📌 **Do NOT promise in-vehicle monitoring. There is no brake-particulate signal in
+[COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) and that
+is correct — the quantity is not observable on a bus (`N341`).**
+
+**Deliverable:** the evidence trail plus a **method-transition note** stating, per report, which
+instrument governed it. **When the R179 date finally resolves, the client re-labels rows instead of
+re-testing vehicles.**
+
+## P612 🆕 — Make the LATAM artefact visible *(nueva, pase 40 — LATAM first, and it inverts this KB's standing LATAM argument)*
+
+**The fact.** [atmoschem/vein](https://github.com/atmoschem/vein) (51★, R+Fortran+OpenMP vehicular
+emission inventories) and [atmoschem/eixport](https://github.com/atmoschem/eixport) (29★) are
+**genuinely MIT**, carry `COPYRIGHT HOLDER: SERGIO ALEJANDRO IBARRA ESPINOSA` in their 62-byte
+stanzas, and **read `NOASSERTION` to every licence tool in the industry** (`N342`, `N344`).
+
+**Wiring.** 1. Run `P608` to produce a written, byte-cited licence determination. 2. Contribute the
+machine-readable declaration upstream — an SPDX identifier the ecosystem's scanners read — so the
+`NOASSERTION` disappears **at the source** rather than in one client's spreadsheet. 3. Stand up a
+maintained build and a support posture around it. 4. Use it where it is **right** — the city-scale and
+fleet-scale emission question — and **never** for the type-approval question (`P609` fails it at
+SCOPE).
+
+🥇 **The pitch, and it is not a compliance pitch:** the regional team already maintains production
+code in exactly this domain, under a permissive licence, and gets no credit for it because of a
+62-byte file. **Fix the 62 bytes, then wrap the EMEA conformance question around a LATAM-authored
+core.**
+
+## P613 🆕 — The unversioned-grant escalation *(nueva, pase 40 — North America first, and it is a one-page deliverable with a named artefact)*
+
+**The fact.** [USEPA/EPA_MOVES_Model](https://github.com/USEPA/EPA_MOVES_Model) (109★) — the
+authoritative North American source of brake-wear emission factors — is licensed by a **183-byte,
+two-line file** naming **"the GNU General Public License (GPL)" with no version** (`N343`).
+🔴 **GPL-2.0 is incompatible with Apache-2.0; GPL-3.0 is compatible.** The omitted character decides
+whether the model may enter a commercial stack, and **the repository cannot answer it.**
+
+**Wiring.** 1. `P608` classifies the row `UNVERSIONED_REFERENCE` and **escalates instead of
+filtering**. 2. Write the determination request to the owner — for a US federal repository that is a
+public, citable channel, which makes the answer reusable by every later client. 3. In parallel, scope
+the fallback: a **clean-room reimplementation of the brake-wear factor module** against the published
+method, which is **free to read** (UN R179 / GTR 24 are published by UNECE at no charge — ✅ this is
+why the pass's sealed prediction of a *price* gate failed). 4. Deliver both as a decision memo:
+**"ask, or rebuild, and here is what each costs."**
+
+📌 **Generalise it: any grant that names a licence FAMILY without a version is an escalation, not a
+classification. `AGPL`, `LGPL`, `GPL`, `CC` and `BSD` all have mutually incompatible members.**
 
 ## 🔊 New on 2026-12-11 (twenty-ninth pass, pase 39) — **P602–P607**, the mandated minimum-sound (AVAS) plane (**the first plane where the regulated quantity has a conforming open implementation — so for once the recipes start from something that works rather than from an absence**)
 

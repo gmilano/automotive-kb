@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,66 @@ updated: 2026-12-11
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🫧 Added 2026-12-12 (**thirtieth pass**, pase 40) — **Layer AN: the brake-particle substrate**, and it is the **first layer in this KB that is fully populated and still unusable** — five repositories measure brake particulate matter, **none of them in the units the law uses**, and the two that a studio would most want to start from are the two whose licences a licence filter gets WRONG in opposite directions
+
+> **Method.** Liveness `git ls-remote` — **31 of 31 LIVE**, invented control `gmilano/definitely-not-real-p1083`
+> **DEAD**. Metadata `gh api -X GET search/repositories`. Licences **byte-read** from
+> `raw.githubusercontent.com` with `curl -sS -f -w '%{http_code}'`, compared to `200` — never inferred
+> from file size (`pase 43` of the fleet's `education` KB logged a "14 B licence" whose content was
+> literally `404: Not Found`). 🔴 **`curl -sI` on `github.com` is 403 for everything and verifies
+> nothing (`N351a`).** 🔴 **`raw.githubusercontent.com` is case-sensitive: EPA's file is `License.txt`
+> and 16 probes across `LICENSE`/`LICENSE.txt`/`license.txt` × `main`/`master` all 404'd silently
+> (`N351b`).**
+
+### The layer, by what the repository actually produces
+
+| repo | ★ | licence (API) | licence (bytes) | produces | conforms to Euro 7 / R179? |
+|---|---|---|---|---|---|
+| [USEPA/EPA_MOVES_Model](https://github.com/USEPA/EPA_MOVES_Model) | 109 | 🔴 `NOASSERTION` | **`License.txt`, 183 B** / `13b2763849f4` — "the GNU General Public License (GPL)", **no version** | US federal mobile-source emission inventory incl. brake-wear factors | 🔴 **No** — grams per vehicle-mile, fleet-averaged inventory |
+| [atmoschem/vein](https://github.com/atmoschem/vein) | 51 | 🔴 `NOASSERTION` | **62 B** / `4afdb6ec62bc` stanza + `DESCRIPTION` `License: MIT + file LICENSE` ⇒ **MIT** | R+Fortran+OpenMP vehicular emission inventories (VEIN) | 🔴 **No** — city-scale inventory, not type approval |
+| [atmoschem/eixport](https://github.com/atmoschem/eixport) | 29 | 🔴 `NOASSERTION` | **62 B** stanza + `DESCRIPTION` ⇒ **MIT** | Exports emission inventories to atmospheric models | 🔴 **No** — a transport format, downstream of the number |
+| [QiuziChen/brake-wear-emission-modeling](https://github.com/QiuziChen/brake-wear-emission-modeling) | 2 | 🔴 `null` | **no file at 8 names × 2 branches** — real absence | Modified **MOVES4** for brake-wear PM modelling | 🔴 **No** — and **unlicensed**, so it cannot be used at all |
+| [stafforj/vehicle-PM-emission](https://github.com/stafforj/vehicle-PM-emission) | 1 | **GPL-3.0** | **35,149 B** / `1ebbd3e34237`, complete grant (`TERMS AND CONDITIONS` ×2, correct closing line) | Large-eddy simulation of flow around a braking vehicle, PM as a passive scalar | 🔴 **No** — dispersion field, not emitted mass. ⚠️ **+28 B vs this fleet's published canonical 35,121 B (`G1083-6`)** |
+| [Msturroc/NEE_abm](https://github.com/Msturroc/NEE_abm) | 0 | **MIT** | **1,070 B** / `a078e7506710`, in band | Julia agent-based model of non-exhaust PM at an urban intersection | 🔴 **No** — ambient concentration at a junction |
+| [GaneshDola-Dev/Bionic_brake_dust_collector](https://github.com/GaneshDola-Dev/Bionic_brake_dust_collector) | 0 | **MIT** | **1,071 B** / `56d9dcc96c89`, in band | A physical brake-dust collector (seashell/honeycomb geometry) | 🔴 **No** — **mitigation hardware**, it reduces the number rather than measuring it |
+| [eriettahaji-jpg/tyre-wear-ml-framework](https://github.com/eriettahaji-jpg/tyre-wear-ml-framework) | 0 | **MIT** | **1,077 B** / `fd77e723968d`, in band | ML framework for tyre-wear prediction | 🔴 **No** — adjacent plane (`pase 31` tyres), included because Euro 7 regulates both together |
+
+**8 repositories, all live, all real.** 🥇 **The layer's defining number is in the last column: eight
+rows, zero conformance.** This is not an empty layer and not a licence minefield — it is the first
+layer in thirty passes that is **well populated by people solving a neighbouring problem**.
+
+### 🥇 The two rows a studio must not read off the badge
+
+**`atmoschem/vein` — the API says `NOASSERTION`, the bytes say MIT, and the bytes win.** Its 62-byte
+`LICENSE` contains only `YEAR: 2018` and
+`COPYRIGHT HOLDER: SERGIO ALEJANDRO IBARRA ESPINOSA`; the licence NAME is in `DESCRIPTION`
+(`License: MIT + file LICENSE`). That is **CRAN convention, not obscurity**, and it generalises: **5 of
+5** R packages tested read `NOASSERTION` while being MIT, including **`tidyverse/ggplot2` (7,034★)**,
+`tidyverse/dplyr` (5,090★) and `r-lib/testthat` (945★) — **13,149★ of MIT code invisible to a
+one-field filter** (`N342`). ⇒ **A repository with a root `DESCRIPTION` file needs the two-file read.
+`P608` does it in 32 assertions.**
+
+**`USEPA/EPA_MOVES_Model` — the API says `NOASSERTION` and it is RIGHT, for a reason the API cannot
+show you.** 183 bytes naming "the GPL" with **no version**. 🔴 **GPL-2.0 is incompatible with
+Apache-2.0; GPL-3.0 is compatible. The character the file omits is the one that decides whether the
+US regulator's own brake-wear code may enter an Apache-2.0 stack** (`N343`). ⇒ **This row cannot be
+resolved by reading. It is a question for the owner, and that is a deliverable.**
+
+### Carried forward and re-verified this pass — the general substrate
+
+| repo | ★ | licence | role |
+|---|---|---|---|
+| [commaai/opendbc](https://github.com/commaai/opendbc) | 3,646 | **MIT** (1,059 B / `8784798b9dfd`) | Python API for vehicle CAN buses; the practical signal layer |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | 454 | **MPL-2.0** | The industry's signal vocabulary (VSS). 🔴 **Contains no brake-particulate signal — because none exists on any bus (`N341`)** |
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | 86 | **Apache-2.0** | In-vehicle VSS server in Rust; where a vehicle signal lawfully lands |
+| [eclipse-kuksa/kuksa-can-provider](https://github.com/eclipse-kuksa/kuksa-can-provider) | 14 | **Apache-2.0** | CAN → VSS feeder for the databroker |
+| [eclipse-velocitas/vehicle-app-python-sdk](https://github.com/eclipse-velocitas/vehicle-app-python-sdk) | 10 | **Apache-2.0** | SDK for writing vehicle apps against VSS |
+
+📌 **Note what the VSS row means for this plane: the vocabulary that defines what a vehicle can report
+has no entry for brake particulate mass, and that is correct — the quantity is not observable in the
+vehicle. Any proposal promising "real-time brake-emissions monitoring" is promising a signal that does
+not exist.**
 
 ## 🧠 Added 2026-12-08 (**twenty-third pass**, pase 33) — **Layer AI: the driver-state-monitoring substrate**, and it is the **first layer in this KB where every permissive base is permissive on the CODE and silent on the WEIGHTS**
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,47 @@ updated: 2026-12-11
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🫧 New on 2026-12-12 (**thirtieth pass**, pase 40) — the **brake-particle (brake PM₁₀)** plane: **the agent tier on this plane is EMPTY, and saying so is the finding** — while the general automotive agent tier below was re-verified repo by repo, and **two of its best-known members carry licences nobody can act on**
+
+**Why the plane has no agents.** A brake PM₁₀ number is produced by a **dynamometer in a test house**,
+not by software in a vehicle. There is no bus signal for "grams of brake dust", so there is nothing for
+an in-vehicle agent to read and nothing for a fleet agent to aggregate. **The compliance artefact is a
+test report.** Searched and found nothing agent-shaped: `UN R179` **0** repositories,
+`GTR 24 brake` **0**, `PM10 brake` **0**, `brake emission factor` **0** (controls
+`brake particulate zebra quixote pelican p1083` **0**, `automotive brake unicorn quantum p1083` **0**,
+both run before any count was recorded). 📌 **The five repositories that do measure brake PM are
+MODELS, not agents, and they are catalogued in `repos/foundations.md` under Layer AN — where they
+belong, because a studio builds *on* them rather than *calls* them.**
+
+### The general automotive agent tier — re-verified 2026-12-12, every row read from the API
+
+> **Method.** Liveness by `git ls-remote` (**31 of 31 LIVE**, invented control **DEAD**). Metadata from
+> `gh api -X GET search/repositories -f q='repo:owner/name'`. 🔴 **`curl -sI` on `github.com` returned
+> **403 for all 31**, live or not — it is not a liveness test in this harness and never was (`N351a`).**
+> 🔴 **`gh api repos/{owner}/{repo}` still 403s for unattached repositories — 19th consecutive
+> confirmation.** Licence column = what the API reports; where that is wrong, the row says so.
+
+| agent / model | repo | licence (API) | ★ | last push | what it is |
+|---|---|---|---|---|---|
+| openpilot | [commaai/openpilot](https://github.com/commaai/openpilot) | **MIT** | 64,380 | 2026-12-12 | Driver-assistance / robotics OS; lane centering + ACC on 300+ car models. Licence byte-read: **1,059 B** / `e887da78698c` |
+| sunnypilot | [sunnypilot/sunnypilot](https://github.com/sunnypilot/sunnypilot) | **MIT** | 2,216 | 2026-12-12 | openpilot fork with a different tuning/feature policy; actively maintained |
+| Apollo | [ApolloAuto/apollo](https://github.com/ApolloAuto/apollo) | **Apache-2.0** | 26,943 | 2026-12-11 | Full autonomous-driving platform (perception → planning → control) |
+| CARLA | [carla-simulator/carla](https://github.com/carla-simulator/carla) | **MIT** | 14,801 | 2026-12-12 | Simulator for AV research; the standard scenario harness. Licence **1,133 B** / `4113e862a20d` |
+| Autoware | [autowarefoundation/autoware](https://github.com/autowarefoundation/autoware) | **Apache-2.0** | 12,310 | 2026-12-10 | Meta-repository for the Autoware AD stack. ⚠️ **It is a submodule shell — `search/code` for `brake` inside it returns 0 (`N351d`); the code lives in sibling repos** |
+| automotive skills suite | [jherrodthomas/automotive-skills-suite](https://github.com/jherrodthomas/automotive-skills-suite) | **MIT** | 2,880 | 2026-10-16 | 100+ installable agent skills for automotive engineering areas incl. ISO standards work. **The closest thing on this list to an agentic layer a studio can drop in** |
+| DI-drive | [opendilab/DI-drive](https://github.com/opendilab/DI-drive) | **Apache-2.0** | 638 | 2025-03-13 | Decision-intelligence platform for AD simulation. ⚠️ **No push in ~21 months — treat as a reference, not a dependency** |
+| DriveZero | [XiaomiAutoL3/DriveZero](https://github.com/XiaomiAutoL3/DriveZero) | 🔴 **none** | 155 | 2026-10-26 | End-to-end driving "beyond human demonstrations". 🔴 **No licence file: published, not licensed. Unusable commercially until the owner adds one** |
+| LMOS runtime | [eclipse-lmos/lmos-runtime](https://github.com/eclipse-lmos/lmos-runtime) | ⚠️ `NOASSERTION` | 47 | 2026-12-11 | Dynamic agent routing and conversation handover; the Eclipse answer to vendor-hosted agents. ⚠️ **Licence not byte-read this pass (`G1083-7`)** |
+| nuScenes devkit | [nutonomy/nuscenes-devkit](https://github.com/nutonomy/nuscenes-devkit) | ⚠️ `NOASSERTION` | 2,832 | 2026-08-06 | Devkit for the nuScenes AV dataset. 🔴 **Believed non-commercial terms — if so, a hard blocker on a 2,832★ artefact. NOT verified this pass (`G1083-7`)** |
+| CarDash | [surendranb/CarDash](https://github.com/surendranb/CarDash) | **MIT** | 63 | 2026-08-03 | AI-assisted OBD2 dashboard/assistant; small but genuinely agentic over live vehicle data |
+| Automotive-AI | [Eloquent-Algorithmics/Automotive-AI](https://github.com/Eloquent-Algorithmics/Automotive-AI) | **MIT** | 38 | 2025-05-03 | Voice assistant for mobile auto-service operations. ⚠️ Last push 2025-05 |
+
+**12 rows, 12 real repositories, 12 live URLs.** 🥇 **The commercially useful split: 7 are MIT or
+Apache-2.0 and buildable today; 1 has no licence at all; 2 read `NOASSERTION` and need a human before
+a proposal names them; 2 are maintained-stale.** 📌 **The two `NOASSERTION` rows are exactly the trap
+`N342`/`N343` is about — the field is one value covering opposite truths, so a row that reads
+`NOASSERTION` is a question, never an answer.**
 
 ## 🧠 New on 2026-12-08 (**twenty-third pass**, pase 33) — the **driver-state monitoring** plane (DDAW + ADDW): the first plane in this KB whose regulated output is an **inference about a human being**, and the first where **the binding licence is on the WEIGHTS and is not in a licence file at all**
 

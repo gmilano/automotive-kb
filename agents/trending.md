@@ -1,12 +1,55 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-12 (thirtieth pass, pase 40) — the brake-particle agent tier: **there is no agent tier, and the reason is physical — there is no bus signal for brake dust, so the compliance artefact is a test-house report and there is nothing for an agent to read**
+
+> **Plane:** the mass of PM₁₀ a vehicle's brakes shed per kilometre. **Reg. (EU) 2024/1257** (Euro 7)
+> for the limit; **UN GTR No. 24**, replaced for M1/N1 by **UN R179** via **Del. Reg. (EU) 2026/1214**
+> (9 June 2026), for the method. **Limits live for new types since 2026-11-29.**
+
+**The zero, with its controls.** `UN R179` **0** repositories · `GTR 24 brake` **0** ·
+`PM10 brake` **0** · `brake emission factor` **0**. Negative controls, both run **before** any count
+above was recorded: `brake particulate zebra quixote pelican p1083` **0** and
+`automotive brake unicorn quantum p1083` **0**. Invented repository `gmilano/definitely-not-real-p1083`
+correctly **DEAD** by `git ls-remote`.
+
+🥇 **Why this zero is different from the last five.** `pase 36` was gated by price, `pase 37` by
+accreditation, `pase 38` by a definition; `pase 39` broke the streak with a conforming MIT
+implementation. **Here nothing is gated at all** — UN R179 and GTR 24 are published free — and there
+is still nothing agent-shaped, **because the quantity is not observable in the vehicle**.
+[COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification)
+(MPL-2.0, 454★) has **no brake-particulate signal**, and that is correct rather than an omission.
+🔴 **Any proposal promising "real-time brake-emissions monitoring" is promising a signal that does not
+exist.**
+
+**What exists instead — five models, zero conforming.** Catalogued in full in `repos/foundations.md`
+(Layer AN): a modified **MOVES4** inventory, a Julia **agent-based intersection model**, a
+**large-eddy simulation**, and two **city-scale emission inventories**. 🔴 **Every one measures brake
+PM in the wrong unit, over the wrong cycle, for the wrong scope — the fourteenth gate type, the
+UNIT gate (`N341`).**
+
+**The general automotive agent tier, re-verified repo by repo on 2026-12-12** (full table with stars,
+licences and push dates in `agents/top.md`): **12 live repositories — 7 buildable today under MIT or
+Apache-2.0** (`commaai/openpilot` 64,380★ · `ApolloAuto/apollo` 26,943★ ·
+`carla-simulator/carla` 14,801★ · `autowarefoundation/autoware` 12,310★ ·
+`jherrodthomas/automotive-skills-suite` 2,880★ · `sunnypilot/sunnypilot` 2,216★ ·
+`opendilab/DI-drive` 638★), **1 with no licence at all** (`XiaomiAutoL3/DriveZero`, 155★ — published,
+not licensed), **2 reading `NOASSERTION`** (`nutonomy/nuscenes-devkit` 2,832★, believed
+non-commercial; `eclipse-lmos/lmos-runtime` 47★ — **neither byte-read, `G1083-7`**), and **2
+maintained-stale** (`opendilab/DI-drive` last push 2025-03-13, `Eloquent-Algorithmics/Automotive-AI`
+2025-05-03). ⚠️ **`autowarefoundation/autoware` is a submodule shell: `search/code` for `brake` inside
+it returns `0` (`N351d`).**
+
+📌 **The agent-tier lesson of this pass is a licence lesson, not a capability one: two of the twelve
+best-known artefacts in automotive AI cannot be put in a proposal until a human reads their licence
+bytes, and one of them has 2,832 stars.**
 
 ## 2026-12-11 (twenty-ninth pass, pase 39) — the mandated minimum-sound (AVAS) agent tier: **the regulated quantity finally HAS a conforming open implementation — it is MIT, it has ZERO stars, it was pushed seven days ago, and it passes by declining to meet the EU's pitch-shift rate**
 

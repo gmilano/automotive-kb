@@ -1,12 +1,125 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-12 (thirtieth pass, pase 40) — the brake-particle substrate: **`license.spdx_id` is systematically WRONG for an entire language ecosystem — 5 of 5, 13,149★ of genuinely MIT code, `ggplot2` included — and systematically RIGHT, on the same plane, for a 183-byte file that names "the GPL" with no version. `NOASSERTION` causes #8 and #9, in one pass, pointing opposite ways**
+
+> **Method.** Liveness `git ls-remote` (**31/31 LIVE**; invented control **DEAD**). Metadata
+> `gh api -X GET search/repositories -f q='repo:owner/name'`. Licences **byte-read** from
+> `raw.githubusercontent.com` with `curl -sS -f -w '%{http_code}'` compared to `200`.
+
+### 🥇🥇🥇 `NOASSERTION` cause #8 — the CRAN split grant, and it is the first cause that belongs to a LANGUAGE rather than to an author
+
+| repo | ★ | `spdx_id` | `LICENSE` | `DESCRIPTION` | truth |
+|---|---|---|---|---|---|
+| `tidyverse/ggplot2` | 7,034 | 🔴 `NOASSERTION` | **57 B** | `License: MIT + file LICENSE` | **MIT** |
+| `tidyverse/dplyr` | 5,090 | 🔴 `NOASSERTION` | **43 B** | `License: MIT + file LICENSE` | **MIT** |
+| `r-lib/testthat` | 945 | 🔴 `NOASSERTION` | **46 B** | `License: MIT + file LICENSE` | **MIT** |
+| `atmoschem/vein` | 51 | 🔴 `NOASSERTION` | **62 B** / `4afdb6ec62bc` | `License: MIT + file LICENSE` | **MIT** |
+| `atmoschem/eixport` | 29 | 🔴 `NOASSERTION` | **62 B** | `License: MIT + file LICENSE` | **MIT** |
+
+`atmoschem/vein`'s entire `LICENSE`, read verbatim: `YEAR: 2018` /
+`COPYRIGHT HOLDER: SERGIO ALEJANDRO IBARRA ESPINOSA`. **That is a copyright stanza, not a grant.** The
+licence NAME lives in `DESCRIPTION`. ⇒ **The grant is split across two files and neither is a grant
+alone, so the classifier is behaving correctly on each file and wrongly on the repository.**
+🥇 **Because the cause is a packaging convention, it is PREDICTABLE FROM THE FILE TREE: a root
+`DESCRIPTION` file means `spdx_id` is unreliable, before anything is read.** ⚠️ **Tested on 5
+packages only — the claim deserves a 50-repo census and it would be cheap (`G1083-10`).**
+
+### 🥇🥇 `NOASSERTION` cause #9 — unversioned incorporation by reference, and the classifier is CORRECT for the fifth time
+
+`USEPA/EPA_MOVES_Model` (109★), **`License.txt`, 183 B / `13b2763849f4`, two lines**, read in full:
+`Copyright U.S. Environmental Protection Agency` ·
+`Licensed for use pursuant to the GNU General Public License (GPL)` ·
+`For information about the GPL see http://www.gnu.org/licenses/gpl.html`.
+Keyword scan: `Permission is hereby granted` **0** · `TERMS AND CONDITIONS` **0** · `MIT` **0** ·
+`Apache` **0** · `GNU` **2**. 🔴 **No version.** ⇒ **GPL-2.0 is incompatible with Apache-2.0 and
+GPL-3.0 is compatible, so the single character the file omits is the one a combination decision needs.
+The classifier's refusal is right; its silence about *why* is the whole problem.** Recipe `P613`
+escalates it; `P608` classifies it.
+
+### 🥇 Size is not an identity — and the mechanism is now decomposed to two characters
+
+`pase 36` found two authentic Apache-2.0 files of **identical 11,357 B** with **different hashes** and
+could not explain it. Closed here on a clean pair: `commaai/openpilot` (**1,059 B** / `e887da78698c`)
+and `commaai/opendbc` (**1,059 B** / `8784798b9dfd`) — same organisation, same licence, same byte
+count, different md5. `diff` returns **one line**: `Copyright (c) 2018` vs `Copyright (c) 2020`.
+⇒ **Two characters, identical length because both years are four digits, zero semantic difference.
+Hash inequality is not a semantic difference and byte-count equality is not identity.**
+
+### MIT band holds a fourteenth consecutive industry — and a second band appears beneath it
+
+Six authentic full-text MIT grants: `commaai/openpilot` **1,059** · `commaai/opendbc` **1,059** ·
+`Msturroc/NEE_abm` **1,070** / `a078e7506710` · `GaneshDola-Dev/Bionic_brake_dust_collector` **1,071** /
+`56d9dcc96c89` · `eriettahaji-jpg/tyre-wear-ml-framework` **1,077** / `fd77e723968d` ·
+`carla-simulator/carla` **1,133** / `4113e862a20d`. **All inside 1,048–1,184 B.**
+🥇 **And the CRAN stanzas are a SECOND, NON-OVERLAPPING BAND: 43, 46, 57, 62, 62 B** — roughly 17–27×
+below the grant band. ⇒ **A file that size is not a short MIT; it is not a grant at all.** A size test
+alone separates "grant" from "stanza", which is what makes `P608` implementable.
+⚠️ `stafforj/vehicle-PM-emission`'s GPL-3.0 file is **35,149 B** / `1ebbd3e34237` against the
+**35,121 B** this fleet published as canonical — **+28 B**, uninvestigated. **One of the two figures is
+wrong (`G1083-6`).**
+
+### 🔴 Four instrument defects, all cheap to avoid
+
+- **(a) `curl -sI https://github.com/…` returned 403 for 31 of 31 repositories, every one of which
+  exists.** `git ls-remote` returned **LIVE 31/31** and **DEAD** for the invented control. **The two
+  instruments are fully dissociated on one sample.** ⇒ This KB's 2026-11-13 note now has its strongest
+  form: **`curl -sI` cannot verify a GitHub URL in this harness, so a pass that "verified URLs" that
+  way verified nothing.** 📌 **Use `git ls-remote`. It discriminates.**
+- **(b) `raw.githubusercontent.com` is CASE-SENSITIVE.** EPA's file is **`License.txt`**; a sweep of
+  `LICENSE`/`LICENSE.txt`/`license.txt` × `main`/`master` — **16 requests, 16 silent 404s** — would
+  have been published as "no licence file". Found only via `search/code … filename:LICENSE`.
+  **Ninth probe name, and the first that is a CASE variant rather than a new name.**
+- **(c) `search/repositories` returned 422 for `openremote/openremote`**, which `git ls-remote`
+  confirms **LIVE**. **Fourth confirmation that 422 cannot establish absence** ("do not exist **OR**
+  you do not have permission").
+- **(d) The `OR` defect reproduces 3 of 3** on this corpus: `commaai/openpilot` `45`→**0**,
+  `carla-simulator/carla` `167`→**0**, `ApolloAuto/apollo` `438`→**0** on appending
+  ` OR zzqxwzpelican1083`. **So it is the instrument's defect, not education's corpus.**
+  ⚠️ **A fourth case was VOID and the positive control caught it:**
+  `autowarefoundation/autoware` returned **0 on the baseline** (submodule shell), so its `0`→`0`
+  proves nothing. 📌 **One query per term, and a positive token control per repository.**
+
+### ⛔ Noise series #127–#133 — fleet-wide counter adopted, local series left intact
+
+⚠️ **This KB's own local noise series closed at `#41`. The fleet counter stood at `#127` next-available
+(`education` closed at `#126`), and `127 > 41`, so the fleet counter is adopted — there is no collision
+and this file's local `#1`–`#41` history stays valid as written.** Last-used this pass: **`#133`**.
+
+| # | query | repos | top-5 on-plane | mechanism |
+|---|---|---|---|---|
+| #127 | `WLTP-Brake` | **4** | 🔴 **0 / 4** | Hyphen split → four EV-powertrain Simulink models (regenerative braking) |
+| #128 | `Euro 7` | **346** | 🔴 **0 / 5** | A crypto audit repo, a FOSS4G conference site, a EuroPython talk, a Drupal theme, `euromap77` |
+| #129 | `R179` | **15** | 🔴 **0 / 5** | **Numeric prefixing**: `R1791…`, `assets-r17986`, `assets-r17900`. 🔴 **Top hit is `maher3100/r179`, a GTA San Andreas CAR MOD — on-industry, off-plane, the worst case** |
+| #130 | `brake particulate emissions` | **1** | 🔴 **0 / 1** | The one hit is a *hardware dust collector* — mitigation, not measurement |
+| #131 | `non-exhaust emissions` | **5** | 🟡 **3 / 5** | The plane's best query, and still none conforming |
+| #132 | `PM10 brake` | **0** | — | True zero |
+| #133 | `brake emission factor` | **0** | — | True zero |
+
+🟢 **Negative controls `brake particulate zebra quixote pelican p1083` **0** and
+`automotive brake unicorn quantum p1083` **0**, both run BEFORE any number above was recorded;
+invented repo `gmilano/definitely-not-real-p1083` correctly **DEAD** by `ls-remote`.**
+🥇 **The vocabulary law gains a case: `#129` shows a REGULATION NUMBER is as bad as a setting name.
+`education` found the product name clean and the field name catastrophic; here the law's own
+designation is catastrophic, and worse than a random string, because its noise LOOKS automotive.**
+
+### ✅ Recipe `P608` written and EXECUTED
+
+`compose/code/p1083-grant-resolver/` — `grant_resolver.py` (**9,169 B**, md5 `8ca3f407c2a1`) and
+`grant_resolver_test.py` (**6,465 B**, md5 `77c3b7d29645`), standard library only, run under
+`python3 -I`: **PASS=32, FAIL=0**, 11 repositories classified from measured bytes, **9 mutation
+controls**. ⚠️ **`python3 -I` strips the script's directory from `sys.path`** — both files do
+`sys.path.insert(0, dirname(abspath(__file__)))`. 🥇 **The guard that matters: `mutate()` asserts the
+mutation LANDED before the verdict is interpreted, and both of its failure modes were themselves
+tested (absent anchor, and a no-op replacement) — because a mutation that does not apply is
+indistinguishable from a resolver that does not care.**
 
 ## 2026-12-11 (twenty-ninth pass, pase 39) — the minimum-sound substrate: **the licence classifier clears the file with UNFILLED template placeholders and rejects the one with a correct grant — `NOASSERTION` cause #7, and it is CORRECT for the fourth time**
 
