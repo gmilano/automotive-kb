@@ -15,6 +15,67 @@ updated: 2026-12-12
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🛣️ New on 2026-12-12 (thirty-first pass, pase 41) — the **lane-keeping conformance** category: the platform tier is **not empty, and what occupies it belongs to the VOLUNTARY scheme** — the assessing body ships its own rating model as Apache-2.0 while the mandatory type-approval test has no platform, no product and no open implementation
+
+**The category a studio would expect here** is an ELKS homologation-evidence manager: load
+a test run, check it against Reg. (EU) 2021/646's criteria, emit the type-approval pack.
+**It does not exist, open or closed, and this pass could not find a commercial one
+either** (`G1084-7`).
+
+### What DOES occupy the tier — verified 2026-12-12, every row resolved live
+
+| platform | repo / home | ★ | licence | what it manages | scheme |
+|---|---|---|---|---|---|
+| **Euro NCAP 2026 rating model** | `github.com/Euro-NCAP/euroncap_rating_2026` | 6 | **Apache-2.0** | the 2026 Lane Departure scoring matrices, verification-test-outcome → score mapping, lateral-velocity bands | **VOLUNTARY** (consumer rating) |
+| **eu-law-lean** | `github.com/ValentinStrach/eu-law-lean` | 17 | **Apache-2.0** | GSR2 applicability: does row C3 bind this vehicle, from when | mandatory (**scope only, not performance**) |
+| **Autoware ADAS dashboard** | `github.com/autowarefoundation/adas-dashboard` | 27 | **Apache-2.0** | ADAS recordings + review UI | neither — engineering tooling |
+| **legalize-eu** | `github.com/legalize-dev/legalize-eu` | 39 | `NOASSERTION` | the regulation's text as versioned Markdown | mandatory (**text only**) |
+| **air-gapped-legal-mind** | `github.com/automotive-ai/air-gapped-legal-mind` | 6 | **MIT** | offline legal-document corpus; holds `32021R0646R01` | mandatory (**text only**) |
+
+🥇🥇🥇 **THE CATEGORY'S DEFINING FACT: THE OPEN PLATFORM TIER SERVES THE SCHEME THAT IS NOT
+BINDING.** Euro NCAP is voluntary — a star rating on a poster, with real commercial force
+and no legal force. Reg. (EU) 2021/646 decides **market access**. **The body that runs the
+voluntary scheme publishes its scoring model, versioned, Apache-2.0, maintained
+(2026-12-03). The mandatory scheme's conformance test is published by nobody.**
+⇒ **For a studio this is the clearest platform-tier opportunity on any plane in this KB,
+because the hard part is already open: the criteria, the matrices and the scoring shape all
+exist — against the wrong scheme.** Recipe `P615` ports the shape; `P617` is the gate.
+
+⚠️🔴 **AND DO NOT PORT THE NUMBERS.** Euro NCAP bands lateral **velocity** (`0.3 m/s`,
+7 occurrences in `data_model.py`). 2021/646 gates lateral **excursion** (`0.3 m` past the
+marking, at `72 km/h ± 1`, override `≤ 50 N`). **Same numeral `0.3`, different dimension.**
+A port that carries the structure and keeps the constants produces a conformance tool that
+is confidently wrong. `unit_conflation()` in `compose/code/p1084-layer-gate/` refuses the
+comparison; 11 assertions cover it.
+
+### What a studio can actually customise here, by region
+
+- **EMEA** — the only region with the duty, the number and the method. Start from
+  `eu-law-lean` for **scope** (who, when) and Euro NCAP's model for **shape** (how a test
+  outcome becomes a verdict). Build the 2021/646 criteria layer; it is the missing piece.
+- **North America** — **no federal lane-keeping mandate exists**, so there is no
+  conformance product to build. The sellable work is the **licence-and-terms determination
+  on `commaai/*`**: `MIT` in the field, binding conditions in `docs/SAFETY.md`, enforced by
+  server ban and trademark. Any US fleet or supplier building on openpilot needs that
+  written down, and `spdx_id` will not produce it.
+- **APAC** — **`GB 47955-2026`, China's first mandatory national standard for L2 combined
+  driving assistance, was released 2026-06-27 and takes effect 2027-01-01** for M and N
+  categories, with a `basic single-lane assisted driving` class. ⇒ **A platform-tier
+  category opens in APAC in nineteen days and has no open member.** ⚠️ Its clause-level
+  requirements were **not** obtained (`G1084-4`).
+- **LATAM** — no instrument found (`G1084-10`). The region's contribution here is
+  **supply**: `LaneATT`, MIT, authored at UFES Brazil per its own README. **The LATAM
+  argument on this plane is "you already build the perception layer", not "you inherit the
+  duty".**
+
+### ⚠️ Declared on this section
+
+**No platform was installed or run** (`G1084-2`). **`G1081-6` — the installed-base figures
+for the non-Moodle platforms inherited from `education` — remains open for a third
+consecutive pass and was again not touched** (`G1084-11`); it is unrelated to this plane,
+which is precisely why it keeps being skipped, and it should be scheduled on a pass that
+does not pick a new plane.
+
 ## 🫧 New on 2026-12-12 (thirtieth pass, pase 40) — the **brake-particle compliance** category: the platform tier for this duty is **ZERO**, and the zero is not a gap in open source — **it is a gap in the market**, because the thing a platform would manage is a dynamometer booking and a PDF
 
 **What a platform would have to do, and why none exists.** Euro 7's brake PM₁₀ duty produces exactly

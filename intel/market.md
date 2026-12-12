@@ -10,6 +10,89 @@ updated: 2026-12-12
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🛣️ What changed on 2026-12-12 — thirty-first pass (pase 41, the **mandated emergency-lane-keeping (ELKS / LDWS + CDCF)** plane: the first plane in this KB where open supply is **abundant** — 64,383★ under MIT, pushed the day of the pass — and the duty is **still unmet**, because supply is **stratified** into four populated layers that no artefact bridges; plus the fleet's most-cited licence constant proved **unreproducible and wrong by a uniform `+3 B`**, the licence field proved **right 9 times out of 9** for the first time in six passes, and APAC proved to **draft rather than adopt**, breaking a sixteen-pass line of this KB)
+
+**The duty.** Every new vehicle sold in the EU must **warn** when it drifts over a lane
+marking and then **steer itself back**. Instruments: **Reg. (EU) 2019/2144** (GSR2) for the
+obligation · **Commission Implementing Reg. (EU) 2021/646 of 19 April 2021** for the
+type-approval procedure · **UN R79** for the corrective steering function. ELKS is formally
+**LDWS + CDCF**. New M1/N1 types from **2022-07-06**; **all new vehicles since July 2024**.
+The regulated quantity is a **lateral trajectory under a prescribed test**: warning and
+correction no later than **0.3 m** past the marking, at **72 km/h ± 1 km/h**, overridable
+at **≤ 50 N**. ⚠️ **All of that is secondary-sourced — `eur-lex.europa.eu`, `unece.org`,
+`static.nhtsa.gov` and `www.sac.gov.cn` all returned `connect_rejected, HTTP 403`
+(`N364`, `G1084-1`), seventeenth consecutive pass. The sources even conflict on whether
+dashed markings must be detected (`G1084-3`).**
+
+🥇🥇🥇 **HEADLINE ONE — THE FIRST GATE MADE OF ABUNDANCE.** Every plane from `pase 35` to
+`pase 39` measured open supply at or near zero; `pase 40` found it non-zero and
+mis-specified. **This plane has four layers, all populated, all permissive, none
+connected:**
+
+| layer | artefact | ★ | licence | produces |
+|---|---|---|---|---|
+| FUNCTION | `commaai/openpilot` | 64,383 | MIT | the steering correction itself |
+| SIGNAL | `commaai/opendbc` | 3,647 | MIT | the OEM system's state on the bus |
+| LAW | `ValentinStrach/eu-law-lean` | 17 | Apache-2.0 | **GSR2 in Lean 4** — who the duty binds, from when |
+| EVIDENCE | `Euro-NCAP/euroncap_rating_2026` | 6 | Apache-2.0 | a score from a test outcome |
+
+🔴 **No artefact spans two layers, and the one output a type approval consumes — "this
+vehicle passed the 2021/646 test" — is produced by none of them.** ⇒ **Open supply here is
+not missing. It is DISCONNECTED, and every bridge is buildable from permissively-licensed
+parts that already exist.** That is the engagement: six recipes, `P614`–`P619`. **And note
+the star gradient — 64,383 → 3,647 → 17 → 6: attention runs inversely to proximity to the
+duty, monotonically, so a star-ranked search returns the one layer that cannot produce the
+compliance artefact (`N354`).**
+
+🥇🥇🥇 **HEADLINE TWO — THE OPEN WORLD PUBLISHED THE VOLUNTARY TEST AND NOT THE MANDATORY
+ONE.** `Euro-NCAP/euroncap_rating_2026` is the **assessing body's own GitHub account**,
+Apache-2.0, pushed **2026-12-03**, and its `crash_avoidance/data_model.py` (31,331 B) holds
+the 2026 **Lane Departure** scoring matrices, a `SCORE_FROM_VERIFICATION_TEST_OUTCOME` map
+and lateral-velocity bands of `0.3 / 0.4 / 0.5 / 0.6 m/s`. **Euro NCAP is voluntary and
+decides stars; Reg. (EU) 2021/646 is mandatory and decides whether a car may be sold — and
+has no open implementation.** ⇒ **The scheme with no legal force is the one that open-sourced
+its test.** ⚠️ **And the two share the numeral `0.3` in different dimensions — `0.3 m/s` of
+lateral VELOCITY against `0.3 m` of lateral EXCURSION. Second consecutive pass where the
+unit is the trap; a port that keeps the structure and the constants is confidently wrong
+(`N359`).**
+
+🥇🥇 **HEADLINE THREE — THE PLANE'S FLAGSHIP NAMES ONE BODY OF LAW, AND IT IS THE WRONG
+ONE.** Repository-scoped census of `commaai/openpilot`: **`FMVSS` → 1** and
+**`ELKS` / `"2021/646"` / `"R79"` / `"2019/2144"` → 0, 0, 0, 0.** Its `docs/SAFETY.md` says
+it is *"developed in good faith to be compliant with FMVSS requirements"* — **and no US
+federal lane-keeping mandate exists.** ⇒ **Oriented to the jurisdiction that does not ask,
+silent on the four instruments that do.** 🔴 **And its binding terms are not licence terms
+at all:** the `LICENSE` is 1,059 B of bare MIT with **zero** mentions of safety or roads,
+while `docs/SAFETY.md` prohibits trademark use, **requires a fork to preserve the full
+safety test suite**, and warns that non-compliance *"will get you and your users banned
+from comma.ai servers"*. **Enforcement is by service-access revocation and trademark —
+contract law. `spdx_id = MIT` is entirely true and entirely insufficient (`N356`).**
+
+🥇🥇🥇 **HEADLINE FOUR — AND IT IS NOT ABOUT THIS PLANE: THE FLEET'S MOST-CITED LICENCE
+CONSTANT IS WRONG BY A UNIFORM `+3 B`.** The published Apache-2.0 operative grant
+(`9,986 B / b3d6253ef414`, carried since `p1079` with a standing instruction to execute it
+before citing it) measures **`9,989 B / b5f751827d25`** on four independent files, two of
+them raw sizes the fleet cited as its own confirmations. **All 64 combinations of the
+published rule's own knobs were enumerated: `9,986` is reachable from none of them**, so
+this is not a documentation gap. 🥇 **The substance survives: the mutated lineage is off by
+the same `+3 B`, the published `+6 B` delta reproduces to the byte, and the three mutations
+reproduce exactly.** ⇒ 📌 **A uniform offset is the most dangerous error a shared constant
+can carry, because every comparison made with it still succeeds. Publish a DELTA, or publish
+the INPUT beside the output (`N360`).** Executable, `PASS=68 FAIL=0`, offline:
+`compose/code/p1084-layer-gate/`.
+
+🌍 **THE REGIONAL READ, AND TWO OF THE FOUR REGIONAL LINES OF THIS KB CHANGE.**
+• **EMEA is the only region with the duty, the number and the method**, and it supplies the
+two layers closest to compliance (`eu-law-lean`; Euro NCAP). • **NORTH AMERICA has no
+federal mandate for the function and supplies the two layers furthest from it** — the
+`commaai/*` stack — so the sellable work there is a **terms determination**, not a
+conformance product. • **APAC DRAFTED ITS OWN AND DID NOT ADOPT**: `GB 47955-2026`, China's
+first mandatory L2 standard, in force **2027-01-01**, nineteen days out. **This contradicts
+sixteen passes of this KB's APAC line (`N363`) and the sales line must change.**
+• **LATAM supplies again** — `LaneATT`, MIT, 700★, authored at **UFES, Brazil** per its own
+README, read from the bytes and not inferred from a username. **Second consecutive pass of
+the same inversion; two planes make a pattern, not a law (`G1084-12`).**
+
 ## 🫧 What changed on 2026-12-12 — thirtieth pass (pase 40, the **mandated brake-particle (brake PM₁₀ / Euro 7 / UN R179)** plane: the first plane in this KB whose open supply is **neither zero nor usable** — five repositories measure brake particulate matter and **none produces the regulated number**, because the gate is the **UNIT**; plus `license.spdx_id` proved **systematically wrong for an entire language ecosystem** and systematically **right** on the same plane for the opposite reason, and a published legal text found carrying **an unfilled `XX` placeholder** where its own date should be)
 
 **The duty.** A vehicle's **brakes** must shed no more than a stated mass of **PM₁₀ per kilometre**,
@@ -1488,6 +1571,34 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **North America supplies the two layers furthest from compliance and has no duty requiring them, so the sellable work here is a TERMS DETERMINATION rather than a conformance product**
+
+**No US federal lane-keeping mandate exists.** FMVSS does not require the function, and the
+plane's flagship artefacts are American: `commaai/openpilot` (64,383★, MIT),
+`commaai/opendbc` (3,647★), `commaai/panda` (1,715★). ⇒ **The region builds the function
+and is not asked to prove it.**
+
+🥇 **The engagement, and it is unusual because it is legal work priced as engineering.**
+`openpilot`'s `spdx_id` reads `MIT` and is correct; its `LICENSE` is 1,059 B of bare MIT
+with **zero** occurrences of `safety`, `road`, `certif` or `FMVSS`. The conditions that
+bind a forking supplier are in `docs/SAFETY.md`: **no trademark use, mandatory preservation
+of the full safety test suite with all tests passing, and a stated consequence — "banned
+from comma.ai servers".** ⇒ **Any US fleet, supplier or tier-1 building on this stack needs
+those terms written down with their enforcing mechanism named, and no licence scanner on the
+market will produce that document.** Recipe `P617`, executable.
+
+⚠️ **Live regulatory movement, named as a lead and not as a finding.** An NHTSA
+investigation document (`INOA-PE26007`) is reported to cover `comma three`, `comma 3X`,
+`comma four` and openpilot over **five crashes involving stopped or slow-moving vehicles**.
+**The host refused (`G1084-13`) and this pass did not read it.** A studio proposing this
+stack to a US client should resolve it first. Also unresolved for a second consecutive
+pass: the **California instrument effective 2026-07-01** that the Alliance for Automotive
+Innovation called "technically unworkable" — outcome unknown.
+
+📊 **Share-of-global-revenue estimates still conflict across houses — ~37.2% and ~39.7%
+appear in two different market reports read this pass** (`pase 40` recorded 36.8% / 39.7% /
+42%). **Quote the range or quote none; a single figure here is a vendor's figure.**
+
 #### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **North America has the authoritative model and no duty, and cannot license its own model**
 
 🔴 **There is no US federal brake-particulate limit.** EPA regulates exhaust; brake wear enters US
@@ -2827,6 +2938,42 @@ for Automotive Innovation pressing California to revise requirements **effective
 (carried forward).**
 
 ### EMEA
+
+#### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **the only region with a duty, a number and a method — and it supplies the two layers closest to compliance while the conformance artefact itself is published by nobody**
+
+**The duty is live and has been for some time**: GSR2 (**Reg. (EU) 2019/2144**) obliges it,
+**Reg. (EU) 2021/646** sets the type-approval procedure, **UN R79** governs the corrective
+steering function; new M1/N1 types from **2022-07-06**, **all new vehicles since July
+2024**. The criteria: warning **and** correction no later than **0.3 m** past the marking,
+test speed **72 km/h ± 1 km/h**, override **≤ 50 N**, constant visual failure warning,
+≥3 interventions in a rolling 180 s for the unintended-departure case. ⚠️ **Secondary
+sources throughout (`G1084-1`), and they conflict on dashed vs solid markings
+(`G1084-3`) — a difference that changes what a detector must do.**
+
+🥇🥇 **EMEA supplies the LAW layer, and it is the most interesting artefact this KB has
+tabled in several passes.** `ValentinStrach/eu-law-lean` (17★, **Apache-2.0**, pushed
+2026-12-12) formalises **GSR2 in Lean 4**: 69,200 B, **138 declarations**, built on the
+consolidated text **`02019R2144-20260802`** from CELLAR, enumerating all nine amending
+delegated regulations and corrigendum C1, with **Annex II row C3 (ELKS) and row C2 (LDWS)**
+and their applicability logic encoded (M1 ≤ 3,500 kg, N1 ≤ 2,500 kg, note-B dates above
+2,500 kg). ⇒ **"Does this duty bind this vehicle, and from when?" is an open,
+machine-checkable question today.** 🟢 **And it declares its own limits in its own source**
+— the LDWS-instead derogation is *"modelled as a flag without its own dates"*.
+🔴 **What it does not contain is the numbers: `0.3`, `72 km/h` and `50 N` appear nowhere. It
+formalises the obligation, never the performance test.**
+
+🥇 **The EMEA opportunity, stated plainly: build the criteria layer.** Scope exists
+(`eu-law-lean`), shape exists (Euro NCAP's published scoring model), the function exists
+(64,383★). **The 2021/646 criteria layer that turns a test run into a type-approval verdict
+does not exist, open or closed — and this pass could not find a commercial one either
+(`G1084-7`), so whether this is an open-source gap or a whole-market gap is unestablished.**
+Recipes `P614`, `P615`, `P617`.
+
+⚠️ **Moving parts worth watching, not arguing from:** the **EU AI Act's 2028 deadline for
+high-risk AI embedded in regulated products** (automotive among them) and CLEPA's standing
+argument that the AI Act must not duplicate the existing vehicle type-approval framework.
+PwC projects AI use across the automotive value chain rising from **47% today to 72% by
+2030** — a projection, not an observation.
 
 #### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **the duty is thirteen days old, its measurement method was swapped six months ago, and its own limit ladder has a five-year hole**
 
@@ -4397,6 +4544,40 @@ than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 
 
 ### APAC
 
+#### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **APAC DRAFTED ITS OWN AND DID NOT ADOPT — and that contradicts sixteen passes of this KB's own APAC line. The instrument binds in nineteen days.**
+
+🥇🥇🥇 **THE REGIONAL FINDING OF THE PASS.** For sixteen passes this KB has written that
+APAC "arrives by adoption rather than by drafting", or recorded "nothing found". On this
+plane that is **false**:
+
+| instrument | what it covers | released | in force |
+|---|---|---|---|
+| **`GB 47955-2026`** | **China's FIRST mandatory national standard for Level-2 combined driving assistance**, M and N categories, with a **`basic single-lane assisted driving`** class | **2026-06-27** | **2027-01-01** |
+| **`GB 44721-2026`** | Level 3 / Level 4 automated driving, M and N categories | 2026 | **2027-07-01** |
+| **`GB 44495`** | vehicle cybersecurity, mandatory for new type approvals | — | **January 2026** |
+
+Corpus presence confirmed, with controls: `"GB 47955"` → **77**, `"GB 44721"` → **159**,
+invented control `"GB 47955999"` → **0**. ⇒ **A mandatory lane-keeping-adjacent duty takes
+effect in China nineteen days after this pass, and the platform-tier category it creates has
+no open member.** Recipe `P618`.
+
+⚠️ **What this does NOT license anyone to say.** **The clause text was not obtained** —
+`www.sac.gov.cn` returned `connect_rejected, HTTP 403` (`G1084-4`). So: **the existence,
+the dates, the scope and the class name are secondary-sourced and consistent across
+sources; the requirements are not known in detail.** 📌 **Do not assume `GB 47955-2026` and
+Reg. (EU) 2021/646 are one duty in two dialects. Write the APAC brief as a question list
+for a Chinese test house, not as an answer.**
+
+🔴 **The APAC supply side is the weakest licence position on the plane.**
+`XiaomiAutoL3/DriveZero` (155★, end-to-end driving) has **no `LICENSE` file at all** — a
+direct byte read returns `HTTP 404` and `spdx_id` is `null`. **Not permissive, not
+copyleft: unlicensed, and therefore unusable by a studio at any price.** Also noted:
+reporting that **over 30% of urban transport in major APAC cities could involve autonomous
+vehicles by 2026** is a **forecast**, not an observation, and should not be quoted as one.
+🔴 **China beyond these standards, plus Japan's and Korea's own LDWS requirements, remain
+unmeasured** — Japan and Korea are 1958-Agreement parties and may reach the same duty by
+adoption, which this pass did not check (`G1084-4`).
+
 #### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **no APAC instrument was found, and this file does NOT claim there is none**
 
 🔴 **Declared gap, stated plainly: this pass did not find a brake-particulate limit in any APAC
@@ -5932,6 +6113,41 @@ global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai
 not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
 ### LATAM
+
+#### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **LATAM supplies the perception layer, for the SECOND consecutive pass of the same inversion — and the provenance is read from the bytes, not from a username**
+
+🥇🥇 **The region supplies, and the artefact is first-rate.** `lucastabelini/LaneATT` —
+**700★, MIT (1,071 B, byte-read), CVPR 2021** — is an attention-guided real-time lane
+detection model, i.e. **exactly the perception half of the LDWS the EU mandates.** Its own
+`README.md` credits six authors at **`inf.ufes.br`** and **`lcad.inf.ufes.br`** — the
+Universidade Federal do Espírito Santo and its high-performance computing laboratory.
+⚠️ **That is in-bytes institutional evidence. This KB does not infer region from a GitHub
+username, and `G1084-12` records that the regional provenance of the other bases on this
+plane was NOT established.**
+
+📌 **`pase 40` found LATAM supplying the brake-particle plane's only usable open artefact
+(`vein`, `eixport`, both MIT, both invisible to licence filters). This pass finds LATAM
+supplying the lane-keeping plane's perception layer.** ⇒ **Two consecutive planes, the same
+inversion. For twelve passes before them the LATAM leg was "you inherit the EU duty by
+exporting". That remains true and is now the WEAKER half of the LATAM story on evidence.**
+🔴 **Two planes are a pattern, not a law. The third decides it — and the honest version of
+the sales line is "the region already builds the hard perception layer", not "the region
+leads on compliance".**
+
+🔴 **No LATAM lane-keeping instrument was found, and absence was NOT established**
+(`G1084-10`). What was read, in summary only and from secondary sources: **Colombia**
+regulates the circulation of automated driving systems **up to SAE level 3**; **Brazil's AI
+bill** is expected to serve as the base for AV rules and a proposal described in one
+outlook would classify AVs as **high-risk AI systems** with risk-management, transparency,
+cybersecurity and human-supervision duties plus controlled testing spaces; **Brazil and
+Chile** are described as advancing on both technology and regulatory discussion; and the
+region has **no harmonised AI regime**, so privacy, consumer-protection, labour,
+cybersecurity and IP law are what currently shape deployment. ⚠️ **None of that is a
+lane-keeping instrument, and none of it was read in primary form.**
+
+⇒ **The engagement (`P619`): position the studio as the integrator that connects a
+LATAM-built detector to the EMEA duty for an exporting OEM, and credit the supply
+explicitly — because a licence filter will not.**
 
 #### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **the inversion — LATAM has no duty and OWNS the plane's only usable open artefact**
 
@@ -7564,6 +7780,44 @@ any of the nine on-plane hits or the six substrate bases. **Stated as a measurem
 ran, not as a claim about the region's capability.**
 
 ### Global
+
+#### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **the global shape is a duty in two unrelated drafting traditions, a function supplied in abundance by neither of their jurisdictions' obligations, and a conformance artefact nobody publishes**
+
+**The global structure of this plane, in four sentences.** The **EU** mandates the function
+and publishes neither its test nor its criteria in executable form. **China** mandates an
+adjacent function from **2027-01-01** under a **domestically drafted** standard
+(`GB 47955-2026`). The **United States** mandates nothing here and supplies the function at
+**64,383★ under MIT**. **Nobody, in any jurisdiction, publishes an artefact that turns a
+test run into a type-approval verdict.**
+
+🥇🥇 **The cross-cutting lesson, and it generalises past this plane: ABUNDANT SUPPLY AND AN
+UNMET DUTY ARE COMPATIBLE, AND THE FAILURE MODE IS STRATIFICATION.** This KB's planes have
+previously been gated by a **price** (`pase 36`), an **accreditation** (`pase 37`), a
+**definition** (`pase 38`) and a **unit** (`pase 40`). Each withheld something. **This one
+withholds nothing: four layers, all published, all permissive, all free — and not one
+artefact spans two of them.** ⇒ 📌 **"Is there open supply?" is the wrong question. The
+right one is "is there an artefact that spans the two layers my duty needs?" —
+`conformance_claim_supported()` in `compose/code/p1084-layer-gate/` is that question as
+eight assertions.** ⚠️ **No ordinal is claimed for this gate type: the KB's own counter
+disagrees with itself across passes (`G1084-8`).**
+
+🥇 **The instrument lesson, also global.** Two new ways for a count to be wrong, both
+measured here: an acronym that is **valid hexadecimal** (`CDCF` → **3,198,976**, matching
+inside every hash and blob — a collision mechanism that is a *number*, not a word), and an
+instrument's **own hyphen** splitting its corpus (`"emergency lane keeping"` → 165 vs
+`"emergency lane-keeping"` → 99, **with the official spelling returning fewer**).
+⇒ **Mines for the next pass: always test both hyphenations, and check whether the acronym
+is a hex string before trusting any count.**
+
+🥇🥇 **And the licence lesson, which corrects this KB rather than the world.** The field was
+**right 9 times out of 9** where bytes were read — the first plane in six passes. **Five
+consecutive passes of finding it wrong had hardened into a house assumption that it is
+unreliable.** It is reliable at the question it answers ("which licence is this?") and has
+never answered the question that matters ("what may I do?"). **On this plane the binding
+terms were not a licence at all** (`N356`, `N361`). 📌 **Pair that with the `+3 B` constant
+correction (`N360`) and the pass's methodological result is one sentence: this KB's two most
+confident inherited claims — that the licence field is unreliable, and that the Apache grant
+is 9,986 B — were both tested this pass, and BOTH moved.**
 
 #### 🫧 pase 40 (2026-12-12) — the brake-particle plane: **the global shape is a harmonised method, an unharmonised number, and a supply tier that measures the wrong thing**
 

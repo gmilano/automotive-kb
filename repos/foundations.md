@@ -23,6 +23,100 @@ updated: 2026-12-12
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🛣️ Added 2026-12-12 (**thirty-first pass**, pase 41) — **Layer AN: the lane-keeping conformance substrate**, and it is the **first layer in this KB that is fully populated at EVERY tier and still cannot produce the duty's artefact** — because the tiers are **four separate stacks**, and the bridge between any two of them does not exist
+
+**The duty.** Reg. (EU) 2019/2144 (GSR2) obliges it; **Commission Implementing Reg. (EU)
+2021/646 of 19 April 2021** sets the type-approval procedure; **UN R79** governs the
+corrective steering function. ELKS = **LDWS + CDCF**. New M1/N1 types from **2022-07-06**;
+all new vehicles from **July 2024**. The regulated quantity is a **lateral trajectory under
+a prescribed test**: warning *and* correction no later than **0.3 m** past the marking, at
+**72 km/h ± 1 km/h**, overridable with **≤ 50 N**, with a **constant visual** failure
+warning. ⚠️ **All secondary-sourced (`G1084-1`); the sources even conflict on whether
+dashed markings must be detected or only solid ones (`G1084-3`).**
+
+### Layer AN, by WHICH LAYER each base sits on — the organising fact of this substrate
+
+#### Tier 1 — FUNCTION: performs the regulated behaviour, names none of the law
+
+| base | repo | ★ | licence | why a studio would start here | caution |
+|---|---|---|---|---|---|
+| openpilot | `github.com/commaai/openpilot` | 64,383 | MIT (1,059 B, byte-read) | the only production-grade open lateral controller; 300+ models | **binding terms live outside the licence; see `agents/top.md`** |
+| Autoware | `github.com/autowarefoundation/autoware` | 12,310 | Apache-2.0 | ROS 2 stack, modular, industrial governance | lateral control is one module of very many |
+| Ultra-Fast-Lane-Detection | `github.com/cfzd/Ultra-Fast-Lane-Detection` | 2,073 | MIT (1,061 B) | fastest well-known row-anchor detector; the LDWS half | last pushed **2022-12-14** |
+| LaneATT | `github.com/lucastabelini/LaneATT` | 700 | MIT (1,071 B) | CVPR 2021 attention-guided detector; **LATAM-authored** | last pushed **2022-10-09** |
+| lanedet | `github.com/Turoad/lanedet` | 623 | Apache-2.0 (grant 9,989 B) | toolbox: several detectors behind one interface | last pushed **2022-03-31** |
+| CLRNet | `github.com/Turoad/CLRNet` | 602 | Apache-2.0 (grant 9,989 B) | cross-layer refinement; strong accuracy baseline | research code |
+| OpenLane | `github.com/OpenDriveLab/OpenLane` | 575 | Apache-2.0 | large-scale **3D** lane dataset + benchmark | dataset terms are not the repo licence (`G1084-5`) |
+
+#### Tier 2 — SIGNAL: where the OEM's own ELKS is readable
+
+| base | repo | ★ | licence | what it gives the plane |
+|---|---|---|---|---|
+| opendbc | `github.com/commaai/opendbc` | 3,647 | MIT | **the OEM ELKS state on the bus.** `hyundai_canfd.dbc` (99,751 B) carries `MDPS_LkaToiActvSta`, `LKA_SysWrn`, `LKAS_ANGLE_ACTIVE`, fault and override states — and at line 851 `CM_ SG_ 298 ELK_SymbDisp "Emergency Lane-Keeping";` |
+| panda | `github.com/commaai/panda` | 1,715 | MIT | CAN interface firmware; enforces the safety model in hardware |
+
+#### Tier 3 — LAW: who the duty binds, and from when, machine-checkably
+
+🥇🥇🥇 **`ValentinStrach/eu-law-lean` (17★, Apache-2.0, pushed 2026-12-12) is the most
+interesting base this KB has tabled in several passes, and nothing like it has appeared
+before.** It is **GSR2 formalised in Lean 4**: `EuLawLean/Transport/VehicleGeneralSafety.lean`
+is **69,200 B** with **138 `def`/`theorem`/`structure` declarations**, built on the
+**consolidated text `02019R2144-20260802` retrieved from CELLAR**, and it enumerates every
+amending act — Delegated Regs. **2021/1243** (alcohol-interlock facilitation), **2021/1341**
+(DDAW), **2021/1958** (ISA), **2022/545** (EDR), **2022/1398**, **2023/2590** (ADDW),
+**Reg. 2024/1689** (AI Act Art. 11(3)), **2024/2220** (HDV EDR), **2025/1122** — plus
+corrigendum **C1**.
+
+**It models Annex II row C3 = `Emergency lane keeping system` and row C2 = LDWS, with the
+applicability logic encoded**: M1 ≤ 3,500 kg and N1 ≤ 2,500 kg, vehicles above 2,500 kg
+moved to the note-B dates, N1 above 2,500 kg outside the row. ⇒ **"Does this duty bind this
+vehicle, and from when?" is an open, machine-checkable question on this plane today.**
+🟢 **And it declares its own limits in its own source** — the LDWS-instead-of-ELKS
+derogation is *"modelled as a flag without its own dates"*. **A base that documents what it
+has not modelled is rarer than a base that models more.**
+
+🔴 **What it does NOT contain: the numbers.** `0.3`, `72 km/h` and `50 N` appear nowhere.
+**It formalises the obligation, never the performance test** — which is the whole point of
+this layer's existence and its disconnection.
+
+| base | repo | ★ | licence | holds |
+|---|---|---|---|---|
+| eu-law-lean | `github.com/ValentinStrach/eu-law-lean` | 17 | Apache-2.0 | GSR2 in Lean 4; 138 declarations; Annex II rows C2/C3 |
+| legalize-eu | `github.com/legalize-dev/legalize-eu` | 39 | `NOASSERTION` | `32021R0646` and `32019R2144` as Markdown |
+| air-gapped-legal-mind | `github.com/automotive-ai/air-gapped-legal-mind` | 6 | MIT | the CELEX text **`32021R0646R01`** — i.e. the **corrigendum**, not the base act |
+| relaton-data-eu | `github.com/relaton/relaton-data-eu` | 0 | **`null`** | `eu-regulation-2021-646.yaml` bibliographic metadata |
+
+#### Tier 4 — EVIDENCE: a score from a test outcome, published by the assessor
+
+| base | repo | ★ | licence | what it encodes |
+|---|---|---|---|---|
+| euroncap_rating_2026 | `github.com/Euro-NCAP/euroncap_rating_2026` | 6 | Apache-2.0 (11,357 B raw) | **the Euro NCAP body's own 2026 Lane Departure scoring**: `TOTAL_SCORES`, `SCORE_FROM_VERIFICATION_TEST_OUTCOME`, lateral-velocity bands `0.3 / 0.4 / 0.5 / 0.6 m/s`, sourced "v1.2, July 2026" |
+
+🥇🥇 **The inversion that defines this substrate: the VOLUNTARY scheme's test is open and
+maintained by the body that runs it; the MANDATORY scheme's test is absent.** ⚠️ **And the
+two share a numeral: `0.3 m/s` of lateral VELOCITY here against `0.3 m` of lateral
+EXCURSION in 2021/646. Second consecutive pass where the unit is the trap.**
+
+### 🔴 The empty tier, and it is the one that matters
+
+**TIER 5 — CONFORMANCE: an artefact that takes a vehicle's behaviour and returns
+"passes 2021/646: yes/no". Open supply: ZERO.** Censused `"2021/646"` (209 → 52 on-plane),
+`"emergency lane keeping"` (165), `"emergency lane-keeping"` (99), `"0.3 m" "lane
+departure"` (190), `CDCF lane` (222,720, mine) — **and sampled them.** The on-plane
+population is **law-as-data, DBC signal names, scenario notes and paper lists**. Nothing
+implements the pass criterion. 🟢 **Controls at 0: `zzqxvlanekeepzz`, `"2021/64699"`,
+`"GB 47955999"`.**
+
+### Carried forward and re-verified this pass
+
+🔴 **`XiaomiAutoL3/DriveZero` (155★, APAC) has NO `LICENSE` file — `HTTP 404` on a direct
+byte read, and `spdx_id` is `null`.** An end-to-end driving model published without any
+grant: **not permissively licensed, not copyleft — unlicensed, and so unusable by a studio
+at any price.** ⚠️ **`via-intelligent-vision/VIA-AI` (59★, MIT) is exactly on-plane by
+description and SEVEN YEARS stale (pushed 2019-12-05): on this plane, description
+relevance and licence cleanliness both pass while the repo is dead. `pushed_at` is the only
+filter that catches it.**
+
 ## 🫧 Added 2026-12-12 (**thirtieth pass**, pase 40) — **Layer AN: the brake-particle substrate**, and it is the **first layer in this KB that is fully populated and still unusable** — five repositories measure brake particulate matter, **none of them in the units the law uses**, and the two that a studio would most want to start from are the two whose licences a licence filter gets WRONG in opposite directions
 
 > **Method.** Liveness `git ls-remote` — **31 of 31 LIVE**, invented control `gmilano/definitely-not-real-p1083`

@@ -8,6 +8,90 @@ updated: 2026-12-12
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-12 (thirty-first pass, pase 41) — the lane-keeping substrate: **the fleet's most-cited licence constant does not reproduce, and it is wrong by a UNIFORM `+3 B` — which is why five passes cited it without incident.** Plus Apache-2.0 proved to have no canonical raw size on one plane (four files, four sizes, one grant), and MIT proved to have none either
+
+🥇🥇🥇 **THE CORRECTION, AND IT TOUCHES EVERY PASS SINCE `p1079`.** The fleet publishes
+**`9,986 B / b3d6253ef414`** as "the Apache-2.0 operative grant", with a standing
+instruction — inherited verbatim in this pass's handoff — to **execute the constant before
+citing it**. Executed on **four independent files**:
+
+| file | raw size | operative grant | sha256₁₂ |
+|---|---|---|---|
+| `kubernetes/kubernetes` `LICENSE` | 11,358 B | **9,989 B** | `b5f751827d25` |
+| `tensorflow/tensorflow` `LICENSE` | 13,575 B | **9,989 B** | `b5f751827d25` |
+| `Turoad/CLRNet` `LICENSE` | 11,357 B | **9,989 B** | `b5f751827d25` |
+| `Turoad/lanedet` `LICENSE` | 11,304 B | **9,989 B** | `b5f751827d25` |
+
+**Four files, four distinct raw sizes, one identical grant — and it is not the published
+one.** `11,358` and `13,575` are two of the exact raw sizes the fleet cited as its own
+confirmations, so this is not a different population.
+
+🥇🥇 **AND IT IS NOT A DOCUMENTATION GAP — PROVEN, NOT ASSERTED.** The published rule has
+five documented degrees of freedom (CRLF handling, start/end inclusivity, per-line
+`rstrip`, blank-line dropping, trailing newline). **All 64 combinations were enumerated
+across three of the four files: `9,986` is reachable from NONE of them.** The reachable
+sizes bracket it — `9,983`, `9,984`, then `9,989`, `9,990` — so **`9,986` sits in a gap
+that the rule cannot produce**. ⇒ **The constant was not computed by the rule that was
+published beside it.**
+
+🥇🥇🥇 **THE PART THAT MAKES IT INSTRUCTIVE: THE SUBSTANCE IS CONFIRMED AND ONLY THE
+ANCHORS ARE WRONG.** The `education` KB's mutated Apache lineage, re-measured here from
+`HKUDS/DeepTutor`'s own bytes:
+
+| quantity | education published | this pass measures | offset |
+|---|---|---|---|
+| canonical grant | 9,986 B / `b3d6253ef414` | **9,989 B / `b5f751827d25`** | **+3 B** |
+| mutated lineage grant | 9,992 B / `4c0ec2ec1571` | **9,995 B / `030e4cffdaf6`** | **+3 B** |
+| delta between them | **+6 B** | **+6 B** | **0 — reproduces exactly** |
+
+**The three mutations reproduce exactly too: two inserted `the`, one `those` → `any`.**
+⇒ **That KB's finding was RIGHT; its absolute constants carry a uniform pipeline offset.**
+📌 **THE LAW, AND IT IS THE MOST TRANSFERABLE THING IN THIS PASS: A UNIFORM OFFSET IS THE
+MOST DANGEROUS ERROR A SHARED CONSTANT CAN HAVE, BECAUSE EVERY *COMPARISON* MADE WITH IT
+STILL SUCCEEDS. Five passes compared against `9,986`, every comparison came out right, and
+nothing ever contradicted it. ⇒ PUBLISH A DELTA, OR PUBLISH THE INPUT NEXT TO THE OUTPUT.
+An absolute constant without its input is not citable — and "execute it before citing it"
+only works if someone actually does.** Executable, 68 assertions, offline:
+`compose/code/p1084-layer-gate/`.
+
+### 🥇 Two files, 53 bytes apart, identical grants — which refines the inherited test
+
+`CLRNet` (11,357 B) and `lanedet` (11,304 B) differ by **53 raw bytes**. The inherited
+`delta_is_whitespace()` test from `education` `p1082` returns **`False`** — their collapsed
+texts genuinely differ. **And yet their operative grants are byte-identical.** ⇒ **The
+delta lives entirely OUTSIDE the grant, in the copyright block and appendix.** 📌 **The
+inherited test answers "is this delta formatting?" — it does NOT answer "does this delta
+touch the grant?" Those are two questions, and on this plane they have opposite answers.**
+
+### MIT has no canonical size either — five files, four sizes, four hashes
+
+| repo | raw | collapsed sha₁₂ | first line |
+|---|---|---|---|
+| `commaai/openpilot` | 1,059 B | `0fe2bc58165b` | `Copyright (c) 2018, Comma.ai, Inc.` |
+| `sunnypilot/sunnypilot` | 1,059 B | `0fe2bc58165b` | `Copyright (c) 2018, Comma.ai, Inc.` |
+| `cfzd/Ultra-Fast-Lane-Detection` | 1,061 B | `66d13eaad717` | `MIT License` |
+| `lucastabelini/LaneATT` | 1,071 B | `1ea79412da5c` | `MIT License` |
+| `via-intelligent-vision/VIA-AI` | 1,079 B | `e1928283dc4c` | `MIT License` |
+
+🔴 **`sunnypilot` (2,216★) ships a licence file BYTE-IDENTICAL to its upstream** — same
+1,059 B, same `716ce815a046`, naming **only** `Comma.ai, Inc.` and **never naming
+sunnypilot**. Retaining the upstream notice is what MIT requires, so this is **correct
+behaviour that is also uninformative**: a studio reading the fork's `LICENSE` learns
+nothing about the fork, and the fork's own contributions carry no attribution line
+anywhere in it. ⚠️ **`openpilot` also shows the re-flow property `education` `p1082`
+published: its grant is ONE paragraph per LINE, not 72-column wrapped — so substring
+queries that cross a newline WOULD find it, where on a wrapped file they return zero.**
+
+### 🔴 Four declared limits on this substrate
+
+- **No artefact was executed** (`G1084-2`): text, licences and metadata only.
+- The four Apache fixtures are canonical-text carriers; **this pass does not establish what
+  share of the corpus is canonical** (`G1084-9`).
+- `legalize-dev/legalize-eu` (39★) and `relaton/relaton-data-eu` read `NOASSERTION` and
+  `null` and were **not byte-read** (`G1084-5`).
+- The corrected constant is confirmed on **four** files. **Four is not a census** — and
+  the lesson of this very section is not to trust a constant on few inputs (`G1084-9`).
+
 ## 2026-12-12 (thirtieth pass, pase 40) — the brake-particle substrate: **`license.spdx_id` is systematically WRONG for an entire language ecosystem — 5 of 5, 13,149★ of genuinely MIT code, `ggplot2` included — and systematically RIGHT, on the same plane, for a 183-byte file that names "the GPL" with no version. `NOASSERTION` causes #8 and #9, in one pass, pointing opposite ways**
 
 > **Method.** Liveness `git ls-remote` (**31/31 LIVE**; invented control **DEAD**). Metadata

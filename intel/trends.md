@@ -9,6 +9,173 @@ updated: 2026-12-12
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🛣️ New on 2026-12-12 (**thirty-first pass**, pase 41) — twelve trends (**N353–N364**) from the **mandated emergency-lane-keeping (ELKS / LDWS + CDCF)** plane. **The headline is that open supply on this plane is the LARGEST this KB has measured — 64,383★ under MIT, actively pushed today — and the duty is still unmet, because supply is STRATIFIED into four populated layers that no artefact bridges. The second headline is bigger than the plane: the fleet's most-cited licence constant does not reproduce, it is wrong by a UNIFORM `+3 B`, and that uniformity is exactly why five passes cited it without ever catching it.**
+
+### 📡 `N353` — The gate is STRATIFICATION, and it is the first gate made of abundance
+Four layers, each populated, each permissive, none connected: **FUNCTION**
+(`commaai/openpilot`, 64,383★, MIT) · **SIGNAL** (`commaai/opendbc`, 3,647★, MIT) ·
+**LAW** (`ValentinStrach/eu-law-lean`, 17★, Apache-2.0) · **EVIDENCE**
+(`Euro-NCAP/euroncap_rating_2026`, 6★, Apache-2.0). **Not one artefact spans two layers,
+and the output a type approval consumes is produced by none of them.** ⇒ Every prior gate
+in this KB withheld something — a price, an accreditation, a definition, a unit. **This one
+withholds nothing. All the parts are published and free, and the duty is unmet anyway.**
+⚠️ **No ordinal is published for this gate: `pase 37` said "sixteenth", `pase 40` said
+"fourteenth", and the counter is unreliable (`G1084-8`).**
+
+### 📊 `N354` — Stars run INVERSELY to distance from the regulated output, monotonically across four layers
+**64,383 → 3,647 → 17 → 6.** The artefact that performs the function has four orders of
+magnitude more attention than the artefact that scores it. ⇒ **A star-ranked search of this
+plane returns the layer that cannot produce the compliance artefact and buries the two
+closest to it.** Fourth plane where the ranking signal misleads, first where the inversion
+is monotone.
+
+### 🥇 `N355` — The 64,383★ artefact names exactly one body of law, and it is the one with no requirement for what the artefact does
+Repository-scoped census of `commaai/openpilot`: **`FMVSS` → 1**; **`ELKS` → 0**;
+**`"2021/646"` → 0**; **`"R79"` → 0**; **`"2019/2144"` → 0**. `docs/SAFETY.md` states it is
+*"developed in good faith to be compliant with FMVSS requirements"* — **and there is no US
+federal lane-keeping mandate**. ⇒ **Oriented to the jurisdiction that does not ask;
+silent on the four instruments that do.** Not a defect in the artefact — a defect in any
+plan to ship it in the EU. Recipe `P616`.
+
+### 🔴 `N356` — A new gate within the gate: the binding terms are not licence terms, and no licence filter can see them
+`openpilot`'s `LICENSE` is **1,059 B of bare MIT** — **0** occurrences of `safety`, `road`,
+`certif`, `FMVSS`. The terms that bind a forking studio are in `docs/SAFETY.md`: **no
+trademark use, mandatory preservation of the full safety test suite, and "banned from
+comma.ai servers" for non-compliance.** ⇒ **Enforcement is by service-access revocation and
+trademark — contract law, not copyright.** **`spdx_id = MIT` is entirely TRUE and entirely
+insufficient.** Sixth consecutive pass where the licence field is the wrong instrument, and
+the **first** where the licence file is correct and still not the whole grant. Gate `P617`,
+executable.
+
+### 🥇🥇 `N357` — The duty survives in the corpus as a COMMENT ON A DASHBOARD ICON
+`commaai/opendbc`, `hyundai_canfd.dbc` (99,751 B), **line 851**:
+`CM_ SG_ 298 ELK_SymbDisp "Emergency Lane-Keeping";` — a DBC **comment** on a **symbol
+display** signal. Meanwhile the same file maps the function in depth
+(`MDPS_LkaToiActvSta`, `MDPS_LkaFailSta`, `LKA_SysWrn`, `LKAS_ANGLE_ACTIVE`, fault and
+override states). ⇒ **The community reverse-engineered how to read and suppress the OEM's
+system, and recorded the regulation's name only where it labels a pictogram.**
+
+### 🥇🥇🥇 `N358` — The open world published the VOLUNTARY test and not the MANDATORY one
+`Euro-NCAP/euroncap_rating_2026` (**6★, Apache-2.0, pushed 2026-12-03, the assessing body's
+own account**) ships `crash_avoidance/data_model.py` (31,331 B) with the 2026 **Lane
+Departure** scoring matrices, `SCORE_FROM_VERIFICATION_TEST_OUTCOME`, and lateral-velocity
+bands `0.3 / 0.4 / 0.5 / 0.6 m/s`. **Euro NCAP is voluntary and decides stars. Reg. (EU)
+2021/646 is mandatory and decides market access — and has no open implementation.**
+⇒ **The scheme with no legal force is the one that published its test.** This is the
+plane's commercial centre: the hard part is open, against the wrong scheme (`P615`).
+
+### ⚠️ `N359` — The `0.3` trap: the same numeral in both schemes, in different dimensions
+2021/646 gates lateral **excursion** at **`0.3 m`** past the marking (warning *and*
+correction), test speed **`72 km/h ± 1`**, override **`≤ 50 N`**. Euro NCAP bands lateral
+**velocity** at **`0.3 m/s`** (7 occurrences in one file). ⇒ **Second consecutive pass in
+which the UNIT is the trap** (`pase 40`: mg/km). **A port that keeps the structure and the
+constants yields a conformance tool that is confidently wrong.** `unit_conflation()`
+refuses it, 11 assertions.
+
+### 🥇🥇🥇 `N360` — The fleet's most-cited licence constant does not reproduce, and the error is a UNIFORM `+3 B`
+Published since `p1079`: Apache-2.0 operative grant **`9,986 B / b3d6253ef414`**. Measured
+on **four independent files** — `kubernetes/kubernetes` (raw 11,358 B),
+`tensorflow/tensorflow` (13,575 B), `CLRNet` (11,357 B), `lanedet` (11,304 B), two of them
+raw sizes the fleet cited as its own confirmations — **`9,989 B / b5f751827d25`, four times
+out of four.** **And it is not a documentation gap: all 64 combinations of the published
+rule's own five knobs were enumerated over three files, and `9,986` is reachable from
+none** — the reachable sizes bracket it at `9,983/9,984` and `9,989/9,990`.
+🥇 **The substance survives intact.** `education`'s mutated lineage measures **`9,995 B`**
+against its published `9,992`, so **both anchors are off by exactly `+3 B`**, the published
+**delta of `+6 B` reproduces to the byte**, and the three mutations reproduce exactly (two
+inserted `the`, one `those` → `any`). ⇒ 📌 **LAW: A UNIFORM OFFSET IS THE MOST DANGEROUS
+ERROR A SHARED CONSTANT CAN CARRY, BECAUSE EVERY COMPARISON MADE WITH IT STILL SUCCEEDS AND
+NOTHING EVER CONTRADICTS IT. PUBLISH A DELTA, OR PUBLISH THE INPUT BESIDE THE OUTPUT.**
+**And "execute the constant before citing it" only works if a pass actually does it — five
+did not.**
+
+### 🥇 `N361` — The licence field was RIGHT every single time it was checked, for the first time in six passes
+**9 of 9 byte-reads agreed with `license.spdx_id`**: five MIT (openpilot, sunnypilot,
+Ultra-Fast-Lane-Detection, LaneATT, VIA-AI), three Apache-2.0 (CLRNet, lanedet, Euro NCAP),
+and `XiaomiAutoL3/DriveZero` where the field reads **`null`** and a direct byte read returns
+**`HTTP 404` — no licence file exists**, so the field is correct there too.
+⇒ 🔴 **THIS CORRECTS THIS KB'S OWN DRIFT. Five consecutive passes found the field wrong and
+the house style hardened into "the field is unreliable". On this plane it was reliable 9/9,
+and the thing it cannot express is not a licence at all (`N356`). The field answers "which
+licence is this?" accurately; it has never answered "what may I do?".**
+⚠️ **Four artefacts were field-read only and are NOT part of this count (`G1084-5`).**
+
+### 🔧 `N362` — Two instrument defects, one of them a collision mechanism this fleet has not catalogued
+🥇 **`CDCF` — the plane's own official acronym — is a valid HEXADECIMAL string and returns
+`3,198,976`.** All four characters are hex digits, so it matches inside every hash,
+checksum, colour literal and base64 blob. **Not a word, not a product, not a surname: a
+NUMBER.** ⚠️ **Its invented-string control `CDCFQZX` returned `1`, not `0` — declared, and
+it corroborates the diagnosis rather than undermining it (`G1084-6`).**
+🥇 **And the hyphen splits the duty's own name:** `"emergency lane keeping"` → **165**;
+`"emergency lane-keeping"` → **99**. **The regulation's official title is hyphenated, and
+the official spelling returns 40% fewer hits.** ⇒ **An instrument's own name is not one
+corpus but two.** Also measured: `ELKS` → **1,091,584**; `ELKS lane` → **144,128**;
+`"2021/646"` → **209**, of which **52** on-plane (**24.9%**); `"UN R79"` → **321**;
+`"R79" steering` → **8,072**. 🟢 Controls at **0**: `zzqxvlanekeepzz`, `"2021/64699"`,
+`"GB 47955999"`, plus a dead-repo control resolving `NOT_FOUND`.
+
+### 🌏 `N363` — APAC DRAFTS ITS OWN HERE, and that breaks a sixteen-pass line of this KB
+**`GB 47955-2026`, China's first mandatory national standard for Level-2 combined driving
+assistance, was released 2026-06-27 and takes effect 2027-01-01** — **nineteen days from
+this pass** — covering **M and N** categories and defining a **`basic single-lane assisted
+driving`** class. **`GB 44721-2026`** (L3/L4) follows **2027-07-01**; **`GB 44495`**
+(cybersecurity) has been mandatory for new type approvals since **January 2026**. Corpus
+presence confirmed: `"GB 47955"` → **77**, `"GB 44721"` → **159**. ⇒ **For sixteen passes
+this KB has written that APAC "arrives by adoption rather than by drafting". On this plane
+that is false: APAC drafted first and the instrument is domestic.** ⚠️ **Clause text not
+obtained (`G1084-4`); the sales line should change, the technical claims should not.**
+
+### 🔴 `N364` — Zero primary sources, SEVENTEENTH consecutive pass, and the control still cannot be distinguished from the real thing
+`eur-lex.europa.eu`, `unece.org`, `static.nhtsa.gov`, `www.sac.gov.cn`: **`connect_rejected,
+HTTP 403`, 4 of 4**, one probe per host. **An RFC 2606 `.invalid` host returns the IDENTICAL
+failure** — so, as `pase 38` established, the diagnosis cannot be improved from inside.
+⇒ **Every legal figure in this pass is secondary**, including the ELKS thresholds, the GSR2
+dates and all four Chinese standards. 🪙 **This pass also located, and could not read, an
+NHTSA investigation document (`INOA-PE26007`) reported to cover `comma three`, `comma 3X`,
+`comma four` and openpilot over five crashes involving stopped or slow vehicles. It is
+named here as an unread lead, not as a finding (`G1084-13`).**
+
+### 📊 Sealed-envelope score — `pase 41` (`compose/predictions_pase41.md`, 6,303 B / `2ef5b52ffec0`, sealed 2026-12-12T15:36:10Z before the first search)
+
+**4 HIT · 2 PARTIAL · 3 FAIL — and all three failures produced findings, which is the point of sealing them.**
+
+| id | claim | outcome |
+|---|---|---|
+| `P1084-1` | function supply not zero; ≥1 permissive repo >10,000★ | ✅ **HIT.** `commaai/openpilot` 64,383★ MIT, pushed the day of the pass; `autoware` 12,310★ Apache-2.0 behind it |
+| `P1084-2` | evidence supply is ZERO | ⚠️ **PARTIAL.** The *type-approval* test has no implementation — but evidence supply is **not** zero: the **voluntary** scheme's assessor publishes its scoring model (`N358`). **The failed half produced the pass's commercial headline** |
+| `P1084-3` | `2021/646`, `R79`, `ELKS` each return <10 results | ❌ **FAIL, by three orders of magnitude** (209 · 321 · 1,091,584). The collision half HIT (24.9% on-plane). **The failure produced the hex-acronym mechanism and the hyphen split (`N362`)** |
+| `P1084-4` | the blocking term is NOT in the licence file | ✅ **HIT**, and sharper than written: the enforcing mechanism is **service-access revocation**, a body of law no SPDX field models (`N356`) |
+| `P1084-5` | `spdx_id` disagrees with the bytes for ≥1 repo | ❌ **FAIL. 9 of 9 agreed.** First plane in six passes where the field was right every time — **and this corrects the KB's own hardening narrative (`N361`)** |
+| `P1084-6` | zero primary-source hosts reachable, 17th pass | ✅ **HIT**, 4/4 refused, `.invalid` control identical (`N364`) |
+| `P1084-7` | `gh api repos/{owner}/{repo}` still refused | ✅ **HIT**, 20th consecutive. **Tested directly this pass rather than assumed**; `HTTP 403`, and `search/repositories -f q='repo:…'` substituted cleanly in 20 of 20 resolutions |
+| `P1084-8` | **APAC has its own instrument, not an EU adoption** | ✅ **HIT** — `GB 47955-2026`, in force 2027-01-01 (`N363`). **Written to break this KB's own standing line, and it broke it** |
+| `P1084-9` | LATAM has no instrument; the inherited-duty leg again | ⚠️ **PARTIAL.** No instrument found ✓ — but the framing fails for the **second consecutive pass**: LATAM **supplies** (`LaneATT`, MIT, UFES Brazil, read from the bytes) |
+
+✅ **Keep the rule, sixth consecutive pass.** **Five of nine were written so that already-published
+fleet material would refute them, and the three that failed are the three that moved
+something**: `P1084-3` found a new collision mechanism, `P1084-5` corrected this KB's own
+drift, and `P1084-2`'s failed half is the pass's sellable finding. 🥇 **New sealing rule
+earned this pass: `P1084-7` was nearly scored from habit rather than measurement — the
+substitute endpoint was used 20 times, which looks like proof that the direct one fails and
+is not. ⇒ A PREDICTION ABOUT AN INSTRUMENT MUST BE SCORED BY PROBING THAT INSTRUMENT, NOT BY
+NOTING THAT THE WORKAROUND WAS USED.**
+
+### 🔴 Declared gaps — thirty-first pass (pase 41)
+
+- **`G1084-1`** No primary sources, 17th consecutive pass (`N364`). Every legal figure is secondary.
+- **`G1084-2`** **Not one artefact was executed.** No model run, no `.lean` file compiled, no Euro NCAP scorer invoked. Every verdict is from text, licences and metadata.
+- **`G1084-3`** The ELKS thresholds conflict across secondary sources on **whether dashed markings must be detected or only solid ones** — unresolved, and it changes what a detector must do.
+- **`G1084-4`** **`GB 47955-2026`'s clause text was not obtained** (`sac.gov.cn` refused). Its lane-keeping requirements are known to exist and not known in detail.
+- **`G1084-5`** Four artefacts are **field-read only, not byte-read**: `autoware`, `opendbc`, `panda`, `OpenLane`, plus `legalize-eu` (`NOASSERTION`) and `relaton-data-eu` (`null`). The 9/9 agreement in `N361` covers byte-read repos **only**.
+- **`G1084-6`** The invented-string control `CDCFQZX` returned **`1`, not `0`** — the channel has a floor on hex-shaped tokens. Consistent with the diagnosis, but it means hex-token counts have no certified zero.
+- **`G1084-7`** **No commercial ELKS homologation platform was found either.** Whether the empty tier is an open-source gap or a whole-market gap is **not** established.
+- **`G1084-8`** **The gate taxonomy's own counter is inconsistent** — `pase 37` "sixteenth", `pase 40` "fourteenth". This pass publishes no ordinal. The taxonomy needs a census, not another increment.
+- **`G1084-9`** The corrected Apache constant rests on **four** files. Four is not a census — and the lesson of `N360` is precisely not to trust a constant on few inputs.
+- **`G1084-10`** No LATAM lane-keeping instrument was found, and **absence was not established**; Brazil's and Colombia's AV/AI instruments were read only in summary.
+- **`G1084-11`** **`G1081-6` (installed-base figures for the non-Moodle platforms) is open for a THIRD consecutive pass and was again not touched.** It does not belong to any plane, which is why it keeps being skipped; it needs a pass that picks no new plane.
+- **`G1084-12`** **The regional provenance of the other bases was NOT established.** Only `LaneATT` (UFES, from its README) and Euro NCAP (a European body) are placed from inside the bytes. This KB does not infer region from a username.
+- **`G1084-13`** The NHTSA investigation document on comma devices and openpilot was located but **unreadable** (host refused). Named as a lead, not used as evidence.
+
 ## 🫧 New on 2026-12-12 (**thirtieth pass**, pase 40) — twelve trends (**N341–N352**) from the **mandated brake-particle (brake PM₁₀ / Euro 7 / UN R179)** plane. **The headline is that open supply here is NOT zero and NOT a supply at all: five repositories measure brake particulate matter and not one of them produces the regulated number, because every one of them measures it in the wrong UNIT, over the wrong CYCLE, for the wrong SCOPE. The second headline is bigger than the plane: `license.spdx_id` is systematically WRONG for an entire language ecosystem — 5 of 5 R/CRAN packages read `NOASSERTION` while being genuinely MIT, `tidyverse/ggplot2` (7,034★) among them — and systematically RIGHT, on the same plane, for a 183-byte file that names "the GPL" with no version.**
 
 **The plane.** Euro 7 (**Reg. (EU) 2024/1257**) is the first vehicle-emissions law anywhere to put a

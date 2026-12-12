@@ -8,6 +8,95 @@ updated: 2026-12-12
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-12 (thirty-first pass, pase 41) — the mandated emergency-lane-keeping (ELKS) agent tier: **the first tier in this KB that is RICH — 64,383★ of MIT lane control — and still supplies nothing a type approval can consume, because the duty's name survives in the corpus only as a COMMENT ON A DASHBOARD ICON**
+
+🥇🥇🥇 **THE FIND OF THE PASS, AND IT IS ONE LINE OF ONE FILE.** The EU's mandated
+emergency-lane-keeping duty appears inside the most prominent open driver-assistance
+codebase on earth exactly once, in `commaai/opendbc`'s Hyundai CAN FD database
+(`opendbc/dbc/generator/hyundai/hyundai_canfd.dbc`, **99,751 B**, byte-read):
+
+```
+line 851:  CM_ SG_ 298 ELK_SymbDisp "Emergency Lane-Keeping";
+```
+
+**`CM_` is a DBC comment record. `SG_` is a signal. `ELK_SymbDisp` is a *symbol display*
+signal on message 298.** ⇒ **What the open world holds of this mandated function is the
+PICTOGRAM — the bit that lights the icon on the cluster — annotated with the duty's name
+for the benefit of a human reading the file.** Not the behaviour, not the threshold, not
+the test. 📌 **And the lane-keeping FUNCTION is richly reverse-engineered in the same
+file** — `MDPS_LkaToiActvSta`, `MDPS_LkaToiFltSta`, `MDPS_LkaFailSta`, `LKA_LHLnWrnSta`,
+`LKA_RHLnWrnSta`, `LKA_SysWrn`, `LKAS_ANGLE_ACTIVE` and a dozen more, including fault and
+override states. **The community mapped how to read and suppress the OEM's system in
+detail, and recorded the regulation's name only where it labels an icon.**
+
+### The tier's defining property: stars run INVERSELY to distance from the duty
+
+| layer | artefact | ★ | distance from the regulated output |
+|---|---|---|---|
+| FUNCTION | `commaai/openpilot` | 64,383 | performs the function; names no EU instrument |
+| SIGNAL | `commaai/opendbc` | 3,647 | reads the OEM system's state; holds the duty's name as a comment |
+| LAW | `ValentinStrach/eu-law-lean` | 17 | formalises **who** the duty binds and **when** |
+| EVIDENCE | `Euro-NCAP/euroncap_rating_2026` | 6 | turns a test outcome into a score |
+
+**64,383 → 3,647 → 17 → 6.** 🔴 **A star-ranked search of this plane returns the layer
+that cannot produce the compliance artefact, and buries the two that are closest to it
+four orders of magnitude down.** This is the fourth plane on which this KB has found the
+ranking signal to be actively misleading, and the first on which the inversion is
+monotone across four layers.
+
+### 🆕 New this snapshot — the EVIDENCE layer exists, and the assessing body publishes it
+
+🥇🥇 **`Euro-NCAP/euroncap_rating_2026` (6★, Apache-2.0, pushed 2026-12-03) is the Euro
+NCAP organisation's own account.** Its `crash_avoidance/data_model.py` (**31,331 B**,
+byte-read) encodes the 2026 **Lane Departure** assessment: a `TOTAL_SCORES` table, a
+`SCORE_FROM_VERIFICATION_TEST_OUTCOME` map, lateral-velocity bands of
+**`0.3 / 0.4 / 0.5 / 0.6 m/s`**, and a source note reading *"(v1.2, July 2026): CA Frontal
+Collisions 4.1.3, CA Lane Departure"*. ⇒ **The VOLUNTARY consumer-rating scheme publishes
+its lane-departure scoring as maintained open source. The MANDATORY type-approval test has
+no open implementation at all.** 📌 **The open world has published the test that decides
+how many STARS a car gets on a poster, and not the test that decides whether it may be
+SOLD.**
+
+⚠️🔴 **AND THE TWO USE THE SAME NUMERAL FOR DIFFERENT QUANTITIES — this plane's `0.3`
+trap.** Reg. (EU) 2021/646 gates a lateral **excursion** of **`0.3 m`** past the marking
+(warning and intervention both, at a test speed of **`72 km/h ± 1`**, with override effort
+**≤ 50 N**). Euro NCAP bands lateral **velocity** at **`0.3 m/s`** — **7 occurrences** in
+that one file. **Equal number, different dimension, adjacent domain, both authoritative.**
+⇒ **The second consecutive pass in which the UNIT is the trap** (`pase 40`: mg/km vs
+everything else). Gate `unit_conflation()` in `compose/code/p1084-layer-gate/` refuses the
+comparison in 11 assertions.
+
+### 🔴 Instrument defects measured this snapshot — two of them new
+
+1. 🥇 **`CDCF` — the plane's own official acronym — is a valid HEXADECIMAL string, and
+   returns `3,198,976`.** `C`, `D`, `C`, `F` are all hex digits, so it matches inside every
+   hash, checksum, colour literal and base64 blob in the corpus. **This is a collision
+   mechanism this fleet has not catalogued: not a word, not a product, not a surname —
+   a NUMBER.** ⚠️ **And its invented-string control `CDCFQZX` returned `1`, not `0`** —
+   corroborating the diagnosis rather than undermining it, since random blobs are exactly
+   what a hex-shaped token finds. **Declared, not hidden (`G1084-6`).**
+2. 🥇 **The duty's own name is split by a hyphen.** `"emergency lane keeping"` → **165**;
+   `"emergency lane-keeping"` → **99**. **The regulation's own title uses the hyphen, and
+   the hyphenated spelling returns 40% FEWER results.** ⇒ **Searching an instrument by its
+   official name is not the safe default; it is one of two corpora.**
+3. `ELKS` bare → **1,091,584** (ELK stack, and `elks` is a plural noun). With `lane` →
+   **144,128**. **Unusable at any co-occurrence depth tried.**
+4. `"2021/646"` → **209**, of which **52** co-occur with `lane` ⇒ **24.9% on-plane, so
+   three of four hits are collisions** (dates, versions, line numbers, unrelated statutes).
+5. 🟢 **Controls behaved:** `zzqxvlanekeepzz` → **0**, `"2021/64699"` → **0**,
+   `"GB 47955999"` → **0**; the dead-repo control resolved `NOT_FOUND`.
+
+### Regions represented this snapshot
+
+**EMEA** supplies the LAW and EVIDENCE layers (`eu-law-lean`; Euro NCAP, a European body).
+**North America** supplies the FUNCTION and SIGNAL layers (`commaai/*`) and has **no
+federal mandate for the function**. **LATAM** supplies `LaneATT` — **and this is read from
+the bytes, not from a username**: its `README.md` credits six authors at
+`inf.ufes.br` / `lcad.inf.ufes.br`, the Universidade Federal do Espírito Santo. **Second
+consecutive pass in which LATAM supplies rather than inherits.** **APAC** supplies
+`DriveZero` (155★, **no licence**) and, this pass, the regulatory surprise — see
+`intel/market.md`.
+
 ## 2026-12-12 (thirtieth pass, pase 40) — the brake-particle agent tier: **there is no agent tier, and the reason is physical — there is no bus signal for brake dust, so the compliance artefact is a test-house report and there is nothing for an agent to read**
 
 > **Plane:** the mass of PM₁₀ a vehicle's brakes shed per kilometre. **Reg. (EU) 2024/1257** (Euro 7)

@@ -19,6 +19,111 @@ updated: 2026-12-12
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🛣️ New on 2026-12-12 (thirty-first pass, pase 41) — **P614–P619**, the mandated emergency-lane-keeping plane (**the first set of recipes in this KB that are all BRIDGES: every layer this plane needs already exists under a permissive licence, and the product is the connection between two of them**)
+
+## P614 🆕 — The layer bridge: scope from Lean, shape from Euro NCAP, verdict against 2021/646 *(new, pase 41 — EMEA first, and it is the plane's whole opportunity in one recipe)*
+
+**The problem.** A supplier must show an ELKS type-approval pack. Four open layers exist
+and none of them produces it.
+
+**Wire it:**
+1. **Scope** — `ValentinStrach/eu-law-lean` (Apache-2.0). Take `EuLawLean/Transport/VehicleGeneralSafety.lean`
+   and evaluate Annex II **row C3** for the vehicle: M1 ≤ 3,500 kg / N1 ≤ 2,500 kg, note-B
+   dates above 2,500 kg. Output: *does this duty bind, from when*. ⚠️ Its LDWS-instead
+   derogation is a flag **without dates** — the repo says so itself; do not infer dates.
+2. **Shape** — `Euro-NCAP/euroncap_rating_2026` (Apache-2.0). Copy the *structure* of
+   `SCORE_FROM_VERIFICATION_TEST_OUTCOME` and the test matrix: a cell per
+   (speed × lateral condition), a verdict per cell. **Copy no constants** (step 4).
+3. **Criteria** — the layer you build: warning **and** correction no later than **0.3 m**
+   past the marking, test speed **72 km/h ± 1 km/h**, override **≤ 50 N**, constant visual
+   failure warning, ≥3 interventions in a rolling 180 s for the unintended-departure case.
+4. **Gate** — `compose/code/p1084-layer-gate/`: run `unit_conflation()` on every constant
+   that crosses from step 2 to step 3. `0.3 m/s` (NCAP, velocity) vs `0.3 m` (law,
+   excursion) is refused by construction.
+5. **Evidence** — emit the pack with each criterion's source cited to its instrument.
+
+**Sell it as:** the conformance layer, not the detector. **The detector is free and
+64,383★; the verdict is what nobody has.**
+
+## P615 🆕 — Port the voluntary test's SHAPE to the mandatory one, and refuse its CONSTANTS *(new, pase 41 — EMEA, and the refusal is the deliverable)*
+
+Euro NCAP publishes the only open worked example of "test outcome → verdict" in this
+domain. Its shape is reusable; its numbers are from a different scheme **and a different
+dimension**. **The recipe is a port with a dimensional firewall:** every constant crossing
+the boundary is parsed to (number, unit), mapped to a dimension, and rejected unless the
+dimension matches the target clause. `parse_quantity()` + `comparable()` do this in 11
+assertions. 📌 **Deliverable to a client: a table of every constant in the ported model,
+its dimension, its instrument, and whether it survived the firewall.** On this plane
+`0.3` appears on both sides and survives on neither.
+
+## P616 🆕 — The instrument-silence audit *(new, pase 41 — base, global, and it is 20 minutes of work)*
+
+For any open artefact a client proposes to ship, census the artefact **against the
+instruments that bind it**, repository-scoped. On `commaai/openpilot`, measured:
+
+| query | hits |
+|---|---|
+| `FMVSS` | 1 |
+| `ELKS` · `"2021/646"` · `"R79"` · `"2019/2144"` | **0 · 0 · 0 · 0** |
+
+⇒ **The artefact is oriented to the one jurisdiction that does not require its function,
+and silent on the four instruments that do.** **This is not a defect in openpilot** — it is
+a US project doing US things. **It is a defect in a plan to ship it in the EU**, and the
+audit surfaces it before procurement rather than after. **Run it per artefact, per
+jurisdiction, as the first gate of any ADAS engagement.**
+
+## P617 🆕 — The terms-outside-the-licence gate *(new, pase 41 — base, global; EXECUTABLE, `PASS=68 FAIL=0`)*
+
+`spdx_id` = `MIT` is true for openpilot and insufficient. Read the licence **and** the
+policy docs, and diff the binding language:
+
+```
+binding_terms_outside_licence(LICENSE, docs/SAFETY.md)
+  -> ['service-access revocation', 'trademark restriction',
+      'mandatory test-suite retention', 'warranty disclaimer', 'capability disclaimer']
+```
+
+Measured on the real bytes: the `LICENSE` is **1,059 B of bare MIT** with **zero**
+occurrences of `safety`, `road`, `certif` or `FMVSS`, while `docs/SAFETY.md` carries *"your
+fork cannot use the openpilot trademark"*, *"your fork must preserve the full safety test
+suite and all tests must pass"* and *"Failure to comply with these standards will get you
+and your users banned from comma.ai servers."* ⇒ **Enforcement is by service-access
+revocation and trademark, not copyright, so no licence filter in the industry can see it.**
+**Deliverable: a terms memo per artefact, naming the enforcing mechanism and the body of
+law it sits in.**
+
+## P618 🆕 — The APAC adoption brief, and it must be written before 2027-01-01 *(new, pase 41 — APAC first, and it inverts this KB's standing APAC line)*
+
+**`GB 47955-2026`** — China's **first mandatory national standard for L2 combined driving
+assistance** — was released **2026-06-27** and takes effect **2027-01-01** for **M and N**
+categories, with a **`basic single-lane assisted driving`** class. **`GB 44721-2026`**
+(L3/L4) follows **2027-07-01**; **`GB 44495`** (cybersecurity) has been mandatory for new
+type approvals since **January 2026**.
+
+**The brief:** a per-market matrix of which lane-keeping clause binds in China vs the EU,
+where the two diverge, and what a single codebase must carry to satisfy both. ⚠️ **Do not
+assume they are the same duty in two dialects — this pass obtained neither standard's
+clause text (`G1084-4`), and the EU's own sources already conflict on whether dashed
+markings must be detected (`G1084-3`).** 📌 **Write the brief as a question list for a
+Chinese test house, not as an answer.**
+
+## P619 🆕 — Credit the LATAM perception layer, and price it as supply *(new, pase 41 — LATAM first, second consecutive pass of the same inversion)*
+
+`lucastabelini/LaneATT` — MIT, 700★, CVPR 2021 — is authored at **UFES, Brazil**, read
+from its own `README.md`, which credits six authors at `inf.ufes.br` and
+`lcad.inf.ufes.br`. ⚠️ **Read it from the bytes. This KB does not infer region from a
+username, and `G1084-12` records that the regional provenance of the other bases was NOT
+established.**
+
+**The recipe:** for a LATAM engagement on this plane, lead with **what the region already
+supplies** — a state-of-the-art lane detector under a permissive licence, in the exact
+domain — and position the studio as the integrator that connects it to the EMEA duty for
+an exporting OEM. 📌 **`pase 40` found LATAM supplying the brake-particle plane's only
+usable artefact. This pass finds it supplying the perception layer of the lane-keeping
+plane. Two planes, two inversions ⇒ the "LATAM inherits the duty" line is now the WEAKER
+half of the LATAM story on evidence, not on sentiment.** 🔴 **Two is a pattern and not a
+law; the third plane decides it.**
+
 ## 🫧 New on 2026-12-12 (thirtieth pass, pase 40) — **P608–P613**, the mandated brake-particle plane (**the first plane whose recipes start from a supply that EXISTS and measures the wrong thing — so five of the six are about separating what looks usable from what is**)
 
 > **Every repo named below was probed live this pass** (`git ls-remote` — **31 of 31 LIVE**, invented

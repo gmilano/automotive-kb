@@ -26,6 +26,107 @@ updated: 2026-12-12
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🛣️ New on 2026-12-12 (**thirty-first pass**, pase 41) — the **mandated emergency-lane-keeping (ELKS / LDWS + CDCF)** plane: **the first plane in this KB where open supply is ABUNDANT — 64,383★ under MIT — and the duty is still unmet, because supply is STRATIFIED into four populated layers that no artefact bridges.** And the plane's most prominent artefact names **one** body of law: the one with **no requirement for the function it performs**
+
+**The duty.** Every new vehicle sold in the EU must carry an **emergency lane-keeping
+system**: it must **warn** when the vehicle drifts over a lane marking and then **steer it
+back**. Instruments: **Reg. (EU) 2019/2144** (GSR2) for the obligation, **Commission
+Implementing Reg. (EU) 2021/646 of 19 April 2021** for the type-approval procedure, and
+**UN R79** for the steering equipment and its *corrective steering function*. ELKS is
+formally **LDWS + CDCF** (corrective directional control function). New M1/N1 **types**
+needed it from **2022-07-06**; **all new vehicles since July 2024**.
+⚠️ **Everything legal in this section is secondary-sourced: `eur-lex.europa.eu`,
+`unece.org`, `static.nhtsa.gov` and `www.sac.gov.cn` all returned
+`connect_rejected, HTTP 403` (`N364`, `G1084-1`) — seventeenth consecutive pass.**
+
+🥇🥇🥇 **HEADLINE ONE — THE GATE IS STRATIFICATION, AND IT IS THE FIRST GATE MADE OF
+ABUNDANCE.** Every plane from `pase 35` to `pase 39` measured open supply at or near
+**zero**; `pase 40` found it **non-zero and mis-specified**. This plane is neither. Supply
+here is **large, permissive, actively maintained — and layered**:
+
+| layer | what it supplies | best open artefact measured | ★ | licence (bytes read) |
+|---|---|---|---|---|
+| **FUNCTION** | steers the car back into the lane | `commaai/openpilot` | 64,383 | MIT |
+| **SIGNAL** | the OEM system's state on the bus | `commaai/opendbc` | 3,647 | MIT |
+| **LAW** | who the duty binds, and from when | `ValentinStrach/eu-law-lean` | 17 | Apache-2.0 |
+| **EVIDENCE** | a score from a test outcome | `Euro-NCAP/euroncap_rating_2026` | 6 | Apache-2.0 |
+
+🔴 **All four layers are populated. Not one artefact spans two of them. And the thing a
+type approval actually consumes — "this vehicle passed the 2021/646 test" — is produced by
+none of them.** ⇒ **Open supply is not missing on this plane; it is DISCONNECTED.** Note
+the star gradient: **64,383 → 3,647 → 17 → 6**. Stars track distance from the duty, and
+they track it inversely. Recipes `P614`–`P619` are all bridges.
+
+🥇🥇🥇 **HEADLINE TWO — THE 64,383★ ARTEFACT NAMES EXACTLY ONE BODY OF LAW, AND IT IS THE
+ONE THAT DOES NOT REQUIRE WHAT THE ARTEFACT DOES.** Measured by repository-scoped search,
+not inferred:
+
+| query against `repo:commaai/openpilot` | hits |
+|---|---|
+| `FMVSS` (US federal motor vehicle safety standards) | **1** |
+| `ELKS` | **0** |
+| `"2021/646"` (the ELKS type-approval regulation) | **0** |
+| `"R79"` (the UN steering regulation) | **0** |
+| `"2019/2144"` (the GSR2 obligation) | **0** |
+
+**`docs/SAFETY.md` (3,638 B, byte-read) says openpilot "is developed in good faith to be
+compliant with FMVSS requirements".** There is **no US federal lane-keeping mandate** —
+FMVSS does not require the function openpilot performs. **The single jurisdiction that
+*does* mandate it is never named anywhere in the repository.** ⇒ **The artefact is
+oriented toward the law of the market that does not ask for it, and is silent about the
+law of the market that does.** For a studio this is the whole EMEA opportunity in one
+sentence, and it is `P616`.
+
+🥇🥇 **HEADLINE THREE — A NEW GATE WITHIN THE GATE: THE BINDING TERMS ARE NOT LICENCE
+TERMS, AND NO LICENCE FILTER CAN SEE THEM.** `commaai/openpilot`'s `LICENSE` is **1,059 B
+of bare MIT** — **zero** occurrences of `safety`, `road`, `certif` or `FMVSS`. The
+conditions that actually bind a forking studio live in `docs/SAFETY.md` and are enforced
+**by service-access revocation**, not by copyright:
+
+- *"your fork cannot use the openpilot trademark"*
+- *"your fork must preserve the full safety test suite and all tests must pass"*
+- *"Failure to comply with these standards will get you and your users banned from
+  comma.ai servers."*
+
+⇒ **`spdx_id` = `MIT` is true and tells a studio nothing that matters.** The restriction is
+real, enforced, and sits in a body of law (contract and trademark) that no SPDX field
+models. 📌 **Sixth consecutive pass in which the licence field is the wrong instrument —
+and the first in which the licence file is entirely CORRECT and still insufficient.** Gate
+named: **the access-revocation gate**. ⚠️ **The KB's gate counter is itself inconsistent —
+`pase 37` published "the sixteenth gate type", `pase 40` "the fourteenth". This pass
+publishes NO ordinal (`G1084-8`); the taxonomy needs a census, not another increment.**
+
+### The agent / artefact tier on this plane — **16 real rows**, every licence byte-read or field-read this pass, every URL resolved live
+
+| artefact | repo | ★ | `spdx_id` | licence, bytes-read | layer | what it actually produces | pushed |
+|---|---|---|---|---|---|---|---|
+| openpilot | `github.com/commaai/openpilot` | 64,383 | `MIT` | MIT, 1,059 B / `716ce815a046` | FUNCTION | L2 lane centering + ACC on 300+ models; **binding terms outside the licence** | 2026-12-12 |
+| Autoware | `github.com/autowarefoundation/autoware` | 12,310 | `Apache-2.0` | field-read | FUNCTION | ROS 2 autonomous-driving stack; lateral control among many | 2026-12-10 |
+| opendbc | `github.com/commaai/opendbc` | 3,647 | `MIT` | field-read | SIGNAL | CAN databases; **holds the OEM ELKS signal** (see headline four) | 2026-12-12 |
+| sunnypilot | `github.com/sunnypilot/sunnypilot` | 2,216 | `MIT` | MIT, 1,059 B / `716ce815a046` | FUNCTION | openpilot fork; **licence byte-identical to upstream, names only comma.ai** | 2026-12-12 |
+| Ultra-Fast-Lane-Detection | `github.com/cfzd/Ultra-Fast-Lane-Detection` | 2,073 | `MIT` | MIT, 1,061 B / `66d13eaad717` | FUNCTION | row-anchor lane detector; the perception half of LDWS | 2022-12-14 |
+| panda | `github.com/commaai/panda` | 1,715 | `MIT` | field-read | SIGNAL | CAN interface firmware + safety model enforcement | 2026-12-02 |
+| LaneATT | `github.com/lucastabelini/LaneATT` | 700 | `MIT` | MIT, 1,071 B / `1ea79412da5c` | FUNCTION | attention-guided real-time lane detection (CVPR 2021); **LATAM-authored, read from the bytes** | 2022-10-09 |
+| lanedet | `github.com/Turoad/lanedet` | 623 | `Apache-2.0` | Apache-2.0, grant 9,989 B / `b5f751827d25` | FUNCTION | lane-detection toolbox, several models | 2022-03-31 |
+| CLRNet | `github.com/Turoad/CLRNet` | 602 | `Apache-2.0` | Apache-2.0, grant 9,989 B / `b5f751827d25` | FUNCTION | cross-layer refinement lane detector | 2024-07-16 |
+| OpenLane | `github.com/OpenDriveLab/OpenLane` | 575 | `Apache-2.0` | field-read | FUNCTION | large-scale 3D lane dataset + benchmark | 2025-07-02 |
+| DriveZero | `github.com/XiaomiAutoL3/DriveZero` | 155 | **`null`** | **no `LICENSE` file — HTTP 404** | FUNCTION | end-to-end driving beyond human demonstrations; **legally unusable as published** | 2026-10-26 |
+| VIA-AI | `github.com/via-intelligent-vision/VIA-AI` | 59 | `MIT` | MIT, 1,079 B / `e1928283dc4c` | FUNCTION | driver-assistance app: ACC + lane keeping + CAN; **last pushed 2019-12-05** | 2019-12-05 |
+| legalize-eu | `github.com/legalize-dev/legalize-eu` | 39 | `NOASSERTION` | field-read, **not byte-read** (`G1084-5`) | LAW | EU legal texts as Markdown, incl. `32021R0646` | 2026-12-11 |
+| Automotive-AI | `github.com/Eloquent-Algorithmics/Automotive-AI` | 38 | `MIT` | field-read | FUNCTION | voice assistant + OBD-II for technicians; off-plane but on-industry | 2025-05-03 |
+| eu-law-lean | `github.com/ValentinStrach/eu-law-lean` | 17 | `Apache-2.0` | field-read | **LAW** | **GSR2 formalised in Lean 4**, 138 defs/theorems, Annex II row C3 = ELKS | 2026-12-12 |
+| euroncap_rating_2026 | `github.com/Euro-NCAP/euroncap_rating_2026` | 6 | `Apache-2.0` | Apache-2.0, 11,357 B raw | **EVIDENCE** | **the assessment body's own 2026 lane-departure scoring model** | 2026-12-03 |
+
+🟢 **Control:** `fake-owner-xyz/this-does-not-exist-control` resolved `NOT_FOUND`, so the
+resolver distinguishes live from dead. ⚠️ **`VIA-AI` is the cautionary row: `59★`, clean
+MIT, exactly on-plane by description — and SEVEN YEARS STALE. Description relevance and
+licence cleanliness both pass; the repo is dead. Neither filter catches it; `pushed_at`
+does.**
+
+🔴 **Declared on this tier.** **Not one artefact was executed** (`G1084-2`) — every verdict
+above is from licences, metadata and committed bytes. `Autoware`, `opendbc`, `panda`,
+`OpenLane` and `Automotive-AI` are **field-read only**, not byte-read (`G1084-5`).
+
 ## 🫧 New on 2026-12-12 (**thirtieth pass**, pase 40) — the **brake-particle (brake PM₁₀)** plane: **the agent tier on this plane is EMPTY, and saying so is the finding** — while the general automotive agent tier below was re-verified repo by repo, and **two of its best-known members carry licences nobody can act on**
 
 **Why the plane has no agents.** A brake PM₁₀ number is produced by a **dynamometer in a test house**,
