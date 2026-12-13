@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,112 @@ updated: 2026-12-12
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🚛 Added 2026-12-13 (**thirty-second pass**, pase 42) — **Layer AO: the heavy-vehicle near-field substrate**, and it is the **first layer in this KB whose blocker is the licence on the DATA rather than anything about the code** — the only dataset recorded on the regulated vehicle class is **non-commercial**
+
+**The duty.** UN R159 (MOIS), UN R158 (reversing detection) and UN R151 (BSIS) under GSR2
+(Reg. (EU) 2019/2144), type-approval detail in the **2021/535** family, binding **N2/N3 trucks and
+M2/M3 buses**. The regulated quantity is **presence-detection inside a geometrically defined
+near-field zone around a large vehicle, within a stated reaction time**. ⚠️ **Secondary-sourced
+throughout (`G1085-2`): `eur-lex.europa.eu` and `unece.org` both `connect_rejected, HTTP 403`,
+eighteenth consecutive pass.**
+
+🥇🥇🥇 **THE SHARPEST EDGE OF THE CLASS GATE IS NOT CODE, IT IS DATA — AND IT IS ONE SENTENCE:
+THE TOOL IS FREE AND THE DATA IS NOT.**
+
+| | artefact | licence (byte-read) | consequence for a studio |
+|---|---|---|---|
+| **the data** | **MAN TruckScenes** — the only multimodal dataset in this KB recorded from a **heavy truck** | 🔴 **CC BY-NC-SA 4.0** — **NON-commercial**, share-alike | **research yes, deliverable no** |
+| **the tool** | `TUMFTM/truckscenes-devkit` (75★) | 🟢 **Apache-2.0** (559 B short notice, © **MAN Truck & Bus SE**) | freely usable — on data you may not sell against |
+
+**MAN TruckScenes, verified 2026-12-13 from a machine-readable primary source** — not a vendor
+page, not a press release: `awslabs/open-data-registry/datasets/man-truckscenes.yaml`, **2,804 B,
+byte-read from `raw.githubusercontent.com`**. `License: "[CC BY-NC-SA 4.0]"`,
+`ManagedBy: "[MAN Truck and Bus SE]"`, three S3 ARNs (`mini`, `trainval`, `test`) all in
+**`eu-central-1`**. Scale, from the paper: **747 scenes** of ~20 s, **6 lidars + 6 radars +
+4 cameras + high-precision GNSS** on a heavy truck, **27 object classes**, 15 attributes, range
+**> 230 m**, German highways / connecting routes / terminals, fully anonymised.
+
+⇒ 📌 **THE GATE RESTATED: the duty applies to a vehicle class for which exactly ONE open
+recording exists, and its licence forbids the commercial use the duty creates. You may study the
+obligation. You may not sell the compliance.** 🥇 **This is a gate type the fleet has not
+recorded: not absence, not price, not accreditation, not unit, not stratification — a
+FIELD-OF-USE restriction on the only evidence base.**
+
+🔴 **And the downstream tier inherits it.** Of the 24 repos matching `truckscenes`, the three
+that build on it are `hsfalsharif/TruckScenes-RadarGNN` (**GPL-3.0**, 0★, pushed **2026-12-12** —
+active yesterday), `AntonioLuisGH/truckscenes_to_kitti` (**no licence**, converts it to KITTI
+format) and `FrancescoPassiatore/ObjectDetection-Camera-Lidar-fusion` (**no licence**, 2★).
+**Not one permissive derivative, on the one dataset of the regulated class.**
+
+### 🚛 The layer, tier by tier — every URL probed live with `git ls-remote` 2026-12-13, every licence byte-read
+
+| tier | repo | ★ | licence (bytes) | ego class | what it gives you |
+|---|---|---|---|---|---|
+| **DATA (truck)** | `github.com/TUMFTM/truckscenes-devkit` | 75 | **Apache-2.0** — field says `NOASSERTION` | 🚛 TRUCK | loaders, splits and eval for the one truck dataset |
+| **DATA (car)** | `github.com/nutonomy/nuscenes-devkit` | 2,832 | **Apache-2.0** — field says `NOASSERTION` | 🚗 car | the reference car-ego devkit, 38 forks of the pattern |
+| **FUNCTION (truck)** | `github.com/Yue506/MultiModal-TruckGuard` | 1 | **MIT** (`7c9b48b52dec`) | 🚛 TRUCK | multi-modal **BEV** blind-spot + DMS for a heavy truck |
+| **FUNCTION (truck)** | `github.com/Apurva-0210/Autera` | 0 | **MIT**, 🔴 **CARLA's file verbatim** | 🚛 TRUCK | India-calibrated HCV ADAS framework |
+| **FUNCTION (car)** | `github.com/hasanirtiza/Pedestron` | 702 | **Apache-2.0** | 🚗 car | generalizable pedestrian detection, CVPR'21 benchmarks |
+| **FUNCTION (car)** | `github.com/YonghaoHe/LFFD-A-Light-and-Fast-Face-Detector-for-Edge-Devices` | 1,322 | **MIT** (`7c9b48b52dec`) | 🚗 car | the plane's star ceiling; **edge-sized**, stale since 2021 |
+| **FUNCTION (edge)** | `github.com/necator9/detection_method` | 7 | **Apache-2.0** | 🚗 car | pedestrian/cyclist/vehicle detection for **low-power** devices |
+| **FUNCTION (thermal)** | `github.com/mnkyalo/ADAS-Thermal-Nighttime-Perception-VRU-Segmentation` | 1 | **MIT** (`7c9b48b52dec`) | 🚗 car | thermal/night VRU segmentation + COCO-schema annotations |
+| **FUNCTION (ROS)** | `github.com/pixmoving-moveit/kuaikai_perception` | 6 | **BSD-3-Clause** | 🚗 car | pedestrian + vehicle + sign detection, ROS |
+| **STACK** | `github.com/autowarefoundation/autoware_universe` | 1,842 | **Apache-2.0** | 🚗 car | 🥇 `road_user_stop` + `CrosswalkFilter` — **the only on-plane behaviour in a real stack** |
+| **STACK** | `github.com/ApolloAuto/apollo` | 26,945 | **Apache-2.0** | 🚗 car | full AD stack, perception included |
+| **STACK** | `github.com/commaai/openpilot` | 64,390 | **MIT** | 🚗 car | the corpus's centre of gravity; **0 hits for every instrument** |
+| **SIM** | `github.com/carla-simulator/carla` | 14,806 | **MIT** (🔴 **wrapped holder — see below**) | 🎮 sim | where an R159 zone test can actually be staged |
+| **LAW** | `github.com/legalize-dev/legalize-eu` | 39 | **split**: code MIT (elsewhere), text **CC BY 4.0**, metadata **CC0 1.0** | n/a | EU legislation as Markdown, incl. the GSR2 family |
+| **LAW** | `github.com/AutoZYX-Labs/ad-standards-tracker` | 1 | **Apache-2.0** | n/a | tracks AD standards; **names MOIS** |
+
+🔴 **On-plane but NOT build-on, recorded so nobody tables it by mistake:**
+`github.com/tudelft-iv/RTCnet` (75★) is radar-based multi-class **road-user** detection — exactly
+the plane's function — and it is **GPL-3.0** (35,149 B byte-read). `github.com/fleetbase/fleetbase`
+(5,130★) and `github.com/OCA/fleet` (63★) are **AGPL-3.0**.
+
+🥇🥇 **THE LICENCE CONSTANT: EXECUTED BEFORE CITING, AS `pase 41` DEMANDS — AND THIS ONE HOLDS.**
+`p1077` publishes the MIT operative grant as **1,032 B / `7c9b48b52dec`** (`anchored_ws`). On three
+independent MIT files here with **three distinct raw sizes** (1,060 / 1,068 / 1,071 B) it
+reproduces **exactly — 1,032 B and the same hash, 3 of 3**. 🥇 **And it now reproduces ACROSS KBs:
+`education` `p1083` publishes the same hash from a different recipe, and the two agree whenever the
+holder occupies one line.** ⚠️ **Contrast `pase 41`, which found the Apache constant wrong by a
+uniform +3 B. Do not generalise from one constant to the other: `9,989 B / b5f751827d25` (Apache,
+`pase 41`-corrected) and `1,032 B / 7c9b48b52dec` (MIT, `p1077`) have DIFFERENT procedures and
+comparing them without comparing normalisations is a guaranteed false negative.**
+
+🔴 **THE RESIDUAL DEFECT, AND IT IS THE SAME CLASS `p1077` ALREADY NAMED.** `p1077` catalogued
+wrap-sensitivity for MIT's *attribution clause* and fixed it by anchoring on `^\s*copyright\b`.
+**The HOLDER'S NAME can wrap too — and then the continuation line begins with a city.**
+
+```
+Copyright (c) 2017 Computer Vision Center (CVC) at the Universitat Autonoma de
+Barcelona (UAB).
+```
+
+`anchored_ws` on `carla-simulator/carla` → **1,049 B / `1353ed3fa3ae`**: a residual of **exactly
+17 B**, which is `"Barcelona (UAB). "`. The grant text is word-for-word identical to the three
+that converge. Paragraph scope (`para_ws`) → `7c9b48b52dec`, **5 of 5**. ⇒ 📌 **THE NOTICE IS A
+PARAGRAPH, NOT A LINE — and the failure direction is the dangerous one: a FALSE NEGATIVE that
+reports a usable permissive licence as an unknown identity, so a studio discards a 14,806★ MIT
+dependency it was entitled to use.** Executable, offline, **35 assertions, `PASS=35 FAIL=0`**:
+`compose/code/p1085-class-gate/`.
+
+🔴🔴 **AND THE PROVENANCE DEFECT THAT THE FIELD CANNOT SHOW YOU.** `Apurva-0210/Autera`'s LICENSE
+is **byte-identical to CARLA's** — `cmp` exit 0, **1,133 B**, `sha256₁₂ a0c8e9d596b0` — **including
+`Copyright (c) 2017 Computer Vision Center (CVC) at the Universitat Autonoma de Barcelona (UAB)`.**
+Its SPDX field reads `MIT` and that is **entirely true and entirely insufficient**: the grant is
+real, and the party granting it is **somebody else**. 📌 **A licence names a GRANTOR. The field
+names only a FAMILY. `holder()` in the engine reads the grantor from the bytes, joined across the
+wrap, because this is the second pass in a row where the field was true and incomplete.**
+
+🥇 **NOASSERTION, TWO CAUSES, BOTH NEW TO THE CATALOGUE AND BOTH BENIGN.** `truckscenes-devkit`
+(559 B) and `nuscenes-devkit` (549 B) are **short Apache-2.0 NOTICES** — the five-paragraph
+"Licensed under the Apache License, Version 2.0" pointer rather than the 11,357 B text — so the
+matcher declines to assert while the bytes say Apache-2.0 plainly. `legalize-eu` (768 B) is a
+**licensing STATEMENT spanning two asset classes in two repositories**. 📌 **Both would be read as
+"licence unknown, do not use" by a dependency scanner, and both are usable. That is three
+NOASSERTION causes this KB can now name that all point the SAME way: the field is pessimistic
+where the file is short.**
 
 ## 🛣️ Added 2026-12-12 (**thirty-first pass**, pase 41) — **Layer AN: the lane-keeping conformance substrate**, and it is the **first layer in this KB that is fully populated at EVERY tier and still cannot produce the duty's artefact** — because the tiers are **four separate stacks**, and the bridge between any two of them does not exist
 

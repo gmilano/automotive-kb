@@ -1,13 +1,135 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🚛 New on 2026-12-13 (**thirty-second pass**, pase 42) — twelve trends (**N365–N376**) from the **mandated heavy-vehicle vulnerable-road-user detection** plane (UN R159 MOIS · UN R158 reversing · UN R151 BSIS). **The headline is a gate type the fleet has not recorded: the EGO VEHICLE CLASS. Supply is abundant, permissive, actively maintained — and bolted to a passenger car. The second headline is that this pass's own negative control was defective, which corrected five passes of fleet procedure. The third is that the only dataset recorded on the regulated vehicle class is NON-COMMERCIAL, so the tool is free and the data is not.**
+
+### 📡 `N365` — The gate is the EGO VEHICLE CLASS, and it withholds nothing
+UN R159/R151/R158 bind **N2/N3 trucks and M2/M3 buses**. Measured supply:
+**car-ego pedestrian detection 3,483 repos / 1,322★** against **real-truck near field 16 repos /
+2★**, with `near field obstacle detection truck`, `bus BEV perception`, `cabover adas` and
+`MOIS moving off information` each returning **0**. ⇒ Every prior gate in this KB withheld a price,
+an accreditation, a definition or a unit, or scattered parts across layers. **This one withholds
+nothing: the parts are published, free, permissive and pushed this week — and they are mounted on
+the wrong vehicle.** 📌 **A star count without an ego class is not a measurement.**
+
+### 📊 `N366` — The third ego class: SIMULATED, and it owns the top of the heavy-vehicle corpus
+The most-starred open artefact performing truck driver assistance is **`Lyric0620/ETSAuto`, 184★,
+MIT by field — for Euro Truck Simulator 2**, with **19** more ETS2 autopilots behind it (ceiling
+`BrunoTh/ETS2Autopilot`, 92★, self-labelled OBSOLETE). The **real**-truck tier's ceiling is **2★**
+and reads *"university prototype"*, *"PITCH-A-THON-2024-FINALS"*. ⇒ `education` `p1083` split
+EXERCISE from PRODUCT and nominated the automotive case by name; **it reproduced and was not
+enough.** 📌 **Sort the heavy-vehicle corpus by stars and the top result is a Steam title. Any
+industry that simulates before it deploys will have this class.**
+
+### 📡 `N367` — THE TOOL IS FREE AND THE DATA IS NOT: a field-of-use gate on the only evidence base
+**MAN TruckScenes** is the only multimodal dataset in this KB recorded from a **heavy truck**:
+747 scenes, **6 lidars + 6 radars + 4 cameras + GNSS**, **27 classes**, range **> 230 m**, German
+highways and terminals, AWS Open Data **`eu-central-1`**. Licence read from the machine-readable
+registry (`awslabs/open-data-registry/datasets/man-truckscenes.yaml`, 2,804 B, byte-read):
+🔴 **`CC BY-NC-SA 4.0`**. Its devkit `TUMFTM/truckscenes-devkit` (75★) is 🟢 **Apache-2.0**,
+© MAN Truck & Bus SE. ⇒ 📌 **You may study the obligation; you may not sell the compliance.**
+**And not one of its three open derivatives is permissive** (GPL-3.0, no licence, no licence).
+
+### 📊 `N368` — The corpus knows the ROAD USER and not one INSTRUMENT: 42 of 42 cells zero
+Repo-scoped census, 7 stacks × 8 terms via `search/code`: **`R159`, `MOIS`,
+`"moving off information system"`, `"2021/535"`, `R158`, `"UN R151"` → 0 in `openpilot`,
+`opendbc`, `autoware`, `autoware_universe`, `apollo`, `NVlabs/alpamayo`, `carla` — 42/42.**
+Genuine non-zeros: the phrase **"vulnerable road user"** in `autoware_universe`'s
+`road_user_stop` module and `CrosswalkFilter` docs, and in CARLA's NVIDIA-Cosmos examples.
+⇒ 📌 **The behaviour exists in PLANNING, under a generic policy term, naming no law.**
+
+### 📡 `N369` — The duty's name lives in LAW corpora, down to a carmaker's abbreviation dictionary
+`"moving off information system"` → **55 hits / 30 distinct repos**, and they are legislation
+scrapers: `lexifina/european-union-law`, `lexifina/malaysia-law`, `lexifina/bahrain-law`,
+`droid-f/fedlex`, `legalize-dev/legalize-eu`, `ParthKalkar/regulatory-reference-resolver`,
+`AutoZYX-Labs/ad-standards-tracker` — **and `genify/vw-abbreviation`.** 🔴 **Zero perception
+repositories.** ⇒ `pase 41` found the ELKS duty surviving as a comment on a dashboard icon;
+**here it survives as a dictionary entry.**
+
+### 📊 `N370` — A NEGATIVE CONTROL IS AN INSTRUMENT AND NEEDS ITS OWN CALIBRATION
+This pass sealed `vru xochimilco cabover` as "unpronounceable" and it returned **1**. Measured
+alone afterwards: **`xochimilco` 33,088** (a borough of Mexico City), **`cabover` 28,160** (a truck
+cab configuration — *on-plane vocabulary* — and half of "Cabo Verde"). **Two of three tokens were
+real words.** ⇒ 📌 **Measure a control token ALONE and prove it unattested BEFORE sealing it.**
+`validate_control()` now **raises** on an attested or short token. 📌 **And note which token
+leaked: the one drawn from the plane being measured.**
+
+### 📡 `N371` — "Non-zero control ⇒ channel suspect" is WRONG; the verdict is CORPUS-ARTEFACT
+The single hit was `cirosantilli/expired-domain-names-by-day-2021`, path `03/20/11`, **36,373 B /
+2,000 domain names**: `vru` inside **Cha*vru*ta**, `cabover` inside **comes*cabover*de**.
+**A wordlist matches any real token.** The channel's floor is genuine — `zzqxwvjkbplmgh` → **0**,
+invented repo → **`rc=128`**. ⇒ 📌 **Non-zero ⇒ INSPECT, not discard. Treating this as a channel
+defect would have invalidated 60 sound counts.**
+
+### 📊 `N372` — Collision mechanism #7: a common word of another natural language
+**`MOIS` → 9,666,560 hits, first result `FR.md`: `mois` is French for "month".** Also `BSIS`
+2,781,184 · `R151` 420,864 · `R159` 347,136, against quoted phrases at **55 / 63 / 65 / 109 / 433 /
+1,093**. Catalogue: product (`AVAS`) · log stack (`ELKS`) · given name (`ILIAS`) · acronym
+(`LMS`) · base64 (`pase 34`) · own-organisation inventory (`gibbonedu`) · **natural language.**
+
+### 📡 `N373` — p1077's MIT constant reproduced to the BYTE, and across KBs for the first time
+**1,032 B / `7c9b48b52dec`** on three independent MIT files with three distinct raw sizes
+(1,060 / 1,068 / 1,071 B) — **exact on size AND hash, 3/3** — and agreeing with `education`
+`p1083`'s hash from a *different* recipe. ⇒ 📌 **`pase 41` found the Apache constant wrong by a
+uniform +3 B. A pass that corrects one shared constant must not assume the rest are rotten.**
+
+### 📊 `N374` — But the FIX has a 17-byte hole: p1077 fixed a wrapped CLAUSE, not a wrapped HOLDER
+`carla-simulator/carla` (14,806★, MIT) reads `…Universitat Autonoma de` / `Barcelona (UAB).`.
+`anchored_ws` anchors on `^\s*copyright\b` and **cannot see a continuation line that starts with a
+city** → **1,049 B / `1353ed3fa3ae`**, residual **exactly 17 B** = `"Barcelona (UAB). "`, on a
+grant that is word-for-word identical to the three that converge. Paragraph scope → `7c9b48b52dec`
+**5/5**. ⇒ 📌 **The notice is a PARAGRAPH, not a line — and the failure is a FALSE NEGATIVE, which
+makes a studio discard a usable dependency.** 🥇 **`p1077` was right that a constant must travel
+with its function; this adds that the FUNCTION needs a test corpus. Three single-line files
+agreeing proves nothing about a wrapped one.**
+
+### 📡 `N375` — A licence file copied whole, grantor included: the field is true and insufficient
+`Apurva-0210/Autera` (MIT by field; an India-calibrated **heavy commercial vehicle** ADAS
+framework) ships a LICENSE **byte-identical to CARLA's** — `cmp` exit 0, **1,133 B**,
+`sha256₁₂ a0c8e9d596b0` — with **`Copyright (c) 2017 Computer Vision Center (CVC) at the
+Universitat Autonoma de Barcelona (UAB)`** intact. ⇒ 📌 **A licence names a GRANTOR; an SPDX field
+names only a FAMILY. Second consecutive pass where the field was true and incomplete.**
+
+### 📊 `N376` — NOASSERTION, two new causes, both benign and both pointing the same way
+`truckscenes-devkit` (559 B) and `nuscenes-devkit` (549 B) carry **short Apache-2.0 NOTICES**
+instead of the 11,357 B text; `legalize-eu` (768 B) carries a **licensing STATEMENT spanning two
+asset classes in two repositories** (code MIT elsewhere · text CC BY 4.0 · metadata CC0 1.0 —
+which **closes `G1084-5`** for that repo by byte-read). ⇒ 📌 **All three would be read as "licence
+unknown, do not use" by a dependency scanner, and all three are usable. The field is PESSIMISTIC
+WHERE THE FILE IS SHORT.**
+
+### 🎯 Sealed predictions for pase 42 — scored
+`compose/predictions_pase42.md`, **9,386 B / `sha256₁₂ 97e219f7b0be`**, sealed
+**2026-12-13T03:35:10Z** before the first web search, `gh` call, `curl` or licence read, and
+re-verified byte-identical with `cmp` against a copy held outside the repository.
+**Result: 5 CONFIRMED · 4 PARTIAL · 3 FAILED.** (Scored strictly: where my own wording admitted two readings, the verdict is PARTIAL and the bad wording is named rather than resolved in my favour — `P1085-2`, `P1085-8`.)
+
+| # | claim | verdict |
+|---|---|---|
+| `P1085-1` | duty side `< 10` code results; `MOIS` collides with **French** | 🟡 **PARTIAL** — collision **exactly right** (first hit `FR.md`); the count is wrong: 55 / 65 / 433, not `< 10` |
+| `P1085-2` | a permissive repo doing VRU detection carries `> 10,000★` | 🟢 **CONFIRMED** loosely (`openpilot` 64,390★ MIT) — **and BADLY WRITTEN: the *dedicated* detector tier tops out at 1,322★.** Declared, not excused |
+| `P1085-3` | open supply of the EVIDENCE is **zero** | 🟢 **CONFIRMED** — no repo implements the R159/R158 test or the zone geometry; `MOIS moving off information` → 0 |
+| `P1085-4` | **the class gate**; truck-ego datasets `≤ 2` | 🟢 **CONFIRMED and stronger** — exactly **1**, and it is non-commercial |
+| `P1085-5` | top permissive on-plane artefact is a **general detector** | 🟢 **CONFIRMED** (`LFFD`, 1,322★, MIT — a face detector) |
+| `P1085-6` | top permissive on-plane artefact is an **AD stack** | 🔴 **FAILED — by design.** The mutually exclusive pair guaranteed a declared failure for the **ninth consecutive industry**. Keep it |
+| `P1085-7` | 8 of 8 census cells zero for openpilot + autoware | 🔴 **FAILED literally** (2 of 32 cells non-zero) — **substance stronger: 42/42 instrument cells zero, and the 2 `BSIS` hits are base64** |
+| `P1085-8` | **count control:** 12–30 permissive tabled repos | 🟡 **PARTIAL — UNDECIDABLE AS SEALED, and that is the finding.** **10** repos if "verified licence" means **byte-read** (**below** the band); **18** if it includes a field-read (**inside** it). **I sealed a band and never declared the PREDICATE.** 📌 **The fleet's law needs amending, not confirming: four passes blamed the QUANTITY, and this one shows the VERIFICATION STANDARD decides the verdict before the quantity ever gets a chance. Seal the measurement rule with the number** |
+| `P1085-9` | licence field disagrees with bytes at least once | 🟢 **CONFIRMED four ways** — two short-notice NOASSERTIONs, one split-asset statement, one true-but-incomplete `MIT` |
+| `P1085-10` | primary law unreachable, 18th consecutive pass | 🟢 **CONFIRMED** (`eur-lex`, `unece` → `connect_rejected 403`) |
+| `P1085-11` | LATAM supplies an artefact for a **third** consecutive pass | 🔴 **FAILED, and measured** — 0 repos across 5 query shapes in Spanish **and** Portuguese. 🥇 **`G1084-12` warned that two planes made a pattern and not a law. The warning was right** |
+| `P1085-12` | APAC has an instrument of its own on this plane | 🟡 **PARTIAL** — China's MIIT L3/L4 draft (in force proposed 2027-07-01) **confirms the regional line**, but **this plane's specific duty is unverified there**; `GB 15084` is vendor-sourced only |
+
+🥇 **Negative controls: 2 of 3 clean, 1 leaked — and the leak was the most valuable line in the
+file.** See `N370`–`N371`. 🟢 **Invented repository control: `rc=128`, fourth consecutive pass,
+against 32 of 32 real URLs live.**
 
 ## 🛣️ New on 2026-12-12 (**thirty-first pass**, pase 41) — twelve trends (**N353–N364**) from the **mandated emergency-lane-keeping (ELKS / LDWS + CDCF)** plane. **The headline is that open supply on this plane is the LARGEST this KB has measured — 64,383★ under MIT, actively pushed today — and the duty is still unmet, because supply is STRATIFIED into four populated layers that no artefact bridges. The second headline is bigger than the plane: the fleet's most-cited licence constant does not reproduce, it is wrong by a UNIFORM `+3 B`, and that uniformity is exactly why five passes cited it without ever catching it.**
 

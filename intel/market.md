@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,94 @@ updated: 2026-12-12
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🚛 What changed on 2026-12-13 — thirty-second pass (pase 42, the **mandated heavy-vehicle vulnerable-road-user detection** plane — UN R159 MOIS · UN R158 reversing · UN R151 BSIS: **the first plane in this KB where the gate is the EGO VEHICLE CLASS.** Supply is abundant, permissive and active, and it is bolted to a passenger car; the most-starred artefact that drives a truck drives it **inside a video game**; and the only dataset recorded on the regulated vehicle class is **non-commercial**)
+
+**The duty.** Every new heavy vehicle sold in the EU — **N2/N3 trucks, M2/M3 buses** — must detect
+pedestrians and cyclists in its near field and tell the driver. Instruments: **Reg. (EU) 2019/2144**
+(GSR2) for the obligation · **UN R159** for the moving-off information system (MOIS) · **UN R158**
+for reversing detection · **UN R151** for blind-spot information (BSIS) · the **2021/535** family
+for type-approval detail. UN R159 entered the UN system as **E/ECE/TRANS/505/Rev.3/Add.158**
+(6 July 2021). The regulated quantity is **presence-detection inside a geometrically defined
+near-field zone, within a stated reaction time** — not a lateral trajectory (`pase 41`), not a mass
+(`pase 40`), not an audio band (`pase 39`). ⚠️ **All clause detail is secondary-sourced:
+`eur-lex.europa.eu` and `unece.org` both return `connect_rejected, HTTP 403` from this session
+(`N365`, `G1085-2`), EIGHTEENTH consecutive pass.** A UNECE proposal (`GRSG-132-21`, Sept 2026)
+would add component / separate-technical-unit approval routes — **proposal only, adoption
+unconfirmed (`G1085-1`)**.
+
+🥇🥇🥇 **HEADLINE ONE — A NEW GATE TYPE: THE EGO VEHICLE CLASS.** Prior gates in this KB withheld
+a price (`pase 36`), an accreditation (`37`), a definition (`38`), a unit (`40`), or scattered the
+parts across unconnected layers (`41`). **This one withholds nothing and scatters nothing. The
+parts are published, free, permissive and actively maintained — and mounted on the wrong vehicle.**
+
+| tier | repos | ★ ceiling | note |
+|---|---|---|---|
+| car-ego pedestrian detection | **3,483** | **1,322** (MIT) | the ceiling is a *face* detector |
+| VRU in the regulator's own words | 16 | 37 | top result is a 2014 surveillance repo, no licence |
+| **real-truck near field** | **16** | **2** | *"university prototype"*, *"PITCH-A-THON-2024-FINALS"* |
+| heavy-vehicle perception | **1** | **0** | — |
+| truck near-field obstacle · bus BEV · cab-over ADAS · MOIS-as-a-function | **0 / 0 / 0 / 0** | — | four empty queries |
+| truck ADAS, any | 20 | **184** | 🥇 **a Euro Truck Simulator 2 mod** |
+
+With `education` `p1083`'s exercise/product split applied and the threshold **declared** (usable
+permissive licence **AND** `> 2★`, where `2★` is the *measured* real-truck ceiling): **PRODUCT-TRUCK
+= 0.** The engine reports **`3,483:0`** and **refuses to divide** — *"ABSENCE, not a ratio"*.
+
+🥇🥇🥇 **HEADLINE TWO — THE THIRD EGO CLASS: THE SIMULATED ONE.** `education` nominated the
+automotive exercise-class by name and **it reproduced exactly**; it was not enough. The
+heavy-vehicle open corpus is not mainly students, **it is mainly a GAME-MOD corpus**: `truck adas`
+tops out at `Lyric0620/ETSAuto` (184★, MIT by field) *for Euro Truck Simulator 2*, and
+`euro truck simulator autopilot` returns 19 more. 📌 **Sort the heavy-vehicle corpus by stars and
+the top result is a Steam title. A census that does not separate the SIMULATED ego from the REAL
+one measures a game catalogue.**
+
+🥇🥇🥇 **HEADLINE THREE — AND IT IS THE COMMERCIAL ONE: THE TOOL IS FREE AND THE DATA IS NOT.**
+The only multimodal dataset in this KB recorded from a **heavy truck** is **MAN TruckScenes** —
+747 scenes, **6 lidars + 6 radars + 4 cameras + GNSS**, 27 object classes, range > 230 m, German
+highways and terminals. Its licence, read from a **machine-readable primary source**
+(`awslabs/open-data-registry/datasets/man-truckscenes.yaml`, 2,804 B, byte-read), is
+🔴 **`CC BY-NC-SA 4.0` — NON-COMMERCIAL, share-alike.** Its devkit
+(`TUMFTM/truckscenes-devkit`, 75★) is 🟢 **Apache-2.0**. ⇒ 📌 **You may study the obligation; you
+may not sell the compliance. A FIELD-OF-USE restriction on the only evidence base is a gate type
+the fleet has not recorded.** And **not one of its three open derivatives is permissive**
+(GPL-3.0, no-licence, no-licence).
+
+🥇🥇 **HEADLINE FOUR — THE CORPUS KNOWS THE ROAD USER AND NOT ONE INSTRUMENT.** Repo-scoped census
+over seven stacks × eight terms (`search/code`, a channel **thirty-one passes of this KB never
+used**): **42 of 42 regulation-identifier cells are ZERO** — `R159`, `MOIS`,
+`"moving off information system"`, `"2021/535"`, `R158`, `"UN R151"` in `openpilot`, `opendbc`,
+`autoware`, `autoware_universe`, `apollo`, `NVlabs/alpamayo` and `carla`. The only genuine
+non-zeros are the phrase **"vulnerable road user"** in `autoware_universe`'s
+`road_user_stop` planning module and `CrosswalkFilter` docs, and in CARLA's NVIDIA-Cosmos
+examples. 🔴 **`BSIS`'s two hits in `autoware_universe` are inside base64 image data in an SVG**
+(`…KpBsisBv…`) — Nth confirmation of this KB's own `pase 34` base64 law, not a new one.
+⇒ 📌 **The duty's name lives in LAW corpora instead: `"moving off information system"` returns 55
+hits across 30 repos and they are legislation scrapers — `lexifina/*-law`, `droid-f/fedlex`,
+`legalize-eu`, `ad-standards-tracker` — plus `genify/vw-abbreviation`, a carmaker's ABBREVIATION
+DICTIONARY. Zero perception repositories.** `pase 41` found the ELKS duty surviving as a comment
+on a dashboard icon; **here it survives as a dictionary entry.**
+
+🥇🥇 **HEADLINE FIVE — THE FLEET'S MIT CONSTANT HELD TO THE BYTE, AND ITS FIX DID NOT.** `p1077`'s
+**1,032 B / `7c9b48b52dec`** reproduced **exactly, 3 of 3**, on three raw sizes — and for the first
+time **across KBs**, agreeing with `education` `p1083`. 🔴 **But `p1077`'s `^\s*copyright\b` anchor
+leaves exactly 17 B (`"Barcelona (UAB). "`) when the HOLDER'S NAME wraps**, as it does on
+`carla-simulator/carla` (14,806★, MIT) → `1,049 B / 1353ed3fa3ae`, a **false negative** on a
+word-for-word identical grant. Paragraph scope fixes it 5/5. 🔴 **And `Apurva-0210/Autera` ships
+CARLA's LICENSE byte-identically (`cmp` exit 0, 1,133 B) with CVC Barcelona's copyright intact:
+`spdx_id = MIT` is true, and the grantor is a stranger to the project.** Executable, offline,
+**`PASS=35 FAIL=0`**: `compose/code/p1085-class-gate/`.
+
+🌍 **THE REGIONAL READ — 5 of 5 placed, and one of this KB's regional lines BREAKS.**
+• **EMEA** holds the duty, the only data of the regulated class and its tool — and the data
+licence is the blocker. • **NORTH AMERICA has no federal mandate for this function**, so the work
+is fleet-risk reduction, not conformance. • **APAC drafts its own again**, confirming `pase 41`'s
+correction rather than this KB's older "adopts late" line. • 🔴 **LATAM SUPPLIES NOTHING HERE, AND
+IT IS MEASURED — 0 repos across five query shapes in Spanish AND Portuguese.** `pase 41` warned
+that two planes of LATAM supply made a pattern and not a law (`G1084-12`); **the warning was right
+and the law is dead.** LATAM's contribution is instead **the sharpest regulatory fact of the
+pass**: Brazil's legislature took this exact duty and **a committee turned the sensor into a
+sticker.**
 
 ## 🛣️ What changed on 2026-12-12 — thirty-first pass (pase 41, the **mandated emergency-lane-keeping (ELKS / LDWS + CDCF)** plane: the first plane in this KB where open supply is **abundant** — 64,383★ under MIT, pushed the day of the pass — and the duty is **still unmet**, because supply is **stratified** into four populated layers that no artefact bridges; plus the fleet's most-cited licence constant proved **unreproducible and wrong by a uniform `+3 B`**, the licence field proved **right 9 times out of 9** for the first time in six passes, and APAC proved to **draft rather than adopt**, breaking a sixteen-pass line of this KB)
 
@@ -1571,6 +1659,37 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 🚛 2026-12-13 (pase 42) — heavy-vehicle VRU detection: **no federal mandate for the function, so nothing here is a compliance sale**
+
+🔴 **The duty does not exist federally.** There is **no FMVSS requiring MOIS, BSIS or reversing
+detection on N2/N3 trucks or M2/M3 buses** equivalent to UN R159 / R151 / R158. NHTSA is a
+**post-deployment** regulator — it does not pre-approve vehicles — and the 2026 agenda is
+overwhelmingly about *automated driving*, not about near-field detection on heavy vehicles: one
+law-firm analysis counts **no fewer than 15** of the NHTSA/FMCSA rulemakings on the 2026 agenda as
+AV-focused; NHTSA **granted its first exemption for a commercial robotaxi** and is reviewing an
+**FMVSS 500** exemption for a low-speed ADS vehicle; in **October 2026** it proposed changes to
+turn-signal, hazard-warning and beam-switching controls for vehicles driven **only** by an ADS.
+Enforcement continues in parallel: **Engineering Analysis `EA26002`, opened 2026-03-18**, covers
+**~3.2 million Teslas (MY2016–2026)** and asks whether FSD detects degraded states in glare and
+airborne obscurants. ⚠️ **Sources conflict on whether NHTSA withdrew its proposed voluntary AV
+oversight programme on 2026-06-26; the conflict is shown, not resolved.** All law-firm and
+trade-press sourced — **`www.nhtsa.gov`, `www.ecfr.gov` and `www.federalregister.gov` remain
+unreachable from this session**, so nothing here is primary (`G1085-2`).
+
+**What the region SUPPLIES on this plane, and it is the far side of the gate.** The two largest
+permissive artefacts are North American and both are **car-ego**: `commaai/openpilot` (64,390★,
+MIT, pushed 2026-12-12 — **0 hits for every instrument on this plane**) and
+`nutonomy/nuscenes-devkit` (2,832★, Apache-2.0 by bytes, field `NOASSERTION`). ⏸ **NVIDIA's
+Alpamayo family (Apache-2.0) is already tabled in this KB and is cited here only as a consistent
+secondary** — it is an AV reasoning/VLA line, not a near-field heavy-vehicle artefact.
+
+🎯 **The sellable work here is NOT conformance.** With no mandate, the proposition is
+**fleet-risk and insurance**: blind-spot incident reduction on N3 tractors and M3 coaches, measured
+against the operator's own claims history, built on `traccar/traccar` (Apache-2.0) with a detection
+layer above it. 📌 **Say "no federal mandate" first in any North American deck for this plane — a
+compliance framing invites a buyer to check, and the check fails.** 🔴 **Canada and Mexico were NOT
+MEASURED on this plane (`G1085-7`)** — not "absent", not searched.
+
 #### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **North America supplies the two layers furthest from compliance and has no duty requiring them, so the sellable work here is a TERMS DETERMINATION rather than a conformance product**
 
 **No US federal lane-keeping mandate exists.** FMVSS does not require the function, and the
@@ -2938,6 +3057,53 @@ for Automotive Innovation pressing California to revise requirements **effective
 (carried forward).**
 
 ### EMEA
+
+#### 🚛 2026-12-13 (pase 42) — heavy-vehicle VRU detection: **the only region holding the duty, the data AND the tool — and the blocker is the data LICENCE**
+
+**The duty is European and it is already in force for new vehicles.** GSR2 (**Reg. (EU) 2019/2144**)
+obliges it for **M2/M3/N2/N3**; **UN R159** governs the moving-off information system (MOIS),
+**UN R151** blind-spot information (BSIS), **UN R158** reversing detection; type-approval detail is
+in the **2021/535** family. UN R159 entered the UN system as **E/ECE/TRANS/505/Rev.3/Add.158**
+(6 July 2021), and it carries an explicit **exemption clause**: vehicles whose MOIS installation is
+*incompatible with their on-road use* may be partly or wholly exempted **at the Type Approval
+Authority's discretion** — a discretionary carve-out that a conformance product must model rather
+than assume away. A UNECE proposal (`GRSG-132-21`, Sept 2026) would add three approval routes
+(integrated vehicle · vehicle with approved component fitted · **component / separate technical
+unit**) — 🔴 **proposal only, adoption unconfirmed (`G1085-1`), and it matters commercially
+because Part III would create a sellable component tier that does not exist today.**
+
+🥇🥇🥇 **THE REGION SUPPLIES THE ONLY DATA OF THE REGULATED VEHICLE CLASS, AND LICENSES IT
+NON-COMMERCIALLY.** **MAN TruckScenes** — MAN Truck & Bus SE, German highways / connecting routes /
+terminals, **747 scenes**, **6 lidars + 6 radars + 4 cameras + high-precision GNSS on a heavy
+truck**, **27 object classes**, 15 attributes, range **> 230 m**, fully anonymised, hosted on AWS
+Open Data in **`eu-central-1`** (three ARNs: `mini`, `trainval`, `test`). Licence read from the
+machine-readable registry entry, not a vendor page: 🔴 **`CC BY-NC-SA 4.0`**. Its devkit,
+`TUMFTM/truckscenes-devkit` (TU Munich, 75★), is 🟢 **Apache-2.0** — 559 B short notice,
+**© MAN Truck & Bus SE**, which is why GitHub's field reads `NOASSERTION`.
+⇒ 📌 **EMEA is the only place on earth where the duty, the recording and the reader all exist, and
+the recording's licence forbids the deliverable.**
+
+🔴 **And the derivative tier confirms the chill: of the three open projects building on it, one is
+GPL-3.0 (`hsfalsharif/TruckScenes-RadarGNN`, pushed 2026-12-12) and two carry no licence at all.**
+Nobody has built a commercial-ready derivative, on the only data that fits the regulated class.
+
+**Wider regional context, recorded as consistent with material this KB already holds (not as new).**
+UNECE **WP.29 adopted its first regulation for fully driverless automated driving on 2026-06-24**,
+with Canada, mainland China, Japan, the UK and the US supporting. ⏸ The **EU AI Act Digital Omnibus
+(Reg. (EU) 2026/1744)** and its revised Annex III / Annex I dates are **already published in this
+KB (23+ hits) and are cited here only as an N-th secondary confirmation** — vehicle safety AI is
+high-risk via Article 6(1) + Annex I because motor vehicles fall under type-approval
+(Reg. (EU) 2018/858). Robotaxi deployment caps and an "AI Mobility Fund" are reported by secondary
+sources and are **not** published here as settled.
+
+🎯 **The engagement here is a DATA engagement wearing a software costume.** Everything in the
+software path is permissive — Traccar (Apache-2.0), CARLA (MIT), the devkit (Apache-2.0),
+`legalize-eu` + `ad-standards-tracker` for clause scope. **The missing asset is commercially
+licensable near-field truck recordings.** Whoever can record and licence them owns this market;
+MAN has a multi-year head start and gave it away non-commercially. 📌 **The two cheapest real
+openings: (1) ask MAN what a commercial licence costs — `pase 36` priced the eCall gate at
+1,385 SEK and that number has carried proposals ever since; (2) build the zone-conformance checker
+on CARLA, where the geometry is yours and the licence is MIT.**
 
 #### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **the only region with a duty, a number and a method — and it supplies the two layers closest to compliance while the conformance artefact itself is published by nobody**
 
@@ -4544,6 +4710,43 @@ than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 
 
 ### APAC
 
+#### 🚛 2026-12-13 (pase 42) — heavy-vehicle VRU detection: **APAC drafts its own again, confirming `pase 41`'s correction — but this plane's specific duty stays UNVERIFIED there**
+
+🟢 **`pase 41`'s correction generalises, and this KB's older "APAC adopts late" line stays dead.**
+China's **MIIT published a draft MANDATORY national standard for Level 3 / Level 4 driving
+systems in June 2026** (comments **17–24 June 2026**), with a **proposed entry into force of
+2027-07-01**. That sits alongside **`GB 47955-2026`**, China's first mandatory L2 standard, already
+tabled in this KB as in force **2027-01-01** — now roughly nineteen days out. **Japan co-chaired**
+the UNECE WP.29 work that adopted the first international L3/L4 regulation on **2026-06-24**, and
+is described as running a "soft law" domestic approach while standing up testing and assurance
+institutes. One APAC regulatory survey notes China **already enforces** algorithm filings,
+synthetic-content labelling and security review for public models, while much of the region is
+still on voluntary codes.
+
+🔴 **BUT THIS PLANE'S DUTY IS NOT CONFIRMED IN APAC, AND THE TEMPTING CITATION IS BAD.** Market
+reports claim **`GB 15084`** requires blind-spot systems in China and that **Japan mandates BSD
+above 3,500 kg**. ⚠️ **Both are vendor/market-report sourced, neither was verifiable from this
+session, and `GB 15084` is in fact the Chinese standard family for INDIRECT VISION DEVICES
+(mirrors) rather than an electronic-detection mandate. Published here as UNVERIFIED and NOT as a
+requirement (`G1085-5`).** 📌 **This is the `G1082-5` lesson repeating: resolve a `GB` number at
+SAC/SAMR or MIIT by its Chinese title, not by English articles — eight articles did not decide
+`GB 42694` either.**
+
+**What the region supplies on this plane.** `pixmoving-moveit/kuaikai_perception` (6★,
+**BSD-3-Clause**, byte-read, 1,516 B) — pedestrian, vehicle and sign detection on ROS, the
+region's permissive contribution. `XiaomiAutoL3/DriveZero` (155★, pushed 2026-10-26) is live,
+on-plane and **licence UNVERIFIED — 7 filenames × 3 branches found no file, which is not the same
+as unlicensed**. And the plane's only **heavy-vehicle-specific** permissive artefact anywhere is
+Indian: `Apurva-0210/Autera`, an "India-calibrated ADAS framework for Heavy Commercial Vehicles"
+— 🔴 **whose MIT LICENSE is byte-identical to CARLA's, CVC Barcelona's copyright intact.**
+
+🎯 **The sellable work.** China's own mandatory L2/L3/L4 line arrives **2027-01-01** and
+**2027-07-01**; a supplier selling into it needs conformance evidence on a *domestic* instrument,
+and the open corpus offers none. 📌 **The APAC proposition is "bring your own data": the function
+layer is permissive and available, and the gap is the same class gate as everywhere — nobody has
+truck-mounted recordings they can licence commercially.** 🔴 **South Korea, India as a regulator,
+and ASEAN were NOT MEASURED on this plane (`G1085-8`).**
+
 #### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **APAC DRAFTED ITS OWN AND DID NOT ADOPT — and that contradicts sixteen passes of this KB's own APAC line. The instrument binds in nineteen days.**
 
 🥇🥇🥇 **THE REGIONAL FINDING OF THE PASS.** For sixteen passes this KB has written that
@@ -6113,6 +6316,50 @@ global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai
 not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
 ### LATAM
+
+#### 🚛 2026-12-13 (pase 42) — heavy-vehicle VRU detection: **Brazil took this exact duty through a committee, and the committee turned the SENSOR into a STICKER.** Artefact supply here is a measured ZERO
+
+🥇🥇🥇 **THE SHARPEST REGULATORY FACT OF THE PASS, AND IT IS LATAM'S.** Brazil's Chamber of
+Deputies is carrying **PL 1388/2025** (Dep. **Dayany Bittencourt**), which would make **blind-spot
+alert technology and enhanced-visibility devices mandatory on trucks and buses** — i.e. the same
+function UN R159 / UN R151 mandate in the EU. Its phase-in is structurally identical to a European
+one: newly built models adopt the equipment **progressively from the second year after CONTRAN
+defines the technical specifications**, and existing vehicles get **five years** to comply.
+
+🔴 **Then, in April 2026, the Chamber's Committee on Finance and Taxation approved a
+`substitutivo` to the Transport Committee's text that reduces the requirement to an INFORMATIONAL
+BLIND-SPOT STICKER (`adesivo de ponto cego`) instead of sensors.** It still needs the
+Constitution & Justice Committee (CCJ) and passage in both houses to become law. ⇒ 📌 **THE
+REGULATED ARTEFACT DEGRADED FROM AN AI DETECTION SYSTEM TO ADHESIVE VINYL AT THE COMMITTEE STAGE,
+ON COST GROUNDS. That is the most economically informative sentence this KB has recorded about
+LATAM: the region is not "behind" on this duty — it priced the duty and declined it.**
+
+**What IS binding in Brazil today is optical, not electronic.** **CONTRAN Resolução 912/2022**
+governs mirror area and field of view, and its obligation was **extended to heavy vehicles
+(trucks and buses) in October 2025**. ⚠️ **Mirrors, not sensors.** ⚠️ **All of the above is from
+Brazilian trade portals and news sites, NOT from the Diário Oficial or CONTRAN's own register —
+labelled accordingly, and resolving it at the primary register is nominated for `pase 43`.**
+📌 **`education` `p1083` found that public procurement and legislative records were the ONLY proxy
+that yielded primary-grade LATAM material; this pass confirms the legislative half of that and
+again could not reach the register itself.**
+
+🔴 **ARTEFACT SUPPLY: ZERO, AND IT IS MEASURED RATHER THAN ASSUMED.** Five query shapes in two
+languages — `deteccion punto ciego camion`, `ponto cego caminhao deteccao`,
+`deteccao pedestre onibus`, `VRU detection latam`, `pedestrian detection brazil UFES` — returned
+**0 repositories each**. ⇒ 🥇 **`pase 41` warned that two consecutive planes of LATAM open supply
+(LaneATT at UFES, and `pase 40`'s artefact) made "a pattern, not a law" (`G1084-12`). The warning
+was correct and the pattern is now broken. Three planes do not make a law either — and this one
+went the other way.**
+
+🎯 **The sellable work, and it is unusually concrete.** Brazil builds buses and truck cabs at scale
+(Marcopolo, Randon, and N3 tractor assembly), and its legislature has **published its intent** to
+require this function while **its committees balk at the cost**. 📌 **The proposition is therefore a
+COST-DOWN one, not a compliance one: a camera-only near-field detector cheap enough to survive the
+Finance Committee, built on permissive parts (Traccar Apache-2.0 for the fleet backbone, CARLA MIT
+to stage the zone, a permissive detector above), and sold against the sticker.** 🔴 **Mexico,
+Argentina, Colombia and Chile were NOT MEASURED on this plane (`G1085-9`)** — not "absent", not
+searched. Mexico's October 2026 decree exempting imported vehicle-assembly parts from tariffs for
+five years is noted as adjacent and has **no AI or safety-equipment component**.
 
 #### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **LATAM supplies the perception layer, for the SECOND consecutive pass of the same inversion — and the provenance is read from the bytes, not from a username**
 
@@ -7780,6 +8027,59 @@ any of the nine on-plane hits or the six substrate bases. **Stated as a measurem
 ran, not as a claim about the region's capability.**
 
 ### Global
+
+#### 🚛 2026-12-13 (pase 42) — the class gate, stated as a global rule, and the instrument corrections that travel with it
+
+🥇🥇🥇 **THE GLOBAL RULE THIS PLANE ESTABLISHES.** Open-source supply on a regulated automotive
+function must be read **per ego vehicle class**, because the corpus silently substitutes a
+passenger car for whatever vehicle the regulation names. Measured here: **3,483 repos / 1,322★ on
+the class the duty does NOT bind, against 16 repos / 2★ on the class it does** — and four adjacent
+queries (`near field obstacle detection truck`, `bus BEV perception`, `cabover adas`,
+`MOIS moving off information`) that return **exactly zero**. With the exercise/product threshold
+declared, **PRODUCT-TRUCK = 0**, reported as **`3,483:0`, an ABSENCE rather than a ratio**.
+📌 **For the next plane: name the vehicle class in the query before you count anything, and report
+the class with every figure. A star count without an ego class is not a measurement.**
+
+🥇🥇 **THE THIRD EGO CLASS, FOR THE WHOLE FLEET.** `EXERCISE` / `SIMULATED` / `PRODUCT`.
+`education` `p1083` gave the fleet the first split and nominated the automotive case by name; this
+plane needed the simulator class because **the most-starred artefact that drives a truck drives it
+in Euro Truck Simulator 2** (184★, MIT by field), with 19 more ETS2 autopilots behind it.
+📌 **Any industry whose practitioners simulate before they deploy will have this class. Energy,
+aerospace and robotics should expect it.**
+
+🥇🥇 **THE CONTROL PROCEDURE IS NOW CALIBRATED, AND THE FLEET SHOULD ADOPT THE FIX.** This pass's
+own sealed control leaked: **`xochimilco` (33,088 hits — a borough of Mexico City) and `cabover`
+(28,160 — a truck cab configuration AND half of "Cabo Verde")** are real words, and one is on-plane
+vocabulary. The surviving hit was an **enumeration corpus** (a 2,000-line dump of expired domain
+names), where `vru` matched inside *Chavruta* and `cabover` inside *comescaboverde*. The channel's
+floor is genuine (`zzqxwvjkbplmgh` → **0**; invented repo → `rc=128`). ⇒ 📌 **(a) MEASURE A CONTROL
+TOKEN ALONE AND PROVE IT UNATTESTED BEFORE SEALING IT; (b) "non-zero ⇒ channel suspect" becomes
+"non-zero ⇒ INSPECT", verdict `CORPUS-ARTEFACT` / `CHANNEL-SUSPECT` / `CLEAN`.** Five fleet passes
+sealed "unpronounceable" strings without ever measuring one alone.
+
+🥇 **COLLISION MECHANISM #7: A COMMON WORD OF ANOTHER HUMAN LANGUAGE.** `MOIS` → **9,666,560**
+hits, first result `FR.md`, because **`mois` is French for "month"**. Catalogue to date: product
+(`AVAS`) · log stack (`ELKS`) · given name (`ILIAS`) · acronym (`LMS`/LM Studio) ·
+hash/checksum/base64 (`pase 34`) · an organisation's own inventory (`gibbonedu`) · **natural
+language (`MOIS`)**. 📌 **Quoted phrases were the only usable instrument on this plane: 55 / 63 /
+65 / 109 / 433 / 1,093 against bare-acronym counts in the millions.**
+
+🟢 **CHANNEL NEWS THAT CHANGES THE NEXT THIRTY PASSES: `gh api -X GET search/code` WORKS IN THIS
+SESSION.** Thirty-one passes of this KB were conducted without it. It supplied the 56-cell
+repo-scoped census, the 42/42 zero result, the base64 confirmation and every duty-side count here.
+⚠️ **With two declared limits: bare short tokens are useless (substring/base64), and
+`repo:owner/name` scoping is required for anything claiming to be about one codebase.**
+📌 **Re-running this KB's inherited acronym audit through this channel is nomination (b) for
+`pase 43`.**
+
+🟢 **AND A CONSTANT THAT HELD.** `p1077`'s **1,032 B / `7c9b48b52dec`** reproduced **exactly, 3/3**,
+across three raw sizes and — a first — **across KBs**, agreeing with `education` `p1083`. 🔴 **Its
+anchor still leaves 17 B when the holder's NAME wraps** (`carla-simulator/carla` → `1,049 B /
+1353ed3fa3ae`), a **false negative** on an identical grant; paragraph scope fixes it 5/5.
+⚠️ **THREE ANCHORS, THREE PROCEDURES, DO NOT MIX THEM: MIT `1,032 B / 7c9b48b52dec` (`p1077`,
+`anchored_ws`) · Apache `9,989 B / b5f751827d25` (`pase 41`-corrected) · MIT `1,020 B /
+fe2a9817987f` (`N138`, superseded and not reproducible). Comparing hashes across KBs without first
+comparing NORMALISATIONS is a guaranteed false negative.**
 
 #### 🛣️ pase 41 (2026-12-12) — the emergency-lane-keeping plane: **the global shape is a duty in two unrelated drafting traditions, a function supplied in abundance by neither of their jurisdictions' obligations, and a conformance artefact nobody publishes**
 

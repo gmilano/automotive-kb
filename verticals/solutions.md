@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,59 @@ updated: 2026-12-12
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🚛 New on 2026-12-13 (thirty-second pass, pase 42) — the **heavy-vehicle near-field detection** category: the platform tier is **populated, permissive and active** — and **none of it is about the regulated vehicle class.** What a studio would need here is a *zone-conformance* manager, and it does not exist
+
+**The category a studio would expect** is a MOIS/BSIS homologation-evidence manager: define the
+near-field detection zone for a given cab geometry, replay a test run, check it against UN R159 /
+UN R158 criteria, emit the type-approval pack. 🔴 **It does not exist, open or closed, and this
+pass found no commercial product either (`G1085-4`).** The nearest artefacts are a **non-commercial
+dataset**, a **simulator**, and **fleet telematics** — three things that touch the duty and none
+that discharges it.
+
+### What DOES occupy the tier — verified 2026-12-13, every row resolved live, every licence byte-read
+
+| platform | repo / home | ★ | licence | what it manages | relation to the duty |
+|---|---|---|---|---|---|
+| **Traccar** | `github.com/traccar/traccar` | 8,312 | **Apache-2.0** | GPS tracking server, **200+ device protocols**, pushed 2026-12-11 | 🟡 where a detection EVENT would land; knows nothing of zones |
+| **Traccar web** | `github.com/traccar/traccar-web` | 1,213 | **Apache-2.0** | operator dashboard | 🟡 the HMI a fleet operator already runs |
+| **MAN TruckScenes** | AWS Open Data, `eu-central-1` · `man.eu/truckscenes` | — | 🔴 **CC BY-NC-SA 4.0** | 747 scenes, **6 lidar + 6 radar + 4 camera** on a **heavy truck**, 27 classes | 🔴 **the only data of the regulated class — NON-COMMERCIAL** |
+| **truckscenes-devkit** | `github.com/TUMFTM/truckscenes-devkit` | 75 | 🟢 **Apache-2.0** (© MAN Truck & Bus SE) | loaders, splits, evaluation | 🟢 **free tool for data you may not sell against** |
+| **CARLA** | `github.com/carla-simulator/carla` | 14,806 | **MIT** | AV simulator, pushed 2026-12-12 | 🟢 **where an R159 zone test can actually be staged** |
+| **Fleetbase** | `github.com/fleetbase/fleetbase` | 5,130 | 🔴 **AGPL-3.0** | modular logistics/fleet OS | 🔴 copyleft — declare before proposing |
+| **OCA/fleet** | `github.com/OCA/fleet` | 63 | 🔴 **AGPL-3.0** | Odoo fleet-management modules | 🔴 the Odoo route, and it is AGPL |
+| **torque-dms** | `github.com/AngeloHH/torque-dms` | 1 | **Apache-2.0** | dealer management (Go/React/Postgres) | ⚪ adjacent; permissive and tiny |
+| **ad-standards-tracker** | `github.com/AutoZYX-Labs/ad-standards-tracker` | 1 | **Apache-2.0** | tracks AD standards; **names MOIS** | 🟢 the LAW layer, permissive |
+| **legalize-eu** | `github.com/legalize-dev/legalize-eu` | 39 | code MIT (elsewhere) · text **CC BY 4.0** · metadata **CC0 1.0** | EU legislation as Markdown | 🟢 GSR2 scope, byte-verified this pass |
+
+🥇🥇 **THE TIER'S SHAPE IS THE PASS'S COMMERCIAL FINDING: EVERYTHING NEEDED EXISTS AND IS
+PERMISSIVE EXCEPT THE ONE THING THAT IS NOT CODE.** A studio can take Traccar (Apache-2.0) for
+the fleet backbone, CARLA (MIT) to stage the zone test, the devkit (Apache-2.0) to read truck
+sensor data, and `legalize-eu` + `ad-standards-tracker` for the clause scope. 🔴 **And then it
+needs recordings from a real truck, and the only ones published are `CC BY-NC-SA 4.0`.** 📌 **The
+engagement is therefore a DATA engagement wearing a software costume: whoever can record and
+licence near-field truck data owns this market, and MAN has a two-year head start it gave away
+non-commercially.**
+
+🔴 **No platform was installed or run** (`G1085-3`). **Vehicle-class discipline:** every row above
+is labelled by the ego class it actually serves, because the plane's whole lesson is that the
+corpus silently substitutes a car for a truck.
+
+### Regional note on this tier
+- **EMEA** — the duty, the data (German roads, `eu-central-1`), the tool (TU Munich / MAN). **The
+  only region where all three exist, and the data licence is the blocker.**
+- **North America** — **no federal mandate for this function**, so the tier is sold as fleet-risk
+  reduction rather than compliance. Traccar and CARLA carry the weight.
+- **APAC** — drafts its own instruments (see `intel/market.md`); `pixmoving-moveit/kuaikai_perception`
+  (BSD-3) is the region's permissive perception contribution on this plane. ⚠️ **`GB 15084` as a
+  heavy-vehicle blind-spot mandate is VENDOR-SOURCED ONLY and is NOT published here as a
+  requirement (`G1085-5`).**
+- **LATAM** — 🔴 **no artefact, measured: 0 repos across 5 query shapes in Spanish and Portuguese.**
+  The region's contribution is a **bill**, and a committee has downgraded its sensor to a sticker —
+  see `intel/market.md`. **The platform tier here is Traccar on a Brazilian fleet, today.**
+- **Global** — `G1081-6` (installed-base figures for the non-Moodle platform tier) is inherited
+  from the fleet's `education` KB, is unrelated to this plane, and was **again not touched**
+  (`G1085-6`).
 
 ## 🛣️ New on 2026-12-12 (thirty-first pass, pase 41) — the **lane-keeping conformance** category: the platform tier is **not empty, and what occupies it belongs to the VOLUNTARY scheme** — the assessing body ships its own rating model as Apache-2.0 while the mandatory type-approval test has no platform, no product and no open implementation
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,99 @@ updated: 2026-12-12
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🚛 New on 2026-12-13 (**thirty-second pass**, pase 42) — the **mandated heavy-vehicle vulnerable-road-user detection** plane (UN R159 MOIS · UN R158 reversing · UN R151 BSIS): **the first plane in this KB where the gate is the EGO VEHICLE CLASS.** Open supply is abundant and mounted on the wrong vehicle — and the most-starred artefact that drives a truck drives it inside **a video game**
+
+**The duty.** Reg. (EU) 2019/2144 (GSR2) obliges, for **N2/N3 trucks and M2/M3 buses**, systems
+that detect pedestrians and cyclists in the vehicle's near field: **UN R159** for the *moving-off
+information system* (MOIS — detection directly ahead at start-off or slow straight travel),
+**UN R158** for *reversing detection*, **UN R151** for *blind-spot information* (BSIS). The
+type-approval detail sits in the **2021/535** family; UN R159 itself entered the UN system as
+**E/ECE/TRANS/505/Rev.3/Add.158** (6 July 2021). A UNECE working-group proposal (`GRSG-132-21`,
+Sept 2026) would add three approval routes — vehicle with integrated MOIS (Part I), vehicle with
+an approved component fitted (Part II), and the component or separate technical unit itself
+(Part III). ⚠️ **It is a PROPOSAL; this pass could not confirm adoption (`G1085-1`).**
+⚠️ **All clause detail is secondary-sourced — `eur-lex.europa.eu` and `unece.org` both return
+`connect_rejected, HTTP 403` from this session, EIGHTEENTH consecutive pass (`N365`, `G1085-2`).**
+
+🥇🥇🥇 **THE GATE, AND IT IS A NEW ONE: THE EGO VEHICLE CLASS.** Every prior gate in this KB
+withheld a thing — a price (`pase 36`), an accreditation (`37`), a definition (`38`), a unit
+(`40`) — or scattered the parts across layers (`41`). **This one withholds nothing and scatters
+nothing. The supply is abundant, permissive, active, and bolted to a passenger car.**
+
+| tier | query | repos | ★ ceiling | what the ceiling actually is |
+|---|---|---|---|---|
+| car-ego pedestrian detection | `pedestrian detection` | **3,483** | **1,322** | `YonghaoHe/LFFD…`, MIT — a *face* detector that also does pedestrians |
+| VRU by the regulator's own words | `vulnerable road user detection` | 16 | 37 | a 2014 video-surveillance repo, **no licence** |
+| **real-truck near field** | `truck blind spot` | **16** | **2** | alert-system sketches; one is a `PITCH-A-THON` entry |
+| heavy-vehicle perception | `heavy vehicle perception` | **1** | **0** | `Apurva-0210/Autera` (India, HCV ADAS) |
+| truck near-field obstacle | `near field obstacle detection truck` | **0** | — | — |
+| bus BEV perception | `bus BEV perception` | **0** | — | — |
+| cab-over ADAS | `cabover adas` | **0** | — | — |
+| MOIS **as a function** | `MOIS moving off information` | **0** | — | — |
+| truck ADAS, any | `truck adas` | 20 | **184** | 🥇 **`Lyric0620/ETSAuto` — ADAS for *Euro Truck Simulator 2*, A VIDEO GAME** |
+
+⇒ **`3,483` repos and `1,322★` on the vehicle the duty does not bind; `16` repos and `2★` on the
+vehicle it does.** Applying `education` `p1083`'s exercise/product separation with the threshold
+**DECLARED** (usable permissive licence **AND** `> 2★`, where `2★` is the *measured* ceiling of
+the real-truck tier, not a constant of nature): **PRODUCT-TRUCK count = 0.** The engine therefore
+reports **`3,483:0`** and refuses to divide — *"ABSENCE, not a ratio; do not order against it"*.
+
+🥇🥇🥇 **AND THE THIRD CLASS, WHICH THE FLEET HAS NOT NEEDED BEFORE: THE SIMULATED EGO.**
+`education` nominated the automotive exercise-class by name ("the final-year CAN-bus simulator or
+toy ADAS project") and **it reproduced exactly** — but this plane forced a class beyond it. The
+heavy-vehicle corpus is not mainly students; **it is mainly a GAME-MOD corpus**:
+`truck adas` tops out at **ETSAuto, 184★, MIT, for Euro Truck Simulator 2**, and
+`euro truck simulator autopilot` returns **19 repos, ceiling 92★** (`BrunoTh/ETS2Autopilot`, MIT,
+self-labelled **OBSOLETE**). 📌 **A census of heavy-vehicle autonomy that does not separate the
+SIMULATED ego from the REAL one measures a Steam catalogue.**
+
+### The duty's name — 55 code hits, and not one of them is perception
+
+`"moving off information system"` returns **55** hits / **30 distinct repos** in the first 40.
+They are **legal-text corpora**: `lexifina/european-union-law`, `lexifina/malaysia-law`,
+`lexifina/bahrain-law`, `droid-f/fedlex` (Swiss), `legalize-dev/legalize-eu`,
+`ParthKalkar/regulatory-reference-resolver`, `chichiwang523/regulation_Assitant`,
+`AutoZYX-Labs/ad-standards-tracker` — and **`genify/vw-abbreviation`, a carmaker's abbreviation
+dictionary**. 🔴 **Zero perception repositories.** ⇒ **The duty's name is held by the people who
+scrape law, and the function is held by the people who drive cars. `pase 41` found the ELKS duty
+surviving as a comment on a dashboard icon; here it survives as a DICTIONARY ENTRY.**
+
+### 🚛 Tabled this pass — every URL probed live with `git ls-remote` 2026-12-13, every licence byte-read from `raw.githubusercontent.com`
+
+| agent / model | repo | ★ | licence (bytes) | layer | ego class | pushed |
+|---|---|---|---|---|---|---|
+| 🆕 **truckscenes-devkit** | `github.com/TUMFTM/truckscenes-devkit` | 75 | **Apache-2.0** (559 B short notice; field says `NOASSERTION`) | DATA TOOL | **TRUCK** | 2026-07-23 |
+| 🆕 **MultiModal-TruckGuard** | `github.com/Yue506/MultiModal-TruckGuard` | 1 | **MIT** (1,060 B, grant `7c9b48b52dec`) | FUNCTION | **TRUCK** | 2026-03-13 |
+| 🆕 **Autera** | `github.com/Apurva-0210/Autera` | 0 | **MIT** (1,133 B) — 🔴 **byte-identical to CARLA's, CVC Barcelona's copyright intact** | FUNCTION | **TRUCK** (HCV, India) | 2026-10-19 |
+| 🆕 **ADAS-Thermal …VRU-Segmentation** | `github.com/mnkyalo/ADAS-Thermal-Nighttime-Perception-VRU-Segmentation` | 1 | **MIT** (1,071 B, grant `7c9b48b52dec`) | FUNCTION (thermal/night) | car | 2026-07-24 |
+| 🆕 **Pedestron** | `github.com/hasanirtiza/Pedestron` | 702 | **Apache-2.0** (11,400 B, Open-MMLab header) | FUNCTION | car | 2024-12-04 |
+| 🆕 **LFFD** | `github.com/YonghaoHe/LFFD-A-Light-and-Fast-Face-Detector-for-Edge-Devices` | 1,322 | **MIT** (1,068 B, grant `7c9b48b52dec`) | FUNCTION (edge) | car | 2021-03-08 |
+| 🆕 **detection_method** | `github.com/necator9/detection_method` | 7 | **Apache-2.0** (11,357 B) | FUNCTION (low-power edge) | car | 2022-04-29 |
+| 🆕 **kuaikai_perception** | `github.com/pixmoving-moveit/kuaikai_perception` | 6 | **BSD-3-Clause** (1,516 B) | FUNCTION | car (China) | 2018-06-16 |
+| 🆕 **ETSAuto** | `github.com/Lyric0620/ETSAuto` | 184 | `MIT` **by field; 7 filenames × 3 branches found NO file ⇒ UNVERIFIED, not "unlicensed"** | FUNCTION | 🎮 **SIMULATED** | 2024-03-12 |
+| 🆕 **ETS2Autopilot** | `github.com/BrunoTh/ETS2Autopilot` | 92 | **MIT** | FUNCTION | 🎮 **SIMULATED** (self-labelled OBSOLETE) | 2020-11-06 |
+| 🆕 **ad-standards-tracker** | `github.com/AutoZYX-Labs/ad-standards-tracker` | 1 | **Apache-2.0** | **LAW** | n/a | 2026-07-07 |
+| 🔄 **legalize-eu** | `github.com/legalize-dev/legalize-eu` | 39 | **split by asset class** — software MIT (*in another repo*), content **CC BY 4.0**, metadata **CC0 1.0** (768 B, byte-read) | **LAW** | n/a | 2026-12-11 |
+| ⏸ **openpilot** | `github.com/commaai/openpilot` | 64,390 | **MIT** | FUNCTION | car | 2026-12-12 |
+| ⏸ **autoware_universe** | `github.com/autowarefoundation/autoware_universe` | 1,842 | **Apache-2.0** | FUNCTION + PLANNING | car | 2026-12-11 |
+| ⏸ **apollo** | `github.com/ApolloAuto/apollo` | 26,945 | **Apache-2.0** | FUNCTION | car | 2026-12-11 |
+| ⏸ **nuscenes-devkit** | `github.com/nutonomy/nuscenes-devkit` | 2,832 | **Apache-2.0** (549 B short notice; field `NOASSERTION`) | DATA TOOL | car | 2026-08-06 |
+
+🔴 **Declared on this tier.** **No artefact was executed** (`G1085-3`) — text, licences, metadata
+and byte-reads only. `XiaomiAutoL3/DriveZero` (155★, pushed 2026-10-26) is live and on-plane but
+**no licence file was found on 7 names × 3 branches**, so it is recorded as **UNVERIFIED, not
+unlicensed** — the limitation `education` `p1083` made explicit: *a raw fetch cannot prove an
+absence.* `tudelft-iv/RTCnet` (75★, radar multi-class road-user detection, **GPL-3.0**, 35,149 B
+byte-read) is **on-plane and not build-on for a permissive deliverable**, and is recorded for
+completeness rather than tabled as a base.
+
+🥇 **`G1084-5` CLOSED for `legalize-eu` by byte-read.** `pase 41` carried it as *field-read, not
+byte-read*. The bytes resolve it, and the cause of `NOASSERTION` is **new**: the file is not a
+licence at all but a **licensing STATEMENT covering two asset classes in two different
+repositories** — MIT for a pipeline that lives elsewhere, CC BY 4.0 / CC0 1.0 for the legal text.
+📌 **A repo can be permissive in its code and restricted in its payload, and one SPDX field
+cannot say so.**
 
 ## 🛣️ New on 2026-12-12 (**thirty-first pass**, pase 41) — the **mandated emergency-lane-keeping (ELKS / LDWS + CDCF)** plane: **the first plane in this KB where open supply is ABUNDANT — 64,383★ under MIT — and the duty is still unmet, because supply is STRATIFIED into four populated layers that no artefact bridges.** And the plane's most prominent artefact names **one** body of law: the one with **no requirement for the function it performs**
 

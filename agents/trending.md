@@ -1,12 +1,103 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-13 (thirty-second pass, pase 42) — the heavy-vehicle VRU-detection agent tier: **the duty binds trucks and buses, and the open corpus is a passenger car — except at the very top, where it is a VIDEO GAME.** Plus this pass's own negative control turned out to be defective, and that was worth more than the control
+
+🥇🥇🥇 **THE FIND OF THE PASS IS A STAR COUNT IN THE WRONG PLACE.** The most-starred open-source
+artefact in the world that performs truck driver assistance is **`Lyric0620/ETSAuto`, 184★,
+`MIT` by field** — and it performs it **inside Euro Truck Simulator 2**. Below it,
+`euro truck simulator autopilot` returns **19 repos** (ceiling `BrunoTh/ETS2Autopilot`, 92★, MIT,
+self-labelled **OBSOLETE**). Meanwhile the **real** truck near-field tier —
+`truck blind spot`, the function UN R159 and UN R151 actually regulate — is **16 repos with a
+star ceiling of 2**, and its contents read: *"university prototype"*, *"Prototype truck
+blind-spot assistant"*, *"PITCH-A-THON-2024-FINALS"*, *"Blind-spot Detection for Indian Trucks …
+optimized for Raspberry Pi 5"*.
+
+⇒ 📌 **THE RANKING SIGNAL DOES NOT JUST MISLEAD ON THIS PLANE (as it did on `pase 41`'s four
+layers) — IT POINTS AT A DIFFERENT UNIVERSE. Sort the heavy-vehicle corpus by stars and the top
+result is a Steam title.** `pase 41` found stars running inversely to proximity to the duty
+across four layers (64,383 → 3,647 → 17 → 6). **This pass finds them running inversely to the
+REALITY of the ego vehicle.**
+
+🥇🥇🥇 **AND THE THIRD EGO CLASS, WHICH THE FLEET HAS NOT NEEDED UNTIL NOW.** `education`
+`p1083` proved a census must split the **EXERCISE** from the **PRODUCT**, and nominated the
+automotive case by name — *"your equivalent is the final-year CAN-bus simulator or toy ADAS
+project; separate it or it will contaminate the census."* **It reproduced, and it was not
+enough.** Three classes are needed here:
+
+| class | marker | this plane's ceiling | what it is |
+|---|---|---|---|
+| **PRODUCT** | permissive licence **AND** `> 2★` (threshold **measured and declared**) | **0** on real trucks | — |
+| **SIMULATED** | `euro truck simulator`, `ets2`, `carla`, `beamng`… | **184★** | ETSAuto |
+| **EXERCISE** | `prototype`, `hackathon`, `pitch-a-thon`, `final year`, `semester` | **2★** | the real-truck tier, entire |
+
+**`class_ratio(3483, 0)` returns the string `"3483:0 (ABSENCE, not a ratio - do not order against
+it)"`** and refuses to divide — `p1083`'s unit discipline applied to a quotient, because `inf` has
+twice been read downstream as a measurement.
+
+🥇🥇🥇 **THE INSTRUMENT FINDING, AND IT IS A CORRECTION TO THE FLEET'S OWN CONTROL PROCEDURE —
+CAUGHT BECAUSE MY OWN CONTROL FAILED.** I sealed three "unpronounceable invented strings" as
+negative controls. `vru xochimilco cabover` returned **1**. The fleet's published rule says *any
+non-zero means the channel is returning noise and every count in the pass is suspect*. **The rule
+was wrong twice over:**
+
+1. 🔴 **THE CONTROL WAS DEFECTIVE, NOT THE CHANNEL.** Measured alone: **`xochimilco` → 33,088
+   hits** (it is a borough of Mexico City) and **`cabover` → 28,160** (it is a truck cab
+   configuration *and* half of **"Cabo Verde"**). **Two of my three tokens were real words, and
+   one was ON-PLANE AUTOMOTIVE VOCABULARY.** I reached for the token a careless author reaches
+   for: a word from the subject I was measuring.
+2. 🔴 **THE SURVIVING HIT WAS AN ENUMERATION CORPUS.**
+   `cirosantilli/expired-domain-names-by-day-2021`, path `03/20/11`, **36,373 B / 2,000 domain
+   names**. The matches: `vru` inside **Cha*vru*ta**, `cabover` inside **comes*cabover*de**
+   (*Cabo Verde*), `xochimilco` inside `ClubVaquerosxochimilco.com`. **A wordlist matches any
+   real token, so a hit inside one says nothing whatever about the channel.**
+
+🟢 **The channel floor is real and was proved, not assumed:** `zzqxwvjkbplmgh` → **0**; the
+invented repo `gmilano/nearfield-mois-phantom` → **`rc=128`**. ⇒ 📌 **TWO NEW RULES, BOTH CHEAP:
+(a) MEASURE A CONTROL TOKEN ALONE AND SHOW IT UNATTESTED *BEFORE* SEALING IT — `validate_control()`
+now RAISES on an attested or short token instead of warning; (b) "non-zero ⇒ channel suspect"
+becomes "non-zero ⇒ INSPECT", and `control_verdict()` returns `CORPUS-ARTEFACT` /
+`CHANNEL-SUSPECT` / `CLEAN` rather than a boolean.** Five passes of the fleet have sealed
+"unpronounceable" strings without once measuring one alone.
+
+🥇🥇 **COLLISION MECHANISM #7, AND IT IS A HUMAN LANGUAGE.** `MOIS` returns **9,666,560** code
+hits and the **very first** is `FR.md` — **`mois` is French for "month"**. The catalogue so far:
+a product (`AVAS`), a log stack (`ELKS`), a given name (`ILIAS`, fleet `education`), an acronym
+collision (`LMS`/*LM Studio*), a hash/checksum/base64 blob (this KB, `pase 34`), an organisation's
+own inventory (`gibbonedu`) — **and now a common word of another natural language.** The quoted
+phrase is the only usable instrument on this plane:
+
+| token | bare | quoted phrase |
+|---|---|---|
+| MOIS | **9,666,560** | `"moving off information system"` → **55** |
+| BSIS | **2,781,184** | `"blind spot information system"` → **1,093** |
+| R151 | **420,864** | `"UN R151"` → *(see census)* |
+| R159 | **347,136** | `"UN R159"` → **65** |
+| — | — | `"UN R158"` → **63** · `"2021/535"` → **433** · `"reversing detection"` → **109** |
+
+🟢 **AND THE BASE64 LAW REPRODUCED — this is a CONFIRMATION, not a discovery, and this KB
+published it first.** `pase 34` established that a four-character token matches *"a hash,
+checksum, colour literal and base64 blob in the corpus"*. Inside `autoware_universe`, `BSIS`'s
+only two hits are **inside base64 image data in an SVG**: `…HUQQGDrWEdmAYGNEviKpBsisBvFSH0I…`.
+📌 **A four-letter acronym count is not evidence of subject matter, it is evidence of base64.**
+
+🌍 **THE REGIONAL READ — 5 of 5 placed, and LATAM's own line BREAKS.** • **EMEA** owns the duty,
+the only truck dataset and its tool. • **NORTH AMERICA** has **no federal MOIS/BSIS mandate**.
+• **APAC** drafts its own again. • 🔴 **LATAM supplies NOTHING on this plane, and that is
+MEASURED: 0 repos across 5 query shapes in Spanish AND Portuguese** (`deteccion punto ciego
+camion`, `ponto cego caminhao deteccao`, `deteccao pedestre onibus`, `VRU detection latam`,
+`pedestrian detection brazil UFES`). **`pase 41` warned that two planes of LATAM supply made a
+pattern and not a law (`G1084-12`). The warning was right and the law is dead.** LATAM's
+contribution here is **regulatory, and it is the sharpest fact of the pass** — see
+`intel/market.md`: Brazil's legislature took the same duty and **a committee turned the sensor
+into a sticker.**
 
 ## 2026-12-12 (thirty-first pass, pase 41) — the mandated emergency-lane-keeping (ELKS) agent tier: **the first tier in this KB that is RICH — 64,383★ of MIT lane control — and still supplies nothing a type approval can consume, because the duty's name survives in the corpus only as a COMMENT ON A DASHBOARD ICON**
 

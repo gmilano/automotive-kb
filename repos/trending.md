@@ -1,12 +1,113 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-13 (thirty-second pass, pase 42) — the heavy-vehicle substrate: **this pass's own negative control was defective, two of its three "invented" tokens were real words, and one was on-plane vocabulary.** Plus `p1077`'s MIT constant reproduced to the byte while `p1077`'s FIX left a 17-byte hole
+
+🥇🥇🥇 **THE CORRECTION IS TO MY OWN INSTRUMENT, AND IT GENERALISES TO FIVE PASSES OF FLEET
+PRACTICE.** The fleet seals "unpronounceable invented strings" as negative controls and publishes
+the rule: *any non-zero means the channel is returning noise and every count in the pass is
+suspect.* I sealed three. One returned **1**. The rule was **wrong twice over**:
+
+| sealed control | returned | why |
+|---|---|---|
+| `mois quetzalcoatl nearfield obsidian` | **0** | clean |
+| `r159 tapirape zone basalt` | **0** | clean |
+| `vru xochimilco cabover` | 🔴 **1** | **the control was defective** |
+
+**Measured alone, after the fact — the measurement I should have made BEFORE sealing:**
+
+| token | hits alone | what it actually is |
+|---|---|---|
+| `xochimilco` | **33,088** | a **borough of Mexico City** |
+| `cabover` | **28,160** | a **truck cab configuration** — *on-plane vocabulary* — and half of "Cabo Verde" |
+| `caboverde` | 12,576 | the country, concatenated |
+| `chavruta` | 2,260 | a Hebrew study-pair term |
+| `zzqxwvjkbplmgh` | **0** | 🟢 **the channel's real floor** |
+
+**And the single hit was an ENUMERATION CORPUS:**
+`cirosantilli/expired-domain-names-by-day-2021`, path `03/20/11`, **36,373 B / 2,000 domain
+names**, fetched and read. The three "matches": `vru` inside **Cha*vru*ta**, `cabover` inside
+**comes*cabover*de** (*Cabo Verde*), `xochimilco` inside `ClubVaquerosxochimilco.com`.
+⇒ 📌 **A WORDLIST MATCHES ANY REAL TOKEN. A hit inside one is a property of the CORPUS, not a
+defect of the CHANNEL — and treating it as a channel defect would have invalidated 60 sound
+counts.** 🥇 **TWO RULES, BOTH ONE API CALL EACH: (a) measure a control token ALONE and show it
+UNATTESTED before sealing it — `validate_control()` now RAISES, it does not warn; (b) "non-zero ⇒
+suspect" becomes "non-zero ⇒ INSPECT", and the verdict is `CORPUS-ARTEFACT` / `CHANNEL-SUSPECT` /
+`CLEAN`, never a boolean.** 📌 **The deeper lesson is about WHICH token I reached for: `cabover`
+is a word from the very subject I was measuring. The control most likely to leak is the one drawn
+from the plane.**
+
+🟢 **The invented-repo control still holds, fourth consecutive pass:**
+`gmilano/nearfield-mois-phantom` → `git ls-remote` **`rc=128`**, against **32 of 32 real URLs
+LIVE**.
+
+🥇🥇 **THE LICENCE CONSTANT: EXECUTED BEFORE CITING, AND FOR ONCE THE NEWS IS GOOD.** `p1077`
+publishes **1,032 B / `7c9b48b52dec`** for the MIT operative grant via `anchored_ws`. Measured on
+three independent MIT files with **three distinct raw sizes**:
+
+| file | raw | `anchored_ws` | verdict |
+|---|---|---|---|
+| `Yue506/MultiModal-TruckGuard` | 1,060 B | **1,032 B / `7c9b48b52dec`** | ✅ exact |
+| `YonghaoHe/LFFD…` | 1,068 B | **1,032 B / `7c9b48b52dec`** | ✅ exact |
+| `mnkyalo/ADAS-Thermal…VRU` | 1,071 B | **1,032 B / `7c9b48b52dec`** | ✅ exact |
+| `carla-simulator/carla` | 1,133 B | 🔴 **1,049 B / `1353ed3fa3ae`** | ❌ **+17 B** |
+| `Apurva-0210/Autera` | 1,133 B | 🔴 **1,049 B / `1353ed3fa3ae`** | ❌ **+17 B** |
+
+🟢 **Three for three on size AND hash, and the first CROSS-KB reproduction of this anchor** —
+`education` `p1083` publishes the same hash from a different recipe, and the two agree whenever the
+holder occupies one line. **`pase 41` found the fleet's Apache constant wrong by a uniform +3 B;
+this one is right. A pass that corrects one shared constant must not assume the others are rotten.**
+
+🔴 **The +17 B is `p1077`'s own defect class, second instance.** `p1077` named wrap-sensitivity for
+MIT's *attribution clause* and fixed it by anchoring on `^\s*copyright\b`. **It cannot see a wrap
+in the HOLDER'S NAME, because the continuation line starts with a city:** CARLA's notice runs
+`…Universitat Autonoma de` / `Barcelona (UAB).`, and the orphan left behind is exactly
+`"Barcelona (UAB). "` — **17 bytes, and the grant itself is word-for-word identical to the three
+that converge.** Paragraph scope fixes it **5 of 5**. ⇒ 📌 **THE NOTICE IS A PARAGRAPH, NOT A
+LINE.** And the failure is a **FALSE NEGATIVE** — the direction that makes a studio throw away a
+14,806★ MIT dependency as "unknown licence". 🥇 **Which is the real lesson: `p1077` was right that
+the constant must travel with its function, and this pass shows the FUNCTION needs a test corpus
+too. Three single-line files agreeing proves nothing about a wrapped one.**
+
+🔴🔴 **A LICENCE FILE COPIED WHOLE, HOLDER INCLUDED — PROVED WITH `cmp`, NOT INFERRED.**
+`Apurva-0210/Autera` (MIT by field, an India-calibrated **heavy commercial vehicle** ADAS
+framework) ships a LICENSE **byte-identical to CARLA's**: `cmp` exit 0, **1,133 B**,
+`sha256₁₂ a0c8e9d596b0`, **`Copyright (c) 2017 Computer Vision Center (CVC) at the Universitat
+Autonoma de Barcelona (UAB)` intact**. 📌 **`spdx_id = MIT` is true. The grantor is someone who
+has never heard of this project. A field names a FAMILY; only the bytes name a GRANTOR.**
+
+🟢 **BASE64 LAW REPRODUCED — and this KB published it first, so this is a confirmation and not a
+find.** `pase 34` established that a four-character token matches *"a hash, checksum, colour
+literal and base64 blob"*. `BSIS` returns **2,781,184** hits globally; inside
+`autoware_universe` its only two hits are **inside base64 image data in a `.drawio.svg`** —
+`…EdmAYGNEviKpBsisBvFSH0I…`. **Nth confirmation, new acronym, new repo.**
+
+🔵 **Nominations for pase 43, ranked by value per hour.** **(a)** 🥇🥇🥇 **ASK FOR THE EGRESS
+ALLOWLIST — eighteenth consecutive blocked pass.** `eur-lex.europa.eu` and `unece.org` are
+`connect_rejected 403`, so every clause figure on a mandated plane is secondary. 🥇 **But `pase 42`
+proves the ask is SMALLER than claimed: the SEARCHER reads EUR-Lex and UNECE even though `curl`
+cannot, and `raw.githubusercontent.com` + `api.github.com` + `search/code` all work.** Re-scope
+the request to the hosts that actually gate a *verification*, not a *lookup*.
+**(b)** 🥇🥇🥇 **`search/code` WORKS IN THIS SESSION — thirty-one passes did not use it.** Every
+repo-scoped census in this KB's history was done by other means. **Re-run the acronym audit
+(`RMI`, `ISA`, `AEB`, `EDR`, `DSSAD`, `OBFCM`, `DDAW`, `ADDW`, `CSMS`, `PTI`, `mDL`, `SOCE`,
+`SOCR`) through `repo:` + quoted phrases, with one validated control per count.**
+**(c)** 🥇🥇 **CONFIRM OR KILL THE UNECE `GRSG-132-21` THREE-ROUTE MOIS PROPOSAL (`G1085-1`)** —
+component/STU approval would create a *sellable* artefact tier that today does not exist.
+**(d)** 🥇🥇 **PRICE THE `CC BY-NC-SA 4.0` GATE ON MAN TruckScenes.** Ask MAN whether a commercial
+licence exists and at what price — `pase 36` quantified the eCall gate at **1,385 SEK** and that
+number has carried proposals ever since. ⚠️ **This is an OUTWARD action and needs the person's
+approval.** **(e)** 🥇 **VERIFY OR DROP `GB 15084`** as a Chinese heavy-vehicle blind-spot
+mandate: it is vendor-sourced only (`G1085-5`). **(f)** 🥇 **ADD A WRAPPED-HOLDER FIXTURE TO
+`p1077`'s own self-test** so the defect cannot return; the fixture is already in
+`compose/code/p1085-class-gate/fixtures/carla_LICENSE.txt`.
 
 ## 2026-12-12 (thirty-first pass, pase 41) — the lane-keeping substrate: **the fleet's most-cited licence constant does not reproduce, and it is wrong by a UNIFORM `+3 B` — which is why five passes cited it without incident.** Plus Apache-2.0 proved to have no canonical raw size on one plane (four files, four sizes, one grant), and MIT proved to have none either
 

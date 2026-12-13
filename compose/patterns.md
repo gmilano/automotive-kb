@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,137 @@ updated: 2026-12-12
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🚛 New on 2026-12-13 (thirty-second pass, pase 42) — **P620–P625**, the mandated heavy-vehicle VRU-detection plane (**the first set of recipes in this KB whose binding constraint is a DATA LICENCE rather than any property of the code — and whose first step is always to declare the EGO VEHICLE CLASS**)
+
+## P620 🆕 — The zone-conformance checker, staged in CARLA because the geometry is yours and the licence is MIT *(new, pase 42 — EMEA first, and it is the plane's whole opening)*
+
+**The problem.** A truck or bus supplier must show a UN R159 (MOIS) or UN R158 type-approval pack.
+**No open or commercial artefact produces it** (`G1085-4`), and the only recordings of the
+regulated vehicle class are `CC BY-NC-SA 4.0` — **research yes, deliverable no**.
+
+**Wire it:**
+1. **Scope** — `github.com/legalize-dev/legalize-eu` (text **CC BY 4.0**, metadata **CC0 1.0**,
+   byte-verified this pass) for the GSR2 / **Reg. (EU) 2019/2144** applicability chain, plus
+   `github.com/AutoZYX-Labs/ad-standards-tracker` (**Apache-2.0**) which already names MOIS.
+   Output: does this vehicle class and date bind, and **does the R159 discretionary exemption
+   apply** (*"installation incompatible with on-road use"*, at the Type Approval Authority's
+   discretion — model it, do not assume it away).
+2. **Geometry** — `github.com/carla-simulator/carla` (**MIT**, 14,806★, pushed 2026-12-12). Build
+   the cab geometry and the near-field zone as a scenario. **This is the step that makes the
+   recipe sellable: synthetic data you generate is yours, and CARLA's licence is MIT.**
+3. **Detector** — any permissive car-ego detector *retrained on your own cab geometry*:
+   `hasanirtiza/Pedestron` (**Apache-2.0**, 702★) for the general case,
+   `necator9/detection_method` (**Apache-2.0**) when the target is low-power,
+   `mnkyalo/ADAS-Thermal-Nighttime-Perception-VRU-Segmentation` (**MIT**) for the night leg.
+   🔴 **Do NOT ship weights trained on MAN TruckScenes: `NC` propagates through the model.**
+4. **Read real truck data for VALIDATION only** — `github.com/TUMFTM/truckscenes-devkit`
+   (**Apache-2.0**, © MAN Truck & Bus SE). The tool is free; keep its use on the research side of
+   the line and say so in the proposal.
+5. **Event sink** — `github.com/traccar/traccar` (**Apache-2.0**, 8,312★, 200+ protocols) so a
+   detection becomes a fleet record the operator already knows how to read.
+
+**Assumption stated:** the pass criterion is secondary-sourced (`G1085-2`); `eur-lex` and `unece`
+are unreachable from this session. **Write the brief as a question list for the Type Approval
+Authority, not as a specification.**
+
+## P621 🆕 — "Declare the ego class" — a one-line gate to put in front of every automotive census *(new, pase 42 — Global)*
+
+**The problem.** This KB has tabled the perception corpus for thirty-one passes without once
+asking which vehicle it is mounted on. The cost, measured: **3,483 repos / 1,322★ on the class the
+duty does not bind, against 16 repos / 2★ on the class it does.**
+
+**Wire it:** `compose/code/p1085-class-gate/class_gate.py`.
+1. `ego_class(name, description, stars, licence_family, exercise_ceiling)` →
+   `EXERCISE` / `SIMULATED` / `PRODUCT-TRUCK` / `PRODUCT-CAR` / `UNPLACED`.
+2. **`exercise_ceiling` must be MEASURED on the plane and DECLARED in the output.** Here it is
+   **2★** — the observed ceiling of the real-truck tier — *not a constant of nature*.
+3. `class_ratio()` returns a **string**, never a float, when the denominator is zero: `3,483:0`
+   prints as *"ABSENCE, not a ratio — do not order against it"*, because `inf` has twice been read
+   downstream as a measurement.
+
+📌 **Use it before quoting any star count in a proposal. A star count without an ego class is not
+a measurement.**
+
+## P622 🆕 — The LATAM cost-down detector, sold against a sticker *(new, pase 42 — LATAM, and unusually concrete)*
+
+**The situation, measured.** Brazil's **PL 1388/2025** would mandate blind-spot alert technology on
+trucks and buses; in **April 2026** the Chamber's Finance & Taxation Committee approved a
+`substitutivo` replacing the sensors with an **informational sticker** (`adesivo de ponto cego`).
+**CONTRAN Resolução 912/2022** (mirrors, extended to heavy vehicles October 2025) is what actually
+binds today. **Open artefact supply in the region on this plane: ZERO, measured across 5 query
+shapes in Spanish and Portuguese.**
+
+**Wire it — the constraint is unit cost, not accuracy:**
+1. **Camera-only**, no radar, no lidar: `necator9/detection_method` (**Apache-2.0**, built for
+   low-power devices) or `YonghaoHe/LFFD…` (**MIT**, edge-sized) as the detector.
+2. **Cab geometry in CARLA** (**MIT**) for a Marcopolo bus or an N3 tractor — because there is no
+   LATAM recording to train on and synthetic data you own has no licence problem.
+3. **`traccar/traccar`** (**Apache-2.0**) as the backbone: Brazilian fleets already run GPS
+   tracking, so the detection rides existing infrastructure instead of new hardware.
+4. **Sell against the sticker, not against the EU.** The buyer's committee has already declined a
+   sensor on cost grounds; the pitch is a bill-of-materials, not a conformance pack.
+
+⚠️ **All Brazilian legislative detail is from trade portals, not the Diário Oficial — resolve at
+the primary register before quoting dates to a client (`pase 43` nomination).**
+
+## P623 🆕 — The NC-propagation check, because `CC BY-NC-SA` travels through a model *(new, pase 42 — Global)*
+
+**The problem.** The only data of the regulated vehicle class is `CC BY-NC-SA 4.0`. A studio that
+trains on it and ships the weights has shipped a non-commercial deliverable, and **nothing in a
+dependency scanner will say so** — the devkit is Apache-2.0 and the training code is MIT.
+
+**Wire it:** add three gates to the engagement checklist, in this order:
+1. **Data licence, byte-read from a primary source.** For MAN TruckScenes that is
+   `awslabs/open-data-registry/datasets/man-truckscenes.yaml` (2,804 B) — *not* a vendor page.
+2. **Derivative audit.** Of the three open projects building on TruckScenes, **one is GPL-3.0 and
+   two carry no licence at all**. Check the derivative you are about to reuse, not just the base.
+3. **Weights provenance.** Record, per model artefact, which datasets contributed. 🔴 **If any is
+   `NC`, the weights are `NC` and the deliverable is research.**
+
+📌 **Then ask the price.** `pase 36` priced the eCall gate at **1,385 SEK** and that number has
+carried proposals since. **Nobody has asked MAN what a commercial licence costs.**
+⚠️ **That ask is an OUTWARD action and needs the person's approval before anyone makes it.**
+
+## P624 🆕 — The validated negative control, as a reusable two-call procedure *(new, pase 42 — Global, and it came from this pass's own mistake)*
+
+**The problem.** The fleet seals "unpronounceable invented strings" as negative controls. This pass
+sealed `vru xochimilco cabover`; **`xochimilco` has 33,088 code hits (a borough of Mexico City) and
+`cabover` has 28,160 (a truck cab configuration, and half of "Cabo Verde")**.
+
+**Wire it:** `compose/code/p1085-class-gate/token_floor.py`.
+1. **Before sealing:** measure each token **alone**. `validate_control(token, attested_count)`
+   **raises** if the count is non-zero or the token is shorter than 8 characters.
+2. **After measuring:** `control_verdict(total, hit_repos)` → `CLEAN` /
+   **`CORPUS-ARTEFACT`** (every hit sits in an enumeration corpus — a domain dump, a wordlist, a
+   dictionary) / `CHANNEL-SUSPECT`.
+3. **Keep the repository control too:** an invented `owner/name` must fail `git ls-remote` with
+   `rc != 0`. Four consecutive passes, holding.
+
+📌 **And the human lesson: the token that leaked was drawn from the plane I was measuring.
+Never build a control out of the subject's own vocabulary.**
+
+## P625 🆕 — The wrapped-holder licence gate, one regex, false-negative-first *(new, pase 42 — Global)*
+
+**The problem.** `p1077`'s published MIT normaliser anchors on `^\s*copyright\b`. When the
+**holder's name wraps**, the continuation line starts with a city and survives: CARLA's
+`…Universitat Autonoma de` / `Barcelona (UAB).` leaves **exactly 17 B** behind and a 14,806★ MIT
+dependency hashes as an unknown identity. **The failure direction is a false negative — you discard
+code you were entitled to use.**
+
+**Wire it:** `compose/code/p1085-class-gate/grant_norm.py`.
+1. `para_ws()` strips the copyright **paragraph** (to the first blank line), not the line →
+   `7c9b48b52dec`, **5 of 5** including both wrapped files.
+2. `holder_wraps()` flags the shape so you know *why* a file disagreed.
+3. `holder()` reads the **grantor** from the bytes, joined across the wrap. 🔴 **Run it on every
+   base you table:** it is how `Apurva-0210/Autera` was found shipping CARLA's LICENSE verbatim —
+   `cmp` exit 0, 1,133 B — **with CVC Barcelona's copyright intact and `spdx_id = MIT` entirely
+   true.**
+4. **Do not mix anchors:** MIT `1,032 B / 7c9b48b52dec` (`p1077`) · Apache `9,989 B /
+   b5f751827d25` (`pase 41`-corrected) · MIT `1,020 B / fe2a9817987f` (`N138`, superseded).
+   **Comparing hashes without comparing normalisations is a guaranteed false negative.**
+
+Executable, offline, stdlib only: `python3 -I test_p1085.py` → **`PASS=35 FAIL=0`**.
 
 ## 🛣️ New on 2026-12-12 (thirty-first pass, pase 41) — **P614–P619**, the mandated emergency-lane-keeping plane (**the first set of recipes in this KB that are all BRIDGES: every layer this plane needs already exists under a permissive licence, and the product is the connection between two of them**)
 
