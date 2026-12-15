@@ -1,12 +1,98 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-15 (thirty-third pass, pase 43 / `p1086`) — the crash-event recording tier: **every open artefact that names UN R160 is a HACKATHON ENTRY FROM THE LAST FIVE WEEKS**, and the only way to find them was to search the INSTRUMENT rather than the FUNCTION
+
+🥇🥇🥇 **THE FIND OF THE PASS IS A SEARCH CHANNEL, AND IT ANSWERS `pase 42`'s OWN NOMINATION (b).**
+`pase 42` closed by nominating *"re-running this KB's inherited acronym audit through
+`gh api -X GET search/code`"*. Done — and it produced a law, not an audit.
+
+| channel | query | total | **on-plane repos** |
+|---|---|---|---|
+| `search/repositories` | `crash data retrieval` — **the exact trade name of the regulated activity** | 10 | 🔴 **0** |
+| `search/repositories` | `event data recorder` | 78 | 49 (automotive-ego) |
+| `search/code` | `"UN R160"` — **the instrument's designation** | 112 | 🟢 **5, three of them containing actual EDR source files** |
+| `search/code` | `"UNECE R160"` — *the same instrument, written out* | **4** | 2 |
+
+⇒ 📌 **THE LAW: ON A MANDATED PLANE, SEARCH THE INSTRUMENT, NOT THE FUNCTION.** The function's name
+is a trade term and trade terms collide; the instrument's designation is minted by a regulator, is
+unique, and appears **only in code whose author knew about the duty**. `search/repositories` on the
+function returned **zero** on-plane artefacts. `search/code` on the instrument returned
+`himanshu748/brakebox-qnx` (`qnx/edr_abi.h`, `qnx/edr_core.c`, `qnx/edrd.c`),
+`Tradoooo/ambre` (`target/edr_ipc.h`) and `Mohamed-ahmed-shokry/nearfield360`
+(`src/nearfield360/dssad/recorder.py`) — **none of which any repository-name search would ever
+surface.**
+🔴 **And the same instrument written two ways differs by 28×** (`112` vs `4`). **Test both forms or
+you have measured your own phrasing.**
+
+### 🥇🥇🥇 THE FOURTH EGO CLASS: THE SPONSORED EXERCISE
+
+`education` `p1083` split the **EXERCISE** from the **PRODUCT**. `pase 42` added the **SIMULATED**
+ego (`ETSAuto`, 184★, driving a truck inside Euro Truck Simulator 2). **This pass adds a fourth,
+and it is the most deceptive of the four, because it looks exactly like a product:**
+
+| artefact | created | licence | docs | the tell |
+|---|---|---|---|---|
+| `himanshu748/brakebox-qnx` | **2026-12-13** | MIT | `PROOF.md`, `docs/DEVPOST.md`, evidence captures, walkthrough video | 🔴 **`DEVPOST.md`** |
+| `Tradoooo/ambre` | **2026-11-11** | Apache-2.0 | `docs/QNX-DEMO.md`, `host/report/`, WASM emulator | 🔴 README, **verbatim: *"QNX Global Hackathon 2026 — Automotive & Mobility."*** |
+| `Tradoooo/veille` | **2026-11-12** | MIT | same house style, same bounded-latency proof | 🔴 **it is a PATIENT MONITOR** — *"moniteur patient QNX 8.0 à latence d'alarme bornée et prouvée"* |
+
+**The same author shipped a QNX automotive EDR and a QNX patient monitor one day apart, in the same
+format, with the same proof discipline.** ⇒ 📌 **A SPONSORED EXERCISE HAS A DEADLINE WHERE A PRODUCT
+HAS A USER. It carries a permissive licence, CI, documentation, evidence files and a video — every
+signal this KB uses for seriousness — and it will not be maintained past the judging date. The
+EXERCISE/PRODUCT test cannot be run on licence, polish or activity. It must be run on the
+SPONSOR.** 🔵 Checking a repo for `DEVPOST.md`, `HACKATHON.md` or a sponsor's name in the README
+costs one `search/code` call and is now mandatory on any artefact under 90 days old.
+
+### 🔴 `P1086-2` REFUTED, AND THEN MY OWN EXPLANATION FOR IT WAS REFUTED TOO
+
+Sealed band for the unlicensed rate: **`[20, 45] %`**, carried from `education` `p1084`'s measured
+`40.8 %` / `45.0 %`. **Measured here: `57 / 78` = `73.1 %`** on the whole `event data recorder`
+population, **`37 / 49` = `75.5 %`** on the automotive-ego subset. **Outside the band by 28 pp.**
+
+**My proposed mechanism — "this is coursework, and a student does not add a LICENSE file" — was
+then TESTED AND FAILED:**
+
+| subset | unlicensed | rate |
+|---|---|---|
+| exercise-marked (thesis · B.Tech · minor project · capstone · PIC18F · ESP32 · Arduino …) | 18 / 25 | **72.0 %** |
+| everything else | 39 / 51 | **76.5 %** |
+
+**The rates are the same.** The classifier was not blind, either: only **5 of 78** repos have an
+empty description, so it covered **73 / 78 = 93.6 %** of the population. 🔴 **The satisfying story
+is simply false, and it is published as false.**
+⇒ 📌 **WHAT SURVIVES IS A NARROWER LAW THAN `p1084`'s. `p1084` held that a RATE is a property of the
+POPULATION and therefore predictable, while a COUNT is a property of the OBSERVER and therefore not.
+The first half needs a scope: a rate is predictable only WITHIN A POPULATION TYPE, and this pass
+could not name the type that makes 73 % differ from 41 %.** A rate measured on one plane is evidence
+about that plane, not a constant.
+
+### 🥇 COLLISION MECHANISMS #8 AND #9 — one predicted, one not
+
+- **#8, `P1086-5`, SEALED AND CONFIRMED: ANOTHER INDUSTRY'S ACRONYM FOR A DIFFERENT PRODUCT.**
+  `edr in:name` → **8,862** repos, head **`Mr-Un1k0d3r/EDRs`, 2,217★** — *Endpoint Detection and
+  Response*. `endpoint detection response` → 753 repos, head `netero1010/EDRSilencer`, 1,923★.
+  🔴 **Sharper than sealed: the head of the colliding corpus is not security tooling, it is
+  security-tooling EVASION. A studio searching `edr` for automotive crash data is handed
+  malware-evasion kits.**
+- **#9, NOT PREDICTED: THE FILE EXTENSION.** The top `search/code` hit for the quoted phrase
+  `"crash data retrieval"` is **`file-format/Docs` → `en/image/cdr.md`** — because **`.cdr` is
+  CorelDRAW.** And `cdr` is **four-way**: Crash Data Retrieval · CorelDRAW · Call Detail Record ·
+  `AlexPikalov/cdrs` (336★, a Cassandra driver, the `in:name` head at **8,128** repos).
+  📌 **An extension is a namespace nobody registered.**
+
+Catalogue to date: product (`AVAS`) · log stack (`ELKS`) · given name (`ILIAS`) · acronym (`LMS`) ·
+hash/base64 (`pase 34`) · an organisation's own inventory (`gibbonedu`) · natural language
+(`MOIS` = French for *month*) · **another industry's acronym (`EDR`)** · **a file extension
+(`.cdr`)**.
 
 ## 2026-12-13 (thirty-second pass, pase 42) — the heavy-vehicle VRU-detection agent tier: **the duty binds trucks and buses, and the open corpus is a passenger car — except at the very top, where it is a VIDEO GAME.** Plus this pass's own negative control turned out to be defective, and that was worth more than the control
 

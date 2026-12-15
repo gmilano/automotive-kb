@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,55 @@ updated: 2026-12-13
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 📼 Added 2026-12-15 (**thirty-third pass**, pase 43 / `p1086`) — **Layer AP: the crash-record substrate.** The layer is permissive, mature and well-starred, and **it stops one step short of the duty every time** — it moves bytes off the vehicle and never interprets a manufacturer's record
+
+**The duty.** **UN R160** (EDR on **M1/N1**) · **UN R169** (EDR on **M2/M3/N2/N3**, new-type
+milestone **January 2026**) under GSR2 (**Reg. (EU) 2019/2144**) · **49 CFR Part 563 / FMVSS 563**
+in the United States. The regulated quantity is a **tamper-evident pre/post-crash freeze frame**.
+⚠️ **Secondary-sourced throughout (`G1086-1`): `eur-lex.europa.eu` and `unece.org` both unreachable
+from this session, NINETEENTH consecutive pass. No clause-level claim here is primary.**
+
+### The layer, verified 2026-12-15 — **every URL probed live with `git ls-remote`; MIT licences byte-read and normalised with `p1077`'s own script**
+
+| repo | ★ | licence | what it is | 🔴 where it stops |
+|---|---|---|---|---|
+| `github.com/iDoka/awesome-canbus` | **3,616** | **CC0-1.0** | The field's index: CAN-bus tools, hardware, protocol resources. Pushed 2026-11-16 | 🟡 **a list, not code** — and the plane's star ceiling is a list |
+| `github.com/commaai/opendbc` | **3,647** ⏸ | **MIT** ⏸ | Signal definitions for production vehicle CAN buses — the closest thing to an open OEM decode table that exists | 🔴 **DBC ≠ EDR.** It decodes the **live bus**, not the **crash record** |
+| `github.com/MatthewKuKanich/CAN_Commander` | **1,106** | 🔴 **none** | Reverse-engineering and fuzzing workbench for vehicle CAN. Pushed 2026-11-15 | 🔴 **1,106★ and no licence at all** — the single largest unlicensed artefact on this plane |
+| `github.com/openxc/uds-c` | **839** | **BSD-3-Clause** | UDS and OBD-II request/response library in C | ⚠️ **last pushed 2021-08-16** — five years cold, carried because the protocol did not move |
+| `github.com/DanielMartensson/Open-SAE-J1939` | **667** | **MIT** (byte-read, `anchored_ws` **1,032 B / `7c9b48b52dec`**) | SAE J1939 stack for embedded or PC with CAN. Pushed 2026-12-01 | 🟢 **the heavy-vehicle bus** — the right bus for UN R169, still not the record |
+| `github.com/AVL-DiTEST-DiagDev/libdoip` | **147** | **Apache-2.0** | Diagnostics over IP (DoIP) in C/C++ — the modern transport an extraction tool would ride | ⚠️ **last pushed 2023-12-31**; AVL DiTEST is a real diagnostics vendor |
+| `github.com/eProsima/DDS-Record-Replay` | 31 | **Apache-2.0** | Record and replay DDS traffic; eProsima is the Fast DDS maintainer. Pushed 2026-12-11 | 🟡 **records the MIDDLEWARE**, which is where an SDV's signals now live |
+| `github.com/COVESA/commercial-vehicles` | 4 | **Apache-2.0** | **COVESA** working material for commercial vehicles — one of only four repos on earth containing the string `"UNECE R160"`. Pushed 2026-12-14 | 🟢 **an industry consortium, not a hobbyist** — 4★ badly understates it, exactly as `pase 42` found for S-CORE |
+| `github.com/jjongs2/ash-wiki` | 0 | **CC-BY-4.0** | Korean-language automotive embedded knowledge wiki with a dedicated `content/un-r160.md`. 20 MB, pushed 2026-12-10 | 🟡 **documentation**, and the only APAC-authored on-plane artefact found |
+
+**Nine rows, nine live URLs, measured 2026-12-15.** ⏸ = `opendbc` figures carried from this KB's
+earlier pass and labelled rather than silently refreshed; its URL **was** re-probed live today.
+
+### 🥇 `P1086-4` SEALED AND CONFIRMED — inverse proximity, FOURTH CONSECUTIVE PLANE
+
+| layer | star ceiling | distance from the duty |
+|---|---|---|
+| transport / index (`awesome-canbus`, `opendbc`) | **3,616 / 3,647** | furthest |
+| reverse-engineering workbench (`CAN_Commander`) | **1,106** | far |
+| protocol libraries (`uds-c`, `Open-SAE-J1939`) | 839 / 667 | nearer |
+| crash physics (`pycrash`) | **19** | near |
+| **UN R160 EDR implementations** (`brakebox-qnx`, `ambre`) | 🔴 **0** | **the duty itself** |
+
+**Ratio, sealed at ">20×", measured at `3,616 / 19` = `190×` against the nearest real artefact and
+`∞` against the duty itself.** `pase 41` measured `64,383 → 3,647 → 17 → 6`; `pase 42` measured
+`3,483 repos / 1,322★` against `16 repos / 2★`. 📌 **Four planes, four confirmations. In mandated
+automotive functions, STARS RUN INVERSELY TO PROXIMITY TO THE DUTY, and the artefacts that sit
+exactly on it have ZERO.**
+
+### 🔴 What is NOT here, stated so that silence is not read as coverage
+
+**No open EDR decoder for any OEM.** `search/code` for `"49 CFR 563"` (61), `"Part 563" EDR` (122),
+`"event data recorder" "delta-v"` (105) and `"EDR" "record layout" vehicle` (782) returned, at their
+heads, a Harvard textbook's source list, a **Lean 4 formalisation of US law**
+(`lexifina/lean-us-law`, `UsLaw/Rules/Cfr/T49/N50.lean`), a student project's references file, and
+**iNav flight-controller MSP documentation**. 🔴 **Not one per-OEM record layout exists in public.**
 
 ## 🚛 Added 2026-12-13 (**thirty-second pass**, pase 42) — **Layer AO: the heavy-vehicle near-field substrate**, and it is the **first layer in this KB whose blocker is the licence on the DATA rather than anything about the code** — the only dataset recorded on the regulated vehicle class is **non-commercial**
 

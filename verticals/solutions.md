@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,61 @@ updated: 2026-12-13
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 📼 New on 2026-12-15 (thirty-third pass, pase 43 / `p1086`) — the **crash-record retrieval** category: **the platform tier is a PROPRIETARY MONOPOLY that regulation does not require and does not forbid.** The open tier does not exist, and the thing a studio would build is not a decoder but a CUSTODY SYSTEM
+
+**The category a studio would expect** is a crash-record extraction and interpretation suite:
+connect to a vehicle or a recovered module, pull the **UN R160 / UN R169 / 49 CFR 563** freeze
+frame, decode it into engineering units, and emit a report an insurer, a regulator or a court will
+accept. 🔴 **Open-source: it does not exist (`P1086-3`, sealed and confirmed). Commercial: it is
+effectively one vendor.**
+
+### What occupies the tier — verified 2026-12-15
+
+| platform | home | licence / model | what it manages | relation to the duty |
+|---|---|---|---|---|
+| **Bosch CDR** | `cdr.boschdiagnostics.com` | 🔴 **proprietary, per-seat licence + hardware kit** | The de-facto crash-record extraction suite; Bosch states it *"works directly with the various automotive OEMs to obtain proprietary data translations"* | 🔴 **IS the decoder.** In a 2021 AAA arbitration filing Bosch asserted the software *"embodies Bosch's trade secrets, proprietary technology and processes"* |
+| **Crash Data Group** | `crashdatagroup.com` | 🔴 proprietary reseller / training | Distribution, hardware kits, documentation and training for EDR tooling | 🔴 the channel, not an alternative |
+| **Traccar** | `github.com/traccar/traccar` | ⏸ **Apache-2.0**, 8,312★ | GPS/telematics server, 200+ device protocols | 🟡 **where a crash EVENT lands** — knows nothing of freeze frames |
+| **`jjongs2/ash-wiki`** 🆕 | `github.com/jjongs2/ash-wiki` | **CC-BY-4.0**, 0★, pushed 2026-12-10 | Korean automotive-embedded knowledge wiki with `content/un-r160.md` | 🟡 **documentation of the duty** — the closest open artefact to an authority on it |
+| **`COVESA/commercial-vehicles`** 🆕 | `github.com/COVESA/commercial-vehicles` | **Apache-2.0**, 4★, pushed 2026-12-14 | COVESA commercial-vehicle working material; contains `"UNECE R160"` | 🟢 **a consortium with OEM members** — the realistic route to a shared decode vocabulary |
+
+**Five rows. Two are proprietary and are listed BECAUSE they are proprietary: on this plane the
+honest market map has a closed centre.**
+
+### 🥇🥇 THE STRATEGIC READING, AND IT IS NOT "BUILD A DECODER"
+
+A studio cannot build the decoder: the translation tables are not public, and reverse-engineering a
+safety-critical restraint module per model year is neither legal-safe nor economic. **But the gate
+has an exposed flank.** The regulation compels a **record**; it does not compel a **tool**, and it
+does not compel **who may read it**. So the sellable product is **everything around the decode
+step**:
+
+1. 🟢 **Chain of custody.** `brakebox-qnx` already demonstrates the primitive that matters —
+   **SHA-256 hash-chained, write-refusing (`EROFS`) freeze frames**. A court cares more about
+   whether the record was tampered with than about who parsed it.
+2. 🟢 **Triage before extraction.** A fleet does not need to decode 10,000 vehicles; it needs to know
+   which 12 to send to a CDR-licensed analyst. That is a model over telematics
+   (`traccar/traccar`, Apache-2.0) — **and it is a problem the open stack CAN solve today.**
+3. 🟢 **Report assembly.** `pycrash` (GPL-3.0) supplies the physics; `manzar-ai` and `CrashScope-AI`
+   supply the imagery pipeline; the decoded values arrive as a PDF from someone else's licensed
+   seat. **Composing the report around a bought decode is a deliverable; replacing the decode is
+   not.**
+
+📌 **Say this first in any deck on this plane: WE DO NOT DECODE THE MODULE. We take custody of it,
+we tell you which ones matter, and we build the report around the one number you had to buy.**
+🔴 **A studio that promises OEM record decoding is promising a trade secret, and the client's own
+forensic expert will know it within a sentence.**
+
+### ⚠️ What this pass could NOT establish, recorded so silence is not read as coverage
+
+- `G1086-4` — **the size of the EDR extraction market is unknown.** No figure, vendor or analyst,
+  was obtained for CDR seats, kits or services. **Twentieth consecutive fleet pass with no figure
+  for the duty.**
+- `G1086-5` — **whether any OEM publishes its own translation tables under any terms** was not
+  established. Absence of a public repo is not proof of absence of a licensing programme.
+- `G1086-6` — **`huggingface.co` still does not resolve**, so no model-weight licence was verified
+  first-hand on this plane.
 
 ## 🚛 New on 2026-12-13 (thirty-second pass, pase 42) — the **heavy-vehicle near-field detection** category: the platform tier is **populated, permissive and active** — and **none of it is about the regulated vehicle class.** What a studio would need here is a *zone-conformance* manager, and it does not exist
 

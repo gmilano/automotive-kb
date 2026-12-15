@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,43 @@ updated: 2026-12-13
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 📼 What changed on 2026-12-15 — thirty-third pass (pase 43 / `p1086`, the **mandated crash-event recording** plane — UN R160 · UN R169 · 49 CFR Part 563: **the first plane in this KB where the regulated artefact is COMPELLED TO EXIST BY LAW AND IS UNREADABLE BY LICENCE.** The gate is the DECODER, the market centre is a single proprietary vendor, and open supply is pointed the wrong way — it WRITES where the duty must READ)
+
+**The duty.** **UN R160** mandates an Event Data Recorder on **M1/N1** (cars and vans); **UN R169**
+extends it to **M2/M3/N2/N3** (buses and heavy trucks) with a **January 2026** new-type milestone;
+both under **Reg. (EU) 2019/2144** (GSR2). The United States has had **49 CFR Part 563 / FMVSS 563**
+far longer, but it is a **format** rule rather than a fitment mandate. The regulated quantity is a
+**tamper-evident pre/post-crash freeze frame** — not a near-field zone (`pase 42`), not a lateral
+trajectory (`pase 41`), not a mass (`pase 40`), not an audio band (`pase 39`).
+⚠️ **ALL CLAUSE DETAIL IS SECONDARY-SOURCED (`G1086-1`): `eur-lex.europa.eu` and `unece.org` are
+both unreachable from this session — NINETEENTH consecutive pass. Nothing below is primary.**
+
+🔴 **A CORRECTION TO THIS PASS'S OWN PREMISE.** The pass opened hunting a *UN R160* 2026 milestone.
+There is none: **the January 2026 new-type date belongs to UN R169**, the heavy-vehicle instrument
+(`N388`). 📌 **Two adjacent designations, two different vehicle populations, one easily-swapped
+digit. Resolve which number covers which class before quoting a date to a client.**
+
+### 🥇🥇🥇 The market shape, and it is unlike any plane this KB has mapped
+
+| layer | who holds it | open alternative |
+|---|---|---|
+| the **record** | compelled by regulation | n/a — it exists by law |
+| the **decode** | 🔴 **Bosch CDR, effectively alone** — *"embodies Bosch's trade secrets, proprietary technology and processes"* (2021 AAA arbitration filing); translation tables obtained **directly from OEMs** | 🔴 **NONE. Zero. Not permissive, not copyleft, not unlicensed** (`P1086-3`) |
+| the **channel** | Crash Data Group and comparable resellers (kits, training, documentation) | 🔴 none |
+| the **transport** | open and mature | 🟢 `opendbc` 3,647★ MIT · `awesome-canbus` 3,616★ CC0 · `CAN_Commander` 1,106★ **unlicensed** · `uds-c` 839★ BSD-3 · `Open-SAE-J1939` 667★ MIT · `libdoip` 147★ Apache-2.0 |
+| the **physics** | open | 🟢 `pycrash` 19★ GPL-3.0 |
+| the **custody** | nobody sells it | 🟢 **the opening** — `brakebox-qnx` MIT demonstrates hash-chained, write-refusing freeze frames |
+
+⇒ 📌 **A studio cannot sell the decode and should say so in the first paragraph. It can sell
+CUSTODY, TRIAGE and REPORT ASSEMBLY around a bought decode — see `P626`–`P630`.**
+
+⚠️ **`G1086-4`: no figure, vendor or analyst, was obtained for the size of the EDR extraction market
+— seats, kits or services. TWENTIETH consecutive fleet pass with no figure for the duty.** The
+broader "AI in automotive" figures remain irreconcilable and are reported as a conflict rather than
+a number: **USD 9.13 bn for 2026 at 22.1 % CAGR** against **USD 74.5 bn for 2026** from another
+vendor — an **8× disagreement on the same year**, which means the two are not measuring the same
+thing. **Use adoption figures instead, as this KB has done since `pase 38`.**
 
 ## 🚛 What changed on 2026-12-13 — thirty-second pass (pase 42, the **mandated heavy-vehicle vulnerable-road-user detection** plane — UN R159 MOIS · UN R158 reversing · UN R151 BSIS: **the first plane in this KB where the gate is the EGO VEHICLE CLASS.** Supply is abundant, permissive and active, and it is bolted to a passenger car; the most-starred artefact that drives a truck drives it **inside a video game**; and the only dataset recorded on the regulated vehicle class is **non-commercial**)
 
@@ -1659,6 +1696,37 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 📼 2026-12-15 (pase 43) — crash-event recording: **the US wrote the FORMAT rule and never wrote the FITMENT rule, so the sale here is cost avoidance rather than compliance**
+
+**The oldest EDR regime in the world is American, and it is narrower than it sounds.**
+**49 CFR Part 563 / FMVSS 563** specifies **what an EDR must record if a vehicle has one** — it is a
+**format and disclosure** rule, not an obligation to fit one. ⚠️ **Secondary: `www.nhtsa.gov`,
+`www.ecfr.gov` and `www.federalregister.gov` all remain unreachable from this session
+(`G1086-1`), so this characterisation is law-firm and trade-press sourced.** The 2026 federal agenda
+is overwhelmingly **automated driving** rather than crash recording, continuing the picture
+`pase 42` recorded: NHTSA is a **post-deployment** regulator and does not pre-approve vehicles.
+🔵 One genuinely novel artefact surfaced on the US side and it is not a vehicle project at all:
+`github.com/lexifina/lean-us-law` carries **`UsLaw/Rules/Cfr/T49/N50.lean`** — a **Lean 4
+formalisation of Title 49 CFR**. 📌 **A machine-checkable encoding of the format rule is a more
+interesting compliance asset than anything in the vehicle corpus, and this KB found it by searching
+code rather than repositories (`N379`).**
+
+**What the region SUPPLIES, and it is the far side of the gate.** The decode monopoly is American
+(**Bosch CDR**, with **Crash Data Group** as channel), and so is the open transport layer —
+`commaai/opendbc` (**MIT**), `MatthewKuKanich/CAN_Commander` (**1,106★ and NO LICENCE AT ALL** —
+the largest unlicensed artefact on this plane), `openxc/uds-c` (**BSD-3-Clause**, cold since
+2021-08-16). ⇒ **The region owns both ends — the enclosure and the open plumbing — and nothing in
+between.**
+
+🎯 **The sellable work here is `P627` (triage), priced as cost avoidance.** With no fitment mandate,
+a compliance framing invites the buyer to check and the check fails. The proposition is: *you have
+10,000 vehicles and a finite number of licensed-analyst reads; we tell you which twelve matter.*
+That is buildable today on `traccar/traccar` (**Apache-2.0**) + `opendbc` (**MIT**) + the
+unsupervised Welford scorer from `brakebox-qnx` (**MIT**) — **none of which needs the OEM record.**
+🔴 **Canada and Mexico were NOT MEASURED on this plane (`G1086-7`)** — not "absent", not searched.
+📌 **Say "Part 563 is a format rule, not a fitment mandate" first in any North American deck for this
+plane.**
+
 #### 🚛 2026-12-13 (pase 42) — heavy-vehicle VRU detection: **no federal mandate for the function, so nothing here is a compliance sale**
 
 🔴 **The duty does not exist federally.** There is **no FMVSS requiring MOIS, BSIS or reversing
@@ -3057,6 +3125,46 @@ for Automotive Innovation pressing California to revise requirements **effective
 (carried forward).**
 
 ### EMEA
+
+#### 📼 2026-12-15 (pase 43) — crash-event recording: **the only region that MANDATES the record, and the decode it mandates is owned by a company inside the region.** The duty and the enclosure share a jurisdiction
+
+**The duty is European and it is in force.** GSR2 (**Reg. (EU) 2019/2144**) carries the obligation;
+**UN R160** governs EDR for **M1/N1**, **UN R169** for **M2/M3/N2/N3** with a **January 2026**
+new-type milestone. ⚠️ **All clause detail secondary (`G1086-1`) — `eur-lex.europa.eu` and
+`unece.org` both unreachable, nineteenth consecutive pass. No date here should reach client material
+before the primary text is read.**
+
+🥇🥇 **THE STRUCTURAL FACT OF THIS PLANE, AND IT IS A EUROPEAN ONE: the EU compels the record and the
+de-facto decode monopoly is a German supplier.** Bosch asserts the CDR software *"embodies Bosch's
+trade secrets, proprietary technology and processes"* (2021 AAA arbitration) and obtains
+*"proprietary data translations"* directly from OEMs. ⇒ **The region created a mandatory artefact
+whose interpretation sits with a Tier-1 inside the same single market.** 📌 **That is a procurement
+and competition question before it is an engineering one, and no open artefact changes it
+(`P1086-3`).**
+
+**The AI-governance overlay, and it is CONFLICTED.** Legal commentary describes the **EU AI Act** as
+the most comprehensive regime for automotive AI, with **motor vehicles in Annex I Section B** — where
+the Act's direct application is limited and **vehicle-sector legislation carries the AI
+requirements**, which is precisely why GSR2 and the UN regulations matter more here than the Act
+itself. ⚠️ **Dates conflict and the conflict is shown, not resolved (`G1086-2`, and it is the SAME
+gap `education` `p1084` logged as `G1084-5`): sources report a Digital Omnibus amendment,
+**Reg. (EU) 2026/1744**, in force 2026-07-27, moving Annex III high-risk obligations to
+**2027-12-02** and embedded Annex I products to **2028-08-02**, while another asserts the Act was
+"fully enforced in Q2 2026".** 🔴 **NO CLIENT MATERIAL SHOULD CITE A HIGH-RISK DATE UNTIL THE PRIMARY
+TEXT IS READ.** Alongside it: **UN R155** cybersecurity management has been mandatory since
+**July 2024**, and **GDPR** constrains vehicle data collection and transfer — which on this plane is
+the binding practical constraint, because an EDR read is a personal-data event.
+
+**Adoption signal worth quoting.** One 2026 industry survey records **compliance challenges from
+emerging AI law (49 %) overtaking liability allocation (48 %)** as the leading automotive-AI concern
+— the first time compliance leads. ⚠️ Law-firm survey, secondary.
+
+🎯 **The engagement here is `P626` (the custody vault) and `P629` (DSSAD).** EMEA is the only region
+where "we will help you discharge a recording duty" is a true sentence. **The open substrate is also
+European**: `AVL-DiTEST-DiagDev/libdoip` (**Apache-2.0**, an Austrian diagnostics vendor),
+`eProsima/DDS-Record-Replay` (**Apache-2.0**, Spanish, Fast DDS maintainer), and
+`Tradoooo/ambre` (**Apache-2.0**) — 🔴 **the last of which is a hackathon entry and must be read, not
+depended on (`N381`).**
 
 #### 🚛 2026-12-13 (pase 42) — heavy-vehicle VRU detection: **the only region holding the duty, the data AND the tool — and the blocker is the data LICENCE**
 
@@ -4710,6 +4818,38 @@ than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 
 
 ### APAC
 
+#### 📼 2026-12-15 (pase 43) — crash-event recording: **the region that supplies the OS the duty runs on, and the only on-plane DOCUMENTATION artefact on earth.** Regulation is diverging on AI generally and is silent on EDR specifically
+
+**No APAC EDR instrument was established this pass (`G1086-8`).** What was established is that the
+region's AI regulation is **diverging into three postures** — ⚠️ law-firm sourced, secondary —
+**binding** (China: enforceable rules on algorithms, deep synthesis and generative AI),
+**voluntary-plus-existing-law** (Singapore, Japan), and **comprehensive statute with enforcement
+teeth** (South Korea, Vietnam, Taiwan). Dated markers: **Vietnam's AI law took effect 2026-03-01**;
+South Korea's regulator has signalled **2026 as an effective pilot year with limited enforcement**.
+**UN R155** cybersecurity management has been mandatory since **July 2024** and is the one
+vehicle-specific instrument that unambiguously binds in the region's export markets.
+
+🥇🥇 **THE REGION'S ON-PLANE SUPPLY IS QNX AND KOREAN DOCUMENTATION, AND BOTH ARE REAL FINDINGS.**
+Every open UN R160 implementation found this pass targets **QNX OS 8.0** — the real-time OS that
+actually ships in production vehicle clusters — and **`github.com/jjongs2/ash-wiki`**
+(**CC-BY-4.0**, 20 MB, pushed 2026-12-10) is a Korean-language automotive-embedded knowledge wiki
+with a dedicated **`content/un-r160.md`**. 📌 **It is the only open artefact on this plane whose
+purpose is to EXPLAIN the duty rather than to build something adjacent to it, and it would not have
+been found by any repository-name search — only `search/code` on the instrument surfaced it
+(`N379`).**
+
+**Adoption.** Market reports describe APAC as the leading region for automotive AI on manufacturing
+base, EV uptake and state investment in autonomous mobility, with **China, Japan, South Korea and
+India** named. One assessment records the shape honestly: **adoption breadth is extraordinary and
+depth remains shallow.** ⚠️ All vendor/market-research sourced; forecasts across these reports
+disagree widely and none is quoted as a number here.
+
+🎯 **The engagement here is the OS-side half of `P626`.** If the custody vault is to be real rather
+than a demo, it is built on QNX or a comparable certified RTOS, and the integration partners are in
+this region. 🔴 **China specifically was NOT measured on this plane (`G1086-9`) — and it was the
+`pase 42` nomination that carried forward unaddressed for a second consecutive pass. It remains the
+highest-value APAC nomination.**
+
 #### 🚛 2026-12-13 (pase 42) — heavy-vehicle VRU detection: **APAC drafts its own again, confirming `pase 41`'s correction — but this plane's specific duty stays UNVERIFIED there**
 
 🟢 **`pase 41`'s correction generalises, and this KB's older "APAC adopts late" line stays dead.**
@@ -6316,6 +6456,47 @@ global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai
 not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
 ### LATAM
+
+#### 📼 2026-12-15 (pase 43) — crash-event recording: **`P1086-10` REFUTED. Supply is NOT zero, and what the region publishes is aimed at the COURT EXPERT rather than the manufacturer**
+
+🔴 **A SEALED PREDICTION FAILED HERE AND IT IS PUBLISHED AS FAILED.** `P1086-10` predicted **zero**
+LATAM repositories on this plane plus **no legislative record at all**. **The repository half is
+wrong.** Five query shapes in Spanish and Portuguese returned, verified live 2026-12-15:
+
+| artefact | ★ | licence | what it is |
+|---|---|---|---|
+| `github.com/rogerio-sva/calculadora-pericia-transito` | 0 | 🔴 **none** | *"Calculadora de velocidade em acidentes de trânsito"* — a web speed calculator for traffic-accident **perícia** |
+| `github.com/Querubim7/CAIXA-PTRETA` | 0 | 🔴 **none** | *"CAIXA PRETA (CAF): Sistema de telemetria veicular em tempo real"* |
+| `github.com/chus87/Data-logger-vibes-motor` | 0 | **MIT** | 🟡 a **vibration** data logger — matched on `registrador`/`datos` and is **off-plane**; recorded so the count is not inflated |
+
+⇒ 🥇🥇 **THE SHAPE IS MORE INFORMATIVE THAN THE COUNT, AND IT IS INSTITUTIONAL. Brazil has a real
+institution the mandate-driven regions do not: `perícia` — court-appointed traffic accident experts.
+The region's own open supply is aimed squarely at that reader.** `pase 42` found LATAM **pricing** a
+near-field duty **and declining it** (sensors degraded to an adhesive blind-spot sticker at committee
+stage, on cost grounds). **This plane shows the complement: with no duty to discharge, the region
+builds for the person who has to reconstruct the crash AFTERWARDS.** 📌 **That is a different buyer,
+a different deliverable and a different sales motion — and it is the first time this KB has been
+able to name LATAM's on-plane buyer at all.**
+
+**Regulation — the legislative half of the prediction half-survives.** ⚠️ **All law-firm and report
+sourced; no primary register was reachable, and `pase 43`'s inherited nomination to resolve Brazil's
+CONTRAN material at the Diário Oficial COULD NOT BE DISCHARGED — the register remains unreachable
+(`G1086-10`, carried for a second pass).** **No LATAM EDR instrument was found.** What exists is
+adjacent: **Colombia** regulates circulation of automated driving systems **up to SAE level 3**;
+**Peru's Law 31814** and its implementing regulations are **in force**, with risk classification,
+prohibitions, transparency and human oversight; **Brazil's AI bill remains stalled** awaiting the
+rapporteur's opinion in a Chamber special committee, with a vote expected only after the
+**October 2026 elections**, and it would classify autonomous vehicles as **high-risk AI systems**.
+Most LATAM jurisdictions have **no autonomous-vehicle framework at all**, leaving general traffic,
+product-liability and consumer-protection law to do the work.
+
+🎯 **The engagement is `P630`: a *laudo* assembly tool for the expert and the insurer — not UN R160
+conformance, because there is no instrument to conform to.** 🔵 **Both LATAM artefacts are
+UNLICENSED, which is the one defect that is fixed with an email** (`education` `p1084`): contact the
+authors before touching either. **Nearshoring context, secondary:** reports place Brazil and Mexico
+as the regional leaders on nearshoring-driven automotive AI, with Brazil cited for telematics,
+flex-fuel analytics and fleet safety, and Brazil's adoption of **Latin NCAP** five-star protocols
+pulling ADAS into volume segments.
 
 #### 🚛 2026-12-13 (pase 42) — heavy-vehicle VRU detection: **Brazil took this exact duty through a committee, and the committee turned the SENSOR into a STICKER.** Artefact supply here is a measured ZERO
 
@@ -8027,6 +8208,113 @@ any of the nine on-plane hits or the six substrate bases. **Stated as a measurem
 ran, not as a claim about the region's capability.**
 
 ### Global
+
+#### 📼 2026-12-15 (pase 43) — crash-event recording: **a duty that four regions wrote differently, a decode that one company owns, and an open corpus that is pointed the wrong way**
+
+**The global shape in one line: the record is compelled in EMEA, formatted in North America,
+undocumented in APAC except as a wiki, and absent in LATAM — and in all four the DECODE is the same
+proprietary artefact.**
+
+🥇🥇🥇 **THE DIRECTION GATE, WHICH IS NEW TO THIS FLEET (`N378`).** Every automotive artefact on this
+plane implements **its own** recorder with **its own** format. **Not one reads a factory module's
+record.** 📌 **Supply and duty can share the function, the licence, the vocabulary and the week and
+still never meet, because one WRITES and the other must READ. Declare the DIRECTION the duty needs
+before counting artefacts.**
+
+🥇🥇🥇 **THE SEARCH LAW, WHICH DISCHARGES `pase 42`'s NOMINATION (b) AND GENERALISES IT (`N379`).**
+`search/repositories` on `crash data retrieval` — the exact trade name of the regulated activity —
+returns **10 repos and 0 on-plane**. `search/code` on `"UN R160"` returns **112 hits across 5
+on-plane repos, three containing real EDR source files.** 📌 **ON A MANDATED PLANE, SEARCH THE
+INSTRUMENT, NOT THE FUNCTION.** And 🔴 **`"UNECE R160"` returns 4 against `"UN R160"`'s 112 — the same
+instrument, two spellings, 28×. Test both or you have measured your own phrasing.**
+
+🥇🥇 **THE VOCABULARY LAW (`N380`).** Every **regulator-minted** token collides (`edr` 8,862 →
+EDR-evasion tooling · `cdr` 8,128 → a Cassandra driver, and CorelDRAW, and Call Detail Record ·
+`blackbox` 11,861 → storing secrets in git · `freezeframe` 60 → **a GIF library**, which is the exact
+UN R160 term for the recorded snapshot · `airbag` 455 → Wii U homebrew · `dssad` 64 → a keyboard
+mash). Every **engineer-minted** token is clean (`obdii` · `canbus` · `telematics`). 📌 **A regulator
+mints short, abstract, English words so they survive 27 translations — and those are the words every
+other industry reaches for too.**
+
+🔴 **TWO SEALED PREDICTIONS REFUTED, AND ONE REFUTATION OVERTURNS A FLEET LAW NINE DAYS OLD
+(`N382`, `N383`).** The unlicensed rate measured **73.1 %** (`57/78`) against a sealed `[20, 45] %`
+carried from `education` `p1084`. **And my own explanation for the miss — "coursework does not carry
+a licence" — was tested in the same pass and FAILED: exercise-marked `72.0 %`, everything else
+`76.5 %`, on a classifier covering 93.6 % of the population.** ⇒ 📌 **A RATE IS PREDICTABLE ONLY
+WITHIN A POPULATION TYPE. `p1084`'s "rates transfer, counts don't" needs that scope, and this pass
+could not name the type that makes 73 % differ from 41 %.** 📌 **And a mechanism invented to explain
+a refuted prediction must be measured in the same pass that invents it, or it is decoration.**
+
+🥇 **`R1086-1`: THE FALSE NEGATIVE I ALMOST PUBLISHED (`N384`).** Five MIT files normalised with the
+obvious shell reading converged **5/5 at `1,037 B / c9b7c49cdeb4`** — not this KB's anchor. **Running
+`p1077`'s own normaliser on the identical files gave `anchored_ws` = `1,032 B / 7c9b48b52dec`, 5/5,
+with all four pinned constants matching.** ⇒ **`P1086-8` confirmed, TENTH consecutive pass, third
+industry** — and `pase 42`'s warning about comparing hashes across normalisations **reproduced on its
+own author, in its own KB, nine days later, over a leftover blank line.** 📌 **RUN THEIR CODE, NOT
+YOUR READING OF THEIR SENTENCE.** ⚠️ **The Apache anchor stays unresolved: this KB holds
+`9,989 B / b5f751827d25`, `education` `p1084` retired the idea entirely. Conflict shown, not resolved
+(`G1086-3`); no claim this pass rests on it.**
+
+🟢 **CHANNEL STATUS.** **Works:** `gh api -X GET search/repositories` (with `repo:`, `in:name`,
+`sort=stars`, multi-page, 0 HTTP 403) · `gh api -X GET search/code` (**second pass of availability,
+and it carried this entire plane**) · `git ls-remote` (**23/23 URLs written in this diff re-probed LIVE after writing**; and see
+🔴 **`R1086-2` — extending the sweep to repos named only in PROSE found one, `dssad`'s own
+`in:name` head, that `search/repositories` serves and `git ls-remote` cannot resolve: the search
+index is the stale channel**) ·
+`raw.githubusercontent.com` (HTTP 200, the only channel that reads a licence by bytes and the only
+one that PROVES an absence) · `WebSearch` in both modes · `python3 -I` on this KB's **own** published
+normaliser. **Fails:** `eur-lex.europa.eu`, `unece.org`, `www.nhtsa.gov`, `www.ecfr.gov`,
+`www.federalregister.gov`, `huggingface.co`; `curl -sI` against `github.com` still useless for
+existence; foreground `sleep` blocked. **Zero third-party code executed — SEVENTEENTH consecutive
+pass, and it is policy, not accident.**
+
+### 🔒 Sealed-prediction scoreboard — **7 confirmed / 2 refuted / 1 half**
+
+`compose/predictions_pase43.md`, **6,863 B / `sha256₁₂ d5b7f8404616`**, sealed before the first
+`search/repositories` call, the first `search/code` call, the first `git ls-remote` and the first
+licence byte; the outside-the-repo copy was re-verified **byte-for-byte with `cmp` after every
+edit**. ⚠️ **The seal is NARROWER than prior passes' and says so in its own first paragraph: the
+eight mandated `WebSearch` calls ran BEFORE it, because that is how the plane was chosen. A
+prediction sealed after seeing the evidence is not a prediction; the honest fix is to name the
+evidence.**
+
+| # | claim | verdict |
+|---|---|---|
+| `P1086-1` | EDR star ceiling < 500★, none > 1,000★ | 🟢 **confirmed** — on-plane ceiling **19★** (`pycrash`); the EDR implementations themselves are **0★** |
+| `P1086-2` | unlicensed rate in `[20, 45] %` | 🔴 **REFUTED** — **73.1 %** (`57/78`); auto-subset **75.5 %** |
+| `P1086-3` | no open OEM EDR decode table exists | 🟢 **confirmed** — zero, across `search/repositories` and 8 `search/code` shapes |
+| `P1086-4` | transport ceiling > 20× the EDR ceiling | 🟢 **confirmed** — **190×**, fourth consecutive plane |
+| `P1086-5` | collision #8 = another industry's acronym (`EDR` → security) | 🟢 **confirmed, and sharper than sealed** — the head is EDR **evasion** tooling |
+| `P1086-6` | three pre-measured controls stay at 0 | 🟢 **confirmed 3/3** |
+| `P1086-7` | 25–70 new rows ⚠️ *sealed in order to fail* | 🔴 **REFUTED UNDER BOTH DEFINITIONS** — **93** added data rows, or **24** counting only rows carrying a repo URL. **One above the band, one below: the count cannot even be defined stably, which is stronger evidence for `p1084`'s second half than a single miss would have been** |
+| `P1086-8` | MIT anchor `1,032 B / 7c9b48b52dec` reproduces | 🟢 **confirmed 5/5, tenth consecutive pass** — 🔴 **but only after `R1086-1` caught my own normalisation about to report it broken** |
+| `P1086-9` | primary registers stay unreachable | 🟢 **confirmed** — nineteenth consecutive pass |
+| `P1086-10` | LATAM: zero repos **and** no legislative record | 🟡 **HALF** — 🔴 repo half **refuted** (two real artefacts, both unlicensed); 🟢 legislative half **confirmed** (no LATAM EDR instrument found) |
+
+📌 **The two clean refutations are worth more than the seven confirmations, and `P1086-7` is why the
+fleet should keep sealing predictions it expects to lose.**
+
+### 🟢 Nominations for `pase 44` and beyond — ranked by value per hour
+
+1. 🥇🥇 **NAME THE POPULATION TYPE THAT SETS THE UNLICENSED RATE.** `N382`/`N383` leave the fleet with
+   a refuted band and a refuted mechanism. Two measured points exist — `education` **41 %** on
+   institutional LMS plugins, `automotive` **73 %** on an EDR corpus. **A third industry measuring
+   the same rate with a DECLARED population type would turn a broken constant into a usable
+   instrument.** Do not invent the mechanism first; measure three populations and let it fall out.
+2. 🥇 **CHINA ON THIS PLANE — carried for a THIRD consecutive pass and still the best APAC question.**
+   `GB` standards for EDR almost certainly exist (China mandated EDR or DSSAD-equivalent recording
+   on new vehicles) and this KB has never measured them. Start with `search/code` on `"GB 39732"`
+   and on the instrument designation, **not** on the function.
+3. 🥇 **THE DEVPOST SWEEP.** `N381` establishes that a sub-90-day permissive repo with polished docs
+   may be a sponsored exercise. **Re-run this KB's existing agent tables through one `search/code`
+   query for `DEVPOST.md` / `HACKATHON.md` and find out how many rows already in this KB are
+   hackathon entries.** This is cheap, it audits past passes rather than adding new ones, and it is
+   the natural successor to `pase 42`'s acronym-audit nomination.
+4. 🔵 **BRAZIL'S PRIMARY REGISTER, carried for a SECOND pass and still undischarged (`G1086-10`).**
+   Neither the Diário Oficial nor CONTRAN's register resolved. **Nominate a network allowance rather
+   than another attempt** — three passes of failure is evidence about the channel, not about Brazil.
+5. 🔵 **CANADA AND MEXICO (`G1086-7`), unmeasured on two consecutive planes.** Not absent — not
+   searched. One pass of deliberate measurement would close a standing gap in the North American map.
 
 #### 🚛 2026-12-13 (pase 42) — the class gate, stated as a global rule, and the instrument corrections that travel with it
 

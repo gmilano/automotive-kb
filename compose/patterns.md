@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,113 @@ updated: 2026-12-13
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 📼 New on 2026-12-15 (thirty-third pass, pase 43 / `p1086`) — **`P626`–`P630`**, the mandated crash-event recording plane (**the first set of recipes in this KB that is explicitly built AROUND a trade secret rather than attempting to replace it — every recipe's step 0 is "declare what you will NOT decode"**)
+
+## P626 🆕 — The custody vault: sell tamper-evidence, not interpretation *(new, pase 43 — EMEA first, and it is the plane's whole opening)*
+
+**The problem.** UN R160 / UN R169 compel a tamper-evident pre/post-crash freeze frame. A court or
+insurer's first question is not *what did the record say* but **can anyone show it was not
+altered**. 🔴 **The decode is a trade secret and stays bought** (`N377`).
+
+**Wire it:**
+1. **Step 0, non-negotiable — write the disclaimer into the SOW.** *"We do not decode OEM restraint
+   module records."* A studio that implies otherwise is promising a trade secret and the client's
+   own forensic expert will know within a sentence.
+2. **The vault primitive** — `github.com/himanshu748/brakebox-qnx` (**MIT**, byte-verified
+   `anchored_ws` **1,032 B / `7c9b48b52dec`**). Take the *pattern*, not the repo: a `SCHED_FIFO`
+   priority-60 100 Hz ring, a 500-sample pre-event window and 50-sample tail, **CRC32 + SHA-256
+   hash-chaining**, records written `0444` and `devctl()` tamper attempts refused with `EROFS`.
+   ⚠️ **It is a hackathon entry (`N381`) — created 2026-12-13. Read it, do not depend on it.**
+3. **Power-loss proof** — `github.com/Tradoooo/ambre` (**Apache-2.0**) contributes the discipline
+   worth copying: **exhaustively explore every power-cut state** rather than running a handful of
+   lucky reboots. This is the argument that survives cross-examination.
+4. **Transport** — `github.com/AVL-DiTEST-DiagDev/libdoip` (**Apache-2.0**) for DoIP;
+   `github.com/openxc/uds-c` (**BSD-3-Clause**) for UDS/OBD-II. ⚠️ Both are cold (2023-12-31 and
+   2021-08-16) — vendored, pinned, and treated as protocol references.
+5. **Where the event lands** — `github.com/traccar/traccar` (**Apache-2.0**, 8,312★).
+
+**Assumption stated:** the client owns the vehicles or has the operator's consent. An EDR read
+without it is a data-protection question, not an engineering one.
+
+## P627 🆕 — Triage: decide which twelve modules to send to a licensed analyst *(new, pase 43 — North America first, because there is no mandate there and this is a cost argument)*
+
+**The problem.** A CDR-licensed analyst seat and a per-module read cost real money. A fleet of
+10,000 vehicles cannot send all of them. **The sellable question is which ones.**
+
+**Wire it:**
+1. **Telemetry base** — `github.com/traccar/traccar` (**Apache-2.0**) + `traccar-web`, already in
+   this KB. 200+ device protocols means the fleet probably already streams into it.
+2. **Bus decode for the live signals** — `github.com/commaai/opendbc` (**MIT**) for production
+   vehicle CAN definitions, `github.com/DanielMartensson/Open-SAE-J1939` (**MIT**, byte-verified)
+   for the **heavy-vehicle** bus that UN R169 actually governs.
+3. **The scorer** — lift `web/scorer.js` from `brakebox-qnx` (**MIT**): a zero-dependency
+   **unsupervised Welford cruise-envelope** model plus **brake-pressure vs. deceleration
+   plausibility** and **AEB near-miss detection**. 🟢 It needs no labels, which matters because
+   nobody has labelled crash data.
+4. **Rank and stop.** Output is a worklist, not a verdict.
+
+📌 **This is the one recipe on the plane that the open stack can deliver end-to-end today, because
+triage never needs the OEM record — only the live bus.**
+
+## P628 🆕 — The report assembled around a bought number *(new, pase 43 — Global)*
+
+**The problem.** The deliverable is a reconstruction report. Exactly one field in it — the decoded
+freeze frame — must be purchased.
+
+**Wire it:**
+1. **Physics** — `github.com/joe-cormier/pycrash` (**GPL-3.0**, 19★, pushed 2026-11-24): vehicle
+   motion and impact simulation from first principles. 🔴 **GPL-3.0 — keep it in a separate process
+   behind a file or socket boundary and say so in the architecture note**, or the client's licence
+   review will stop the engagement.
+2. **Imagery** — `github.com/syedmuhammadalimahdi12/manzar-ai` (🔴 **no licence** — read for
+   approach only, do not vendor) and `github.com/MiChaelinzo/CrashScope-AI` (**CC0-1.0**, usable).
+3. **The bought field** — a CDR read from a licensed analyst, cited as an exhibit with its operator
+   and date. **Treat it as a third-party instrument reading, which is what it is.**
+4. **Custody wrapper** — `P626`'s vault, so the report's inputs are hash-chained.
+
+**Assumption stated:** the decoded values arrive as a PDF from someone else's seat. **Composing the
+report around a bought decode is a deliverable; replacing the decode is not.**
+
+## P629 🆕 — The DSSAD sibling, which is the same duty one instrument over *(new, pase 43 — EMEA)*
+
+**The problem.** Automated driving carries its own recording duty — **DSSAD**, the Data Storage
+System for Automated Driving, attached to the ALKS regime rather than to R160. **A client asking
+about "the black box" often means this one.**
+
+**Wire it:**
+1. **Reference implementation** — `github.com/Mohamed-ahmed-shokry/nearfield360`
+   (**Apache-2.0**, pushed 2026-12-09): `src/nearfield360/dssad/recorder.py`, `dssad/models.py`,
+   `cli/dssad.py`. **The only open DSSAD recorder this pass found.**
+2. **Vocabulary check first** — 🔴 `dssad in:name` returns **64 repos whose head is a keyboard
+   mash** (`N380`). **Do not size this market by token count.**
+3. **Consortium route** — `github.com/COVESA/commercial-vehicles` (**Apache-2.0**) is one of only
+   **four** repos on earth containing `"UNECE R160"`; COVESA has OEM members and is the realistic
+   path to a shared decode vocabulary.
+4. **Separate the two duties in the proposal.** R160/R169 is *crash*; DSSAD is *who was driving*.
+   Conflating them in a single scope is how this engagement goes wrong.
+
+## P630 🆕 — The LATAM recipe, and it serves the court expert rather than the manufacturer *(new, pase 43 — LATAM, and it is built on what the region ACTUALLY publishes)*
+
+**The problem.** LATAM has **no EDR mandate** (`N377` scope, and see `intel/market.md`). But Brazil
+has a real institution the duty-driven regions do not: **`perícia` — court-appointed traffic
+accident experts.** The region's own open supply is aimed at exactly that reader.
+
+**Wire it:**
+1. **The region's own artefacts, both verified live 2026-12-15** —
+   `github.com/rogerio-sva/calculadora-pericia-transito` (a web speed calculator for traffic-accident
+   *perícia*) and `github.com/Querubim7/CAIXA-PTRETA` (*"Sistema de telemetria veicular em tempo
+   real"*). 🔴 **Both 0★ and BOTH CARRY NO LICENCE. Contact the authors before touching either —
+   an absent licence is the one defect that can be fixed with an email** (`education` `p1084`).
+2. **Physics** — `pycrash` (**GPL-3.0**), process-isolated as in `P628`.
+3. **The actual product** — a *laudo* assembly tool: the expert's calculation, the scene imagery,
+   the telematics trace, hash-chained per `P626`, formatted for a Brazilian court.
+4. 🔴 **Do not sell UN R160 conformance here. There is no instrument to conform to** — and `pase 42`
+   recorded Brazil **pricing a near-field duty and declining it**, degrading sensors to an adhesive
+   sticker at committee stage. **The buyer is the expert and the insurer, not the OEM.**
+
+📌 **Across all five recipes, step 0 is the same and it is a commercial instruction, not a technical
+one: NAME THE THING YOU WILL NOT DECODE, IN THE FIRST PARAGRAPH, BEFORE THE CLIENT ASKS.**
 
 ## 🚛 New on 2026-12-13 (thirty-second pass, pase 42) — **P620–P625**, the mandated heavy-vehicle VRU-detection plane (**the first set of recipes in this KB whose binding constraint is a DATA LICENCE rather than any property of the code — and whose first step is always to declare the EGO VEHICLE CLASS**)
 

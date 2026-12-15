@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,67 @@ updated: 2026-12-13
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 📼 New on 2026-12-15 (**thirty-third pass**, pase 43 / `p1086`) — the **mandated crash-event recording** plane (UN R160 · UN R169 · 49 CFR Part 563): **the first plane in this KB where the regulated artefact is COMPELLED TO EXIST BY LAW AND IS UNREADABLE BY LICENCE.** The gate is neither the code, nor the data, nor the ego class — **it is the DECODER**
+
+**The duty.** **UN R160** mandates an Event Data Recorder on **M1/N1** (cars and vans); **UN R169**
+extends it to **M2/M3/N2/N3** (buses and heavy trucks), with a **January 2026** new-type milestone;
+both sit under **Reg. (EU) 2019/2144** (GSR2). The United States has had **49 CFR Part 563 /
+FMVSS 563** for far longer. The regulated quantity is a **tamper-evident pre/post-crash freeze
+frame** — a fixed list of data elements sampled across a window around the trigger.
+⚠️ **Secondary-sourced throughout (`G1086-1`): `eur-lex.europa.eu` and `unece.org` both remain
+unreachable from this session — NINETEENTH consecutive pass.**
+
+🔴 **A CORRECTION TO THIS PASS'S OWN OPENING PREMISE, MADE BEFORE ANY ROW WAS WRITTEN.** The pass
+began looking for a *UN R160* 2026 milestone. There isn't one: **the January 2026 date belongs to
+UN R169, the heavy-vehicle instrument.** R160 is M1/N1, R169 is M2/M3/N2/N3. 📌 **`pase 42` taught
+that a plane can be gated by the ego vehicle class; this pass found the ego class hiding in the
+REGULATION NUMBER itself. Two adjacent instrument numbers, two different vehicle populations, one
+easily-swapped digit.**
+
+### 🥇🥇🥇 THE FINDING: THE RECORD IS COMPULSORY AND THE KEY TO IT IS A TRADE SECRET
+
+Every prior gate in this KB withheld something that could in principle be asked for. This one
+withholds the **meaning of a mandated byte**. The record must exist; the **per-OEM translation
+table that turns it into engineering units is asserted as proprietary**. Bosch stated it in a 2021
+American Arbitration Association filing — *"the Bosch CDR Software embodies Bosch's trade secrets,
+proprietary technology and processes"* — and Bosch's own material describes working **directly with
+the various automotive OEMs to obtain proprietary data translations**. A 2026 peer-reviewed study
+of digital vehicle forensics describes such tools as having **internal decoding logic that is opaque
+and complex to validate independently**. ⚠️ **Vendor-aligned and academic secondary sources; no
+primary register was reachable (`G1086-1`).**
+
+⇒ 📌 **`P1086-3` SEALED AND CONFIRMED: there is NO open-source implementation of an OEM EDR decode
+translation table — not permissive, not copyleft, not unlicensed.** Open supply stops at the
+**transport layer** (CAN · OBD-II · DoIP · J1939) and at **crash physics**, and does not cross into
+**vendor record interpretation.**
+
+### 🥇🥇 AND THE SECOND HALF OF THE GATE, WHICH IS A DIRECTION
+
+**Open supply on this plane WRITES. The duty needs something that READS.** Every automotive artefact
+found below implements *its own* recorder with *its own* format — `/var/edr/event-NNN.edr`,
+an SD card, an ESP32 ring buffer. **Not one reads a factory module's record.** 📌 **A new gate type
+for the fleet: THE DIRECTION GATE. Supply and duty can occupy the same function, the same licence
+and the same week, and still not meet, because one writes and the other must read.**
+
+### What actually occupies the tier — verified 2026-12-15, **every URL probed live with `git ls-remote`**, every MIT licence **byte-read** and run through `p1077`'s own normaliser
+
+| agent / artefact | repo | ★ | licence | what it does | direction |
+|---|---|---|---|---|---|
+| **BrakeBox** 🆕 | `github.com/himanshu748/brakebox-qnx` | 0 | **MIT** (byte-read; `anchored_ws` **1,032 B / `7c9b48b52dec`**) | QNX OS 8.0 `/dev/edr` resource manager: `SCHED_FIFO` prio-60 100 Hz ring, 500-sample pre-event (`-5.0 s`) + 50-sample tail (`+0.5 s`), CRC32 + SHA-256 **hash-chained** freeze frames to `0444` files, refuses tamper `devctl()` with `EROFS`; on-device Welford cruise-envelope scorer + AEB near-miss detection | 🔴 **WRITER** |
+| **Ambre** 🆕 | `github.com/Tradoooo/ambre` | 0 | **Apache-2.0** (field) | QNX 8.0 EDR that **exhaustively explores every power-cut state** rather than sampling lucky reboots; ships a WASM emulator so a visitor cuts power in their own browser | 🔴 **WRITER** |
+| **nearfield360** 🆕 | `github.com/Mohamed-ahmed-shokry/nearfield360` | 0 | **Apache-2.0** (field) | **DSSAD** recorder (`src/nearfield360/dssad/recorder.py`, `dssad/models.py`, `cli/dssad.py`) — the *automated-driving* sibling duty, not EDR | 🟡 WRITER, **adjacent instrument** |
+| **Forensic Hawkeye** 🆕 | `github.com/Gautam-R-Patil/Hawkeye` | 1 | 🔴 **none** | **OpenEnv-compatible RL environment in which AI agents audit vehicle-crash evidence** — the only agent-shaped artefact on the plane | 🟢 **READER** (of synthetic evidence) |
+| **CrashScope-AI** 🆕 | `github.com/MiChaelinzo/CrashScope-AI` | 3 | **CC0-1.0** | AI analysis of traffic incidents for rapid accident reconstruction | 🟢 reader (of narrative/CV input) |
+| **manzar-ai** 🆕 | `github.com/syedmuhammadalimahdi12/manzar-ai` | 3 | 🔴 **none** | AI traffic-accident reconstruction and digital-forensics platform using computer vision | 🟢 reader (of imagery) |
+| **AutoForensic_Ai** 🆕 | `github.com/MANGESHcodecode/AutoForensic_Ai` | 1 | 🔴 **none** | InsurTech pipeline: automated vehicle-damage inspection and claim assessment | 🟢 reader (of imagery) |
+| **aegis-fleet** 🆕 | `github.com/AAH20/aegis-fleet` | 2 | **Apache-2.0** | Autonomous-fleet black box + GRC assurance spine + mission-forensics plane (**PX4 drones**, not road vehicles) | 🟡 both, **wrong vehicle** |
+| **pycrash** 🆕 | `github.com/joe-cormier/pycrash` | **19** | **GPL-3.0** | Vehicle motion and impact simulation from fundamental physics — **the genuine star ceiling of this plane** | 🟢 reader (of reconstructed inputs) |
+
+**Nine rows. All nine resolved live on 2026-12-15. No row is a placeholder, and the table is nine
+rows long because nine artefacts were verified — not because a minimum was met.** 🔴 **Four of the
+nine carry NO licence at all, which is this plane's defining commercial fact and is measured, not
+impressionistic — see `N377` for the population rate.**
 
 ## 🚛 New on 2026-12-13 (**thirty-second pass**, pase 42) — the **mandated heavy-vehicle vulnerable-road-user detection** plane (UN R159 MOIS · UN R158 reversing · UN R151 BSIS): **the first plane in this KB where the gate is the EGO VEHICLE CLASS.** Open supply is abundant and mounted on the wrong vehicle — and the most-starred artefact that drives a truck drives it inside **a video game**
 

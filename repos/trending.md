@@ -1,12 +1,140 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-15 (thirty-third pass, pase 43 / `p1086`) — **the regulator's vocabulary is systematically unsearchable, and the engineer's vocabulary is systematically clean.** Plus: my own shell normalisation nearly published a false negative against this KB's own MIT anchor, and the error was 5 bytes
+
+### 🥇🥇🥇 NOISE SERIES `#280`–`#289`, AND IT REFINES `§217` INTO SOMETHING PREDICTIVE
+
+`§217` held that *a count does not qualify a token; the precision of its head does.* True, and this
+pass can now say **in advance** which tokens will be imprecise.
+
+| # | token (`in:name`) | repos | head | ★ | what the head actually is | verdict |
+|---|---|---|---|---|---|---|
+| 280 | `edr` | **8,862** | `Mr-Un1k0d3r/EDRs` | 2,217 | **Endpoint Detection & Response evasion** | 🔴 collision |
+| 281 | `cdr` | **8,128** | `AlexPikalov/cdrs` | 336 | **Cassandra driver** (and CorelDRAW, and Call Detail Record) | 🔴 **four-way** |
+| 282 | `blackbox` | **11,861** | `StackExchange/blackbox` | **6,754** | **storing secrets in git** | 🔴 collision |
+| 283 | `freezeframe` | 60 | `ctrl-freaks/freezeframe.js` | **1,425** | **a GIF animation library** | 🔴 collision |
+| 284 | `airbag` | 455 | `Fangal-Airbag/Better-Settings` | 27 | **Wii U homebrew** | 🔴 collision |
+| 285 | `dssad` | 64 | `now1trope321/44454545dssada` | 1 | **keyboard mash** — 🔴 **and the repo itself does not resolve: see `R1086-2`** | 🔴 collision |
+| 286 | `crashdata` | 67 | `johnash90/crashDataAnalysisTools` | 5 | road-safety analytics | 🟡 thin but on-plane |
+| 287 | `obdii` | 329 | `BirchJD/PiOBDII` | 313 | **a Raspberry Pi OBD-II scanner** | 🟢 clean |
+| 288 | `canbus` | 1,673 | `iDoka/awesome-canbus` | 3,616 | **the CAN-bus index** | 🟢 clean |
+| 289 | `telematics` | 1,416 | `PrincipalComponent-zz/AXA_Telematics` | 80 | **a telematics Kaggle entry** | 🟢 clean |
+
+⇒ 📌 **THE LAW, AND IT IS THE MOST TRANSFERABLE THING THIS PASS FOUND: EVERY TOKEN THAT IS A UN R160
+TERM OF ART COLLIDES, AND EVERY TOKEN THAT IS ENGINEERING VOCABULARY IS CLEAN.** `edr` · `cdr` ·
+`blackbox` · `freezeframe` · `airbag` · `dssad` — **the regulation's own words — all six collide.**
+`obdii` · `canbus` · `telematics` — **the engineer's words — all three are clean.**
+🥇 **The cause is in how the two populations NAME things. A regulator mints SHORT, ABSTRACT, ENGLISH
+words so they survive translation into 27 languages — and those are exactly the words every other
+industry also reaches for. An engineer mints a word bound to a CONNECTOR, a BUS or a PROTOCOL, and
+nobody else wants it.** `freezeframe` is the purest case: it is the **exact UN R160 term for the
+recorded snapshot**, and its head is a JavaScript library for pausing GIFs.
+🔵 **Practical consequence for every KB in this fleet: before searching a regulated plane, sort your
+tokens into REGULATOR-MINTED and ENGINEER-MINTED. Search the engineer's words for supply, and the
+instrument's DESIGNATION — never the regulator's nouns — for the duty.**
+
+**Series taken from the shared `noise_series_next` field, which read `280`; left at `290`.**
+
+### 🔴 `R1086-2` — A SECOND CORRECTION TO THE INSTRUMENT: THE SEARCH INDEX CAN HAND YOU A REPO THAT NO LONGER EXISTS
+
+Every URL this pass wrote was re-probed with `git ls-remote` **after** writing — **23 / 23 live**,
+extracted from the diff itself. The sweep was then extended to every backticked `owner/repo` the
+prose merely *names*, and one failed:
+
+| reference | source | `search/repositories` | `git ls-remote` |
+|---|---|---|---|
+| `now1trope321/44454545dssada` | the `in:name` **head** of `dssad` (`#285`) | 🟢 returned, 1★ | 🔴 **does not resolve** |
+
+⇒ 📌 **THE TWO CHANNELS DISAGREE, AND THE SEARCH INDEX IS THE STALE ONE.** A repository can be
+deleted, renamed or made private and still be served as a search result. **This KB has probed URLs
+in table ROWS since `pase 29`; it had never probed the repos it names only in PROSE — and the one
+that failed was a token's HEAD, which is exactly the kind of claim `§217` rests on.**
+🔵 **New obligation: the liveness sweep runs over every `owner/repo` in the added block, not only
+over the ones carrying a `github.com/` prefix.** The remaining eight prose-only references
+re-probed clean: `AlexPikalov/cdrs` · `Fangal-Airbag/Better-Settings` ·
+`PrincipalComponent-zz/AXA_Telematics` · `StackExchange/blackbox` · `ctrl-freaks/freezeframe.js` ·
+`johnash90/crashDataAnalysisTools` · `netero1010/EDRSilencer` · `lexifina/lean-us-law`.
+⚠️ **The `dssad` count of 64 is NOT withdrawn — the population was measured. What is withdrawn is any
+claim that its head is an inspectable artefact.**
+
+### 🥇🥇🥇 `R1086-1` — A CORRECTION TO MY OWN INSTRUMENT, CAUGHT BEFORE PUBLICATION, AND IT IS 5 BYTES WIDE
+
+I byte-read five MIT files from five independent owners and normalised them **with the obvious shell
+reading** of *"strip the copyright line"*:
+
+```
+grep -viE '^Copyright \(c\)' LICENSE
+```
+
+| owner | raw | raw `sha256₁₂` | my shell normalisation |
+|---|---|---|---|
+| `himanshu748/brakebox-qnx` | 1,071 B | `da28b98a8036` | 1,037 B / `c9b7c49cdeb4` |
+| `Tradoooo/veille` | 1,071 B | `347462a9f9d1` | 1,037 B / `c9b7c49cdeb4` |
+| `DanielMartensson/Open-SAE-J1939` | 1,075 B | `828103818093` | 1,037 B / `c9b7c49cdeb4` |
+| `Ganesh-645/Automotive-Black-Box-EDR` | 1,063 B | `7e245fc8f6c4` | 1,037 B / `c9b7c49cdeb4` |
+| `RedHatPentester/Vehicle-Forensics-E01` | 1,074 B | `8ff661d86648` | 1,037 B / `c9b7c49cdeb4` |
+
+**Five owners, five raw sizes, five raw hashes, and a PERFECT 5/5 convergence — at
+`1,037 B / c9b7c49cdeb4`, which is NOT this KB's anchor of `1,032 B / 7c9b48b52dec`.**
+🔴 **I was one paragraph away from publishing "the `p1077` MIT anchor failed on its tenth pass."**
+
+**Then I ran `p1077`'s own published normaliser on the identical five files**
+(`python3 -I grant_normaliser.py` — self-test green, **13 invariants, exit 0**):
+
+| recipe | result on these 5 files | converges? | keeps MIT's attribution clause? |
+|---|---|---|---|
+| `raw` | 1,063–1,075 B | ❌ 5 classes | ✅ |
+| `collapse_only` | 1,058–1,070 B | ❌ 5 classes | ✅ |
+| `grep_copyright` | 886 B / `0cf9c32c0a77` | ✅ | 🔴 destroyed |
+| `grep_copyright_ws` | **882 B / `0639e2b4373c`** → **pinned constant MATCHED** | ✅ | 🔴 destroyed |
+| `anchored` | 1,036 B / `ac94220a7c12` | ✅ | ✅ |
+| **`anchored_ws`** | 🟢 **1,032 B / `7c9b48b52dec`** | ✅ | ✅ |
+
+⇒ 🟢 **`P1086-8` CONFIRMED: the anchor reproduces EXACTLY, 5/5, on a TENTH consecutive pass and a
+third industry.** ⇒ 🔴 **AND `pase 42`'s warning — *"comparing hashes across KBs without first
+comparing NORMALISATIONS is a guaranteed false negative"* — REPRODUCED ON ITS OWN AUTHOR, in the
+same KB, nine days later.** 📌 **The lesson `p1077` wrote on itself was right and is now proven the
+expensive way: PUBLISH THE NORMALISER, NOT THE NUMBER — and when you are checking someone else's
+constant, RUN THEIR CODE, never your own reading of their sentence.** My 5-byte error was a
+leftover blank line.
+
+⚠️ **The Apache anchor remains UNRESOLVED and no claim this pass rests on it.** This KB holds
+`9,989 B / b5f751827d25` (`pase 41`-corrected); `education` `p1084` **retired** the idea, measuring
+three legitimate copies at `9,986` / `10,982` / `11,358 B` and locating the cause inside the file's
+own `APPENDIX: How to apply the Apache License to your work`. **Two KBs, two positions, conflict
+shown rather than resolved (`G1086-3`).** Byte-identity is an MIT instrument, not a licence
+instrument.
+
+### 🟢 NEGATIVE CONTROLS — and a refinement of `pase 42`'s place-name rule
+
+`pase 42` sealed `vru xochimilco cabover` and found its control defective (`xochimilco` → 33,088,
+a **borough of Mexico City**), then made measuring a control alone an obligation. **Obligation
+discharged, six candidates measured alone BEFORE sealing:**
+
+| candidate | hits alone | disposition |
+|---|---|---|
+| `zzqxwvjkbplmgh` | **0** | 🟢 sealed → re-measured **0** |
+| `qhvbzxjwmrlkpf` | **0** | 🟢 sealed → re-measured **0** |
+| `chicomoztoc` | **0** | 🟢 sealed → re-measured **0** |
+| `tepoztlan` | 20 | 🔴 **rejected before sealing** — a town in Morelos, Mexico |
+| `obsidianite` | 17 | 🔴 rejected before sealing |
+| `crashscan` | 3 | ⚠️ **not a control — on-plane vocabulary**, recorded so it cannot later be mistaken for one |
+
+🥇 **THE REFINEMENT: A PLACE NAME'S COLLISION COUNT TRACKS THE PLACE'S POPULATION.** Three Nahuatl
+place names, three orders of magnitude: **`xochimilco` 33,088** (a borough of ~440,000 people) ·
+**`tepoztlan` 20** (a town of ~14,000) · **`chicomoztoc` 0** (a **mythological** place — the seven
+caves of origin, population zero). ⇒ 📌 **`pase 42` concluded that a Nahuatl place name is a unsafe
+control. The truer rule is narrower and actually usable: PEOPLE WRITE CODE, AND PLACES WITH NO
+INHABITANTS GENERATE NO REPOSITORIES. A MYTHOLOGICAL PLACE NAME IS A SAFE NEGATIVE CONTROL —
+pronounceable, memorable, auditable, and still zero.** `P1086-6` confirmed 3/3.
 
 ## 2026-12-13 (thirty-second pass, pase 42) — the heavy-vehicle substrate: **this pass's own negative control was defective, two of its three "invented" tokens were real words, and one was on-plane vocabulary.** Plus `p1077`'s MIT constant reproduced to the byte while `p1077`'s FIX left a 17-byte hole
 

@@ -1,0 +1,7 @@
+{
+  "name": "mandated crash-event recording (UN R160 / UN R169 / 49 CFR 563)",
+  "instruments": ["UN R160", "UN R169", "49 CFR Part 563", "FMVSS 563", "(EU) 2019/2144"],
+  "functions": ["crash data retrieval", "event data recorder", "vehicle forensics"],
+  "tokens": ["edr", "cdr", "blackbox", "freezeframe", "airbag", "dssad",
+             "crashdata", "obdii", "canbus", "telematics"]
+}

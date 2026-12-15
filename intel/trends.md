@@ -1,13 +1,135 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-13
+updated: 2026-12-15
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 📼 New on 2026-12-15 (**thirty-third pass**, pase 43 / `p1086`) — twelve trends (**`N377`–`N388`**) from the **mandated crash-event recording** plane (UN R160 · UN R169 · 49 CFR Part 563). **The headline is a gate the fleet has not met: the DECODER. The record is compelled to exist by law and its meaning is a trade secret. The second headline is a search law — on a mandated plane, search the INSTRUMENT, not the FUNCTION. The third is that two of this pass's own sealed predictions were refuted, and one of the refutations overturns a fleet law from nine days ago.**
+
+### 📡 `N377` — THE DECODER GATE: compelled to exist, unreadable by licence
+UN R160 (M1/N1) and UN R169 (M2/M3/N2/N3, new-type milestone **January 2026**) under GSR2, and
+**49 CFR Part 563** in the US, compel a tamper-evident pre/post-crash freeze frame. **The per-OEM
+translation table that gives those bytes meaning is asserted as a trade secret** — Bosch, in a 2021
+AAA arbitration filing: the CDR software *"embodies Bosch's trade secrets, proprietary technology
+and processes"*; and Bosch's own material describes obtaining *"proprietary data translations"*
+directly from OEMs. A 2026 peer-reviewed digital-vehicle-forensics study describes such tools'
+**decoding logic as opaque and complex to validate independently**. ⇒ Every prior gate in this KB
+withheld a price (`pase 38`), an accreditation (`pase 40`), a definition, a unit, an ego vehicle
+class (`pase 42`) or a data licence (`pase 42`). **This one withholds the MEANING OF A MANDATED
+BYTE.** 📌 **A mandate can create an artefact and leave its interpretation enclosed. Check who owns
+the SEMANTICS, not just who owns the code.** ⚠️ Secondary throughout (`G1086-1`).
+
+### 📊 `N378` — THE DIRECTION GATE: supply writes, the duty reads
+Every automotive artefact on this plane implements **its own** recorder with **its own** format —
+`/var/edr/event-NNN.edr`, an SD card, an ESP32 ring. **Not one reads a factory module's record.**
+⇒ 📌 **A NEW GATE TYPE FOR THE FLEET. Supply and duty can share the function, the licence, the
+vocabulary and the week and still never meet, because one WRITES and the other must READ. Before
+counting artefacts on a plane, declare the DIRECTION the duty needs.**
+
+### 🥇 `N379` — SEARCH THE INSTRUMENT, NOT THE FUNCTION
+`search/repositories` on `crash data retrieval` — **the exact trade name of the regulated
+activity** — returns **10 repos and 0 on-plane**. `search/code` on `"UN R160"` — the instrument's
+designation — returns **112 hits across 5 on-plane repos, three containing actual EDR source
+files** (`qnx/edr_core.c`, `target/edr_ipc.h`, `dssad/recorder.py`), **none of which any repository
+-name search would ever surface**. ⇒ This discharges `pase 42`'s nomination (b) and generalises it.
+📌 **A function's name is a trade term and trade terms collide; an instrument's designation is minted
+by a regulator, is unique, and appears only in code whose author knew about the duty.**
+🔴 **And `"UNECE R160"` returns 4 against `"UN R160"`'s 112 — the SAME instrument, written two ways,
+differing 28×. Test both forms or you have measured your own phrasing.**
+
+### 🥇🥇 `N380` — THE REGULATOR'S VOCABULARY IS SYSTEMATICALLY UNSEARCHABLE
+Ten tokens measured `in:name` with head precision (`§217`'s instrument):
+**collide — `edr` 8,862 (EDR *evasion* tooling, 2,217★) · `cdr` 8,128 (Cassandra driver; also
+CorelDRAW, also Call Detail Record) · `blackbox` 11,861 (storing secrets in git, 6,754★) ·
+`freezeframe` 60 (a GIF library, 1,425★) · `airbag` 455 (Wii U homebrew) · `dssad` 64 (keyboard
+mash).
+clean — `obdii` 329 (a Pi OBD-II scanner) · `canbus` 1,673 (the CAN index) · `telematics` 1,416.**
+⇒ 📌 **EVERY REGULATOR-MINTED TERM COLLIDES; EVERY ENGINEER-MINTED TERM IS CLEAN. A regulator mints
+short, abstract, English words so they survive translation into 27 languages — exactly the words
+every other industry reaches for. An engineer mints a word bound to a connector, a bus or a
+protocol, and nobody else wants it.** `freezeframe` is the purest case: the **exact UN R160 term for
+the recorded snapshot**, and its head pauses GIFs.
+
+### 📡 `N381` — THE FOURTH EGO CLASS: THE SPONSORED EXERCISE
+All three open artefacts implementing UN R160 are **QNX Global Hackathon 2026 — Automotive &
+Mobility** entries, created **2026-11-11 … 2026-12-13**. `Tradoooo/ambre` says so verbatim;
+`himanshu748/brakebox-qnx` carries `docs/DEVPOST.md`; and `Tradoooo` published a QNX **patient
+monitor** (`veille`) **one day after** the automotive EDR, in the same house style with the same
+bounded-latency proof. ⇒ `education` `p1083` split EXERCISE from PRODUCT; `pase 42` added the
+SIMULATED ego. **This adds the SPONSORED EXERCISE, which is the most deceptive of the four because
+it carries a permissive licence, CI, documentation, evidence files and a video — every signal this
+KB uses for seriousness.** 📌 **A SPONSORED EXERCISE HAS A DEADLINE WHERE A PRODUCT HAS A USER. The
+test cannot be run on licence, polish or activity; it must be run on the SPONSOR.** 🔵 Grepping a
+sub-90-day repo for `DEVPOST.md` / `HACKATHON.md` / a sponsor's name costs one call and is now
+mandatory.
+
+### 🔴 `N382` — `P1086-2` REFUTED, AND IT OVERTURNS A FLEET LAW NINE DAYS OLD
+Sealed band `[20, 45] %` for the unlicensed rate, carried from `education` `p1084`'s `40.8 %` /
+`45.0 %`. **Measured: `57/78` = `73.1 %`** (automotive-ego subset `37/49` = `75.5 %`) — **outside by
+28 pp.** ⇒ `p1084` held that *a RATE is a property of the POPULATION and therefore predictable,
+while a COUNT is a property of the OBSERVER and therefore not.* **The first half needs a scope.**
+📌 **A RATE IS PREDICTABLE ONLY WITHIN A POPULATION TYPE. Measured on one plane it is evidence about
+that plane, not a constant.** The second half still stands untested-but-unbroken.
+
+### 🔴 `N383` — AND MY OWN EXPLANATION FOR `N382` WAS TESTED AND FAILED
+Proposed mechanism: *"this is coursework, and a student does not add a LICENSE file."*
+**Exercise-marked: 18/25 = `72.0 %` unlicensed. Everything else: 39/51 = `76.5 %`.** The rates are
+the same, and the classifier was not blind — only **5 of 78** descriptions are empty, so it covered
+**93.6 %**. ⇒ 📌 **THE SATISFYING STORY IS PUBLISHED AS FALSE. A mechanism invented to explain a
+refuted prediction must be measured in the same pass that invents it, or it is decoration.**
+
+### 🥇🥇🥇 `N384` — `R1086-1`: THE FALSE NEGATIVE I ALMOST PUBLISHED, AND IT WAS 5 BYTES WIDE
+Five MIT files, five independent owners, normalised with the obvious shell reading of *"strip the
+copyright line"* (`grep -viE '^Copyright \(c\)'`): **perfect 5/5 convergence at
+`1,037 B / c9b7c49cdeb4`** — **not** this KB's anchor of `1,032 B / 7c9b48b52dec`. One paragraph
+from publishing *"the anchor failed on its tenth pass."* **Then I ran `p1077`'s own normaliser
+(`--self-test` green, 13 invariants, exit 0) on the identical five files: `anchored_ws` →
+`1,032 B / 7c9b48b52dec`, 5/5, and all four pinned constants matched.** ⇒ 🟢 **`P1086-8` CONFIRMED,
+tenth consecutive pass, third industry.** ⇒ 🔴 **`pase 42`'s own warning reproduced on its own
+author nine days later.** 📌 **PUBLISH THE NORMALISER, NOT THE NUMBER — and when checking someone
+else's constant, RUN THEIR CODE, never your own reading of their sentence.** The error was a
+leftover blank line.
+
+### 📊 `N385` — INVERSE PROXIMITY, FOURTH CONSECUTIVE PLANE
+Transport/index `3,616` / `3,647★` → workbench `1,106★` → protocol libraries `839` / `667★` → crash
+physics `19★` → **UN R160 EDR implementations `0★`.** Sealed at `>20×`, measured at **`190×`** to the
+nearest real artefact and **`∞`** to the duty itself. `pase 41`: `64,383 → 3,647 → 17 → 6`.
+`pase 42`: `3,483 repos / 1,322★` against `16 / 2★`. 📌 **Four planes, four confirmations: in
+mandated automotive functions stars run inversely to proximity to the duty, and the artefacts
+sitting exactly on it have zero.**
+
+### 📡 `N386` — COLLISION MECHANISMS #8 AND #9
+**#8 (sealed, confirmed): another industry's acronym for a different product** — `edr` → Endpoint
+Detection & Response, and **sharper than sealed: the head of the colliding corpus is EVASION
+tooling**, so a studio searching `edr` for crash data is handed malware-evasion kits.
+**#9 (not predicted): THE FILE EXTENSION** — the top code hit for `"crash data retrieval"` is
+`file-format/Docs → en/image/cdr.md`, **because `.cdr` is CorelDRAW**. 📌 **An extension is a
+namespace nobody registered.** Catalogue: product · log stack · given name · acronym · hash/base64 ·
+an organisation's own inventory · natural language (`MOIS`) · **another industry's acronym** ·
+**a file extension**.
+
+### 🟢 `N387` — A MYTHOLOGICAL PLACE IS A SAFE NEGATIVE CONTROL
+Three Nahuatl place names, three orders of magnitude: **`xochimilco` 33,088** (a Mexico City borough,
+~440,000 people — `pase 42`'s defective control) · **`tepoztlan` 20** (a town of ~14,000) ·
+**`chicomoztoc` 0** (the seven caves of origin — **mythological, population zero**). ⇒ 📌 **`pase 42`
+concluded a Nahuatl place name is unsafe. The truer and more usable rule: PEOPLE WRITE CODE, AND
+PLACES WITH NO INHABITANTS GENERATE NO REPOSITORIES. A mythological place name is pronounceable,
+memorable, auditable — and still zero.** `P1086-6` confirmed 3/3 (`zzqxwvjkbplmgh`,
+`qhvbzxjwmrlkpf`, `chicomoztoc`), with `tepoztlan` and `obsidianite` rejected **before** sealing and
+`crashscan` (3) recorded as on-plane vocabulary rather than a control.
+
+### 📡 `N388` — THE EGO CLASS WAS HIDING IN THE REGULATION NUMBER
+This pass opened by looking for a **UN R160** 2026 milestone. There is none: **the January 2026
+new-type date belongs to UN R169**, the heavy-vehicle instrument. R160 is M1/N1; R169 is M2/M3/N2/N3.
+⇒ 📌 **`pase 42` found planes gated by the ego vehicle class. This pass found the ego class encoded
+in the INSTRUMENT NUMBER — two adjacent designations, two different vehicle populations, one
+easily-swapped digit. Resolve which regulation number covers which vehicle class BEFORE quoting a
+date to a client.**
 
 ## 🚛 New on 2026-12-13 (**thirty-second pass**, pase 42) — twelve trends (**N365–N376**) from the **mandated heavy-vehicle vulnerable-road-user detection** plane (UN R159 MOIS · UN R158 reversing · UN R151 BSIS). **The headline is a gate type the fleet has not recorded: the EGO VEHICLE CLASS. Supply is abundant, permissive, actively maintained — and bolted to a passenger car. The second headline is that this pass's own negative control was defective, which corrected five passes of fleet procedure. The third is that the only dataset recorded on the regulated vehicle class is NON-COMMERCIAL, so the tool is free and the data is not.**
 
