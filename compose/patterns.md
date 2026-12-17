@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,79 @@ updated: 2026-12-15
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🛞 New on 2026-12-17 (thirty-fourth pass, pase 44 / `p1087`) — **`P631`–`P635`**, the mandated driver-control-assistance plane (**the first set of recipes in this KB whose step 0 is "establish WHO you are and WHEN you are speaking", because the gate on this plane is the PARTY and the MOMENT rather than any property of the code**)
+
+## P631 🆕 — The clause-to-run traceability spine *(new, pase 44 — EMEA first, and it is the plane's whole opening)*
+
+**Who buys it:** a Tier-1 or OEM that already ships lane centring in Europe and has been asked by a
+technical service what its R171 evidence looks like.
+
+**Wire it:**
+1. **Start from `github.com/LUOaini1213/r171-dcas-highway-assist` (MIT, `main`, 2.06 MB).** Take its
+   `requirements.csv` **schema**, not its numbers: `req_id, source, clause, requirement, kind,
+   verification, n_rows, na_reason`. 🥇 **The `na_reason` column is the asset** — it is the place a
+   manufacturer records *why* a clause is not verified, which is the first thing a technical service
+   asks and the last thing a test report usually contains.
+2. **Execute in `github.com/esmini/esmini` (MPL-2.0, `master`).** ⚠️ **Weak copyleft: changes to
+   esmini's own files must be published. Your scenarios and harness stay yours.**
+3. **Describe the ODD in `github.com/fzi-forschungszentrum-informatik/Lanelet2` (BSD-3-Clause).**
+   R171's "system boundaries" need a machine-readable road, and this is it.
+4. **Name signals with `github.com/COVESA/vehicle_signal_specification` (MPL-2.0)** so the evidence
+   survives a change of ECU supplier.
+5. 🔴 **Step 0, before any of the above: write down that you are the MANUFACTURER and that the
+   artefact is for the MOMENT OF TYPE APPROVAL.** If either is untrue, you are building `P633`.
+
+**What you must not sell:** conformance. The reference repo's own author writes 「不声称任何功能符合
+UN R171」 and marks results model-only. Sell the **spine**; the approval is the technical service's act.
+
+## P632 🆕 — The `na_reason` register, sold on its own *(new, pase 44 — Global)*
+
+**The insight:** across 55 requirements, **5** are declared not-verified **with a stated reason**
+(e.g. R171 §5.1.5 — "vehicle-configuration requirement, not modelled in simulation; AEB's regulatory
+scenarios are covered in the sibling R152 project"). 📌 **A conformance argument is judged on its
+declared exclusions far more than on its passes.** Build the register as a first-class product:
+every clause either has a run or has a reason, and the reason cites the instrument that covers it
+elsewhere. 🟢 **Cheapest recipe on this plane and the one a technical service reads first.**
+
+## P633 🆕 — The aftermarket honesty layer *(new, pase 44 — North America first, because R171 does not reach there)*
+
+**Who buys it:** a fleet, insurer or retrofitter deploying `commaai/openpilot` (65,167★, MIT) on
+300+ car models.
+
+**Wire it:** `openpilot` + `github.com/commaai/opendbc` (MIT) + `github.com/commaai/panda` (MIT),
+with a declaration layer on top that states, per vehicle, **(a)** that the system is aftermarket,
+**(b)** that no type approval covers it, **(c)** what the driver remains responsible for.
+🔴 **Do not sell R171 conformance here and do not imply it.** The US has **no DCAS mandate**; R171
+binds a party a retrofitter is not. 🟢 **The product is risk disclosure and fleet telemetry, and it
+is a real product — it is just not a compliance product.**
+
+## P634 🆕 — The driver-engagement timing harness *(new, pase 44 — APAC, where the instrument is applied rather than drafted)*
+
+**Why APAC:** the EU, **Japan and Korea** apply UN R171 from **2024-09-22** (secondary, UN treaty
+depositary). ⚠️ **Unlike `pase 41` and `pase 43`, APAC here APPLIES rather than drafts — the
+standing prediction that "APAC drafts its own" is REFUTED on this plane** (see `intel/market.md`).
+
+**Wire it:** reuse the DMS detector from `github.com/LUOaini1213/dms-distraction-warning-tests`
+(MIT, `main` — ADDW/DDAW/Euro NCAP/ASEAN NCAP/NHTSA clauses mapped to requirements), drive it from
+`esmini`, and assert the four engagement deadlines as a timing test rather than a feature test.
+📌 **The reference run reports EOR `3.28 s`, escalation `+2.0 s`, DCA `+4.0 s`, risk-mitigation stop
+`+8.0 s` against limits of `5 / 3 / 5 / 10 s`** — i.e. **the escalation step is the tight one**, and
+a studio should instrument that step first. ⚠️ **Model-only numbers from one MIT repository.**
+
+## P635 🆕 — The LATAM recipe: sell the ADAS evidence the region's own rules will ask for *(new, pase 44 — LATAM, and it is deliberately NOT an R171 product)*
+
+**Why not R171:** no Latin American state applies UN R171. What exists is **Brazil** (MOVER
+industrial policy; sectoral regulators taking the lead on AI) and **Chile/Colombia** (Colombia
+regulates circulation of automated systems up to SAE level 3; Chile's AV bill would classify AVs as
+**high-risk AI systems** with risk-management, transparency, cybersecurity and human-supervision
+duties; Chile's new personal-data law bites on profiling and biometrics). ⚠️ **Law-firm sourced.**
+
+**Wire it:** the `P631` spine, re-pointed — clauses come from the **Chilean high-risk-AI draft and
+Chile's data law** instead of R171, and the **DMS component becomes the regulated surface** because
+driver monitoring is biometric processing. 🥇 **The reusable asset is the spine; only the clause
+source changes.** 🟢 **That is the argument for building `P631` as a schema rather than a
+checklist — one spine, four regulatory fronts.**
 
 ## 📼 New on 2026-12-15 (thirty-third pass, pase 43 / `p1086`) — **`P626`–`P630`**, the mandated crash-event recording plane (**the first set of recipes in this KB that is explicitly built AROUND a trade secret rather than attempting to replace it — every recipe's step 0 is "declare what you will NOT decode"**)
 

@@ -1,13 +1,119 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🛞 New on 2026-12-17 (**thirty-fourth pass**, pase 44 / `p1087`) — twelve trends (**`N389`–`N400`**) from the **mandated driver control assistance (UN R171 DCAS)** plane. **The headline is that this KB's own committed search instrument is BLIND to the only artefact that implements the duty, because `search/code` is popularity-gated and duty-aware code is young and unstarred. The second headline is a method defect worth more than the plane: I sealed a prediction of ZERO about a taxonomy that DOES NOT EXIST, and a zero against a non-existent referent is ALWAYS confirmed. The third is a sixteenth gate type — the PARTY and the MOMENT — which no licence, star count or line of code can get around.**
+
+### `N389` 📼 The instrument, and the one date that matters commercially
+**UN R171** — type approval of **Category M and N** vehicles for **Driver Control Assistance
+Systems**. In force **2024-09-22**; **01 series** consolidated at **OJ L 2025/1899**, in force
+**2025-09-26**; **02 series** adopted by WP.29 in **June 2026**, extending the text to vehicles with
+ADS and exempting Categories **X and Y** (no driver control possible). ⚠️ **All secondary
+(`G1087-1`).**
+
+### `N390` 🔗 The EU binding is indirect, and that is how a studio should read every DCAS brief
+**(EU) 2019/2144 Annex II** lists UN R171 at item **E10** and requires compliance for M/N vehicles
+**so equipped**. 📌 **There is no duty to FIT a DCAS. There is a duty that a FITTED one conforms.**
+Same shape `pase 43` found in `49 CFR 563` (format rule, not fitment rule) — **two jurisdictions,
+two instruments, one architecture.** ⇒ Commercially: the client's question is never "must we build
+one?" but "we already shipped one — what did that commit us to?"
+
+### `N391` 🥇🥇🥇 The sixteenth gate type: PARTY and MOMENT
+Fifteen gates stand in this KB; all fifteen are properties of an *artefact* — its price,
+publication, definition, unit, accreditation, identity, stratification, ego class, data licence,
+decoder. **This one is a property of the DUTY.** R171 binds *the vehicle manufacturer*, *at type
+approval*. `commaai/openpilot` (**65,167★, MIT, pushed today**) performs the regulated function on
+300+ car models and is an **aftermarket retrofit** — not that party, not at that moment. 🔴 **Every
+other gate could in principle be bought, negotiated or coded around. This one cannot be, at any
+budget, by anyone who is not an OEM.**
+
+### `N392` 🥇🥇 `DCAS` ⊂ `broadcast` — the acronym hides inside the commonest word in bus code
+`repo:commaai/openpilot "DCAS"` → **6 hits**, and **all six are false**. Read in bytes:
+`tools/scripts/car/clear_dtc.py` (**1,586 B**, `sha256 7236387c358c38724be79ccb36c38e2786a65d22833f2fdc9802bf7018a81b1d`)
+matches at **byte offset 473**, inside `broa`**`dcas`**`t`. 🔴 **`education` `§245`'s remedy for
+substring noise — *add software context* — makes this one WORSE, because `broadcast` IS software
+context, and it is concentrated in precisely the CAN/automotive corpus you would search.** Second
+confirmation of the `clase` inversion: on a code host, the noise for some tokens **is the software
+itself**.
+
+### `N393` 🥇 `DCAS` collides FOUR ways, and two of the four are other governments
+Measured, every row read: (1) **substring of `broadcast`** (above); (2) **substring of `DCASE`** —
+`dcas in:name` returns **1,450** and **10/10** of page one is *Detection and Classification of
+Acoustic Scenes and Events*; (3) **the US DoD's Defense Casualty Analysis System** — `"DCAS category"`
+returns **3**, all three about war casualties, verified in bytes (`"the DCAS category split"`,
+`"DCAS publishes monthly tables"`); (4) bare **`R171`** returns **714,752** code hits, because it is
+a **spreadsheet cell reference and a PCB resistor designator**. 📌 **One four-letter regulator
+acronym, four unrelated namespaces, and `search/code DCAS` returns 55,705,600 hits. The count is not
+noisy — it does not exist.**
+
+### `N394` 🥇🥇 A minting class `p1086` has no slot for: BRAND — and it is the cleanest of all
+`p1086`'s gate sorts tokens into *regulator-minted* (collides) and *engineer-minted* (clean). Ten
+tokens measured this pass, page-one head precision read row by row: **`tesla` scored `8/10` — the
+best of the ten** — and `tesla` is neither. 🔴 **It is minted by a company and defended as a
+trademark, which is a stronger uniqueness guarantee than either of `p1086`'s classes.** `openpilot`
+was likewise bucketed as *regulator*-minted by the committed instrument, when it is the cleanest
+token on the plane. ⇒ **The 'regulator' bucket was a catch-all, not a prediction.** Repaired in
+`compose/code/p1087-channel-gate`.
+
+### `N395` 🥇🥇🥇 **`search/code` IS POPULARITY-GATED, AND THAT BREAKS `p1086`'s LAW AS A STRATEGY**
+`github.com/LUOaini1213/r171-dcas-highway-assist` — **MIT**, **2.06 MB**, **55 clause-level R171
+requirements**, **775 OpenSCENARIO cases**, the only artefact on this plane that tests the duty —
+returns **`0`** for `repo:… R171`, **`0`** for `DCAS`, **`0`** for `esmini`. **GitHub has not indexed
+it.** `0★`, created `2026-10-28`. 🔴 **`search/code "UN R171"` returned 238 hits and MISSED it.**
+📌 **On a NEW instrument the only duty-aware code is young and unstarred — exactly what the index
+omits. `pase 43`'s law held only because R160 is OLD.** It was found by **WebSearch**, a channel
+`p1086`'s gate does not model. 🔧 **Obligation: on a mandated plane, WebSearch is planned BESIDE
+every `search/code` query, not after it.**
+
+### `N396` 🔴🔴🔴 **A ZERO AGAINST A REFERENT THAT DOES NOT EXIST IS ALWAYS CONFIRMED**
+This pass sealed `P1087-5`: *"no repository contains a machine-readable encoding of the DCAS
+**category taxonomy** (the A/B/C/D/E feature classes)"*, and called it falsifiable by a single hit.
+🔴 **UN R171 HAS NO SUCH TAXONOMY.** Its "categories" are **vehicle** categories **M, N** (and
+**X, Y** in the 02 series); it defines a **"(DCAS) Feature"** with **no lettered classes**. **The
+prediction was unfalsifiable, the zero was guaranteed, and it would have published as a finding.**
+🔧 **This is NOT `§242` restated.** `§242` says *do not seal figures*. This says: **do not seal a
+ZERO until the referent is attested in the instrument's own text.** ⚠️ **The consequence is
+retroactive and this KB must own it: every "zero repositories implement X" ever published here is
+only as good as the attestation of `X`.** Encoded as `require_referent()`, which **refuses to plan
+the count** until `attested_in` + `quote` are supplied.
+
+### `N397` 📊 The inverse-star order, fifth consecutive plane — and this time it reaches exactly zero
+`65,167 → 14,846 → 12,324 → 3,672 → 986 → 117 → 98 → 0 → no supplier`. 📌 **Five planes, five
+confirmations. The reliability is now high enough to invert into a heuristic: on a mandated plane, a
+high star count is EVIDENCE OF DISTANCE from the duty.**
+
+### `N398` 🔴 The permissive share is `71.4 %`, and the number should not be quoted without its denominator
+`15/21` permissive (11 MIT · 5 Apache-2.0 · 1 BSD-3-Clause), `2` MPL-2.0, `1` CC-BY-4.0 (content,
+not software), `3` NOASSERTION/NONE. 🔴 **`P1087-8` sealed "≥ 70 %" and reads CONFIRMED — but the
+same plane cut three defensible ways gives `71.4 %` / `75.0 %` / `83.3 %`, and earlier in this very
+pass, before the platform tier was searched, it read `11/17 = 64.7 %`, BELOW the threshold. The
+figure crossed because I kept searching.** 🔧 `n=21` ⇒ granularity **`4.8` pp**, published beside
+the rate per `§238`. ⇒ **Third consecutive pass where the one sealed figure is the defective
+prediction; the new mechanism is an UNDEFINED DENOMINATOR, distinct from `§242`'s borrowed floor.**
+
+### `N399` 🥇 A census can have perfect precision and still be one person's coursework
+`vehiculo in:name` → **8,210** repositories, and page-one head precision is **`10/10`** — every row
+genuinely about vehicles. 🔴 **And `7` of those `10` rows belong to a SINGLE user (`isairey`), all
+at 6★, all variations on a vehicle-rental CRUD exercise.** 📌 **Precision measures whether rows are
+on-topic. It does not measure whether rows are INDEPENDENT.** A token can pass every noise test this
+fleet owns and still describe one person's homework. ⇒ **New obligation: beside precision, report
+the number of DISTINCT OWNERS in the head.**
+
+### `N400` 🟢 A third party independently reports the same primary-source block this KB has carried for 35 passes
+The author of `r171-dcas-highway-assist` writes in his own README: **「unece.org 对抓取工具返回 403」**
+— *unece.org returns 403 to scraping tools* — and records that he therefore read R171 from the
+**EUR-Lex consolidated text**, while **WP.29/2025/65, 2025/143 and 2025/144 went unread**, declared
+as his own gap. 🟢 **This is the first INDEPENDENT corroboration this KB has that the primary-source
+wall is a property of the source, not of this session's configuration.** 🔴 **It does not lift the
+wall: `unece.org` and `eur-lex.europa.eu` are both refused here (403 / DNS), so the thirty-fifth
+consecutive pass still publishes no primary read.**
 
 ## 📼 New on 2026-12-15 (**thirty-third pass**, pase 43 / `p1086`) — twelve trends (**`N377`–`N388`**) from the **mandated crash-event recording** plane (UN R160 · UN R169 · 49 CFR Part 563). **The headline is a gate the fleet has not met: the DECODER. The record is compelled to exist by law and its meaning is a trade secret. The second headline is a search law — on a mandated plane, search the INSTRUMENT, not the FUNCTION. The third is that two of this pass's own sealed predictions were refuted, and one of the refutations overturns a fleet law from nine days ago.**
 

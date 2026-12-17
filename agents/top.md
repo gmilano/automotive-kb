@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,93 @@ updated: 2026-12-15
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🛞 New on 2026-12-17 (**thirty-fourth pass**, pase 44 / `p1087`) — the **mandated driver control assistance (UN R171 DCAS)** plane: **the first plane in this KB where the duty's only real implementation is INVISIBLE TO THE SEARCH CHANNEL THIS KB COMMITTED LAST PASS.** The gate is neither code, data, class nor decoder — **it is the PARTY and the MOMENT**: R171 binds the vehicle manufacturer, at type approval, and open source is never that party
+
+**The duty.** **UN R171** governs type approval of **Category M and N** vehicles with regard to
+**Driver Control Assistance Systems** — the instrument behind what the market sells as "Level 2".
+The driver drives throughout; the system assists. Entered into force **2024-09-22**; the **01 series**
+consolidated text is **OJ L 2025/1899**, in force **2025-09-26**; WP.29 adopted an **02 series** in
+**June 2026**. **(EU) 2019/2144 Annex II** carries UN R171 at item **E10**, binding it to M/N
+vehicles *so equipped*. ⚠️ **ALL clause detail below is SECONDARY** — `unece.org` and
+`eur-lex.europa.eu` are both refused by this session's network policy (`G1087-1`), **the
+thirty-fifth consecutive pass without a primary read.**
+
+### 🥇🥇🥇 The headline: the one artefact that implements the duty returns ZERO on the channel this KB committed to last pass
+
+`pase 43` committed a law and an instrument: *on a mandated plane, search the INSTRUMENT
+designation with `search/code`, not the FUNCTION name with `search/repositories`.* This pass ran
+it. `search/code "UN R171"` returned **238** hits. Read one by one, the head of that result is
+**prose** — a Korean wiki page, news digests, personal research logs, and a class this KB has not
+recorded before: **LLM-generated compliance artefacts** (`CLAUDE.md`, `artifacts/01_legal_brief.md`,
+`assurance/08-analyses/fmea/item-definition.md`).
+
+🔴🔴 **And the one repository on earth that actually tests a DCAS against R171 clause by clause is
+NOT IN THOSE 238.** `github.com/LUOaini1213/r171-dcas-highway-assist` — **MIT**, 2.06 MB, 55
+clause-level requirements, 775 OpenSCENARIO cases — returns **`0`** for `repo:… R171`, **`0`** for
+`DCAS`, and **`0`** even for `esmini`, a word that is unavoidable in its own build. **GitHub has
+not indexed its code at all.** It has **0 stars** and was created **2026-10-28**.
+
+📌 **`search/code` is POPULARITY-GATED (`N395`).** On a *new* instrument the only duty-aware code is
+**young and unstarred** — exactly the code the index omits. **`pase 43`'s law got the TOKEN right
+and the CHANNEL right only because R160 is old enough to be indexed.** The artefact above was found
+by **WebSearch**, a channel `p1086`'s gate does not model at all. ⇒ The repaired instrument
+(`compose/code/p1087-channel-gate`) now emits a WebSearch query **beside every** `search/code` query,
+and that is not an optimisation — without it this plane reads as empty.
+
+### 🥇🥇 The gate: PARTY and MOMENT, and it is new to this register
+
+Fifteen gate types stand in this KB — price, publication, definition, unit, accreditation, identity,
+stratification, ego vehicle class, data licence, decoder. This plane adds a sixteenth, and it is not
+a property of any artefact. **R171 binds *the vehicle manufacturer*, *at type approval*.** The best
+open artefact on the plane is **`commaai/openpilot` — 65,167★, MIT, pushed today** — and it is an
+**aftermarket retrofit**. It is not the manufacturer and it is not present at the moment of
+approval, so the instrument does not reach it. 🔴 **Nothing about the licence, the code quality or
+the star count can change that**, which is why this gate is worth naming separately: every other
+gate in this KB could in principle be bought, negotiated or coded around. This one cannot.
+
+🥇 **`openpilot` does not name the instrument, and the one time it appears to, it is an accident.**
+`repo:commaai/openpilot "R171"` → **0**. `"type approval"` → **0**. `"R79"` → **0**. `"DCAS"` → **6**
+— and all six are false. Read in bytes, `tools/scripts/car/clear_dtc.py`
+(**1,586 B**, `sha256 7236387c358c…`) matches at **byte offset 473**, inside
+`broa`**`dcas`**`t`. **The acronym of the regulation is a substring of the most ordinary word in
+bus code.**
+
+### The agent / artefact tier on this plane — eleven rows, every URL `ls-remote`-verified
+
+🔴 **These are REAL rows. `21/21` URLs resolved live under `git ls-remote`; `1/1` invented control
+(`gmilano/this-repo-does-not-exist-control-p1087`) resolved DEAD.** Licences are
+`license.spdx_id` from `search/repositories`; `branch` is `default_branch`, **asked before any byte
+read** — and it earned its keep twice over (see the ⚠️ below the table).
+
+| Artefact | ★ | Licence | Branch | Pushed | What it is, and where it sits against the duty |
+|---|---|---|---|---|---|
+| `github.com/commaai/openpilot` | 65,167 | **MIT** | `master` | 2026-12-17 | The function itself, on 300+ car models. 🔴 **Aftermarket ⇒ outside R171 entirely.** Names `DCAS` only inside `broadcast` |
+| `github.com/carla-simulator/carla` | 14,846 | **MIT** | `ue58-dev` | 2026-12-17 | The simulator most R171 scenario work runs in. ⚠️ **default branch is `ue58-dev`, not `main`** |
+| `github.com/autowarefoundation/autoware` | 12,324 | **Apache-2.0** | `main` | 2026-12-17 | Full AD stack. Aimed a level *above* DCAS — assists nothing, drives |
+| `github.com/commaai/opendbc` | 3,672 | **MIT** | `master` | 2026-12-17 | The bus dictionary. The substrate every DCAS retrofit stands on |
+| `github.com/commaai/panda` | 1,719 | **MIT** | `master` | 2026-12-02 | The CAN interface hardware/firmware under `openpilot` |
+| `github.com/fzi-forschungszentrum-informatik/Lanelet2` | 986 | **BSD-3-Clause** | `master` | 2026-10-10 | Map framework for automated driving — the ODD substrate R171 needs |
+| `github.com/esmini/esmini` | 958 | **MPL-2.0** | `master` | 2026-12-15 | OpenSCENARIO player. 🟢 **The harness below runs in it.** Weak copyleft, not permissive |
+| `github.com/tier4/scenario_simulator_v2` | 158 | **Apache-2.0** | `master` | 2026-12-17 | Scenario runner for Autoware — the platform-tier test executor |
+| `github.com/eclipse-score/score` | 117 | **Apache-2.0** | `main` | 2026-12-17 | Eclipse S-CORE safety platform. 🟢 **A consortium, not a hobbyist — 117★ badly understates it** |
+| `github.com/jherrodthomas/LionDriver` | 98 | **MIT** | `liondriver-dev` | 2026-12-16 | 🔴 **Names `UN R79, UN R171 (non-US markets)` in an FMEA item definition** (25,281 B, line 185). ⚠️ **default branch is `liondriver-dev`; the same path on `main` returns `404` — verified both ways** |
+| 🥇 `github.com/LUOaini1213/r171-dcas-highway-assist` | **0** | **MIT** | `main` | 2026-11-08 | **The only artefact that tests a DCAS against R171 clause by clause.** 55 requirements, 775 cases. **Invisible to `search/code`** |
+
+⚠️ **Two of eleven rows have a default branch that is neither `main` nor `master`.** `pase 43`'s
+debt 7 — *ask `default_branch` before reading bytes* — is the only reason the `LionDriver` clause
+was read instead of published as unreachable. **The `404` on `main` was executed as a control, not
+assumed.**
+
+### 🔴 What this tier is NOT, said plainly
+
+The rows above are **capability**, not **conformance**. `openpilot` performs the function superbly
+and cannot be type-approved. The harness that *does* speak R171's language is **one person's
+AI-assisted personal project with zero stars**, whose author writes, in his own README:
+**「不声称任何功能符合 UN R171」** — *does not claim any function conforms to UN R171* — and labels
+every result **model-only**. 📌 **This KB repeats that disclaimer rather than laundering it: the
+plane has no conformance artefact, it has one honest rehearsal of what a conformance artefact would
+have to argue.**
 
 ## 📼 New on 2026-12-15 (**thirty-third pass**, pase 43 / `p1086`) — the **mandated crash-event recording** plane (UN R160 · UN R169 · 49 CFR Part 563): **the first plane in this KB where the regulated artefact is COMPELLED TO EXIST BY LAW AND IS UNREADABLE BY LICENCE.** The gate is neither the code, nor the data, nor the ego class — **it is the DECODER**
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,46 @@ updated: 2026-12-15
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🛞 What changed on 2026-12-17 — thirty-fourth pass (pase 44 / `p1087`, the **mandated driver control assistance (UN R171 DCAS)** plane: **the first plane in this KB where the duty's only real implementation is INVISIBLE TO THE SEARCH CHANNEL THIS KB COMMITTED TO ONE PASS AGO.** The gate is the **PARTY and the MOMENT** — R171 binds the vehicle manufacturer at type approval, and open source is never that party; plus a sealed prediction of **zero** about a taxonomy that **does not exist**, and a four-letter acronym with **four namespaces, two of them governments**)
+
+**The regulated quantity on this plane is a RELATIONSHIP, not a measurement** — not a freeze frame
+(`pase 43`), not a near-field zone (`pase 42`), not a lateral trajectory (`pase 41`), not a mass
+(`pase 40`), not an audio band (`pase 39`). R171 asks whether **the driver is still driving**: that
+the system keeps them engaged, stays inside declared boundaries, caps its longitudinal authority at
+**5 m/s²** (§2.16, excluding AEB) and sits on a vehicle already carrying **AEBS plus LDWS or LDPS**
+(§5.1.5). ⚠️ **All clause detail is SECONDARY: `unece.org` and `eur-lex.europa.eu` are both refused
+by this session's network policy (`G1087-1`) — the thirty-fifth consecutive pass with no primary
+read.**
+
+### 🥇🥇🥇 The market shape: a rich supply tier that the duty cannot reach, for a reason that is not about supply
+
+Every previous mandated plane in this KB failed on a property of the **artefact** — its price,
+publication, definition, unit, accreditation, identity, stratification, ego class, data licence or
+decoder. **This plane's supply is excellent**: `commaai/openpilot` at **65,167★ under MIT, pushed
+the day of the pass**, performing the regulated function on **300+ car models**, with a complete
+permissive substrate beneath it and a consortium-backed safety platform beside it.
+
+🔴 **And none of it can serve the duty, because R171 is addressed to *the vehicle manufacturer*, at
+*the moment of type approval*.** `openpilot` is an **aftermarket retrofit**. It is not that party
+and it is not present at that moment. 📌 **This is the sixteenth gate type and the first one that is
+a property of the DUTY rather than of any artefact — and it is the only gate in this KB that cannot
+be bought, negotiated or coded around at any budget by anyone who is not an OEM.**
+
+⇒ **The commercial consequence is precise and it is good news for a studio:** the sellable artefact
+on this plane is not a DCAS and not a test rig. It is the **clause-to-run traceability spine** that
+carries a manufacturer's name — see `compose/patterns.md` `P631`–`P635`.
+
+### 🔴🔴 The methodological finding, which is worth more than the plane
+
+This pass sealed, before its first search, that **no repository encodes the DCAS "category taxonomy"
+(Categories A/B/C/D/E)**, and called it falsifiable by one hit. **UN R171 has no such taxonomy.**
+Its "categories" are **vehicle** categories **M and N** (plus **X and Y** in the 02 series); it
+defines a **"(DCAS) Feature"** with no lettered classes. 🔴 **A zero predicted against a referent
+that does not exist is ALWAYS confirmed — the prediction could not be lost, and it would have been
+published as a finding.** 🔧 **Every "zero repositories implement X" in this KB is only as strong as
+the attestation of `X`.** Encoded as `require_referent()` in `compose/code/p1087-channel-gate`,
+which refuses to plan the count until the referent is quoted from the instrument's own text.
 
 ## 📼 What changed on 2026-12-15 — thirty-third pass (pase 43 / `p1086`, the **mandated crash-event recording** plane — UN R160 · UN R169 · 49 CFR Part 563: **the first plane in this KB where the regulated artefact is COMPELLED TO EXIST BY LAW AND IS UNREADABLE BY LICENCE.** The gate is the DECODER, the market centre is a single proprietary vendor, and open supply is pointed the wrong way — it WRITES where the duty must READ)
 
@@ -1696,6 +1736,30 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 🛞 2026-12-17 (pase 44) — driver control assistance: **there is no DCAS mandate here at all, so the entire plane converts from a compliance sale into a LIABILITY sale** — and that is the larger market, not the smaller one
+
+**The duty does not exist in North America.** UN R171 is a 1958-Agreement instrument; the United
+States is not a party to it and NHTSA does not pre-approve vehicles. ⚠️ **Secondary: law-firm and
+trade-press sourced; `nhtsa.gov` and `ecfr.gov` remain unreachable (`G1086-1`, carried).**
+📌 **Consequence: every L2 feature shipped here is governed by product liability, state law and
+consumer expectation rather than by type approval** — which is why `commaai/openpilot` (65,167★,
+MIT) can legally operate on 300+ car models here and could not be type-approved in the EU.
+
+🟢 **The region's distinctive asset is the aftermarket itself.** `openpilot` + `opendbc` (3,672★,
+MIT) + `panda` (1,719★, MIT) is a production-grade retrofit stack with no regulatory counterpart
+anywhere else in the world. 🔴 **The honest product is disclosure, not conformance** — see `P633`.
+
+**Regulatory context actually measured this pass:** governance and contracting for automotive AI is
+the live North American thread (the EU AI Act plus a patchwork of US state laws), and **UN R155
+cybersecurity obligations reach North American suppliers through their global OEM customers** rather
+than through domestic law. The Alliance for Automotive Innovation has publicly pressed California
+over requirements it called technically unworkable. Named players on the AI side: **Tesla, NVIDIA,
+Mobileye, Aptiv, Qualcomm, Cerence AI, Geotab**. ⚠️ **Research-firm estimates put North America at
+roughly 37–40 % of 2025 automotive-AI revenue; vendor-sourced, dispersion unmeasured.**
+
+🔵 **`G1086-7` CARRIED, THIRD CONSECUTIVE PASS: Canada and Mexico remain unmeasured — not absent,
+not searched.** It is now the oldest unworked item in the North American map.
+
 #### 📼 2026-12-15 (pase 43) — crash-event recording: **the US wrote the FORMAT rule and never wrote the FITMENT rule, so the sale here is cost avoidance rather than compliance**
 
 **The oldest EDR regime in the world is American, and it is narrower than it sounds.**
@@ -3125,6 +3189,35 @@ for Automotive Innovation pressing California to revise requirements **effective
 (carried forward).**
 
 ### EMEA
+
+#### 🛞 2026-12-17 (pase 44) — driver control assistance: **the duty lives here, the binding is INDIRECT, and the question a client actually has is retrospective**
+
+**UN R171** governs type approval of **Category M and N** vehicles for DCAS. In force
+**2024-09-22**; **01 series** consolidated at **OJ L 2025/1899**, in force **2025-09-26**; **02
+series** adopted by WP.29 in **June 2026** (extends the text to vehicles with ADS; exempts Categories
+**X and Y**, which cannot be driver-controlled; secondary reports also describe permission to
+withhold hands-off requests on highway-like roads up to **130 km/h**). **(EU) 2019/2144 Annex II**
+carries UN R171 at item **E10**. ⚠️ **All secondary (`G1087-1`).**
+
+🥇 **The binding is conditional, and this is the sales insight.** 2019/2144 requires conformance for
+M/N vehicles **so equipped** — **there is no duty to FIT a DCAS.** 📌 **Same architecture `pase 43`
+found in `49 CFR 563` (a format rule, not a fitment rule): two jurisdictions, two instruments, one
+shape.** ⇒ **A client never asks "must we build one?" They ask "we already shipped lane centring —
+what did that commit us to?"** That is a retrospective evidence problem, which is exactly what
+`P631` sells.
+
+**Market context measured this pass:** PwC puts AI and advanced-technology use across the automotive
+value chain at **47 % of companies today, forecast 72 % by 2030**; CLEPA has asked that the AI Act
+not duplicate existing vehicle rules, citing **Regulation 2018/858 and 2019/2144**; Automotive IQ
+flags **2028** as the deadline for high-risk AI embedded in regulated products. Named: **Bosch,
+Continental, Mercedes-Benz, BMW, Volkswagen, Mobileye, Aptiv, NVIDIA, Qualcomm**, with Germany
+leading adoption. ⚠️ **Consultancy and market-research sourced; market-size estimates for 2026 range
+from ≈ USD 5.8 bn to USD 20.31 bn across firms — a 3.5× spread, recorded rather than averaged.**
+
+🟢 **Open supply placed here:** `esmini` (958★, **MPL-2.0**, Sweden), `Lanelet2` (986★,
+**BSD-3-Clause**, FZI Karlsruhe), `eclipse-score/score` (117★, **Apache-2.0**),
+`eclipse-kuksa/kuksa-databroker` (86★, Apache-2.0), `eclipse-cloe/cloe` (48★, Apache-2.0, **stale
+since 2026-04-16**). **EMEA is where the duty AND the test substrate both live.**
 
 #### 📼 2026-12-15 (pase 43) — crash-event recording: **the only region that MANDATES the record, and the decode it mandates is owned by a company inside the region.** The duty and the enclosure share a jurisdiction
 
@@ -4818,6 +4911,33 @@ than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 
 
 ### APAC
 
+#### 🛞 2026-12-17 (pase 44) — driver control assistance: **APAC APPLIES the instrument rather than drafting its own, which REFUTES this KB's standing regional prediction**
+
+🔴🔴 **`P1087-6` (first half) REFUTED.** `pase 41` and `pase 43` both found APAC **drafting** its own
+instrument rather than adopting the UN one, and this pass sealed that pattern again. **On this plane
+it is wrong: the UN treaty depositary record shows the EU, JAPAN and the REPUBLIC OF KOREA applying
+UN R171 from 2024-09-22.** ⚠️ **Secondary, reached through one CC-BY-4.0 wiki page citing the
+depositary notice (`jjongs2/ash-wiki`, `content/un-r171.md`, 5,342 B, read in bytes).**
+📌 **Two Asian states are among the FIRST appliers of this instrument, not followers of it.** ⇒ The
+"APAC drafts rather than adopts" line was derived from two planes and generalised too early; it is
+**plane-specific, not regional.**
+
+🥇 **And the plane's single most on-plane artefact is written in Chinese.**
+`LUOaini1213/r171-dcas-highway-assist` (MIT) documents its 55 R171 requirements in Mandarin and
+reads the regulation from the EUR-Lex consolidated text. 📌 **A studio staffing an R171 evidence
+engagement should expect the best open reference material on this plane to be non-English — Chinese
+for the harness, Korean for the clause explanation (`ash-wiki`).** 🔴 **This KB has spent
+thirty-four passes searching in English and has no instrument for that.**
+
+**Regional context measured this pass:** **China's C-NCAP protocol** is cited alongside the EU's GSR
+II as the pair of regimes pushing L2 safety functions into every new passenger car. Named APAC
+players: **Toyota, Honda, Denso, Hyundai, Baidu, Pony.ai, aiMotive**. ⚠️ **One research-firm claim
+that "over 30 % of urban transport in major APAC cities could involve autonomous vehicles by 2026"
+is recorded as a speculative projection and should not be repeated to a client.**
+
+🔵 **`G1086-?` CHINA ON THE EDR PLANE remains undischarged for a FOURTH pass** — this pass worked
+R171 rather than `GB 39732`, so nomination 2 of `pase 43` is **carried, not closed.**
+
 #### 📼 2026-12-15 (pase 43) — crash-event recording: **the region that supplies the OS the duty runs on, and the only on-plane DOCUMENTATION artefact on earth.** Regulation is diverging on AI generally and is silent on EDR specifically
 
 **No APAC EDR instrument was established this pass (`G1086-8`).** What was established is that the
@@ -6456,6 +6576,40 @@ global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai
 not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
 ### LATAM
+
+#### 🛞 2026-12-17 (pase 44) — driver control assistance: **no Latin American state applies UN R171, and the regional opportunity is a DIFFERENT instrument on the SAME spine**
+
+🔴 **The placed absence, stated explicitly rather than left as silence:** this pass found **no
+evidence that any LATAM jurisdiction applies UN R171**, and **no LATAM repository on this plane**.
+**That is a measured gap, not an unsearched one** — the regional searches ran and returned
+regulatory material with no DCAS instrument in it. ⚠️ **`P1087-6` (second half) CONFIRMED: LATAM
+inherits this duty rather than supplying the artefact** — though note `pase 40` remains the standing
+counter-example, where LATAM supplied the open artefact instead.
+
+**What the region does have, measured this pass (law-firm sourced):**
+- **Brazil** — **MOVER** industrial policy supports automotive R&D with qualifying domestic
+  development; sectoral regulators are taking the central role on AI rather than one horizontal
+  regulator. A KPMG summary reports automotive AI use accelerating while **fragmented data across
+  chain participants sharply reduces the ability to scale** — which is a traceability problem, i.e.
+  precisely what `P631`'s spine addresses.
+- **Chile** — the most advanced AV rule-making alongside Brazil; a bill would classify **AVs as
+  high-risk AI systems** with risk-management, transparency, cybersecurity and human-supervision
+  duties, and the **new personal-data law** bites directly on profiling and biometrics.
+  🔴 **Driver monitoring is biometric processing, so Chile regulates the DCAS component this KB
+  cares most about — without ever naming DCAS.**
+- **Colombia** — circulation of automated driving systems **up to SAE level 3** is regulated.
+- **Peru** — moving toward specific regulation of electric and hybrid vehicles.
+- Region-wide: **no Latin American state has a mature, harmonised AI regime across sectors.**
+
+🥇 **The opportunity, and it is real rather than consolatory:** `P635` re-points the `P631` spine at
+the **Chilean high-risk-AI draft and data law** instead of R171, and promotes the **DMS component to
+the regulated surface**. 📌 **One spine, four regulatory fronts — which is the argument for building
+it as a schema rather than a checklist.**
+
+🔵 **`G1086-10` CARRIED, THIRD PASS: Brazil's primary register (Diário Oficial, CONTRAN) still does
+not resolve from this session.** Per `pase 43`'s own nomination 4, **three passes of failure is
+evidence about the channel, not about Brazil** — this KB should stop retrying and record it as an
+environment allowance request.
 
 #### 📼 2026-12-15 (pase 43) — crash-event recording: **`P1086-10` REFUTED. Supply is NOT zero, and what the region publishes is aimed at the COURT EXPERT rather than the manufacturer**
 
@@ -8208,6 +8362,79 @@ any of the nine on-plane hits or the six substrate bases. **Stated as a measurem
 ran, not as a claim about the region's capability.**
 
 ### Global
+
+#### 🛞 2026-12-17 (pase 44) — driver control assistance: **the search channel this fleet standardised on is POPULARITY-GATED, and on a new instrument that makes it blind to the only artefact that matters**
+
+🔴🔴🔴 **The finding that should change how every industry in this fleet searches.**
+`github.com/LUOaini1213/r171-dcas-highway-assist` — **MIT**, **2.06 MB**, **55 clause-level UN R171
+requirements**, **775 OpenSCENARIO cases**, the only artefact on this plane that tests the duty —
+returns **`0`** for `repo:… R171`, **`0`** for `DCAS`, and **`0`** for `esmini`, a word that cannot
+be absent from its own build. **GitHub has not indexed its code.** It has **0 stars** and was created
+**2026-10-28**. Meanwhile `search/code "UN R171"` returned **238** hits of mostly prose **and missed
+it entirely.**
+
+📌 **`pase 43` committed this fleet to "search the INSTRUMENT with `search/code`". That law holds for
+the TOKEN and fails for the CHANNEL, and it held last pass only because UN R160 is OLD ENOUGH TO BE
+INDEXED. On a new instrument the only duty-aware code is young and unstarred — exactly what the
+index omits.** The artefact was found by **WebSearch**. 🔧 **`compose/code/p1087-channel-gate` now
+emits a WebSearch query beside EVERY `search/code` query; on this plane that is the difference
+between a populated plane and an empty one.**
+
+⚠️ **And the gate applies to this KB's own audit instruments.** Discharging `pase 43`'s nomination 3
+(the DEVPOST sweep), `filename:DEVPOST.md` over eight rows already in this KB returned **1 hit** —
+`himanshu748/brakebox-qnx`, one of `pase 43`'s three flagship EDR repos, **confirming that pass's
+hackathon claim by file evidence for 1 of 3**. 🔴 **But the seven zeros are UNINFORMATIVE, because an
+unindexed repository returns `0` for every `filename:` query.** ⇒ **Nomination 3 is discharged with
+a qualified result: the sweep only works on indexed repositories, and this KB cannot tell which
+those are without a positive control.**
+
+### 🟢 Nominations for `pase 45` and beyond — ranked by value per hour
+
+1. 🥇🥇 **BUILD THE INDEXED/UNINDEXED CONTROL, because `N395` invalidates an unknown number of this
+   KB's published zeros.** Every `search/code` zero this fleet has published assumed the channel can
+   see the repository. **Cheapest possible instrument: for each repo in a table, run one
+   `repo:owner/name <a word certain to be in it>` query. A zero means NOT INDEXED, not absent.**
+   Run it over this KB's existing tables before adding any new plane.
+2. 🥇🥇 **THE NON-ENGLISH CORPUS, now that it has cost us something measurable.** The best harness on
+   this plane is in Chinese and the best clause explanation is in Korean. **This KB has searched in
+   English for thirty-four passes.** Re-run one past plane with instrument designations plus
+   CJK function terms and measure what was missed.
+3. 🥇 **NAME THE POPULATION TYPE THAT SETS THE UNLICENSED RATE — third point now in hand, and the
+   fleet's bookkeeping does not agree with itself.** This plane: **3/21 = 14.3 % unlicensed**, on a
+   declared population of *tooling and assurance artefacts for a NEW mandated instrument*.
+   🔴 **`pase 43`'s nomination quotes `education` at 41 % and `automotive` at 73 % unlicensed, but
+   `education`'s own pass published 87.0 % LICENSED (⇒ 13.0 % unlicensed) on 23 repos. Those cannot
+   describe the same population.** ⇒ **Before a fourth measurement, RECONCILE THE THREE EXISTING
+   ONES; an instrument built on figures that disagree is worse than no instrument.**
+4. 🔵 **CHINA ON THE EDR PLANE (`GB 39732`) — carried for a FOURTH pass.** Still the best APAC
+   question; this pass worked R171 instead.
+5. 🔵 **CANADA AND MEXICO (`G1086-7`) and BRAZIL'S PRIMARY REGISTER (`G1086-10`), both carried for a
+   THIRD pass.** Per `pase 43`'s own reasoning, the Brazil item should now be filed as a **network
+   allowance request** rather than attempted a fourth time.
+
+### 🟢 Declared in `pase 44` — the complete gap register
+
+- **`G1087-1`** 🔴 **`unece.org` and `eur-lex.europa.eu` both refused** (403 / DNS, verified via
+  `curl` and WebFetch). **No clause of UN R171 was read from a primary source. Thirty-fifth
+  consecutive pass.** Every clause number in this pass reaches the KB through one MIT repository's
+  `requirements.csv` and through secondary press.
+- **`G1087-2`** 🔴 **The 02 series text was not read.** Its adoption (WP.29, June 2026) and content
+  are secondary; `WP.29/2025/65`, `2025/143` and `2025/144` are unread — **a gap the harness author
+  independently declares for himself.**
+- **`G1087-3`** 🔴 **`P1087-5` was unfalsifiable and is recorded as a METHOD DEFECT, not a result.**
+  The DCAS "Category A/B/C/D/E" taxonomy does not exist.
+- **`G1087-4`** ⚠️ **An unknown number of this KB's past `search/code` zeros may be indexing
+  artefacts rather than absences** (`N395`). Scope unmeasured — nomination 1 exists to bound it.
+- **`G1087-5`** 🔴 **No repository on this plane was EXECUTED — 31st consecutive pass. It is policy.**
+  The `r171-dcas-highway-assist` figures quoted here are the author's own reported outputs, read
+  from his README and `requirements.csv`, **not reproduced.**
+- **`G1087-6`** 🔵 **Euro NCAP's Assisted Driving protocol was not read.** v1.1 (Oct 2025) was located
+  as a PDF; the **v1.2 (2026-07)** version the harness cites was not independently confirmed.
+- **`G1087-7`** 🔵 **Canada, Mexico, China (`GB 39732`) and Brazil's primary register all carried.**
+- **`G1087-8`** ⚠️ **`UN R161` / `UN R162` (anti-theft, immobiliser) deliberately NOT worked**, and
+  the reason is published in `compose/predictions_pase44.md`: a market map of open artefacts against
+  the immobiliser duty reads, from the other side, as a parts list for stealing cars. **An exclusion
+  by judgement, recorded so a later pass does not "discover" the hole and fill it.**
 
 #### 📼 2026-12-15 (pase 43) — crash-event recording: **a duty that four regions wrote differently, a decode that one company owns, and an open corpus that is pointed the wrong way**
 

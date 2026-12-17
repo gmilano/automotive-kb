@@ -1,0 +1,9 @@
+{
+  "name": "mandated driver control assistance systems (UN R171 DCAS)",
+  "instruments": ["UN R171", "UNECE R171", "(EU) 2019/2144", "UN R79"],
+  "functions": ["driver control assistance", "lane centering", "adaptive cruise control"],
+  "tokens": ["dcas", "auto", "motor", "placa", "carro", "tesla", "patente",
+             "lane", "vehiculo", "coche", "openpilot"],
+  "corpus_words": ["broadcast", "carrot", "carrossel", "placard", "autoload",
+                   "automation", "autocomplete", "dcase", "vehiculos", "cochem"]
+}

@@ -1,12 +1,56 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-17 (thirty-fourth pass, pase 44 / `p1087`) — the driver-control-assistance agent tier: **the only artefact that implements the duty is INVISIBLE to `search/code`, and this KB committed to `search/code` last pass.** Plus a sealed prediction of ZERO about a taxonomy that does not exist, and `DCAS` found hiding inside `broadcast`
+
+### 1. 🆕 New on this tier
+
+| Artefact | ★ | Licence | Branch | Note |
+|---|---|---|---|---|
+| `github.com/LUOaini1213/r171-dcas-highway-assist` | 0 | **MIT** | `main` | 🥇 **55 clause-level UN R171 requirements, 775 OpenSCENARIO cases, closed-loop in esmini.** Created 2026-10-28, pushed 2026-11-08. **Returns `0` on every in-repo `search/code` query — GitHub has not indexed it** |
+| `github.com/LUOaini1213/dms-distraction-warning-tests` | 0 | **MIT** | `main` | ADDW / DDAW / Euro NCAP 2026 / ASEAN NCAP / NHTSA clauses → requirements → synthetic scenario tests |
+| `github.com/LUOaini1213/r152-aeb-scenario-tests` | 0 | **MIT** | `main` | UN R152 / Euro NCAP CCR in esmini, plus a CAN signal-level layer (DBC, E2E, timeouts) |
+| `github.com/jherrodthomas/LionDriver` | 98 | **MIT** | `liondriver-dev` | Names `UN R79, UN R171 (non-US markets)` at line 185 of an FMEA item definition (25,281 B) |
+
+### 2. 🔴 The channel failure, which is the snapshot's headline
+
+`search/code "UN R171"` → **238**. Head read one by one: a Korean wiki page, two news-digest
+repositories, three personal research logs, and **LLM-generated compliance artefacts**
+(`CLAUDE.md`, `artifacts/01_legal_brief.md`). 🔴 **The three MIT harnesses above are in NONE of the
+238.** They were found by **WebSearch**. ⇒ `N395`.
+
+### 3. 📊 A new artefact class for this tier: the LLM-generated compliance document
+
+`jdai-explore/featdev_AD` (0★, **NONE**, `main`) carries `artifacts/01_legal_brief.md` (**952 B**)
+naming `UN R157, UN R171, UN R155/156, EU AI Act` and asserting *"L2+ Mode (UN R171 DCAS): Driver
+retains legal liability at all times."* `julianmoore918/DriveSimple` (1★, **NONE**) names the
+instrument in a `CLAUDE.md`. 🔴 **Unlicensed, unstarred, machine-written, and increasingly the
+majority of what an instrument-designation search returns on a NEW regulation.** ⚠️ **This KB
+records the class and does not cite its content as fact.**
+
+### 4. ⏸ Non-movement worth recording
+
+`commaai/openpilot` (65,167★, MIT) pushed **today** and still names no instrument: `"R171"` → 0,
+`"type approval"` → 0, `"R79"` → 0. **Thirty-four passes in, the most capable artefact on a mandated
+plane remains entirely silent about the mandate.**
+
+### 5. 🔴 Channel gap this snapshot
+
+`unece.org` and `eur-lex.europa.eu` refused (403 / DNS) — **35th consecutive pass with no primary
+read** (`G1087-1`). **Zero third-party code executed — 31st pass, it is policy.**
+
+### Regions represented this snapshot
+
+**EMEA** (the duty, EU/UNECE) · **APAC** (Japan and Korea apply R171 from 2024-09-22; the harness
+author writes in Chinese) · **North America** (no DCAS mandate; aftermarket) · **LATAM** (no state
+applies R171 — recorded as a placed absence, not silence).
 
 ## 2026-12-15 (thirty-third pass, pase 43 / `p1086`) — the crash-event recording tier: **every open artefact that names UN R160 is a HACKATHON ENTRY FROM THE LAST FIVE WEEKS**, and the only way to find them was to search the INSTRUMENT rather than the FUNCTION
 

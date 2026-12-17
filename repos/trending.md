@@ -1,12 +1,84 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-17 (thirty-fourth pass, pase 44 / `p1087`) — **a four-letter regulator acronym with four unrelated namespaces, one of them the US Department of Defense.** Plus: this KB's own committed search instrument was executed, broke in three places, and the worst break is that a sealed ZERO had no referent
+
+### Movement this period
+
+| Repo | ★ | Licence | Branch | Movement |
+|---|---|---|---|---|
+| `github.com/commaai/openpilot` | 65,167 | MIT | `master` | Pushed 2026-12-17 — the plane's ceiling, and `∞` from the duty |
+| `github.com/carla-simulator/carla` | 14,846 | MIT | `ue58-dev` | Pushed 2026-12-17. ⚠️ **default branch is neither `main` nor `master`** |
+| `github.com/tier4/scenario_simulator_v2` | 158 | Apache-2.0 | `master` | Pushed 2026-12-17 — active platform-tier executor |
+| `github.com/eclipse-score/score` | 117 | Apache-2.0 | `main` | Pushed 2026-12-17 — consortium safety platform |
+| `github.com/eclipse-cloe/cloe` | 48 | Apache-2.0 | `master` | 🟡 **Stale: last push 2026-04-16** |
+
+### 🥇🥇 The noise census — ten tokens, series **`#306`–`#315`**, every row of every head READ
+
+🔧 **Series taken from the SHARED `noise_series_next` field of `globant-kb/rotation.json`, which
+read `306` — NOT from this KB's local maximum of `289`** (discharges `education` `§246-6`: a shared
+counter is read from the shared field, because twelve industries spend it).
+
+| # | Token | Total repos | Head precision (page 1, n=10) | Mechanism, verified in rows |
+|---|---|---|---|---|
+| #306 | `auto` | **1,930,316** | 🔴 **0/10** | **SUBSTRING** — `autoload`, `autocomplete`, `autoprefixer`, `automa`; plus the English prefix `auto-` meaning *self*, not *car*. Head is AutoGPT, autogen, zsh-autosuggestions |
+| #307 | `motor` | 103,356 | 🔴 **0/10 automotive** (5/10 are *a motor*) | **HOMOGRAPH** — an actuator in embedded code (`bldc-motor-control-FOC`, Adafruit shield), a **rocket** motor (`openMotor`), a MongoDB driver, an admin panel, an OS |
+| #308 | `placa` | 7,500 | 🟢 **7/10** | Best Romance token. Noise is **both** mechanisms at once: `placard` ×2 (**substring**) and `placa_lorawan` (**homograph** — `placa` is also a PCB) |
+| #309 | `carro` | 39,496 | 🔴 **0/10** | **SUBSTRING** — `carrot` ×6, `carrossel`, `carrousel`. **The vegetable beats the vehicle outright** |
+| #310 | `tesla` | 40,945 | 🥇 **8/10 — best of ten** | **BRAND-MINTED.** Noise is only `elixir-tesla` (HTTP client, named for Nikola Tesla) and `Tesla-Menu` (a Nintendo Switch overlay) |
+| #311 | `patente` | 1,197 | 🔴 **3/10 plate** | **TRIGRAPH, not homograph** — plate (es-CL: `patentes-chile`), **driving licence** (it: `QuizPatenteB`, `quiz-patente-ab`), and **patent** (`PatentEval`, `patentExaminator`) |
+| #312 | `dcas` | 1,450 | 🔴 **0/10** | **SUBSTRING of `DCASE`** — all ten rows are *Detection and Classification of Acoustic Scenes and Events* |
+| #313 | `lane` | 35,938 | 🟡 **6/10** | Noise is `AzurLaneAutoScript` (**a video game**, and the #1 row) and `OpenLane` (**RTL-to-GDSII chip flow**) |
+| #314 | `vehiculo` | 8,210 | ⚠️ **10/10 precision — and 7/10 rows are ONE USER** | `isairey` supplies seven of ten, all 6★, all one rental-CRUD exercise. **Precision does not measure independence** (`N399`) |
+| #315 | `coche` | 4,307 | 🔴 **3/10** | **SUBSTRING** into `CoChemAgents`, `CoCheLab`, `Cochest`, `cocher` — and **capitalisation hides it** |
+
+### 🔴🔴 `education`'s armed prediction was not falsifiable as written
+
+`education` `§245` armed this pass with these tokens and predicted **`auto` would be "worse than
+`grade`"**, which it measured at **`0/10`**. 🔴 **`auto` is also `0/10`. Nothing can be worse than
+`0/10`: the comparison was against a FLOOR.** On the only axis where the two differ — volume —
+`auto` is **6.1×** `grade` (1,930,316 vs 317,587). 🔧 **A "worse than" prediction against a token
+already at zero precision has to be stated on volume, or it cannot be lost.** ⚠️ **The mechanism
+prediction (`P1087-7`: `auto` fails by SUBSTRING where `grade` failed by COLLOCATION) is
+CONFIRMED, and that half was falsifiable.**
+
+### 🥇 `DCAS` has four namespaces, and two of them are governments
+
+(1) `broa`**`dcas`**`t` — verified at **byte offset 473** of `commaai/openpilot`'s
+`tools/scripts/car/clear_dtc.py` (1,586 B, `sha256 7236387c358c…`). (2) **`DCASE`**, the acoustic-scene
+challenge — 10/10 of `dcas in:name`. (3) 🥇 **the US DoD's Defense Casualty Analysis System** —
+`"DCAS category"` returns exactly **3** hits and **all three are war-casualty data**, read in bytes:
+`"18 combined military deaths before the DCAS category split"`, `"DCAS publishes monthly tables"`.
+(4) bare **`R171`** → **714,752**, because it is a **spreadsheet cell reference and a PCB resistor
+designator**. 📌 **`search/code DCAS` → 55,705,600. That is not a noisy count; it is the absence of
+one.**
+
+### 🔧 The committed instrument was executed and broke in three places
+
+`compose/code/p1086-instrument-gate` self-tested clean (**20 invariants**) and then failed on real
+input: **(1)** it emitted `"UN R171"` and `"UNECE R171"` **twice each** (its own fixture hid this by
+listing only UN-prefixed forms); **(2)** it classified **`openpilot` and `autoware` as
+*regulator*-minted**, making that bucket a catch-all rather than a prediction; **(3)** it has **no
+notion of substring, collocation or homograph** — it filed `autoload` as *regulator* and
+`production-grade` as *unknown*, putting a token and its own noise in different buckets.
+🟢 **Repaired as `compose/code/p1087-channel-gate` (19 invariants, self-test green). Regression:
+17/20 `mint()` verdicts IDENTICAL, 3 changed — `tesla`, `openpilot`, `autoware` → `brand` — which is
+exactly the intended correction.** ⚠️ **Polarity is CONSERVATIVE: the change REMOVES a spurious
+precision warning, so it costs API calls, never data quality.**
+
+### New repos recorded but NOT recommended
+
+`jdai-explore/featdev_AD` (0★, **NONE**), `julianmoore918/DriveSimple` (1★, **NONE**),
+`TUM-AVS/Chat2scenic` (35★, **NOASSERTION**) — recorded as evidence of the LLM-generated-compliance
+class, **not** as anything a studio should build on. `jjongs2/ash-wiki` (0★) is **CC-BY-4.0** —
+genuinely the best *explanation* of R171 on GitHub, and **a content licence, not a software one**.
 
 ## 2026-12-15 (thirty-third pass, pase 43 / `p1086`) — **the regulator's vocabulary is systematically unsearchable, and the engineer's vocabulary is systematically clean.** Plus: my own shell normalisation nearly published a false negative against this KB's own MIT anchor, and the error was 5 bytes
 

@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,45 @@ updated: 2026-12-15
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🛞 New on 2026-12-17 (thirty-fourth pass, pase 44 / `p1087`) — the **driver-control-assistance conformance** category: the platform tier is **the richest this KB has measured on any mandated plane** — and it is a **TEST tier, not a CONFORMANCE tier.** Everything here proves a system behaves; nothing here can say who is accountable
+
+**The pattern this plane breaks.** Previous mandated planes failed at the platform tier by being
+*empty* (`pase 39` AVAS, `pase 40` brake PM), *proprietary* (`pase 43` crash records) or *pointed at
+the wrong party* (`pase 41` ELKS). **This one is populated, permissive, consortium-backed and pushed
+today** — and it still does not serve the duty, for a reason no amount of platform work fixes.
+
+### The platform tier that exists, and is genuinely good
+
+| Platform | ★ | Licence | Branch | What it manages | Customisable for a studio? |
+|---|---|---|---|---|---|
+| `github.com/carla-simulator/carla` | 14,846 | **MIT** | `ue58-dev` | Sensor-realistic closed-loop simulation | 🟢 Yes — the default base for ADAS validation |
+| `github.com/esmini/esmini` | 958 | **MPL-2.0** | `master` | OpenSCENARIO/OpenDRIVE playback | 🟢 Yes — **lightest path to a clause-level test suite**; weak copyleft, so modifications to its own files stay open |
+| `github.com/tier4/scenario_simulator_v2` | 158 | **Apache-2.0** | `master` | Scenario execution + metrics for Autoware | 🟢 Yes |
+| `github.com/eclipse-score/score` | 117 | **Apache-2.0** | `main` | Safety-certified platform substrate | 🟢 Yes — **consortium governance is the asset, not the stars** |
+| `github.com/eclipse-kuksa/kuksa-databroker` | 86 | **Apache-2.0** | `main` | In-vehicle signal brokering (VSS) | 🟢 Yes |
+| `github.com/eclipse-cloe/cloe` | 48 | **Apache-2.0** | `master` | Simulation middleware / test harness glue | 🟡 Yes, but **last pushed 2026-04-16** |
+
+### 🔴🔴 Why a rich platform tier still does not serve this duty
+
+**R171 is addressed to the vehicle manufacturer, at the moment of type approval.** Every platform
+above is a **tool for whoever runs it**. A studio can stand up the finest clause-level regression
+suite in the industry and it produces **evidence**, never **approval** — because approval is an act
+performed by a technical service on a named manufacturer's named vehicle type.
+
+📌 **So the product here is not a test platform. It is a CUSTODY-AND-TRACEABILITY product**: the
+thing that maps a clause of R171 to a requirement, a requirement to a scenario, a scenario to a run,
+and a run back to the clause — **with the manufacturer's name on it.** The one artefact on this
+plane that does exactly that round trip (`LUOaini1213/r171-dcas-highway-assist`, MIT) is a personal
+project with **0 stars**, and it is the correct architectural reference anyway. 🟢 **That is the
+genuinely short list this category has: a 2 MB MIT repository and six excellent tools it can sit on.**
+
+### ⚠️ Declared on this section
+
+`unece.org` and `eur-lex.europa.eu` are both refused by this session's network policy, so **no
+clause text was read from a primary source** (`G1087-1`). The clause numbers quoted here reach this
+KB through one MIT repository's `requirements.csv` and through law-firm and trade press. 🔴 **No
+figure in this section may be placed in front of a client as the state of the law.**
 
 ## 📼 New on 2026-12-15 (thirty-third pass, pase 43 / `p1086`) — the **crash-record retrieval** category: **the platform tier is a PROPRIETARY MONOPOLY that regulation does not require and does not forbid.** The open tier does not exist, and the thing a studio would build is not a decoder but a CUSTODY SYSTEM
 

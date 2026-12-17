@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,69 @@ updated: 2026-12-15
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🛞 Added 2026-12-17 (**thirty-fourth pass**, pase 44 / `p1087`) — **Layer AQ: the driver-control-assistance substrate.** The layer is **large, permissive, actively pushed and complete at every tier** — and the duty still has no supplier, because **every tier belongs to a party the regulation does not address**
+
+**What the duty needs:** a DCAS that can be shown, at type approval, to keep the driver engaged,
+to stay inside declared system boundaries, to cap its own longitudinal authority at **5 m/s²**
+(R171 §2.16, which excludes AEB), and to sit on a vehicle already fitted with **AEBS plus LDWS or
+LDPS** (R171 §5.1.5). ⚠️ **Secondary sourcing throughout (`G1087-1`).**
+
+### The substrate — ten bases, `21/21` URLs `ls-remote`-verified
+
+| Base | ★ | Licence | Branch | Tier it occupies | Distance to the duty |
+|---|---|---|---|---|---|
+| `github.com/commaai/openpilot` | 65,167 | **MIT** | `master` | The function | 🔴 `∞` — **aftermarket; R171 binds the manufacturer** |
+| `github.com/carla-simulator/carla` | 14,846 | **MIT** | `ue58-dev` | Simulation | Near — but simulates, never attests |
+| `github.com/autowarefoundation/autoware` | 12,324 | **Apache-2.0** | `main` | Full autonomy | Far — one level **above** DCAS |
+| `github.com/commaai/opendbc` | 3,672 | **MIT** | `master` | Bus dictionary | Essential and silent on duty |
+| `github.com/commaai/panda` | 1,719 | **MIT** | `master` | Interface HW/FW | Essential and silent on duty |
+| `github.com/fzi-forschungszentrum-informatik/Lanelet2` | 986 | **BSD-3-Clause** | `master` | Map / ODD | 🟢 **The closest thing to a machine-readable system boundary** |
+| `github.com/esmini/esmini` | 958 | **MPL-2.0** | `master` | Scenario player | 🟢 Near — the one harness on the plane runs here |
+| `github.com/COVESA/vehicle_signal_specification` | 454 | **MPL-2.0** | `master` | Signal vocabulary | Mid — a shared name for every signal R171 cares about |
+| `github.com/tier4/scenario_simulator_v2` | 158 | **Apache-2.0** | `master` | Test executor | Near |
+| `github.com/eclipse-score/score` | 117 | **Apache-2.0** | `main` | Safety platform | 🟢 **Consortium-backed; the star count understates it** |
+
+### 🥇🥇 The order holds for the fifth consecutive plane, and this time it reaches zero
+
+`pase 41` measured `64,383 → 3,647 → 17 → 6`. `pase 42` measured `3,483 repos / 1,322★` against
+`16 / 2★`. `pase 43` measured the same shape. **This plane:**
+
+```
+65,167★  openpilot            performs the function, cannot be approved
+14,846★  carla                simulates it
+12,324★  autoware             overshoots it
+ 3,672★  opendbc              carries its signals
+   986★  Lanelet2             describes its boundaries
+   117★  eclipse-score/score  would certify it
+    98★  LionDriver           names the instrument in an FMEA
+     0★  r171-dcas-highway…   TESTS IT, CLAUSE BY CLAUSE
+     —   the duty itself      no supplier
+```
+
+🔴 **Fifth confirmation: star count runs INVERSELY to proximity to the duty, and the artefact
+closest to the duty has exactly zero stars.** 📌 **The inversion is now so reliable across five
+planes that this KB should treat a high star count on a mandated plane as EVIDENCE OF DISTANCE.**
+
+### 🔴 The licence census, and why its headline figure should not be quoted alone
+
+Licences read from `license.spdx_id` across the full 21-row on-plane population:
+**15 permissive** (11 MIT, 5 Apache-2.0 — counting `carla-runner`; 1 BSD-3-Clause),
+**2 MPL-2.0** (weak copyleft — `esmini`, VSS), **1 CC-BY-4.0** (`ash-wiki`, *content, not software*),
+**3 NOASSERTION/NONE**.
+
+🔴🔴 **`P1087-8` (sealed: permissive share ≥ 70 %) reads CONFIRMED at `15/21 = 71.4 %` — and the
+confirmation is worthless, because I never fixed the denominator before sealing it.** The same
+plane, cut three defensible ways: **`15/21 = 71.4 %`** (all rows) · **`15/20 = 75.0 %`** (software
+rows, excluding the CC-BY wiki) · **`15/18 = 83.3 %`** (rows carrying any licence at all).
+🔴 **And earlier in this very pass, before the platform tier was searched, the identical plane read
+`11/17 = 64.7 %` — BELOW the sealed threshold. The figure crossed 70 % because I kept searching,
+not because anything about the world changed.**
+🔧 **Per `education` `§238`, the granularity is published beside the rate: `n=21`, so one
+repository moves this number by `4.8` percentage points.** ⇒ **Third consecutive pass in which the
+single sealed FIGURE is the defective prediction, and this time the defect is not a borrowed floor
+(`§242`) but an UNDEFINED DENOMINATOR. `education`'s law — seal shapes and orders, not figures —
+now has two distinct failure mechanisms behind it.**
 
 ## 📼 Added 2026-12-15 (**thirty-third pass**, pase 43 / `p1086`) — **Layer AP: the crash-record substrate.** The layer is permissive, mature and well-starred, and **it stops one step short of the duty every time** — it moves bytes off the vehicle and never interprets a manufacturer's record
 
