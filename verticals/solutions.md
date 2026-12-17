@@ -15,6 +15,36 @@ updated: 2026-12-17
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🛣️ New on 2026-12-17 (thirty-fifth pass, pase 45 / `p1088`) — the **ALKS type-approval conformance** category: **the platform tier does not exist, and the thing that stands where it should be is a SIMULATOR OWNED BY THE TEST-TOOL VENDORS.** What a client needs is a grant-provenance ledger, and nobody sells one
+
+**Measured, not assumed.** The search was for a customisable *platform* on this plane — an ALKS
+conformance manager, the way Odoo is an ERP or OpenMRS is an EMR. **There is none.** What exists is
+a **test-execution layer** (esmini, OpenSCENARIO tooling) and a **scenario corpus** (BMW, RWTH).
+Neither can answer the question a type-approval file must answer: *who is accountable, under which
+clause, on which build?*
+
+### What to start from instead — a genuinely short list, and one of the four cannot be used
+
+| Platform | Repo / product | Licence | Customisable into | 🔴 The catch |
+|---|---|---|---|---|
+| Scenario execution | [esmini/esmini](https://github.com/esmini/esmini) | MPL-2.0 | An Annex 3 regression runner with the ALKS controller already in-tree | Modified controller files must be published (file-level copyleft) |
+| Standard validation | [RA-Consulting-GmbH/openscenario.api.test](https://github.com/RA-Consulting-GmbH/openscenario.api.test) | **Apache-2.0** | The schema gate in a conformance pipeline | Validates the *format*, never the *duty* |
+| Lane/ODD topology | [fzi-forschungszentrum-informatik/Lanelet2](https://github.com/fzi-forschungszentrum-informatik/Lanelet2) | **BSD-3-Clause** | An ODD-boundary service: is this stretch a divided carriageway? | Says nothing about R157; the mapping is yours to build |
+| Regulator reference | [ec-jrc/JRC-FSM](https://github.com/ec-jrc/JRC-FSM) | 🔴 **NONE** | *Nothing — it cannot be used* | **No grant. 8 licence paths probed, 8× HTTP 404** |
+
+### 🥇 The product that is missing, and this plane names it precisely
+
+Not a decoder (`pase 43`), not a zone manager (`pase 42`) — **a GRANT-PROVENANCE LEDGER.** On this
+plane the conformance artefacts are reused across institutes, OEMs and simulators, and **the reuse is
+declared in source comments rather than in licence metadata**. The deliverable is a service that,
+for every file in a type-approval evidence bundle, records *where it came from, under what grant, and
+whether that grant actually exists.* **This pass found a 958★ artefact reusing code from an
+unlicensed regulator repository, by reading a comment.** No platform on the market does that read.
+
+⚠️ **Declared on this section:** no platform vendor was contacted and no commercial ALKS conformance
+suite (dSPACE, IPG, Vector) was priced or trialled — those are closed products and this session has
+no access (`G1088-5`). The claim is *"no OPEN platform exists"*, not *"no platform exists"*.
+
 ## 🛞 New on 2026-12-17 (thirty-fourth pass, pase 44 / `p1087`) — the **driver-control-assistance conformance** category: the platform tier is **the richest this KB has measured on any mandated plane** — and it is a **TEST tier, not a CONFORMANCE tier.** Everything here proves a system behaves; nothing here can say who is accountable
 
 **The pattern this plane breaks.** Previous mandated planes failed at the platform tier by being

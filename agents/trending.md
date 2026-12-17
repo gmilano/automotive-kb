@@ -8,6 +8,44 @@ updated: 2026-12-17
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-17 (thirty-fifth pass, pase 45 / `p1088`) — the ALKS agent tier: **the duty-aware code was found by a SHELL QUOTING BUG, not by the instrument this KB committed one pass ago.** A phrase query returns the documentation; an AND-of-words query returned the implementation. Plus `dssad` censused and it is not a word in any language — it is **keyboard mash**
+
+### 🥇🥇🥇 The channel law gains a third axis: MORPHOLOGY
+
+`pase 43` ruled *search the INSTRUMENT, not the FUNCTION*. `pase 44` ruled *`search/code` is
+POPULARITY-GATED, so pair every query with WebSearch*. **Both were right and both missed this.**
+
+`esmini/esmini` — **958★, pushed two days ago, anything but obscure** — contains
+`ControllerALKS_R157SM.cpp` and `ControllerECE_ALKS_RefDriver.cpp`. Measured today, same session,
+same repository:
+
+| Query form | Query | `total_count` | items returned | Found the controller? |
+|---|---|---|---|---|
+| phrase | `repo:esmini/esmini "minimum risk"` | **0** | 0 | 🔴 no |
+| phrase | `repo:esmini/esmini "transition demand"` | **0** | 0 | 🔴 no |
+| phrase | `repo:esmini/esmini "minimum risk manoeuvre"` | **0** | 0 | 🔴 no |
+| AND-of-words | `repo:esmini/esmini minimum risk` | **6** | 6 | 🥇 **yes — both controller files** |
+| control (should hit) | `repo:esmini/esmini OpenSCENARIO` | 327 | 3 of 327 | n/a, channel proven live |
+
+📌 **The law (`N404`): a regulator writes PROSE and a programmer writes SYMBOLS.** The duty is named
+in this code as `ALKS_R157SM` and `ECE_ALKS_RefDriver` — **identifiers**, concatenated, no spaces —
+so a quoted phrase for the regulator's words cannot match it, however famous the repository is.
+**Phrase search finds documentation. Symbol search finds implementations.**
+
+🔴 **And the honest provenance: I did not design that query.** My first census loop interpolated the
+term without inner quotes, so `"minimum risk"` silently became `minimum risk`. **The bug outperformed
+the instrument.** It was caught only because debt 6 forced me to *list the items* instead of
+publishing the count — and in this instance the count that would have been wrong (0) was produced by
+the *correct* query, while the accidental one was right.
+
+### Regions represented this snapshot
+
+**EMEA 5** (esmini/Sweden-VTI partners, JRC/Italy-Ispra, BMW/Germany, RWTH Aachen/Germany,
+Virtual Vehicle/Austria) · **North America 2** (openpilot, automotive-skills-suite) · **APAC 0** ·
+**LATAM 0**. 🔴 **APAC and LATAM supply NOTHING to this plane and that is written down rather than
+left silent** (`G1088-4`) — APAC's involvement is as a *regulator* (Japan co-chaired the 2026 ADS
+standard), not as a supplier of open artefacts.
+
 ## 2026-12-17 (thirty-fourth pass, pase 44 / `p1087`) — the driver-control-assistance agent tier: **the only artefact that implements the duty is INVISIBLE to `search/code`, and this KB committed to `search/code` last pass.** Plus a sealed prediction of ZERO about a taxonomy that does not exist, and `DCAS` found hiding inside `broadcast`
 
 ### 1. 🆕 New on this tier

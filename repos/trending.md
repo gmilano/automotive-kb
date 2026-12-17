@@ -8,6 +8,34 @@ updated: 2026-12-17
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-17 (thirty-fifth pass, pase 45 / `p1088`) — **the noise census found a class that is not language at all: KEYBOARD MASH.** Plus the token I sealed as the cleanest scored 0/10, the token I sealed as a substring of English failed by a different mechanism entirely, and `brand-minted` is refuted as a predictor of precision
+
+### 🥇🥇 The noise census — ten tokens, series **`#316`–`#325`**, every row of every head READ
+
+🔴 **The series is `#316`–`#325`, NOT `#306`–`#315` as the shared field implied.** `pase 44` spent
+`#306`–`#315` at 18:58 today and never wrote the shared counter back. See `N401`.
+
+| # | Token | Raw count | Head precision | Mechanism — and every head row was read |
+|---|---|---|---|---|
+| #316 | `alks` | **262** | 🟡 **3/10** | 🔴 **NOT the mechanism I sealed.** Zero head rows are English words containing `alks`. The noise is **ACRONYM COLLISION with a cloud-credential tool**: `Cox-Automotive/alks-*` ×4 (ALKS = *AWS Labs Key Service*) + `tuxpower/ALKS` (*Air Lift Key Services*). **4 of 10 rows are one owner, and that owner is an AUTOMOTIVE company shipping an AWS tool** |
+| #317 | `odd` | 46,444 | 🔴 **0/10** | Three mechanisms at once: **substring** (`oddball`, `oddish`, `oddt`, `oddworks`), the **English adjective** (`is-odd` ×2, `is-odd-ai`), and **betting odds** (`OddsHarvester`). Not one row is an Operational Design Domain |
+| #318 | `mrm` | 9,021 | 🔴 **0/10** | **ACRONYM-vs-ACRONYM**: `mRMR` (minimum-Redundancy-Maximum-Relevance) ×2 is itself an initialism with the same opening. Plus substring (`mrml`, `mrmime`, `mrmath`, `mrmc`) |
+| #319 | `dssad` | **64** | 🔴 **0/10** | 🥇🥇 **NEW CLASS FOR THE FLEET — KEYBOARD MASH.** `dssad` sits on the QWERTY home row beside `asdasd`/`dsadsa`. Head rows: `wccc33/dssad`, `eriizumii/dssad`, `123456789090990909/dssad`, `jshsbsvsgsgsg/dssad`, `RIDGIK/dssad` (description: `asdasd`). **It is not a word in any language, so no linguistic or domain stop-list can remove it** |
+| #320 | `handover` | 4,493 | 🔴 **0/10** | **TRUE HOMOGRAPH across three technical domains**: robotics (`NVlabs/handover-sim` ×2, human-to-robot), telecoms (LEO satellite, 5G slice ×3), project management. The R157 sense is absent from the head |
+| #321 | `takeover` | 4,382 | 🔴 **0/10** | **INFOSEC homograph** — subdomain/MX/DNS takeover ×5, plus `marcan/takeover.sh` (7,335★, reinstalls Linux over SSH) |
+| #322 | `drivepilot` | **27** | 🔴 **0/10** | 🥇 **REFUTES `brand-minted ⇒ clean`.** Rows are Google **Drive** tools (`RAG over your google drive`, `Google Drive API`), a driving-instructor marketplace, an inDrive assistant. **Zero are Mercedes DRIVE PILOT** |
+| #323 | `carril` (es: *lane*) | 1,509 | 🔴 **1/10** | **SURNAME substring** — `Carrilho`, `Carrillo`, `Carril` as family names fill 8 of 10. Only `CarrilBiciCadiz` (a bike lane) is on-function |
+| #324 | `faixa` (pt: *lane/stripe*) | 635 | 🟢 **5/10 on FUNCTION, 0/10 on PLANE** | **Best Romance token — and it needs both numbers.** 5 rows are line-following robots (`SegueFaixa`, `robo-seguidor-faixa`, `detector_de_faixas_na_pista`): genuinely lane-keeping, at hobby scale, **none within 1,000 km of a type approval**. Polysemy: lane, stripe, CEP **range** ×2, age **bracket** |
+| #325 | `zorplak` 🧪 | **0** | n/a — **true zero** | Negative control, declared in the sealed envelope before use and checked for meaning in English, Spanish and Portuguese first. **The instrument can return zero**, so every non-zero above is signal |
+
+### 🔴 The channel gap this snapshot, and it is 85,000-fold
+
+`alks` returns **262** on `search/repositories` and **22,380,544** on `search/code`. `dssad` returns
+**64** against **60,032**. 📌 **The same token is four-figure-clean on one channel and eight-figure
+garbage on the other**, so a count is meaningless until its channel is named beside it. The `search/code`
+figures are reported here **as measured and as unusable** — no head of 22 million was read, and none
+is claimed.
+
 ## 2026-12-17 (thirty-fourth pass, pase 44 / `p1087`) — **a four-letter regulator acronym with four unrelated namespaces, one of them the US Department of Defense.** Plus: this KB's own committed search instrument was executed, broke in three places, and the worst break is that a sealed ZERO had no referent
 
 ### Movement this period

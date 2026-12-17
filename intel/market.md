@@ -10,6 +10,27 @@ updated: 2026-12-17
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🛣️ What changed on 2026-12-17 — thirty-fifth pass (pase 45 / `p1088`, the **mandated automated lane keeping (UN R157 ALKS)** plane: **the first plane in this KB where the duty's reference implementation is THE REGULATOR'S OWN CODE AND IT CARRIES NO LICENCE AT ALL** — the seventeenth gate type, and the first that is a property of the SUPPLY rather than of the duty, the artefact or the party; plus the newest global ADS regulation makes that unlicensed repository's metric its legal test, and a fleet-procedure failure measured from outside the pass that caused it)
+
+**The market centre of this plane is a 958★ MPL-2.0 simulator that carries the ALKS controller in
+its tree.** The regulator's own models sit at 14★ with **no grant**. The commercially binding fact
+is not the gate on the duty — it is that **the newest global instrument (WP.29, adopted 2026-06-24)
+makes "at least equivalent to a competent human driver" the safety test, and the reference
+implementation of human-driver benchmark models is the unlicensed repository** (`N408`).
+
+| Layer | Who holds it | Licence | What a studio can actually do |
+|---|---|---|---|
+| Scenario execution + ALKS controller | [esmini/esmini](https://github.com/esmini/esmini), 958★ | MPL-2.0 | Build on it; keep tuning out of the controller file |
+| The regulator's reference models | [ec-jrc/JRC-FSM](https://github.com/ec-jrc/JRC-FSM), 14★ | 🔴 **NONE** | **Nothing.** No grant exists |
+| Annex 3 scenario corpus | BMW AG (`openMSL`, 127★), RWTH Aachen (11★) | MPL-2.0 / **MIT** | Reuse freely; the MIT set is the unencumbered one |
+| ODD / lane topology | FZI (`Lanelet2`, 986★) | **BSD-3-Clause** | The one base safe to embed in client product |
+| Commercial conformance suites | dSPACE, IPG, Vector | closed | Not accessible from this session (`G1088-5`) |
+
+🔴 **Permissive share of the eight-base substrate: 3 of 8 (37.5 %)** — and the cause is the
+**publisher**, not the artefact class: European research institutes and OEMs reach for MPL-2.0 and
+institutional defaults, not `npm init`. **`education` `§242`'s "tooling ships permissive" does not
+transfer to an institute-seeded layer.**
+
 ## 🛞 What changed on 2026-12-17 — thirty-fourth pass (pase 44 / `p1087`, the **mandated driver control assistance (UN R171 DCAS)** plane: **the first plane in this KB where the duty's only real implementation is INVISIBLE TO THE SEARCH CHANNEL THIS KB COMMITTED TO ONE PASS AGO.** The gate is the **PARTY and the MOMENT** — R171 binds the vehicle manufacturer at type approval, and open source is never that party; plus a sealed prediction of **zero** about a taxonomy that **does not exist**, and a four-letter acronym with **four namespaces, two of them governments**)
 
 **The regulated quantity on this plane is a RELATIONSHIP, not a measurement** — not a freeze frame
@@ -1736,6 +1757,26 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 🛣️ Mandated automated lane keeping (ALKS) — North America (added 2026-12-17, thirty-fifth pass, pase 45)
+
+**There is no UN R157 in the United States — and that is the opportunity, not the gap.** The US is
+not a 1958 Agreement party, so ALKS arrives through **FMVSS exemptions and rulemaking** instead.
+Measured this pass: NHTSA's **AV Framework** (three stated principles — safety of ongoing
+operations, removing regulatory barriers, enabling commercial deployment); a **first-of-its-kind
+commercial exemption to Zoox** covering requirements in **eight FMVSS** and permitting up to
+**2,500 vehicles/year**; an **interim final rule of 2026-07-31** allowing a temporary FMVSS exemption
+to reach vehicles **manufactured before the exemption was granted**; and two **NPRMs of 2026-03-16**
+on applying the FMVSS to ADS vehicles without manual controls, with a June 2026 proposal to drop the
+**manual brake control** requirement while keeping braking performance under **FMVSS 135**.
+
+📌 **Commercially: an EMEA R157 evidence bundle does not transfer, but the ODD and scenario corpus
+underneath it does.** Mercedes-Benz certified DRIVE PILOT in **Nevada** and targets California — a
+state-by-state path, under a federal patchwork commentators still expect NHTSA to preempt.
+⇒ **Sell the portable half** (`P638` ODD service, `P639` Annex 3 runner) **and re-attest the clause
+layer per jurisdiction** (`P640`). 🔴 **Date caution:** secondary sources on the 2026 NHTSA actions
+carry mutually inconsistent dates; only the Federal Register items above were corroborated, and
+`federalregister.gov` was not fetched this pass (`G1088-1`).
+
 #### 🛞 2026-12-17 (pase 44) — driver control assistance: **there is no DCAS mandate here at all, so the entire plane converts from a compliance sale into a LIABILITY sale** — and that is the larger market, not the smaller one
 
 **The duty does not exist in North America.** UN R171 is a 1958-Agreement instrument; the United
@@ -3189,6 +3230,25 @@ for Automotive Innovation pressing California to revise requirements **effective
 (carried forward).**
 
 ### EMEA
+
+#### 🛣️ Mandated automated lane keeping (ALKS) — EMEA (added 2026-12-17, thirty-fifth pass, pase 45)
+
+**EMEA holds the instrument, the first approval and essentially the entire open supply.** Germany's
+**KBA** granted Mercedes-Benz DRIVE PILOT system approval under **UN R157 on 2021-12-09** — the
+world's first internationally valid L3 system approval — introduced in Germany in **May 2022**.
+**(EU) 2022/1426** supplies the EU ADS type-approval route.
+
+**Open supply is EMEA-resident and institute-seeded:** esmini (Sweden, *partners of Simulation
+Scenarios*), **EC JRC** (Ispra, Italy — and **unlicensed**), **BMW AG** (the Annex 3 corpus),
+**RWTH Aachen** (MIT), **FZI Karlsruhe** (Lanelet2, BSD-3-Clause), **Virtual Vehicle** (Austria,
+unlicensed). **Five of seven suppliers on this plane are European public research bodies or OEMs.**
+
+🥇 **The opportunity is the grant-provenance ledger (`P636`), and EMEA is where it must be sold**,
+because EMEA is where the reuse happened: a 958★ simulator declares in a source comment that it
+reused code from the Commission's own unlicensed repository. **A European OEM's type-approval file is
+the document that cannot afford that ambiguity.** 🔴 **`eur-lex.europa.eu` is refused by this
+session's network policy (36th consecutive pass), so every clause and date here is secondary
+(`G1088-1`) and must be re-verified against primary text before client use.**
 
 #### 🛞 2026-12-17 (pase 44) — driver control assistance: **the duty lives here, the binding is INDIRECT, and the question a client actually has is retrospective**
 
@@ -4911,6 +4971,30 @@ than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 
 
 ### APAC
 
+#### 🛣️ Mandated automated lane keeping (ALKS) — APAC (added 2026-12-17, thirty-fifth pass, pase 45)
+
+🔴 **This section exists to record a REFUTATION of my own sealed prediction, and the correction cuts
+against the fleet's standing law too (`N410`).** I sealed *"APAC adopted first and alone under
+R157"*, deliberately reversing the `pase 41/43/44` finding that *APAC drafts rather than adopts*.
+**Both are too coarse.** Japan was first **in time** — Honda **Sensing Elite** — but a concordant
+source states its **MLIT approval did not carry UN R157 credentials**; it predates the regulation's
+entry into force. The first **R157** credential is EMEA's (KBA, 2021-12-09).
+
+📌 **The accurate law: APAC ADOPTED EARLY UNDER A DOMESTIC INSTRUMENT, so the type approval exists
+and the R157 credential does not.** ⇒ **An APAC L3 engagement cannot reuse an EMEA R157 conformance
+package — not for want of maturity, but because it is a different instrument.** That is a billable
+distinction and it is the reason `P640` exists.
+
+**APAC is the regulatory centre of the next instrument, not a follower:** Japan **co-chaired** the
+WP.29 work adopting the **first global ADS regulation on 2026-06-24**, backed by the US, China, EU,
+Japan, Canada and the UK; **China co-developed** the Global Technical Regulation and describes it as
+the basis for national L3/L4 standards it is drafting. Also recorded: Japan reportedly plans to
+extend **vehicle recall liability to AI software developers** (Nikkei, relayed secondary) — which
+would make the grant-provenance ledger (`P636`) a *liability* artefact in Japan, not merely a
+hygiene one. **Toyota** took a ~1 % stake in Tier IV (June 2026) with L4 e-Palette shuttles planned
+by FY2027; **Nissan/Wayve/Uber** signed an MOU (March 2026) for a Tokyo pilot.
+🔴 **APAC supplies ZERO open artefacts to this plane** (`G1088-4`) — its contribution is instruments.
+
 #### 🛞 2026-12-17 (pase 44) — driver control assistance: **APAC APPLIES the instrument rather than drafting its own, which REFUTES this KB's standing regional prediction**
 
 🔴🔴 **`P1087-6` (first half) REFUTED.** `pase 41` and `pase 43` both found APAC **drafting** its own
@@ -6576,6 +6660,27 @@ global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai
 not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
 ### LATAM
+
+#### 🛣️ Mandated automated lane keeping (ALKS) — LATAM (added 2026-12-17, thirty-fifth pass, pase 45)
+
+**LATAM inherits this duty rather than supplying it — the second clause of `P1088-6`, and it holds.**
+No LATAM jurisdiction has an ALKS instrument. What exists is **ADAS safety mandates**: Brazil's
+**CONTRAN Resolution 910/2022** requires **ESC and AEB** on new vehicles (deadline reported as 2024,
+secondary). Autonomous driving is governed **indirectly**, through the **Brazilian Traffic Code** and
+the National Traffic Council, with testing proceeding under **case-by-case authorisations** rather
+than a dedicated AV law. **Brazil's AI bill `PL 2338/2023`** is still in Congress and would, if AVs
+are classed high-risk, impose risk-management, transparency, cybersecurity and human-supervision
+duties. **Mexico has no federal AV framework**; each state may set its own rules, which one source
+calls *"a complicated legal mosaic"*, and no Mexican AI bill had been enacted as of early 2026.
+
+🟢 **The supply exception, and it is real:** **Tecnológico de Monterrey** unveiled a public-use
+autonomous vehicle *developed entirely in the region*, with Monterrey targeting testing before the
+**2030 World Cup**. Also recorded: autonomous buses in São Paulo, autonomous EVs in Chilean mining
+zones, driverless taxi work in Buenos Aires. 📌 **`pase 40` remains the fleet's standing
+counter-example (LATAM supplying rather than inheriting), so "LATAM inherits" is a finding about THIS
+plane, not a regional law.** ⇒ **The engagement shape is ADAS-mandate conformance (ESC/AEB) plus
+ODD services, not R157 type approval.** 🔴 **CONTRAN primary text not read (`G1088-1`); market
+figures seen were vendor forecasts and are deliberately not carried.**
 
 #### 🛞 2026-12-17 (pase 44) — driver control assistance: **no Latin American state applies UN R171, and the regional opportunity is a DIFFERENT instrument on the SAME spine**
 
@@ -8362,6 +8467,82 @@ any of the nine on-plane hits or the six substrate bases. **Stated as a measurem
 ran, not as a claim about the region's capability.**
 
 ### Global
+
+#### 🛣️ Mandated automated lane keeping (ALKS) — Global (added 2026-12-17, thirty-fifth pass, pase 45)
+
+**One instrument now sits above all four regions, and it was adopted five months ago.** WP.29
+adopted the **first global regulation for Automated Driving Systems on 2026-06-24** (199th session,
+Geneva) as **two instruments at once** — a **UN Regulation** under the 1958 Agreement and a **Global
+Technical Regulation** under the 1998 Agreement — together with ~**90 amendments** to existing
+regulations covering vehicles **without conventional driver controls**. Backing is reported from the
+**US, China, EU, Japan, Canada and the UK**, which is the widest instrument this KB has recorded.
+Its safety criterion: **"at least equivalent to that of a competent human driver."**
+
+🥇🥇 **The Globant-relevant consequence, and it is the pass's commercial headline:** that criterion
+is a **comparison against a human driver model**, and the reference implementation of human-driver
+benchmark models for this exact regime is **`ec-jrc/JRC-FSM` — which grants no rights to anybody**
+(`N405`, `N408`). ⇒ **The newest global safety test has an open reference implementation that nobody
+is licensed to use**, and the one executable derivative (`esmini`) reaches it through a reuse
+declared only in a source comment.
+
+⚠️ **`N409` — entry into force is CONFLICTING and is not resolved here:** one source says
+~one month after adoption / **late July 2026**, another **~January 2027**. `unece.org` is refused by
+this session's network policy. **The adoption date (2026-06-24) is concordant across five sources
+and is the only date carried forward.** Nothing in this section is client-ready law until primary
+text is read.
+
+### 🔴 Declared in `pase 45` — the complete gap register
+
+| Gap | What could not be established | Why | Consequence, stated |
+|---|---|---|---|
+| `G1088-1` | **All clause text and every date** — R157 clauses, (EU) 2022/1426, the 2026 ADS regulation, CONTRAN 910/2022, the NHTSA items | `unece.org`, `eur-lex.europa.eu`, `federalregister.gov` refused by network policy — **36th consecutive pass** | **No date or clause from this pass enters client material as law in force.** The MRM bounds (4.0 m/s², 10 s, 4 s, >5.0 m/s²) are attested from **concordant secondary sources only** |
+| `G1088-2` | Whether `esmini`'s reuse of `JRC-FSM` is lawful | Requires counsel, not research. The **fact pattern** is established (esmini's own header + 8× HTTP 404) | Published as a **legal-review item**, explicitly not as an infringement claim |
+| `G1088-3` | Whether `ControllerALKS_R157SM.cpp` actually **passes** Annex 3 | **No repository was executed — 16th consecutive pass.** Policy, not oversight | Constants (`br_min_ 4.0`, `br_max_ 6.0`) are **read, not run**. `P639` is designed, not demonstrated |
+| `G1088-4` | Any APAC or LATAM **open artefact** on this plane | Searched; none found | **Written down rather than left silent.** APAC contributes instruments, LATAM inherits the duty |
+| `G1088-5` | Commercial ALKS conformance suites (dSPACE, IPG, Vector) | Closed products, no access | The claim is **"no OPEN platform exists"**, never "no platform exists" |
+| `G1088-6` | Repair of the twelve stale `globant-kb` mirrors (`N402`) | Out of scope for an automotive pass | Declared; anything compiled from `globant-kb` serves **July 2026** data |
+| `G1088-7` | `P1088-1`'s referent (per-industry local noise maxima) | The mirrors hold no noise tables; the other 11 KBs are separate repositories not attached to this session | **`P1088-1` is VOID, not refuted** (`N403`) |
+
+### 🎯 The sealed-prediction scoreboard for `pase 45` — 3 confirmed, 1 void, 4 refuted
+
+Envelope sealed before the first search: `compose/predictions_pase45.md`, **9,120 B**,
+`sha256 d839d59960582d73`.
+
+| Prediction | Verdict | What actually happened |
+|---|---|---|
+| `P1088-1` shared-counter failure is systemic | ⚪ **VOID** | Referent does not exist — the mirrors hold no noise tables (`N403`) |
+| `P1088-2` the map/ODD corpus outsupplies the instrument | 🟢 **CONFIRMED** | Lanelet2 986★ BSD-3, esmini 958★, OpenDRIVE 230★ vs openMSL 127★, JRC 14★, RWTH 11★ — **and it undersold itself: the duty-aware implementation turned out to live INSIDE that corpus** |
+| `P1088-3` stars run inversely to proximity to duty | 🟢 **CONFIRMED** | 2,877 → 958 → 127 → 14 → 7 → 6. **Sixth consecutive plane**, and the regulator is now at the bottom |
+| `P1088-4` gate = PARTY / DURATION | 🔴 **REFUTED** | The seventeenth gate type is **THE MISSING GRANT**, a property of the supply. Duration never became the binding constraint |
+| `P1088-5` no repo encodes the MRM bound | 🔴 **REFUTED** (attestation passed first) | Referent attested (4.0 m/s² aim, 10 s earliest start). Then `esmini` was found carrying `br_min_(4.0)`/`br_max_(6.0)` in a model class literally named `Regulation` |
+| `P1088-6` APAC adopted first and alone under R157 | 🔴 **REFUTED** (clause 1) / 🟢 confirmed (clause 2) | First R157 credential is **EMEA** (KBA 2021-12-09). APAC adopted early under a **domestic** instrument. LATAM inherits, as predicted |
+| `P1088-7` `alks` fails by English substring; `dssad` cleanest | 🔴 **REFUTED on both** | `alks` fails by **acronym collision** (Cox Automotive's AWS tool); `dssad` scored **0/10** as **keyboard mash**. `odd` was not the worst ever either (46,444 vs `auto`'s 1,930,316) |
+| `P1088-8` 🎲 **the one figure** — fewer than 10 repos name R157/ALKS and survive a read | 🟢 **CONFIRMED** | **7** artefacts survive a read |
+
+🥇🥇 **And the scoreboard overturns a fleet law about scoreboards.** `§242` ruled *"seal shapes and
+orders, not figures"* on the evidence that the sealed figure was the only refutation in `education`
+`p1085`, `travel` `76-P9` and `technology` `52-P3` — three consecutive passes. **This pass is the
+first counter-example: the single sealed FIGURE was CONFIRMED and four SHAPES were refuted.** 📌 **The
+corrected reading: figures are not inherently riskier than shapes — a prediction is risky in
+proportion to how specific it is, and `P1088-4`, `-5`, `-6` and `-7` were each far more specific than
+"fewer than ten."** A figure with a wide band is a safe bet wearing a number.
+
+### 🟢 Nominations for `pase 46` and beyond — ranked by value per hour
+
+1. 🥇🥇 **Run the symbol-fragment sweep (`P637`) across every plane this KB has closed as "zero open
+   supply".** `N404` means those zeros were measured with phrase queries against repositories that
+   name duties in **identifiers**. **`pase 38`'s battery-durability zero and `pase 43`'s decoder zero
+   are the two most likely to fall.** Cost: 3 API calls per repository. **This is the highest-value
+   hour available to the fleet and it is retroactive.**
+2. 🥇 **Grant-probe the whole KB.** 8 paths × every repository ever published here. `N405` and `N406`
+   together mean **a repository can look licence-aware and grant nothing**, and this KB has 174+ URLs
+   whose licence came from the API field. **Polarity matters: the API's `NOASSERTION` under-claims
+   (cause #10) while `license: null` may be the truth.**
+3. **Execute one repository, finally.** 16 consecutive passes with zero third-party code run
+   (`G1088-3`). `esmini` is MPL-2.0, builds standalone, and `P639` is fully specified. The constants
+   are read; nobody has shown they pass Annex 3.
+4. **Repair the twelve stale mirrors or declare them dead** (`N402`, `G1088-6`) — this is a
+   `globant-kb` task, not an industry task, and every hour it waits the compiled view ages.
 
 #### 🛞 2026-12-17 (pase 44) — driver control assistance: **the search channel this fleet standardised on is POPULARITY-GATED, and on a new instrument that makes it blind to the only artefact that matters**
 

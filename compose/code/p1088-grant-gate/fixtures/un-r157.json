@@ -1,0 +1,9 @@
+{
+  "name": "mandated automated lane keeping systems (UN R157 ALKS) + DSSAD",
+  "instruments": ["UN R157", "UNECE R157", "(EU) 2022/1426"],
+  "functions": ["minimum risk manoeuvre", "transition demand"],
+  "repos": ["esmini/esmini", "ec-jrc/JRC-FSM", "openMSL/sl-3-1-osc-alks-scenarios"],
+  "tokens": ["alks", "odd", "mrm", "dssad", "drivepilot", "zorplak"],
+  "attested_tokens": ["alks", "dssad", "mrm"],
+  "corpus_words": ["walks", "oddball", "odds", "mrmr", "drive", "pilot", "broadcast"]
+}

@@ -23,6 +23,42 @@ updated: 2026-12-17
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🛣️ Added 2026-12-17 (**thirty-fifth pass**, pase 45 / `p1088`) — **Layer AR: the ALKS conformance substrate.** The layer is **real, executable and actively maintained** — and its licence profile is **systematically the one family this KB's brief excludes**: MPL-2.0, with the regulator's own code granting nothing at all
+
+**The brief says MIT / Apache-2.0 / BSD. This layer says MPL-2.0.** That is not an accident of one
+repository — it is the shape of the whole substrate, and it is the single most useful thing a studio
+can know before quoting an ALKS conformance engagement.
+
+### The substrate — eight bases, licence established by bytes where it mattered
+
+| # | Base | Repo | Licence | ★ | Branch | Pushed | Role in an ALKS stack |
+|---|---|---|---|---|---|---|---|
+| 1 | Scenario engine | [esmini/esmini](https://github.com/esmini/esmini) | **MPL-2.0** (byte-read) | 958 | `master` | 2026-12-15 | Runs OpenSCENARIO; **carries the ALKS R157 controller itself** |
+| 2 | Regulator models | [ec-jrc/JRC-FSM](https://github.com/ec-jrc/JRC-FSM) | 🔴 **NONE** (8 paths, 404) | 14 | `main` | 2021-10-14 | The four R157 safety models as published by the EC JRC |
+| 3 | Lane topology | [fzi-forschungszentrum-informatik/Lanelet2](https://github.com/fzi-forschungszentrum-informatik/Lanelet2) | **BSD-3-Clause** (byte-read 1,477 B, FZI 2018) | 986 | `master` | 2026-10-10 | ODD boundary: which lanes are a divided carriageway at all |
+| 4 | Road description | [brifsttar/OpenDRIVE](https://github.com/brifsttar/OpenDRIVE) | **MPL-2.0** | 230 | `5.7` | 2026-09-24 | OpenDRIVE road network in-engine. ⚠️ default branch is `5.7`, **not** `main` |
+| 5 | Scenario authoring | [ebadi/OpenScenarioEditor](https://github.com/ebadi/OpenScenarioEditor) | **BSD-3-Clause** | 171 | `main` | 2026-05-23 | Authoring/editing the Annex 3 cases |
+| 6 | Standard conformance | [RA-Consulting-GmbH/openscenario.api.test](https://github.com/RA-Consulting-GmbH/openscenario.api.test) | **Apache-2.0** | 40 | `master` | 2026-10-21 | The only **Apache-2.0** base in the layer: validates OpenSCENARIO against the standard |
+| 7 | Scenario corpus | [openMSL/sl-3-1-osc-alks-scenarios](https://github.com/openMSL/sl-3-1-osc-alks-scenarios) | **MPL-2.0** (BMW AG) | 127 | `master` | 2025-02-11 | The Annex 3 corpus as shipped by an OEM |
+| 8 | Index of the field | [benediktschwab/awesome-openx](https://github.com/benediktschwab/awesome-openx) | **CC0-1.0** | 153 | `main` | 2026-03-30 | Curated OpenX index. ⚠️ **it is where the MPL/MIT licence conflict on base 7 originates** |
+
+### 🔴 The licence arithmetic of this layer, and why it decides the engagement
+
+Of the **8 bases: 3 MPL-2.0, 2 BSD-3-Clause, 1 Apache-2.0, 1 CC0-1.0, 1 with NO LICENCE.**
+**Permissive (MIT/Apache/BSD) = 3 of 8 = 37.5 %.** 🔴 **`P1088-8`'s sibling expectation of a
+tooling-driven permissive majority does not hold here** — and the mechanism is specific: the ALKS
+substrate was seeded by **European research institutes and OEMs** (JRC, BMW, FZI, RWTH, Virtual
+Vehicle, VTI), and that population reaches for **MPL-2.0 and institutional defaults**, not for
+`npm init`. **`education` `§242`'s "tooling ships permissive" mechanism is a property of the
+PUBLISHER, not of the artefact class.**
+
+⚖️ **What MPL-2.0 actually costs here, stated plainly so nobody over-reads it:** MPL-2.0 is
+**file-level** copyleft. Shipping a conformance *report* produced by esmini triggers nothing.
+**Modifying** `ControllerALKS_R157SM.cpp` and distributing that build obliges publication of **that
+file**. For a conformance engagement — where the deliverable is evidence, not a binary — this is
+usually acceptable. **It is a disclosure obligation on modified files, not a viral obligation on the
+client's vehicle software.** Base 2's *absence* of a licence is the hard blocker; the MPL is not.
+
 ## 🛞 Added 2026-12-17 (**thirty-fourth pass**, pase 44 / `p1087`) — **Layer AQ: the driver-control-assistance substrate.** The layer is **large, permissive, actively pushed and complete at every tier** — and the duty still has no supplier, because **every tier belongs to a party the regulation does not address**
 
 **What the duty needs:** a DCAS that can be shown, at type approval, to keep the driver engaged,

@@ -9,6 +9,130 @@ updated: 2026-12-17
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 🛣️ New on 2026-12-17 (**thirty-fifth pass**, pase 45 / `p1088`) — twelve trends (**`N401`–`N412`**) from the **mandated automated lane keeping (UN R157 ALKS)** plane. **The headline is that the duty's reference implementation is the REGULATOR'S OWN CODE and it carries NO LICENCE, while a 958★ simulator declares in a source comment that it reused that code and ships it under MPL-2.0. The second headline is a fleet-procedure failure measured from the outside: `pase 44` shipped its KB and never wrote the shared state back, which re-dispatched automotive to this pass 34 minutes later and handed it a counter range that was already spent. The third is that the duty-aware code was found by a SHELL QUOTING BUG that the committed instrument could not have produced.**
+
+### `N401` 🔴🔴 The ordering failure, measured from outside the pass that caused it
+`rotation.json` was last written at **17:57** by `education`, setting `noise_series_next: 306`.
+`automotive-kb` HEAD is **18:58** (`f8be89d`, `pase 44`) and **publishes `#306`–`#315`**. The shared
+file still said `next: 9`. ⇒ **`pase 44` shipped the industry KB and never wrote the shared state
+back**, so (a) automotive was re-dispatched 34 minutes after being processed and (b) this pass was
+handed a noise range that was already spent. 🔧 **The repaired law: the free point is
+`max(shared_field, local_max + 1)`.** `education` `§246-6` ruled *"read the shared field, not the
+local max"*; that is **half** the rule. **The shared field under-counts when a pass spends and dies
+before write-back; the local maximum under-counts cross-industry spend. Each source catches exactly
+the other's failure, so both must be read.** 📌 **And the general form: write the shared state
+BEFORE the expensive work, never after** — which is precisely why debt 1 exists, and `pase 44` is the
+proof of what it costs.
+
+### `N402` 🔴 The fleet's compiled mirrors are five months stale, all twelve
+`globant-kb/<industry>/` holds a mirror of each KB. **All twelve are frozen at `2026-07-14`**
+(`Última actualización: 2026-07-14`, `v12`). `automotive` there is **104 KB against this KB's
+4.1 MB** — a 40× deficit — and contains **no noise tables at all**. ⇒ Anything compiled from
+`globant-kb` (viewer, API, ontology entities) is serving **July** data for every industry while the
+live KBs are at **December**. Declared, not fixed: repairing twelve mirrors is not an automotive
+pass's work (`G1088-6`).
+
+### `N403` 🔴 I wrote the attestation guard and then failed to apply it to my own prediction
+`P1088-1` sealed: *"at least one industry besides automotive shows a local noise maximum above its
+recorded value."* Run against the twelve mirrors it returned **`0` anomalies** — and `0` because
+**the mirrors contain no noise tables**, i.e. the referent does not exist (`N402`). ⇒ **`P1088-1` is
+VOID, not refuted.** 🔴 **`p1087` coined `require_referent()` for exactly this, I wrote it into
+`P1088-5` in the same envelope, and `P1088-1` three bullets above it has no attestation step.** A
+guard applied to one prediction and not its neighbour is a guard that has not been internalised.
+**Obligation: `require_referent()` runs over EVERY prediction in the envelope at seal time, not over
+the ones whose shape reminds me of last pass's mistake.**
+
+### `N404` 🥇🥇🥇 The channel law gains a third axis — MORPHOLOGY, and prose loses to symbols
+Same session, same repository, `esmini/esmini` (**958★, pushed two days ago**):
+`repo:esmini/esmini "minimum risk"` → **0**. `repo:esmini/esmini minimum risk` → **6 items**,
+including **`ControllerALKS_R157SM.cpp`** and **`ControllerECE_ALKS_RefDriver.cpp`**.
+📌 **A regulator writes prose; a programmer writes symbols.** The duty is named here as the
+identifier `ALKS_R157SM` — concatenated, unspaced — so no quoted phrase of the regulator's words can
+reach it, **however popular the repository is.** `pase 43` (*search the instrument*) and `pase 44`
+(*the channel is popularity-gated*) are both correct and **neither explains this miss**: this
+artefact is neither obscure nor unindexed. 🔧 **Search instrument designations as SYMBOL FRAGMENTS
+(`R157SM`, `ALKS_R157`), and pair every phrase query with its AND-of-words form.**
+
+### `N405` 🥇🥇🥇 The gate on this plane is THE GRANT THAT WAS NEVER MADE
+`ec-jrc/JRC-FSM`, the European Commission Joint Research Centre's **"Regulation 157 Safety Models"**
+— the four benchmark models the regulation's own development used — **has no licence.** Eight paths
+probed on `main`: `LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `COPYING.txt`, `LICENCE`,
+`licence.txt`, `NOTICE` — **all HTTP 404**; only `README.md` returns 200. **Seventeenth gate type,
+and the first one that is a property of the SUPPLY rather than of the duty, the artefact or the
+party.** It cannot be bought (there is no counterparty selling it), cannot be coded around (it *is*
+the reference), and cannot be waited out (last push **2021-10-14**).
+
+### `N406` 🔴 The licence-absence class that reads as licence-awareness
+`JRC-FSM`'s `README.md` (4,782 B, byte-read) **does** discuss licences — it lists the licences of its
+**dependencies**: *"pandas (New BSD License, 3-clause); numpy (New BSD License, 3-clause)"*.
+📌 **The repository names the licence of everything it USES and never the licence of what it IS.** To
+a human skimming for licence hygiene it looks careful; legally it grants nothing. **A `grep -i
+licen[cs]e` returning hits is not evidence of a grant** — it is the specific false positive this
+class produces.
+
+### `N407` 🔴 `NOASSERTION` cause #10 — 324 bytes of project title defeat the classifier
+`openMSL/sl-3-1-osc-alks-scenarios` returns `NOASSERTION` from
+`search/repositories`. Its `LICENSE` is **17,052 B**; esmini's canonical MPL-2.0 is **16,726 B**;
+the delta is **326 B raw / 324 B normalised**, and the MPL text is **byte-identical after whitespace
+normalisation**. The 324 bytes are a header reading *"ALKS Scenario Interpretation in OpenSCENARIO
+… Copyright (C) 2020-2024 BMW AG … subject to the terms of the Mozilla Public License Version 2.0."*
+⇒ **The licence is MPL-2.0, stated in plain words by the copyright holder, and the classifier says
+unknown because a title precedes the text.** Cause #10, and the classifier is **WRONG** here —
+breaking the correct-streak that ran from cause #9. ⚠️ **Polarity is conservative** (it under-claims
+a real grant), so it costs *opportunity*, not risk.
+
+### `N408` 🥇🥇 The newest global instrument makes the unlicensed repository's metric the legal test
+**WP.29 adopted the first global regulation for Automated Driving Systems on 2026-06-24** (199th
+session, Geneva) — two instruments at once (a **UN Regulation** under the 1958 Agreement and a
+**Global Technical Regulation** under the 1998 Agreement), plus ~**90 amendments** to existing
+regulations for vehicles without conventional driver controls. Its safety criterion, as reported:
+**"at least equivalent to that of a competent human driver."** 📌 **`JRC-FSM` implements benchmark
+HUMAN DRIVER models. ⇒ The repository that grants no rights is the reference implementation of the
+metric the newest global regulation just adopted as its legal test.** That is the single most
+commercially consequential sentence on this plane.
+
+### `N409` ⚠️ Entry into force — a live conflict, declared rather than resolved
+One source dates entry into force of the 2026 ADS regulation to **"approximately one month"** after
+adoption / **late July 2026**; another to **"around January 2027"**. **No source reconciles them, and
+`unece.org` is refused by this session's network policy, 36th consecutive pass** (`G1088-1`). ⇒ **No
+date from this pass enters client material as law in force.** The *adoption* date (2026-06-24) is
+concordant across five sources and is the only date carried forward.
+
+### `N410` 🔴 `P1088-6` REFUTED, and the truth is a third thing neither law predicted
+I sealed the **reversal** of the fleet's standing law — *APAC adopted first and alone under R157* —
+specifically to test it. **It is wrong.** The first R157 approval was **EMEA**: Germany's **KBA**
+granted Mercedes-Benz DRIVE PILOT system approval on **2021-12-09**, the world's first. Japan was
+first *in time* (Honda Sensing Elite) but, per a concordant source, **its MLIT approval did not carry
+UN R157 credentials** — it predates the regulation's entry into force. 📌 **So the law is neither
+"APAC drafts" nor "APAC adopts": APAC ADOPTED EARLY UNDER A DOMESTIC INSTRUMENT, so the type approval
+exists and the R157 credential does not.** ⇒ **Commercially: an APAC L3 engagement cannot reuse an
+EMEA R157 conformance package, and the reason is not maturity — it is a different instrument.**
+Both the fleet's law and my reversal were too coarse.
+
+### `N411` 🥇🥇 The noise census finds a class that is not language — KEYBOARD MASH
+`dssad`: **64 repositories, 0/10 head precision**, and every head row is mash — `wccc33/dssad`,
+`123456789090990909/dssad`, `jshsbsvsgsgsg/dssad`, one described `asdasd`. **`dssad` sits on the
+QWERTY home row beside `asdasd`/`dsadsa`.** 📌 **It is not a word in any language, so no linguistic
+stop-list, no domain stop-list and no corpus-word list can remove it** — every removal technique this
+KB has built assumes the noise *means something somewhere*. 🔴 **I sealed `dssad` as the CLEANEST
+token of the plane. It scored 0/10. Refuted, and the refutation is worth more than the prediction
+would have been.** The `alks` mechanism was also mis-sealed: I predicted substring-of-English
+(`walks`, `talks`); **not one head row is an English word** — the real mechanism is acronym collision
+with **Cox Automotive's AWS key tool**, *an automotive company shipping cloud infrastructure*
+(4 of 10 rows, one owner).
+
+### `N412` 🔴 `brand-minted ⇒ clean` is refuted, and it was in the committed instrument
+`p1087` added a `brand` class to `mint()` because `tesla` scored **8/10**, the best of ten tokens.
+Measured today: **`drivepilot` — equally brand-minted, 27 repositories, 0/10.** Not one is Mercedes
+DRIVE PILOT; they are Google **Drive** tools, a driving-instructor marketplace, an inDrive assistant.
+📌 **Brand-mintedness predicts nothing. What predicted `tesla`'s 8/10 was that "Tesla" is a RARE
+STRING; "Drive" is one of the most overloaded words in computing.** The predictor is **corpus
+frequency of the brand's constituent words**, not who minted the token. ⚠️ **And the instrument
+cannot see this: run on this plane it classified `zorplak` — my invented control — as
+`regulator-minted / clean`, identically to `dssad`. The gate files a string nobody minted and a
+designation a regulator minted in the same bucket, so it cannot validate its own census.** Repaired
+in `p1088-grant-gate`.
+
 ## 🛞 New on 2026-12-17 (**thirty-fourth pass**, pase 44 / `p1087`) — twelve trends (**`N389`–`N400`**) from the **mandated driver control assistance (UN R171 DCAS)** plane. **The headline is that this KB's own committed search instrument is BLIND to the only artefact that implements the duty, because `search/code` is popularity-gated and duty-aware code is young and unstarred. The second headline is a method defect worth more than the plane: I sealed a prediction of ZERO about a taxonomy that DOES NOT EXIST, and a zero against a non-existent referent is ALWAYS confirmed. The third is a sixteenth gate type — the PARTY and the MOMENT — which no licence, star count or line of code can get around.**
 
 ### `N389` 📼 The instrument, and the one date that matters commercially

@@ -26,6 +26,57 @@ updated: 2026-12-17
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🛣️ New on 2026-12-17 (**thirty-fifth pass**, pase 45 / `p1088`) — the **mandated automated lane keeping (UN R157 ALKS)** plane: **the first plane in this KB where the duty's reference implementation is THE REGULATOR'S OWN CODE AND IT CARRIES NO LICENCE AT ALL.** The gate is not the party, the moment, the decoder or the class — **it is the GRANT THAT WAS NEVER MADE**, and the artefact that reuses that code ships it onward under MPL-2.0 to 958 stars
+
+**Plane:** UN R157 (Automated Lane Keeping Systems), Category M1, plus DSSAD, transition demand and
+the minimum risk manoeuvre. **Chosen on measured grounds** — `R157` had **0** occurrences in this
+file, in `repos/foundations.md` and in `intel/trends.md` before today. All clause detail is
+**SECONDARY** (`G1088-1`): `unece.org` and `eur-lex.europa.eu` are both refused by this session's
+network policy, **36th consecutive pass**.
+
+### 🥇🥇🥇 The headline, and it is a supply-chain licence defect on the most duty-aware artefact of the plane
+
+`esmini/esmini` ships **`ControllerALKS_R157SM.cpp`** (52,604 B, byte-read today,
+`sha256 eadfe338b43f`) — an implementation of **four benchmark human-driver safety models for ALKS
+evaluation**, with the regulation's own numbers present as named constants (`br_min_(4.0)`,
+`br_max_(6.0)`). Its header says, verbatim and including the original typo:
+
+> *"The implementaiton is higly inspired by the open source project:
+> https://github.com/ec-jrc/JRC-FSM — Some code has been reused with attempt to generalize wrt
+> number of vehicles, lane widths and driving direction."*
+
+🔴🔴 **`ec-jrc/JRC-FSM` — the European Commission Joint Research Centre's own "Regulation 157 Safety
+Models" — HAS NO LICENCE.** Eight paths probed on its default branch (`LICENSE`, `LICENSE.md`,
+`LICENSE.txt`, `COPYING`, `COPYING.txt`, `LICENCE`, `licence.txt`, `NOTICE`): **all HTTP 404**, only
+`README.md` returns 200. ⇒ **No grant of any kind.** A studio cannot build on it, and the 958★
+artefact that reused it redistributes under **MPL-2.0**. 📌 **This is a named legal-review item, not
+a caution: esmini's own file says code was reused, and the source granted nothing.** It is not an
+allegation of infringement — it is the fact pattern, and it needs counsel before any client work.
+
+### The agent / artefact tier on this plane, measured today
+
+**Licence column states HOW it was established.** `git ls-remote` probed every URL (**15/15 live,
+1/1 invented control dead** — `curl -sI` does not discriminate through this proxy). Stars, branch
+and `pushed_at` from `gh api -X GET search/repositories`.
+
+| Artefact | Repo | Licence (how established) | ★ | Pushed | What it is on this plane |
+|---|---|---|---|---|---|
+| 🆕 🥇 esmini ALKS R157 controller | [esmini/esmini](https://github.com/esmini/esmini) | **MPL-2.0** — byte-read `LICENSE` 16,726 B + in-file header | 958 | 2026-12-15 | The only executable implementation of the ALKS benchmark driver models. `br_min_ 4.0` / `br_max_ 6.0` m/s² as constants |
+| 🆕 🔴 EC JRC R157 safety models | [ec-jrc/JRC-FSM](https://github.com/ec-jrc/JRC-FSM) | **NONE** — 8 licence paths probed, all HTTP 404 | 14 | 2021-10-14 | *"Regulation 157 Safety Models"*: the regulator's own four models + `cut_in`, `cut_out`, `car_following`. **Unusable as supply** |
+| 🆕 BMW ALKS scenario set | [openMSL/sl-3-1-osc-alks-scenarios](https://github.com/openMSL/sl-3-1-osc-alks-scenarios) | **MPL-2.0** — byte-read; API says `NOASSERTION` (cause #10) | 127 | 2025-02-11 | R157 Annex 3 scenarios in OpenSCENARIO. Copyright **BMW AG 2020-2024** |
+| 🆕 RWTH Aachen ALKS scenarios | [ika-rwth-aachen/alks-scenarios](https://github.com/ika-rwth-aachen/alks-scenarios) | **MIT** — byte-read 1,115 B, RWTH Aachen 2025 | 11 | 2026-10-27 | Regenerates Annex 3 pp. 45-56 cut-in / cut-out / deceleration cases. **The only MIT artefact naming the clause range** |
+| 🆕 ALKS scenario sampler | [leanderpeter/alks-scenario-sampler](https://github.com/leanderpeter/alks-scenario-sampler) | **NONE** — API `license: null` | 7 | 2021-06-14 | Samples the Annex 3 parameter space. Abandoned, and ungranted |
+| 🆕 Credible ALKS architecture | [virtual-vehicle/Credible-Simulation](https://github.com/virtual-vehicle/Credible-Simulation) | **NONE** — API `license: null` | 6 | 2023-11-10 | SysML description of the R157 ALKS architecture, mapping tests to HIL/MIL/SIL |
+| 🆕 Automotive engineering skills | [jherrodthomas/automotive-skills-suite](https://github.com/jherrodthomas/automotive-skills-suite) | **MIT** — byte-read 1,071 B | 2,877 | 2026-10-16 | 152 installable skills for ISO 26262 / 21434 / 21448 / ASPICE / AUTOSAR. 🔴 **Nothing on R157 or type approval** — the richest agent artefact on the shelf is silent on the duty |
+| ⏸ Aftermarket L2 stack | [commaai/openpilot](https://github.com/commaai/openpilot) | **MIT** — carried from `pase 44`, URL re-probed today | 65,167 | (pase 44) | Outside the instrument entirely: R157 binds the manufacturer at type approval |
+
+### 🔴 What the ranking says, sixth consecutive plane
+
+**2,877★ (standards skills, silent on the duty) → 958★ (implements the models, MPL-2.0) → 127★
+(scenarios, BMW) → 14★ (the regulator's own code, no licence) → 7★ and 6★ (abandoned).**
+`P1088-3` **confirmed**: stars run inversely to proximity to the duty, and the bottom of the ranking
+is now occupied by **the regulator itself**.
+
 ## 🛞 New on 2026-12-17 (**thirty-fourth pass**, pase 44 / `p1087`) — the **mandated driver control assistance (UN R171 DCAS)** plane: **the first plane in this KB where the duty's only real implementation is INVISIBLE TO THE SEARCH CHANNEL THIS KB COMMITTED LAST PASS.** The gate is neither code, data, class nor decoder — **it is the PARTY and the MOMENT**: R171 binds the vehicle manufacturer, at type approval, and open source is never that party
 
 **The duty.** **UN R171** governs type approval of **Category M and N** vehicles with regard to

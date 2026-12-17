@@ -19,6 +19,83 @@ updated: 2026-12-17
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🛣️ New on 2026-12-17 (thirty-fifth pass, pase 45 / `p1088`) — **`P636`–`P640`**, the mandated ALKS plane (**the first set of recipes in this KB whose step 0 is "prove the code you are about to reuse was ever granted to anybody", because the gate on this plane is a MISSING LICENCE on the regulator's own reference implementation**)
+
+## P636 🆕 — The grant-provenance ledger *(new, pase 45 — EMEA first, and it is the plane's whole opening)*
+
+**The problem, measured on this plane:** `esmini/esmini` (MPL-2.0, 958★) states in the header of
+`ControllerALKS_R157SM.cpp` that code *"has been reused"* from `ec-jrc/JRC-FSM`, which **has no
+licence** (8 paths probed, 8× HTTP 404). **The reuse is declared in a C++ comment and nowhere in any
+licence metadata.** No SBOM tool reads comments.
+
+**Wiring, concretely:**
+1. **Inventory** every file in the evidence bundle. Source:
+   [`esmini/esmini`](https://github.com/esmini/esmini) `master`,
+   [`openMSL/sl-3-1-osc-alks-scenarios`](https://github.com/openMSL/sl-3-1-osc-alks-scenarios)
+   `master`, [`ika-rwth-aachen/alks-scenarios`](https://github.com/ika-rwth-aachen/alks-scenarios)
+   `main`.
+2. **Byte-read the grant, never the badge.** `curl -fsS https://raw.githubusercontent.com/<repo>/<default_branch>/LICENSE`
+   over the probe set `LICENSE{,.md,.txt} COPYING{,.txt} LICENCE licence.txt NOTICE`.
+   **Record the HTTP code for each path**, because *all-404* is the finding (`N405`), and
+   normalise whitespace before comparing to a canonical text — a 324-byte title header is enough to
+   make GitHub say `NOASSERTION` on a perfectly good MPL-2.0 (`N407`).
+3. **Harvest declared reuse from source comments.**
+   `grep -rniE 'inspired by|reused|adapted from|based on|derived from' --include=*.{c,cpp,h,hpp,py}`
+   over each base, and resolve every URL it names back to step 2. **This is the step that finds the
+   JRC edge**, and it is three lines of shell.
+4. **Emit** one row per file: `path, origin_repo, declared_reuse_of, grant_state ∈ {granted,
+   absent, unverified}, probe_evidence`.
+5. **Gate the bundle on `grant_state == absent`** — not a warning, a stop.
+
+**Assumption stated:** `gh api repos/{owner}/{repo}` is denied for third parties in this environment,
+so the default branch comes from `search/repositories` and nothing is read before it is known
+(`brifsttar/OpenDRIVE`'s default branch is **`5.7`** — a hardcoded `main` would 404 and look like an
+absent licence).
+
+## P637 🆕 — The symbol-fragment duty sweep *(new, pase 45 — Global)*
+
+**Why:** a phrase search for the regulator's words returns **0** inside a repository that implements
+the duty (`N404`). **Recipe:** for instrument `X`, derive the symbol forms — `R157` → `R157`,
+`R157SM`, `ALKS_R157`, `ECE_ALKS` — and run **three** query forms per repository:
+`repo:<r> "<phrase>"` · `repo:<r> <word> <word>` (AND-of-words) · `repo:<r> <SymbolFragment>`.
+**Always list `items`; never publish `total_count` alone.** Wire it over
+[`esmini/esmini`](https://github.com/esmini/esmini) as the positive control (the AND form must return
+`ControllerALKS_R157SM.cpp`) and an invented token as the negative control. **Cost:** 3 calls per
+repository; it found the only executable implementation on this plane.
+
+## P638 🆕 — The ODD boundary service *(new, pase 45 — EMEA / North America)*
+
+R157 is ODD-bound: divided carriageway, no pedestrians or cyclists, a speed ceiling. **The artefact
+that decides whether the ODD holds is geospatial, and it shares no vocabulary with the regulation.**
+Wire [`fzi-forschungszentrum-informatik/Lanelet2`](https://github.com/fzi-forschungszentrum-informatik/Lanelet2)
+(**BSD-3-Clause**, 986★ — the layer's only unencumbered base) as the lane-topology oracle behind a
+service answering *"is segment S inside the ALKS ODD?"*, with
+[`brifsttar/OpenDRIVE`](https://github.com/brifsttar/OpenDRIVE) (MPL-2.0, branch `5.7`) for networks
+already authored in OpenDRIVE. **Deliberately NOT esmini here:** BSD-3-Clause keeps the ODD service
+free of file-level disclosure, which matters because the ODD service is the part a client embeds.
+
+## P639 🆕 — The Annex 3 regression runner *(new, pase 45 — EMEA)*
+
+[`esmini/esmini`](https://github.com/esmini/esmini) (MPL-2.0) already carries the ALKS controller
+in-tree; [`openMSL/sl-3-1-osc-alks-scenarios`](https://github.com/openMSL/sl-3-1-osc-alks-scenarios)
+(MPL-2.0, BMW AG) and [`ika-rwth-aachen/alks-scenarios`](https://github.com/ika-rwth-aachen/alks-scenarios)
+(**MIT**) supply the Annex 3 cut-in / cut-out / deceleration corpus; gate the scenario XML with
+[`RA-Consulting-GmbH/openscenario.api.test`](https://github.com/RA-Consulting-GmbH/openscenario.api.test)
+(**Apache-2.0**). ⚖️ **Licence note that decides the build:** run esmini **unmodified** and the MPL
+obliges nothing; patch `ControllerALKS_R157SM.cpp` and **that file** must be published. **Keep client
+tuning in scenario parameters and in a wrapper, never in the controller file.**
+
+## P640 🆕 — The jurisdiction-split L3 evidence pack *(new, pase 45 — APAC vs EMEA, and it exists because `P1088-6` was refuted)*
+
+**Do not sell one global L3 package.** EMEA type approvals run **through R157** (KBA → Mercedes
+DRIVE PILOT, 2021-12-09, the first). Japan approved L3 **earlier and under a domestic instrument**,
+so an APAC file **has a type approval and no R157 credential** (`N410`). **Recipe:** keep the
+evidence corpus common (Annex 3 scenarios, ODD service, grant ledger) and make the *attestation
+layer* per-jurisdiction — one mapping table from corpus artefact → clause citation per instrument.
+🔴 **Step 0: re-verify both instruments against primary text before quoting.** Every date in this
+pass is **secondary** (`G1088-1`), and the 2026 global ADS regulation's entry into force is
+**actively conflicting** between sources (`N409`).
+
 ## 🛞 New on 2026-12-17 (thirty-fourth pass, pase 44 / `p1087`) — **`P631`–`P635`**, the mandated driver-control-assistance plane (**the first set of recipes in this KB whose step 0 is "establish WHO you are and WHEN you are speaking", because the gate on this plane is the PARTY and the MOMENT rather than any property of the code**)
 
 ## P631 🆕 — The clause-to-run traceability spine *(new, pase 44 — EMEA first, and it is the plane's whole opening)*
