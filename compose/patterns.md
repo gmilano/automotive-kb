@@ -19,6 +19,139 @@ updated: 2026-12-18
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## 🧒 New on 2026-12-18 (thirty-seventh pass, pase 47 / `p1090`) — **`P646`–`P650`**, the rated child-presence-detection plane (**the first set of recipes in this KB whose step 0 is "ask which RATING the client is chasing", because the plane has no deadline at all — three regions run a voluntary score and the fourth has a statute with no rule**)
+
+> Every repository named below was resolved with `git ls-remote` **by exit code, no pipe**, and every
+> licence **byte-read** from `raw.githubusercontent.com` on 2026-12-18, with `default_branch` taken from
+> `search/repositories` (`§577`). Known-false control in the same session minute: `rc=128`.
+
+## P646 🆕 — The COVESA child-presence signal overlay *(new, pase 47 — EMEA first, and it is the plane's whole opening)*
+
+**The gap, measured:** six signals that an OEM-grade CPD HMI demonstrably needs are **not in VSS**.
+`org:COVESA ChildPresenceDetection` = **0 code hits**; `spec/Cabin/ChildPresenceDetection.vspec` = **404**.
+
+**Wiring:**
+
+| Step | Component | Licence (byte-read) | What it does here |
+|---|---|---|---|
+| 1 | [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) (`master`) | spec | Author `spec/Cabin/ChildPresenceDetection.vspec` with the six signals observed in the field: `SystemStatus`, `IsCPDSystemActive`, `NotificationTime`, `DelayNotification`, `IsDeveloperOptionActive`, `UWBBreathing` |
+| 2 | [COVESA/vss-tools](https://github.com/COVESA/vss-tools) (`master`) | **MPL-2.0** (16,725 B) | Compile the overlay; MPL-2.0 is file-level copyleft, so the **overlay itself stays yours** |
+| 3 | [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | **Apache-2.0** (11,357 B) | Serve the compiled tree in-vehicle; proves the overlay works end-to-end |
+| 4 | [mobility-lab-vsb/sdv-ivi-cpd-app](https://github.com/mobility-lab-vsb/sdv-ivi-cpd-app) | 🔴 **GPL-3.0** (35,149 B) | **READ ONLY — never fork.** Use it as the conformance *witness* that the six signals are sufficient for a real HMI |
+| 5 | COVESA contribution process | — | Submit upstream; the client becomes the named reference implementer |
+
+🔧 **The GPL boundary is the point of the recipe.** Step 4 is where a team would instinctively start, and
+starting there puts GPL-3.0 on the HMI. **Observing a GPL program's signal interface is not deriving from
+it; copying its code is.** Keep the inspection and discard the source.
+
+⚠️ **Assumptions stated:** COVESA may adopt a different shape, in which case the overlay must be migrated;
+there is no revenue in the quarter the work lands; the client must accept being named upstream. **Sell it
+as a door and price the conformance work behind it separately.**
+
+## P647 🆕 — The regional sensing adapter *(new, pase 47 — all four regions, and it is the BOM decision)*
+
+**Why it exists:** `N416`. Euro NCAP accepts **only direct sensing**; C-NCAP 2024 **rewards indirect**;
+Latin NCAP's method is **not established**; NA has no method. The same feature needs different hardware
+per market.
+
+**Wiring:**
+
+1. **Feature logic, once, hardware-blind.** Copy the discipline from
+   [Bare-Metal-Mafia](https://github.com/Eclipse-SDV-Hackathon-Chapter-Four/Bare-Metal-Mafia)
+   (**Apache-2.0**, 11,357 B): inside the decision loop, **forbid CAN, GPIO, serial, UDS, DoIP, ECU DIDs,
+   SOME/IP and device paths**; permit only uProtocol pub/sub on VSS topics and uProtocol RPC to an
+   actuation adapter. *Its own README states the test: if swapping a sensor forces a change to
+   `guardian.rs`, the design is wrong.*
+2. **EMEA adapter — direct sensing, 60 GHz.**
+   [Infineon/micropython-radar-bgt60](https://github.com/Infineon/micropython-radar-bgt60) or
+   [Infineon/arduino-xensiv-radar-sensor-bgt60tr13](https://github.com/Infineon/arduino-xensiv-radar-sensor-bgt60tr13)
+   (**MIT**, 1,080 B, byte-identical licences) for BGT60TR13C; or
+   [thedevleon/bgt60trxx-rs](https://github.com/thedevleon/bgt60trxx-rs) (**MIT**, 1,061 B) when the
+   target is Rust and `no_std` — `platforms_served` **6/2**, the only row that spans a sensor family.
+   🔴 **Do not use [Infineon/radar-bgt60](https://github.com/Infineon/radar-bgt60) (BGT60LTR11AIP): it is
+   presence/motion only and cannot produce the respiration evidence Euro NCAP's direct-sensing definition
+   requires.**
+3. **APAC adapter — indirect sensing permitted.** Fuse restraint, seat and door signals through the same
+   VSS topics. **No radar BOM cost**, and it still scores under C-NCAP 2024 ⚠️ relayed.
+4. **Vital-sign extraction, shared.** [KylinC/mmVital-Signs](https://github.com/KylinC/mmVital-Signs)
+   (**Apache-2.0**, ★245) for the TI path, [zainamir-98/bioradar](https://github.com/zainamir-98/bioradar)
+   (**MIT**) for the Acconeer path. ⚠️ `mmVital-Signs` has **no push since 2023-05-11** — treat as a
+   reference algorithm to port, not a maintained dependency.
+5. **Validation data.** [Rc-W024/VS_DATASET](https://github.com/Rc-W024/VS_DATASET) (**MIT**, 120 GHz) and
+   [phish-tech/mmWave-Heartbeat-Dataset-Preprocessing-Toolbox-](https://github.com/phish-tech/mmWave-Heartbeat-Dataset-Preprocessing-Toolbox-)
+   (**MIT**, raw 77 GHz + MATLAB). 🔴 **Both are bench/room captures of adults — see `P649`.**
+
+## P648 🆕 — The rating-points gap assessment *(new, pase 47 — the qualifying conversation, 2 weeks)*
+
+**Why it exists:** `N415`. There is **no deadline on this plane**, so a compliance pitch has nothing to
+push against. The sellable artefact is a **scorecard**.
+
+**Steps:**
+
+1. Ask **which rating, which region, which model year** — `P646`–`P650` all branch on this answer and the
+   engagement is unscopeable without it.
+2. Score the client's current cabin sensing against each applicable regime **separately**: Euro NCAP
+   (5 points in Occupant Presence, direct sensing compulsory for credit), C-NCAP 2024 (max 2 points,
+   indirect accepted), Latin NCAP 2026 (bonus). ⚠️ All three relayed, not byte-read (`G1090-1`).
+3. **Price the delta in points, not in features.** Output one table: points available / points currently
+   earned / cheapest path to each remaining point / which regions that path serves.
+4. 🔴 **Flag the two things the assessment CANNOT answer**, in writing: Latin NCAP's detection method is
+   **not established** (`G1090-5`), and the client's own protocol copies must be read — **nobody in this
+   session could reach `cdn.euroncap.com`, `c-ncap.org.cn` or `latinncap.com`.**
+
+**Deliverable:** a points table and a declared-unknowns list. **The declared-unknowns list is what makes
+it honest, and it is also step zero of the next engagement.**
+
+## P649 🆕 — The in-cabin child dataset work package *(new, pase 47 — global, and it is the plane's hardest deliverable)*
+
+**Why it exists:** `N423`. Four permissive vital-sign datasets exist and **none is usable**: all four are
+bench or room captures of adults. A respiration model trained on an adult in a chair does not validate a
+six-year-old under a blanket in a rear footwell.
+
+**Wiring:**
+
+1. **Start from the permissive data to build the pipeline, not the model.**
+   `phish-tech/mmWave-Heartbeat-Dataset-Preprocessing-Toolbox-` (**MIT**) gives raw `.bin` + preprocessing;
+   `Rc-W024/VS_DATASET` (**MIT**) gives a second band. Use them to stand up ingestion and metrics.
+2. **Scope the cabin capture as its own package**: seat positions, child restraint systems, movable seats,
+   footwells, occlusion by blankets, and age banding **to six years inclusive** (Euro NCAP's stated scope
+   ⚠️ relayed).
+3. 🔴 **Declare the ethical and legal gate as step zero, in the proposal, not in delivery.** This dataset
+   is **children, in cars, with biometric respiration signals**. It needs consent, ethics review, a GDPR
+   lawful basis in EMEA, retention limits and a published non-redistribution position. **A KB cannot
+   resolve this and this pass does not pretend to**: the recipe's first deliverable is a **data protection
+   impact assessment**, and if the client will not fund one, the honest answer is that the package cannot
+   proceed.
+4. **Synthetic as a partial substitute, flagged as partial.** Vendor material surfaced on the EMEA leg
+   promotes synthetic in-cabin data for exactly this reason ⚠️ vendor-published, unverified. **It reduces
+   the capture, it does not remove the validation requirement.**
+
+## P650 🆕 — The licence-negation gate *(new, pase 47 — fleet-wide, and it is 30 lines of code)*
+
+**Why it exists:** `§575`. [luizfasiqueira/byd-car-sdk](https://github.com/luizfasiqueira/byd-car-sdk)
+ships a **1,180-byte** licence file that keeps **MIT's verb list verbatim** — *use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell* — and begins **`All Rights Reserved`**, explicitly granting
+nothing. GitHub labels it `NOASSERTION`; a phrase-matching detector reads it as MIT; and its length sits
+beside this KB's MIT band (1,024–1,086 B).
+
+**The gate, as a rule any pipeline can implement:**
+
+1. **Anchor on the TITLE LINE, never the body.** First non-blank line `All Rights Reserved` / `Proprietary`
+   / `Confidential` → **reject**, whatever the rest says.
+2. **Scan for negation before matching grants:** `no license`, `not licensed`, `no rights are granted`,
+   `except with the prior written permission` → **reject**.
+3. **Treat the length band as necessary, not sufficient.** A negated MIT sits next to the MIT band, so
+   length can only ever *exclude*.
+4. **`NOASSERTION` is a prompt to read the bytes, never a value to publish.**
+5. **Apply in all twelve KBs.** This is the **sixth** failure mode of this detector: after the short
+   Apache-by-reference file, the BSD-3 with no `BSD` string, the GPL-3.0 whose §13 names the AGPL, the
+   split-by-directory MIT/GPL repo, and the Elastic-License-default file that *named* Apache-2.0 —
+   **a file that quotes MIT's vocabulary to deny MIT's grant.**
+
+**Shipped:** `compose/code/p1090-count-gate/gate.p1090.py` implements the sibling check (`C7`, a boolean
+column standing in for a count) with **15 controls, 8 FIRE / 7 SILENT**, including three variants of the
+new check and a control proving it stays silent on the correct `platforms_served` form.
+
 ## 🔋 New on 2026-12-18 (thirty-sixth pass, pase 46 / `p1089`) — **`P641`–`P645`**, the mandated REESS thermal-propagation plane (**the first set of recipes in this KB whose step 0 is "ask which BORDER the pack crosses", because the gate on this plane is the FORM OF THE EVIDENCE and it is set by the jurisdiction, not by the duty**)
 
 **Step 0 for every recipe below, and it is not optional.** Before any modelling work, establish which

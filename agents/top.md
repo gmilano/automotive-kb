@@ -26,6 +26,156 @@ updated: 2026-12-18
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🧒 New on 2026-12-18 (**thirty-seventh pass**, pase 47 / `p1090`) — the **rated child-presence-detection (CPD) / in-cabin occupant-sensing** plane (Euro NCAP CPD · C-NCAP 2024 · Latin NCAP 2026 · US HOT CARS Act): **the first plane in this KB where NOT ONE of the four regions has a binding in-force fitment mandate — three run on a RATING and the one with the statute has no rule.** Second headline: the nominated boolean-to-count gate is **REFUTED by one**, and the thing that predicts portability turns out to be the **implementation language**
+
+> **Plane virginity, controlled before the first search** (whole-token grep, eight content files):
+> `child presence` **0** · `vital sign` **0** · `mmWave` **0** · `UWB` **0** · `60 GHz` **0** ·
+> `HOT CARS` **0** · `heatstroke` **0** · `rear seat reminder` **0**. The 7 hits on `CPD` are **all
+> seven the substring `CCPD`**, a licence-plate dataset — zero on-function.
+> Positive controls in the same grep: `DMS` **144** · `driver monitoring` **31** · `Euro NCAP` **38** ·
+> `occupant` **16** · `in-cabin` **12**.
+> 📌 **This KB has measured *who is driving* thirty-one times. It had never once measured *who is left
+> behind after the driver walks away*.**
+
+### 🥇🥇🥇 `§574` — THE NOMINATED GATE, AND IT IS REFUTED BY ONE — BUT THE REFUTATION NAMES THE REAL VARIABLE
+
+`education` `p1086` nominated re-issuing the `tied?` boolean as `instances_served: N`. The automotive
+reading of "instance" is not a campus, it is a **sensor part number or a host board**, so the column is
+re-issued here as **`platforms_served: N`** — `0` = no hardware target named, `1` = exactly one part and
+one host, `N` = a family or an abstraction.
+
+**I sealed `at most 2` rows in `N > 1`. Measured: `3` implementations.** 🔴 **`P1090-1` REFUTED, by one,
+and published as refuted.**
+
+| Row | Platforms named in the README, read by bytes | `platforms_served` |
+|---|---|---|
+| [thedevleon/bgt60trxx-rs](https://github.com/thedevleon/bgt60trxx-rs) | BGT60TR13C · BGT60TR13CTOBO1 · BGT60UTR11AIP × ESP32-C6 · ESP32-S3 | **6** (3 sensors × 2 hosts) |
+| [KylinC/mmVital-Signs](https://github.com/KylinC/mmVital-Signs) | IWR6843AOPEVM · IWR6843ISK | **2** |
+| [Bare-Metal-Mafia](https://github.com/Eclipse-SDV-Hackathon-Chapter-Four/Bare-Metal-Mafia) | Gazebo simulation **and** real hardware, by construction | **≥2** |
+| [Infineon/micropython-radar-bgt60](https://github.com/Infineon/micropython-radar-bgt60) | BGT60TR13C on PSoC 6 | **1** |
+| [divide-by-cucumber/WioTerminal_BGT60_CPD](https://github.com/divide-by-cucumber/WioTerminal_BGT60_CPD) | Wio Terminal + BGT60LTR11AIP | **1** |
+| [mobility-lab-vsb/sdv-ivi-cpd-app](https://github.com/mobility-lab-vsb/sdv-ivi-cpd-app) · [Six_In_Sync](https://github.com/Eclipse-SDV-Hackathon-Chapter-Four/Six_In_Sync) | no hardware named — consume signals only | **0** |
+| the four CV / dataset rows below | no hardware named | **0** |
+
+🥇 **What the refutation buys, which the boolean never could: the variable that predicts portability is
+the IMPLEMENTATION LANGUAGE, not the licence and not the star count.** The two rows that abstract the
+hardware *as a design goal* — `bgt60trxx-rs` (a `no_std` async SPI library over a sensor **family**) and
+`Bare-Metal-Mafia` (whose README forbids CAN, GPIO, UDS and SOME/IP inside `guardian.rs` and permits only
+uProtocol service URIs) — **are both Rust**. The Python and Arduino rows are written against one board and
+serve one board. **`mmVital-Signs` is the honest middle: Python, `N=2`, but both boards are the same TI
+family — it serves two parts, not two architectures.**
+🔧 **So `platforms_served` needs a second digit to be a buying signal: `N` parts across `M` architectures.
+`bgt60trxx-rs` is `6/2`; `mmVital-Signs` is `2/1`. A boolean lost both digits.**
+
+### The agent and model tier — **10 rows, all 10 resolved by SHA, all 10 licences byte-read**
+
+No row here is a header and no row is an example. Ten real repositories were found on this plane and ten
+rows are written. Liveness by `git ls-remote` **exit code, no pipe**; licence by byte-read from
+`raw.githubusercontent.com` with `default_branch` taken from `search/repositories` (see `§577`).
+
+| Repo | Licence (bytes, `sha256_12`) | ★ | Branch | Last push | `platforms_served` | What it actually does |
+|---|---|---|---|---|---|---|
+| [mobility-lab-vsb/sdv-ivi-cpd-app](https://github.com/mobility-lab-vsb/sdv-ivi-cpd-app) | **GPL-3.0** (35,149 B, `3972dc9744f6`) | 2 | `main` | 2026-08-20 | **0** | The only in-vehicle CPD **HMI** on the plane. Subscribes to six `Vehicle.Cabin.ChildPresenceDetection.*` signals on a **KUKSA databroker**; escalation countdown, cabin temperature, breathing; SSE to the UI, MQTT v5 to cloud. VŠB Ostrava (**EMEA**, Czechia) |
+| [Eclipse-SDV-Hackathon-Chapter-Four/Bare-Metal-Mafia](https://github.com/Eclipse-SDV-Hackathon-Chapter-Four/Bare-Metal-Mafia) | **Apache-2.0** (11,357 B, `c71d239df917`) | 1 | `main` | 2026-10-10 | **≥2** | "Guardian Loop": detect child → read cabin temperature → grade the danger → act (A/C, windows, alarm). Rust `guardian.rs` over **uProtocol + Zenoh + ROS 2/Gazebo**. Ships a `docs/Achieved.md` that states what it did **not** achieve |
+| [Eclipse-SDV-Hackathon-Chapter-Four/Six_In_Sync](https://github.com/Eclipse-SDV-Hackathon-Chapter-Four/Six_In_Sync) | 🔴 **NO LICENCE FILE** (5 names × `main`, all 404) | 1 | `main` | 2026-10-08 | **0** | The same Guardian Loop brief, same org, same hackathon week, uProtocol — **and no grant** |
+| [Infineon/micropython-radar-bgt60](https://github.com/Infineon/micropython-radar-bgt60) | **MIT** (1,080 B, `1d41c3640d45`) | 8 | `main` | **2026-12-14** | **1** | MicroPython driver for **XENSIV BGT60TR13C**, the 60 GHz part the CPD market is actually built on. Pushed four days before this pass |
+| [Infineon/arduino-xensiv-radar-sensor-bgt60tr13](https://github.com/Infineon/arduino-xensiv-radar-sensor-bgt60tr13) | **MIT** (1,080 B, `1d41c3640d45` — **byte-identical to the row above**) | 8 | `main` | 2026-07-30 | **1** | Arduino library for the same part |
+| [Infineon/radar-bgt60](https://github.com/Infineon/radar-bgt60) | **MIT** (1,080 B, `5fe09e8d1b49`) | 15 | **`master`** | 2026-05-18 | **1** | C++ library, BGT60LTR11AIP (presence/motion, not vital signs) |
+| [thedevleon/bgt60trxx-rs](https://github.com/thedevleon/bgt60trxx-rs) | **MIT** (1,061 B, `0f1ea196a73c`) | 5 | `main` | 2025-04-14 | **6** | `no_std`, async Rust SPI driver across the **BGT60TRxx family**. The most portable row on the plane |
+| [KylinC/mmVital-Signs](https://github.com/KylinC/mmVital-Signs) | **Apache-2.0** (11,357 B, `c71d239df917`) | **245** | `main` | 2023-05-11 | **2** | The most-starred **vital-signs** implementation: standard Python API over TI IWR6843. **Not automotive** — and stale since 2023 |
+| [phish-tech/mmWave-Heartbeat-Dataset-Preprocessing-Toolbox-](https://github.com/phish-tech/mmWave-Heartbeat-Dataset-Preprocessing-Toolbox-) | **MIT** (1,067 B, `a26ce3092110`) | 68 | `main` | 2026-04-15 | **0** | Raw 77 GHz `.bin` data **plus** a MATLAB preprocessing pipeline — the data tier, and it is **permissive** |
+| [Rc-W024/VS_DATASET](https://github.com/Rc-W024/VS_DATASET) | **MIT** (1,067 B, `e195223160c2`) | 16 | `main` | **2026-12-10** | **0** | 120 GHz mmWave radar vital-signal dataset, paper-backed, pushed eight days before this pass |
+
+**Second tier — on-function CPD, automotive-framed, and every one of them a single-author project.**
+Written because a KB that publishes only the ★245 row would hide that *the people solving the actual duty
+have no stars at all*.
+
+| Repo | Licence (bytes) | ★ | Branch | Region evidence, read from code/docs — **never from the name** |
+|---|---|---|---|---|
+| [divide-by-cucumber/WioTerminal_BGT60_CPD](https://github.com/divide-by-cucumber/WioTerminal_BGT60_CPD) | **GPL-3.0** (35,149 B) | 0 | `main` | Seeed Wio Terminal + Infineon BGT60 — hardware named, **no region evidence in the repo**: not attributed |
+| [ThiagoGSL/Child_in_Car_Safety_Detection_System](https://github.com/ThiagoGSL/Child_in_Car_Safety_Detection_System) | **MIT** (1,069 B, `026d889b9367`) | 0 | `main` | README is **204 B** — too thin to attribute. ⚠️ **Not attributed to LATAM**: a Portuguese-looking author name is not regional evidence (`education` debt 10) |
+| [QsingularityAi/Child_presence_detection_yolo](https://github.com/QsingularityAi/Child_presence_detection_yolo) | **MIT** (1,071 B, `8a5f364a3a0c`) | 0 | `main` | YOLO-based; no hardware, no domain, no region evidence |
+| [bogdan734/cv-video-analytics](https://github.com/bogdan734/cv-video-analytics) | **MIT** (1,073 B, `4e1f4e6a5f30`) | 0 | `main` | YOLO11 + ByteTrack/BoT-SORT on **CCTV footage**, not in-cabin — adjacent, not on-function |
+
+### 🔴🔴 `§575` — A 1,180-BYTE LICENCE FILE IN THE MIT LENGTH BAND THAT **NEGATES** THE MIT GRANT
+
+[luizfasiqueira/byd-car-sdk](https://github.com/luizfasiqueira/byd-car-sdk) (★3, branch **`master`**) is
+one of the three independent carriers of the `ChildPresenceDetection` signal name (`§576`). GitHub labels
+it **`NOASSERTION`**. Byte-read, the file is **1,180 B** and begins **`All Rights Reserved`**:
+
+> *"This software and associated documentation files (the "Software") are proprietary. **No license,
+> express or implied, is granted** to any person to use, copy, modify, merge, publish, distribute,
+> sublicense, and/or sell copies of the Software, except with the prior written permission…"*
+
+🥇 **Sixth failure mode of this KB's licence detector, and the nastiest so far.** The file keeps **MIT's
+verb list verbatim** — *use, copy, modify, merge, publish, distribute, sublicense, and/or sell* — and
+inverts the one word that matters. It also sits **inside the MIT length band** this KB established in the
+Catena-X pass (MIT ≈ 1,024–1,086 B; this is 1,180 B, 94 B over the top of the band but far below every
+other licence's canonical length).
+🔧 **The repaired rule: the length band is NECESSARY AND NOT SUFFICIENT, because a NEGATED MIT sits next
+to the band and reads as MIT to anything that matches phrases. Anchor on the TITLE LINE — this file's
+title line is `All Rights Reserved`, and that is the whole finding.** (Same shape as the OCPP pass's
+GPL-3.0-named-AGPL defect, one level deeper: there the body lied, here the *vocabulary* does.)
+
+### `§576` — THE SIGNAL NAME EXISTS IN THREE INDEPENDENT PLACES AND IN **NONE** OF THEM IS IT A STANDARD
+
+`search/code` on the artefact name `ChildPresenceDetection` returns **113 code hits**. Three independent
+carriers, each verified by byte-read:
+
+| Carrier | Evidence | What it means |
+|---|---|---|
+| **An OEM cloud protocol** | [openhab/openhab-addons](https://github.com/openhab/openhab-addons) (**EPL-2.0**, ★2,065, pushed **2026-12-18**) carries `ChildPresenceDetectionWarningLastEvent` in `bundles/org.openhab.binding.mercedesme/proto/vehicle-events.proto` (**102,577 B**, read) | Mercedes-Benz **already emits** the signal. It reached the open through a **smart-home** project, reverse-engineered |
+| **An OEM device SDK** | `BydVehicleData.java`, present in ≥4 repos incl. [luizfasiqueira/byd-car-sdk](https://github.com/luizfasiqueira/byd-car-sdk) | BYD's Android automotive surface exposes a CPD field — and every open copy is **proprietary or unlicensed** (`§575`) |
+| **A silicon vendor's demo** | `common/Demo_Classes/ChildPresenceDetection.py` (2,022 B, read) vendored into [Astinger8/capstone](https://github.com/Astinger8/capstone) and [kirtirajsinhparmar1/MMwave-Multi-Person-Tracking-with-Posture-Estimation-](https://github.com/kirtirajsinhparmar1/MMwave-Multi-Person-Tracking-with-Posture-Estimation-) | TI's own CPD demo class. **It carries no copyright header and both host repos carry no licence file** |
+
+🔴🔴 **And the standard does not have it.** `org:COVESA ChildPresenceDetection` = **0 code hits**.
+`org:eclipse-kuksa ChildPresenceDetection` = **0 code hits**.
+`spec/Cabin/ChildPresenceDetection.vspec` on `COVESA/vehicle_signal_specification@master` = **404**, while
+`spec/Cabin/Cabin.vspec` = **200, 5,989 B** (read; its only child-related entry is
+`IsWindowChildLockEngaged`).
+
+🥇🥇 **`§576`, the law: A VSS-SHAPED SIGNAL PATH IS NOT EVIDENCE THAT THE SIGNAL IS IN VSS.** The VŠB app
+subscribes to `Vehicle.Cabin.ChildPresenceDetection.SystemStatus`, `…IsCPDSystemActive`,
+`…NotificationTime`, `…DelayNotification`, `…IsDeveloperOptionActive` and `…UWBBreathing`. Every one of
+those is in the `Vehicle.Cabin.*` namespace and **not one of them is upstream**. The path is
+indistinguishable from a standard signal by inspection, which is exactly what makes it dangerous: an
+integrator who greps the namespace concludes the interface is portable, and it is a private overlay.
+🔧 **This is the licence law one layer up: read the SPEC, not the NAMESPACE — the same mistake as reading
+the badge instead of the blob.** Commercially it is the plane's best news: **the overlay is six signals
+long, and writing the upstream proposal is a two-week contribution, not a product.**
+
+### `§577` — CHANNEL CORRECTION: `search/*` IS ORG-BLIND, `repos/{owner}/{repo}` IS SCOPE-GATED
+
+`gh api repos/COVESA/vehicle_signal_specification` returns **HTTP 403** — *"GitHub access to this
+repository is not enabled for this session"* — while `gh api search/repositories -f q='repo:COVESA/…'`
+returns the full row **including `default_branch`**, and `raw.githubusercontent.com` serves the bytes.
+Fourteenth consecutive pass in which a `repos/...` sub-resource is refused outside `gmilano/*`.
+🔧 **`education` debt 8 said "measure `default_branch` before the first byte". The repaired instruction is
+`measure it FROM `search/repositories`, because the endpoint that exists to answer it is refused.`**
+Measured on this plane: **3 of 24 rows are not `main`** — `Infineon/radar-bgt60`,
+`Infineon/arduino-radar-bgt60` and `luizfasiqueira/byd-car-sdk` are **`master`**, plus `COVESA/vss-tools`.
+🥇 **`P1090-9` ACCURATE.** Assuming `main` would have 404'd four rows and published them as empty.
+
+### 🔴 Declared gaps, `G1090-*`
+
+- **`G1090-1` — no primary source on this plane was reachable.** Eight hosts refused by this session's
+  network policy, each a `403 connect_rejected` from the egress proxy: `cdn.euroncap.com`,
+  `www.c-ncap.org.cn`, `www.latinncap.com`, `arxiv.org`, `image-ppubs.uspto.gov`, `www.govinfo.gov`,
+  `www.congress.gov` and `eur-lex.europa.eu`. **Every regulatory fact in this pass is therefore SECONDARY
+  and labelled.** Protocol text quoted below is **relayed through the search channel, not byte-read by
+  me**, and is marked ⚠️ relayed. Per the proxy contract these denials were **not retried** and no other
+  host was probed to see which would work.
+- **`G1090-2` — `eur-lex.europa.eu` refused for the 36th consecutive time.** No AI Act, GSR II or UN
+  regulation date enters this KB as primary law. **`P1090-10` ACCURATE on all three channels.**
+- **`G1090-3` — Korea and Japan returned nothing on-function.** Searched: the regional leg plus the
+  C-NCAP/GB leg. Neither surfaced a Korean (KNCAP) or Japanese CPD protocol. **Recorded as not
+  established, not as absent.**
+- **`G1090-4` — the TI CPD demo class is in the open only as unlicensed vendored copies.**
+  `org:TexasInstruments radar` = **0 repositories**; `org:TexasInstruments ChildPresenceDetection` =
+  **0 code**. The vendor reference implementation for the duty is **not on GitHub at all**. Its licence
+  terms live on TI's own portal, which was not probed (see the proxy contract above), so the terms of the
+  vendored copies are **unknown, not permissive**.
+
 ## 🔋 New on 2026-12-18 (**thirty-sixth pass**, pase 46 / `p1089`) — the **mandated REESS thermal-propagation** plane (UN R100 Rev.3 · UN GTR No. 20 · GB 38031-2025 · FMVSS 305a · AIS-156): **the first plane in this KB where the duty's NUMBER is in the code and the duty's NAME is nowhere in it.** The gate is not the party, the moment, the decoder, the class or the missing grant — **it is the FORM OF THE EVIDENCE, and it is different in every region for the same physical pack**
 
 **The duty, stated once so every row below can be read against it.** UN R100 Rev.3 requires that an

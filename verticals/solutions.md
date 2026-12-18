@@ -15,6 +15,57 @@ updated: 2026-12-18
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🧒 New on 2026-12-18 (thirty-seventh pass, pase 47 / `p1090`) — the **child-presence-detection conformance** category: the platform tier is a **fifth failure mode**, and it is the first one that is *good news* — **the platform exists, is permissive, is pushed daily, and is missing exactly six signal definitions**
+
+This KB has now measured five shapes of the platform tier on a mandated or rated plane:
+
+| Shape | Plane | What stood where the platform should be |
+|---|---|---|
+| 1 · empty | RMI / SERMI (`pase 37`) | nothing |
+| 2 · a simulator | ALKS R157 (`pase 45`) | a test tool wearing a platform's clothes |
+| 3 · no platform at all | AVAS (`pase 39`) | the whole population was one tier |
+| 4 · exists, one definition short | battery health SOCE (`pase 38`) | a platform plus a missing definition |
+| **5 · exists, permissive, live — and the GAP IS NAMED** | **CPD (`pase 47`)** | **a platform plus a six-signal overlay that is not upstream** |
+
+### The real platforms, and what each one is and is not
+
+| Platform | Licence (byte-read) | Live? | What it genuinely gives a CPD engagement | What it does not |
+|---|---|---|---|---|
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | **Apache-2.0** (11,357 B) | ✅ pushed **2026-12-17** | The in-vehicle signal bus a CPD feature publishes to and the HMI subscribes from. Rust, production-shaped, Eclipse-governed | Does **not** define the CPD signals — it transports whatever the overlay declares |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) + [COVESA/vss-tools](https://github.com/COVESA/vss-tools) | spec + **MPL-2.0** (16,725 B) | ✅ tools pushed **2026-12-16** | The vocabulary and the compiler. **This is where the CPD overlay belongs** | 🔴 **Carries no `ChildPresenceDetection` branch today** — `spec/Cabin/ChildPresenceDetection.vspec` = **404**, `org:COVESA ChildPresenceDetection` = **0 code hits** |
+| **Eclipse uProtocol** (as used by [Bare-Metal-Mafia](https://github.com/Eclipse-SDV-Hackathon-Chapter-Four/Bare-Metal-Mafia), **Apache-2.0**) | Apache-2.0 | ✅ 2026-10-10 | The service abstraction that makes the feature survive a sensor swap — the only row on the plane whose README **forbids** CAN/GPIO/UDS/SOME/IP inside the feature logic | Is a transport contract, not a CPD implementation |
+| [openhab/openhab-addons](https://github.com/openhab/openhab-addons) | **EPL-2.0**, ★2,065 | ✅ pushed **2026-12-18** | Proof that the **OEM already emits a CPD warning event** (Mercedes `vehicle-events.proto`, 102,577 B, byte-read) and a working consumer of it | Is **home automation**. It is evidence, not a vehicle platform |
+
+### 🥇 The deliverable this shape creates, and it is unusually cheap
+
+**The gap is six signal names.** The VŠB application proves what an OEM-grade CPD HMI needs from the bus:
+`SystemStatus` · `IsCPDSystemActive` · `NotificationTime` · `DelayNotification` ·
+`IsDeveloperOptionActive` · `UWBBreathing`. None is upstream. All six sit under `Vehicle.Cabin.*`, so an
+integrator reading the code assumes they are standard.
+
+🔧 **Therefore the first engagement on this plane is not a build, it is a STANDARDISATION contribution:
+author the `Vehicle.Cabin.ChildPresenceDetection` branch as a VSS overlay, compile it with `vss-tools`,
+run it on `kuksa-databroker`, and take it to COVESA.** It is weeks of work, it is Apache/MPL-clean, it
+makes the client the reference implementer of a signal every OEM in four rating regimes will need, and
+**it is the one deliverable on this plane that no competitor can also be first at.**
+
+⚠️ **The honest counterweight:** this is standards work. It has no revenue in the quarter it is done, it
+requires a client willing to be named upstream, and if COVESA adopts a *different* shape the overlay has
+to be migrated. Sell it as a **door**, with the conformance work behind it priced separately.
+
+### 🔴 The vertical platforms that do NOT exist on this plane — declared, with what was searched
+
+- **No CPD conformance harness.** Searched `CPD euro ncap` (**1** repository), `child presence detection`
+  (23, none a harness), `rear seat occupant detection` (**0**). Nothing scores a system against Euro
+  NCAP's scenario table, C-NCAP's three scenarios / eight test cases, or Latin NCAP 2026.
+- **No in-cabin dataset platform.** The four permissive vital-sign datasets are **bench or room captures**;
+  none is in a cabin and none has a child subject. **The data gap is the subject and the setting, not the
+  licence.**
+- **No aftermarket CPD product line.** C-NCAP 2024 explicitly requires the system to be **integrated into
+  the vehicle rather than added as an aftermarket part** ⚠️ (relayed via the search channel; `c-ncap.org.cn`
+  is refused to this session). **A retrofit business on this plane is foreclosed by the rating itself** —
+  worth knowing before anyone scopes one.
+
 ## 🔋 New on 2026-12-18 (thirty-sixth pass, pase 46 / `p1089`) — the **REESS thermal-propagation conformance** category: **for the first time on a mandated plane in this KB, the platform tier EXISTS, is permissive, and is maintained by a Fraunhofer institute.** What is missing is one layer up: the **evidence pack**, and its shape changes at every border
 
 **Measured, not assumed.** The search was for a customisable *platform* on this plane — something a

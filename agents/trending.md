@@ -8,6 +8,81 @@ updated: 2026-12-18
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-18 (thirty-seventh pass, pase 47 / `p1090`) — **the magnitude law wins a fourth time, and this pass measured BOTH halves it sealed in advance.** Plus: the four generic prose legs returned nothing new for the 49th consecutive time, and one of the four returned a *vendor's* trending tracker as its best automotive lead
+
+### 🥇🥇 `P1090-2` ACCURATE ON BOTH HALVES — the duty's NAME against the duty's MAGNITUDE
+
+`pase 46`'s `N405` added MAGNITUDE as the fourth axis of this KB's channel law. It was sealed this pass
+as a two-sided prediction **before the first query**: name `<= 2` on-function, magnitude `>= 5`.
+
+| Leg | Query | Raw repositories |
+|---|---|---|
+| **NAME** | `child presence detection` | 23 |
+| | `child presence detection vehicle` | 9 |
+| | `child presence detection car` | 3 |
+| | `rear seat occupant detection` | **0** |
+| | `CPD euro ncap` | **1** |
+| **MAGNITUDE** | `vital signs radar` | **84** |
+| | `mmwave vital signs` | **40** |
+| | `respiration radar` | **39** |
+| | `breathing rate radar` | **35** |
+| | `60GHz radar presence` | 11 |
+| | `UWB presence detection` | 4 |
+| **known-false control**, same minute | `zzqq-notarealtoken-child-presence-xyz` | **0** |
+
+**Magnitude beats name 84 : 23 at the top and 213 : 36 in sum.** 🥇 **Both sealed halves accurate.**
+
+📌 **But the sharp finding is the one the raw counts hide, and it reverses the practical advice.** The
+NAME leg's 23 rows are **9/10 on-function**; the MAGNITUDE leg's 84 rows are **0/10 automotive**. So:
+🥇🥇 **`§581` — THE MAGNITUDE FINDS THE PHYSICS AND THE NAME FINDS THE DUTY, AND THEY ARE DISJOINT
+POPULATIONS.** On the REESS plane (`pase 46`) the magnitude *was* the duty, because `300.0 s` only ever
+means UN R100's window. Here `respiration` means breathing **anywhere** — a hospital, a bed, a chair —
+and the vehicle is one setting among many. 🔧 **The repaired rule: search the magnitude when the quantity
+is REGULATOR-SPECIFIC, search the name when the quantity is UNIVERSAL PHYSICS. The test is "could this
+number appear outside the duty?" — `300.0 s` could not; `16 breaths per minute` is everywhere.** This is
+`N405` acquiring a precondition rather than being overturned.
+
+### 🔴🔴 `P1090-0` ACCURATE FOR THE 49TH CONSECUTIVE TIME — and this time one leg's best lead was a tracker, not a repository
+
+The four generic English-prose legs mandated by the fleet prompt returned:
+
+| Leg | What came back | New & embarkable? |
+|---|---|---|
+| `top open source AI agents automotive 2026 github MIT` | general agent round-ups (OpenHands, CrewAI, browser-use, goose) plus `Automotive-AI`, `VIA-AI`, `DriveSense` from a single listicle, **none with a licence stated** | **No** |
+| `github trending automotive AI 2026` | **openpilot**, **Alpamayo**, **Autoware** — all three held by this KB since cycle 2 — plus `jherrodthomas/automotive-skills-suite` (★2.9k) and `surendranb/CarDash`, each sourced from **Trendshift**, a third-party tracker, not from GitHub | **No** |
+| `open source platform automotive ERP CRM MIT Apache` | Krayin (MIT) and Huly (Apache-2.0) — **neither automotive**; ERPNext is **GPL-3.0**; Odoo returned **two contradictory licences** across two sources (LGPLv3 vs GPLv3) | **No** |
+| `AI automotive industry trends 2026` | consulting and vendor material; market size returned as **USD 20.31 bn**, **USD 18.83 bn**, **USD 4.99 bn** and **≈USD 5.8 bn** for overlapping years | **No** |
+
+🥇 **`§582` — WHEN FOUR SOURCES GIVE FOUR MARKET SIZES, PUBLISH THE CONFLICT.** (`education` debt 16, and
+the fourth time this KB has had to apply it.) The four figures above differ by **4.1×**. **No market size
+for automotive AI is asserted by this pass.** What *is* assertable, because two independent sources agree
+on the same claim shape: PwC puts announced AI investment at **>USD 80 bn across 2021–2025 with ≈USD 30 bn
+more committed in early 2026**, and projects adoption across the value chain rising **47 % → 72 % by
+2030**. ⚠️ Both figures are **secondary and vendor-published**, and the 47→72 figure carries **no `n`**.
+
+### ⚠️ Unverified leads carried forward, named as unverified
+
+`jherrodthomas/automotive-skills-suite` (reported ★2.9k) and `surendranb/CarDash` were surfaced by a
+trending tracker, **not resolved in this pass** — the CPD plane consumed the verification budget, and the
+declared order of sacrifice put per-plane depth above off-plane leads. **They are leads, not rows**, and
+they are written here so the next pass does not have to re-find them. `XiaomiAutoL3/DriveZero`,
+`Automotive-AI`, `VIA-AI` and `DriveSense` are in the same state. 🔴 **`education` `p1086` `T284` is the
+standing warning: on a plane where the true answer is a zero, the trend channel fills with
+plausible-sounding names that do not resolve. Do not promote any of these to a table without
+`git ls-remote` by exit code.**
+
+### 🔧 Method note — this pass did NOT use `curl -sI` to verify repositories, and says why
+
+The fleet prompt instructs *"Verify every URL before writing it (`curl -sI`)"*. **This KB has refuted
+that instruction twice with controls**, in `agents/top.md`, `agents/trending.md` and `intel/market.md`:
+`curl -sI` against a non-existent `github.com/<owner>/<repo>` returns a **200** from GitHub's own soft
+page, so it verifies nothing. This pass used **`git ls-remote` by exit code with no pipe** (`pase 46`
+`§223` — a pipe masks the exit status), with a known-false control in the same session minute.
+**20 of 20 live, control `rc=128`.** `curl` was used only for **byte-reads** against
+`raw.githubusercontent.com`, where the status code is meaningful.
+📌 **Recorded again because it is a defect in the fleet prompt, not in one pass: the prompt's verification
+step would pass a fabricated row.**
+
 ## 2026-12-18 (thirty-sixth pass, pase 46 / `p1089`) — the REESS thermal-propagation agent tier: **the duty's number was found by searching for the NUMBER, after every search for the NAME returned zero.** Plus the search channel emitted a sentence asserting a live repository does not exist, and my own liveness probe was a shell pipe bug that I caught on myself
 
 ### 🥇🥇🥇 `N405` — the channel law gains a fourth axis: MAGNITUDE

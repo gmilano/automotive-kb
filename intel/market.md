@@ -10,6 +10,156 @@ updated: 2026-12-18
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🧒 What changed on 2026-12-18 — thirty-seventh pass (pase 47 / `p1090`, the **rated child-presence-detection (CPD)** plane: **the first plane in this KB where not one of the four regions has a binding in-force fitment mandate — three run on a rating and the one with a statute has no rule**)
+
+### 🥇🥇🥇 `§583` — THE INSTRUMENT IS A RATING, NOT A LAW, AND THAT IS THE COMMERCIAL FACT OF THE PLANE
+
+I sealed `P1090-4` as *"at most **1** region has a binding in-force CPD fitment requirement"*. Measured:
+**zero.** ✅ Accurate, and sharper than sealed.
+
+| Region | Instrument | Binding? | In force | Teeth |
+|---|---|---|---|---|
+| **EMEA** | **Euro NCAP** CPD protocol + Safe Driving / Occupant Monitoring protocol v1.2 (July 2026) | ❌ voluntary rating | ✅ current | **5 points** inside Occupant Presence; **direct sensing mandatory for credit** |
+| **APAC** | **C-NCAP 2024** (China) CPD assessment | ❌ voluntary rating | ✅ since the 2024 protocol | **max 2 points**; indirect sensing still earns credit |
+| **LATAM** | **Latin NCAP** 2026 protocol | ❌ voluntary rating | ✅ **1 Jan 2026 → Dec 2029** | CPD earns **bonus** points |
+| **North America** | **HOT CARS Act**, enacted inside the Infrastructure Investment and Jobs Act | ✅ **statute** | 🔴 **no rule exists** | NHTSA was directed to issue an NPRM (reported due **Feb 2024**); **still not final in 2026**, with Senate pressure in 2026 |
+
+⚠️ **Every row above is SECONDARY.** All four primary hosts — `cdn.euroncap.com`, `www.c-ncap.org.cn`,
+`www.latinncap.com`, `www.congress.gov`/`www.govinfo.gov` — are **refused to this session**
+(`403 connect_rejected`, `G1090-1`). Protocol wording is **relayed through the search channel**, not
+byte-read by me. Not retried, per the proxy contract.
+
+🥇 **What follows commercially, and it inverts this KB's usual regional advice.** Every other mandated
+plane in this KB sells on a **compliance deadline**. This one has none. **A rating does not create a date;
+it creates a SCORE, and a score is a marketing asset.** So the buyer is not Legal or Homologation — it is
+**Product Marketing and the star-rating programme owner**, and the question is not *"are we compliant?"*
+but *"how many points are we leaving on the table, and what is the cheapest path to the remaining ones?"*
+🔧 **Qualify every CPD engagement by asking which rating the client is chasing in which region, because
+the four regimes reward DIFFERENT TECHNOLOGY** — see the next section, which is the plane's single most
+transferable finding.
+
+### 🥇🥇 `§584` — THE FOUR REGIMES REWARD DIFFERENT SENSING, SO THE HARDWARE DECISION IS A REGIONAL DECISION
+
+| Regime | Sensing accepted | Consequence |
+|---|---|---|
+| **Euro NCAP** | ⚠️ *"The CPD system **shall use a direct sensing method**, shall be default ON at the start of each journey and shall be able to address children of ages up to and including six years old"* — direct sensing defined as detecting *"heartbeat, respiration, movement, or any other sign of life"* (relayed) | 🔴 **A seat-belt / seat-mat / door-logic inference scores nothing.** Radar or UWB is compulsory for credit |
+| **C-NCAP 2024** | ⚠️ **Indirect sensing earns points** — a child restraint may itself act as the sensor; indirect is tested on-site across **three scenarios / eight test cases**, direct is assessed by **report review** (relayed) | 🥇 **A cheaper, non-radar architecture is rewarded in China and worthless in Europe** |
+| **Latin NCAP 2026** | not specified in any reachable source | 🔴 **`G1090-5`: the detection method, timing and alert logic are NOT ESTABLISHED.** Do not assume Euro NCAP's 15 s / 10 min timings apply — they belong to a different programme |
+| **North America** | no rule, therefore no accepted method | The architecture question is open and **nobody can be non-compliant** |
+
+📌 **This is the first plane in this KB where the SAME FEATURE needs a different BILL OF MATERIALS per
+region.** On the battery-passport plane the duty was identical and only the evidence format changed. Here
+the sensor itself changes. **One global CPD platform is not a product; a platform with a regional sensing
+adapter is.**
+
+## Opportunities by region
+
+### North America
+
+🔴 **Supply measured: `0` of the 24 rows on this plane is attributable to North America.** Attribution was
+read from code, documentation language and example domains — **never** from the absence of a named
+institution (`education` debt 10) — and nothing resolved to NA. **`P1090-5` ACCURATE on both halves:
+`>= 1` instrument (the HOT CARS Act), `0` repositories.** Third consecutive pass fleet-wide in which NA
+produces the governance and none of the code.
+
+**The opportunity is the gap between a statute and a missing rule.** A manufacturer selling into the US
+knows a rule is coming, has no text to design against, and has been in that position since 2024.
+
+- **Sell a regulatory-readiness architecture, not a compliance deliverable.** Build the CPD feature on the
+  uProtocol/VSS abstraction (`Bare-Metal-Mafia`'s Golden Rule: no CAN, GPIO, UDS or SOME/IP inside the
+  feature logic) so the **sensing layer can be swapped when NHTSA names a method.** The whole value is
+  that the decision stays reversible.
+- **Pair it with the existing NA deliverable on the neighbouring plane**: the post-repair ADAS calibration
+  evidence duty (`P41`, H.R.6688) is already an NA workshop-side obligation. CPD and ADAS calibration
+  share the in-cabin/sensor-evidence plumbing — **same instrumentation, two buyers.**
+- ⚠️ **Do not quote a date.** `www.congress.gov`, `www.govinfo.gov` and the USPTO full-text host are all
+  refused to this session; the Feb-2024 NPRM deadline and the 2026 Senate pressure are **secondary**.
+- 🔴 **Freedom-to-operate flag, carried as a lead and not verified:** a granted US patent titled *"Wireless
+  sensing for in-vehicle child presence detection"* (**US 12,352,844**) was surfaced by the search channel.
+  `image-ppubs.uspto.gov` is refused to this session, so **the claims were not read.** **The cheapest
+  architecture on this plane — Wi-Fi sensing with no added sensor — is the one with a granted US patent
+  pointing at it. Get counsel to read it before any Wi-Fi-sensing CPD proposal in NA.**
+
+### EMEA
+
+✅ **Supply measured: `9` of the plane's attributable rows sit in EMEA**, and it is the only region with an
+on-function in-vehicle application. Attribution read from the repositories themselves:
+[mobility-lab-vsb/sdv-ivi-cpd-app](https://github.com/mobility-lab-vsb/sdv-ivi-cpd-app) (VŠB Ostrava,
+Czechia), both Eclipse SDV Hackathon Chapter Four entries, the four **Infineon** driver repositories
+(German silicon, MIT, one pushed 2026-12-14), `eclipse-kuksa` and `COVESA/vss-tools`.
+
+- 🥇 **The COVESA overlay contribution is an EMEA-first play** (see `verticals/solutions.md`). Eclipse SDV,
+  KUKSA, COVESA and Infineon are all European-governed; the client, the standards body and the silicon are
+  in the same timezone.
+- **Euro NCAP's direct-sensing rule is a hardware mandate in all but name**, and the part it points at has
+  **MIT drivers maintained four days ago**. This is the rarest configuration in this entire KB: *the strictest
+  rating regime sits on top of the most permissive, most actively maintained silicon support.*
+- ⚠️ **The GPL trap is EMEA-local.** The only in-vehicle CPD HMI to fork is **GPL-3.0** (35,149 B,
+  byte-read). An OEM engagement that forks it cannot hand back a proprietary HMI. **Reuse AT-1/AT-2
+  (MIT/Apache) and write AT-4 fresh.**
+- **Second buyer, already in this KB:** the periodic-inspection plane (`pase 46`'s predecessor) showed EMEA
+  folding **recall verification into the roadworthiness test**. A CPD system that is default-ON and
+  self-reporting is an inspection artefact as well as a rating artefact.
+
+### APAC
+
+✅ **Supply measured: attributable rows exist and the region owns the demand side.** Evidence read from
+repositories: **BYD's Android vehicle SDK exposes a `ChildPresenceDetection` field** (`BydVehicleData.java`,
+present in ≥4 repos) — an OEM-side surface no other region produced — plus
+[Rc-W024/VS_DATASET](https://github.com/Rc-W024/VS_DATASET) (120 GHz vital-signal data, MIT, pushed
+2026-12-10) and [KylinC/mmVital-Signs](https://github.com/KylinC/mmVital-Signs) (Apache-2.0, ★245, the
+plane's most-starred row). **`education` debt 10 applied: region taken from documentation, example data
+and vendor identity, not from author names.**
+
+- 🥇 **C-NCAP 2024 rewards indirect sensing, so China is the one market where a non-radar CPD architecture
+  scores.** That is a **different engagement**: sensor fusion over restraint and seat signals, plus the
+  on-site test campaign across three scenarios and eight test cases — ⚠️ relayed, not byte-read.
+- 🔴 **C-NCAP forbids the aftermarket route** (the system must be integrated, not added) ⚠️ relayed. **An
+  APAC retrofit proposal is dead on arrival** — check this before scoping one.
+- 🔴 **`G1090-3`: Korea and Japan returned nothing on-function.** Neither a KNCAP nor a Japanese CPD
+  protocol surfaced on the regional or the standards leg. **Recorded as not established, not as absent** —
+  and notable because Japan was the APAC anchor on the inspection plane.
+- 🔴 **`G1090-6`: no Chinese GB standard for child-left-behind detection was found.** The requirement sits
+  in the **NCAP protocol, not in a GB**, on the evidence reachable here. The largest fleet in the plane has
+  **no measured statutory instrument** — the same shape as the unmeasured 年检 reform declared by the
+  previous automotive pass, and it stays unmeasured.
+
+### LATAM
+
+✅ **Instrument measured and dated; supply NOT attributable.** **Latin NCAP's updated protocol runs
+1 Jan 2026 → Dec 2029 and awards CPD bonus points** ⚠️ (relayed; `latinncap.com` refused). Alongside CPD
+the same update adds a **10-year-old dummy** for frontal and side tests and **penalises** missing
+ISOFIX/i-Size anchorages and an undeactivatable front passenger airbag.
+
+🔴 **Supply: `0` rows attributable to LATAM, and this pass REFUSES an attribution it could easily have
+made.** Two candidates were considered and **both declined**:
+[ThiagoGSL/Child_in_Car_Safety_Detection_System](https://github.com/ThiagoGSL/Child_in_Car_Safety_Detection_System)
+(MIT, byte-read) has a **204-byte README** carrying no language, domain or regional evidence; and
+[luizfasiqueira/byd-car-sdk](https://github.com/luizfasiqueira/byd-car-sdk) is **proprietary**
+("All Rights Reserved", 1,180 B, byte-read), so it is unusable regardless of origin.
+🔧 **A Portuguese-looking author name is not regional evidence.** `education` `p1086` established that a
+region is read from code, documentation language and example domains; this pass is the first to apply that
+rule to **refuse** an attribution that would have made the region look better served than it is.
+
+- 🥇 **The strongest LATAM opening on this plane is the BYD link, and it is the only cross-region one in
+  the KB.** BYD is both the OEM whose SDK already carries the CPD field **and** a dominant new entrant in
+  Brazil. **An engagement that implements CPD against the BYD surface is simultaneously an APAC platform
+  play and a LATAM market play** — the same plumbing sold twice, which is the `P34/P35` + `P8` shape this
+  KB already uses for USMCA and the battery passport.
+- **The rating is a bonus, so the sale is upside, not risk.** With Latin NCAP CPD worth bonus points and
+  ISOFIX now penalised, the offer to a LATAM-market OEM is *"recover the points you are about to lose on
+  child occupant protection"* — a scorecard conversation, cheaper to win than a compliance one.
+- ⚠️ **`G1090-5` binds hardest here: Latin NCAP's CPD detection method is not established.** Do **not**
+  design to Euro NCAP's direct-sensing rule and assume it transfers. **Scope a protocol-reading task as
+  billable step zero** — and note that nobody in this session could read that protocol.
+
+### 🔴 Cross-region gap, declared
+
+**No region produced a CPD conformance harness, and no region produced an in-cabin child dataset.** Those
+two absences are **global, not regional**, and they are the two assets that would be reusable across all
+four regimes. ⚠️ Per `§580`, every precision figure behind these searches is description-based and should
+be read as ±50 %.
+
 ## 🔋 What changed on 2026-12-18 — thirty-sixth pass (pase 46 / `p1089`, the **mandated REESS thermal-propagation** plane — UN R100 Rev.3 · UN GTR No. 20 Ph. 2 · GB 38031-2025 · FMVSS No. 305a · AIS-156: **the eighteenth gate type, and the first that is a property of the JURISDICTION rather than of the duty, the artefact, the party or the supply — one physical pack, four incompatible proofs.** Plus a search channel that asserted in words that a live repository does not exist, and a correction to a phrase this KB has repeated since `pase 36`)
 
 **`§221` — THE EIGHTEENTH GATE TYPE: THE FORM OF THE EVIDENCE.** `pase 42` found the gate in the ego

@@ -23,6 +23,81 @@ updated: 2026-12-18
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🧒 Added 2026-12-18 (**thirty-seventh pass**, pase 47 / `p1090`) — **Layer AT: the child-presence / in-cabin occupant-sensing substrate.** The layer is **large, permissive, actively pushed — and almost none of it is automotive.** The silicon vendor publishes MIT drivers on GitHub; the other silicon vendor publishes **nothing on GitHub**, and the integration tier is **GPL on both of the only two rows that put CPD in a vehicle**
+
+> Every address below resolved with `git ls-remote` by **exit code, no pipe** (`pase 46` `§223`), every
+> licence **byte-read** from `raw.githubusercontent.com`, every `default_branch` taken from
+> `search/repositories` because `repos/{owner}/{repo}` is refused to this session (`§577`).
+> **20 of 20 resolved; the known-false control `gmilano/this-repo-does-not-exist-control-p1090` returned
+> `rc=128` in the same session minute.** ⚠️ Per `education` `p1086`: `ls-remote` sustains
+> **"resolves anonymously"**, not "exists".
+
+### The four tiers, and the gradient runs along the INTEGRATION axis
+
+🥇🥇 **`§578` — this KB has measured licence gradients along three axes before (regulator↔citizen in the
+PTI pass, standard↔duty in the SOVD pass, path-dependence in the `enterprise` pass). This plane adds a
+fourth and it is the sharpest: the gradient runs from SILICON to VEHICLE, and it runs the wrong way.**
+
+| Tier | Rows | Licence profile | Reading |
+|---|---|---|---|
+| **AT-1 · silicon driver** | 4 Infineon + 1 community Rust | **MIT, 5 of 5** | The part vendor *wants* you to build on it |
+| **AT-2 · vital-sign DSP** | `mmVital-Signs`, 2 `phish-tech`, `bioradar`, `VS_DATASET` | **Apache-2.0 / MIT, 5 of 5** | Research substrate, fully permissive — **including the data** |
+| **AT-3 · signal transport** | `kuksa-databroker`, `vss-tools` | **Apache-2.0 + MPL-2.0** | Weak copyleft enters here |
+| **AT-4 · in-vehicle application** | `sdv-ivi-cpd-app`, `WioTerminal_BGT60_CPD` | 🔴 **GPL-3.0, 2 of 2** | **The only two rows that actually do CPD in a car are both GPL-3.0** |
+
+🔧 **The engagement consequence, stated as a rule.** On this plane the permissive supply is *upstream of
+the product* and the copyleft is *at the product*. A studio that reuses AT-1 and AT-2 and writes AT-4
+itself ships permissive; a studio that forks `sdv-ivi-cpd-app` to get a head start on the HMI **inherits
+GPL-3.0 on the deliverable the OEM will ask to own**. The head start costs the asset.
+
+### Layer AT rows
+
+| Repo | Licence (bytes, `sha256_12`) | ★ | Branch | Push | Tier | Why it is in the layer |
+|---|---|---|---|---|---|---|
+| [Infineon/micropython-radar-bgt60](https://github.com/Infineon/micropython-radar-bgt60) | **MIT** (1,080 B, `1d41c3640d45`) | 8 | `main` | **2026-12-14** | AT-1 | Driver for **XENSIV BGT60TR13C**, the 60 GHz part the CPD market is built on |
+| [Infineon/arduino-xensiv-radar-sensor-bgt60tr13](https://github.com/Infineon/arduino-xensiv-radar-sensor-bgt60tr13) | **MIT** (1,080 B, `1d41c3640d45`) | 8 | `main` | 2026-07-30 | AT-1 | Same part, Arduino |
+| [Infineon/radar-bgt60](https://github.com/Infineon/radar-bgt60) | **MIT** (1,080 B, `5fe09e8d1b49`) | 15 | **`master`** | 2026-05-18 | AT-1 | C++ for BGT60LTR11AIP — **presence only, no vital signs**: insufficient for Euro NCAP direct sensing |
+| [Infineon/arduino-radar-bgt60](https://github.com/Infineon/arduino-radar-bgt60) | **MIT** (byte-read) | 16 | **`master`** | 2026-05-08 | AT-1 | Most-starred Infineon radar row |
+| [thedevleon/bgt60trxx-rs](https://github.com/thedevleon/bgt60trxx-rs) | **MIT** (1,061 B, `0f1ea196a73c`) | 5 | `main` | 2025-04-14 | AT-1 | `no_std` async Rust over the **whole BGT60TRxx family** — `platforms_served` **6/2**, the plane's most portable row |
+| [KylinC/mmVital-Signs](https://github.com/KylinC/mmVital-Signs) | **Apache-2.0** (11,357 B, `c71d239df917`) | **245** | `main` | 2023-05-11 | AT-2 | Standard Python API for vital signs over TI IWR6843. **Stale since 2023** |
+| [phish-tech/mmWave-Heartbeat-Dataset-Preprocessing-Toolbox-](https://github.com/phish-tech/mmWave-Heartbeat-Dataset-Preprocessing-Toolbox-) | **MIT** (1,067 B, `a26ce3092110`) | 68 | `main` | 2026-04-15 | AT-2 | Raw 77 GHz `.bin` captures **plus** MATLAB preprocessing |
+| [phish-tech/awesome-mmwave-sensing](https://github.com/phish-tech/awesome-mmwave-sensing) | **MIT** (1,066 B, `9d979ab4abf9`) | 47 | `main` | 2026-04-20 | AT-2 | The layer's own map: curated vital-signs + HCI roadmap naming BGT60TR13C and IWR6843 |
+| [zainamir-98/bioradar](https://github.com/zainamir-98/bioradar) | **MIT** (1,066 B, `55a2c95e0f89`) | 27 | `main` | 2023-07-29 | AT-2 | Contactless vital signs on Acconeer XM112 — a **third** silicon family |
+| [Rc-W024/VS_DATASET](https://github.com/Rc-W024/VS_DATASET) | **MIT** (1,067 B, `e195223160c2`) | 16 | `main` | **2026-12-10** | AT-2 | 120 GHz radar vital-signal dataset, paper-backed |
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | **Apache-2.0** (11,357 B, `c71d239df917`) | 86 | `main` | **2026-12-17** | AT-3 | Rust in-vehicle VSS server — the transport the one real CPD HMI runs on. Pushed the day before this pass |
+| [COVESA/vss-tools](https://github.com/COVESA/vss-tools) | **MPL-2.0** (16,725 B, `1f256ecad192`) | 80 | **`master`** | **2026-12-16** | AT-3 | The toolchain that would have to compile a CPD overlay into VSS |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | (resolved; spec probed by bytes) | — | `master` | — | AT-3 | 🔴 **Has no `ChildPresenceDetection` branch** — `spec/Cabin/ChildPresenceDetection.vspec` = **404** |
+| [mobility-lab-vsb/sdv-ivi-cpd-app](https://github.com/mobility-lab-vsb/sdv-ivi-cpd-app) | 🔴 **GPL-3.0** (35,149 B, `3972dc9744f6`) | 2 | `main` | 2026-08-20 | AT-4 | The plane's only in-vehicle CPD HMI |
+| [divide-by-cucumber/WioTerminal_BGT60_CPD](https://github.com/divide-by-cucumber/WioTerminal_BGT60_CPD) | 🔴 **GPL-3.0** (35,149 B, `3972dc9744f6`, in `LICENSE.txt`) | 0 | `main` | 2026-08-03 | AT-4 | Working in-vehicle prototype on Wio Terminal + BGT60 |
+| [Eclipse-SDV-Hackathon-Chapter-Four/Bare-Metal-Mafia](https://github.com/Eclipse-SDV-Hackathon-Chapter-Four/Bare-Metal-Mafia) | **Apache-2.0** (11,357 B, `c71d239df917`) | 1 | `main` | 2026-10-10 | AT-4 | Hardware-agnostic Guardian Loop over uProtocol/Zenoh/ROS 2 |
+| [Eclipse-SDV-Hackathon-Chapter-Four/Six_In_Sync](https://github.com/Eclipse-SDV-Hackathon-Chapter-Four/Six_In_Sync) | 🔴 **NO LICENCE FILE** (5 names probed on `main`, all 404) | 1 | `main` | 2026-10-08 | AT-4 | Same brief, same org, same week — **no grant** |
+| [openhab/openhab-addons](https://github.com/openhab/openhab-addons) | **EPL-2.0** | **2,065** | `main` | **2026-12-18** | carrier | The **only high-adoption** repository carrying the vehicle CPD signal — and it is **home automation** |
+
+### 🥇🥇 `§579` — TWO SILICON VENDORS, THE SAME DUTY, OPPOSITE DISTRIBUTION POLICY
+
+| Vendor | On GitHub | Licence | Consequence for a studio |
+|---|---|---|---|
+| **Infineon** | 4 first-party repos for the exact CPD part, one pushed **four days ago** | **MIT, byte-read** | Embarkable today, no negotiation |
+| **Texas Instruments** | 🔴 `org:TexasInstruments radar` = **0 repositories**; `org:TexasInstruments ChildPresenceDetection` = **0 code** | unknown — the terms live off-GitHub and were **not probed** | The CPD demo class reaches the open **only as licence-less vendored copies** in two ★0 capstone repos |
+
+🔧 **The rule this hands the fleet: "the vendor publishes a reference implementation" and "the reference
+implementation is on GitHub" are DIFFERENT CLAIMS, and only the second one can be measured here.** A zero
+from `org:<vendor>` is a fact about the vendor's **distribution channel**, never about whether the code
+exists. `§223`'s correction applies verbatim one level out: the search channel sustains *not indexed*; it
+never sustains *not written*.
+
+### 🔴 What this layer does NOT contain — declared, not counted
+
+- **No conformance harness for any CPD protocol.** Nothing on the plane tests a system against Euro NCAP's
+  scenario table, C-NCAP's three scenarios / eight test cases or Latin NCAP's 2026 criteria. The CARLA/PCLA
+  harnesses this KB already holds are **exterior** simulators and do not model a cabin occupant.
+- **No open occupant dataset that is automotive.** Four permissive vital-sign datasets exist; **all four
+  were captured on a bench or a person in a room**, none in a vehicle cabin, none with a child subject.
+  ⚠️ This is the honest shape of `P1090-3`: I predicted a restricted data tier and the data tier is
+  **fully permissive** — the restriction is not the licence, it is **the subject and the setting**.
+- **No UWB stack.** The VŠB app consumes a `…UWBBreathing` signal; nothing on the plane **produces** one.
+  `UWB presence detection` = 4 repositories, none in a cabin.
+
 ## 🔋 Added 2026-12-18 (**thirty-sixth pass**, pase 46 / `p1089`) — **Layer AS: the REESS thermal-propagation substrate.** The layer is **large, permissive, actively pushed and — for the first time in three passes — licensed exactly the way this KB's brief asks.** What it cannot do is produce the evidence, because **the evidence is a different artefact in every region**
 
 **`P1089-2` confirmed 5 of 5.** `pase 44` found a substrate that was permissive but belonged to the

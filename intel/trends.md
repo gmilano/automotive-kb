@@ -6,8 +6,113 @@ updated: 2026-12-18
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
+> Current trends, updated **2026-12-18 (thirty-seventh pass, pase 47 / `p1090`)** — **118 distinct `N` identifiers**, maximum **`N424`** (`N415`-`N424` added this pass, from the rated child-presence-detection plane). **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🧒 New on 2026-12-18 (**thirty-seventh pass**, pase 47 / `p1090`) — ten trends (**`N415`–`N424`**) from the **rated child-presence-detection (CPD)** plane. **The headline is that no region on this plane has a binding in-force mandate: three run on a voluntary RATING and the one with a statute has no rule — so for the first time this KB is selling a SCORE, not a deadline. The second headline is that the four regimes reward DIFFERENT SENSING, which makes the bill of materials a regional decision. The third is that a VSS-shaped signal path turned out not to be in VSS.**
+
+### `N415` — The instrument on this plane is a rating, not a law, in **4 of 4** regions
+
+Euro NCAP (5 points, direct sensing compulsory for credit), C-NCAP 2024 (max 2 points, indirect sensing
+accepted), Latin NCAP 2026 (bonus points, in force 1 Jan 2026 → Dec 2029) are **voluntary ratings**; the
+US **HOT CARS Act** is a real statute with **no rule issued**. ⚠️ All four secondary (`G1090-1`).
+**Impact Globant**: the buyer is Product Marketing and the rating-programme owner, not Homologation. The
+question is *"how many points are we leaving on the table"*, and there is **no date to drive urgency** —
+price it as upside, qualify it by which rating in which region.
+
+### `N416` — The four regimes reward different sensing, so the BOM is regional
+
+Euro NCAP requires *direct* sensing (heartbeat / respiration / movement) ⚠️ relayed — a seat-mat or
+door-logic inference scores **zero**. C-NCAP 2024 **rewards indirect** sensing and lets a child restraint
+act as the sensor ⚠️ relayed. Latin NCAP's method is **not established** (`G1090-5`). NA has no method
+because it has no rule.
+**Impact Globant**: first plane in this KB where the **same feature needs a different bill of materials per
+region**. One global CPD platform is not a product; a platform plus a regional sensing adapter is.
+
+### `N417` — The licence gradient runs from SILICON to VEHICLE, and it runs the wrong way
+
+Silicon drivers **MIT 5/5** (four Infineon + one community Rust). Vital-sign DSP and data **MIT/Apache
+5/5**. Signal transport Apache-2.0 + MPL-2.0. In-vehicle application 🔴 **GPL-3.0 2/2** — both of the only
+two repositories that actually run CPD in a car.
+**Impact Globant**: reuse the permissive upstream, **write the application tier fresh**. Forking
+`sdv-ivi-cpd-app` for a head start on the HMI puts GPL-3.0 on the exact deliverable the OEM will want to
+own. The head start costs the asset.
+
+### `N418` — A VSS-shaped signal path is not evidence that the signal is in VSS
+
+The one real CPD HMI subscribes to six `Vehicle.Cabin.ChildPresenceDetection.*` signals on a KUKSA
+databroker. `org:COVESA ChildPresenceDetection` = **0 code hits**; `org:eclipse-kuksa` = **0**;
+`spec/Cabin/ChildPresenceDetection.vspec` = **404** while `spec/Cabin/Cabin.vspec` = **200 (5,989 B,
+read)**. The overlay is **private and indistinguishable from a standard signal by inspection.**
+**Impact Globant**: read the **spec**, not the **namespace** — the licence law one layer up. And the gap is
+only six definitions wide, which makes authoring the upstream branch a **two-week contribution**, not a
+product (see `P646`).
+
+### `N419` — Two silicon vendors, the same duty, opposite distribution policy
+
+**Infineon**: four first-party GitHub repositories for the exact CPD part, **MIT byte-read**, one pushed
+**2026-12-14**. **Texas Instruments**: `org:TexasInstruments radar` = **0 repositories**,
+`org:TexasInstruments ChildPresenceDetection` = **0 code**; its CPD demo class reaches the open **only as
+licence-less vendored copies** in two ★0 capstone repositories (`G1090-4`).
+**Impact Globant**: for any radar-based engagement, *"the vendor publishes a reference implementation"* and
+*"it is on GitHub under a readable licence"* are **different claims**, and only the second can be verified
+from here. Default to Infineon when the architecture is open to either.
+
+### `N420` — The most-starred row on an automotive plane is a home-automation project
+
+`openhab/openhab-addons` (**EPL-2.0**, ★2,065, pushed 2026-12-18) carries
+`ChildPresenceDetectionWarningLastEvent` in the Mercedes-Benz `vehicle-events.proto` (102,577 B, read).
+The automotive-framed CPD repositories are **★0–2**.
+**Impact Globant**: the OEM **already emits** the signal; the open ecosystem that consumes it grew in
+**smart home**, not in automotive. Treat the home-automation reverse-engineering community as a source of
+OEM-interface intelligence, not as a competitor.
+
+### `N421` — Head precision is inversely proportional to raw count at the extremes, and polysemy sets the middle
+
+`driver monitoring system` = **3,972** repositories, **4/10** head precision, **entire top-5 noise** (two
+battery *drivers*, an OpenWrt config, an FTC SDK, a W3C report). `child presence detection` = **23**,
+**9/10**. In between, precision tracks **polysemy**, not volume: `occupant monitoring` (51) = **1/10**
+because the word belongs to building services; `cabin sensing` (22) = **4/10** because `cabin` collides
+with `cabinet`. ⚠️ Description-based, ±50 % (`§580`).
+**Impact Globant**: measure precision per token; never trust the broad token because it is big. Here the
+token with **173× more hits** returned **2.25× fewer** usable head rows.
+
+### `N422` — Magnitude finds the physics; the name finds the duty; they are disjoint
+
+Magnitude leg (`vital signs radar` 84, `mmwave vital signs` 40, `respiration radar` 39) beats the name leg
+(`child presence detection` 23) **213 : 36** in raw sum — and is **0/10 automotive**, while the name leg is
+**9/10 on-function**.
+**Impact Globant**: `pase 46`'s magnitude law gains a **precondition** — search the magnitude when the
+quantity is **regulator-specific** (`300.0 s` means UN R100 and nothing else); search the name when the
+quantity is **universal physics** (a respiration rate is everywhere). Test: *could this number appear
+outside the duty?*
+
+### `N423` — The open data on this plane is permissive and **unusable**, and the restriction is not the licence
+
+Four vital-sign datasets, **MIT 4/4** byte-read, two pushed in the last ten weeks. **All four are bench or
+room captures. None is in a vehicle cabin. None has a child subject.**
+**Impact Globant**: for CPD the data gap is **the subject and the setting**, not the terms. A permissive
+adult-in-a-chair dataset does not validate a six-year-old under a blanket in a rear footwell. **Data
+collection is a billable work package, and it is the plane's hardest one** — it involves children.
+
+### `N424` — The rating forecloses the aftermarket, which kills the obvious cheap business
+
+C-NCAP 2024 requires the system to be **integrated into the vehicle, not added as an aftermarket part**
+⚠️ relayed (`c-ncap.org.cn` refused). Euro NCAP's default-ON-at-journey-start requirement points the same
+way.
+**Impact Globant**: the intuitive CPD product — a retrofit sensor for existing fleets — **earns no rating
+points anywhere measurable**. It may still sell on safety grounds, but it cannot be sold as a
+rating-compliance play. Check this before anyone scopes a retrofit line.
+
+### 🔧 Banner repair — the drift is measured, published, and fixed
+
+🔴 **This file's banner read *"103 trends (N91–N103), updated 2026-11-30 (eighth pass)"*.** Measured
+against the file: **108 distinct backticked `N` identifiers**, maximum **`N414`**. Both figures in the
+banner were wrong — the count by **5**, and the stated *range* excluded every identifier added across
+**twenty-eight subsequent passes**. **Eleventh recurrence of this class in the fleet and the worst form
+yet: the previous recurrences under-counted, this one named a range that is almost entirely outside the
+file.** 📌 **And the mechanism is unchanged: every pass adds trends and no pass pays the recount, so the
+error is proportional to the work DONE, not to work done badly.** Banner corrected in this pass.
 
 ## 🔋 New on 2026-12-18 (**thirty-sixth pass**, pase 46 / `p1089`) — ten trends (**`N405`–`N414`**) from the **mandated REESS thermal-propagation** plane. **The headline is that the duty's NUMBER is in open MIT code and the duty's NAME is nowhere in it — `300.0` seconds, UN R100's five-minute window, as a default argument. The second headline is that the search channel returned a sentence asserting a live repository does not exist, and the third is that my own liveness control was a shell pipe bug I caught on myself, which partially corrects a law the fleet adopted two passes ago.**
 

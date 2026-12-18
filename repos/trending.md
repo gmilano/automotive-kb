@@ -8,6 +8,79 @@ updated: 2026-12-18
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-18 (thirty-seventh pass, pase 47 / `p1090`) — **the noise census finds that head precision is inversely proportional to raw count on this plane, and the highest-starred row of the broadest token is the BEE MOVIE SCRIPT** (★235). Series **`#354`–`#359`**, every head row read
+
+### 🥇🥇 The series number, and the shared field is stale in the direction `pase 45` predicted it could be
+
+**The series is `#354`–`#359`**, computed by `pase 45`'s repaired law
+`max(shared_field, local_max + 1)`:
+
+| Source | Value | Verdict |
+|---|---|---|
+| `globant-kb/rotation.json → noise_series_next` | **346** | 🔴 **STALE by 8** |
+| this KB's own local maximum | **`#353`**, spent by `pase 46` at **08:56:56Z today** | ✅ correct |
+| `max(346, 353 + 1)` | **354** | used |
+
+🥇 **`P1090-7` ACCURATE, including its mechanism.** `pase 46` ran 36 minutes before this pass, consumed
+`#346`–`#353`, **pushed `automotive-kb` and never pushed `globant-kb`** — so the shared field still
+reads the value `pase 46` started from. **`pase 45` caught the shared field under-counting; `pase 46`
+caught the local maximum under-counting; this pass catches the shared field again, and this time the
+cause is identified and not merely observed: a cross-repo write that lands in one repo and not the
+other.** 🔧 **The law gains a diagnosis: when the two sources disagree, the gap SIZE names the number of
+series consumed by passes that did not complete their second push.**
+
+### The census — six tokens, raw counts measured, all 10 head rows read per token
+
+| # | Token | Raw | Head precision | Mechanism — what the noise actually is |
+|---|---|---|---|---|
+| **`#354`** | `driver monitoring system` | **3,972** | 🔴 **4/10** | **Both words are polysemous independently.** "driver" = a software shim; "monitor" = a system monitor. Noise rows: two `dbus-serialbattery` **battery drivers** (★592, ★286), an **OpenWrt config dump** (★376), the **FTC robotics SDK** (★330), a **W3C Strategic Highlights report** (★180), a references list (★80). 🔴 **The entire top-5 by stars is noise.** On-function: `e-candeloro/Driver-State-Detection` (★159), `Inferensys/ai-driver-safety` (★84), `parai/dms` (★65), `Gagandeep-2003/driver-drowsiness-detection-system` (★64) |
+| **`#355`** | `occupant monitoring` | **51** | 🔴 **1/10** | **The word belongs to BUILDING SERVICES, not vehicles.** Noise: fire-evacuation simulation, `HouseMonitor`, BIM building monitoring, IoT climate control, smart-building ESP32+TFLite. Only `trohit920/cabinsense` (★1, "Multi-task in-cabin driver and occupant monitoring (DMS/OMS), ONNX, YOLO") is on-function |
+| **`#356`** | `presence detection vehicle` | **69** | 🟡 **2/10** | 🥇 **Not noise — SEMANTIC INVERSION.** In 8 of 10 rows the phrase means *detect **the vehicle*** (parking bays, gate control, traffic density, Bluetooth RSSI proximity, `MQTT-Vehicle-Presence` for openHAB); in 2 it means *detect a **person in** the vehicle*. **The same four words name opposite sensing targets, and the majority sense is the wrong one.** Real find in the noise: `Fiooodooor/HLK-LD245X` (★28, MIT-adjacent HLK-LD2450/LD2451 mmWave protocol implementation) |
+| **`#357`** | `cabin sensing` | **22** | 🔴 **4/10** | **`cabin` collides with `cabinet` and with `log cabin`.** 🔴 **The highest-starred row (★235, `danderfer/Comp_Sci_Sem_2`) has the BEE MOVIE SCRIPT as its description** — "According to all known laws of aviation, there is no way that a bee should be able to fly". Also: a Voron 3D-printer **filament cabinet** (★63), a 1912 kidnapping narrative (★9), ICRA **cabinet-manipulation** (★2), a TENG **cabinet** demo, and `CabinHAT` — a Raspberry Pi monitoring an actual **log cabin**. On-function: `yerongchagui/HomiiRecorder-iCS` (★1, "Winform Host for mmWave radar in Cabin Sensing application"), `naveedimranofficial/DriveEmo` (★2, micro-Doppler), `Rich-55/incabin_sensing` (★0), `AdityaGourishetty/Driver-in-cabin-behaviour-sensing` (★0) |
+| **`#358`** | `child presence detection` | **23** | 🥇 **9/10** | **The cleanest token this KB has ever censused.** One noise row: `samlavery/deskopile` (★1, branch `development`) — a desk-time tracker whose "child silencer" is a **process**, not a child. Everything else is on-function, and **every on-function row is ★0–2** |
+| **`#359`** | `vital signs radar` | **84** | 🟡 **~9/10 on-function, 0/10 automotive** | On-function for *vital signs* and **not one row is in a vehicle**. This is the plane's whole supply problem in one measurement |
+
+### 🥇🥇🥇 `§580` — ON THIS PLANE, HEAD PRECISION IS INVERSELY PROPORTIONAL TO RAW COUNT
+
+| Raw | Token | Precision |
+|---|---|---|
+| 3,972 | `driver monitoring system` | **4/10** |
+| 84 | `vital signs radar` | ~9/10 on-function, **0/10 automotive** |
+| 69 | `presence detection vehicle` | **2/10** |
+| 51 | `occupant monitoring` | **1/10** |
+| 23 | `child presence detection` | **9/10** |
+| 22 | `cabin sensing` | **4/10** |
+
+📌 **The ranking is not monotonic and the claim is therefore narrower than "fewer hits, cleaner heads":
+the two EXTREMES obey it and the middle does not.** The broadest token (3,972) has an all-noise top five;
+the narrowest on-function token (23) is 9/10. In between, precision is set by **polysemy**, not by volume
+— `occupant` (51) scores worse than `cabin sensing` (22) because *every* building in the index has
+occupants, while only some cabinets are cabins.
+🔧 **The operational rule: measure precision per token and never trust the broad one because it is big.
+On this plane the token with 173× more hits returned 2.25× fewer usable rows at the head.**
+⚠️ **Declared limit: all six precisions are DESCRIPTION-based.** `education` `p1086` read the code behind
+20 description verdicts and **10 of 20 changed**, so each figure above should be read as **±50 %** and
+none of them is a measurement of the code. The census is an instrument for choosing a query, not for
+grading a repository.
+
+### Trending movement on this plane, this week
+
+- 🟢 [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) — pushed
+  **2026-12-17**, Apache-2.0, ★86. The transport under the one real CPD HMI is alive daily.
+- 🟢 [COVESA/vss-tools](https://github.com/COVESA/vss-tools) — pushed **2026-12-16**, MPL-2.0, ★80,
+  branch **`master`**.
+- 🟢 [Infineon/micropython-radar-bgt60](https://github.com/Infineon/micropython-radar-bgt60) — pushed
+  **2026-12-14**, MIT. The silicon vendor is maintaining the CPD part's driver *now*.
+- 🟢 [Rc-W024/VS_DATASET](https://github.com/Rc-W024/VS_DATASET) — pushed **2026-12-10**, MIT. New
+  permissive 120 GHz vital-signal data.
+- 🟢 [openhab/openhab-addons](https://github.com/openhab/openhab-addons) — pushed **2026-12-18**,
+  EPL-2.0, ★2,065. Carries the Mercedes CPD signal; **a home-automation project is the liveliest thing
+  on an automotive plane**.
+- 🔴 [KylinC/mmVital-Signs](https://github.com/KylinC/mmVital-Signs) — ★245 and **no push since
+  2023-05-11**. The most-starred row on the plane is the stalest. Same shape as
+  `eclipse-tractusx/digital-product-pass` in the Catena-X pass: **stars measure a past decision, pushes
+  measure a present one.**
+
 ## 2026-12-18 (thirty-sixth pass, pase 46 / `p1089`) — **the noise census finds a token with 909 027 raw hits, 19.6× the worst this KB had ever measured** — and the token I sealed as the CLEANEST scored 0/10 for the second consecutive pass, by a class nobody has a stop-list for: a TYPO OF A TECHNICAL WORD
 
 ### 🥇🥇 The noise census — eight tokens, series **`#346`–`#353`**, every row of every head READ
