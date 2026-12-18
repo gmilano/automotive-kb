@@ -8,6 +8,92 @@ updated: 2026-12-18
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-18 (thirty-eighth pass, pase 48 / `p1091`) — **the four generic prose legs returned nothing new for the 50th consecutive time, and this pass can finally prove it by NAME rather than by impression.** Plus: the token that names the US federal programme is an acronym collision with a hyperspectral classifier, and the token that names the binding European standard returns exactly one repository, which does not implement it
+
+### 🥇 `P1091-0` ACCURATE FOR THE 50th CONSECUTIVE FLEET PASS — and measured, not asserted
+
+The fleet prompt mandates four English-prose legs. They were run, and every automotive-looking name they
+returned was then **grepped against this KB's own eight content files**. That is the check this
+prediction has needed for fifty passes, because "nothing new" has until now been a judgement:
+
+| Name returned by a generic leg | Mentions already in this KB | New? |
+|---|---|---|
+| `openpilot` | **207** | ❌ |
+| `Alpamayo` (NVIDIA, released early 2026) | **91** | ❌ |
+| `jherrodthomas` automotive skills suite | **55** | ❌ |
+| `CarDash` (privacy-focused OBD2 assistant) | **27** | ❌ |
+| `VIA-AI` | **27** | ❌ |
+| `Automotive-AI` | **27** | ❌ |
+| `DriveZero` / `XiaomiAutoL3` | **20** / **16** | ❌ |
+| `DriveSense` | **8** | ❌ |
+| `awesome-automotive-can-id` | **3** | ❌ |
+
+🔴 **Nine for nine already held, and zero on-function rows for this plane from any of the four legs.** The
+ERP/CRM leg returned ERPNext (GPL-3.0), Huly (Apache-2.0), Krayin (MIT) and a licence dispute about Odoo
+— **none automotive**; the trends leg returned consultancy market sizing that disagrees with itself by a
+factor of **3.5** (USD 20.31 bn vs ≈ USD 5.8 bn for the same year 2026, two vendors). 📌 **Fifty passes is
+long enough to stop treating this as a finding and start treating it as a property of the channel: a
+prose question in English returns the industry's CELEBRITIES. A plane is reached only by naming its
+instrument, its magnitude, or its standard.**
+
+### 🥇🥇 The three-axis channel law gets a fourth failure mode: ACRONYM COLLISION
+
+`pase 46` added MAGNITUDE as the fourth axis; `pase 47` added that precision tracks **polysemy**, not
+volume. This plane adds the sharpest case yet — **the token that names the duty's own federal programme
+retrieves a different field entirely**:
+
+| Leg | Query | Raw repositories | Head row by stars | Note |
+|---|---|---|---|---|
+| **PROGRAMME NAME** | `DADSS` | **48** | `Pozei/DADSSFF` (3★) — *"Domain Alignment Dynamic Spectral and Spatial Feature Fusion for Hyperspectral…"* | 🔴 **a hyperspectral ML paper** |
+| **STANDARD NAME** | `EN 50436` | **1** | `STEPHANIE3004/voiture-robot-intelligente` (**MIT** 1,092 B `2ca3d2810a97`, 2026-12-14) — a student robot car doing **drowsiness**, 5 signals | 🔴 **does not implement the standard** |
+| **DUTY NAME** | `alcohol interlock` | **19** | a smart **helmet** at 2★ — **3 of the top 10 are helmets, not vehicles** | star ceiling **2★** |
+| | `ignition interlock` | **34** | the same helmet, then a **showcase website** for a student device | star ceiling **2★** |
+| | `alcolock` | **11** | `danielmarchis/AlcoLock` ranks **3rd** at 0★ | 🥇 **the plane's best row lives here and is NOT the head** |
+| **FUNCTION NAME** | `impaired driving detection` | **18** | `partoo-vk/Blink` (2★, 2022) | star ceiling **2★** |
+| | `driver impairment detection` | **33** | `bdne/OpenDriver` (2★) — a **dataset**, not a system | star ceiling **2★** |
+| **MAGNITUDE / PHYSICS** | `breath alcohol` | **146** | 🔴 **the Bee Movie script** (235★) | see below |
+| | `alcohol detection arduino` | **177** | hobby electronics | — |
+| | `breathalyzer` | **319** | hobby, plus a **game mod** at 20★ | — |
+
+⚠️ **Head rows read individually; the "star ceiling" column is a measured maximum, not a precision rate.**
+This pass deliberately publishes **no head-precision fraction**: for five of these nine tokens, three or
+more of the top ten rows carry **an empty description**, so a precision ratio would have a denominator I
+cannot state — and `pase 47` already flagged description-based precision at **±50 %** (`§580`). 🔧 **A
+ratio whose denominator is "the rows I could judge" is not a property of the token.** The star ceiling is:
+**2★ across every on-function token on this plane.**
+
+🔴 **`P1091-2`'s corollary, unsealed and found anyway: on this plane the MAGNITUDE leg is WORSE than the
+name leg**, exactly inverting `pase 47`. There, the magnitude (`respiration`, `60 GHz`, `mmWave`) found
+the physics and the name found the duty. Here the magnitude is **an alcohol concentration measured by a
+cheap gas sensor**, so magnitude retrieves **every hobby project ever built**, 319 of them.
+🥇 **`pase 47`'s precondition is therefore confirmed and tightened: search the magnitude only when the
+quantity is REGULATOR-SPECIFIC. `300.0 s` means UN R100 and nothing else; `0.5 mg/L` of breath alcohol
+means a school science fair.**
+
+### 🥇🥇 THE SAME NOISE ROW TOPS A DIFFERENT TOKEN ON A DIFFERENT PLANE, ONE PASS LATER
+
+`pase 47` reported that the highest-starred row of its broadest token was
+[`danderfer/Comp_Sci_Sem_2`](https://github.com/danderfer/Comp_Sci_Sem_2) (**235★**) — **the Bee Movie
+script**. This pass's broadest *physics* token, `breath alcohol`, returns **the same repository at the
+same star count as its own head row**. 🥇 **This is the first reproduced noise row in this KB: a single
+text file of a film script is the star leader of at least two unrelated automotive searches, because
+GitHub's description index matches it on ordinary English words.** It is not a quirk of one query; it is
+a **permanent ceiling artefact** of star-sorted description search. **Impact Globant**: a star-sorted
+head row is not evidence of a leader. On a thin plane it is evidence of **nothing but vocabulary**, and
+the only defence is reading the head row every time — which is what caught it twice.
+
+### 🔵 What the four legs could not be made to yield, declared rather than left silent
+
+- **China**: no result for an alcohol-interlock or breath-alcohol vehicle rule, in any of three framings.
+  🔴 `G1091-5` — **the largest fleet on the plane is unmeasured.** This is the **second** time this KB has
+  had to declare China unmeasured on a plane (the eighth pass left the 年检 inspection reform unfound), and
+  the recurrence is now logged rather than re-discovered.
+- **South Korea**: not established (`G1091-5`).
+- **Mexico**: no NOM on in-vehicle alcohol detection located (`G1091-6`).
+- **The standards' own texts**: `eur-lex.europa.eu`, `en.wikipedia.org`, `www.velocert.com.tr` and
+  `www.atic-ts.com` **all refused by this session's network policy** (`G1091-1`). Four hosts, one policy;
+  **none retried**, and nothing from them paraphrased from memory.
+
 ## 2026-12-18 (thirty-seventh pass, pase 47 / `p1090`) — **the magnitude law wins a fourth time, and this pass measured BOTH halves it sealed in advance.** Plus: the four generic prose legs returned nothing new for the 49th consecutive time, and one of the four returned a *vendor's* trending tracker as its best automotive lead
 
 ### 🥇🥇 `P1090-2` ACCURATE ON BOTH HALVES — the duty's NAME against the duty's MAGNITUDE

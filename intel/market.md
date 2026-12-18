@@ -10,6 +10,92 @@ updated: 2026-12-18
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🍺 What changed on 2026-12-18 — thirty-eighth pass (pase 48 / `p1091`, the mandated **alcohol-interlock installation facilitation** plane: **the first plane in this KB where the binding duty is satisfied by a connector and a PDF, and the PDF's cited edition has been withdrawn**)
+
+### 🥇🥇🥇 `§585` — THE ONLY BINDING IN-FORCE DUTY ON THIS PLANE ASKS FOR NO DETECTION AT ALL
+
+`P1091-2` sealed before any search and **accurate**. Measured across the four regions:
+
+| Region | Instrument | Binding? | What it compels | Teeth |
+|---|---|---|---|---|
+| **EMEA** | Delegated Reg. **(EU) 2021/1243** of 19 Apr 2021, under GSR **(EU) 2019/2144** | ✅ **binding** | 🔴 **a wiring provision + an installation document to EN 50436-7, M and N categories** — **no device, no detection function** | type approval |
+| **North America** | **IIJA § 24220** | ✅ **statute** | an FMVSS for *advanced impaired-driving prevention technology* | 🔴 **no rule exists**; deadline **15 Nov 2024** missed |
+| **APAC (Japan)** | operator breath-check obligation | ✅ **binding on the EMPLOYER** | breath checks by commercial operators (**2011**, green plates), extended **2022** to certain white-plate business fleets | operating licence |
+| **LATAM (Brazil)** | CONTRAN Res. **1.031/2026**, in force **18 Aug 2026**, revoking Res. 432/2013 | ✅ **binding on ENFORCEMENT** | etilômetro metrology, a roadside **pre-test**, a two-sign objective criterion, art. 165 notice content | roadside |
+| **LATAM (Chile)** | Ley Tolerancia Cero / Ley Emilia | ✅ binding | breath testing and penalties | 🔴 **no fitment duty; interlocks voluntary**, a fleet decision |
+| **APAC (India)** | Motor Vehicles Act **§ 185** (30 mg/100 ml) | ✅ binding | penalties only | 🔴 **no interlock programme, no calibration network, no device-approval list** ⚠️ single commercial source |
+
+⚠️ **Every row secondary and labelled.** `eur-lex.europa.eu` refused for the **37th** consecutive pass,
+and `en.wikipedia.org`, `www.velocert.com.tr` and `www.atic-ts.com` were refused by the same network
+policy (`G1091-1`). **No primary legal text entered this pass.** 🔴 `P1091-11` **ACCURATE**: zero binding
+**in-vehicle fitment** mandates in APAC or LATAM — but the prediction's own framing was too narrow, and
+`§586` is why.
+
+### 🥇🥇🥇 `§586` — THE DUTY'S ATTACHMENT POINT IS THE COMMERCIAL VARIABLE, NOT ITS STRENGTH
+
+| Attachment point | Region | Is there a software deliverable? |
+|---|---|---|
+| the **vehicle** | EMEA | documentation only |
+| the **convicted individual** | North America | the programme is the product, and it already exists commercially |
+| 🥇 the **employer** | APAC (Japan) | ✅ **yes — a fleet compliance record** |
+| 🥇 the **enforcement agency** | LATAM (Brazil) | ✅ **yes — an evidence chain** |
+
+📌 **This reframes forty-seven passes of this KB's regional method.** Those passes ranked regions by how
+*hard* the duty was — in force, dated, with teeth. On this plane the hardest duty (EMEA, binding, type
+approval) yields the **thinnest** engagement, and the two duties that are not about the vehicle at all
+yield the only buildable ones. 🔧 **New question to ask first on every plane: not "is it mandatory?" but
+"WHO does it bind?" — because an obligation on an organisation is a software market and an obligation on
+a vehicle is a documentation market.**
+
+### 🔴 `§587` — THE DATE CONFLICT, PUBLISHED RATHER THAN RESOLVED
+
+Four reachable sources give four different application dates for 2021/1243:
+
+| Source type | Date claimed |
+|---|---|
+| third-party type-approval summary | *"applied from **6 July 2022**"* |
+| Spanish motoring press (May 2026) | *"from **July 2026** all new cars"* |
+| another Spanish outlet | *"since **July 2024** the interface must be preinstalled"* |
+| a news aggregator ⚠️ low quality | *"**7 July 2026**"* |
+| one source, flatly contradicting the others | *"since **6 July 2022**, M2/M3 passenger-transport vehicles must have an interlock **installed** and drivers must use it"* |
+
+🔴 **Not averaged and not chosen.** What can be said: **this KB's own corpus already carries the GSR
+phase-in pair `2022-07-06` (11 mentions) and `2024-07-07` (15 mentions)** across earlier passes, which
+makes the press's "July 2026" the outlier — ⚠️ **that is resolution by internal consistency, not by primary
+law, and it is labelled as such.** The last row matters most and is **flagged for the next pass**: if any
+Member State really compels M2/M3 coaches to carry a fitted, used interlock, then `P1091-2` is **locally
+false** and the plane has a real fitment market in buses. **Not established either way this pass.**
+
+### 🥇 `§588` — THE SUPPLY SIDE, AND WHAT IT SAYS ABOUT THE REGION ATTRIBUTION RULE
+
+**25 repositories probed, 25 live** (`git ls-remote` by exit code; two known-false controls returned
+**rc=128** in the same sweep). Regional attribution read from **code, documentation language and example
+domains — never from an author's name**, the rule `pase 47` adopted after refusing two attributions:
+
+| Region | Rows attributable | Evidence used |
+|---|---|---|
+| **EMEA** | **2** | `danielmarchis/AlcoLock` — README names **UTCN Cluj-Napoca** and links `utcluj.ro`; `Badan78/Etilotest---AlcoLock` — **Romanian** description, pushed 2026-12-07 |
+| **North America** | **0** | — |
+| **APAC** | **0** attributable, though the hobby tier's vocabulary (MQ-3 on 8051/AT89C52, `Safwan-2006`, pushed 2026-12-11) is consistent with South-Asian coursework — ⚠️ **not sufficient evidence, so not attributed** |
+| **LATAM** | **0 attributed, 1 REFUSED** | `Priscillacahino/AlcoLock_Bloqueio-Veicular-Antialcool` is **Portuguese-language** — but Portuguese is also Portugal, and no example domain or institution appears. 🔴 **Declared and left unattributed rather than counted for LATAM** |
+
+🥇 **Both EMEA rows are Romanian**, which is new: every earlier EMEA supply finding in this KB was German,
+Swiss or British. ⚠️ Two rows is not a trend; it is recorded so a third can be recognised.
+
+### 🔴 `§589` — WHAT THIS PASS COULD NOT REACH
+
+`G1091-1` four primary/reference hosts refused by network policy, **none retried**, nothing paraphrased
+from memory · `G1091-2` EUR-Lex, 37th consecutive refusal · `G1091-3` the texts of EN 50436-1/-2/-7 not
+read, only catalogue entries · `G1091-4` Toyota Research Institute's **IDD** terms not verified ·
+`G1091-5` **China and South Korea not established** — second time this KB declares China unmeasured ·
+`G1091-6` **Mexico** not established · `G1091-7` the `reginfo.gov` RIN 2127-AM50 entry was **read through a
+search result, not fetched**, so the "Analyzing Comments / 10-2026" stage is secondary · `G1091-8` 🔴
+**a pre-existing structural defect in this very file, found and not fixed this pass: `intel/market.md`
+carries TWO `## Opportunities by region` anchors (lines 55 and 1948).** The fleet contract specifies one.
+This pass added nothing to the duplicate and wrote its regional findings into the four `###` subsections of
+the **first** anchor; **merging the second is nominated for pase 49** rather than done blind at the end of
+a run.
+
 ## 🧒 What changed on 2026-12-18 — thirty-seventh pass (pase 47 / `p1090`, the **rated child-presence-detection (CPD)** plane: **the first plane in this KB where not one of the four regions has a binding in-force fitment mandate — three run on a rating and the one with a statute has no rule**)
 
 ### 🥇🥇🥇 `§583` — THE INSTRUMENT IS A RATING, NOT A LAW, AND THAT IS THE COMMERCIAL FACT OF THE PLANE
@@ -56,6 +142,19 @@ adapter is.**
 
 ### North America
 
+**2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** 🔴 **Governance without
+code for the third consecutive automotive plane.** **IIJA § 24220** is a statute; its **15 Nov 2024**
+deadline was missed; the only public step is the **Jan 2024 ANPRM (89 FR 830)**, comments closed
+**5 Mar 2024**; `reginfo.gov` **RIN 2127-AM50** shows comment analysis targeted **10/2026** while another
+review has the 2026 Unified Agenda still at **prerule** with no NPRM as of June 2026; NHTSA's **Feb 2026
+Report to Congress** says no commercially available system detects impairment passively and accurately
+enough. State layer moves anyway: **California AB 366** extended the ignition-interlock pilot to
+**31 Dec 2032**, effective **1 Jan 2026**. ⚠️ All secondary (`G1091-1`, `G1091-7`).
+**Repositories attributable to NA on this plane: 0 of 25.**
+🔧 **The sellable engagement is a regulatory-readiness opinion on § 24220 — what an OEM must be able to
+show if an NPRM lands in 2027 — plus the safety-argument question NHTSA itself calls unsolved: what the
+vehicle is permitted to do when it decides mid-drive that the driver is impaired. Not a build.**
+
 🔴 **Supply measured: `0` of the 24 rows on this plane is attributable to North America.** Attribution was
 read from code, documentation language and example domains — **never** from the absence of a named
 institution (`education` debt 10) — and nothing resolved to NA. **`P1090-5` ACCURATE on both halves:
@@ -82,6 +181,19 @@ knows a rule is coming, has no text to design against, and has been in that posi
 
 ### EMEA
 
+**2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** The **only binding
+in-force duty on the plane**, and it compels **a connector and a PDF**: Delegated Reg. **(EU) 2021/1243**
+requires installation *facilitation* in **M and N** categories — wiring that allows fitting/retrofitting
+an interlock to **EN 50436-1:2014** or **EN 50436-2:2014+A1:2015**, plus an installation document to
+**EN 50436-7**, with information published under **Annex X of Reg. (EU) 2018/858**. 🔴 **The cited edition
+EN 50436-7:2016 is withdrawn (1 Aug 2024), replaced by EN 50436-7:2024, whose own scope excludes
+installation during vehicle production.** Application date is **in conflict across four sources** — see
+`§587`; not resolved. ⚠️ Secondary; EUR-Lex refused (37th). **Supply: 2 of 25 rows attributable, both
+Romanian** (`danielmarchis/AlcoLock`, MIT; `Badan78/Etilotest---AlcoLock`, unlicensed).
+🔧 **The engagement is a 2–4 week type-approval documentation package: confirm which EN 50436-7 edition
+the client's approval was granted against, generate the Annex C 3a/3b/3c installation document, and wire
+the Annex X publication duty into the existing RMI portal. Homologation buys it, not Product.**
+
 ✅ **Supply measured: `9` of the plane's attributable rows sit in EMEA**, and it is the only region with an
 on-function in-vehicle application. Attribution read from the repositories themselves:
 [mobility-lab-vsb/sdv-ivi-cpd-app](https://github.com/mobility-lab-vsb/sdv-ivi-cpd-app) (VŠB Ostrava,
@@ -102,6 +214,23 @@ Czechia), both Eclipse SDV Hackathon Chapter Four entries, the four **Infineon**
   self-reporting is an inspection artefact as well as a rating artefact.
 
 ### APAC
+
+**2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** 🥇 **The region where the
+duty binds the EMPLOYER, which makes it the region with a real software deliverable.** **Japan**:
+mandatory operator breath checks since **2011** for green-plate commercial vehicles, extended **2022** to
+certain businesses running **white private-use plates**; a new numerical dangerous-driving standard took
+effect **21 Jul 2026** at **≥ 0.5 mg/L** of breath; **JVCKenwood** began an interlock **trial** with taxi
+operator **Daiichi Koutsu Sangyo on 1 Dec 2026** — a **CAX-AD300** breath tester linked through an app on
+drivers' existing work tablets to a device that blocks engine start above a preset threshold. A University
+of Tsukuba study found the mandatory checks had limited effect *"without proper implementation"* and
+suggested interlocks as the next step. **India**: MV Act **§ 185** (30 mg/100 ml) and — per a single
+commercial source — **no nationwide interlock programme, no calibration network, no monitoring authority,
+no device-approval list**. 🔴 **China and South Korea: not established** (`G1091-5`), the second time this
+KB has had to declare China unmeasured. ⚠️ All secondary. **Supply: 0 of 25 rows attributable.**
+🔧 **The engagement is a fleet alcohol-check compliance record on `traccar/traccar` (Apache-2.0, 8,357★,
+pushed 2026-12-17): ingest the tester reading as a device message, bind it to driver and shift, and emit
+the operator's evidence pack. "Proper implementation" is literally the gap the research names, and it is
+ordinary enterprise software.**
 
 ✅ **Supply measured: attributable rows exist and the region owns the demand side.** Evidence read from
 repositories: **BYD's Android vehicle SDK exposes a `ChildPresenceDetection` field** (`BydVehicleData.java`,
@@ -125,6 +254,24 @@ and vendor identity, not from author names.**
   previous automotive pass, and it stays unmeasured.
 
 ### LATAM
+
+**2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** 🥇 **The region where the
+duty binds the ENFORCEMENT AGENCY.** **Brazil**: CONTRAN Res. **1.031/2026** (signed 17 Aug 2026, DOU
+18 Aug, in force **18 Aug 2026**, revoking Res. 432/2013) resets how alcohol and psychoactive use is
+proved — **metrological requirements for the etilômetro**, a regulated **roadside pre-test** that may be
+applied to a driver showing no apparent signs, an objective **two-sign** criterion for impaired
+psychomotor capacity, new retest rules, and the content of the **art. 165 CTB** notice; the PRF is
+reported as **not** having drogômetro devices in continuous operation across its fleet. Zero tolerance
+unchanged. **Chile**: no obligation to fit interlocks in private cars or public transport — **voluntary**,
+a transport-and-logistics fleet decision. **Mexico: not established** (`G1091-6`). ⚠️ All secondary.
+🔴 **No fitment duty anywhere in the region, and `P1091-11` holds. Supply: 0 of 25 rows attributed, and
+ONE candidate REFUSED** — `Priscillacahino/AlcoLock_Bloqueio-Veicular-Antialcool` is Portuguese-language
+but carries no institution or example domain, and Portuguese is also Portugal (`§588`).
+🔧 **The engagement is an evidence-chain system for an enforcement agency: calibration validity of each
+etilômetro, chain of custody for the pre-test, the two-sign record, and auto-de-infração generation that
+survives challenge in court. It is the same plumbing as the Japanese fleet record sold to a different
+buyer — and unlike every AI pitch on this plane, the client already has a legal obligation dated
+18 Aug 2026.**
 
 ✅ **Instrument measured and dated; supply NOT attributable.** **Latin NCAP's updated protocol runs
 1 Jan 2026 → Dec 2029 and awards CPD bonus points** ⚠️ (relayed; `latinncap.com` refused). Alongside CPD

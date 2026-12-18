@@ -19,6 +19,133 @@ updated: 2026-12-18
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## P651 🆕 — The EN 50436-7 type-approval documentation package *(new, pase 48 — EMEA, and it is the entire European duty)*
+
+**Who buys it:** Homologation / type-approval, at an OEM or a body builder placing M or N vehicles on the
+EU market. **Not** Product, **not** the AI practice. **Duration:** 2–4 weeks. **Why it exists:** Delegated
+Reg. (EU) 2021/1243 compels a wiring provision plus a document, and nothing else — `§585`, `N425`.
+
+**Step 0, and it decides the whole engagement — ask which EDITION the approval was granted against.**
+EN 50436-7:**2016** is the edition the regulation names and it is **withdrawn from 1 Aug 2024**; the
+current edition is EN 50436-7:**2024**, whose scope *"does not cover the installation of the alcohol
+interlock during the production of the vehicle"* (`N426`). Get this wrong and the deliverable is
+unusable.
+
+**Wire it together:**
+1. **Buy the standard.** €12–16 from a national body (EVS, Slovak office) or 433 SEK (SIS) for the older
+   national editions; the 2024 edition's price was not published in any reachable source (`N427`).
+   ⚠️ Nobody on this engagement may work from the text second-hand.
+2. **Pick the Annex C option** — **3a, 3b or 3c** — the regulation requires *at least one*. The choice is
+   an electrical-architecture decision, not a documentation one; make it with the harness team.
+3. **Generate the installation document per vehicle variant.** There is **no open generator**: `EN 50436`
+   returns exactly **one** GitHub repository and it is a student robot car doing drowsiness detection.
+   This is a template-and-data job, not a build.
+4. **Discharge the publication duty.** The facilitation information must be accessible under **Annex X of
+   Reg. (EU) 2018/858** — i.e. through the client's existing RMI portal, which this KB measured in
+   `pase 37`. Reuse that integration; do not build a second portal.
+
+**What NOT to sell with it:** driver monitoring, impairment AI, or any detection function. The duty asks
+for none of them, and offering them invites a scope argument the client will lose with their own
+homologation department.
+
+## P652 🆕 — The fleet alcohol-check compliance record *(new, pase 48 — APAC first, and it is the plane's only ordinary software product)*
+
+**Who buys it:** a commercial fleet operator in **Japan**, where the obligation binds the **employer**, not
+the vehicle — operator breath checks since **2011** (green plates), extended **2022** to certain
+white-plate business fleets (`N428`, `§586`). A University of Tsukuba study found the checks had limited
+effect *"without proper implementation"*, which is the gap this pattern fills. **Duration:** 6–10 weeks.
+
+**Base:** [`traccar/traccar`](https://github.com/traccar/traccar) — **Apache-2.0, 11,358 B `cfc7749b96f6`**
+(`master`), **8,357★**, Java, pushed **2026-12-17**. Permissive, so Globant may host it for the client.
+🔴 **Do not use [`fleetbase/fleetbase`](https://github.com/fleetbase/fleetbase)** for a hosted offering:
+**AGPL-3.0, 34,353 B `cf968c541adc`**, which reaches network use.
+
+**Wire it together:**
+1. **Treat the tester reading as a device message.** The JVCKenwood trial that began **1 Dec 2026** with
+   Daiichi Koutsu Sangyo pipes a **CAX-AD300** tester through an app on the drivers' **existing work
+   tablets**; model that as a Traccar position/event with an attribute, not as a new subsystem.
+2. **Bind reading → driver → shift → vehicle.** The compliance artefact is the *linkage*, not the number.
+   This is where "proper implementation" fails in practice.
+3. **Emit the operator's evidence pack** on the regulator's cadence, with the tester's own calibration
+   validity attached to every reading. Borrow the calibration-validity model from `P653`.
+4. **Agent layer, and keep it small:** a retrieval agent over the evidence pack that answers *"show me
+   every unchecked shift start last month"*. Compose it, do not build a platform.
+
+**Do not** promise interlock integration: the Japanese instrument is a **trial**, not a rule, and
+`sensors_served = 1` on every board-backed row this KB has read (`N431`).
+
+## P653 🆕 — The enforcement evidence chain *(new, pase 48 — LATAM, and it is the only item on this plane with a date already past)*
+
+**Who buys it:** a Brazilian enforcement agency (PRF or a state DETRAN). **Why now:** CONTRAN Res.
+**1.031/2026** has been in force since **18 Aug 2026** — the obligation is not forecast, it is late
+(`§586`, LATAM block). **Duration:** 8–12 weeks. ⚠️ All regulatory facts secondary (`G1091-1`).
+
+**Wire it together:**
+1. **Model the etilômetro as a metrologically-bounded instrument**, not a sensor: every reading carries
+   its calibration certificate, validity window and verification history, and a reading outside its
+   window is **inadmissible**, not merely flagged.
+2. **Implement the roadside pre-test as a distinct legal event** from the evidential test. Res. 1.031/2026
+   permits applying the procedure to a driver showing **no apparent signs**, so the pre-test has its own
+   record, consent state and chain of custody.
+3. **Encode the two-sign criterion as a structured observation**, not free text. The resolution requires
+   **at least two** signs that together prove impaired psychomotor capacity; a form that cannot count to
+   two produces notices that fail in court.
+4. **Generate the art. 165 CTB notice** from the record, and keep the drogômetro path separate and
+   optional — the PRF is reported as **not** running those devices continuously across its fleet.
+5. **Reuse `P652`'s plumbing.** Same calibration model, same linkage model, different buyer. Quote it as
+   one asset sold twice (the `P34`/`P35` move from the third pass).
+
+## P654 🆕 — The mid-drive intervention safety argument *(new, pase 48 — North America, and it is the question NHTSA itself calls unsolved)*
+
+**Who buys it:** an OEM safety or homologation function in the US. **Why it exists:** IIJA **§ 24220** is a
+statute with **no rule**, its deadline missed on **15 Nov 2024**, and NHTSA's **Feb 2026 Report to
+Congress** says no commercially available system detects alcohol impairment passively and accurately
+enough (`N429`). **There is nothing to build against — so sell the argument, not the system.**
+**Duration:** 3–5 weeks, deliverable is a document.
+
+**The actual technical question:** what is the vehicle *permitted to do* when it concludes mid-drive that
+the driver is impaired at 90 km/h? Exactly one open repository takes a position:
+[`Candycran/passive-alcohol-drivetrain-control`](https://github.com/Candycran/passive-alcohol-drivetrain-control)
+— two signals in the breathing zone (alcohol vapour **+ CO₂ exhaled-breath confirmation**), no deliberate
+test, *"progressively reduces drivetrain command until vehicle speed reaches zero"*, then an **EEPROM
+lockout**, with the electrical system kept powered throughout. 🔴 **It has NO LICENCE FILE** (five
+filenames probed on `main`) and is **simulation only** (Arduino Uno + MATLAB/Simulink).
+🔧 **Read it as a design reference; ship nothing from it.** The second reference is
+[`danielmarchis/AlcoLock`](https://github.com/danielmarchis/AlcoLock) (**MIT 1,076 B `0e08257ea07c`**),
+whose **two-minute pull-over countdown** is the same question answered differently — **and that one you
+may ship.**
+
+**Deliverable:** a comparison of intervention policies (immediate inhibit · graduated derate · countdown ·
+alert-only) against the ANPRM's own false-positive discussion, with the failure mode of each stated. This
+is what an OEM needs on the shelf if an NPRM lands in 2027.
+
+## P655 🆕 — The licence-scope-appendix gate *(new, pase 48 — fleet-wide, and it is twenty lines of code)*
+
+**Why it exists:** `farzadnadiri/DriverStateNet` carries a **1,402 B** file whose MIT grant, conditions and
+warranty are **all three canonical**, followed by an appendix naming what the licence **does not cover** —
+and **GitHub's API labels the repository `NOASSERTION`** (`N432`). Every KB in this fleet that reads
+`license.spdx_id` would have discarded a cleanly-granted, permissively-licensed repository; every KB that
+reads only the first 1,086 bytes would have missed the carve-out.
+
+**The gate, in order:**
+1. **Byte-read the licence file** and record **length + digest** on the row. Never the badge.
+2. **Do not reject a file for being long.** This KB's MIT band (**1,024–1,086 B**) detects a *sub-1 kB
+   pointer*; three of ten MIT files read in `pase 48` exceeded the upper bound and **all three were
+   canonical**, because the copyright line is variable-length.
+3. **Split the file at the first horizontal rule** (`---`) or the first heading after the warranty
+   paragraph. Everything above is the grant; **everything below is scope**.
+4. **Parse the scope half for carve-out nouns** — `dataset`, `data`, `weights`, `model`, `pipeline`,
+   `vendored`, `submodule`, `trademark`. A hit means **the repository has a second licence surface** and
+   the row must carry a separate data verdict.
+5. **Then read `data/README.md`, `DATA.md` or `datasets/`** — in `DriverStateNet` that file is where the
+   real constraint lives: TRI's pipeline *"vendored … with no LICENSE file, so its terms for
+   redistribution aren't established"*.
+6. **Report two verdicts per row, never one:** `code_licence` and `data_terms`. On this plane the first was
+   MIT in 10 of 10 readable cases and the second was **ungranted in every case where it existed** (`N433`).
+
+**Cost:** about twenty lines around an existing licence reader. **Value:** it is the only gate in this KB
+that would have caught both of this plane's real restrictions, and neither of them is a licence.
+
 ## 🧒 New on 2026-12-18 (thirty-seventh pass, pase 47 / `p1090`) — **`P646`–`P650`**, the rated child-presence-detection plane (**the first set of recipes in this KB whose step 0 is "ask which RATING the client is chasing", because the plane has no deadline at all — three regions run a voluntary score and the fourth has a statute with no rule**)
 
 > Every repository named below was resolved with `git ls-remote` **by exit code, no pipe**, and every

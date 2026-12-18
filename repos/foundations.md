@@ -23,6 +23,75 @@ updated: 2026-12-18
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🍺 Added 2026-12-18 (**thirty-eighth pass**, pase 48 / `p1091`) — **Layer AU: the impaired-driving substrate.** The layer is **tiny, hobbyist and permissively licensed — and the one architecture that matches the duty has no licence at all.** The whole on-function population fits on one screen and its star ceiling is **2★**
+
+**What Layer AU is, and why it is not Layer AT.** `pase 47` opened Layer AT (child presence / in-cabin
+occupant sensing) and found a large, permissive, actively pushed radar substrate that was *almost never
+automotive*. Layer AU is the opposite shape: **everything here is automotive-framed and almost none of it
+is engineering.** The substrate is an **MQ-3 gas sensor on a hobby board**, and the duty it is supposed to
+serve is served by nothing.
+
+| Tier | Population | Star ceiling | Licence shape |
+|---|---|---|---|
+| **AU-1 · vehicle interlock** | `danielmarchis/AlcoLock` — the only one that locks an engine | **0★** | ✅ MIT 1,076 B `0e08257ea07c` |
+| **AU-2 · passive detection** (the architecture § 24220 actually asks for) | `Candycran/passive-alcohol-drivetrain-control` — the only one | 1★ | 🔴 **none** |
+| **AU-3 · impairment models & data** | `farzadnadiri/DriverStateNet`, `Akram-Safiyazov/gaze-dwi-detection`, `bdne/OpenDriver` | 2★ | 2 × MIT, 1 × none |
+| **AU-4 · two-wheeler helmets** | `Shriraam15/smart-helmet-c`, `itsmeniranjankr/Smart-Helmet-System`, `shivammarkanday/IoT-Smart-Helmet` | 2★ | 2 × MIT, 1 × none |
+| **AU-5 · bench breathalysers & coursework** | ≈ 300 repositories across `breathalyzer` (319) and `alcohol detection arduino` (177) | 20★ (**a game mod**) | mixed, mostly none |
+| **AU-6 · the standard** | **nothing** — `EN 50436` returns 1 repository and it does not implement the standard | — | 💰 **paywalled, and the cited edition is withdrawn** |
+
+🔴 **The inversion that defines the layer.** `AU-1` and `AU-2` are the only two tiers a vehicle programme
+can use, they hold **one repository each**, and **the one with the better architecture is the one with no
+grant**. `Candycran/passive-alcohol-drivetrain-control` monitors **two** signals in the driver's breathing
+zone — alcohol vapour **plus a CO₂ exhaled-breath confirmation channel** — with *"the driver does not
+perform a deliberate breath test"*, then *"progressively reduces drivetrain command until vehicle speed
+reaches zero"* and holds an **EEPROM lockout**, keeping the vehicle's electrical system powered
+throughout. That is a recognisable sketch of the passive, dual-channel approach the US programme is built
+around. **Absence of licence proved, not assumed:** five filenames probed on `main`
+(`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `COPYING`, `license`), all non-200, and `README.md` names no
+licence either. ⚠️ Simulation only: Arduino Uno + MATLAB/Simulink, with *"simulated sensing signals"* —
+**no real sensor and no real vehicle**.
+
+### 🔧 The usable base, and what it actually gives you
+
+[`danielmarchis/AlcoLock`](https://github.com/danielmarchis/AlcoLock) — **MIT 1,076 B `0e08257ea07c`**,
+C++, ESP32-S3, Arduino + FreeRTOS, 54 KB, pushed 2026-06-20, `main`, **0★**. A competition project at
+**UTCN Cluj-Napoca** (the README names the university and links `utcluj.ro` — **that is the regional
+evidence, and it is documentation, not an author's name**). What it implements, from its own README:
+PIN login on a touchscreen → **MQ-3 breath test** → engine unlock over **ESP-NOW** → **continuous cabin
+air sampling while driving**, which detects open containers or rising levels → on mid-drive detection, a
+**two-minute countdown to pull over** before the engine locks.
+
+🥇 **The two-minute countdown is the part worth paying for, and it is a SAFETY-ARGUMENT artefact, not a
+sensing one.** Any vendor can read an MQ-3. The hard question on this plane — the one NHTSA's own
+February 2026 report says is unsolved — is **what the vehicle is allowed to do when it decides the driver
+is impaired at 90 km/h**. This repository takes a position and implements it. ⚠️ The engine side is an
+**ESP32 WROOM + DC motor ECU simulator**, so the interface to a real powertrain is **not** demonstrated
+(`sensors_served = 1`; the vehicle is simulated).
+
+### 🔴 The data tier is where this layer actually stops
+
+| Repository | Licence | What ships | What does not |
+|---|---|---|---|
+| [farzadnadiri/DriverStateNet](https://github.com/farzadnadiri/DriverStateNet) | ✅ **MIT** 1,402 B `cd2ae37d4180` | metrics, confusion matrices, bootstrap CIs, figures — *"the aggregate outputs"* | 🔴 Toyota Research Institute's **Impaired Driving Dataset (IDD)** and TRI's `dataset/` pipeline, *"vendored … with no LICENSE file, so its terms for redistribution aren't established -- it isn't copied into this repo"* |
+| [Akram-Safiyazov/gaze-dwi-detection](https://github.com/Akram-Safiyazov/gaze-dwi-detection) | ✅ **MIT** 1,114 B `381248874ab0` | the engineered feature matrix, 83 features in 28 constructs, LightGBM + SHAP, five figures, leave-one-subject-out | 🔴 *"The raw 60 Hz recordings are not ours to release"* — three of its six scripts cannot run |
+| [bdne/OpenDriver](https://github.com/bdne/OpenDriver) | 🔴 **NO LICENCE FILE** | *"A large-scale driving dataset for driver impairment detection"* | everything — the grant itself |
+
+📌 **Two independent authors, no connection between them, both shipped the model and withheld the
+recordings, and both said so in writing.** That is not a licensing accident; it is what **human-subject
+intoxication data** is. ⚠️ TRI's own terms were **not read** (`toyotaresearchinstitute.github.io` not
+fetched, `G1091-4`) and `OpenDriver`'s absent licence was proved by probe, not inferred.
+
+### 🔬 `search/code` says zero where `raw` serves bytes — the education `p1086` law reproduces on automotive
+
+`gh api -X GET search/code -f q='repo:farzadnadiri/DriverStateNet'` returns **`total_count: 0`**, while
+`raw.githubusercontent.com` served that repository's `LICENSE` (**1,402 B**) and `data/README.md`
+(**200**) in the same minute. 🥇 **`education` `p1086` proved "0 files indexed" ≠ "0 files" for 5 of 7
+cases; this is the first reproduction of that law outside education, and it matters more here, because
+the two documents `search/code` could not see are the two that carry the licence and the data terms —
+i.e. exactly the facts a procurement decision turns on.** 🔧 **Standing rule, now cross-industry:
+`search/*` supports "not indexed". Only a content channel supports "not present".**
+
 ## 🧒 Added 2026-12-18 (**thirty-seventh pass**, pase 47 / `p1090`) — **Layer AT: the child-presence / in-cabin occupant-sensing substrate.** The layer is **large, permissive, actively pushed — and almost none of it is automotive.** The silicon vendor publishes MIT drivers on GitHub; the other silicon vendor publishes **nothing on GitHub**, and the integration tier is **GPL on both of the only two rows that put CPD in a vehicle**
 
 > Every address below resolved with `git ls-remote` by **exit code, no pipe** (`pase 46` `§223`), every

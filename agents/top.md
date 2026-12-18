@@ -26,6 +26,167 @@ updated: 2026-12-18
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🍺 New on 2026-12-18 (**thirty-eighth pass**, pase 48 / `p1091`) — the mandated **alcohol-interlock installation facilitation** and **advanced impaired-driving prevention** plane (Delegated Reg. (EU) **2021/1243** · **EN 50436-7** · US IIJA **§ 24220** · **DADSS**): **the first plane in this KB where the binding duty is a CONNECTOR AND A DOCUMENT, and the document it names was WITHDRAWN while the duty kept pointing at it.** Second headline: `pase 47`'s replacement variable — *the implementation language predicts portability* — is **REFUTED here**, and the variable that actually predicts it is **whether the project stands on a DATASET or on a BOARD**
+
+**Plane virginity, grepped before the envelope was sealed:** `EN 50436` **0** · `BAC` **0** ·
+`breathalyzer` **0** · `DADSS` **0** · `drunk` **0** · `sobriety` **0** · `blood alcohol` **0** ·
+`24220` **0** · `ignition interlock` **0** · `interlock` **1** (the *name* of 2021/1243 in a list of
+amending acts) · `alcohol` **5**, and **all five are the roadside or licence side**, never fitment.
+Positive controls on the neighbouring plane: `ADDW` **42** · `DDAW` **31** · `drowsiness` **22** ·
+`DMS` **144**. This KB had measured *whether the driver is paying attention* and *what the police do at
+the roadside*; it had never measured **whether the vehicle may be started at all**.
+
+### 🥇🥇🥇 The duty is a socket and a PDF, and neither of them is code
+
+`P1091-2` **ACCURATE.** Delegated Reg. (EU) 2021/1243 of 19 April 2021 requires **alcohol interlock
+installation facilitation** in M and N category vehicles. Read literally, it asks the manufacturer for
+three things, and **not one of them is a detection function**:
+
+| What the regulation asks for | What it is |
+|---|---|
+| The vehicle must *"allow the fitting or retrofitting of an alcohol interlock complying with European Standards EN 50436-1:2014 or EN 50436-2:2014+A1:2015"* | a **wiring provision** |
+| An *"alcohol interlock installation document ('installation document'), conforming to European Standard EN 50436-7:2016"*, covering **at least one** of that standard's Annex C options **3a, 3b or 3c** | a **PDF** |
+| *"vehicle alcohol interlock facilitation information … is accessible in accordance with Annex X of Regulation (EU) 2018/858"* | a **publication duty** |
+
+⚠️ All three quoted as the search channel surfaced them from the EUR-Lex text; **`eur-lex.europa.eu`
+itself was refused by this session's network policy for the 37th consecutive time** (`G1091-1`), so the
+regulation did **not** enter as primary law. 🔴 **A vehicle can be fully compliant with this duty while
+containing zero lines of impairment-detection code.** The device is the *aftermarket's* problem; the OEM
+owes a connector and a document.
+
+### 🥇🥇🥇 And the document the binding law names has been WITHDRAWN
+
+`P1091-3` **ACCURATE, and sharper than sealed.** The standard is paywalled as predicted — but the real
+finding is one edition deeper:
+
+| Edition | Status | Price found | Seller |
+|---|---|---|---|
+| **EN 50436-7:2016** — *the edition Delegated Reg. (EU) 2021/1243 names by date* | 🔴 **withdrawn from 1 August 2024** | **€16.12** incl. tax (PDF) | Estonian EVS |
+| EN 50436-7:2016, national adoption | replaced by STN EN 50436-7:2024-10 | **€12.69** (PDF) | Slovak standards office |
+| SS-EN 50436-7 (Swedish, 2017) | national edition | **433 SEK** (PDF) | SIS |
+| **EN 50436-7:2024** — published **26 July 2024**, CENELEC **CLC/BTTF 116-2** | ✅ current | not published in any result | — |
+| DIN EN 50436-7 ; VDE 0406-7:2025-06 | current German adoption | not published in any result | DIN |
+
+🔴 **The binding instrument points at a withdrawn edition, and the current edition explicitly disclaims
+the factory case**: EN 50436-7:2024 *"does not cover the installation of the alcohol interlock during the
+production of the vehicle"*. So the standard that the vehicle-side duty cites is, by its own scope
+statement, **an aftermarket fitter's document**. ⚠️ Secondary; the standards' own texts were not read,
+only their catalogue entries.
+
+📌 **Compare `pase 36`.** That pass measured the eCall MSD encoding at **1,385 SEK** and found one usable
+repository at zero stars. This plane's gatekeeping document costs **433 SEK or €12–16** — roughly a
+**third** — and the open tier is no better. **Price is not what is keeping this layer empty.**
+
+### The rows. Sixteen, every one `git ls-remote` rc=0 and every licence byte-read
+
+**Method, stated before the table.** Liveness is `git ls-remote` **by exit code with no pipe** — this KB
+has twice refuted the fleet prompt's `curl -sI` instruction with controls, because GitHub serves **200**
+from a soft page for a repository that does not exist. **Known-false control in the same sweep:**
+`gmilano/this-is-a-known-false-control-p1091` → **rc=128**; positive control `commaai/openpilot` →
+**rc=0**. `default_branch` was measured **before the first byte** — `P1091-9` **ACCURATE**, two of
+sixteen are not on `main`. Licences are read from `raw.githubusercontent.com` (**200**) and published
+with **byte count and digest**, so each verdict can be re-checked from its own row.
+
+| Repository | Licence (byte-read) | ★ | Branch | Pushed | Language | `sensors_served` | On-function? |
+|---|---|---|---|---|---|---|---|
+| [danielmarchis/AlcoLock](https://github.com/danielmarchis/AlcoLock) | ✅ **MIT** 1,076 B `0e08257ea07c` | 0 | main | 2026-06-20 | C++ | **1** — MQ-3 | 🥇 **yes, and it is the only one that interlocks a vehicle** |
+| [Candycran/passive-alcohol-drivetrain-control](https://github.com/Candycran/passive-alcohol-drivetrain-control) | 🔴 **NO LICENCE FILE** (5 filenames probed on `main`) | 1 | main | 2026-10-02 | C++ | **2** — alcohol vapour **+ CO₂ breath confirmation** | 🥇🥇 **yes, and it is the only PASSIVE architecture — and it is unusable** |
+| [farzadnadiri/DriverStateNet](https://github.com/farzadnadiri/DriverStateNet) | ✅ **MIT** 1,402 B `cd2ae37d4180` — **API says `NOASSERTION`** | 0 | main | 2026-11-12 | Jupyter Notebook | **3** — sim telemetry + gaze + front camera | yes, multimodal |
+| [Akram-Safiyazov/gaze-dwi-detection](https://github.com/Akram-Safiyazov/gaze-dwi-detection) | ✅ **MIT** 1,114 B `381248874ab0` | 1 | main | 2026-08-20 | Python | **1** — binocular gaze, 4 channels @ 60 Hz | yes, and **interpretable** |
+| [Shriraam15/smart-helmet-c](https://github.com/Shriraam15/smart-helmet-c) | ✅ **MIT** 1,079 B `6a8d956e9a9b` | 1 | 🔴 **`master`** | 2026-09-30 | C | **1** — MQ-3 + crash | two-wheeler, not an M/N vehicle |
+| [itsmeniranjankr/Smart-Helmet-System](https://github.com/itsmeniranjankr/Smart-Helmet-System) | ✅ **MIT** 1,069 B `ab2e14c455d7` | 2 | main | 2026-02-08 | HTML | **1** — MQ-3 | two-wheeler |
+| [bg0710/alcohol-detection-machine-safety-interlock](https://github.com/bg0710/alcohol-detection-machine-safety-interlock) | ✅ **MIT** 1,070 B `cd1320bbc767` | 0 | main | 2026-09-29 | C | **1** — MQ-3 | **machine** safety, not a vehicle |
+| [Rohan-Redd/Drunk-Driving-and-Detection-System](https://github.com/Rohan-Redd/Drunk-Driving-and-Detection-System) | ✅ **MIT** 1,077 B `27640e89ff25` | 0 | main | 2023-08-05 | — | **1** | Li-Fi demonstrator |
+| [Mustafa9-CC/Alcohol-Breathalyzer](https://github.com/Mustafa9-CC/Alcohol-Breathalyzer) | ✅ **MIT** 1,070 B `dac7cb75e26c` | 1 | main | 2025-11-20 | — | **1** — MQ series + I²C LCD | bench breathalyser |
+| [kdeoliveira/breathalyzer](https://github.com/kdeoliveira/breathalyzer) | ✅ **MIT** 1,074 B `99274467e32c` | 1 | 🔴 **`dev`** | 2022-06-16 | Java | **0** — phone app | no sensor |
+| [bscript90/BS-Breathalyzer](https://github.com/bscript90/BS-Breathalyzer) | ✅ **MIT** 1,064 B `7958e068320a` | **20** | main | 2024-11-23 | Lua | **0** | 🔴 **no — a FiveM role-play script. The star leader of the plane is a VIDEO GAME MOD** |
+| [STEPHANIE3004/voiture-robot-intelligente](https://github.com/STEPHANIE3004/voiture-robot-intelligente) | ✅ **MIT** 1,092 B `2ca3d2810a97` | 0 | main | 2026-12-14 | — | drowsiness, 5 signals | 🔴 **no — and it is the ONLY repository GitHub returns for the token `EN 50436`** |
+| [bdne/OpenDriver](https://github.com/bdne/OpenDriver) | 🔴 **NO LICENCE FILE** (5 filenames probed on `main`) | 2 | main | 2025-08-27 | Python | **dataset** | the plane's only open *dataset* claim, and it is ungranted |
+| [Badan78/Etilotest---AlcoLock](https://github.com/Badan78/Etilotest---AlcoLock) | 🔴 **NO LICENCE FILE** | 0 | main | **2026-12-07** | — | **1** | freshest on the plane; Romanian documentation |
+| [Priscillacahino/AlcoLock_Bloqueio-Veicular-Antialcool](https://github.com/Priscillacahino/AlcoLock_Bloqueio-Veicular-Antialcool) | 🔴 **NO LICENCE FILE** | 1 | main | 2026-09-28 | — | **1** | Portuguese documentation |
+| [Safwan-2006/8051-alcohol-ignition-interlock](https://github.com/Safwan-2006/8051-alcohol-ignition-interlock) | 🔴 **NO LICENCE FILE** | 0 | main | **2026-12-11** | — | **1** — MQ-3 on AT89C52 | 8051 coursework |
+
+### 🥇🥇 `P1091-1` — HALF ACCURATE, AND THE REFUTED HALF KILLS `pase 47`'s REPLACEMENT VARIABLE
+
+`pase 47` sealed `platforms_served ≤ 2` and measured **3**; its refutation nominated a replacement
+variable — *"the two rows that abstract hardware as a design goal are both **Rust**"* — i.e. **the
+implementation language predicts portability**. This pass re-issued the column as `sensors_served: N`
+beside `language` and sealed two halves:
+
+| Sealed half | Measured | Verdict |
+|---|---|---|
+| `≥ 60 %` of on-function rows serve exactly **one** sensor | **10 of 13 = 76.9 %** (n=13 on-function rows) | ✅ **ACCURATE** |
+| **No Python row** serves more than one sensor | `DriverStateNet` is **Jupyter/Python** and serves **3** | 🔴 **REFUTED** |
+
+🔴 **And the C++ rows split the other way.** `danielmarchis/AlcoLock` is C++ and serves **1**;
+`Candycran/passive-alcohol-drivetrain-control` is C++ and serves **2**. The same language sits on both
+sides of the line, so **language carries no signal on this plane at all**.
+
+🥇 **The variable that does predict it: DATASET-BACKED vs BOARD-BACKED.** Every row that serves more than
+one sensor stands on something that is not a board — `DriverStateNet` on Toyota Research Institute's
+**Impaired Driving Dataset**, `Candycran` on a **MATLAB/Simulink** vehicle model. **Every** row that
+stands on a physical board serves exactly one sensor, in C, C++, HTML and on an 8051 alike.
+**Impact Globant**: when the question is *"can this be re-targeted to our customer's sensor set?"*, do
+not ask what it is written in. Ask what it was **validated against**. A notebook on a dataset ports; a
+firmware on an MQ-3 does not, however well it is written.
+
+### 🔴 `P1091-5` REFUTED BY EXACTLY ONE — for the second consecutive pass
+
+Sealed: `≤ 2` embarkable rows (live **and** permissive **and** on-function **and** automotive-framed).
+Measured **3** — `danielmarchis/AlcoLock`, `Akram-Safiyazov/gaze-dwi-detection`,
+`farzadnadiri/DriverStateNet`. 📌 **`pase 47` sealed a count and was refuted by one; `pase 48` sealed a
+count and was refuted by one. Twice is not yet a law, and it is recorded so the third instance can be
+recognised: my sealed counts on this plane run LOW by one.**
+
+### 🥇🥇 A new `NOASSERTION` cause, and the first licence on any plane that names what it does NOT cover
+
+`farzadnadiri/DriverStateNet` carries **1,402 B** where this KB's MIT band is **1,024–1,086 B**. The
+excess is not a mutation: grant, conditions **and** warranty are all three **canonical and intact**, and
+then an appendix follows after a `---` rule:
+
+> *"This license covers the original code in this repository (`src/`, `notebooks/`, `scripts/`, `app/`,
+> `tests/`) only. It does not cover, and does not grant any rights to, the Impaired Driving Dataset (IDD)
+> or the vendored `dataset/` pipeline published by Toyota Research Institute, which are governed by their
+> own terms."*
+
+🔴 **GitHub's API labels this repository `NOASSERTION`.** That is a **new cause** for this KB's
+`NOASSERTION` ledger: not a missing file, not a mutated grant, not a pointer — **a complete MIT grant
+followed by a scope appendix.** The badge says "unknown" about a file that is *more* explicit than a bare
+MIT, not less. 🥇 **This KB's oldest law — read the blob, not the badge — gets its sharpest case: here the
+badge is not merely imprecise, it is inverted.**
+
+📌 **And the appendix is a supplier doing this KB's own job.** `data/README.md` (read, 200) states TRI's
+pipeline is *"vendored … with no LICENSE file, so its terms for redistribution aren't established -- it
+isn't copied into this repo"*. An unaffiliated author reached the same verdict this KB reaches, and acted
+on it by **not shipping the code**. ⚠️ TRI's dataset terms were **not** verified: `toyotaresearchinstitute.github.io`
+was not fetched (`G1091-4`).
+
+### 🥇 The tool/data gradient, measured TWICE and independently on one plane
+
+| Row | Tool | Data |
+|---|---|---|
+| `farzadnadiri/DriverStateNet` | **MIT**, 1,402 B, byte-read | TRI **IDD** — *"not ours to release"*, separate terms |
+| `Akram-Safiyazov/gaze-dwi-detection` | **MIT**, 1,114 B, byte-read | *"The raw 60 Hz recordings are not ours to release"* — only **derived** features ship |
+
+`P1091-6` **ACCURATE on its face and nearly useless, as declared when sealed.** Of 16 rows, **10 carry a
+readable licence file and 10 of those 10 are MIT** — **100 %** permissive. ⚠️ **That is not a rate**
+(`education` debt 7): the denominator is 10 and the interesting number is the other one — **6 of 16 rows
+have no licence file at all**, and they include **the only passive architecture on the plane**.
+**Impact Globant**: on this plane the licence is never what blocks you. **The data is**, and in both
+measured cases the author says so in writing. Budget a data-collection work package, not a licence review.
+
+### 🔧 A correction to one of this KB's own published constants
+
+This KB's second pass published the MIT band as **≈ 1,024–1,086 B** and has used it since to decide
+whether a short file is a grant or a pointer. **Three of the ten MIT files read today sit above that
+upper bound and all three are canonical**: `Akram-Safiyazov/gaze-dwi-detection` **1,114 B**,
+`STEPHANIE3004/voiture-robot-intelligente` **1,092 B**, and — far outside — `farzadnadiri/DriverStateNet`
+**1,402 B**. The cause is mundane and should have been predicted: **the copyright line is
+variable-length**, and two holders on one line (*"Ryan Miller, Akram Safiyazov"*) or an accented
+four-part name both push past 1,086 B. 🔧 **The band is a prior, not a test.** It is sound for spotting a
+**sub-1 kB pointer**; it must never be used to reject a file for being *too long*, which is the direction
+in which a scope appendix — the most informative thing a licence file can carry — makes it fail.
+
 ## 🧒 New on 2026-12-18 (**thirty-seventh pass**, pase 47 / `p1090`) — the **rated child-presence-detection (CPD) / in-cabin occupant-sensing** plane (Euro NCAP CPD · C-NCAP 2024 · Latin NCAP 2026 · US HOT CARS Act): **the first plane in this KB where NOT ONE of the four regions has a binding in-force fitment mandate — three run on a RATING and the one with the statute has no rule.** Second headline: the nominated boolean-to-count gate is **REFUTED by one**, and the thing that predicts portability turns out to be the **implementation language**
 
 > **Plane virginity, controlled before the first search** (whole-token grep, eight content files):

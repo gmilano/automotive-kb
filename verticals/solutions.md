@@ -15,6 +15,57 @@ updated: 2026-12-18
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🍺 New on 2026-12-18 (thirty-eighth pass, pase 48 / `p1091`) — the **alcohol-interlock compliance** category: the platform tier is a **sixth failure mode, and it is the first one that is not software at all — the platform is an INSTITUTION**
+
+This KB has now measured six shapes of the platform tier on a mandated or rated plane:
+
+| Shape | Plane | What stood where the platform should be |
+|---|---|---|
+| 1 · empty | RMI / SERMI (`pase 37`) | nothing |
+| 2 · a simulator | ALKS R157 (`pase 45`) | a test tool wearing a platform's clothes |
+| 3 · no platform at all | AVAS (`pase 39`) | the whole population was one tier |
+| 4 · the regulator's own estate | PTI / MOT (eighth pass) | **DVSA publishing its national system as MIT** |
+| 5 · present and nearly complete | CPD (`pase 47`) | a permissive, daily-pushed platform missing six signal definitions |
+| **6 · an institution** | **alcohol interlock (`pase 48`)** | 🔴 **a calibration network, a monitoring authority and a device-approval list — none of which is code** |
+
+🥇 **The finding, stated plainly.** Ask "what platform runs an alcohol-interlock regime?" and the answer
+is not a server. It is: an **approved device list**, a **calibration network** that re-certifies each unit
+on a cycle, a **monitoring authority** that receives the logs, and a **reporting duty** back to a court or
+an employer. A commercial India-focused source puts the absence in exactly those words — *"no calibration
+network, no monitoring authority and no official device approval list"* ⚠️ (single commercial source,
+`alcobreath.in`, labelled). 🔧 **A software vendor cannot sell into this tier until the institution
+exists, and where the institution exists (US state programmes) the vendors ARE the institution.** That is
+why the open tier is empty and will stay empty: there is nothing to be open *about*.
+
+### 🥇🥇 But the duty has a second attachment point, and THAT one is a software market
+
+| Region | Who the duty binds | What they need |
+|---|---|---|
+| **EMEA** | the **vehicle manufacturer** — a connector and a PDF | type-approval documentation, not a platform |
+| **North America** | the **convicted driver** and the **state programme** | the institution above |
+| **APAC (Japan)** | 🥇 **the EMPLOYER** — commercial operators have owed mandatory breath checks since **2011** (green plates), extended in **2022** to certain businesses running **white, private-use plates** ⚠️ secondary | **a fleet compliance record**, which is ordinary enterprise software |
+| **LATAM (Brazil)** | the **enforcement agency** — CONTRAN Res. **1.031/2026** sets metrological requirements for the etilômetro, a roadside pre-test and the content of the art. 165 notice ⚠️ secondary | **an evidence chain**, which is ordinary enterprise software |
+
+📌 **Two of the four regions attach the duty to an ORGANISATION rather than to a vehicle, and those two
+are the only ones with a buyable software deliverable.** Japan's operator obligation makes the buyer a
+fleet manager; Brazil's evidentiary rules make the buyer an agency. Neither needs a gram of vehicle code.
+
+### The platforms to build that on — already held by this KB, newly connected to this plane
+
+| Platform | Licence, **re-read today** | ★ | Pushed | Why it fits |
+|---|---|---|---|---|
+| [traccar/traccar](https://github.com/traccar/traccar) | ✅ **Apache-2.0**, 11,358 B `cfc7749b96f6` (`master`) | **8,357** | **2026-12-17** | 🥇 **The base for the Japanese shape.** Mature fleet/GPS platform, Java, 28.7 MB, 200+ protocols. An interlock event is one more device message; the compliance record is one more report. Permissive, so Globant can host it for a client |
+| [fleetbase/fleetbase](https://github.com/fleetbase/fleetbase) | 🔴 **AGPL-3.0**, 34,353 B `cf968c541adc` (`main`) | 5,167 | **2026-12-18** | Richer operations model (driver app, freight), pushed today — but **AGPL-3.0 reaches network use**. ⚠️ **Exclude from any Globant-hosted offering** unless the client takes the copyleft; same shape as the `sovity/edc-ce` exclusion from the third pass |
+
+🔧 **Licence lengths check out against this KB's own constants**, which is why they are published here with
+their bytes: Apache-2.0 measured **11,358 B** inside the KB's band of **10,141–11,559 B**; AGPL-3.0
+measured **34,353 B** against the KB's **≈ 34,522 B**. Neither is a short pointer; both are real grants.
+
+🔴 **What this category does NOT have, declared rather than left silent:** no open **device-approval
+registry**, no open **calibration-interval scheduler**, no open **EN 50436-7 installation-document
+generator** — and that last one is the only artefact the European duty actually names. `EN 50436` returns
+**one** repository on GitHub and it is a student robot car doing drowsiness detection.
+
 ## 🧒 New on 2026-12-18 (thirty-seventh pass, pase 47 / `p1090`) — the **child-presence-detection conformance** category: the platform tier is a **fifth failure mode**, and it is the first one that is *good news* — **the platform exists, is permissive, is pushed daily, and is missing exactly six signal definitions**
 
 This KB has now measured five shapes of the platform tier on a mandated or rated plane:

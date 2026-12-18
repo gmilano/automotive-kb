@@ -8,6 +8,60 @@ updated: 2026-12-18
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-18 (thirty-eighth pass, pase 48 / `p1091`) — **the noise census finds the FIRST REPRODUCED NOISE ROW in this KB: the Bee Movie script is the star leader of a second unrelated token, one pass later.** Series **`#360`–`#366`**, every head row read. Plus: the shared noise field is stale by **14**, up from 8
+
+### 🥇 The series number, and the shared field is stale in the same direction for the third pass running
+
+**The series is `#360`–`#366`**, computed by `pase 45`'s repaired law `max(shared_field, local_max + 1)`:
+
+| Source | Value | Verdict |
+|---|---|---|
+| `globant-kb/rotation.json → noise_series_next` | **346** | 🔴 **STALE by 14** |
+| this KB's own local maximum | **`#359`**, spent by `pase 47` earlier today | ✅ correct |
+| `max(346, 359 + 1)` | **360** | used |
+
+🥇 **`P1091-7` ACCURATE on both the number and the staleness.** The gap **grew from 8 to 14** because
+`pase 47` repeated `pase 46`'s omission: it pushed `automotive-kb` and left `globant-kb` untouched.
+📌 **The gap size is therefore a direct measure of fleet passes that completed their first push and not
+their second** — a diagnostic nobody designed and which costs nothing to read. **This pass advanced the
+shared field before doing any research, so the next automotive pass should find the gap at zero. If it
+does not, the omission is not an accident of one pass.**
+
+### 🥇🥇 `#360` — THE FIRST REPRODUCED NOISE ROW: the same film script tops a second token
+
+| # | Row | Stars | Token it headed | Pass |
+|---|---|---|---|---|
+| `#360` | [`danderfer/Comp_Sci_Sem_2`](https://github.com/danderfer/Comp_Sci_Sem_2) | **235★** | `breath alcohol` (146 raw) | **pase 48** |
+| — | the same repository | **235★** | the broadest token of the CPD plane | pase 47 |
+
+*"According to all known laws of aviation, there is no way that a bee should be able to fly…"* 🔴 **A
+single text file of the Bee Movie script is the highest-starred result of at least two unrelated
+automotive searches, in two different passes, on two different planes.** It is not a quirk of a query:
+star-sorted description search has a **permanent ceiling artefact** made of ordinary English words.
+🔧 **Operational consequence, now evidenced twice: the head row of a star-sorted search is read before it
+is believed, every time. On a thin plane the head row is a property of the English language, not of the
+industry.**
+
+### `#361`–`#366` — the rest of the census, each head row read
+
+| # | Row | Stars | Token | Why it is noise |
+|---|---|---|---|---|
+| `#361` | [`bscript90/BS-Breathalyzer`](https://github.com/bscript90/BS-Breathalyzer) | **20★** | `breathalyzer` (319) | ✅ **MIT** 1,064 B `7958e068320a`, Lua, 131 KB — and it is a **FiveM / GTA role-play server script**. 🔴 **The highest-starred genuinely-licensed, genuinely-on-topic repository of the plane's broadest token is a VIDEO GAME MOD** — and because it is MIT and on-topic, nothing but reading it would have caught that |
+| `#362` | [`Pozei/DADSSFF`](https://github.com/Pozei/DADSSFF) | 3★ | `DADSS` (48) | **Acronym collision.** *"Domain Alignment Dynamic Spectral and Spatial Feature Fusion for Hyperspectral…"* — the token naming the US federal programme returns a remote-sensing paper |
+| `#363` | [`tiwariankit651/Image-Recognition`](https://github.com/tiwariankit651/Image-Recognition) | 2★ | `impaired driving detection` | Generic machine-vision description; the plane's words appear nowhere in the function |
+| `#364` | [`JustAn0therDev/seal`](https://github.com/JustAn0therDev/seal) | 0★ | `driver impairment detection` | 🔴 **Polysemy on the duty's own noun**: *"drivers with some kind of **visual** impairment"*. The word that names the legal concept also names a disability |
+| `#365` | [`amarlearning/Who-Is-Drunk-and-When-in-Ames-Iowa`](https://github.com/amarlearning/Who-Is-Drunk-and-When-in-Ames-Iowa) | 1★ | `breath alcohol` | A Jupyter notebook **about** breath-test records from Ames, Iowa — data journalism, not a system. The honest near-miss of the census |
+| `#366` | [`shivammarkanday/IoT-Smart-Helmet`](https://github.com/shivammarkanday/IoT-Smart-Helmet) | 2★ | `alcohol interlock`, `ignition interlock` | 🔴 **Heads BOTH duty-name tokens and is not a vehicle.** ESP32 + ESP-NOW wireless ignition cut-off **for a motorcycle helmet** — the correct function on the wrong vehicle class, which is `pase 42`'s **ego vehicle class** gate arriving from below instead of above |
+
+### 🔵 What the census measures that the counts do not
+
+**Star ceiling of every on-function token on this plane: 2★.** The only rows above it are a film script
+(235★), a game mod (20★) and a hyperspectral classifier (3★). 📌 **This KB has measured thin planes
+before — `pase 36`'s eCall tier topped out at 70★ and `pase 47`'s CPD tier at 2★ — but this is the first
+where the three highest-starred results of the whole plane are ALL off-plane.** When that happens, star
+rank carries no information at all and the only usable ordering is **"does it implement the duty"**, which
+cannot be sorted by API.
+
 ## 2026-12-18 (thirty-seventh pass, pase 47 / `p1090`) — **the noise census finds that head precision is inversely proportional to raw count on this plane, and the highest-starred row of the broadest token is the BEE MOVIE SCRIPT** (★235). Series **`#354`–`#359`**, every head row read
 
 ### 🥇🥇 The series number, and the shared field is stale in the direction `pase 45` predicted it could be

@@ -6,8 +6,113 @@ updated: 2026-12-18
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-12-18 (thirty-seventh pass, pase 47 / `p1090`)** — **118 distinct `N` identifiers**, maximum **`N424`** (`N415`-`N424` added this pass, from the rated child-presence-detection plane). **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
+> Current trends, updated **2026-12-18 (thirty-eighth pass, pase 48 / `p1091`)** — **127 distinct `N` identifiers**, maximum **`N434`** (`N425`–`N434` added this pass, from the mandated alcohol-interlock facilitation plane). 🔧 **COUNTING RULE, stated here for the first time in thirty-eight passes and the reason the recount has drifted eleven times: an identifier counts when it appears as `` `N###` `` **in backticks** anywhere in this file. Reproduce with `grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l`. A bare `N1`/`N2`/`N3` is NOT an identifier — those are the **vehicle categories** M and N, which is exactly what inflated every previous naive recount (a bare-token count returns 434 on this file today, and it is wrong). Under the stated rule the previous banner's "118" was **117** — off by one, measured by re-running the rule against `HEAD:intel/trends.md`. 📌 **The drift was never an arithmetic failure; it was the absence of a written definition.** **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🍺 New on 2026-12-18 (**thirty-eighth pass**, pase 48 / `p1091`) — ten trends (**`N425`–`N434`**) from the mandated **alcohol-interlock facilitation / impaired-driving prevention** plane. **The headline is that the binding duty on this plane is a CONNECTOR AND A PDF, and the PDF's named edition was withdrawn while the law kept citing it. The second is that two of the four regions attach the duty to an ORGANISATION rather than a vehicle, and those two are the only ones with a software deliverable. The third is that the variable predicting portability is not the implementation language — `pase 47`'s nominee — but whether the project stands on a DATASET or on a BOARD.**
+
+### `N425` — The duty is a socket and a document, and a compliant vehicle can contain no detection code
+
+Delegated Reg. (EU) **2021/1243** asks for installation *facilitation* in M and N categories: wiring that
+*"allow[s] the fitting or retrofitting"* of an interlock meeting **EN 50436-1:2014** or
+**EN 50436-2:2014+A1:2015**, plus an *"installation document … conforming to … EN 50436-7:2016"* covering
+at least one of Annex C options **3a / 3b / 3c**, published under **Annex X of Reg. (EU) 2018/858**.
+⚠️ All quoted as the search channel surfaced them; **EUR-Lex refused for the 37th consecutive time**
+(`G1091-1`). **Impact Globant**: the European engagement is a **type-approval documentation** job, not an
+AI job. Scope it with Homologation, price it in weeks, and do not let it be sold as "driver monitoring".
+
+### `N426` — The binding regulation cites a WITHDRAWN edition of the standard it depends on
+
+**EN 50436-7:2016** — the edition 2021/1243 names by date — is marked **withdrawn from 1 August 2024**,
+superseded by **EN 50436-7:2024** (published **26 July 2024**, CENELEC **CLC/BTTF 116-2**). ⚠️ Secondary,
+read from national standards-body catalogues (EVS, SIS, Slovak office, DIN); the standards' own texts were
+not read. 🔴 **And the current edition explicitly excludes the case the vehicle duty is about**: it
+*"does not cover the installation of the alcohol interlock during the production of the vehicle"*.
+**Impact Globant**: before quoting conformity to 2021/1243, **ask the client which edition their type
+approval was granted against**. A nineteenth gate type for this KB: **the EDITION of the referenced
+artefact**, which moves independently of the duty that cites it.
+
+### `N427` — Price is not what keeps this layer empty
+
+The gatekeeping document costs **433 SEK** (SIS, 2017 Swedish edition), **€16.12** incl. tax (EVS, 2016,
+withdrawn) or **€12.69** (Slovak office, 2016-based, replaced). `pase 36` measured the eCall MSD encoding
+at **1,385 SEK** and called price the cause of a one-repository open tier. 🔴 **This plane's document costs
+roughly a third as much and its open tier is no better.** **Impact Globant**: stop using paywalls to
+explain empty layers. What is actually missing here is **human-subject intoxication data** and an
+**institution** — neither of which a cheaper PDF would supply.
+
+### `N428` — Two of four regions bind an ORGANISATION, and only those two have a software deliverable
+
+**EMEA** binds the manufacturer (a connector). **North America** binds the convicted driver and the state
+programme. 🥇 **APAC (Japan) binds the EMPLOYER** — mandatory operator breath checks since **2011** for
+green-plate commercial vehicles, extended in **2022** to certain businesses running **white private-use
+plates**. 🥇 **LATAM (Brazil) binds the ENFORCEMENT AGENCY** — CONTRAN Res. **1.031/2026**. ⚠️ Both
+secondary. **Impact Globant**: the two buyable engagements on this plane are a **fleet compliance record**
+(Japan) and an **evidence chain** (Brazil), and both are ordinary enterprise software on a permissive base
+(`traccar/traccar`, Apache-2.0, 8,357★, pushed 2026-12-17). **Neither needs vehicle code.**
+
+### `N429` — North America supplies governance and no code for the THIRD consecutive automotive plane
+
+`P1091-4` **ACCURATE.** US **IIJA § 24220** is a real statute; its **15 November 2024** statutory deadline
+was **missed**; the only public step remains the **January 2024 ANPRM (89 FR 830)**, comments closed
+**5 March 2024**; `reginfo.gov` **RIN 2127-AM50** shows comment analysis with a target of **10/2026**,
+while another review found the 2026 Unified Agenda still at **prerule** with **no NPRM** as of June 2026.
+NHTSA's **February 2026 Report to Congress** states no commercially available system detects alcohol
+impairment passively and accurately enough. ⚠️ All secondary; `congress.gov`, `govinfo` and `reginfo.gov`
+were **not fetched** this pass. 🔴 **NA repositories attributable on this plane: 0 of 25.**
+**Impact Globant**: for three planes running — EDR, CPD, and now this — **the American deliverable is a
+regulatory-readiness opinion, not a build.**
+
+### `N430` — The American technical obstacle is a THRESHOLD problem, and the open tier has the architecture
+
+The duty wants **passive** detection — no deliberate breath test. Exactly **one** open repository
+implements that shape: `Candycran/passive-alcohol-drivetrain-control`, which samples **two** signals in
+the breathing zone (alcohol vapour **plus a CO₂ exhaled-breath confirmation channel**) and then
+*"progressively reduces drivetrain command until vehicle speed reaches zero"* with an **EEPROM lockout**.
+🔴 **It has no licence file** (five filenames probed on `main`, all non-200) and is **simulation only**
+(Arduino Uno + MATLAB/Simulink, *"simulated sensing signals"*). **Impact Globant**: the CO₂ confirmation
+channel is the interesting idea — it is how you tell cabin air from lung air. Treat this repository as a
+**design reference you may read and may not ship**.
+
+### `N431` — Language does not predict portability; the VALIDATION SUBSTRATE does
+
+`pase 47` nominated the implementation language after finding its two portable rows were both Rust.
+🔴 **Refuted here.** The two C++ rows on this plane serve **1** and **2** sensors respectively; the row
+serving **3** is a **Jupyter notebook**. 🥇 **What separates them is that every multi-sensor row stands on
+a dataset or a simulation (`DriverStateNet` on Toyota Research Institute's Impaired Driving Dataset,
+`Candycran` on Simulink) and every single-sensor row stands on a physical board** — in C, C++, HTML and
+8051 assembly alike. **Impact Globant**: ask what a candidate was **validated against**, never what it is
+written in. `sensors_served = 1` in **10 of 13** on-function rows (n=13).
+
+### `N432` — A new `NOASSERTION` cause: a complete MIT grant plus a scope appendix
+
+`farzadnadiri/DriverStateNet` carries **1,402 B** with grant, conditions and warranty **all canonical**,
+followed by an appendix stating the licence *"does not cover, and does not grant any rights to, the
+Impaired Driving Dataset (IDD) or the vendored `dataset/` pipeline published by Toyota Research
+Institute"*. **GitHub's API labels it `NOASSERTION`.** 🥇 **The badge reports "unknown" for a file that is
+MORE explicit than a bare MIT, not less — this KB's "read the blob, not the badge" law in its inverted
+form.** 🔧 And it forces a correction to this KB's own MIT byte band (**1,024–1,086 B**): three of ten MIT
+files read today exceed the upper bound and **all three are canonical**, because the copyright line is
+variable-length. **The band detects a sub-1 kB pointer; it must never reject a file for being too long.**
+
+### `N433` — Human-subject intoxication data is the real gate, and two independent authors said so in writing
+
+`DriverStateNet` ships *"the aggregate outputs"* and withholds TRI's raw recordings;
+`gaze-dwi-detection` ships an engineered feature matrix because *"the raw 60 Hz recordings are not ours to
+release"*, leaving three of its six scripts unrunnable. ⚠️ TRI's terms **not read** (`G1091-4`).
+📌 **Two unconnected authors, same structure: MIT tool, ungranted data, disclosed voluntarily.**
+**Impact Globant**: on this plane the licence review is trivial and the **data work package is the
+project**. Ethics approval and participant dosing are the long poles, not model training.
+
+### `N434` — China unmeasured for the second time in this KB, and now logged as a recurrence
+
+Three framings returned **no** Chinese instrument on in-vehicle alcohol detection (`G1091-5`); South Korea
+and Mexico likewise **not established** (`G1091-5`, `G1091-6`). 🔴 **The eighth pass left China's 年检
+inspection reform unfound and called it "the largest fleet on the plane, unmeasured". The same sentence is
+true again on a different plane.** **Impact Globant**: this is now a **standing instrument limitation of
+this KB, not a one-off gap** — Chinese regulatory facts do not arrive through English prose search, and
+until a Chinese-language or primary channel exists, **every China statement in this KB should be read as
+absent rather than negative.**
 
 ## 🧒 New on 2026-12-18 (**thirty-seventh pass**, pase 47 / `p1090`) — ten trends (**`N415`–`N424`**) from the **rated child-presence-detection (CPD)** plane. **The headline is that no region on this plane has a binding in-force mandate: three run on a voluntary RATING and the one with a statute has no rule — so for the first time this KB is selling a SCORE, not a deadline. The second headline is that the four regimes reward DIFFERENT SENSING, which makes the bill of materials a regional decision. The third is that a VSS-shaped signal path turned out not to be in VSS.**
 
