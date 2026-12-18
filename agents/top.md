@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,93 @@ updated: 2026-12-17
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🔋 New on 2026-12-18 (**thirty-sixth pass**, pase 46 / `p1089`) — the **mandated REESS thermal-propagation** plane (UN R100 Rev.3 · UN GTR No. 20 · GB 38031-2025 · FMVSS 305a · AIS-156): **the first plane in this KB where the duty's NUMBER is in the code and the duty's NAME is nowhere in it.** The gate is not the party, the moment, the decoder, the class or the missing grant — **it is the FORM OF THE EVIDENCE, and it is different in every region for the same physical pack**
+
+**The duty, stated once so every row below can be read against it.** UN R100 Rev.3 requires that an
+internal short circuit causing a **single-cell thermal runaway** either expose occupants to no
+hazard at all, **or** trigger an advance warning, after which **for 5 minutes** no fire, no
+explosion and no smoke in the passenger compartment may occur. That five-minute window is the only
+number on this plane that every jurisdiction argues about, and it is the number this pass went
+looking for in source code.
+
+### 🥇🥇🥇 `§222` — THE DUTY'S MAGNITUDE SURVIVES INTO CODE WHERE THE DUTY'S NAME DOES NOT
+
+`crakashp2905-hub/battery-management-system-digital-twin` — **MIT, licence byte-read (1 071 B)**,
+`git ls-remote` `rc=0` — ships `bms/prognostics.py` whose signature is, verbatim from
+`raw.githubusercontent.com`:
+
+```python
+def thermal_runaway_probability(temperature_C: float, dT_dt_C_per_s: float, *,
+                                onset_C: float = 70.0, onset_sigma_C: float = 8.0,
+                                ...
+                                horizons_s: tuple = (30.0, 300.0, 1800.0)
+                                ) -> RunawayForecast:
+```
+
+📌 **`300.0` seconds is UN R100 Rev.3's five-minute window, encoded as a default argument.** The
+same repository's `bms/propagation.py` exposes `propagation_arrested_below()`, documented in-file as
+deciding whether *"a single-cell runaway does **not** cascade"* — **which is the pass criterion of
+GB 38031-2025 and of GTR 20 Phase 2, written as a function.**
+
+🔴 **And the name is absent.** A grep over the repository's **28 759 B** README for
+`r100|reess|gtr|unece|38031|fmvss` returns **0**. ⚠️ **Scope declared:** that is a README-level
+measurement, not a repository-level one, because this repository **cannot be enumerated by
+`search/code` at all** (`§223`), so no claim is made about its other files.
+
+🥇 **`N405` — the channel law gains a FOURTH axis: MAGNITUDE.** `pase 43` ruled *search the
+instrument, not the function*. `pase 44` ruled *`search/code` is popularity-gated, so pair every
+query with WebSearch*. `pase 45` ruled *AND-of-words, never a phrase.* **This pass adds: where the
+regulator fixes a NUMBER, search for the NUMBER.** A regulator writes prose, a programmer writes
+symbols — and when the programmer has no reason to write the regulator's word, the one thing both
+must agree on is the **quantity**.
+
+### The rows — nine on-plane artefacts, every URL probed live, every licence byte-read
+
+`chemistries_covered` is published as a **count, not a boolean**, discharging `education` `p1086`'s
+first debt — and the honest value for six of nine rows is **`undeclared`**, not a number (`§225`).
+
+| Repo | Licence (byte-read, bytes) | ★ / size / pushed / default branch | `chemistries_covered` | Distance to the duty |
+|---|---|---|---|---|
+| [crakashp2905-hub/battery-management-system-digital-twin](https://github.com/crakashp2905-hub/battery-management-system-digital-twin) | 🥇 **MIT** (1 071 B) | ⚠️ **stars/size/push UNMEASURABLE — `422` (`§223`)**; branch `main` confirmed by a `200` on `README.md` | **7, DECLARED** (NMC, LFP, LMFP, LTO, NCA, LMO, SSB, each with a runaway-onset °C) | 🥇🥇 **Closest. Encodes the 300 s horizon and the arrest criterion** |
+| [Not-Shubham09/Thermion](https://github.com/Not-Shubham09/Thermion) | **MIT** (1 078 B) | 0★ / 45 492 KB / 2026-08-08 / `main` | `undeclared` | 🥇 Second artefact defining `thermal_runaway_probability`, in TypeScript telemetry |
+| [foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2) | 🔴 GitHub says **"Other" / NOASSERTION**; byte-read says **BSD-3-Clause** (1 626 B) **+ CC-BY-4.0** (18 681 B) | **531★** / 22 874 KB / 2026-10-08 / **`master`** | `undeclared` (and the token channel's "8" is **refuted by inspection** — `§225`) | 🥇 The production BMS platform; Fraunhofer IISB, OSHWA UID DE000128 |
+| [pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM) | **BSD-3-Clause** (`LICENSE.txt`, 1 494 B) | **1 764★** / 228 740 KB / 2026-12-17 / `main` | `undeclared`; **NCA parameter set inspected and real** (`NCA_Kim2011.py`) | 🔵 Farthest. Physics, not duty |
+| [pybamm-team/liionpack](https://github.com/pybamm-team/liionpack) | **MIT** (1 068 B) | 121★ / 39 604 KB / 2026-12-14 / **`develop`** | `undeclared` | 🔵 Pack-level, which is the regulated unit — but no thermal criterion |
+| [jepegit/cellpy](https://github.com/jepegit/cellpy) | **MIT** (`LICENSE.md`, 1 078 B) | 113★ / 488 507 KB / **2026-12-18 (today)** / **`master`** | `undeclared` (token channel refuted by inspection) | 🔵 Cell-test data extraction — the evidence pipeline, not the criterion |
+| [TRI-AMDD/beep](https://github.com/TRI-AMDD/beep) | **Apache-2.0** (10 777 B) | 164★ / 450 418 KB / 2026-02-09 / `main` | `undeclared` | 🔵 Cycling-data platform from Toyota Research Institute |
+| [microsoft/BatteryML](https://github.com/microsoft/BatteryML) | **MIT** (1 141 B) | **790★** / 1 976 KB / **2024-12-18** / `main` | **0** — no chemistry token resolves | ⛔ **ARCHIVED.** Last push is **two years ago to the day** |
+| [BatterySafety/BatterySafety](https://github.com/BatterySafety/BatterySafety) | ⛔ **NONE-OF-6** | 5★ / 1 078 KB / 2021-10-27 / **`master`** | `undeclared` | 🥇 **Modelica models for thermal runaway AND TR propagation — the closest physics to the duty, and ungranted** |
+
+📌 **Nine rows, nine live URLs, nine licences decided by reading bytes rather than a badge. No row
+is a header, a placeholder or an example.** Four of the nine default to **`master`** or
+**`develop`**, not `main` — assuming `main` would have produced four 404s and published four
+artefacts as empty (`education` `p1086` debt 8, paid again with cases).
+
+🔴🔴 **`§221` — THE EIGHTEENTH GATE TYPE, AND IT REFUTES WHAT I SEALED.** I sealed `P1089-1`:
+the gate is **DESTRUCTIVE TEST**, because conformity means burning the article and no quantity of
+open source can produce a burned vehicle. **Refuted, and the refutation is worth more than the
+prediction.** Measured this pass:
+
+| Jurisdiction | Instrument | What the evidence IS | Open source can produce it? |
+|---|---|---|---|
+| 🇨🇳 China | **GB 38031-2025**, new type approvals from **2026-07-01**, existing from **2027-07-01** | **No fire, no explosion for 2 hours** after a triggered single-cell runaway; SOC ≥ 95 %; ≤ 60 °C at monitoring points | ⛔ **No.** The article is destroyed |
+| 🌍 UN / 🇪🇺 EU | **UN R100 Rev.3**; **GTR 20 Phase 2 Amd. 1 (GRSP/2026/3)** | **Either** a physical test with five initiation options **or a RISK-MANAGEMENT APPROACH** | 🥇 **Partly — the risk-management path is a document and a model** |
+| 🇺🇸 US | **FMVSS No. 305a**, 89 FR 104318, effective **2025-02-18**, GTR 20 incorporated by reference | **Documentation made available to NHTSA on request**, covering external charging, active driving and parking | 🥇🥇 **Yes. The regulated artefact IS a document** |
+| 🇮🇳 India | **AIS-156** Amd. 3 / Amd. 4 (12/2023), CMVR type approval via ARAI / ICAT | Physical propagation test **plus an audio-visual warning to occupants**, cell-to-cell spacing, µP BMS with data logging | ⛔ Test ⛔ / 🥇 the warning and the log are software |
+
+🥇🥇 **The gate is therefore the FORM OF THE EVIDENCE, and it is a property of the JURISDICTION, not
+of the duty, the artefact, the party or the supply. One physical pack, four incompatible proofs.**
+📌 **The commercial consequence is the sharpest this KB has recorded: the only path open source can
+occupy is the one the largest regulatory market chose, and it is a DOCUMENT.** A studio cannot sell
+a Chinese burn test. It can absolutely sell the FMVSS 305a evidence file and the GTR 20
+risk-management dossier — and `bms/propagation.py` above is a defensible model to put in it.
+
+🔵 **`§227` — THE BRIEF'S LICENCE FAMILIES WIN THIS PLANE, AFTER LOSING THE LAST TWO.** `pase 44`
+found the substrate mis-partied; `pase 45` found it MPL-2.0 with the regulator's own code granting
+nothing. Here **five of five** leading substrate repositories are MIT / Apache-2.0 / BSD
+(`P1089-2` **confirmed 5/5**) — and the single most useful one hides its grant behind GitHub's
+**"Other"** label. 📌 **Read the file; the badge is not the grant.**
 
 ## 🛣️ New on 2026-12-17 (**thirty-fifth pass**, pase 45 / `p1088`) — the **mandated automated lane keeping (UN R157 ALKS)** plane: **the first plane in this KB where the duty's reference implementation is THE REGULATOR'S OWN CODE AND IT CARRIES NO LICENCE AT ALL.** The gate is not the party, the moment, the decoder or the class — **it is the GRANT THAT WAS NEVER MADE**, and the artefact that reuses that code ships it onward under MPL-2.0 to 958 stars
 

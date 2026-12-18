@@ -1,12 +1,58 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-18 (thirty-sixth pass, pase 46 / `p1089`) — **the noise census finds a token with 909 027 raw hits, 19.6× the worst this KB had ever measured** — and the token I sealed as the CLEANEST scored 0/10 for the second consecutive pass, by a class nobody has a stop-list for: a TYPO OF A TECHNICAL WORD
+
+### 🥇🥇 The noise census — eight tokens, series **`#346`–`#353`**, every row of every head READ
+
+**The series is `#346`–`#353`, read from the SHARED field** (`globant-kb/rotation.json →
+noise_series_next` = `346`) and cross-checked against this KB's own local maximum (`#325`, spent by
+`pase 45`). `max(346, 326) = 346`, so the shared field wins this time — **the opposite outcome to
+`pase 45`, where the shared field was the one that was wrong.** **`pase 45`'s `P1088-1` repaired law holds in BOTH directions now:
+take `max(shared_field, local_max + 1)`, because the two sources fail in opposite directions and each
+catches the other — `pase 45` caught the shared field under-counting, this pass caught the local
+maximum under-counting cross-industry spend by 20.**
+
+| # | Token | Raw count | Head precision | Mechanism — every head row read |
+|---|---|---|---|---|
+| #346 | `reess` | **33** | 🔴 **0/10** | 🔴🔴 **REFUTES what I sealed as the cleanest token.** Three mechanisms, none of them the regulator's: **SURNAME / USERNAME** (`reessm01`, `ReessKennedy`, `reess04`, `Lauwgn/reessais`), **substring of a mistyped technical word** (`Milad-Noori/linear-Reession-exercise` — *regression* misspelled), and `Ds767/Reess` which is *"Rss client and serve"*. 🥇 **NEW CLASS FOR THE FLEET — TYPO OF A TECHNICAL WORD. No linguistic stop-list removes it, because the host word is not in any dictionary either** |
+| #347 | `soc` | **909 027** | 🔴 **0/10** | 🥇🥇 **THE WORST TOKEN THIS KB HAS EVER CENSUSED, by 19.6×** (previous worst: `odd`, 46 444, `pase 45`). I sealed *silicon* as the dominant namespace and it is dominant **by row count** — `espressif/*` ×3 (`arduino-esp32` 18 014★, `esp-idf` 19 780★, `esptool` 6 601★) plus `riscv-cores-list`. 🔴 **But the biggest single row is a mechanism I did NOT seal: SUBSTRING.** `socketio/socket.io` at **63 287★**, plus `SocketRocket` 9 595★ and `SocialFish` 4 989★. Third namespace confirmed: **Security Operations Centre** (`beenuar/AiSOC` 9 095★, `LetsDefend/*` ×2). **Zero rows are state of charge** |
+| #348 | `propagation` | 22 037 | 🔴 **0/10** | **TRUE HOMOGRAPH across six technical domains at once**: radio (`pylayers`), video inpainting (`ProPainter` 7 172★), distributed tracing (`openzipkin/b3-propagation`), constraint solving (`MarkovJunior` 8 674★), graph labelling (`LabelPropagation`), physical optics (`poppy`), seismic (`deepwave`). **Thermal propagation is absent from the head** |
+| #349 | `nail` | 29 874 | 🔴 **0/10** | **TOOL-NAME COLLISION**: `nailgun` ×3 (the Java client/protocol/server, 730★ + 166★ + 47★) plus beauty/anatomy (`cordova-plugin-touch-id` carries `:nail_care:`), Minecraft (`ToughAsNails`), bioinformatics (`TravisWheelerLab/nail`) and craft (`weaving_algorithm`). **The nail-penetration trigger of GB 38031 is nowhere** |
+| #350 | `bateria` (es/pt) | 5 580 | 🟡 **2/10 on FUNCTION, 0/10 on PLANE** | 🥇 **THREE-SENSE POLYSEMY, and the automotive sense loses to a musical instrument.** (a) *battery* — `DillanCidral/Joule` 183★, `dellabeneta/Battray`, `BateriaFacil`; (b) 🥇 ***drum kit*** — `BateriaJS` (*"🥁 BATERÍA EN JAVASCRIPT"*), `air-drums-v1` 30★, `Kuanaxd/kuana_bateria`; (c) ***test battery*** — `plantilla-tp5-junit5` (*"Junit5 Bateria"*). **Best Romance token of the plane and still 0 within 1 000 km of a type approval** |
+| #351 | `celula` (pt/es: *cell*) | 8 986 | 🔴 **0/10** | 🥇 **THE ROMANCE WORD FOR *CELL* IS SWALLOWED BY THE ROMANCE WORD FOR *PHONE*.** `celular` contains `celula`, so **9 of 10 rows are mobile-phone shops, trackers and repair guides** (`Ecommerce-CelularesBaratos`, `localizar-numero-celular`, `roubo_de_celular_em_SP`). 📌 **A substring collision in which the host word is 10 000× more common than the target — the Spanish/Portuguese analogue of `soc`** |
+| #352 | `gb38031` | **0** | n/a — **true zero on a duty IN FORCE** | 🔴🔴 **A mandatory national standard, binding on new Chinese type approvals since 2026-07-01, has ZERO repositories and ZERO code files naming it.** Not obscurity — this standard governs the largest EV market on earth |
+| #353 | `zyrbath` 🧪 | **0** | n/a — **true zero** | Negative control, declared in the sealed envelope before use and checked for meaning in English, Spanish and Portuguese first. 🟢 **The instrument can return zero, so every non-zero above is signal** |
+
+🔴 **`P1089-6` SPLIT: half confirmed, half refuted, and both halves are useful.**
+**Confirmed:** `soc` is the worst token this KB has censused, and by a margin (19.6×) far beyond
+what I would have guessed. **Refuted:** `reess` is **not** the cleanest — it is 0/10, exactly as
+`pase 45`'s `dssad` was 0/10 after being sealed as cleanest. 📌 **TWO CONSECUTIVE PASSES HAVE SEALED
+A RARE REGULATOR-MINTED ACRONYM AS "CLEAN" AND BOTH WERE WRONG. The law is now worth stating:
+rarity predicts nothing about precision. A five-letter string is a five-letter string, and GitHub's
+namespace is full of people, typos and keyboard mash.** 🔧 **Next pass must stop sealing rarity as
+cleanliness; the only predictor that has ever survived here is whether the token is a WORD in a
+LIVE domain, and `reess`, `dssad` and `gb38031` are none of those.**
+
+### 🔵 What trended on the plane itself, measured rather than scraped
+
+- **`jepegit/cellpy`** — MIT, 113★, **pushed 2026-12-18, today**, default branch `master`. The
+  cell-test data layer; the only on-plane repository pushed during this pass.
+- **`EVerest/EVerest`** — Apache-2.0 (11 357 B), 314★, **pushed 2026-12-18, today**, `main`. The EV
+  charging stack: the wrong side of the connector for R100, the **right** side for the isolation
+  fault that is actually detected in service (debt-4 class 4 of the sealed envelope, confirmed).
+- **`pybamm-team/PyBaMM`** — BSD-3-Clause, 1 764★, pushed 2026-12-17. Its newest parameter sets name
+  **real 2026 commercial cells** (`MolicelP45B_AboutEnergy2026`), inspected not counted.
+- ⛔ **`microsoft/BatteryML`** — MIT, **790★, ARCHIVED**, last push **2024-12-18**. The most-starred
+  battery-ML library on the plane stopped moving **two years ago today**. 📌 **Star rank on this
+  plane is a historical record, not a liveness signal.**
 
 ## 2026-12-17 (thirty-fifth pass, pase 45 / `p1088`) — **the noise census found a class that is not language at all: KEYBOARD MASH.** Plus the token I sealed as the cleanest scored 0/10, the token I sealed as a substring of English failed by a different mechanism entirely, and `brand-minted` is refuted as a predictor of precision
 

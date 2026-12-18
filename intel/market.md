@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,48 @@ updated: 2026-12-17
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🔋 What changed on 2026-12-18 — thirty-sixth pass (pase 46 / `p1089`, the **mandated REESS thermal-propagation** plane — UN R100 Rev.3 · UN GTR No. 20 Ph. 2 · GB 38031-2025 · FMVSS No. 305a · AIS-156: **the eighteenth gate type, and the first that is a property of the JURISDICTION rather than of the duty, the artefact, the party or the supply — one physical pack, four incompatible proofs.** Plus a search channel that asserted in words that a live repository does not exist, and a correction to a phrase this KB has repeated since `pase 36`)
+
+**`§221` — THE EIGHTEENTH GATE TYPE: THE FORM OF THE EVIDENCE.** `pase 42` found the gate in the ego
+vehicle class, `43` in the decoder, `44` in the party and the moment, `45` in the grant that was
+never made. **This pass the gate is the shape the proof must take, and it is set by the border the
+pack crosses.** China destroys the article; the UN accepts a model; the United States accepts a
+document; India wants a test and a warning light. 🔴 **This refutes my own sealed `P1089-1`, which
+said the gate was DESTRUCTIVE TEST everywhere — and the refutation is the commercially useful half,
+because the document path is the only one a studio can occupy and it is already in force.**
+
+**`§222` — THE DUTY'S NUMBER IS IN OPEN CODE AND THE DUTY'S NAME IS NOT.** `300.0` seconds — UN R100
+Rev.3's five-minute warning window — is a default argument in `bms/prognostics.py` of an **MIT**
+repository whose README never names R100, REESS, GTR, UNECE, FMVSS or GB 38031. See `agents/top.md`.
+
+**`§225` — A COUNT IS NOT MORE MEASURABLE THAN A BOOLEAN; IT IS ONLY MORE MEASURABLE WHERE IT IS
+DECLARED.** `education` `p1086`'s first debt, paid and then sharpened: the re-emitted
+`chemistries_covered` count was destroyed by inspection in 2 of 3 cases and is publishable for **1 of
+7** rows.
+
+**Market sizing — the conflict is published, not resolved (`education` debt 16).** Four figures were
+collected for the *same* quantity, the global automotive-AI market, and they do not reconcile:
+
+| Source | 2025 | 2026 | Later |
+|---|---|---|---|
+| Mordor Intelligence | USD **4.99** Bn | USD **6.19** Bn | USD 18.16 Bn by 2031 (CAGR 24.03 %) |
+| Market Research Future | USD **5.34** Bn | — | North America ≈ **39.7 %** share (2025) |
+| MarketsandMarkets | USD **18.83** Bn | — | — |
+| (a fourth, carried from `pase 45`) | — | USD **20.31** Bn → 60.43 Bn by 2032 / USD **5.8** Bn | — |
+
+🔴 **A 3.8× spread on the same year from four firms, and MarketsandMarkets' 2025 figure is larger
+than Mordor's 2031 figure.** ⇒ **None of them counts the duty on this plane, which is a per-TYPE-
+APPROVAL duty. The denominator here is the number of REESS type approvals per jurisdiction per year,
+and no source in this pass gave it.** ⇒ **Use ranges, name the source, or use no number.**
+**Nineteenth consecutive fleet pass with no figure for the duty itself.**
+
+**Adoption figures that are at least consistent with one another.** PwC: AI adoption across the
+automotive value chain rising from **47 % of companies today to 72 % by 2030**, with **> USD 80 Bn
+announced 2021–2025 and ≈ USD 30 Bn more committed in early 2026**. PwC also reports only **37 % of
+operations leaders** are comfortable assigning AI agents to execute full end-to-end processes.
+IBM: digital and software at **15 % of total industry revenue**. ⚠️ All consultancy sources with a
+commercial interest in the forecast; carried as orders of magnitude, not measurements.
 
 ## 🛣️ What changed on 2026-12-17 — thirty-fifth pass (pase 45 / `p1088`, the **mandated automated lane keeping (UN R157 ALKS)** plane: **the first plane in this KB where the duty's reference implementation is THE REGULATOR'S OWN CODE AND IT CARRIES NO LICENCE AT ALL** — the seventeenth gate type, and the first that is a property of the SUPPLY rather than of the duty, the artefact or the party; plus the newest global ADS regulation makes that unlicensed repository's metric its legal test, and a fleet-procedure failure measured from outside the pass that caused it)
 
@@ -1757,6 +1799,46 @@ adoption figures instead — they are more consistent and more useful in a sales
 
 ### North America
 
+#### 🔋 Mandated REESS thermal propagation — North America (added 2026-12-18, thirty-sixth pass, pase 46)
+
+🥇🥇 **THE UNITED STATES REGULATES THIS PACK WITH A DOCUMENT, AND THAT IS THE SINGLE MOST SELLABLE
+FACT ON THE PLANE.** **FMVSS No. 305a** (*Electric-Powered Vehicles: Electric Powertrain Integrity*),
+final rule at **89 FR 104318**, published **2024-12-20**, **effective 2025-02-18**, replaces FMVSS
+No. 305 and **incorporates UN GTR No. 20 by reference**. Its thermal-propagation clause does not
+require a burn test of the vehicle manufacturer — it requires that the manufacturer
+
+> *make available to NHTSA, upon request, documentation demonstrating how the vehicle and its REESS
+> are designed to mitigate the safety risks associated with thermal propagation*
+
+covering **external charging, active driving and parking** modes, together with documentation on
+low-temperature charging and discharging, warnings for control malfunctions, warnings for thermal
+events, and single-cell thermal runaway. **Small-volume manufacturers, final-stage manufacturers and
+alterers get one additional year.** NHTSA published an evaluation of FMVSS 305a in **July 2025**
+(DOT HS 813 722). ⚠️ **Secondary attestation only: `www.federalregister.gov` is blocked by this
+session's network policy (`§228`), so the rule text was not read first-hand.**
+
+📌 **What this means for an engagement.** The deliverable is an **evidence file held in readiness**,
+not a test campaign. It is assembled from exactly the permissive substrate in `repos/foundations.md`:
+`PyBaMM` + `liionpack` for the pack model, `cellpy`/`beep` for the cell-test spine,
+`bms/propagation.py` for the cascade argument. **A studio can quote this. It cannot quote a fire.**
+
+**Regulatory context around it.** Foley: automotive AI has moved *from pilot to production*, and
+companies operating across markets face **a patchwork of overlapping, shifting obligations** —
+the EU AI Act plus US state law. UNECE **R155** (CSMS) has been mandatory since **July 2024** and
+reaches North American suppliers that serve UNECE-governed markets even though the US is not a 1958
+Agreement party. The **Alliance for Automotive Innovation** pressed California to amend requirements
+it called *"technically unworkable"* that were set to take effect **2026-07-01**; 🔴 **no source
+found confirms whether that bill passed — recorded as an open question, not as an outcome**
+(`G1089-4`).
+
+**Players named across sources:** NVIDIA, Qualcomm, Tesla, Bosch, Continental, Aptiv, Mobileye
+(Market Research Future); aiMotive, Cerence AI, Geotab (S&P Global Mobility). **Market Research
+Future puts North America at ≈ 39.7 % share for 2025** — on a 2025 base of USD 5.34 Bn that
+disagrees with Mordor's USD 4.99 Bn, **so the share and the size come from different denominators
+and must not be multiplied together.** RSM: OEM pricing pressure and margin compression are pushing
+North American suppliers toward **data investments with immediate operational value** — which is
+exactly the shape of a documentation-readiness engagement.
+
 #### 🛣️ Mandated automated lane keeping (ALKS) — North America (added 2026-12-17, thirty-fifth pass, pase 45)
 
 **There is no UN R157 in the United States — and that is the opportunity, not the gap.** The US is
@@ -3230,6 +3312,55 @@ for Automotive Innovation pressing California to revise requirements **effective
 (carried forward).**
 
 ### EMEA
+
+#### 🔋 Mandated REESS thermal propagation — EMEA (added 2026-12-18, thirty-sixth pass, pase 46)
+
+**The duty here is the five-minute warning, and it is the number this whole pass turned on.** UN
+R100 Rev.3 requires that an internal short circuit causing a **single-cell thermal runaway** either
+expose occupants to no hazard, **or** trigger an advance warning indication, after which **for 5
+minutes** no fire, no explosion and no smoke in the passenger compartment may occur. Alternative
+compliance paths exist where propagation does not occur within **2 hours** or where runaway cannot be
+triggered at all. ⚠️ **Attested by two concordant secondary sources (an EUR-Lex amendment summary and
+In Compliance Magazine); `unece.org` and `eur-lex.europa.eu` are both blocked by this session's
+network policy (`§228`), so no primary text was read.**
+
+**What is moving right now.** **GTR 20 Phase 2 Amendment 1 (GRSP/2026/3)** reached a final status
+report in **March 2026**: existing text was kept **except for thermal propagation**, which now offers
+**two compliance paths — a physical test method with five initiation options, OR a risk-management
+approach.** 🥇 **That second path is the single clause that makes this plane addressable by
+software.** **Amendment 2 (GRSP/2026/4)** targets propagation triggered by single-cell runaway, with
+a related presentation (GRSP-79-33) dated **2026-06-02**. A UNECE GRSP document reports that a
+long-term **fire-resistance** test *does not provide additional safety benefits*. **Phase 3** is
+expected to take up swappable batteries, post-crash safety, in-use maintenance and bottom protection.
+🔴 **Sources conflict on adoption timing — one blog claims broad GTR 20 Phase 2 adoption by 2024,
+which is inconsistent with amendment activity still running through 2026. The conflict is published,
+not resolved.** The **UN R100 05 series** was planned to apply to new types from **September 2027**
+(2025 OICA/UNECE document, secondary).
+
+**The second duty on the same object, and nobody has joined them.** **Regulation (EU) 2023/1542**:
+Article 14 has required the BMS of EV, LMT and stationary batteries to hold **up-to-date state-of-
+health data since 2024-08-18**; the **battery passport** falls due **2027-02-18** (Art. 77) for EV,
+LMT and industrial batteries above 2 kWh, carrying **per-battery state of health**, described for EV
+batteries as **state of certified energy**. Batteries placed on the market before that date need no
+passport and there is **no retroactive provision**. 🔴 **Conflicts published:** sources disagree on
+whether the SOH field must physically reside in the BMS, and on whether carbon-footprint and
+recycled-content fields are required at launch — Commission guidance reportedly marks them *"not to
+be filled/displayed as of February 2027"* while other guides list them as required. One source dates
+the EU digital-product-passport registry go-live to **2026-07-20**; 🔴 **uncorroborated, recorded as
+unverified.**
+
+**The AI layer over the top.** The **EU AI Act**'s **2028** deadline for high-risk AI embedded in
+regulated products is the one automotive cares about; **CLEPA** is pressing that the Act and its
+guidance *"must avoid duplication"* with Regulations **2018/858** and **2019/2144**, and the
+Commission is taking industry input for an **Apply AI Strategy**. **GSR II** has required AI-relevant
+functions on every new passenger car since **July 2024** — Mordor puts that at ≈ **18 million units a
+year** obliged to integrate inference silicon. **Germany leads adoption** (Mercedes-Benz, BMW,
+Volkswagen); **Mobileye and Aptiv** lead autonomy, **Bosch and Continental** sensor fusion.
+
+📌 **The EMEA engagement shape:** a **GTR 20 risk-management dossier** on the permissive substrate,
+written so the same model also answers Article 14's SOH duty and feeds the 2027 passport. **One
+model, two regulators, two years apart.** Nobody in the open supply has built that bridge
+(`G1089-5`).
 
 #### 🛣️ Mandated automated lane keeping (ALKS) — EMEA (added 2026-12-17, thirty-fifth pass, pase 45)
 
@@ -4971,6 +5102,59 @@ than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 
 
 ### APAC
 
+#### 🔋 Mandated REESS thermal propagation — APAC (added 2026-12-18, thirty-sixth pass, pase 46)
+
+🥇🥇 **`P1089-4` CONFIRMED, AND FOR THE SECOND CONSECUTIVE PLANE — SO THE FLEET'S REGIONAL LAW IS NOW
+REWRITTEN.** `pase 41`, `43` and `44` all ruled **APAC drafts rather than adopts**. `pase 45` sealed
+the opposite and won. **This pass seals it harder and wins harder: on this plane APAC does not merely
+adopt first — it adopts a STRICTER duty than the international instrument.**
+
+**China — GB 38031-2025**, *Safety requirements for power batteries of electric vehicles*:
+
+| Requirement | GB 38031-**2020** | GB 38031-**2025** |
+|---|---|---|
+| After a triggered single-cell runaway | no fire or explosion **for 5 minutes** | 🥇 **no fire, no explosion for 2 HOURS** |
+| Smoke into the cabin | — | **none, during or after** |
+| Monitoring points | — | **≤ 60 °C** throughout the 2-hour window |
+| Trigger-cell SOC | — | **≥ 95 %** |
+| New tests | — | **bottom impact**; **short-circuit after 300 fast-charge cycles** |
+
+**In force for new type approvals since 2026-07-01, and for already-approved vehicles from
+2027-07-01** — i.e. **the first phase has been binding for five and a half months as of today.**
+🔴 **Sources disagree on the alarm clause: one says the alarm must sound within 5 minutes, another
+says only that an alarm remains mandatory. The conflict is published, not resolved** — and it
+matters, because the 5-minute figure is the UN number and its survival into the Chinese standard
+decides whether one warning implementation serves both.
+
+🔴🔴 **AND THE SOFTWARE WORLD HAS NOT NOTICED.** `gb38031` as a search token returns **0
+repositories and 0 code files** (`#352`, `repos/trending.md`). **A standard binding on new approvals
+in the largest EV market on earth has zero open-source footprint.** That is not obscurity — it is the
+clearest supply gap this pass found, and the reason is the gate: **the duty's evidence is a burned
+pack, so there is nothing to commit.**
+
+**India — AIS-156**, Amendments 3 and 4 (12/2023), enforced through **CMVR type approval** with
+prototype testing by **ARAI** and **ICAT**. The thermal-propagation test checks whether single-cell
+runaway spreads to fire or explosion across the pack **and requires an audio-visual warning to
+occupants**; Amendment 3 added **cell-to-cell spacing** rules and a **microprocessor-based BMS with
+protection and data logging**. 🥇 **Those last two are software line items inside a hardware duty.**
+⚠️ **No 2026 amendment was found: a July 2026 arXiv survey describes the standards as of mid-2026 and
+names no newer amendment. Reported as "not found", not as "none exists".**
+
+🔴 **INFORMED GAP, stated explicitly rather than left as silence (`G1089-4`).** **Japan and South
+Korea: searched and not found.** No Japanese or Korean national battery-safety instrument surfaced
+through any of this pass's channels, despite both being major EV and cell producers. **Given `pase
+45` found Japan type-approving the world's first R157 L3 system, the absence here is far more likely
+to be a channel limit than a regulatory one — a zero of the instrument, not of the world
+(`education` `p1086` debt 10).**
+
+**Players named:** Toyota, Baidu, Honda, Hyundai, Denso, Pony.ai, NVIDIA, Zoox, Aptiv; market
+profiles add Toyota AI Ventures and Honda AI Lab. **China's C-NCAP** is cited alongside EU GSR II as
+pushing Level-2 safety functions into every new passenger car. KPMG's **2026 Global Automotive
+Executive Survey** (November 2026) calls ASPAC *"a key driver of the next phase of automotive
+transformation"* — ⚠️ its findings were not retrieved. One APAC report claims **> 30 % of urban
+transport in major APAC cities could involve autonomous vehicles by 2026**; 🔴 **implausible on its
+face and recorded as such.**
+
 #### 🛣️ Mandated automated lane keeping (ALKS) — APAC (added 2026-12-17, thirty-fifth pass, pase 45)
 
 🔴 **This section exists to record a REFUTATION of my own sealed prediction, and the correction cuts
@@ -6660,6 +6844,48 @@ global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai
 not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
 ### LATAM
+
+#### 🔋 Mandated REESS thermal propagation — LATAM (added 2026-12-18, thirty-sixth pass, pase 46)
+
+🥇🥇 **THE LATAM FINDING IS NOT A GAP — IT IS A DIFFERENT ADDRESS, AND IT CHANGES WHICH DOOR A STUDIO
+KNOCKS ON.** In every other region on this plane the battery-safety duty rides on **vehicle type
+approval**. In Brazil it does not. **Resolução CONTRAN nº 749/2018** sets safety requirements for the
+*electric propulsion* of vehicles with a design speed above 25 km/h, including high-voltage systems —
+**but the safety of the battery itself is PRODUCT CERTIFICATION, which belongs to Inmetro, not to the
+traffic authority.** `Resolução CONTRAN nº 996/2023` classifies light EVs and their circulation and
+**sets no battery safety requirement at all.**
+
+🔴 **And the instrument is being written this month.** **Inmetro is running Regulatory Impact
+Analyses on electric cars, lithium-ion batteries, chargers and e-scooters, reportedly due to conclude
+by December 2026** — i.e. **now**. ⚠️ Secondary source (a Brazilian legal/news site), not an Inmetro
+publication; `gov.br` resolution PDFs surfaced in search but were not fetched.
+
+📌 **The sales rule, and it is the most actionable regional line of this pass: in LATAM the counterpart
+for a battery-safety engagement is the CERTIFICATION BODY, not the transport ministry — and the
+window to shape the requirement, rather than comply with it, is open right now.** Every other region
+on this plane had its instrument fixed years ago.
+
+**What Contran *has* done in 2026, measured rather than assumed** (four resolutions surfaced, none of
+them about battery safety): **nº 1.021/2026** (28 May) approves Deliberação 276/2026 on **auxiliary
+electric motors**, treating installation as a vehicle modification subject to compulsory homologation
+with a *Certificado de Adequação à Legislação de Trânsito* and requiring the installer to demonstrate
+compliance with **Resolução 749/2018** before Senatran; **nº 1.022/2026** and **nº 1.023/2026** cover
+quadricycles and off-road vehicles; **nº 1.032/2026** (22 October) was surfaced but not read.
+🥇 **Note the shape of 1.021: the retrofit installer inherits the OEM's high-voltage safety duty. On
+a continent with a large conversion market that is a real, addressable compliance population — and
+it is the only place on this plane where the duty-bearer is a SMALL FIRM rather than an OEM.**
+
+**The wider regional picture, carried from the general legs.** CMS: the region is *"still studying"*
+automated driving at institutional level; **Colombia** regulates circulation of automated systems up
+to **SAE Level 3**; **Brazil and Chile** are furthest along, with **Brazil's AI bill expected to serve
+as the normative basis** for AV regulation; a **Peruvian bill** would classify AVs as **high-risk AI
+systems**, importing risk-management, transparency, cybersecurity and human-supervision duties. Baker
+McKenzie: **no Latin American country has a fully mature, harmonised AI regime**, so exposure arrives
+through existing privacy, consumer, labour and cyber law; **Chile's new personal data law** will bite
+on AI profiling and automated decisions. **Brazil's MOVER** programme is the main named incentive.
+🔴 **No LATAM-specific adoption figure and no LATAM market size was found; 360iResearch states
+outright that evidence outside Brazil was insufficient to generalise. Recorded as an informed gap,
+not filled with a global number.**
 
 #### 🛣️ Mandated automated lane keeping (ALKS) — LATAM (added 2026-12-17, thirty-fifth pass, pase 45)
 

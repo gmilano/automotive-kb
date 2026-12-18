@@ -1,13 +1,102 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-11-30 (eighth pass)** — **103 trends** (N91-N103 added this pass, from the periodic-inspection / roadworthiness plane). Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🔋 New on 2026-12-18 (**thirty-sixth pass**, pase 46 / `p1089`) — ten trends (**`N405`–`N414`**) from the **mandated REESS thermal-propagation** plane. **The headline is that the duty's NUMBER is in open MIT code and the duty's NAME is nowhere in it — `300.0` seconds, UN R100's five-minute window, as a default argument. The second headline is that the search channel returned a sentence asserting a live repository does not exist, and the third is that my own liveness control was a shell pipe bug I caught on myself, which partially corrects a law the fleet adopted two passes ago.**
+
+### `N405` — **THE CHANNEL LAW GAINS A FOURTH AXIS: SEARCH THE MAGNITUDE**
+
+`pase 43`: search the instrument, not the function. `pase 44`: `search/code` is popularity-gated, so
+pair with WebSearch. `pase 45`: AND-of-words, never a phrase. **All three returned zero here.**
+`REESS` → 33 repositories, 0 on-function. `ECE R100` → 1, a RAG benchmark. `GTR20` → 6, all config
+repos and a Nissan model year. `GB 38031` → **0 repositories, 0 code files.** What worked:
+`thermal_runaway_probability` → **12 code hits**, and inside one of them the duty's quantity.
+📌 **A regulator writes prose; a programmer writes symbols; the only token both are forced to agree on
+is the NUMBER. Where a duty fixes a magnitude, grep for the magnitude.**
+
+### `N406` — **THE DUTY-AWARE ARTEFACT HAS NO IDEA IT IS DUTY-AWARE**
+
+`crakashp2905-hub/battery-management-system-digital-twin` (MIT, byte-read) computes
+`P(thermal runaway < t)` over `(30.0, 300.0, 1800.0)` seconds and exposes
+`propagation_arrested_below()`. **`300.0 s` is R100 Rev.3's warning window; `propagation_arrested` is
+GB 38031's and GTR 20's pass criterion.** Its 28 759-byte README mentions **none** of R100, REESS,
+GTR, UNECE, FMVSS or GB 38031. 📌 **Engineering convention and regulatory requirement converged on the
+same number independently. That is a far better reason to trust the artefact than a compliance claim
+would have been — and a far worse one to expect to find it by name.**
+
+### `N407` — **THE EIGHTEENTH GATE TYPE IS A PROPERTY OF THE BORDER, NOT OF THE DUTY** (`§221`)
+
+One physical pack; four jurisdictions; four mutually unacceptable proofs — 🇨🇳 a two-hour burn
+observation, 🌍 a physical test **or** a risk-management dossier, 🇺🇸 **documentation on request**,
+🇮🇳 a test plus an occupant warning. **Every previous gate in this KB was a property of the duty, the
+artefact, the party or the supply. This one is a property of the MAP.** 🔴 **Refutes my sealed
+`P1089-1` (destructive test everywhere), and the refutation is the half worth selling.**
+
+### `N408` — **THE LARGEST EV MARKET CHOSE THE MOST EXPENSIVE EVIDENCE AND THE LARGEST REGULATORY REACH CHOSE THE CHEAPEST**
+
+GB 38031-2025 (binding on new Chinese type approvals since **2026-07-01**) demands a destroyed pack.
+FMVSS 305a (in force since **2025-02-18**) demands a document. 📌 **A studio's addressable surface on
+this plane is almost exactly the US and the GTR 20 risk-management path, and that is a strategic
+statement, not a technical one.**
+
+### `N409` — **A ZERO WITH A DUTY BEHIND IT: `gb38031` HAS NO OPEN-SOURCE FOOTPRINT AT ALL**
+
+0 repositories, 0 code files, against a mandatory national standard governing the world's largest EV
+market. 🟢 **Instrument proven able to return a true zero in the same census** (control `zyrbath`,
+also 0). 📌 **Where the evidence is a fire, there is nothing to commit — the supply gap is caused by
+the gate, which means it will not close on its own.**
+
+### `N410` — **A REFUSAL THAT EXPLAINS ITSELF IS STILL NOT A MEASUREMENT** (`§223`)
+
+`search/repositories` with a `repo:` qualifier returned **HTTP 422, "the resources do not exist or you
+do not have permission to view them"**, for a repository that `git ls-remote` resolves (`rc=0`) and
+`raw.githubusercontent.com` serves (four files, `200`). **2 of 20 probes.** 🔧 **Strictly harder than
+`education` `p1086`'s law: there the enumerator returned a `0` that sustained only "not indexed";
+here it returns a SENTENCE asserting non-existence, and the sentence is false. Read a channel's CLAIM
+and its EVIDENCE separately — especially when the claim is grammatical.**
+
+### `N411` — **A PIPE DESTROYS AN EXIT CODE, AND THAT PARTIALLY CORRECTS A FLEET LAW** (`§224`)
+
+`git ls-remote ... | head` reported `rc=0` for the invented control. Re-run without the pipe:
+**`rc=128` for the known-false name, `rc=0` for all eight live names.** 🔧 **`education` `p1086` ruled
+`git ls-remote` cannot distinguish absent from private — still true of each other, but its EXIT CODE
+cleanly separates "resolves anonymously" from "does not", which is the discrimination actually
+needed. The law to carry: measure an exit code in a statement with no pipe in it.** 📌 **The fleet's
+own instrument was the thing wrong this pass, found by its own control, in the first minute.**
+
+### `N412` — **A COUNT IS ONLY MORE MEASURABLE THAN A BOOLEAN WHERE IT IS DECLARED** (`§225`)
+
+`education`'s first debt, paid and sharpened. `chemistries_covered` measured by token channel for six
+repositories; inspection destroyed **2 of 3** checked (`foxbms-2 LCO` → `adc.c`, `ftask.c`,
+`sps.c` — not a chemistry at all; `cellpy NCA` → `DEPRECATIONS.md`, `local/notes.md`). **One of seven
+on-plane rows declares its coverage** (7 chemistries, each with a runaway-onset temperature).
+🔴 **`P1089-8` VOID.** 📌 **A number that looks measured is worse than a boolean that looks crude.**
+
+### `N413` — **RARITY PREDICTS NOTHING ABOUT PRECISION, AND TWO CONSECUTIVE PASSES HAVE NOW PROVED IT**
+
+`pase 45` sealed `dssad` as its cleanest token: **0/10, keyboard mash.** `pase 46` sealed `reess`:
+**0/10 — surname, username, and a new class, TYPO OF A TECHNICAL WORD** (`linear-Reession-exercise`,
+*regression* misspelled). 📌 **Stop sealing rare regulator-minted acronyms as clean. The only
+predictor that has survived in this KB is whether the token is a WORD in a LIVE domain — and
+`reess`, `dssad` and `gb38031` are none of those.** Meanwhile `soc` measured **909 027**, **19.6×**
+the previous worst token this KB has censused.
+
+### `N414` — **"DNS-DEAD" WAS THE WRONG DIAGNOSIS FOR THREE PASSES, AND THE REMEDY IS DIFFERENT** (`§228`)
+
+`unece.org`, `eur-lex.europa.eu` and `www.federalregister.gov` all fail — but the proxy says
+**`connect_rejected`, HTTP 403, "this session's network settings don't allow this host"**, and
+WebFetch says **outside the session's allowed network domains**. 🔧 **Not a dead site, not a dead
+name: a SESSION POLICY. The three primary registers of this plane sit behind one wall, so the fix is
+an allow-list request, not a workaround — and `eur-lex`'s 36 consecutive fleet refusals should be
+re-described the same way.** ⚠️ **Consequence, stated not hidden: every regulatory figure in this pass
+is SECONDARY, including the five-minute window** (`G1089-3`).
 
 ## 🛣️ New on 2026-12-17 (**thirty-fifth pass**, pase 45 / `p1088`) — twelve trends (**`N401`–`N412`**) from the **mandated automated lane keeping (UN R157 ALKS)** plane. **The headline is that the duty's reference implementation is the REGULATOR'S OWN CODE and it carries NO LICENCE, while a 958★ simulator declares in a source comment that it reused that code and ships it under MPL-2.0. The second headline is a fleet-procedure failure measured from the outside: `pase 44` shipped its KB and never wrote the shared state back, which re-dispatched automotive to this pass 34 minutes later and handed it a counter range that was already spent. The third is that the duty-aware code was found by a SHELL QUOTING BUG that the committed instrument could not have produced.**
 

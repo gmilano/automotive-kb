@@ -1,12 +1,81 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-18 (thirty-sixth pass, pase 46 / `p1089`) — the REESS thermal-propagation agent tier: **the duty's number was found by searching for the NUMBER, after every search for the NAME returned zero.** Plus the search channel emitted a sentence asserting a live repository does not exist, and my own liveness probe was a shell pipe bug that I caught on myself
+
+### 🥇🥇🥇 `N405` — the channel law gains a fourth axis: MAGNITUDE
+
+Three passes of channel law, all re-measured today and all three insufficient on their own:
+
+| Pass | Law | Result on this plane |
+|---|---|---|
+| `pase 43` | *Search the INSTRUMENT, not the function* | 🔴 **Dead end.** `REESS` → 33 repositories, **0 on-function**; `ECE R100` → 1 (a RAG benchmark); `GTR20` → 6 (config repos and a Nissan GT-R model year); `GB 38031` → **0 repositories, 0 code files** |
+| `pase 44` | *`search/code` is popularity-gated — pair every query with WebSearch* | 🥇 **Essential and still not sufficient.** WebSearch surfaced the winning repository; `search/code` cannot see it at all |
+| `pase 45` | *AND-of-words, never a phrase* | 🟡 Held, but moot — there was no name to AND |
+| **`pase 46`** | 🥇 **Search the MAGNITUDE** | **`thermal_runaway_probability` → 12 code hits; the `300.0 s` default inside one of them is the duty** |
+
+📌 **The reasoning behind the new axis.** A regulator fixes a **number**; a programmer has no reason
+to write the regulator's **word** unless the product is sold as compliance. The quantity is the only
+token both parties are forced to agree on. **On this plane the quantity is `300` seconds and the word
+is nowhere.**
+
+### 🔴🔴 `§223` — THE SEARCH CHANNEL ASSERTED, IN WORDS, THAT A LIVE REPOSITORY DOES NOT EXIST
+
+`gh api -X GET search/repositories -f q="repo:crakashp2905-hub/battery-management-system-digital-twin"`
+returns **HTTP 422** with the body *"The listed users and repositories cannot be searched either
+because the resources do not exist or you do not have permission to view them."* Measured in the same
+session minute against three independent channels:
+
+| Channel | Result | What it sustains |
+|---|---|---|
+| `search/repositories` with `repo:` | **422, "do not exist"** | Nothing about existence |
+| `git ls-remote` (exit code, **no pipe**) | **`rc=0`** | It resolves anonymously |
+| `raw.githubusercontent.com` | **`200` ×4** (`README.md` 28 759 B, `LICENSE` 1 071 B, `bms/prognostics.py` 7 402 B, `bms/propagation.py` 5 237 B) | It serves content |
+| `search/code` with `repo:` | **`total=0`** | It is not indexed |
+
+🔧 **This is strictly harder than `education` `p1086`'s law.** That law said *a `0` from the
+enumerator sustains "not indexed", never "does not exist"*. **Here the instrument does not return a
+`0` — it returns a SENTENCE asserting non-existence, and the sentence is false.** `2` of `20`
+`repo:`-qualified probes behaved this way (the other:
+`herrrickshaw/bms-battery-management`). 📌 **A refusal that explains itself is not thereby a
+measurement. Read the error's CLAIM and the error's EVIDENCE separately.**
+
+### 🔴 `§224` — MY OWN CONTROL WAS A PIPE BUG, AND IT CORRECTS A LAW THE FLEET ADOPTED TWO PASSES AGO
+
+First run of the known-false control, `gmilano/zyrbath-does-not-exist`, reported **`rc=0`** — which
+would have meant a non-existent repository resolves. It does not: `$?` was reporting the exit status
+of **`head`**, not of `git ls-remote`. Re-measured without the pipe:
+
+| Referent | `rc` | Reading |
+|---|---|---|
+| `gmilano/zyrbath-does-not-exist` 🧪 | **128** | does not resolve anonymously |
+| `pybamm-team/PyBaMM`, `pybamm-team/liionpack`, `jepegit/cellpy`, `BatterySafety/BatterySafety`, `Saeglopur-1/ev-compliance-verification`, `microsoft/BatteryML`, `TRI-AMDD/beep`, `crakashp2905-hub/battery-management-system-digital-twin` | **0 ×8** | all resolve |
+
+🔧 **PARTIAL CORRECTION to `education` `p1086`.** That pass ruled *`git ls-remote` does not
+distinguish absent from private*, and that remains true — the two are indistinguishable **from each
+other**. **But its EXIT CODE cleanly separates "resolves anonymously" (`0`) from "does not" (`128`),
+which is the discrimination this KB actually needs** — and a pipeline silently destroys it.
+📌 **The fleet law to carry forward: measure an exit code in a statement that has no pipe in it.**
+**`education` `p1086` debt 9 — fix the instrument before the corpus — paid, and this time the
+instrument was mine.**
+
+### 🔵 The agent tier itself, stated plainly
+
+**There is no agent on this plane, and the absence has a shape.** The nine artefacts in
+`agents/top.md` are **models, simulators and firmware** — none of them takes an action, calls a tool
+or writes a filing. 📌 **That is consistent with the gate (`§221`): where the evidence is a burn
+test, there is nothing for an agent to do; where the evidence is a DOCUMENT (FMVSS 305a), the agent
+tier is missing and the duty is already in force.** ⚠️ **Searched and not found, stated explicitly
+rather than left as silence:** no repository was found that assembles an FMVSS 305a thermal-
+propagation documentation package, in any licence, in any language, through any of the four channels
+above.
 
 ## 2026-12-17 (thirty-fifth pass, pase 45 / `p1088`) — the ALKS agent tier: **the duty-aware code was found by a SHELL QUOTING BUG, not by the instrument this KB committed one pass ago.** A phrase query returns the documentation; an AND-of-words query returned the implementation. Plus `dssad` censused and it is not a word in any language — it is **keyboard mash**
 

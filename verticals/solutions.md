@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,52 @@ updated: 2026-12-17
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🔋 New on 2026-12-18 (thirty-sixth pass, pase 46 / `p1089`) — the **REESS thermal-propagation conformance** category: **for the first time on a mandated plane in this KB, the platform tier EXISTS, is permissive, and is maintained by a Fraunhofer institute.** What is missing is one layer up: the **evidence pack**, and its shape changes at every border
+
+**Measured, not assumed.** The search was for a customisable *platform* on this plane — something a
+studio can take, extend and ship, the way Odoo is an ERP or OpenMRS is an EMR. Unlike `pase 44` and
+`pase 45`, **the answer is yes.**
+
+### What to start from — four real platforms, licences byte-read
+
+| Platform | Repo / product | Licence | Customisable into | 🔴 The catch |
+|---|---|---|---|---|
+| **BMS firmware platform** | [foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2) — Fraunhofer IISB | **BSD-3-Clause** (software, 1 626 B) + **CC-BY-4.0** (hardware & docs, 18 681 B); GitHub shows only **"Other"** | The warning path itself: R100's advance-warning signal, AIS-156's audio-visual alert, GB 38031's alarm — all are BMS outputs | 🔴 Fraunhofer states the free version **"is not intended for immediate use in commercial products"**; the BSD grant permits it, **certification is what does not come free** |
+| **Pack simulation** | [pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM) + [liionpack](https://github.com/pybamm-team/liionpack) | **BSD-3-Clause** / **MIT** | The GTR 20 Phase 2 **risk-management dossier** — the one compliance path that is a model rather than a fire | 🔴 `liionpack` defaults to **`develop`**, not `main` |
+| **Cell-test evidence** | [jepegit/cellpy](https://github.com/jepegit/cellpy) + [TRI-AMDD/beep](https://github.com/TRI-AMDD/beep) | **MIT** / **Apache-2.0** | The data spine under an FMVSS 305a documentation package | 🔴 `cellpy` defaults to **`master`** |
+| **Charging-side safety** | [EVerest/EVerest](https://github.com/EVerest/EVerest) | **Apache-2.0** (11 357 B), 314★, **pushed today** | Isolation-fault detection and session logging — the fault R100 regulates is most often *detected* by the charger | 🔴 Wrong side of the connector for type approval; right side for in-service evidence |
+
+### 🔴🔴 The category that does not exist, and it is the one a client would pay for
+
+**There is no open — or, on the evidence found, commercial — platform that assembles a REESS
+thermal-propagation EVIDENCE PACK.** That is the artefact the duty actually consumes, and its shape
+is **different in each of the four jurisdictions measured this pass** (`§221`):
+
+| If the client ships into | The deliverable is | Can be built on the four platforms above? |
+|---|---|---|
+| 🇺🇸 **United States** — FMVSS 305a, in force since 2025-02-18 | **A documentation package held ready for NHTSA on request**, covering external charging, active driving and parking | 🥇🥇 **Yes — entirely. This is a software and document engagement** |
+| 🌍 **UN / 🇪🇺 EU** — UN R100 Rev.3, GTR 20 Ph. 2 Amd. 1 | **Either** a physical test with five initiation options **or a risk-management approach** | 🥇 **The risk-management path, yes.** The test path, no |
+| 🇨🇳 **China** — GB 38031-2025, new approvals since 2026-07-01 | **A destroyed pack and 2 hours of observation with no fire and no explosion** | ⛔ **No. Nothing software can do substitutes for the burn** |
+| 🇮🇳 **India** — AIS-156 Amd. 3/4, CMVR via ARAI / ICAT | Physical test **plus** an audio-visual occupant warning and a µP BMS with data logging | 🟡 **The warning and the log, yes** |
+
+🥇🥇 **The honest sales line for this tier, and it is the clearest this KB has written.** The client
+is not buying battery safety — their cell supplier and their pack integrator already own that, and
+the standards bodies already fixed the numbers. **They are buying the ability to prove the same
+physical pack is compliant in four jurisdictions that will not accept each other's proof.** ⚠️ **And
+the asymmetry is the whole opportunity: the jurisdiction with the largest regulatory reach chose the
+cheapest evidence form (a document), and the one with the largest EV market chose the most expensive
+(a fire).** A studio should sell the first and budget for the second.
+
+🔵 **One more platform-shaped absence, named rather than implied.** The **EU Battery Regulation
+2023/1542** attaches a *data* duty to the same physical object: Article 14 has required the BMS of EV
+batteries to hold **up-to-date state-of-health data** since **2024-08-18**, and the **battery
+passport** becomes due on **2027-02-18** (Art. 77) carrying per-battery state of health — described
+for EV batteries as *state of certified energy*. 📌 **`SOCE` appears 95 times in this KB because
+`pase 38` built an entire Euro-7 checkpoint tool around it; nobody has joined it to R100's safety
+duty on the same pack.** ⚠️ **Sources disagree on whether the SOH field must physically sit in the
+BMS: one guide reads Art. 14(1) that way and another marks it as the guide's own reading, not the
+regulation's text. The conflict is published, not resolved** (`G1089-3`).
 
 ## 🛣️ New on 2026-12-17 (thirty-fifth pass, pase 45 / `p1088`) — the **ALKS type-approval conformance** category: **the platform tier does not exist, and the thing that stands where it should be is a SIMULATOR OWNED BY THE TEST-TOOL VENDORS.** What a client needs is a grant-provenance ledger, and nobody sells one
 

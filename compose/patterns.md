@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,88 @@ updated: 2026-12-17
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## 🔋 New on 2026-12-18 (thirty-sixth pass, pase 46 / `p1089`) — **`P641`–`P645`**, the mandated REESS thermal-propagation plane (**the first set of recipes in this KB whose step 0 is "ask which BORDER the pack crosses", because the gate on this plane is the FORM OF THE EVIDENCE and it is set by the jurisdiction, not by the duty**)
+
+**Step 0 for every recipe below, and it is not optional.** Before any modelling work, establish which
+market the pack is type-approved into, because the deliverable changes completely:
+🇺🇸 **document** · 🌍 **model or test** · 🇨🇳 **burned pack** · 🇮🇳 **test + warning light**. Quoting the
+wrong one is not a scoping error, it is a different engagement (`§221`).
+
+### `P641` — The FMVSS 305a thermal-propagation evidence pack (the one a studio can actually deliver)
+
+**Duty:** FMVSS No. 305a (89 FR 104318, effective 2025-02-18) — documentation made available to NHTSA
+on request, covering external charging, active driving and parking.
+**Wire-up, all permissive, all byte-read this pass:**
+1. **Pack model** — [`pybamm-team/PyBaMM`](https://github.com/pybamm-team/PyBaMM) (BSD-3-Clause,
+   branch `main`) for cell electrochemistry; [`pybamm-team/liionpack`](https://github.com/pybamm-team/liionpack)
+   (MIT, **branch `develop`**) to lift it to pack level, which is the regulated unit.
+2. **Propagation argument** — `bms/propagation.py` from
+   [`crakashp2905-hub/battery-management-system-digital-twin`](https://github.com/crakashp2905-hub/battery-management-system-digital-twin)
+   (**MIT**, 1 071 B byte-read): `trigger(cell_index)` → cascade with barriers, and
+   `propagation_arrested_below()` as the written pass criterion.
+3. **Warning-path evidence** — [`foxBMS/foxbms-2`](https://github.com/foxBMS/foxbms-2)
+   (**BSD-3-Clause**, **branch `master`**) for the BMS that must raise the advance warning.
+4. **Cell-test spine** — [`jepegit/cellpy`](https://github.com/jepegit/cellpy) (MIT, **`master`**) to
+   normalise tester output; [`TRI-AMDD/beep`](https://github.com/TRI-AMDD/beep) (Apache-2.0) for
+   cycling data.
+5. **Three modes, three sections** — charging, driving, parking, each with its own fault tree. The
+   rule names all three; a package that covers only driving is incomplete on its face.
+⛔ **Do NOT reach for [`BatterySafety/BatterySafety`](https://github.com/BatterySafety/BatterySafety)**
+— the best propagation physics on the plane, **no licence file at any of six names**, live
+(`rc=0`). It cannot enter a paid deliverable.
+
+### `P642` — The GTR 20 Phase 2 risk-management dossier (the only non-destructive path the UN accepts)
+
+**Duty:** GTR 20 Ph. 2 Amd. 1 (GRSP/2026/3) offers a physical test with five initiation options **or
+a risk-management approach**. Build the second.
+**Recipe:** take `P641` steps 1–2, then (a) enumerate initiation mechanisms as hazards rather than
+tests; (b) carry the **R100 five-minute window as an explicit, cited acceptance threshold** — the
+`horizons_s=(30.0, 300.0, 1800.0)` default is already that number, so cite it rather than re-deriving
+it; (c) record the barrier design that `propagation_arrested_below()` arrests on; (d) version the
+dossier against the pack build, because the duty continues after type approval. ⚠️ **Attestation
+labelled: the instrument text was not read first-hand (`§228`), so every clause reference in the
+dossier must be re-verified against UNECE once the domain is reachable.**
+
+### `P643` — One warning implementation, four jurisdictions (the cheapest reuse on the plane)
+
+**All four instruments demand an occupant warning; only the timing and the modality differ.** Build
+it **once** in `foxbms-2` and parameterise:
+| Market | Trigger | Modality | Open question |
+|---|---|---|---|
+| 🌍 UN R100 Rev.3 | single-cell runaway or REESS-identified propagation | advance warning indication, then 5 min clear | — |
+| 🇨🇳 GB 38031-2025 | runaway triggered | alarm | 🔴 **sources conflict: "within 5 minutes" vs "mandatory, timing unstated"** |
+| 🇮🇳 AIS-156 Amd. 3/4 | runaway | **audio-visual** | — |
+| 🇺🇸 FMVSS 305a | thermal event | warning, **documented** | — |
+📌 **If the Chinese 5-minute figure survives, one timing serves three markets. Resolve that conflict
+first — it is a single question with a large design consequence** (`G1089-3`).
+
+### `P644` — Join the safety duty to the data duty on the same pack (nobody has)
+
+**Duty A:** R100 / GTR 20 thermal propagation. **Duty B:** EU Reg. 2023/1542 Art. 14 — BMS holds
+up-to-date **state of health** (since 2024-08-18) — and Art. 77 — **battery passport from
+2027-02-18** carrying per-battery SOH, called *state of certified energy* for EVs.
+**Recipe:** the same pack model that supports the safety dossier already computes degradation state;
+emit **one** SOH series and fork it: into the safety argument (a degraded cell has a lower effective
+runaway onset — the digital twin penalises onset by up to 30 °C for imbalance and 20 °C for
+over-pressure) and into the passport record. **`SOCE` appears 95 times in this KB from `pase 38`'s
+Euro-7 work; this is the recipe that connects it to safety.** 🔴 **Conflict published: sources
+disagree on whether the SOH field must physically sit in the BMS.**
+
+### `P645` — Search a regulated plane by its MAGNITUDE before its name (`N405`)
+
+**Generalised from this pass's only successful query.** For any mandated plane:
+1. Extract every **number** the instrument fixes (seconds, °C, %, cycles, dB).
+2. Query `search/code` for the **identifier a programmer would write** around that number
+   (`thermal_runaway_probability`, `horizons_s`, `propagation_arrested`) — AND-of-words, never a
+   phrase (`pase 45`).
+3. Pair every query with **WebSearch**, because `search/code` is popularity-gated (`pase 44`) and
+   returns **422 asserting non-existence** for repositories that exist (`§223`).
+4. **Measure `default_branch` before the first byte** — 4 of 6 bases on this plane are `master` or
+   `develop` — then byte-read the licence from `raw.githubusercontent.com`, never the badge.
+5. Pair the licence probe with an **independent existence probe**, `git ls-remote`, **and read its
+   exit code in a statement with no pipe** (`§224`), because `NONE-OF-6` and "does not exist" are
+   indistinguishable otherwise.
 
 ## 🛣️ New on 2026-12-17 (thirty-fifth pass, pase 45 / `p1088`) — **`P636`–`P640`**, the mandated ALKS plane (**the first set of recipes in this KB whose step 0 is "prove the code you are about to reuse was ever granted to anybody", because the gate on this plane is a MISSING LICENCE on the regulator's own reference implementation**)
 

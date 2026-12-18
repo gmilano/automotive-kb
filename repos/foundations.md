@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-17
+updated: 2026-12-18
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,92 @@ updated: 2026-12-17
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🔋 Added 2026-12-18 (**thirty-sixth pass**, pase 46 / `p1089`) — **Layer AS: the REESS thermal-propagation substrate.** The layer is **large, permissive, actively pushed and — for the first time in three passes — licensed exactly the way this KB's brief asks.** What it cannot do is produce the evidence, because **the evidence is a different artefact in every region**
+
+**`P1089-2` confirmed 5 of 5.** `pase 44` found a substrate that was permissive but belonged to the
+wrong party; `pase 45` found one that was **MPL-2.0 with the regulator's own code granting nothing
+at all**. This layer is **BSD-3-Clause, MIT and Apache-2.0 all the way down**, because it grew in
+universities, national labs and a Fraunhofer institute rather than in test-tool vendors. 📌 **The
+single most useful line a studio can carry out of this pass: on the battery-safety plane the open
+supply is embeddable, and the thing that is NOT embeddable is the proof.**
+
+### The six bases, grouped by tier — licences byte-read, branches measured before the first byte
+
+| Tier | Repo | Licence (byte-read) | ★ / pushed / **default branch** | What it actually gives you |
+|---|---|---|---|---|
+| **Firmware / product** | [foxBMS/foxbms-2](https://github.com/foxBMS/foxbms-2) | 🔴 badge **"Other"** → file says **BSD-3-Clause** (1 626 B, Fraunhofer-Gesellschaft, 2010–2026) + **CC-BY-4.0** (18 681 B) for hardware and docs | **531★** / 2026-10-08 / **`master`** | A real, modular BMS development platform, OSHWA-certified open hardware (UID **DE000128**) |
+| **Pack physics** | [pybamm-team/PyBaMM](https://github.com/pybamm-team/PyBaMM) | **BSD-3-Clause** (`LICENSE.txt`, 1 494 B) | **1 764★** / 2026-12-17 / `main` | DFN / SPM / SPMe electrochemistry with real 2026 commercial cell parameter sets |
+| **Pack physics** | [pybamm-team/liionpack](https://github.com/pybamm-team/liionpack) | **MIT** (1 068 B) | 121★ / 2026-12-14 / **`develop`** | Many-cell pack simulation — **the regulated unit is the pack, not the cell** |
+| **Evidence pipeline** | [jepegit/cellpy](https://github.com/jepegit/cellpy) | **MIT** (`LICENSE.md`, 1 078 B) | 113★ / **2026-12-18** / **`master`** | Extracts and normalises electrochemical cell-test data from the testers a lab actually owns |
+| **Evidence pipeline** | [TRI-AMDD/beep](https://github.com/TRI-AMDD/beep) | **Apache-2.0** (10 777 B) | 164★ / 2026-02-09 / `main` | Toyota Research Institute's battery-cycling data platform |
+| **Propagation physics** | [BatterySafety/BatterySafety](https://github.com/BatterySafety/BatterySafety) | ⛔ **NONE-OF-6** | 5★ / 2021-10-27 / **`master`** | 🥇 Modelica models of thermal runaway **and TR propagation** — the closest physics to the duty on the whole plane, and **ungranted** |
+
+📌 **Four of six do not default to `main`.** `master` ×3, `develop` ×1. **`education` `p1086` debt 8
+paid with four cases: a reader that assumes `main` reads nothing here and would publish four live
+repositories as empty.**
+
+⛔ **What NOT to start from, and the reason is licence, not quality.**
+[BatterySafety/BatterySafety](https://github.com/BatterySafety/BatterySafety) is **precisely** the
+propagation model a GTR 20 risk-management dossier wants, and it carries **no licence file at any of
+six candidate names**. 🔧 **The discrimination that makes that absence publishable comes from the
+INDEPENDENT channel** (`pase 38` `§199`): the invented control
+`gmilano/zyrbath-does-not-exist` also returns `NONE-OF-6`, so the licence probe alone cannot tell
+"ungranted" from "absent" — but `git ls-remote` returns **`rc=0`** for BatterySafety and **`rc=128`**
+for the control, measured in the same minute without a pipe (`§224`). **BatterySafety is live and
+ungranted.**
+
+### 🥇 `§225` — THE DEBT `education` HANDED THIS KB, PAID — AND THE ANSWER IS NOT WHAT THE DEBT EXPECTED
+
+`education` `p1086` ruled: ***a binary box cannot express a quantity; if what decides is "how many",
+the column is a COUNT.*** Applied here: the boolean that decides embeddability is "permissive?", and
+the quantity behind it is **how many cell chemistries the artefact's model covers**, because a model
+validated on NMC says nothing about an LFP pack. So the column was re-emitted as
+`chemistries_covered: N` and measured with `search/code`:
+
+| Repo | Token channel said | Inspection of the matches | Verdict |
+|---|---|---|---|
+| `pybamm-team/PyBaMM` | **8** | `nca_parameters.py`, `input/parameters/lithium_ion/NCA_Kim2011.py` are **real parameter sets**; `pyproject.toml`, `CHANGELOG.md`, `docs/.../index.md` are **not** | 🟡 chemistry present, **count inflated** |
+| `foxBMS/foxbms-2` | **8** | 🔴 `LCO` resolves to `src/app/driver/adc/adc.c`, `src/app/task/ftask/ftask.c`, `src/bootloader/main/fstartup.c`, `src/app/driver/sps/sps.c` — **not a chemistry anywhere** | 🔴🔴 **count WRONG; foxBMS is chemistry-agnostic firmware** |
+| `jepegit/cellpy` | **6** | 🔴 `NCA` resolves to `DEPRECATIONS.md`, `local/notes.md`, `dev/make_bad_fixtures.py` | 🔴 **count WRONG** |
+| `crakashp2905-hub/battery-management-system-digital-twin` | — (422) | 🥇 **README declares a table**: NMC 70 °C · LFP 90 °C · LMFP 85 °C · LTO 95 °C · NCA 65 °C · LMO 55 °C · SSB 150 °C, each with a runaway-onset temperature, each resolvable via `get_chemistry_props()` | 🥇 **`chemistries_covered: 7`, DECLARED** |
+
+🥇🥇 **`§225` — A COUNT IS NOT MORE MEASURABLE THAN A BOOLEAN. IT IS ONLY MORE MEASURABLE WHERE IT IS
+DECLARED.** Two of the three inspected counts were destroyed by reading the matches
+(`agents/top.md:1780`'s standing law, *inspect the matches, never the count*, earned its keep again).
+**`1` of `7` on-plane rows declares its coverage. For the other six the honest cell is `undeclared`,
+not a number** — and a number would have been worse than the boolean it replaced, because it looks
+measured. 🔴 **`P1089-8` is therefore reported VOID — neither confirmed nor refuted.** I predicted 2
+rows with `N > 1`; the channel said 5; inspection says the channel cannot answer. **This SHARPENS
+`education`'s law rather than contradicting it: re-emit the boolean as a count, and then publish the
+count only where the artefact itself declares it.**
+
+🔵 **One substrate is missing and it is small enough to name.** There is **no open implementation of
+the thermal-propagation TEST PROCEDURE** — the five initiation options of GTR 20 Phase 2, the ≥ 95 %
+SOC and ≤ 60 °C monitoring criteria of GB 38031-2025, the 2-hour observation window. Three of the six
+bases above can already model the physics; **what nobody has published is the protocol, the
+instrumentation plan and the pass criterion as executable checks.** ⛔ The gate on that gap is the
+**paid-standard** gate first recorded at `pase 36`: GB 38031-2025 is a Chinese national standard sold
+per copy and ISO/IEC EV-safety standards are priced in CHF. **A recurrence, not a nineteenth gate
+type. Eighteen stands.**
+
+🔧 **`§228` — AND A CORRECTION TO A PHRASE THIS KB HAS REPEATED SINCE `pase 36`.** This file and
+`verticals/solutions.md` have said `unece.org` is **"DNS-dead from this session"** (`§215`).
+**Measured today through two independent channels, that phrasing is wrong in a way that changes the
+remedy:**
+
+| Channel | Result for `unece.org` | Same result for |
+|---|---|---|
+| `curl -sS -I` | `HTTP=000`, and the proxy reports **`connect_rejected`, HTTP 403 — "this session's network settings don't allow this host"** | `eur-lex.europa.eu`, `www.federalregister.gov` |
+| `WebFetch` | **`ENOTFOUND`**, explicitly *"outside the session's allowed network domains"* | — |
+
+📌 **It is not a dead site and not a dead name — it is this SESSION'S network policy, and the three
+primary registers of this plane (UNECE, EUR-Lex, the Federal Register) are all behind the same
+wall.** 🔧 **The remedy is therefore an ALLOW-LIST REQUEST, not a workaround and not a `⛔ dead`
+label**, and `eur-lex`'s 36 consecutive refusals across this fleet should be re-described the same
+way. **Every regulatory figure in this pass is consequently SECONDARY and is labelled as such
+(`G1089-3`) — including the 5-minute window, which two concordant secondary sources attest and no
+primary read confirms.**
 
 ## 🛣️ Added 2026-12-17 (**thirty-fifth pass**, pase 45 / `p1088`) — **Layer AR: the ALKS conformance substrate.** The layer is **real, executable and actively maintained** — and its licence profile is **systematically the one family this KB's brief excludes**: MPL-2.0, with the regulator's own code granting nothing at all
 
