@@ -23,6 +23,34 @@ updated: 2026-12-22
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🏍️ Added 2026-12-22 (**fortieth pass**, pase 50 / `p1147`) — **Layer AW: the powered-two-wheeler (L-category) substrate.** The layer is **real, actively pushed and almost entirely hobbyist — and its TWO HIGHEST-STARRED MEMBERS CARRY NO LICENCE AT ALL.** Star rank and adoptability are **inversely** ordered on this layer, and the one library built for braking **test and validation** is archived, unlicensed and **thirteen years stale**
+
+**The layer in one line: 16 live repositories, 12 with a licence file and 4 without, and the 4 without
+hold 327 of the layer's 488 stars (67.0 %) and 419 of its 455 forks (92.1 %).**
+⚠️ **Arithmetic-as-data, declared: this sentence was first drafted as "408 stars / 454 forks" and both
+numbers were WRONG. They were recomputed in code before the file was written** (`488` and `455`
+measured by summation over the 16 rows, not by eye). 📌 **Obligation, paid in the same breath it was
+incurred: a layer total is a SUM, and a sum is measured, never estimated from a table you just typed.**
+
+| Repo | Licence — byte-read from `raw.githubusercontent.com`, adjudicated by TITLE LINE | ★ / forks | Pushed | Lang | Role on the layer |
+| --- | --- | --- | --- | --- | --- |
+| [EBiCS/EBiCS_Firmware](https://github.com/EBiCS/EBiCS_Firmware) | ⛔ **NO LICENCE FILE on 8 paths** (`master`) | **232★** / **401f** | **2026-12-21** | C | 🔴 **The star AND fork leader of the whole layer, and there is no grant.** FOC firmware for Lishui e-bike controllers — **L1e-A**, the lowest L sub-class. **401 forks of code nobody is licensed to use** |
+| [blalor/ktm-can](https://github.com/blalor/ktm-can) | ⛔ **NO LICENCE FILE on 8 paths** (`main`) | **78★** / 11f | 2021-02-28 | Python | 🔴 **The most-starred decoding library on the layer, unlicensed and 5 years cold.** Decodes KTM CAN-bus messages — i.e. **the substrate everything else on this layer would want to stand on** |
+| [modelica-3rdparty/MotorcycleDynamics](https://github.com/modelica-3rdparty/MotorcycleDynamics) | ⛔ **NO LICENCE FILE on 8 paths** (`release`) | 17★ / 7f | **2013-04-16** · 🔴 **ARCHIVED** | Modelica | 🥇🔴 **The nearest artefact on Earth to the regulated quantity — its own description says it is *"tailored to test and validation of active control systems"* for a motorcycle — and it is archived, unlicensed and thirteen years stale.** See `N447` |
+| [hardlinetek/OpenM3C](https://github.com/hardlinetek/OpenM3C) | ⛔ **NO LICENCE FILE on 8 paths** (`main`) | 0★ / 0f | **2026-12-13** | Rust | Continental **M3C** CAN ECU flasher & diagnostics for KTM, Husqvarna, GasGas TPI. Nine days old, in Rust, and ungranted |
+| [ahardkore/GuzziOnBoard](https://github.com/ahardkore/GuzziOnBoard) | 🔶 **AGPL-3.0** 34,523 B `8486a10c4393` — title `GNU AFFERO GENERAL PUBLIC LICENSE` | 8★ / 0f | **2026-12-21** | Python | **The most capable workshop artefact on the layer**: multi-brand diagnostics, calibration research, checksum `verify`/`repair` over **22 ECU families**. 🔴 **AGPL — network copyleft; unusable as a hosted client deliverable without disclosure** |
+| [MrAnnix/ecu-forge-app](https://github.com/MrAnnix/ecu-forge-app) | 🔶 **AGPL-3.0** 34,523 B `0d96a4ff68ad` — **same SIZE as the row above, different BYTES** | 4★ / 0f | 2026-03-19 | Kotlin | Android motorcycle ECU diagnostics and live data. See `N448` for what the equal-size/unequal-bytes pair proves |
+| [xeno-hf/XenoBrex](https://github.com/xeno-hf/XenoBrex) | 🔶 **GPL-3.0** 35,946 B `65a7c4193540` | 3★ / 2f | 2026-12-02 | Kotlin | Tuning tool for aRacer ECUs (Taiwanese aftermarket). Sibling of the same author's telemetry dashboard `ReX` |
+| [GranthikSom/sedo](https://github.com/GranthikSom/sedo) | 🔶 **GPL-3.0** 35,149 B `3972dc9744f6` | 3★ / 1f | 2026-09-09 | Dart | Flutter motorcycle dashboard, Android + iOS |
+| [tuffahalaith/ABS-System](https://github.com/tuffahalaith/ABS-System) | 🔶 **GPL-3.0** 35,149 B `3972dc9744f6` — **byte-identical to `sedo` above** | 3★ / 0f | 2024-11-08 | MATLAB | 🔴 **The only repository in the whole census with "ABS" in its name that is actually an ABS** — a quarter-car Simulink model. **Quarter-CAR: it is not a motorcycle and it is not the R78 test** |
+
+🔴 **Four of the nine rows above (44 %) have no licence file on any of 8 probed paths, and they are the
+four with the most stars and forks.** The permissive members of the layer are in `agents/top.md` under
+this same pass — and the ordering there is the mirror image: **the MIT and Apache rows top out at 57★.**
+📌 **On this layer, adoptability and popularity point in opposite directions, and the correlation is not
+weak — the top two rows by stars are both ungranted.** For a studio this inverts the usual shortlist
+heuristic: **sorting the layer by stars sorts it by legal unusability.**
+
 ## 🧭 Added 2026-12-22 (**thirty-ninth pass**, pase 49 / `p1142`) — **Layer AV: the re-adjudicated permissive substrate** — every licence on this layer read from its file's TITLE LINE, because the body of a licence names its neighbours
 
 **What this layer is.** Not a new duty plane: a **re-adjudication**. `pase` 21 established the two

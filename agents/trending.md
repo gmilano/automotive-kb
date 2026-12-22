@@ -8,6 +8,34 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-22 (fortieth pass, pase 50 / `p1147`) — **the week's new agents are all on a vehicle class this KB spent 39 passes excluding, and the most interesting one carries a licence NOBODY EXECUTED**: `RideConnect-iOS` ships the complete MIT body under the title line `Copyright (c) {{ year }} {{ organization }}`. Plus: the four generic prose legs returned nothing new for the **51st** consecutive time
+
+🔴 **`P1147-0` HOLDS, 51st consecutive pass, and this time the miss is total rather than partial.** The
+four mandated English-prose legs (`top open source AI agents automotive 2026 github MIT`,
+`github trending automotive AI 2026`, `open source platform automotive ERP CRM MIT Apache`,
+`AI automotive industry trends 2026`) returned **zero** two-wheeler artefacts of any kind — **the word
+"motorcycle" did not appear in any of the four result sets.** What they did return was the standing
+inventory this KB already holds (`commaai/openpilot`, Autoware, COVESA) plus directory listicles.
+📌 **The legs are not merely stale; they are scoped to the same M/N class the KB was already stuck in.
+A generic prose leg reproduces the questioner's own blind spot, because it has nothing else to go on.**
+
+🆕 **New this week, all 7 URL-probed with `git ls-remote` and licence-byte-read (see `agents/top.md`):**
+
+- 🥇 [Pavanayi1/KTM-Nav-GEN3](https://github.com/Pavanayi1/KTM-Nav-GEN3) — **MIT** (1,138 B `8c54a84bf41c`), **57★ / 22f**, pushed **2026-12-15**, Kotlin. On-device turn-by-turn mirroring to a KTM Gen-3 cluster. **The highest fork-to-star ratio on the plane (0.39) — the only row with evidence of reuse rather than bookmarking.**
+- 🥇 [Gnzlt/ESP32-S3-Touch-OBD2](https://github.com/Gnzlt/ESP32-S3-Touch-OBD2) — **MIT** (1,073 B `b1cc656bc33c`), **53★ / 7f**, pushed 2026-11-02, C. Live OBD2 motorcycle dashboard over BLE ELM327.
+- 🔴🥇 [Akshayykadam/RideConnect-iOS](https://github.com/Akshayykadam/RideConnect-iOS) — **MIT BODY, UNEXECUTED TEMPLATE** (1,068 B `a568830569a0`), 8★, pushed 2026-11-30, Swift. **The metadata channel says `MIT`; the file's title line says `Copyright (c) {{ year }} {{ organization }}`.** Two unsubstituted placeholders, no grantor, no year. **First licence error this KB has measured that runs toward MORE permissive — i.e. the direction that costs money rather than opportunity.**
+- [santiquiroz/revscope](https://github.com/santiquiroz/revscope) — **Apache-2.0** (11,357 B `c71d239df917`), 5★, pushed 2026-11-11, Kotlin. **The only row on the plane whose region is readable from its documentation: `Colombia` ×7 in the README.**
+- [yigitbuyukeren/ridedeck](https://github.com/yigitbuyukeren/ridedeck) — **Apache-2.0** (11,358 B `c95bae1d1ce0`), 3★, pushed **2026-12-21**, Kotlin. Motorcycle-first Android dashboard. ⚠️ **14-byte README** — the code is newer than any description of it.
+- [gabrielerandazzo/iKawa](https://github.com/gabrielerandazzo/iKawa) — **MIT** (1,074 B `ffb43351addc`), 7★, pushed 2026-07-28, C. ESP32 auxiliary dashboard for Kawasaki.
+- [HagayBT/BMW-R1300GS-Smart-Backlight-Fog-Light-Controller](https://github.com/HagayBT/BMW-R1300GS-Smart-Backlight-Fog-Light-Controller) — **MIT** (1,064 B `d20fb9f873cc`), 7★, pushed 2026-05-23, C++. **The only artefact on the plane that WRITES a vehicle function instead of reading one.**
+
+🔧 **Instrument change, declared: `curl -sI https://github.com/...` is blind in this session.** It
+returned **HTTP 403 for all 11 names probed and for an invented control**, so it cannot distinguish a
+live repository from a fabricated one. The fleet prompt's `curl -sI` step was therefore **substituted
+with `git ls-remote`, not skipped** — which discriminated **16/16 live, control dead**. 📌 **A
+verification step that returns the same answer for a real name and an invented one is not verification,
+and saying so is cheaper than carrying 403s forward as if they meant something.**
+
 ## 2026-12-22 (thirty-ninth pass, pase 49 / `p1142`) — **the week's genuinely new agent is a CONTRACT, not a driver**: `auto-agent-protocol` wires MCP and A2A into dealer discovery, inventory and consented inquiries, and the metadata channel calls its Apache-2.0 grant `NOASSERTION`
 
 **New this week, verified live this pass:**

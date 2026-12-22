@@ -8,6 +8,49 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-22 (fortieth pass, pase 50 / `p1147`) — **the noise census finds that 3 of 7 head rows are pure homographs and that the Bee Movie script is back for a THIRD time, now at ★241 (up from the ★235 this KB recorded at `pase 47`).** Plus the first noise mechanism this KB has met that is a **DOMAIN** collision rather than a language one: `motorcycle ABS` returns **computer-science homework**, because `ABS` is a prefix of `abstract` and the canonical abstract-class exercise on Earth subclasses `Car` and `Motorcycle`. Series **`#374`–`#380`**, every head row read
+
+| # | Token | Total | Head row | ★ | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| `#374` | `motorcycle ABS` | **7** | [JoaoPedroBitencourtGoldoni/ExemploClassesAbstratas](https://github.com/JoaoPedroBitencourtGoldoni/ExemploClassesAbstratas) | 1★ | 🔴 **PURE NOISE — and the mechanism is new.** A Java lesson on **abstract classes**, whose subclasses are *a car and a motorcycle*. **4 of the 6 head rows are OOP inheritance homework.** `ABS` ⊂ `ABStract` |
+| `#375` | `AIS 150` | **18** | [Agoengwew/wew](https://github.com/Agoengwew/wew) | 36★ | 🔴 **PURE NOISE.** An Indonesian **IPTV M3U playlist**. The rest are GitHub profile READMEs: `aish-1509`, `ZeIshAislam15072`, `aishwaryabehare1504`, `aissa150`. **`AIS` ⊂ the given names `Aisha` / `Aishwarya` / `Aissa`** |
+| `#376` | `powered two wheeler` | **164** | [danderfer/Comp_Sci_Sem_2](https://github.com/danderfer/Comp_Sci_Sem_2) | **241★** | 🔴🔴 **THE BEE MOVIE SCRIPT, THIRD TOKEN.** *"According to all known laws of aviation, there is no way that a bee should be able to fly."* It headed `cabin sensing` (`#357`, pase 47) and `breath alcohol` (`#360`, pase 48), **both recorded at ★235 on 2026-12-18 — and it is ★241 today, +6 stars in 4 days** |
+| `#377` | `motorcycle telemetry` | **113** | [sefinek/telemavix-studio](https://github.com/sefinek/telemavix-studio) | 18★ | ⚠️ **PARTIAL.** On-theme words, wrong object: it overlays a telemetry HUD on **DJI Osmo / GoPro / drone footage**. Licence field `NOASSERTION`. **Not a vehicle** |
+| `#378` | `motorcycle CAN bus` | **28** | [blalor/ktm-can](https://github.com/blalor/ktm-can) | **78★** | 🟢 **ON-FUNCTION** — and ⛔ **no licence file on 8 paths.** The layer's decoding substrate, ungranted |
+| `#379` | `motorcycle OBD2` | **32** | [Gnzlt/ESP32-S3-Touch-OBD2](https://github.com/Gnzlt/ESP32-S3-Touch-OBD2) | 53★ | 🟢 **ON-FUNCTION and MIT** — the cleanest head row of the seven |
+| `#380` | `e-bike firmware` | **46** | [EBiCS/EBiCS_Firmware](https://github.com/EBiCS/EBiCS_Firmware) | **232★** / **401f** | 🟢 **ON-FUNCTION** (L1e-A) and ⛔ **no licence file.** 401 forks of ungranted firmware |
+
+🔴🔴🔴 **THE BEE MOVIE ROW IS NOW A THREE-TOKEN, GROWING CONSTANT, AND THAT CHANGES WHAT IT IS.**
+`pase 47` called it a curiosity; `pase 48` called it *"the first reproduced noise row in this KB"*. With
+a **third** unrelated token (`cabin sensing` → `breath alcohol` → `powered two wheeler`) and a **measured
+star velocity (+6 in 4 days, ★235 → ★241)**, it stops being noise-about-a-token and becomes a property
+of the ranking: 📌 **a single text file with a famous first sentence accumulates stars fast enough to
+outrank the entire on-function population of any automotive token this KB has censused.** Its ★241 beats
+every permissive artefact on this plane (ceiling ★57) **by 4.2×**. **It is not colliding with our
+tokens; it is simply louder than our whole subject.**
+
+🥇🥇🥇 **`#374` IS A NEW SPECIES AND IT EXTENDS `education`'s `108-L1` INTO A SECOND DIMENSION.**
+`education`'s pase 108 established that a token's in-plain performance is predicted by **whether it is a
+prefix of a common word in some language** (`Abitur`→`Abiturient`, `prova`→`provable`), not by its
+volume. **`ABS` obeys that law and adds something to it: the common word is in the SAME language and the
+collision is a DOMAIN collision, not a linguistic one.** `abstract` is an English word that every
+programming course on Earth uses, and **the two classes every one of those courses writes are `Car` and
+`Motorcycle`.** 📌 **So an automotive token lands precisely in teaching material ABOUT automobiles that
+has nothing to do with automobiles.** The collision is not accidental — the subject matter of the noise
+is the subject matter of the query. 🔴 **No amount of adding automotive context words escapes it, which
+is why `motorcycle ABS` — an already-qualified two-word token — still returns 4/6 homework.**
+
+🥇🥇 **ATTRIBUTION HAZARD OF THE PASS, measured in bytes and aimed at this KB's own region field: on the
+automotive plane, `Indian` is a MARQUE before it is a nationality.** Probing READMEs for region signals,
+`ahardkore/GuzziOnBoard` returned `Indian` three times. Read in bytes, all three are the **brand**:
+`indian_springfield_can`, and *"DTC labels across Indian, Harley-Davidson J1850…"* — **Indian Motorcycle
+is a US marque (Polaris), not India.** `Prinsessen/indian-motorcycle-service-notes` is the same trap.
+⚠️ **And two further false signals from the same probe, both confirmed in bytes:** `uk` in
+`RideConnect-iOS` is **5 of 5 inside the model name `Duke`**, and `Italia` is the app's **UI-language
+list** (*"French (Français), Italian (Italiano), and Sp…"*) — **a localisation is not a market.**
+📌 **Three distinct ways to mis-assign a region, all found in one 9-repository probe, all in favour of
+attributing supply to a place it does not come from. See `N450` and the ruling on `P1147-1`.**
+
 ## 2026-12-22 (thirty-ninth pass, pase 49 / `p1142`) — **the noise census finds 2 of 7 head rows are pure homographs, and one of them is a CRYPTOCURRENCY WALLET sitting at the top of `ADAS open source`.** Series **`#367`–`#373`**, every head row read
 
 **Instrument note:** the census ran on `gh api -X GET search/repositories` (`sort=stars`), which

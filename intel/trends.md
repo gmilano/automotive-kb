@@ -6,8 +6,129 @@ updated: 2026-12-22
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-12-18 (thirty-eighth pass, pase 48 / `p1091`)** — **127 distinct `N` identifiers**, maximum **`N434`** (`N425`–`N434` added this pass, from the mandated alcohol-interlock facilitation plane). 🔧 **COUNTING RULE, stated here for the first time in thirty-eight passes and the reason the recount has drifted eleven times: an identifier counts when it appears as `` `N###` `` **in backticks** anywhere in this file. Reproduce with `grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l`. A bare `N1`/`N2`/`N3` is NOT an identifier — those are the **vehicle categories** M and N, which is exactly what inflated every previous naive recount (a bare-token count returns 434 on this file today, and it is wrong). Under the stated rule the previous banner's "118" was **117** — off by one, measured by re-running the rule against `HEAD:intel/trends.md`. 📌 **The drift was never an arithmetic failure; it was the absence of a written definition.** **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
+> Current trends, updated **2026-12-22 (fortieth pass, pase 50 / `p1147`)** — **147 distinct `N` identifiers**, maximum **`N454`** (`N445`–`N454` added this pass, from the mandated powered-two-wheeler (L-category) braking plane). **Measured, not inherited**, by this file's own stated rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **AND THE PREVIOUS BANNER WAS NOT WRONG, IT WAS STALE, which is a different defect and the first time in twelve recurrences that this distinction can be made in arithmetic:** the banner below claims **127** for `pase 48`, and **127 + 10 (`N435`–`N444`, pase 49) + 10 (`N445`–`N454`, this pass) = 147**, the measured value. 📌 **`pase 49` added ten identifiers and did not touch the banner; the count it left behind was accurate for the pass that wrote it. So the eleven historical "recounts" were not all the same failure — some were bad arithmetic, this one was an UNWRITTEN UPDATE, and conflating them is why the counting rule took thirty-eight passes to appear.** (Prior banner, preserved verbatim below.)
+> *Superseded 2026-12-22, kept for the record (stale by one pass, not wrong) —* Current trends, updated **2026-12-18 (thirty-eighth pass, pase 48 / `p1091`)** — **127 distinct `N` identifiers**, maximum **`N434`** (`N425`–`N434` added this pass, from the mandated alcohol-interlock facilitation plane). 🔧 **COUNTING RULE, stated here for the first time in thirty-eight passes and the reason the recount has drifted eleven times: an identifier counts when it appears as `` `N###` `` **in backticks** anywhere in this file. Reproduce with `grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l`. A bare `N1`/`N2`/`N3` is NOT an identifier — those are the **vehicle categories** M and N, which is exactly what inflated every previous naive recount (a bare-token count returns 434 on this file today, and it is wrong). Under the stated rule the previous banner's "118" was **117** — off by one, measured by re-running the rule against `HEAD:intel/trends.md`. 📌 **The drift was never an arithmetic failure; it was the absence of a written definition.** **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🏍️ New on 2026-12-22 (**fortieth pass**, pase 50 / `p1147`) — ten trends (**`N445`–`N454`**) from the **mandated powered-two-wheeler (L-category) braking** plane. **The headline is that the instrument everyone cites — UN R78 — does not contain the duty, so conformity to it discharges nothing. The second is that this KB's blind spot on an entire regulated vehicle class was SELF-INFLICTED and SELF-DOCUMENTED six times. The third is the first licence error measured in this KB that runs toward MORE permissive: a complete MIT body under an unexecuted `{{ organization }}` template.**
+
+## `N445` — 🥇🥇🥇 The fitment duty and the performance standard are different instruments, and the cited one is the wrong one
+
+**UNECE states plainly that neither UN R78 nor UN GTR No. 3 requires ABS.** FMVSS No. 122 (77 FR 51650,
+effective for motorcycles manufactured on or after **1 Sep 2014**; amended **86 FR 1292**, 8 Jan 2021)
+adds ABS **performance** requirements *"for motorcycles that are equipped with ABS"* — it does not
+require equipping. The duties that actually bind live elsewhere: **Reg. (EU) 168/2013 Annex VIII**
+(L3e-A2/A3 must have ABS; L3e-A1 may use ABS **or** CBS; AxE/AxT exempt) and **Resolução CONTRAN
+915/2022** in Brazil (ABS **and/or** CBS). 📌 **Nineteenth gate type, and the first that is a property of
+the INSTRUMENT'S SUBJECT: whether the document cited is the document that binds.** 🔧 **Sales
+consequence: "we comply with UN R78" is not a compliance statement about ABS, and a client who believes
+it is has bought nothing.**
+
+## `N446` — 🥇🥇🥇 The first licence error in this KB that runs toward MORE permissive, and it is an unexecuted template
+
+`Akshayykadam/RideConnect-iOS`: `gh api search/repositories` reports `license.spdx_id = MIT`. The file
+byte-read from `raw.githubusercontent.com` (**1,068 B, `sha256_12 a568830569a0`**) carries the complete
+MIT body — hence the classifier match — but its **first non-blank line is
+`Copyright (c) {{ year }} {{ organization }}`**, with two unsubstituted placeholders confirmed by
+`grep -o '{{[^}]*}}'`. **No grantor. No year. The licence was never executed by anyone.** 🔴 **`pase 49`
+measured four licence errors and found them uniform in the direction permissive→copyleft, i.e. toward
+discarding a usable asset. This is the first in the other direction — and the other direction is the one
+that costs money rather than opportunity.** 📌 **The fleet prompt's own anti-pattern — never ship a
+template row as data — found upstream, in a licence. Only a TITLE-LINE adjudicator (`P656`) catches it;
+any ladder that greps for `MIT` anywhere in the file returns MIT and is wrong.**
+
+## `N447` — 🥇🥇 The one library built for the regulated quantity is archived, unlicensed and thirteen years stale
+
+`modelica-3rdparty/MotorcycleDynamics` describes itself as *"tailored to test and validation of active
+control systems"* for a motorcycle — **the closest artefact in the open world to a UN R78 Annex-3 braking
+test.** Measured: **archived = true**, **no licence file on 8 probed paths** (`release` branch), last
+push **2013-04-16**. 🔴 **`P1147-3` ACCURATE: zero open-source repositories implement the regulated
+quantity.** The `anti-lock braking system control` census (**19** repositories) and
+`wheel slip control braking` (**5**) are **quarter-CAR Simulink models** — wrong vehicle, wrong test, and
+the closest of them (`tuffahalaith/ABS-System`) is GPL-3.0. **`UN R78 braking` returns 0 repositories.**
+
+## `N448` — 🔴🔴 Two licence files of IDENTICAL byte length are not the same file, and the difference is pure line-wrap
+
+`ahardkore/GuzziOnBoard` and `MrAnnix/ecu-forge-app` both carry AGPL-3.0 at **exactly 34,523 B** and
+**different hashes** (`8486a10c4393` vs `0d96a4ff68ad`). `cmp` locates the first difference at
+**char 33,213, line 636**, inside the *"How to Apply These Terms"* appendix: one wraps
+`…as published` / `by the Free Software Foundation`, the other `…as published by` /
+`the Free Software Foundation`. **Same characters, different line breaks, identical total length.**
+📌 **`pase 41` found the fleet's most-cited licence constant unreproducible and wrong by a uniform
+`+3 B`. This is worse and more precise: byte-length is NON-INJECTIVE — two distinct files map to one
+size — so a licence "constant" expressed as a byte count cannot identify a licence file at all.** The
+Apache pair on the same plane makes the mirror point: `revscope` **11,357 B** vs `ridedeck` **11,358 B**,
+and the 1-byte delta is a **trailing blank line** (`\n` vs `\n\n`), not a licence difference.
+🔧 **Rule for this KB: publish byte count AND `sha256_12`; the count alone identifies nothing.**
+
+## `N449` — 🥇🥇 The KB's blind spot on a whole regulated vehicle class was self-inflicted and self-documented six times
+
+Before this pass, whole-word grep over 3.9 MB of corpus returned `R78` **0**, `CBS` **0**, `anti-lock`
+**0**, `combined braking` **0**, `L3e-A2` **0**, `powered two-wheeler` **0**, `168/2013` **0**,
+`scooter` **0**, `moped` **0** — and `ABS` **2**, both the EDR *"if recorded"* logged field. But the
+corpus had **ejected L-category artefacts six times with a written reason each time**
+(`agents/top.md:165`, `:166`, `:4398`; `agents/trending.md:743`; `repos/trending.md:85`;
+`repos/foundations.md:82`), plus `intel/market.md:4348` noting Delegated Reg. (EU) **2025/1535** excludes
+L-category from the CRA and not following it. 📌 **A scoping rule applied consistently for 39 passes
+produces a hole that looks like an absence of subject matter rather than a decision — and the notes that
+prove it was a decision are the only way to tell the difference.** 🔧 **The audit that finds this is
+cheap: grep your own exclusion notes, not your gaps.**
+
+## `N450` — 🔴🔴 On the automotive plane, region attribution by name, word or brand fails in three distinct ways, all toward over-attribution
+
+A 9-repository README probe for region signals produced three false positives, each confirmed in bytes:
+**(1) `Indian` is a MARQUE before it is a nationality** — `GuzziOnBoard`'s three `Indian` hits are
+`indian_springfield_can` and *"DTC labels across Indian, Harley-Davidson J1850"*; Indian Motorcycle is a
+**US** brand (Polaris). **(2) `uk` in `RideConnect-iOS` is 5 of 5 inside the model name `Duke`.**
+**(3) `Italia` in the same repository is its UI-LANGUAGE LIST** (*"French (Français), Italian
+(Italiano), and Sp…"*) — **a localisation is not a market.** 🔴 **All three errors assign supply to a
+region it does not come from.** 📌 **And the probe that found them was MY OWN region-attribution grep,
+which fell to exactly the prefix/substring mine this pass documents at `#374`. Declared rather than
+quietly fixed.** ⇒ **`P1147-1` is NOT DECIDABLE at this KB's evidence standard — see `N451`.**
+
+## `N451` — 🔴 The regional-inversion hypothesis could not be tested, and that is the honest result
+
+**`P1147-1`** predicted that **> 50 %** of on-function L-category repositories would attribute to
+**APAC + LATAM**, inverting this KB's all-plane norm. **It cannot be ruled on.** The KB's own standard
+attributes from *"code, documentation language and example domains, never from the absence of a named
+institution"*, and on this plane **exactly one of 16 rows meets it**: `santiquiroz/revscope`, whose
+README names **`Colombia` 7 times** ⇒ **LATAM, firmly.** Everything else rests on marque (KTM, Kawasaki,
+Moto Guzzi, aRacer, Lishui) or on an author's name, and `N450` shows both channels are corrupted on this
+exact plane. 📌 **Declared as UNDECIDABLE, not scored as a near-miss and not quietly converted into a
+weaker claim that the evidence does support.** 🔧 **What IS measurable and is published: the single
+strongest documentation-based attribution on the plane is LATAM.**
+
+## `N452` — 🔴🔴 The one 2026-dated two-wheeler ABS duty everybody reports was never notified, and ten days ago it moved to 2028
+
+**India.** The current rule requires ABS only **above 125 cc**; below that, CBS. A **MoRTH draft CMVR
+amendment of 27 June 2025** would have required ABS on all **L2** two-wheelers (> 50 cc or > 50 km/h) to
+**IS 14664:2010** from **1 Jan 2026** — the date carried by ICRA's June-2025 sector note and repeated as
+settled by much of the trade press. 🔴 **As of 20 Nov 2026 no final notification appears on MoRTH's
+list.** 🔴🔴 **A later draft, `G.S.R. 1043(E)` dated 4 Dec 2026 and published in the Gazette on 12 Dec
+2026, moves the all-L2 ABS requirement to 1 April 2028 — a 27-month slip, published TEN DAYS before this
+pass.** ⚠️ **Single secondary source (DriveSpark); `egazette.gov.in` not opened — `G1147-2`.**
+📌 **`P1147-9` REFUTED on the India half, and refuted in the most expensive direction a date can be
+wrong: a duty an entire industry has been told is in force is not in force, and the correction is ten
+days old.**
+
+## `N453` — 🥇 The only two-wheeler ABS step that actually took effect in 2026 is Thailand's, and almost nobody reports it
+
+Per the UNECE briefing *"Motorcycle Anti-lock Braking System (ABS) for ASEAN Countries"*, **Thailand's**
+timeline is **ABS above 125 cc and ABS-or-CBS below, for new models as of Jan 2026.** The FIA Foundation
+records that **Thailand and Malaysia are the only ASEAN countries to mandate motorcycle ABS**; Vietnam
+was still considering and Indonesia had not moved. 📌 **So the region's real 2026 event is Thai, not
+Indian — the opposite of the press volume.** 🔴 **China is listed as mandating motorcycle ABS in one
+status report with no GB number and no date; recorded as a LEAD, not a fact (`G1147-3`).**
+
+## `N454` — 🔴 EMEA's duty has a hole exactly where the volume is, and the Commission said in April 2026 it will not close it
+
+Reg. (EU) 168/2013 Annex VIII mandates ABS on **L3e-A2 and L3e-A3** only. **L3e-A1 — the ≤ 125 cc urban
+class that is the bulk of European two-wheeler sales — may satisfy the rule with CBS**, and enduro (AxE)
+and trial (AxT) are exempt outright. The ETSC records that the mandate does not cover L3e-A1 and that
+**the Commission signalled in April 2026 that a targeted revision of Regulation 168/2013 is unlikely.**
+📌 **The oldest and strongest of the four regional duties is also the one with the largest carve-out,
+and its gap has just been declared stable rather than temporary — which makes a CBS-to-ABS retrofit or
+upgrade proposition in EMEA a commercial bet with no regulatory tailwind behind it.**
 
 ## 🧭 New on 2026-12-22 (**thirty-ninth pass**, pase 49 / `p1142`) — ten trends (**`N435`–`N444`**) from the **broad-sweep** pass, run out of rotation. **The headline is that this KB's licence data was broken by its ADJUDICATOR, not its channel, and all four measured errors ran toward discarding usable assets. The second is that `NOASSERTION` rescued the most on-theme repository of the pass. The third is that the hourly scheduler has dispatched `education` 52 times while this industry sat 4 days stale, and the cause is a branch-policy conflict, not the planner.**
 

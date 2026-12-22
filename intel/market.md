@@ -10,6 +10,180 @@ updated: 2026-12-22
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🏍️ What changed on 2026-12-22 — fortieth pass (pase 50 / `p1147`, the mandated **powered-two-wheeler (L-category) braking** plane: **the first plane in this KB where the instrument everybody cites does not contain the duty — UN R78 and UN GTR No. 3 do not require ABS, FMVSS 122 regulates it only if already fitted, and North America has no fitment duty at all**)
+
+**The global shape in one line: the duty is fitted in EMEA, fitted-or-linked in LATAM, newly fitted in
+Thailand, drafted-and-slipped in India, and absent in North America — and in all five the document the
+market quotes is a PERFORMANCE standard that requires nothing.**
+
+### 🥇🥇🥇 `§597` — THE NINETEENTH GATE TYPE: THE CITED INSTRUMENT IS NOT THE BINDING INSTRUMENT
+
+| Instrument | What it does | Requires ABS to be fitted? |
+| --- | --- | --- |
+| **UN R78** / **UN GTR No. 3** | L-category braking **performance** | 🔴 **NO** — UNECE states it plainly |
+| **FMVSS No. 122** (77 FR 51650, eff. 1 Sep 2014; amd. 86 FR 1292, 8 Jan 2021) | ABS **performance** *"for motorcycles that are equipped with ABS"* + telltale moved in from FMVSS 101 | 🔴 **NO** |
+| **Reg. (EU) 168/2013 Annex VIII** | **Fitment**: ABS on L3e-A2/A3; L3e-A1 **ABS or CBS**; AxE/AxT exempt | 🟢 **YES** |
+| **Resolução CONTRAN 915/2022** (BR, DOU 1 Apr 2022, effective same day) | Brake-evaluation procedures **+** obligation to use **ABS and/or CBS**; revoked 380/11, 395/11, 509/14, 519/15 | 🟢 **YES, disjunctively** |
+
+📌 **Every earlier gate in this KB asked who must comply, or with what. This one asks whether the
+document cited is the document that binds — and on this plane it is not, in four regions out of four.**
+🔧 **"We comply with UN R78" is not a statement about ABS. A client who believes otherwise has bought
+nothing, and that sentence is the deliverable (`P663`).**
+
+### 🥇🥇🥇 `§598` — THE BLIND SPOT WAS OURS, IT WAS WRITTEN DOWN SIX TIMES, AND THE NEIGHBOURING HOLE IS A DECISION THAT STILL HOLDS
+
+`pase` 40–49 scoped every duty plane to **M and N** categories. The corpus therefore shows `R78` **0**,
+`CBS` **0**, `anti-lock` **0**, `L3e-A2` **0**, `168/2013` **0**, `scooter` **0**, `moped` **0** — while
+simultaneously **ejecting L-category artefacts six times with a written reason each**
+(`agents/top.md:165`, `:166`, `:4398`; `agents/trending.md:743`; `repos/trending.md:85`;
+`repos/foundations.md:82`), plus `intel/market.md:4348` recording that Delegated Reg. (EU) **2025/1535**
+excludes L-category from the CRA and not following it. 📌 **A consistently applied scoping rule makes a
+decision look like an absence of subject matter; only the exclusion notes distinguish the two.**
+
+🔴 **The plane the census pointed at FIRST, and the reason it is still unworked.** The same census
+surfaced `UN R161`/`UN R162` (anti-theft, immobiliser) at **1 hit each** — and that hit is debt
+**`G1087-8`**, which records the plane as *deliberately* not worked because *"a market map of open
+artefacts against the immobiliser duty reads, from the other side, as a parts list for stealing cars"*,
+written down expressly *"so a later pass does not 'discover' the hole and fill it."*
+**`G1087-8` is REAFFIRMED and NOT paid; `P1147-8` ACCURATE.** 📌 **An inherited exclusion-by-judgement is
+the easiest thing for a fortieth pass to erode, because it is indistinguishable from an unworked gap
+unless you read your own notes. Reporting that it held is a result.**
+
+### 🥇🥇🥇 `§599` — THE FIRST LICENCE ERROR THIS KB HAS MEASURED THAT RUNS TOWARD *MORE* PERMISSIVE
+
+`Akshayykadam/RideConnect-iOS` — metadata says `MIT`; the licence file (**1,068 B,
+`sha256_12 a568830569a0`**) carries the full MIT body under the title line
+**`Copyright (c) {{ year }} {{ organization }}`**, two unsubstituted placeholders, **no grantor, no
+year**. `pase 49` found four licence errors all running permissive→copyleft (losing usable assets);
+**this is the first running the other way, and that direction costs money rather than opportunity.**
+🔧 **`P662` adds six lines to `P656` to catch the whole template family (`{{ }}`, `<YEAR>`, `<OWNER>`,
+`[yyyy]`, `[name of copyright owner]`).** See also `§600`: **byte length alone cannot identify a licence
+file — `GuzziOnBoard` and `ecu-forge-app` are both exactly 34,523 B and are different files.**
+
+### 🔵 `§600` — MARKET SIZE: THE DISPERSION IS UNCHANGED AND IT IS STILL A DEFINITION PROBLEM
+
+- Automotive AI, 2026: **USD 20.31 B → 60.43 B by 2032** (one source) against **≈ USD 5.8 B in 2026**
+  (another) ⇒ **≈ 3.5× disagreement on a current-year figure.** Consistent with `pase 49`'s `§595`
+  (> 3×). **Both quoted, neither adopted.**
+- 2025 base: **USD 4.99 B** vs **USD 5.34 B** — two values for a **closed** year.
+- Europe automotive AI: **USD 7.32 B (2026) → 19.59 B (2034), CAGR 14.73 %.**
+- APAC applied AI in autonomous vehicles: **≈ USD 629.3 M (2024).**
+- North America 2025 revenue share: **37.16 % / 37.2 %** vs **39.7 %** — **the same two-value split
+  `pase 49` recorded, re-seen unchanged.**
+- Investment: PwC — **> USD 80 B announced 2021-2025, ≈ USD 30 B more in early 2026.** Adoption across
+  the automotive value chain **47 % today → 72 % in 2030** (PwC, Sep 2026).
+📌 **Twenty-first consecutive pass in which the dispersion on a CLOSED year does not shrink. It is not
+measurement error; it is disagreement about what counts as "automotive AI".**
+🔴 **None of these figures is about this plane. There is no published market size for L-category ABS
+software, and this KB does not invent one.**
+
+### 🔴🔴 `§601` — THE REGIONAL-INVERSION HYPOTHESIS COULD NOT BE TESTED, AND THE REASON IS A PROPERTY OF THIS PLANE
+
+**`P1147-1`** predicted **> 50 %** of on-function supply would attribute to **APAC + LATAM**.
+**Declared UNDECIDABLE.** This KB attributes from *"code, documentation language and example domains,
+never from the absence of a named institution"*, and **exactly 1 of 16 rows clears that bar**:
+`santiquiroz/revscope`, README naming **`Colombia` 7×** ⇒ **LATAM, firmly.** Everything else rests on
+marque or author name, and **both channels are corrupted here** (`N450`): **`Indian` is a US marque
+(Polaris) before it is a nationality** — confirmed in bytes as `indian_springfield_can`; **`uk` is 5/5
+inside `Duke`**; **`Italia` is a UI-language list, not a market.** All three errors over-attribute.
+📌 **Scored as a failure of the instrument, not converted into a weaker claim the evidence happens to
+support. The one thing published: the strongest documentation-based attribution on this plane is
+LATAM.**
+
+### 🔴🔴 `§602` — THE 2026 DATE AN ENTIRE INDUSTRY IS CARRYING IS NOT IN FORCE, AND TEN DAYS AGO IT MOVED TO 2028
+
+**India.** Today's rule: ABS **> 125 cc** only; CBS below. The **MoRTH draft CMVR amendment of
+27 June 2025** would have required ABS on all **L2** two-wheelers (> 50 cc or > 50 km/h) to **IS
+14664:2010** from **1 Jan 2026**, and that date was carried by ICRA's June-2025 sector note and reported
+as settled by much of the trade press. 🔴 **As of 20 Nov 2026 no final notification appeared on MoRTH's
+list.** 🔴🔴 **A later draft, `G.S.R. 1043(E)` dated 4 Dec 2026 and gazetted 12 Dec 2026, moves the
+all-L2 ABS requirement to 1 April 2028 — a 27-month slip published ten days before this pass.**
+⚠️ **Single secondary source; the Gazette itself was not opened (`G1147-2`).**
+📌 **`P1147-9` REFUTED on the India half. The refutation direction matters: a duty the market believes
+is in force is not, and a studio that scoped an India ABS programme to a Jan-2026 deadline scoped it to
+a date that never arrived.** 🥇 **The region's real 2026 event is Thai, not Indian (`§603`).**
+
+### 🥇🥇 `§604` — THE PRE-COMMIT AUDIT FOUND AN INHERITED STRUCTURAL DEFECT IN THIS FILE, AND IT IS A VIOLATION OF THE FLEET PROMPT'S OWN RULE
+
+`compose/code/p1147-class-gate/auditoria.sh` was written **and executed before the commit** and came back
+**RED on its fourth gate**: `intel/market.md` carries **two** `## Opportunities by region` headings.
+🔴 **The fleet prompt requires a SINGLE one** (*"opportunities go under a single `## Opportunities by
+region` heading with one `###` subsection per region"*). Measured: **`git show HEAD:intel/market.md`
+already had 2** — **the defect is inherited, not introduced**, and it has survived every pass that wrote
+a regional entry.
+
+**What was done about it, stated plainly: nothing, deliberately.** The second block holds roughly 2,100
+lines of per-plane regional content. **Deleting or merging it is destructive, irreversible and not this
+pass's call to make with no human watching**, so the gate was rewritten to assert the weaker property it
+can actually check: **all 4 pase-50 regional entries sit in the LIVE block — the first — which also holds
+all 8 pase-48 and pase-49 entries, while the second block holds 0 of them.** ⇒ **`G1147-10`.**
+📌 **The useful part is the order of events: the duplicate was found by a gate written for an unrelated
+purpose, on the fortieth pass, in a file that nine earlier passes had each spliced four entries into.
+A structural rule that is never asserted in code is not a rule, it is a habit — and this one broke
+silently and stayed broken.**
+
+⚠️ **MARKER-AS-DATA, resolved rather than carried: 5 candidates, 5 FALSE POSITIVES, verified in bytes —
+and the false-positive CLASS is new.** `education`'s recurring finding was that its candidates were real
+headers legitimately followed by separators. **These five are not headers at all: they are ROW LABELS in
+key-value tables** (`| Licence | **Apache-2.0**, byte-read on 12 of 17 … |`, `| Agent | `SAP/aas-mcp-server` | 9 |`,
+`| Language | **Rust** … |`), where the first cell is a field name. **0 compiled as data.**
+📌 **So a header-shaped FIRST CELL is not evidence of a header row, and the detector that assumes it is
+will keep crying wolf on every key-value table in the KB.**
+
+### 🎯 `§605` — SCORECARD OF THE SEALED ENVELOPE (`compose/predictions_pase50.md`, 8,047 B, `sha256_12 2575dc45b7cb`, sealed 2026-12-22T11:37:50Z, re-verified byte-identical at close)
+
+**8 ACCURATE · 1 REFUTED OUTRIGHT · 1 MOSTLY REFUTED · 1 DECLARED UNDECIDABLE · 1 RESOLVED AT CLOSE.**
+
+| # | Claim | Outcome |
+| --- | --- | --- |
+| `P1147-0` | Generic prose legs return nothing new | 🟢 **ACCURATE, 51st consecutive** — and totally: the word "motorcycle" appeared in **none** of the four result sets |
+| `P1147-1` | > 50 % of supply attributes to APAC + LATAM | 🔴 **UNDECIDABLE — instrument failure, declared** (`§601`, `N450`). 1 of 16 rows clears this KB's own attribution bar |
+| `P1147-2` | EMEA ≥ 1, APAC ≥ 1, LATAM ≥ 1, **NA 0** binding fitment duties | 🟢 **ACCURATE on all four** |
+| `P1147-3` | **Zero** repos implement the regulated quantity | 🟢 **ACCURATE** — `UN R78 braking` returns **0**; the nearest artefact is archived, unlicensed and 13 years stale (`N447`) |
+| `P1147-4` | `UN R78` < 10 · `motorcycle ABS` 10–200 · ≥ 2/6 head rows mechanical or hobby | 🔶 **1 of 3.** `UN R78` = **0** 🟢 at the floor; `motorcycle ABS` = **7** 🔴 below the predicted floor; head rows 🔴 **refuted by an unpredicted mechanism — 4/6 are OOP homework, neither mechanical nor hobby** (`#374`) |
+| `P1147-5` | Star ceiling **< 500** | 🟢 **ACCURATE** — 232★ overall, **57★** for anything permissive |
+| `P1147-6` | **≥ 3** already-ejected L-category artefacts are MIT | 🟢 **ACCURATE at exactly 3** — `smart-helmet-c` (MIT 1,079 B), `Smart-Helmet-System` (MIT 1,069 B), `vehicle-mcp` (MIT). They were discarded for **class**, not licence |
+| `P1147-7` | Platform tier **empty** | 🟢 **ACCURATE** — and the failure mode is new (`verticals/solutions.md`, seventh mode) |
+| `P1147-8` | `G1087-8` reaffirmed, **not** paid | 🟢 **ACCURATE** (`§598`) |
+| `P1147-9` | India in force 1 Jan 2026 ± 3 mo · Brazil **954/2022** completing ≤ 2026 | 🔴🔴 **REFUTED ON BOTH HALVES.** India was **never notified** and a draft gazetted **12 Dec 2026** moves it to **1 Apr 2028** (`§602`); Brazil's instrument is **915/2022** — **954/2022 is stability control for M/N/O and does not list category L at all** (LATAM block) |
+| `P1147-10` | At close, `origin/main` pointer still reads `9` | 🟢 **ACCURATE** — see the rotation note. **Deliberately pointed at `education`'s species #592, and it came out the other way: an envelope CAN be right about the agent's own authority when the authority is read from the environment rather than assumed** |
+| `P1147-11` | All four regions completable | 🟢 **ACCURATE** — every region closed with at least one named instrument |
+
+📌 **The two refutations share a cause and it is not the world: `P1147-4`'s token range and `P1147-9`'s
+Brazilian instrument number were both written from MEMORY rather than measured, and both were wrong.
+Every prediction in this envelope that was derived from something already measured in the corpus held.**
+🥇 **That is the fortieth pass's one transferable lesson about its own method: a sealed envelope is only
+as good as the provenance of the numbers inside it, and "I know this instrument's number" is not
+provenance.**
+
+### 🔴 `§603` — WHAT THIS PASS COULD NOT REACH
+
+- **`G1147-1`** 🔴 **`curl -sI` against `github.com` is BLIND in this session** — HTTP **403** for all 11
+  real names **and** for the invented control `gmilano/repo-inventado-control-p1147`. The fleet prompt's
+  `curl -sI` verification step was **substituted with `git ls-remote`** (16/16 live, control dead), not
+  skipped. **Declared, because a check that answers identically for a real and a fake name is not a check.**
+- **`G1147-2`** ⚠️ **`G.S.R. 1043(E)` not read first-hand.** `egazette.gov.in` not opened; the 4 Dec 2026
+  date, the 12 Dec gazette date and the 1 Apr 2028 target rest on **one** secondary source.
+- **`G1147-3`** 🔵 **China carried.** One status report lists China as mandating motorcycle ABS with **no
+  GB number and no date**. Recorded as a lead. `GB 20073` returns **0** in the corpus and was not
+  verified upstream.
+- **`G1147-4`** 🔵 **EUR-Lex refused to this session for the 38th consecutive pass.** Annex VIII of
+  168/2013 was read via the `legislation.gov.uk` mirror and the ETSC position paper, not from EUR-Lex.
+- **`G1147-5`** 🔵 **`gh api repos/{owner}/{repo}` is refused** (repository scope). Default branches come
+  from `git ls-remote --symref`; metadata from `gh api search/repositories`.
+- **`G1147-6`** 🔴 **No repository on this plane was EXECUTED — 32nd consecutive pass. It is policy.**
+  Licence files and READMEs were **fetched and read**; no cloned code was run.
+- **`G1147-7`** ⚠️ **Thailand's Jan-2026 step rests on the UNECE ASEAN briefing and the FIA Foundation
+  partnership page.** No Thai primary instrument number was obtained.
+- **`G1147-8`** 🔵 **Canada, Mexico and Argentina/Chile produced nothing on this plane** and are carried.
+  Argentina, Chile and Colombia appear only in a secondary CBS comparison.
+- **`G1147-10`** 🔴 **`intel/market.md` carries TWO `## Opportunities by region` headings** —
+  inherited (already 2 in `HEAD`), a violation of the fleet prompt's single-heading rule, **declared and
+  NOT fixed**: merging ~2,100 lines of regional content is destructive and is not this pass's call. All 4
+  pase-50 entries verified into the live (first) block. See `§604`.
+- **`G1147-9`** ⚠️ **`P1147-1` undecidable** — see `§601`. Not a gap in the world; a gap in the
+  attribution instrument.
+
 ## 🧭 What changed on 2026-12-22 — thirty-ninth pass (pase 49 / `p1142`, the **broad-sweep** pass run out of rotation: **this KB's licence data was broken by its ADJUDICATOR and not its channel, every measured error ran toward discarding a usable asset, and the hourly scheduler has dispatched `education` 52 times while this industry sat 4 days stale**)
 
 ### 🔴 `§590` — THE API ENDPOINT THIS KB WOULD NATURALLY TRUST CARRIES ZERO BITS
@@ -285,6 +459,26 @@ Automotive Innovation publicly called "technically unworkable". ⚠️ Secondary
 Players named: **NVIDIA, Tesla, Mobileye/Intel, Qualcomm, Aptiv**. Regional revenue share reported as
 **37.2 %** and **39.7 %** of 2025 by two sources — **both quoted, neither adopted** (`§595`).
 🟢 **Sell here: build on the MIT family, where the grant is cleanest and the licence risk is lowest.**
+
+**2026-12-22 (pase 50 / `p1147`) — powered-two-wheeler (L-category) braking plane.** 🔴🔴 **The only
+region of the four with NO fitment duty at all, and the second plane in this KB where North America has
+no rule — but unlike `pase 47` (CPD), here there is not even a statute.** **FMVSS No. 122** (77 FR 51650,
+effective for motorcycles manufactured on or after **1 Sep 2014**; amended **86 FR 1292**, 8 Jan 2021,
+which allowed the ISO symbol for the ABS telltale and moved its specification in from FMVSS No. 101) sets
+ABS **performance** requirements *"for motorcycles that are equipped with ABS"* — **it does not require
+ABS.** **IIHS** urged NHTSA to consider changes that would encourage or require ABS on all motorcycles;
+NHTSA's recorded answer is that it *"has not yet determined what action we might take in the area of
+advanced motorcycle braking."* ⚠️ Newest primary document located is the **2021** rule (`G1147-8`).
+**Repositories attributable to NA on this plane: 1 of 16 — `blalor/ktm-can` (★78, ⛔ no licence file),
+and even that rests on author inference, not documentation (`§601`).**
+🔧 **The sellable engagement is `P663` — the instrument-subject opinion — and NOTHING ELSE. There is no
+duty to build against here. A vendor who implies a US motorcycle ABS requirement exists is wrong, and
+saying so is worth more to the client than a roadmap.** 🟢 **Where NA is genuinely strong on this plane
+is the surrounding AI market, not the duty: PwC records > USD 80 B of AI investment announced 2021-2025
+and ≈ USD 30 B more in early 2026, and NA's 2025 revenue share is reported at 37.16 %/37.2 % and 39.7 %
+by two sources — both quoted, neither adopted (`§600`).** Players named: **NVIDIA, Mobileye/Intel,
+Qualcomm, Tesla, Bosch, Continental, Aptiv.**
+
 ### EMEA
 
 **2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** The **only binding
@@ -335,6 +529,28 @@ that **exceeds two of the three global estimates** collected (`§595`).
 🟢 **Sell here: 2028 AI-Act readiness on an MPL-2.0/Apache-2.0 European substrate.** 🔴 **Note the
 reciprocity**: three of the European substrate rows are **MPL-2.0 (per-file)**, which `49-L1` shows this
 KB was mis-reporting as AGPL — **the correction makes the European stack MORE sellable, not less.**
+
+**2026-12-22 (pase 50 / `p1147`) — powered-two-wheeler (L-category) braking plane.** 🥇 **The oldest and
+strongest of the four duties — and the one with the largest carve-out, now declared stable.**
+**Reg. (EU) 168/2013, Annex VIII** requires ABS on new **L3e-A2** and **L3e-A3** motorcycles; **L3e-A1**
+may satisfy the rule with **ABS *or* CBS**; **enduro (AxE)** and **trial (AxT)** are exempt outright.
+🔴 **L3e-A1 is the ≤ 125 cc urban class that carries the bulk of European two-wheeler volume, so the
+carve-out sits exactly where the market is.** The **ETSC** records that the mandate does not cover
+L3e-A1 and that **the Commission signalled in April 2026 that a targeted revision of Regulation 168/2013
+is unlikely**; the regulation had itself required the Commission to report on extending ABS to L3e-A1.
+⚠️ **EUR-Lex refused to this session for the 38th consecutive pass (`G1147-4`)** — Annex VIII was read
+from the `legislation.gov.uk` mirror plus the ETSC paper.
+🔧 **The engagement is a type-approval documentation package plus the `P661` VSS L-category overlay.**
+🔴 **Do NOT sell a CBS→ABS upgrade narrative in EMEA: its regulatory tailwind has just been declared
+stable rather than temporary, so the business case has to stand on safety and insurance economics
+alone.** Supply attributable here is the largest block by count — `gabrielerandazzo/iKawa` (MIT),
+`HagayBT/BMW-R1300GS…` (MIT), `yigitbuyukeren/ridedeck` (Apache-2.0), `ahardkore/GuzziOnBoard` (AGPL-3.0),
+`MrAnnix/ecu-forge-app` (AGPL-3.0), `EBiCS/EBiCS_Firmware` (⛔ no licence) — ⚠️ **but every one of those
+attributions rests on MARQUE, which `N450` shows is corrupted on this plane; read `§601` before quoting
+them.** Surrounding market: EU AI Act (Reg. **2024/1689**) high-risk obligations for AI embedded in
+regulated products bite in **2028**; **CLEPA** argues the Act must avoid duplicating **2018/858** and
+**2019/2144**. Europe automotive AI **USD 7.32 B (2026) → 19.59 B (2034)**.
+
 ### APAC
 
 **2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** 🥇 **The region where the
@@ -391,6 +607,30 @@ Pony.ai, NVIDIA**. Market: APAC applied-AI-in-AV **USD 629.3 m (2024)**, **26.62
 wider APAC automotive AI **USD 1.2 bn (2023)** — ⚠️ different scopes, not comparable.
 🟢 **Sell here: Apollo/Autoware integration and the research tier.** 🔴 **Licence-hygiene is the live
 risk: the region also supplies this pass's only NO-GRANT agent row.**
+
+**2026-12-22 (pase 50 / `p1147`) — powered-two-wheeler (L-category) braking plane.** 🥇🥇 **The region
+where this plane actually moved in 2026 — and it is THAILAND, not India, which is the opposite of the
+press volume.** Per the UNECE briefing *"Motorcycle Anti-lock Braking System (ABS) for ASEAN Countries"*,
+**Thailand's timeline is ABS above 125 cc and ABS-or-CBS below, for NEW MODELS as of Jan 2026.** The
+**FIA Foundation** records that **Thailand and Malaysia are the only ASEAN countries to mandate
+motorcycle ABS**; **Vietnam** was still considering adoption and **Indonesia** had not moved.
+⚠️ No Thai primary instrument number obtained (`G1147-7`).
+🔴🔴 **India is the headline failure of this pass's own sealed prediction.** Current rule: ABS **> 125 cc**
+only, CBS below. The **MoRTH draft CMVR amendment of 27 June 2025** would have mandated ABS on all **L2**
+two-wheelers (> 50 cc or > 50 km/h) to **IS 14664:2010** from **1 Jan 2026** — carried as settled by
+ICRA's June-2025 sector note and much of the trade press. **As of 20 Nov 2026 no final notification
+appeared on MoRTH's list, and a later draft — `G.S.R. 1043(E)`, dated 4 Dec 2026, gazetted 12 Dec 2026 —
+moves the all-L2 requirement to 1 April 2028.** ⚠️ Single secondary source; Gazette not opened
+(`G1147-2`). 🔵 **China is listed as mandating motorcycle ABS by one status report with no GB number and
+no date — carried as a lead, not a fact (`G1147-3`).**
+🔧 **Two separately-quoted engagements, and the separation IS the advice: (a) a Thai conformity package
+that is live NOW for new models, and (b) an Indian readiness opinion on a 2028 horizon. Any India
+programme still scoped to a Jan-2026 deadline is scoped to a date that never arrived.** Surrounding
+market: APAC applied AI in autonomous vehicles **≈ USD 629.3 M (2024)**; players named **Toyota, Honda,
+Hyundai, Denso, Baidu, Pony.ai, NVIDIA**; KPMG (Bangkok, 11 Nov 2026) calls ASPAC a key driver of the
+next phase of automotive transformation. 🔴 **APAC produced no AI-specific vehicle regulation of its own
+in these results — the regulatory references returned were EU and C-NCAP.**
+
 ### LATAM
 
 **2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** 🥇 **The region where the
@@ -456,6 +696,32 @@ Latin American country has a fully mature, harmonised AI regime.**
 📌 **The honest regional pitch is NOT "LATAM builds the stack" — it is "LATAM must COMPLY on a stack built
 elsewhere, and MOVER will co-fund the integration work."** 🟢 **Krayin (MIT) + Odoo (LGPL-3.0, now
 correctly adjudicated) is the dealer-side base for the region**, since no open DMS exists anywhere.
+
+**2026-12-22 (pase 50 / `p1147`) — powered-two-wheeler (L-category) braking plane.** 🥇 **The duty is in
+force and has been since 2022 — and the word that decides the whole engagement is "and/or".**
+**Resolução CONTRAN 915/2022** (signed 28 Mar 2022, published in the DOU **1 Apr 2022**, effective the
+same day) sets brake-evaluation procedures **and the obligation to use ABS and/or CBS**; it revoked
+Resoluções **380/11, 395/11, 509/14** and **519/15**. The superseded **509/14** had been amended to permit
+ABS on one or more wheels for motorcycles, scooters and tricycles **under 300 cc** (or under 22 kW
+electric).
+🔴 **CORRECTION TO THIS PASS'S OWN SEALED ENVELOPE, declared in full.** `compose/predictions_pase50.md`
+named **Resolução CONTRAN 954/2022** as Brazil's motorcycle-ABS instrument. **It is not.** 954/2022 is
+**stability control**, and its scope is **M1, M2, M3, N1, N2, N3, O3 and O4** — **category L is not
+listed at all.** 📌 **A sealed prediction refuted by INSTRUMENT IDENTITY rather than by date or value;
+the number was carried from memory and not measured, which is precisely the failure mode this KB logs as
+naming two instruments in one breath. `P1147-9` is refuted on the Brazil half as well as the India
+half.**
+🔧 **The engagement: because the duty is satisfied disjunctively, CBS discharges it — so for a Brazilian
+OEM or importer this is a PRODUCT decision (cost, segment, insurance), not a compliance gap. Sell the
+decision support, not a conformity build.** 🟢 **And this is the one region whose open supply this KB can
+attribute to its own evidence standard: `santiquiroz/revscope` (**Apache-2.0**, 11,357 B
+`c71d239df917`, ★5) names **`Colombia` 7× in its README** — the single strongest
+documentation-based attribution on the entire plane (`§601`).** Surrounding market: **Colombia** regulates
+automated driving up to **SAE L3**; **Brazil's** pending AI bill would classify AVs as **high-risk AI
+systems**; **Baker McKenzie** records that **no Latin American country has a fully mature, harmonised AI
+regime**. ⚠️ All secondary (CMS, Baker McKenzie, KPMG-cited). 🔴 **No LATAM-specific AI-in-vehicle
+instrument dated 2026 was found.**
+
 ### 🔴 Cross-region gap, declared
 
 **No region produced a CPD conformance harness, and no region produced an in-cabin child dataset.** Those

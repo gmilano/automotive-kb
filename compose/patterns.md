@@ -19,6 +19,101 @@ updated: 2026-12-22
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## P661 🆕 — The VSS L-category overlay *(new, pase 50 — the cheapest platform gap this KB has mapped, and it is specification work)*
+
+**The gap.** Every vehicle-signal asset this KB has banked over 39 passes — COVESA **VSS**, uProtocol,
+the SOAFEE/Autoware stack — is specified against **M and N** categories. There is **no two-wheeler
+branch**. Meanwhile the duty exists in EMEA (168/2013 Annex VIII) and APAC (Thailand Jan 2026, India
+> 125 cc) and needs a tiny, well-defined signal set.
+
+**The recipe.**
+1. Fork **`COVESA/vehicle_signal_specification`** (**Apache-2.0** — re-adjudicated by title line at
+   `pase 49` after a first-hit ladder misread it as copyleft; see `P656`).
+2. Add a `Vehicle.Powertrain`-sibling branch for L-category with the signals the duty actually consumes:
+   wheel-speed **pair**, `ABS.IsActive`, `ABS.IsFault`, `CBS.LinkageState`, `LeanAngle`, and the
+   `L3e-A1 | A2 | A3 | AxE | AxT` **sub-class** as a typed enum — because the sub-class is what decides
+   whether ABS or CBS discharges the duty.
+3. Feed it from **`blalor/ktm-can`** (CAN decode) — 🔴 **ungranted, so VENDOR IT AS REFERENCE ONLY and
+   re-implement the decode**; or from `Gnzlt/ESP32-S3-Touch-OBD2` (**MIT**, 1,073 B `b1cc656bc33c`) where
+   the bike answers OBD2.
+4. Surface through **`vehicle-platform/vehicle-mcp`** (**MIT**) — the KB already records it as
+   *"originally aimed at motorcycle projects"*, which makes it the one banked agent asset that was built
+   for this class and then shelved by our own M/N scoping.
+
+**Why it sells.** It is the only deliverable on this plane that **both** the EMEA and APAC duties consume
+unchanged, it is blocked by no licence, and it is a specification rather than a product.
+🔴 **What it is NOT: it is not a compliance artefact.** Annex VIII binds the manufacturer at type
+approval; a signal overlay is instrumentation. **Say so in the proposal.**
+
+## P662 🆕 — The title-line licence gate, extended to catch UNEXECUTED grants *(new, pase 50 — six lines on top of `P656`)*
+
+`pase 49`'s `P656` adjudicates a licence by its file's **title line**, which fixed four errors running
+permissive→copyleft. **`N446` shows the gate must also run the other way.** Add one test:
+
+```sh
+# after fetching LICENSE from raw.githubusercontent.com:
+head -c 400 LICENSE | grep -qE '\{\{[^}]+\}\}|<YEAR>|<OWNER>|\[yyyy\]|\[name of copyright owner\]' \
+  && echo "UNEXECUTED-TEMPLATE: grant names no grantor — treat as NO GRANT, not as MIT"
+```
+
+**Why.** `Akshayykadam/RideConnect-iOS` carries the complete MIT body and GitHub reports `MIT`, but its
+title line is `Copyright (c) {{ year }} {{ organization }}`. A ladder grepping for `MIT` anywhere returns
+MIT. **The placeholder set above also covers the stock Apache-2.0 appendix (`[yyyy]`,
+`[name of copyright owner]`) and the BSD `<YEAR>`/`<OWNER>` forms**, so the same six lines catch the
+whole family. 🔧 **Run it on intake, before the row is written — a template licence becomes wrong data
+the moment it is compiled into an entity.**
+
+## P663 🆕 — The instrument-subject check: does the document the client cites actually contain the duty? *(new, pase 50 — the sellable form of `N445`)*
+
+**One page, delivered before any engineering.** For a named compliance claim, resolve three questions in
+order and publish the answer with the instrument number attached:
+
+| Question | On this plane, the answer |
+| --- | --- |
+| 1. Which instrument sets the **performance** of the function? | UN **R78** / UN **GTR No. 3** / **FMVSS 122** |
+| 2. Which instrument requires the function to be **fitted**? | Reg. (EU) **168/2013 Annex VIII** · BR **CONTRAN 915/2022** · TH (new models Jan 2026) · **IN: draft only — `G.S.R. 1043(E)` now points at 1 Apr 2028** |
+| 3. Are 1 and 2 **the same instrument**? | 🔴 **No, in all four regions.** In NA, instrument 2 **does not exist** |
+
+📌 **The deliverable is the table, and its value is entirely in row 3.** A supplier certified to UN R78
+has satisfied the document everyone cites and may have fitted no ABS at all. 🔧 **Price it as a 1–2 week
+regulatory-readiness opinion, not a build — and note that it generalises: run the same three rows against
+R155/R156, R157 or Euro 7 before accepting any client's "we comply with X".**
+
+## P664 🆕 — The adoptability-inverted shortlist *(new, pase 50 — and it is a SORT ORDER, not a tool)*
+
+On Layer AW, **the four repositories with no licence file hold 327 of 488 stars (67.0 %) and 419 of 455
+forks (92.1 %)**, and the top two rows by stars (`EBiCS/EBiCS_Firmware` ★232/401f,
+`blalor/ktm-can` ★78/11f) are **both ungranted**. The permissive population tops out at **★57**.
+
+**The pattern: on a hobbyist layer, sorting by stars sorts by legal unusability.** So invert the
+shortlist — filter on the grant **first**, rank second:
+
+```sh
+gh api -X GET search/repositories -f q="<token>" -f sort=stars -f per_page=30 \
+  --jq '.items[] | [.full_name, (.license.spdx_id // "NONE")] | @tsv' \
+| while IFS=$'\t' read -r repo spdx; do
+    br=$(git ls-remote --symref "https://github.com/$repo" HEAD | awk '/^ref:/{sub("refs/heads/","",$2);print $2}')
+    for p in LICENSE LICENSE.md LICENSE.txt COPYING; do
+      curl -sf "https://raw.githubusercontent.com/$repo/$br/$p" -o /tmp/l && \
+        echo "$repo  $(head -c 60 /tmp/l | head -1)" && break
+    done
+  done
+```
+
+🔴 **Note what this does NOT do: it does not ask `github.com` whether the repo exists.** `curl -sI`
+against `github.com` returned **403 for 11 real names and for an invented control** in this session —
+it cannot tell a live repository from a fabricated one. **Liveness is `git ls-remote`; the grant is
+`raw.githubusercontent.com`; the metadata field is a hint and nothing more.**
+
+## P665 🆕 — The L-category engagement, priced by region *(new, pase 50 — four regions, four different sales motions, and one of them is "do not build")*
+
+| Region | What binds | The engagement |
+| --- | --- | --- |
+| **EMEA** | 168/2013 Annex VIII, in force; **L3e-A1 carved out and the Commission said Apr 2026 a revision is unlikely** | 🔧 **Type-approval documentation + the `P661` overlay.** 🔴 **Do NOT sell a CBS→ABS upgrade story: its regulatory tailwind has been explicitly declared stable** |
+| **APAC** | 🟢 **TH: new models from Jan 2026** (ABS > 125 cc, ABS-or-CBS below). **IN: > 125 cc today; all-L2 now drafted for 1 Apr 2028** | 🔧 **Two deliverables, not one: a Thai conformity package that is live NOW, and an Indian readiness opinion with a 2028 horizon. Quote them separately — the Jan-2026 Indian date is not in force** |
+| **LATAM** | **CONTRAN 915/2022**, in force since 1 Apr 2022, **ABS and/or CBS** | 🔧 **The "and/or" is the whole engagement: CBS discharges the duty, so the question is a product decision, not a compliance one.** Strongest documentation-attributed open supply on the plane is here (`revscope`, Colombia) |
+| **North America** | 🔴 **Nothing.** FMVSS 122 regulates ABS only *if fitted*; IIHS petitioned and NHTSA *"has not yet determined what action we might take"* | 🔧 **Sell the instrument-subject opinion (`P663`) and nothing else. There is no duty to build against, and a vendor who implies there is, is wrong** |
+
 ## P656 🆕 — The licence TITLE-LINE adjudicator *(new, pase 49 — fleet-wide, and it is thirty lines of shell)*
 
 **Problem it solves.** `49-L1`: a body-grep for a licence name reads MPL-2.0 §1.12's "Secondary License"

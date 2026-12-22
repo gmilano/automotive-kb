@@ -26,6 +26,89 @@ updated: 2026-12-22
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🏍️ New on 2026-12-22 (**fortieth pass**, pase 50 / `p1147`) — the **mandated powered-two-wheeler (L-category) braking** plane: **the first plane in this KB where the instrument everybody names does not contain the duty at all** — UN R78 and UN GTR No. 3 do **not** require ABS, FMVSS No. 122 only regulates ABS **if it is already fitted**, and the duty lives in a different instrument in each of the two regions that have one
+
+**Why this plane.** `pase` 40–49 scoped every duty to **M and N** categories. In doing so this KB has
+**ejected L-category artefacts six times while writing down that it was doing so** —
+`agents/top.md:165`/`:166` (*"two-wheeler, not an M/N vehicle"*), `agents/top.md:4398` and
+`agents/trending.md:743` (*"L-category, outside M/N scope of every instrument here"*),
+`repos/trending.md:85` (*"the correct function on the wrong vehicle class"*), `repos/foundations.md:82`
+(parked in layer **AU-4** and never worked) and `intel/market.md:4348` (Delegated Reg. (EU) **2025/1535**
+excludes L-category from the CRA, recorded and not followed). 📌 **The blind spot was self-inflicted and
+self-documented. This pass works the class, and the whole-word census that justified it is in
+`compose/predictions_pase50.md`: `R78` 0 · `CBS` 0 · `anti-lock` 0 · `combined braking` 0 · `L3e-A2` 0 ·
+`powered two-wheeler` 0 · `PTW` 0 · `168/2013` 0 · `AIS-150` 0 · `scooter` 0 · `moped` 0.** The two `ABS`
+hits in 3.9 MB of corpus were both the **EDR "if recorded" logged field**, never a fitment duty.
+
+🔴 **The plane this census pointed at FIRST, and why it was not worked.** The same census surfaced
+`UN R161`/`UN R162` (anti-theft, immobiliser) at 1 hit each — debt **`G1087-8`**, which records the plane
+as *deliberately* not worked because *"a market map of open artefacts against the immobiliser duty reads,
+from the other side, as a parts list for stealing cars"*, and which says in terms that it is written down
+*"so a later pass does not 'discover' the hole and fill it."* **`G1087-8` is REAFFIRMED, not paid.**
+📌 **An inherited exclusion-by-judgement is the single easiest thing for a 40th pass to erode, because it
+looks exactly like an unworked gap. Reporting that it was held is a result; silence would not be.**
+
+### 🥇🥇🥇 THE HEADLINE — THE FITMENT DUTY AND THE PERFORMANCE STANDARD ARE DIFFERENT INSTRUMENTS, AND TWO OF FOUR REGIONS HOLD ONLY THE SECOND ONE
+
+| Instrument | What it actually does | Does it require ABS to be fitted? |
+| --- | --- | --- |
+| **UN R78** / **UN GTR No. 3** | Braking **performance** for L-category | 🔴 **NO** — UNECE states plainly that *neither* requires ABS |
+| **FMVSS No. 122** (77 FR 51650, eff. 1 Sep 2014; amended 86 FR 1292, 8 Jan 2021) | ABS **performance** requirements *"for motorcycles that are equipped with ABS"*, plus the ABS-malfunction telltale moved in from FMVSS 101 | 🔴 **NO** |
+| **Reg. (EU) 168/2013, Annex VIII** | **Fitment** duty: ABS on new **L3e-A2 / L3e-A3**; **L3e-A1** may use ABS **or** CBS; **AxE** (enduro) and **AxT** (trial) exempt | 🟢 **YES — and it is not the UN text** |
+| **Resolução CONTRAN 915/2022** (BR, signed 28 Mar 2022, DOU 1 Apr 2022, effective same day) | Brake-evaluation procedures **and** the obligation to use **ABS and/or CBS**; revoked 380/11, 395/11, 509/14, 519/15 | 🟢 **YES — "and/or", so CBS discharges it** |
+
+📌 **The commercial consequence, stated plainly: a supplier who certifies a brake system to UN R78 or to
+FMVSS No. 122 has satisfied the standard everyone cites and may still have fitted no ABS at all.**
+Conformity to the named technical regulation **does not discharge the duty, because the duty is not in
+it.** 🥇 **This is the nineteenth gate type in this KB and the first that is a property of the
+INSTRUMENT'S SUBJECT — performance versus fitment — rather than of the duty, the artefact, the party,
+the supply or the jurisdiction.** Every earlier gate asked *who must comply* or *with what*; this one
+asks **whether the document cited is the document that binds.**
+
+### The agent tier — 7 rows, every URL probed live with `git ls-remote`, every licence byte-read
+
+🔧 **Instrument note, measured not assumed: `curl -sI` against `github.com` is BLIND in this session.**
+It returned **HTTP 403 for all 11 names probed *and* for an invented control**
+(`gmilano/repo-inventado-control-p1147`), so it cannot separate live from dead and **the fleet prompt's
+`curl -sI` verification step was substituted, not skipped.** `git ls-remote` **does** discriminate:
+**16 of 16 real names returned a HEAD hash, the invented control returned nothing.** Licences are
+byte-read from `raw.githubusercontent.com` and adjudicated by the licence file's **TITLE LINE**, which
+is `pase 49`'s `P656`. 🔴 **`gh api repos/{owner}/{repo}` is refused to this session** (repository scope),
+so default branches come from `git ls-remote --symref` and metadata from `gh api search/repositories`.
+
+| Agent / artefact | Repo | Licence — byte-read, title-line adjudicated | ★ / forks | Pushed | Lang | What it is, and what it is not |
+| --- | --- | --- | --- | --- | --- | --- |
+| 🆕 **ESP32-S3-Touch-OBD2** | [Gnzlt/ESP32-S3-Touch-OBD2](https://github.com/Gnzlt/ESP32-S3-Touch-OBD2) | ✅ **MIT** 1,073 B `b1cc656bc33c` — title line `MIT License` | **53★** / 7f | 2026-11-02 | C | **The highest-starred *permissive* artefact on the plane.** Live OBD2 dashboard for motorcycles on an ESP32-S3 touch display via a BLE ELM327. 🔴 Reads the bike; computes **no regulated quantity** |
+| 🆕 **KTM-Nav-GEN3** | [Pavanayi1/KTM-Nav-GEN3](https://github.com/Pavanayi1/KTM-Nav-GEN3) | ✅ **MIT** 1,138 B `8c54a84bf41c` | **57★** / 22f | **2026-12-15** | Kotlin | **The most-starred artefact of any licence that is actively pushed.** Mirrors Google Maps turn-by-turn onto a KTM Gen-3 cluster, **on-device**. The forks/stars ratio (22/57) is the highest here — a sign of real reuse, not just bookmarking |
+| 🆕 **revscope** | [santiquiroz/revscope](https://github.com/santiquiroz/revscope) | ✅ **Apache-2.0** 11,357 B `c71d239df917` | 5★ / 3f | 2026-11-11 | Kotlin | Android phone + cheap ELM327 → motorcycle or car trip computer. 🥇 **The ONLY row on this plane whose region is attributable from its DOCUMENTATION rather than guessed — `Colombia` appears 7× in the README** |
+| 🆕 **ridedeck** | [yigitbuyukeren/ridedeck](https://github.com/yigitbuyukeren/ridedeck) | ✅ **Apache-2.0** 11,358 B `c95bae1d1ce0` | 3★ / 1f | **2026-12-21** | Kotlin | Motorcycle-**first** Android driving dashboard: GPS speed, voice navigation. Pushed the day before this pass. ⚠️ README is **14 bytes** — the code is newer than any description of it |
+| 🆕 **iKawa** | [gabrielerandazzo/iKawa](https://github.com/gabrielerandazzo/iKawa) | ✅ **MIT** 1,074 B `ffb43351addc` | 7★ / 0f | 2026-07-28 | C | ESP32 auxiliary dashboard for Kawasaki motorcycles, acting as dashboard **and** vehicle interface at once |
+| 🆕 **BMW R1300GS lighting controller** | [HagayBT/BMW-R1300GS-Smart-Backlight-Fog-Light-Controller](https://github.com/HagayBT/BMW-R1300GS-Smart-Backlight-Fog-Light-Controller) | ✅ **MIT** 1,064 B `d20fb9f873cc` | 7★ / 0f | 2026-05-23 | C++ | CAN-bus-integrated lighting controller reading factory CAN signals. **The only row that writes a vehicle function rather than reading one** |
+| 🔴🆕 **RideConnect-iOS** | [Akshayykadam/RideConnect-iOS](https://github.com/Akshayykadam/RideConnect-iOS) | ⚠️🔴 **MIT BODY, UNEXECUTED TEMPLATE** 1,068 B `a568830569a0` — **title line is `Copyright (c) {{ year }} {{ organization }}`** | 8★ / 0f | 2026-11-30 | Swift | iPhone companion for KTM Duke 390/250 Gen 3, Adventure 390/250, Enduro 390, SMC R 390. **See `N446` — this is the finding of the pass on the licence axis** |
+
+### 🥇🥇🥇 `N446` IN THE AGENT TABLE — THE FIRST LICENCE ERROR THIS KB HAS MEASURED THAT RUNS TOWARD *MORE* PERMISSIVE
+
+`pase 49` established, over sixteen rows and four errors, that this KB's licence errors ran **uniformly**
+in one direction: *a more permissive grant reported as less permissive* — i.e. toward **discarding a
+usable asset**, which costs opportunity. **`RideConnect-iOS` is the first measured instance of the
+opposite, and the opposite is the direction that costs money rather than opportunity.**
+
+- `gh api search/repositories` reports `license.spdx_id = **MIT**`.
+- The licence file byte-read from `raw.githubusercontent.com` carries the **complete MIT body** — which
+  is why the classifier matches it — but its **first non-blank line is
+  `Copyright (c) {{ year }} {{ organization }}`**, with **2 distinct unsubstituted placeholders**
+  (`{{ year }}`, `{{ organization }}`) confirmed by `grep -o '{{[^}]*}}'`.
+- 🔴 **So the grant names no grantor and no year.** A studio that reads the metadata field builds on it
+  as MIT; a studio that reads the file finds a licence that **was never executed by anybody**.
+
+📌 **This is the fleet prompt's own anti-pattern — *"NEVER leave a header or example row as data"* —
+found in the WILD, inside a LICENCE, upstream of us.** The prompt warns the curator against shipping a
+`| Nombre | Repo | Licencia |` row as an entity; here **the repository owner shipped
+`{{ organization }}` as a copyright holder**, and the only instrument that catches it is a **title-line**
+adjudicator. A first-hit ladder scanning for the string `MIT` anywhere in the file returns **MIT** and is
+wrong in the expensive direction. 🥇 **`P656` (pase 49) was built to stop permissive grants being thrown
+away; it turns out to also be the only thing standing between this KB and an unexecuted grant.**
+
 ## 🧭 New on 2026-12-22 (**thirty-ninth pass**, pase 49 / `p1142`) — the **broad-sweep** pass, run out of rotation: **the licence CLASSIFIER, not the licence CHANNEL, is where this KB's grant data breaks — four errors in sixteen rows and ALL FOUR run the same way, a more permissive grant reported as less permissive**
 
 **Why this pass is not a duty plane.** `pase` 40–48 each took one mandated duty plane. This pass was

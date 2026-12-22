@@ -15,6 +15,36 @@ updated: 2026-12-22
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🏍️ New on 2026-12-22 (fortieth pass, pase 50 / `p1147`) — the **powered-two-wheeler (L-category) compliance** category: the platform tier is a **seventh failure mode, and it is the first that is a failure of CLASS COVERAGE rather than of existence** — every platform that could serve this duty exists, is permissive, is maintained, and **models a four-wheeled vehicle**
+
+**`P1147-7` ACCURATE.** The prediction sealed before the first search was *"there is no permissive
+two-wheeler-specific vertical platform — no 'Odoo for motorcycle dealers', no open PTW fleet system."*
+Measured: **there is not.** But the shape of the absence is not the shape the prediction assumed.
+
+| Platform tier, as measured | Verdict |
+| --- | --- |
+| **A permissive PTW dealer / workshop / fleet platform** | ⛔ **Does not exist.** `scooter fleet management` returns **21** repositories; the head row is a student mini-project at 5★ with **no licence**, and the only MIT row (`naordabush/scooter-management-system`) is a MERN coursework exercise at **0★** |
+| **A permissive automotive ERP** | ⛔ **Still does not exist** — re-confirming `pase 49`'s business-tier finding at `§593` on a second, independent plane. `frappe/erpnext` publishes an *automotive manufacturing* page and is **GPL-3.0**; `odoo/odoo` community is **GPL-3.0** |
+| **A permissive business BASE to build one on** | 🟢 **Yes, and it is a CRM, not an ERP** — `Krayin` (**MIT**) and `Huly` (**Apache-2.0**). Both are **class-agnostic**: nothing in either knows what a vehicle is, let alone an L3e-A2 |
+| **A permissive vehicle platform that could carry the duty** | 🔴 **Exists and is the wrong class.** Everything this KB has banked across 39 passes — COVESA **VSS**, uProtocol, the SOAFEE/Autoware stack — is specified against **M and N** vehicles. The signal catalogue has no two-wheeler branch |
+
+### 🥇🥇 The seventh failure mode, named
+
+The six platform-tier failure modes this KB has recorded were all about **existence**: no platform
+(AVAS), a platform on the wrong side of the duty (eCall), a telematics server that never mentions the
+regulation (RMI), a platform one definition short (SOCE), a platform missing six signal definitions
+(CPD), and a platform that is an **institution** rather than software (alcohol interlock). 🥇 **The
+seventh is different: the platform tier is RICH, PERMISSIVE, MAINTAINED AND COMPLETE — for a vehicle
+with four wheels. The gap is not a missing product; it is a missing CLASS in products that are
+otherwise ready.** 📌 **Which makes this the cheapest platform gap this KB has ever mapped: the work is
+an L-category branch of an existing signal catalogue, not a new platform.**
+
+🔧 **The sellable shape.** A **VSS L-category overlay** — the two-wheeler branch COVESA does not ship —
+plus the brake-state signals the duty actually needs (wheel-speed pair, ABS active, ABS fault, CBS
+linkage state, lean angle). It is specification work on top of an Apache-2.0 catalogue, it is not
+blocked by any licence, and it is the one deliverable on this plane that **both** the EMEA duty
+(168/2013 Annex VIII) and the APAC duties (Thailand, India) would consume unchanged. See `P661`.
+
 ## 🧭 New on 2026-12-22 (thirty-ninth pass, pase 49 / `p1142`) — the **business-application tier**: there is **no permissive automotive ERP**, the only permissive business base is a **CRM**, and the platform the search channel called Apache-2.0 is **EPL-2.0**
 
 **The mandated vertical search** (`open source platform automotive ERP CRM MIT Apache`) returned a clean
