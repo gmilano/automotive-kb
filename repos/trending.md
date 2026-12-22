@@ -8,6 +8,40 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-22 (forty-first pass, pase 51 / `p1148`) — **the noise census finds 5 of 8 head rows are pure homographs, THREE of them by the same prefix mechanism, and the broadest token on the plane is a CHEMICAL FORMULA that collides with "no X server".** Plus: the head row of `Euro 7 emissions` is a **Real Madrid TV** channel list. Series **`#381`–`#388`**, every head row read
+
+| # | Token | Total | Head row | ★ | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| `#381` | `OBM` | **1 855** | [hassony2/obman_train](https://github.com/hassony2/obman_train) | 196★ | 🔴 **PURE NOISE.** A CVPR'19 hand-and-object reconstruction demo. Rows 2–3 are `obmenu-generator` (an **Openbox** menu tool, 193★) and `OBMenuBarWindow` (182★). **`OBM` ⊂ `OBMan` / `OBMenu`** — the `pase 50` `ABS ⊂ ABStract` mechanism, third industry running |
+| `#382` | `NOx` | **11 555** | [userdocs/qbittorrent-nox-static](https://github.com/userdocs/qbittorrent-nox-static) | **1 716★** | 🔴🔴 **PURE NOISE, and the mechanism is NEW: the token is an abbreviation in an UNRELATED technical domain.** `-nox` in `qbittorrent-nox` means **"no X server"** (headless); row 2 is `wntrblm/nox`, Python test automation (1 574★); row 3 is a Rust network peer. **The chemical formula for nitrogen oxides is unusable as a search token** |
+| `#383` | `PEMS` | **3 749** | [Hakky54/ayza](https://github.com/Hakky54/ayza) | 583★ | 🔴 **PURE NOISE, second new mechanism: a FILE EXTENSION in the plural.** An SSL/TLS library; row 2 is an ACME browser client. **`PEMS` = `.pem` certificates, not Portable Emissions Measurement Systems** |
+| `#384` | `on-board monitoring` | **109** | [microsoft/manageability-toolkits](https://github.com/microsoft/manageability-toolkits) | 70★ | ⚠️ **PARTIAL.** Azure manageability samples (MIT). **The only vehicle row in the head is `mjuhanne/OVMS-SWCAN` (32★, `NOASSERTION`) — an add-on board for the Open Vehicle Monitoring System.** The regulator's phrase returns IT operations |
+| `#385` | `OBD emissions` | **19** | [Wal33D/OBD-Droid](https://github.com/Wal33D/OBD-Droid) | 37★ | 🟢 **ON-FUNCTION and MIT — the cleanest head row of the eight**, pushed **2026-12-22** (today). Already held by this KB. Row 3 `alexfare/pyobd` (GPL-2.0) pushed 2026-12-21: **this layer is being worked on right now** |
+| `#386` | `PROCONVE` | **19** | [bitfocus/companion-module-magewell-proconvert-decoder](https://github.com/bitfocus/companion-module-magewell-proconvert-decoder) | 1★ | 🔴 **PURE NOISE.** A Magewell **Pro Convert** video-decoder module; rows 2–3 are `proconvert-studio` and `proconverts`. **`PROCONVE` ⊂ `PROCONVErt`** — Brazil's forty-year-old emission programme is unsearchable, third prefix collision of this census |
+| `#387` | `远程排放` (remote emission) | **23** | [fighting41love/funNLP](https://github.com/fighting41love/funNLP) | **85 191★** | 🔴 **PURE NOISE, and the largest star count ever recorded in this census.** Rows 2–3 are a personal book list (27 650★) and x86 bare-metal examples (5 495★) — **general-purpose Chinese mega-collections, none about emissions.** ⚠️ **Mechanism DECLARED UNVERIFIED: plausibly substring matching over unsegmented CJK description text; not checked in bytes** |
+| `#388` | `Euro 7 emissions` | **2** | [bermufine/sports](https://github.com/bermufine/sports) | 28★ | 🔴 **PURE NOISE on the head row — a Real Madrid TV channel list (`Euro` + `7` as football).** 🟢 **But row 2 of 2 is the plane's entire EMEA supply:** `ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles`, 0★, ⛔ unlicensed. **A two-row token where the noise outranks the signal 28★ to 0★** |
+
+🥇🥇 **THREE OF THE EIGHT TOKENS FAIL BY THE SAME MECHANISM, AND IT IS NOW A LAW WITH A TEST.**
+`OBM ⊂ OBMan`, `PROCONVE ⊂ PROCONVErt`, and `pase 50`'s `ABS ⊂ ABStract` are one phenomenon: **a
+regulatory acronym is a PREFIX of a longer ordinary word.** 📌 **The test is free and takes one query:
+search the token and read whether the head rows share a longer stem. If they do, the token cannot be
+used and a longer phrase must be found before any count is quoted.** 🔴 **`education`'s `pase 108`
+reached the same law from the other side — a national-exam token that is a prefix of a common noun in
+another language. Two industries, two vocabularies, one mechanism: this is a FLEET-LEVEL property of
+GitHub search, not an automotive one.**
+
+🥇 **AND TWO GENUINELY NEW MECHANISMS, BOTH WORSE THAN A PREFIX BECAUSE NEITHER IS VISIBLE IN THE
+TOKEN.** `NOx` collides with **`-nox` = "no X server"**, an abbreviation from a different technical
+domain with no shared stem; `PEMS` collides with **`.pem`**, a file extension in the plural. 📌 **A
+prefix collision can be predicted by looking at the token. These two cannot: they require reading the
+head rows. Any census that reports a count without reading rows will report these two as supply.**
+
+🔵 **What the census says that the counts do not.** The three largest totals on this plane
+(`NOx` 11 555, `PEMS` 3 749, `OBM` 1 855 — **17 159 repositories between them**) contain, as far as
+eight head rows can show, **no artefact relevant to the duty at all**, while the two smallest
+(`OBD emissions` 19, `Euro 7 emissions` 2) contain **both** of the plane's non-Chinese on-function rows.
+📌 **Head precision is again inversely proportional to raw count (`pase 47`), now on a fifth plane.**
+
 ## 2026-12-22 (fortieth pass, pase 50 / `p1147`) — **the noise census finds that 3 of 7 head rows are pure homographs and that the Bee Movie script is back for a THIRD time, now at ★241 (up from the ★235 this KB recorded at `pase 47`).** Plus the first noise mechanism this KB has met that is a **DOMAIN** collision rather than a language one: `motorcycle ABS` returns **computer-science homework**, because `ABS` is a prefix of `abstract` and the canonical abstract-class exercise on Earth subclasses `Car` and `Motorcycle`. Series **`#374`–`#380`**, every head row read
 
 | # | Token | Total | Head row | ★ | Verdict |

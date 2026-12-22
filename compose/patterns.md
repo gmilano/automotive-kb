@@ -19,6 +19,104 @@ updated: 2026-12-22
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## P666 🆕 — The licence-path glob and the disagreement rule *(new, pase 51 — fleet-wide, and it is a correction to this KB's own instrument)*
+
+**The defect.** `pase 49` fixed the licence **adjudicator** (read the **title line**, because a licence
+body names its neighbours) and left the **path enumeration** at six conventional names. Measured this
+pass over 14 repositories: **3 disagreements with `gh api search/repositories` (21.4 %), and all 3 were
+REAL grants** — `Beldugan/car2026-constanta-rde` MIT at **`LICENSE-CODE.txt`**, `cedricp/ddt4all`
+GPL-3.0 at **`license.txt`** (lowercase *with* an extension), `uholeschak/ediabaslib` GPL-3.0 at
+**`license.md`**. All three errors ran toward **discarding a usable asset**, the same direction as every
+licence error in this KB since `§592.1`. 🥇 **The third was found by this gate, after a hand-chosen
+16-path probe had been written up as unresolved — which is the argument for the glob in one event.**
+
+**The recipe, and it is twenty lines of shell.**
+
+1. Probe a **wide, case-varied, extension-varied** set: `LICENSE*`, `licence*`, `LICENCE*`, `COPYING*`,
+   `LICENSE-CODE.txt`, `LICENSE-MIT`, `MIT-LICENSE`, `gpl-3.0.txt`, each against the **real default
+   branch** from `git ls-remote --symref` (never an assumed `main`).
+2. Adjudicate the first hit by its **title line** (`P656`).
+3. **Compare with the API record and treat a mismatch as a signal to probe further, not as a contest.**
+   API names a grant + no file ⇒ keep probing, then declare `unresolved` if still nothing.
+   File found + API says `NONE` ⇒ trust the file.
+4. If the README names a **second** grant for a different artefact class (data vs code), record a
+   `P657` two-grant row rather than one licence.
+
+**Wired in:** `compose/code/p1148-path-gate/auditoria.sh`, gate 8. It ran before this pass's commit and
+printed its disagreements, which are declared in `§608` and `G1148-6`. 🔧 **Every industry in the fleet
+that byte-reads licences should adopt gate 8; the defect is in the method, not in automotive.**
+
+## P667 🆕 — The instrument-OBJECT check *(new, pase 51 — six lines on top of `P663`, and it is the sellable form of `N455`)*
+
+`P663` (pase 50) asks whether the document a client cites **contains** the duty. **This pass found the
+next question: what KIND OF THING does the duty regulate?** On one plane, under one popular name
+("on-board diagnostics"), four regions regulate four different objects:
+
+| Object | Instrument | What an engagement must deliver |
+| --- | --- | --- |
+| A **flag** | 13 CCR 1968.2 (NA, 1996 MY) | Malfunction detection + telltale; **no emission figure at all** |
+| A **number** | Impl. Reg. (EU) 2025/1707 (EMEA, 29 Nov 2026) | Quantified exceedance at **≥ 2.5 ×** the limit, warning at **1,400 km**, inducement past **2,400 km** |
+| A **stream** | GB 17691-2018 Annex Q + HJ 1239 (APAC, 2018) | TCP endpoint, **≤ 10 s** data stream, **≥ 1/24 h** OBD, four-tier platform |
+| A **forward reference** | CONAMA 492/2018 → *OBD Br3*, unissued (LATAM) | **Nothing yet** — conformity to CONAMA 418/2009 (OBD Br2) until it is written |
+
+**Deliverable:** a two-page opinion per market stating the object, the instrument, the date, and what the
+client's existing compliance does and does not discharge. 🔧 **Price it as an assessment. It is the
+cheapest artefact in this KB and it is the one that stops a mis-sold conformity programme.**
+
+## P668 🆕 — The HJ 1239 conformance bench *(new, pase 51 — APAC, and the ONLY region on this plane where a studio starts from open code)*
+
+**Stack, all URL-probed and licence byte-read this pass:**
+`darkinno-tech/hj1239-go-sdk` (**MIT**, both protocol sides of HJ 1239.3-2021) as the codec ·
+`xiaowu-iot/wusim` (**Apache-2.0**, pushed 2026-12-17) as the device simulator and throwaway platform
+(`wusim-core platform --port 7808`) · `xiaowu-iot/iot-protocols` (**Apache-2.0**) for `JT/T 808` and
+`JT/T 1078` when the same terminal carries them · `gaochundong/gbprotocol` (**MIT**, 67★) as the
+**standards map only** — 🔴 **its README disclaims practical significance, so it documents, it does not
+implement** (`§609`).
+
+**Wiring.** `hj1239-go-sdk` encodes a terminal-side packet → `wusim`'s built-in platform receives it →
+assert field-by-field against **HJ 1239.3-2021 §4** → flip to platform-side (**§5**) and replay toward
+the client's enterprise platform. **The gap to build is the enterprise platform itself**: ingest,
+retention, the 10-second cadence, the 24-hour OBD cadence, and the national-platform forwarding contract.
+⚠️ **`wusim` marks `HJ 1239` at `v0.3` and the library it delegates to carries `HJ 212`, not `HJ 1239` —
+so the simulator is a bench, not yet a conformance tool. Say that in the SOW.**
+🔵 **Licence posture: MIT + Apache-2.0 throughout. This is quotable as build-on-open-source.**
+
+## P669 🆕 — The Euro 7 OBM counter twin *(new, pase 51 — EMEA, and there is NO base layer: price it as BUILD)*
+
+**The duty.** Impl. Reg. (EU) **2025/1707**, in force for new M1/N1 types since **29 Nov 2026**. The
+regulated object is **accumulated STATE**, not a measurement: `Error` status at **≥ 2.5 ×** the limit, a
+persistent warning at **1,400 km** of the warning-distance counter, **inducement** on the next trip past
+**2,400 km**. ⚠️ All three figures are **secondary** in this KB (`G1148-2`) — confirm against the Official
+Journal before contracting.
+
+**Why there is nothing to start from.** Zero repositories implement it; the single repository that names
+Euro 7 is unlicensed and 0★; the regulator's own simulator (`JRCSTU/CO2MPAS-TA`, **EUPL-1.1**) is
+reciprocal, unpushed since 2023 and **lost two stars** in the month the regulation applied.
+
+**What to build:** a **counter twin** — a service that mirrors the vehicle's OBM counters off-board from
+whatever the ECU exposes, reconstructs warning and inducement state, and produces the evidence pack a
+type-approval or a fleet audit asks for. Calibrate it against a real dataset:
+`Beldugan/car2026-constanta-rde` (**MIT** code, **CC BY 4.0** data, 1 Hz RDE traces, Willans chain,
+SUMO/HBEFA4 scenarios) is the only permissive model-grade asset on the layer. 🔴 **Keep the EUPL tools
+behind a process boundary; keep the 28 %/75 % sensor-tolerance figure in the risk section, because the
+trigger is 2.5 × and the instrument's own spread reaches 0.75 ×.**
+
+## P670 🆕 — The OBD Br3 watching brief *(new, pase 51 — LATAM, and refusing to call it conformity IS the product)*
+
+**CONAMA 492/2018** requires IBAMA to publish **OBD Br3** and provides that, until it exists, **L7/L8
+vehicles meet OBD Br2 (CONAMA 418/2009)**. So the newest Brazilian emission phase is monitored to a
+seventeen-year-old specification **by the text of the instrument itself** (`N460`). ⚠️ **L8's start date
+conflicts across three sources** (1 Jan 2024 · Jan 2025 in stages to 2031 · a 2019/2031 phase-in);
+agreed figures are **2 × the laboratory limit in 2025–2026** and **1.5 × from 2027**.
+
+**Deliverable, in two parts.** (1) An **OBD Br2 fallback inventory**: what the client's current fleet
+already satisfies under CONAMA 418/2009, built on the permissive diagnostics layer. (2) A **watching
+brief** on the IBAMA publication, with the delta analysis pre-agreed so the client can act the week it
+appears. 🔴 **Explicitly NOT a conformity claim — the conformity target does not exist.** 🔧 **A vendor
+selling "OBD Br3 readiness" in 2026 is selling readiness for an unwritten document, and saying so is
+worth more to the client than the roadmap. `PROCONVE` as a search token is unusable (`#386`): it is a
+prefix of `PROCONVErt` and returns video decoders.**
+
 ## P661 🆕 — The VSS L-category overlay *(new, pase 50 — the cheapest platform gap this KB has mapped, and it is specification work)*
 
 **The gap.** Every vehicle-signal asset this KB has banked over 39 passes — COVESA **VSS**, uProtocol,

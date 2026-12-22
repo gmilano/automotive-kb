@@ -26,6 +26,61 @@ updated: 2026-12-22
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 🏁 New on 2026-12-22 (**forty-first pass**, pase 51 / `p1148`) — the **mandated on-board emission monitoring (OBM)** plane: **the first plane in this KB where the regulated quantity has a complete, permissive, conforming open implementation — and it is on the OLDEST and LEAST strict of the four regional instruments, because that one is the only one with a published wire format**
+
+> **Verification method this pass:** every URL probed with **`git ls-remote --symref`** (liveness +
+> default branch; 9/9 live, invented control `gmilano/repo-inventado-control-p1148` **dead**); every
+> licence **byte-read** from `raw.githubusercontent.com` and reported with **size + `sha256_12` + title
+> line**; stars, forks and `pushed_at` from `gh api -X GET search/repositories`. **Gate 8 of this pass's
+> audit re-probed all 26 added slugs with an 18-path list and reported ZERO API/file disagreements.**
+> 🔴 **`curl -sI https://github.com/<repo>` returned HTTP 403 for two real names AND for the invented
+> control, so the fleet prompt's `curl -sI` step was SUBSTITUTED, not performed** (`G1148-1`, third
+> consecutive pass).
+> 🔴 **New this pass — the probe list itself was the defect (`§608`).** A six-path read reported *"no
+> licence"* on **3 of 14** repositories whose API record names one; **2 of the 3 had a real grant** at
+> `LICENSE-CODE.txt` and at `license.txt`. **The rows below were re-probed with 16 paths.**
+
+### 🥇🥇🥇 THE HEADLINE — ZERO FOR THE NEWEST DUTY, ONE MIT IMPLEMENTATION FOR THE OLDEST
+
+`Euro 7` OBM (Impl. Reg. (EU) **2025/1707**, in force for new M1/N1 types since **29 Nov 2026**) returns
+**zero** implementations: `inducement emissions` **0**, `emission malfunction indicator` **0**,
+`NOx control diagnostic` **1** (0★, unlicensed). China's **GB 17691-2018 Annex Q** / **HJ 1239.3-2021**
+returns a **complete MIT SDK for both protocol sides**. 📌 **The ranking signal on this plane is neither
+stars nor recency: it is whether the instrument published a FORMAT.**
+
+### The artefact tier — 9 rows, every URL probed live, every licence byte-read or its absence verified on 16 paths
+
+| Artefact | Repo | Licence (byte-read) | ★ / forks | Pushed | Verdict |
+| --- | --- | --- | --- | --- | --- |
+| **Go SDK for HJ 1239.3-2021** — the binary protocol of China's heavy-duty remote emission supervision system, **both** vehicle terminal (§4) and enterprise platform (§5); TCP/IP, big-endian, BCC (XOR) checksum; names **GB 17691-2018 Annex Q** upstream; `v1.0.0`, Go ≥ 1.21 | [darkinno-tech/hj1239-go-sdk](https://github.com/darkinno-tech/hj1239-go-sdk) | **MIT**, 1,065 B, `266d4fce30c5` | 0 / 0 | 2026-08-28 | 🥇🥇🥇 **THE ROW OF THE PASS. The only complete, permissive implementation of a regulated emission-monitoring quantity this KB has found in 51 passes — at 0★.** `P1148-2` refuted here |
+| **Chinese national-standard map** — GB 17691 Annex Q, **GB 32960**, JT/T 808 / 809 / 1078 / 905, GB 19056 and five provincial active-safety standards, each with version-compatibility notes | [gaochundong/gbprotocol](https://github.com/gaochundong/gbprotocol) | **MIT**, 1,067 B, `426d35ac4a5e` | **67 / 34** | 2022-11-16 | 🥇 **The star ceiling of the plane, and the best MAP of it.** 🔴 **Its README disclaims its own fitness — *"only for recording and study … no responsibility accepted"* (`§609`). Grant ≠ warranty; cite it as documentation, never as an implementation** |
+| **Vehicle-device simulator** — talks real protocols to a real platform with no hardware: `JT/T 808` (2011/2013/2019), `JT/T 1078` A/V, `GB/T 32960` EV telemetry ✅ · **`HJ 1239` at `v0.3`** · `GB/T 19056` at `v0.3`; bulk device generation, auto-replies, CI green | [xiaowu-iot/wusim](https://github.com/xiaowu-iot/wusim) | **Apache-2.0**, 11,358 B, `cfc7749b96f6` | 10 / 7 | **2026-12-17** | 🥇 **The most actively maintained artefact on the plane and the most honest.** It labels the emission protocol **incomplete itself** (`§610`) — which is why it is a bench, not a conformance tool, today |
+| **Protocol codec library** — pure Java + Netty, JDK 8; the encoder/decoder `wusim` delegates to | [xiaowu-iot/iot-protocols](https://github.com/xiaowu-iot/iot-protocols) | **Apache-2.0**, 11,358 B, `cfc7749b96f6` — **byte-identical to `wusim`'s** | 2 / 0 | **2026-12-17** | 🔵 **Same-estate confirmation by digest.** 🔴 **Its own description lists `HJ 212` (stationary sources), NOT `HJ 1239` — the delegation chain corroborates the `v0.3` label rather than contradicting it** |
+| **Real-driving-emissions dataset + consumption model** — 1 Hz traces from Constanța (Romania), Willans calibration, out-of-sample check, EV energy balance, SUMO/**HBEFA4** scenarios; positions withheld for privacy; CAR2026 paper | [Beldugan/car2026-constanta-rde](https://github.com/Beldugan/car2026-constanta-rde) | **MIT** for `code/` — `LICENSE-CODE.txt`, 1,084 B, `ca016f5be5b7`; **data CC BY 4.0** (README only, no file) | 0 / 0 | 2026-09-29 | 🥇 **The only new EMEA artefact, and a `P657` two-grant row reproduced on a new plane.** 🔴 **A six-path probe called this "no licence" — it is the repository that exposed `§608`** |
+| **Euro 7 compliance & risk modelling** — the only repository on Earth that names the regulation | [ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles](https://github.com/ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles) | ⛔ **NO licence file — 14 paths probed** (API also reports none) | 0 / 0 | 2026-04-06 | 🔴 **Live, on-topic, ungranted and three days short of nine months stale.** The whole EMEA open supply for a duty now in force |
+| **Remote-monitoring terminal monitor** — `gb17691` + `gb32960` + `jt808` in one process | [lwp001/carmonitor](https://github.com/lwp001/carmonitor) | ⛔ **NO licence file — 16 paths** | 1 / 0 | 2023-06-14 | 🔵 **On-function and ungranted.** Cannot enter a paid engagement whatever its merit |
+| **Diesel aftertreatment fault diagnostics** — monitors the SCR/DPF chain analytically | [Glitchfing/EmissionGuard-Intelligent-Diesel-Emission-Control-Fault-Diagnostics](https://github.com/Glitchfing/EmissionGuard-Intelligent-Diesel-Emission-Control-Fault-Diagnostics) | ⛔ **NO licence file — 16 paths** | 0 / 0 | **2026-12-11** | 🔵 **Eleven days old and the closest thing to an OBM analytics layer on the plane.** Ungranted |
+| **EU type-approving simulator** — NEDC CO₂ from WLTP; the regulator's own code | [JRCSTU/CO2MPAS-TA](https://github.com/JRCSTU/CO2MPAS-TA) | ⚠️ **EUPL-1.1** (held since `pase 34`, 13,141 B `ea41d0dab8c7`) | **25** / 13 | 2023-11-15 | ⏸ **CARRIED, and re-measured: 27★ → 25★.** Reciprocal licence, unpushed since 2023, **losing stars in the month Euro 7 came into force** (`N462`) |
+
+**Counts, stated plainly: 9 rows. 5 permissive** (3 × MIT, 2 × Apache-2.0), **1 reciprocal** (EUPL-1.1,
+carried), **3 with no licence file at all**. **Star ceiling 67★; the one complete implementation of the
+regulated quantity has 0★ and 0 forks.** 🔴 **Not one row implements the EMEA duty.**
+
+### Rows found and NOT carried, with the reason
+
+- [`lwp001/gb17691_rs`](https://github.com/lwp001/gb17691_rs) — live, ⛔ no licence, **0★**, and its own
+  description says *"learn rust"*. **A learning exercise, recorded not tabled.**
+- [`yueting1129/process_hbefa.py`](https://github.com/yueting1129/process_hbefa.py) — live, ⛔ no licence,
+  0★. HBEFA emission-factor post-processing; **a script, not an artefact.**
+- [`jgamblin/CarHackingTools`](https://github.com/jgamblin/CarHackingTools) — **MIT**, 986★, but an
+  installer for CAN reverse-engineering tooling: **off-function for a monitoring duty and adjacent to the
+  `G1087-8` exclusion. Recorded, not tabled, and the reason is written down so the next pass does not
+  "discover" it.**
+- `uholeschak/ediabaslib` — **GPL-3.0**, byte-read at **`license.md`** (34,627 B, `f2f55d3c6f0c`), 987★.
+  **Off-function** (a BMW/VAG EDIABAS interpreter, not an emission monitor), so recorded and not tabled —
+  but its grant is now READ rather than asserted. 🥇 **It was found by `p1148-path-gate`'s 18-path list
+  after 16 hand-chosen paths had failed, which is why `G1148-6` opened and closed inside one pass.**
+
 ## 🏍️ New on 2026-12-22 (**fortieth pass**, pase 50 / `p1147`) — the **mandated powered-two-wheeler (L-category) braking** plane: **the first plane in this KB where the instrument everybody names does not contain the duty at all** — UN R78 and UN GTR No. 3 do **not** require ABS, FMVSS No. 122 only regulates ABS **if it is already fitted**, and the duty lives in a different instrument in each of the two regions that have one
 
 **Why this plane.** `pase` 40–49 scoped every duty to **M and N** categories. In doing so this KB has

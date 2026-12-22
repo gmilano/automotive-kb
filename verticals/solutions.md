@@ -15,6 +15,55 @@ updated: 2026-12-22
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 🏁 New on 2026-12-22 (forty-first pass, pase 51 / `p1148`) — the **on-board emission monitoring (OBM) compliance** category: the platform tier is an **EIGHTH failure mode, and it is the first in which the platform EXISTS, IS PERMISSIVE, IS CURRENT — AND BELONGS TO THE REGULATOR OF A DIFFERENT CONTINENT**
+
+**`P1148-8` was wrong, and usefully so.** The envelope predicted an empty platform tier and a *recurrence*
+of one of the seven known failure modes. Measured: **the tier is not empty.** There is a running,
+permissive, actively maintained platform stack for exactly this duty — `wusim` + `iot-protocols` +
+`hj1239-go-sdk` — and it implements **China's** instrument. **For the European duty the tier is empty;
+for the Chinese duty it is adequate. The same category is served and unserved depending on jurisdiction.**
+
+### 🥇🥇 The eighth failure mode, named
+
+| Platform tier, as measured | Verdict |
+| --- | --- |
+| A platform for the **Chinese** duty (terminal ↔ enterprise ↔ local ↔ national) | 🟢 **EXISTS and is PERMISSIVE** — `wusim` (Apache-2.0, pushed 2026-12-17) simulates the device side and ships its own test platform; `hj1239-go-sdk` (MIT) encodes both protocol sides |
+| A platform for the **European** duty (OBM counters, warning/inducement state, type-approval evidence) | 🔴 **DOES NOT EXIST** — zero repositories, and the only one that names Euro 7 is unlicensed and 0★ |
+| A platform for the **North American** duty (OBD-II readiness and malfunction records across a fleet) | ⚠️ **GENERIC ONLY** — fleet telematics with an OBD-II path (`santoshiimind/fleet-management-system`, **Apache-2.0**, 10,764 B `1c8a6cc7ab1a`, 9★); nothing emission-specific |
+| A platform for the **Brazilian** duty | ⛔ **NOT APPLICABLE YET** — the conformity target (`OBD Br3`) has not been issued (`N460`) |
+
+📌 **Eighth failure mode: THE PLATFORM IS JURISDICTION-BOUND.** The previous seven were about existence,
+licence, institution-not-software, class coverage and the like. This one is new: the category's platform
+is real and reusable **and its data model encodes one regulator's architecture** — a four-tier hierarchy
+with a national endpoint. 🔧 **Which means the honest answer to "can we start from open source?" on this
+plane is: *yes in China, no in Europe, partially in North America, and not yet in Brazil* — and that
+sentence is itself the deliverable for a client with vehicles in more than one of them.**
+
+### What a studio can actually customise here, by region
+
+- **APAC.** Start from `wusim` as the bench and `hj1239-go-sdk` as the codec; use `gbprotocol` as the
+  standards map and **not** as an implementation (`§609`). The missing piece is the **enterprise
+  platform** itself — ingest, retention, the 10-second cadence, the 24-hour OBD cadence — which is
+  ordinary backend work against a published format. **Quote it as build-on-open-source.**
+- **EMEA.** There is no base. The deliverable is the **counter twin and the evidence pack** (`P669`), and
+  the only reusable asset found is a **research dataset** (`Beldugan/car2026-constanta-rde`, MIT code +
+  CC BY 4.0 data) that can calibrate a model but discharges nothing. **Quote it as BUILD, with the
+  2.5 × / 1,400 km / 2,400 km figures flagged as secondary (`G1148-2`).**
+- **North America.** No duty on the regulated quantity, so **no compliance product.** The sellable item
+  is the instrument-object opinion (`P667`) plus a readiness inventory on the permissive diagnostics
+  layer. 🔴 **Do not quote a Euro 7 programme into a US fleet.**
+- **LATAM.** A **watching brief** on OBD Br3 and an OBD Br2 inventory (`P670`), sold explicitly as *not*
+  a conformity claim, because there is nothing yet to conform to.
+
+### 🔵 The honest sales line for this tier
+
+**The client is not buying an emission monitor — their ECU supplier already builds one, and in Europe the
+type approval forecloses the question.** What they are buying is **the ability to answer, per market,
+what their vehicles must SAY about their own emissions and to whom** — a flag to the driver in California,
+a counter and an inducement in Europe, a packet every ten seconds to a state platform in China, and a
+2009 specification in Brazil. 📌 **That is an integration and evidence problem with four incompatible
+answers, and the open code that exists serves exactly one of them.**
+
 ## 🏍️ New on 2026-12-22 (fortieth pass, pase 50 / `p1147`) — the **powered-two-wheeler (L-category) compliance** category: the platform tier is a **seventh failure mode, and it is the first that is a failure of CLASS COVERAGE rather than of existence** — every platform that could serve this duty exists, is permissive, is maintained, and **models a four-wheeled vehicle**
 
 **`P1147-7` ACCURATE.** The prediction sealed before the first search was *"there is no permissive

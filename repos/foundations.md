@@ -23,6 +23,52 @@ updated: 2026-12-22
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 🏁 Added 2026-12-22 (**forty-first pass**, pase 51 / `p1148`) — **Layer AX: the emission-self-report substrate.** The layer **exists, is permissive and is actively pushed — and it is attached to the WRONG REGION's duty.** Every permissive member implements a **Chinese telemetry protocol**; nothing implements the European duty that came into force 23 days ago; and the layer's star order runs **opposite** to its usability for the third plane running
+
+> **Verification (2026-12-22):** liveness and default branch via `git ls-remote --symref`; licences
+> **byte-read** from `raw.githubusercontent.com` with size + `sha256_12` + title line; metadata from
+> `gh api -X GET search/repositories`. 🔴 **`curl -sI` on `github.com` is 403 for real and invented names
+> alike (`G1148-1`) and was substituted, not skipped.** 🔴 **The six-path licence probe used since
+> `pase 49` MISSED 3 real grants across this pass** (`LICENSE-CODE.txt`, `license.txt`); the rows below were
+> re-probed with **16** paths and `§608` records the defect.
+
+### Tier 1 — the protocol tier (the only tier that implements a regulated quantity)
+
+| Repo | Licence (byte-read) | ★ / f | Pushed | What it gives you |
+| --- | --- | --- | --- | --- |
+| [darkinno-tech/hj1239-go-sdk](https://github.com/darkinno-tech/hj1239-go-sdk) | **MIT**, 1,065 B, `266d4fce30c5` | 0 / 0 | 2026-08-28 | **HJ 1239.3-2021 encode/decode, terminal §4 + platform §5**, TCP/IP, big-endian, BCC checksum. **The base. `go get …@v1.0.0`** |
+| [xiaowu-iot/iot-protocols](https://github.com/xiaowu-iot/iot-protocols) | **Apache-2.0**, 11,358 B, `cfc7749b96f6` | 2 / 0 | **2026-12-17** | Java + Netty codecs for `JT/T 808`, `JT/T 1078`, **`HJ 212`**, SLP, JDK 8. 🔴 **`HJ 212` is the stationary-source protocol — this library does NOT yet carry `HJ 1239`** |
+| [xiaowu-iot/wusim](https://github.com/xiaowu-iot/wusim) | **Apache-2.0**, 11,358 B, `cfc7749b96f6` (byte-identical to the above) | 10 / 7 | **2026-12-17** | The bench: bulk simulated devices, auto-replies, a built-in platform on `--port 7808`. **`HJ 1239` at `v0.3` by the project's own table** |
+| [gaochundong/gbprotocol](https://github.com/gaochundong/gbprotocol) | **MIT**, 1,067 B, `426d35ac4a5e` | **67 / 34** | 2022-11-16 | The **map**: GB 17691 Annex Q, GB 32960, JT/T 808/809/1078/905, GB 19056, five provincial standards, with version-compatibility notes. 🔴 **README disclaims fitness** |
+| [lwp001/carmonitor](https://github.com/lwp001/carmonitor) | ⛔ **none, 16 paths** | 1 / 0 | 2023-06-14 | `gb17691` + `gb32960` + `jt808` in one monitor. **Ungranted: read it, do not ship it** |
+
+### Tier 2 — the host tier (where an OBM reader would actually sit; permissive, large, and NOT emission-aware)
+
+| Repo | Licence (byte-read) | ★ | Pushed | Note |
+| --- | --- | --- | --- | --- |
+| [PowerBroker2/ELMduino](https://github.com/PowerBroker2/ELMduino) | **MIT**, `LICENSE.md`, 1,060 B, `ea196b62b06c` | **961** | 2025-05-20 | Arduino ELM327 client. 🆕 **New to this KB** |
+| [tronikos/elm327_obdii](https://github.com/tronikos/elm327_obdii) | **Apache-2.0**, 11,357 B, `c71d239df917` | 2 | **2026-12-19** | Python ELM327 reader. 🔵 **Digest `c71d239df917` is byte-identical to `santiquiroz/revscope`'s Apache-2.0 from `pase 50` — same-text confirmation across unrelated estates** |
+| [Wal33D/OBD-Droid](https://github.com/Wal33D/OBD-Droid) | **MIT** (held) | 37 | **2026-12-22** | Android OBD-II with an **emissions-test readiness** view — the closest held artefact to the NA duty |
+| [cedricp/ddt4all](https://github.com/cedricp/ddt4all) | ⚠️ **GPL-3.0**, `license.txt`, 35,147 B, `8ceb4b9ee5ad` | **2 005** | 2026-12-20 | Full ECU tooling. 🔴 **The grant was found only on the 9th path — this is the row that proved `§608`'s second case.** Reciprocal: keep behind a process boundary |
+
+### Tier 3 — the model tier (held since `pase 34`, re-measured today)
+
+[`JRCSTU/CO2MPAS-TA`](https://github.com/JRCSTU/CO2MPAS-TA) **EUPL-1.1** — **27★ → 25★**, unpushed since
+2023-11-15. [`JRCSTU/gearshift_calculation_tool`](https://github.com/JRCSTU/gearshift_calculation_tool)
+**EUPL-1.2**, 8★. [`ankostis/rdechecker`](https://github.com/ankostis/rdechecker) **EUPL-1.1**, 2★, 2017.
+🆕 [`Beldugan/car2026-constanta-rde`](https://github.com/Beldugan/car2026-constanta-rde) — **MIT code +
+CC BY 4.0 data**, the layer's **only permissive model row**, and the only one newer than three years.
+🔴 **`COPERT` returns 135 repositories and every head row is Italian `copert*` noise; `HBEFA` returns 2.
+The European emission-factor models remain off GitHub.**
+
+### 🔴 What this layer does NOT contain, stated as a count
+
+**Zero** implementations of Impl. Reg. (EU) **2025/1707**; **zero** OBM counter models; **zero** PEMS
+toolchains; **zero** OBD Br2/Br3 artefacts. 📌 **Six permissive bases on this layer and not one of them
+is pointed at the duty that is actually in force in Europe. The gap is not capability — `ELMduino` plus
+`hj1239-go-sdk` is most of a telemetry path — it is that nobody has written the counter logic, because
+the counter lives inside a type-approved ECU and there is nothing published to write against (`N456`).**
+
 ## 🏍️ Added 2026-12-22 (**fortieth pass**, pase 50 / `p1147`) — **Layer AW: the powered-two-wheeler (L-category) substrate.** The layer is **real, actively pushed and almost entirely hobbyist — and its TWO HIGHEST-STARRED MEMBERS CARRY NO LICENCE AT ALL.** Star rank and adoptability are **inversely** ordered on this layer, and the one library built for braking **test and validation** is archived, unlicensed and **thirteen years stale**
 
 **The layer in one line: 16 live repositories, 12 with a licence file and 4 without, and the 4 without

@@ -10,6 +10,215 @@ updated: 2026-12-22
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 🏁 What changed on 2026-12-22 — forty-first pass (pase 51 / `p1148`, the mandated **on-board monitoring of pollutant emissions (OBM)** plane: **four regions, four DIFFERENT regulated quantities under one name — a flag, a number, a stream, and a forward reference to a document that has not been written**)
+
+**The global shape in one line: North America regulates a MALFUNCTION FLAG and has since 1996, Europe
+started regulating a QUANTIFIED EXCEEDANCE twenty-three days ago, China has compelled a REAL-TIME
+TELEMETRY STREAM since 2018, and Brazil's instrument points at an OBD standard its own regulator has
+never issued — so "OBD compliant" is not a statement about emission monitoring in any two of them.**
+
+### 🥇🥇🥇 `§606` — THE TWENTIETH GATE TYPE: THE DUTY'S OBJECT IS A DIFFERENT KIND OF THING IN EACH REGION
+
+| Region | Instrument | What the vehicle must actually do | Since |
+| --- | --- | --- | --- |
+| **North America** | **13 CCR 1968.1** → **1968.2** (CARB OBD II; amd. 2009, 2012, 2013, 2021) | Light a **malfunction flag** when an emission-related component fails | **1996 MY** (1968.2 from 2004 MY) |
+| **EMEA** | Reg. (EU) **2024/1257** + Impl. Reg. (EU) **2025/1706** (main) and **2025/1707** (OBM) | Compute a **quantified exceedance** and run **distance counters** | **29 Nov 2026** (new M1/N1 types) |
+| **APAC** | **GB 17691-2018 Annex Q** + **HJ 1239.1-2021** (terminal) / **HJ 1239.3-2021** (protocol) | **Transmit** ECU, NOx-sensor and DPF data to a state platform | **2018** |
+| **LATAM** | **CONAMA 492/2018** (L7/L8) → *"OBD Br3"*, **unissued**; fallback **CONAMA 418/2009 (OBD Br2)** | Meet a **2009** OBD specification until a newer one exists | **forward reference** |
+
+📌 **Twentieth gate type, and the first that is a property of the duty's OBJECT rather than of its
+subject, party, moment, jurisdiction or instrument: a flag, a number, a stream, or a promise.**
+🔧 **Sales consequence, and it is the sharpest one this KB has produced on an emissions plane: a client
+with an OBD-II-compliant fleet in North America has satisfied *nothing* that Euro 7 asks for, and a
+client who ships the same ECU into China owes a TCP endpoint and a 10-second cadence that neither of the
+other two instruments mentions. The three duties do not compose and cannot be discharged by one build.**
+
+### 🥇🥇🥇 `§607` — `P1148-2` REFUTED: THE REGULATED QUANTITY *DOES* HAVE A CONFORMING OPEN IMPLEMENTATION, AND IT IS MIT — BUT ONLY ON THE CHINESE INSTRUMENT
+
+The envelope predicted **zero**, by analogy with `SOCE` (pase 38) and `R78 braking` (pase 50). Measured:
+
+- **Euro 7 OBM: zero.** `inducement emissions` → **0**, `emission malfunction indicator` → **0**,
+  `NOx control diagnostic` → **1** (a 0★ unlicensed diesel-aftertreatment analytics project).
+  The only repository on Earth that names the regulation is
+  [`ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles`](https://github.com/ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles)
+  — **0★, pushed 2026-04-06, ⛔ no licence file on 14 probed paths.**
+- **HJ 1239 / GB 17691 Annex Q: one complete MIT implementation.**
+  [`darkinno-tech/hj1239-go-sdk`](https://github.com/darkinno-tech/hj1239-go-sdk) — **MIT** (1,065 B,
+  `266d4fce30c5`), 0★, pushed **2026-08-28**, Go ≥1.21, tagged `v1.0.0`. It implements the binary
+  protocol of **HJ 1239.3-2021** for **both** the vehicle terminal (§4) and the enterprise platform (§5)
+  — TCP/IP, big-endian, BCC (XOR) checksum — and names **GB 17691-2018 Annex Q** as its upstream.
+
+🥇 **The law that explains the asymmetry is already in this KB and it reproduces exactly.**
+`compose/patterns.md`'s cross-cutting lesson — *"the published format is the moat, and only a format
+invites open source"* — predicts this result and no other: **an off-board protocol has a wire format to
+implement; an on-board flag lives inside an ECU and offers nothing to build against.** ⇒ 📌 **`51-L1`:
+open supply on a regulated plane tracks the INTERFACE, not the DUTY. The newest, strictest and
+best-funded instrument of the four has zero open supply, and the eight-year-old one has three
+repositories, two of them permissive, because it is the only one with a socket.**
+
+### 🥇🥇🥇 `§608` — A CORRECTION TO THIS KB'S OWN LICENCE INSTRUMENT: THE WEAK LINK IS THE PATH LIST, AND IT UNDER-REPORTS
+
+`pase 49` (`§592`) established that the licence **adjudicator** was the defect, not the channel, and
+adopted the title-line read from `raw.githubusercontent.com`. **This pass found the next link down.**
+
+| Repo | `gh api search/repositories` | 6-path byte-read | Truth, after probing further |
+| --- | --- | --- | --- |
+| [`Beldugan/car2026-constanta-rde`](https://github.com/Beldugan/car2026-constanta-rde) | **MIT** | 🔴 *"no licence"* | 🟢 **MIT, real** — `LICENSE-CODE.txt` (1,084 B, `ca016f5be5b7`, *"Copyright (c) 2026 A M Beldugan and co-authors"*), found on the **15th** path |
+| [`cedricp/ddt4all`](https://github.com/cedricp/ddt4all) | **GPL-3.0** | 🔴 *"no licence"* | 🟢 **GPL-3.0, real** — `license.txt` (35,147 B, `8ceb4b9ee5ad`), lowercase **with an extension** |
+| [`uholeschak/ediabaslib`](https://github.com/uholeschak/ediabaslib) | **GPL-3.0** | 🔴 *"no licence"* | 🟢 **GPL-3.0, real** — `license.md` (34,627 B, `f2f55d3c6f0c`, title line *"GPLv3 / GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"*), **found by the GATE and not by hand** |
+
+**Measured on this pass: 14 repositories byte-probed, 3 disagreements with the API (21.4 %), and
+`3 of 3` resolved to a REAL grant at a path no conventional list contains. Zero false API claims; every
+error was the FILE READ under-reporting.** 🔴 **The direction is the same direction every licence error in
+this KB has run since `§592.1`: toward discarding a usable asset.**
+🥇🥇🥇 **AND THE ORDER OF EVENTS IS THE RESULT.** Two of the three were resolved by hand; the third
+(`ediabaslib`) was written into this file as **unresolved after 16 hand-chosen paths** — and then
+`compose/code/p1148-path-gate/auditoria.sh`, run before the commit with an 18-path list, **found it at
+`license.md` and reported zero disagreements across all 26 added slugs**. 📌 **The gate written to encode
+the lesson paid on its first execution, against the very case its author had given up on — and the
+correction above was made because the gate contradicted the prose, not the other way round. A hand-built
+path list fails in the same way twice; this is the measurement that says so.**
+📌 **`51-L2`: `pase 49` fixed the adjudicator and left the ENUMERATION broken. A licence probe must be a
+case-insensitive glob (`LICEN[SC]E*`, `COPYING*`, `*LICENSE*`), and the API/file DISAGREEMENT must be
+treated as a signal to probe harder rather than as a contest to be won by one channel.**
+🔧 **Code written and executed this pass: `compose/code/p1148-path-gate/` — see `P666`.**
+
+⚠️ **MARKER-AS-DATA, resolved rather than carried: 6 candidates, 6 FALSE POSITIVES, inspected in bytes
+— and all six are the class `pase 50` named.** `verticals/solutions.md:1407` (`| Entry repo | … |`,
+`| Licence | … |`, `| Language | **Rust** … |`), `intel/trends.md:3927-3928` (`| Artefact | … |`,
+`| Licence | **MIT** | **LGPL-2.1** |`) and `intel/trends.md:5612-5614` (`| Platform | … |`,
+`| Agent | … |`) are **ROW LABELS in key-value tables**, where the first cell is a field name.
+**0 compiled as data.** 📌 **Fifth consecutive payment of this obligation across the fleet, and the
+candidate count rose from 5 to 6 purely because this pass's own tables added two more key-value rows.
+The detector is now reliably measuring its own false-positive class, which is an argument for narrowing
+it rather than for re-inspecting the same six rows every pass.**
+
+### 🥇🥇 `§609` — A 67★ MIT REPOSITORY THAT UN-GRANTS ITSELF IN ITS README
+
+[`gaochundong/gbprotocol`](https://github.com/gaochundong/gbprotocol) — **MIT** (1,067 B,
+`426d35ac4a5e`), **67★ / 34f**, pushed 2022-11-16 — is the documentation substrate of this whole plane:
+**GB 17691 Annex Q** (remote emission management terminal), **GB 32960** (EV remote service), **JT/T
+808 / 809 / 1078 / 905**, **GB 19056** (driving recorder) and five provincial active-safety standards,
+each with its version-compatibility notes. Its first README line reads
+**「暂时仅供记录和学习使用，并无实际意义，概不负责」** — *"for the time being this is only for recording
+and study, it has no practical significance, and no responsibility is accepted."*
+📌 **The licence grants and the README disclaims, and they are not the same instrument: the MIT grant is
+what a lawyer reads and the disclaimer is what an engineer must read. Recording only one of the two is
+how a KB row becomes a wrong promise.** 🔵 **Usable as a MAP of the standards, not as an implementation.**
+
+### 🥇🥇 `§610` — THE HONEST STATUS COLUMN, AND THE DELEGATION CHAIN THAT CONFIRMS IT
+
+[`xiaowu-iot/wusim`](https://github.com/xiaowu-iot/wusim) — **Apache-2.0** (11,358 B, `cfc7749b96f6`),
+**10★ / 7f**, pushed **2026-12-17**, CI badge green — is a cross-platform vehicle-device simulator that
+talks real protocols to a real platform. **Its own protocol table marks `JT/T 808`, `JT/T 1078` and
+`GB/T 32960` ✅ and `HJ 1239` at `v0.3`.** Its codecs are delegated to
+[`xiaowu-iot/iot-protocols`](https://github.com/xiaowu-iot/iot-protocols) — **Apache-2.0, 11,358 B,
+`cfc7749b96f6`, BYTE-IDENTICAL licence file to `wusim`'s**, ★2, pure Java + Netty, JDK 8 — **whose own
+description lists `HJ 212`, the STATIONARY-SOURCE monitoring protocol, and not `HJ 1239`.**
+📌 **Reading the status column and then the delegation chain is what stopped a wrong row being written
+here: the simulator does not yet speak the emission protocol, it says so, and the library it stands on
+confirms it. A project that labels its own incompleteness is more trustworthy than one that does not,
+and this KB should start treating a `v0.3` marker as evidence rather than as noise.**
+
+### 🔵 `§611` — MARKET SIZE: THE DISPERSION IS UNCHANGED FOR THE THIRD CONSECUTIVE PASS
+
+Collected this pass: **USD 20.31 bn** (2026 → USD 60.43 bn by 2032), **USD 6.19 bn**, **USD 5.8 bn**,
+**≈ USD 7.3 bn for Europe alone**, **USD 4.99 bn (2025)** with North America at **37.16 %** / **37.2 %**
+and **39.7 %** of 2025 revenue by different firms. **These are the same figures, from the same spread, as
+`pase 49` (`§595`) and `pase 50` (`§600`).** 📌 **Three consecutive passes at an identical dispersion over
+a closed year is not volatility; it is a DEFINITION disagreement, and it is stable.** 🟢 **The adoption
+numbers remain the trustworthy ones: PwC records AI use across the automotive value chain rising from
+47 % of companies today to 72 % by 2030, > USD 80 bn of AI investment announced 2021-2025 and ≈ USD 30 bn
+more committed in early 2026.**
+
+### 🔴🔴 `§612` — THE GENERIC LEGS DO NOT MERELY GO STALE; THEY RE-PUBLISH ERRORS THIS KB HAS ALREADY REFUTED IN BYTES
+
+`P1148-0` **ACCURATE for the 52nd consecutive fleet pass** — the four mandated prose legs returned
+`commaai/openpilot`, `sunnypilot`, `CarDash`, COVESA, Eclipse LMOS, Krayin, Huly, Odoo and ERPNext, i.e.
+**the standing inventory**, plus directory listicles. 🔴 **But leg 3 did something worse than repeat
+itself: it returned `Huly` as *"fully open-source under the Apache License 2.0"* and `Odoo` as *"GPL
+v3"*. This KB byte-read both at `pase 49`: Huly is **EPL-2.0** and Odoo is **LGPL-3.0** (`§592.1`,
+`§593`).** 📌 **`51-L3`: the prose channel is not a stale cache, it is a channel that reproduces
+corrected errors — and both of today's reproductions run in the direction `§592.1` named, one toward a
+more permissive grant than the file says and one toward a less permissive one. A KB that re-ingests this
+channel without the byte-read would regress to its own prior errors.**
+
+### 🔴 `§613` — WHAT THIS PASS COULD NOT REACH
+
+- **`G1148-1`** 🔴 **`curl -sI` against `github.com` is BLIND — HTTP 403 for `commaai/openpilot`, for
+  `darkinno-tech/hj1239-go-sdk` AND for the invented control `gmilano/repo-inventado-control-p1148`.**
+  Substituted with `git ls-remote` (9/9 live, control **dead**). **Third consecutive pass. `P1148-10`
+  ACCURATE.** The fleet prompt's `curl -sI` step was replaced, not skipped, and this says so.
+- **`G1148-2`** 🔴 **`eur-lex.europa.eu` and `data.europa.eu` are both DNS-dead from this session**
+  (39th consecutive pass for EUR-Lex), and so is the trade-press host that carried the OBM summary.
+  **The `2.5 ×` error threshold, the `1,400 km` warning counter and the `2,400 km` inducement counter of
+  Impl. Reg. (EU) 2025/1707 therefore rest on SECONDARY sources and an EUR-Lex excerpt quoted by a
+  search result — not on the Official Journal text.** ⚠️ Confirm before client use.
+- **`G1148-3`** ⚠️ **`HJ 1239.1-2021` and `HJ 1239.3-2021` were not read first-hand.** The 10-second
+  data-stream cadence, the 24-hour OBD cadence and the four-tier platform architecture come from the
+  standard's own PDF as quoted by the search channel plus an ICCT policy update; `mee.gov.cn` was not
+  opened from this session.
+- **`G1148-4`** ⚠️ **The US FEDERAL side is unread.** 40 CFR 86.1806 / EPA's adoption of OBD II was not
+  located; the North American row rests on CARB documents only. **Canada and Mexico produced nothing on
+  this plane** (`NOM-044` → 0 repositories, no instrument located) and are carried.
+- **`G1148-5`** ⚠️ **Brazil's L8 start date is in CONFLICT across three sources** — 1 Jan 2024, Jan 2025,
+  and a TransportPolicy phase-in of Jan 2019 (light passenger) / Jan 2031 (light commercial). **Shown,
+  not resolved**, per this file's standing rule.
+- **`G1148-6`** 🟢 **PAID WITHIN THE PASS.** `uholeschak/ediabaslib`'s grant was not located by 16
+  hand-chosen paths and **was** located by the gate's 18-path list at **`license.md`** (34,627 B,
+  `f2f55d3c6f0c`, **GPL-3.0**, title-line read). Opened and closed in the same pass, and the closing
+  instrument was code rather than another guess (`§608`).
+- **`G1148-7`** 🔴 **No repository on this plane was EXECUTED — 33rd consecutive pass. It is policy.**
+  Licence files and READMEs were fetched and read; no cloned code was run.
+- **`G1148-8`** 🔵 **`G1087-8` (anti-theft / immobiliser, `UN R161` / `UN R162`) REAFFIRMED and NOT
+  paid**, for the reason published at `pase 44`. `P1148-8` **ACCURATE**. Held, and reported as held.
+- **`G1148-9`** 🔴 **`G1147-10` STILL OPEN: `intel/market.md` carries TWO `## Opportunities by region`
+  headings.** `P1148-9` **ACCURATE**. Merging ~2,100 lines of regional content is destructive and is
+  still not an unattended pass's call; **all four of this pass's regional entries are in the LIVE
+  (first) block**, asserted in code by `compose/code/p1148-path-gate/auditoria.sh`.
+- **`G1148-10`** 🆕 ⚠️ **AN ENTIRE PROTOCOL FAMILY IS ABSENT FROM 50 PASSES.** Measured on the eight
+  content files before this pass wrote anything: **`GB 32960` → 0, `GB32960` → 0, `JT808` → 0,
+  `JT/T 808` → 0.** China's EV remote-service standard and the road-transport telematics standards that
+  carry it are the single largest unworked substrate this KB has found. **Nominated for pase 52.**
+
+### 🎯 `§614` — SCORECARD OF THE SEALED ENVELOPE (`compose/predictions_pase51.md`, 6,833 B, `sha256_12 d5a61370626e`, sealed 2026-12-22T12:36:46Z, re-verified byte-identical at close)
+
+**10 ACCURATE · 1 REFUTED OUTRIGHT · 2 PARTLY REFUTED · 2 RESOLVED AT CLOSE.**
+
+| # | Claim | Outcome |
+| --- | --- | --- |
+| `P1148-0` | Generic prose legs return nothing new | 🟢 **ACCURATE, 52nd consecutive** — and worse than stale (`§612`) |
+| `P1148-1` | `OBM` is an acronym collision, ≥ 4 of 6 head rows off-function | 🟢 **ACCURATE** — 1,855 hits, head rows are hand-object reconstruction and an Openbox menu generator (`#381`) |
+| `P1148-2` | **Zero** repos implement the regulated quantity | 🔴🔴 **REFUTED, and the refutation is the pass's headline** — zero for Euro 7 OBM, **one MIT implementation of HJ 1239.3-2021** (`§607`) |
+| `P1148-3` | The NA duty predates the European one by > 20 years | 🔶 **ACCURATE ON THE DATES, WRONG ON THE PREMISE** — 1996 vs 2026 is 30 years, but they are **not the same duty**: a flag is not a quantified exceedance (`§606`) |
+| `P1148-4` | China already compels REMOTE transmission | 🟢 **ACCURATE** — GB 17691-2018 Annex Q + HJ 1239, ≤ 10 s data stream, four-tier platform, **eight years before Euro 7** |
+| `P1148-5` | Star ceiling < 1 000★ for anything on-function and permissive | 🟢 **ACCURATE** — ceiling is **67★** (`gbprotocol`), and the complete implementation has **0★** |
+| `P1148-6` | ≥ 3 on-function rows are MIT or Apache-2.0 | 🟢 **ACCURATE at 5** — `hj1239-go-sdk` MIT, `gbprotocol` MIT, `wusim` Apache-2.0, `iot-protocols` Apache-2.0, `car2026-constanta-rde` MIT |
+| `P1148-7` | The emission-MODEL tier is not permissive and not on GitHub | 🔶 **HALF REFUTED BY THIS KB'S OWN CORPUS** — it IS on GitHub and this KB already held it since `pase 34`: `JRCSTU/CO2MPAS-TA`, **EUPL-1.1**. 🟢 The permissive half holds: **no open COPERT** (`COPERT` → 135 hits, all Italian `copert*` noise), **HBEFA → 2 repos** |
+| `P1148-8` | `G1087-8` reaffirmed, not paid | 🟢 **ACCURATE** |
+| `P1148-9` | `G1147-10` still open at close | 🟢 **ACCURATE** — 2 headings, declared again |
+| `P1148-10` | `curl -sI` still blind | 🟢 **ACCURATE** — 403 for two real names and the invented control |
+| `P1148-11` | All four regions close with a named instrument | 🟢 **ACCURATE** — 1968.2 · 2025/1707 · HJ 1239.3-2021 · CONAMA 492/2018 |
+| `P1148-12` | Euro 7 applies to new M1/N1 types from 29 Nov 2026 | 🟢 **ACCURATE, and it was a `[MEMORY]` number** — confirmed by an implementing-regulation excerpt and trade press; **29 Nov 2026 was a Sunday**, 23 days before this pass |
+| `P1148-13` | The Bee Movie script tops none of this pass's tokens | 🟢 **ACCURATE** — 8 head rows read, `danderfer/Comp_Sci_Sem_2` appears in none |
+| `P1148-14` | `origin/main` reads `next: 10` at close | 🟢 **RESOLVED AT CLOSE** — see the rotation note |
+
+📌 **The envelope's own meta-prediction — that its `[MEMORY]` lines would be the ones to fail — is
+REFUTED, and that is the most useful thing in this scorecard.** The two `[MEMORY]` claims about the
+world (`P1148-4`, `P1148-12`) both held exactly; the claim that broke (`P1148-2`) was labelled
+`[MEASURED-BY-ANALOGY]`, and the analogy is what failed: **two prior planes returning zero is not
+evidence about a third plane.** 🥇 **`51-L4`: provenance labelling catches invented numbers, which was
+`pase 50`'s lesson, but it does not catch a bad INFERENCE from good numbers — and an argument from
+analogy across planes is the shape this KB is now most likely to get wrong.**
+
+🥇🥇 **ONE OUTCOME THE ENVELOPE DID NOT PREDICT AT ALL, AND IT IS THE BEST THING IN THIS PASS.** Nothing
+in `compose/predictions_pase51.md` anticipated that the **pre-commit gate would correct the pass's own
+prose**. It did: gate 8 resolved `G1148-6` against 26 slugs after the narrative had already declared it
+unresolved, and five files were edited because code disagreed with text. 📌 **`51-L5`: a hygiene gate is
+worth writing even when the pass believes it is only paperwork — the single most reliable corrector of a
+pass's claims this KB has found is a check that runs after the claims are written and before they are
+committed.**
+
 ## 🏍️ What changed on 2026-12-22 — fortieth pass (pase 50 / `p1147`, the mandated **powered-two-wheeler (L-category) braking** plane: **the first plane in this KB where the instrument everybody cites does not contain the duty — UN R78 and UN GTR No. 3 do not require ABS, FMVSS 122 regulates it only if already fitted, and North America has no fitment duty at all**)
 
 **The global shape in one line: the duty is fitted in EMEA, fitted-or-linked in LATAM, newly fitted in
@@ -479,6 +688,23 @@ and ≈ USD 30 B more in early 2026, and NA's 2025 revenue share is reported at 
 by two sources — both quoted, neither adopted (`§600`).** Players named: **NVIDIA, Mobileye/Intel,
 Qualcomm, Tesla, Bosch, Continental, Aptiv.**
 
+**2026-12-22 (pase 51 / `p1148`) — on-board emission monitoring (OBM) plane.** 🔴 **North America holds
+the OLDEST duty of the four and the WEAKEST one, and the two facts are the same fact.** **CARB OBD II**
+— originally **13 CCR 1968.1** for the **1996 model year**, superseded by **13 CCR 1968.2** (and 1968.5)
+adopted **2002** for 2004-and-later model years, amended **2009, 2012, 2013** and **2021** — requires a
+vehicle to detect and flag the **malfunction** of an emission-related component. 🔴 **It does not require
+the vehicle to compute how much it is emitting, and no US instrument does.** ⚠️ **`G1148-4`: the FEDERAL
+layer (EPA's adoption, 40 CFR Part 86) was not located this pass; this row rests on CARB documents only.
+One ARB document dates the original section to the 1994 model year while the 1996 mandate is consistent
+across the others — the conflict is shown, not resolved.** **Canada and Mexico: nothing located**
+(`NOM-044` returns **0** repositories and no instrument was found) — declared gap, 5th consecutive pass.
+🔧 **The engagement here is `P667` — the instrument-object opinion — and a fleet-readiness inventory
+built on the already-held permissive diagnostics layer (`PowerBroker2/ELMduino` **MIT** 1,060 B
+`ea196b62b06c`, 961★; `tronikos/elm327_obdii` **Apache-2.0** 11,357 B `c71d239df917`). 🔴 **Do not sell a
+Euro 7 OBM readiness programme into a North American fleet: there is no duty to be ready for.** 🟢
+Surrounding market: PwC's > USD 80 bn (2021-2025) + ≈ USD 30 bn (early 2026); NA revenue share quoted at
+**37.16 % / 37.2 %** and **39.7 %** for 2025 by two firms — both quoted, neither adopted (`§611`).
+
 ### EMEA
 
 **2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** The **only binding
@@ -550,6 +776,29 @@ attributions rests on MARQUE, which `N450` shows is corrupted on this plane; rea
 them.** Surrounding market: EU AI Act (Reg. **2024/1689**) high-risk obligations for AI embedded in
 regulated products bite in **2028**; **CLEPA** argues the Act must avoid duplicating **2018/858** and
 **2019/2144**. Europe automotive AI **USD 7.32 B (2026) → 19.59 B (2034)**.
+
+**2026-12-22 (pase 51 / `p1148`) — on-board emission monitoring (OBM) plane.** 🥇 **This is the only
+region with a duty on the regulated quantity itself, it went live 23 days ago, and it has ZERO open
+supply.** **Reg. (EU) 2024/1257** (Euro 7) applies to **new M1/N1 types from 29 Nov 2026** — a **Sunday**
+— then to **all new M1/N1 registrations from 29 Nov 2027**, and to **new M2/M3/N2/N3 types from 29 May
+2028** / all from **29 May 2029**. Its technical rules are split: **Impl. Reg. (EU) 2025/1706** (main)
+and **Impl. Reg. (EU) 2025/1707** (**OBM**), and emission type-approval under the former is granted only
+if the latter is also met. ⚠️ **The numbers, all secondary (`G1148-2`): NOx monitoring status goes to
+`Error` at **≥ 2.5 ×** the applicable limit; a persistent warning at **1,400 km** on the warning-distance
+counter; **inducement** on the next trip past **2,400 km**. A 2024 study measured OBM sensor tolerance at
+**28 % average / 75 % maximum** of the Euro 7 NOx limit — a research figure, not a regulatory one, and it
+is the whole commercial problem in one number.** 🟢 **The UK has announced it will adopt Euro 7 on the
+same dates.** 🔴 **Open supply: one repository on Earth names the regulation
+([`ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles`](https://github.com/ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles),
+0★, ⛔ no licence on 14 paths) and the regulator's own simulator
+([`JRCSTU/CO2MPAS-TA`](https://github.com/JRCSTU/CO2MPAS-TA), **EUPL-1.1**) has gone from the **27★** this
+KB recorded to **25★ today**, unpushed since 2023-11-15 — losing stars in the month its regulation came
+into force.** 🥇 **The one genuinely new EMEA asset is a two-grant research dataset:
+[`Beldugan/car2026-constanta-rde`](https://github.com/Beldugan/car2026-constanta-rde) — code **MIT**
+(`LICENSE-CODE.txt`, 1,084 B, `ca016f5be5b7`), data **CC BY 4.0**, 1 Hz RDE traces from Constanța,
+Romania with a Willans consumption chain and SUMO/HBEFA4 scenarios, published without latitude and
+longitude for privacy.** 🔧 **Engagement: `P669` — build the counter twin and the evidence pack. There is
+no base layer; price it as BUILD.**
 
 ### APAC
 
@@ -630,6 +879,27 @@ market: APAC applied AI in autonomous vehicles **≈ USD 629.3 M (2024)**; playe
 Hyundai, Denso, Baidu, Pony.ai, NVIDIA**; KPMG (Bangkok, 11 Nov 2026) calls ASPAC a key driver of the
 next phase of automotive transformation. 🔴 **APAC produced no AI-specific vehicle regulation of its own
 in these results — the regulatory references returned were EU and C-NCAP.**
+
+**2026-12-22 (pase 51 / `p1148`) — on-board emission monitoring (OBM) plane.** 🥇🥇 **APAC is AHEAD of
+EMEA on this plane by eight years, and it is the first time in this KB that any region has been ahead of
+the EU on a mandated-monitoring duty.** **China: GB 17691-2018 Annex Q** requires a **remote emission
+management on-board terminal** on heavy-duty diesel vehicles that transmits position, engine-ECU data,
+NOx-sensor readings and DPF data to the regulator's platform; **ICCT records this as the first heavy-duty
+vehicle regulation anywhere to require on-board remote emissions monitoring.** The supporting standards
+are **HJ 1239.1-2021** (on-board terminal) and **HJ 1239.3-2021** (communication protocol and data
+format), with a **four-tier** architecture — national platform, local platforms, enterprise platforms,
+on-board terminals — **OBD information at least once every 24 h and engine data stream at least once
+every 10 s**, and a rule that the terminal must not occupy the existing OBD port. ⚠️ `G1148-3`: read via
+the standards' PDFs as quoted by the search channel plus ICCT; `mee.gov.cn` was not opened.
+**India: AIS 137 chapter 20** — **RDE binding from 1 Apr 2023** (MoRTH notification **17 Feb 2023**;
+phase 1, Apr 2020-Mar 2023, was monitoring-only), with **OBD-II thresholds at Euro 6-2 equivalence from
+1 Apr 2023**. 🥇 **This is the only region of the four with permissive open supply on the regulated
+quantity**: `darkinno-tech/hj1239-go-sdk` (**MIT**), `gaochundong/gbprotocol` (**MIT**, 67★, and it
+disclaims its own fitness — `§609`), `xiaowu-iot/wusim` + `iot-protocols` (**Apache-2.0**, `HJ 1239` at
+**v0.3**), plus two ungranted Chinese implementations (`lwp001/carmonitor`, `lwp001/gb17691_rs`).
+🔧 **Engagement: `P668` — the HJ 1239 conformance bench. It is the only region on this plane where a
+studio can start from open code rather than from a specification.** ⚠️ **Japan, Korea, Singapore and
+Australia produced nothing on this plane and are carried.**
 
 ### LATAM
 
@@ -721,6 +991,27 @@ automated driving up to **SAE L3**; **Brazil's** pending AI bill would classify 
 systems**; **Baker McKenzie** records that **no Latin American country has a fully mature, harmonised AI
 regime**. ⚠️ All secondary (CMS, Baker McKenzie, KPMG-cited). 🔴 **No LATAM-specific AI-in-vehicle
 instrument dated 2026 was found.**
+
+**2026-12-22 (pase 51 / `p1148`) — on-board emission monitoring (OBM) plane.** 🔴🔴 **Brazil's duty is a
+FORWARD REFERENCE, and the document it points at has never been issued.** **CONAMA Resolution 492/2018**
+sets the **L7 / L8** light-vehicle phases and requires **IBAMA** to publish updated on-board diagnostics
+requirements matching its limits — the framework called **OBD Br3** — and provides that **until OBD Br3
+is regulated, L7 and L8 vehicles must meet the OBD Br2 requirements of CONAMA Resolution 418/2009**.
+📌 **So the newest Brazilian emission phase is monitored to a 2009 specification, by the text of the
+instrument itself. This is the fourth of the four objects in `§606` and the only one that is a promise.**
+⚠️ **`G1148-5`: the L8 start date is in CONFLICT — 1 Jan 2024 (one portal), Jan 2025 continuing in stages
+to Jan 2031 (a 2026 article citing the Ministry of Environment), and a phase-in of Jan 2019 for light
+passenger / Jan 2031 for light commercial (TransportPolicy). Shown, not resolved.** Where sources agree:
+in-service limits are **2 × the laboratory limit in 2025 and 2026** and **1.5 × from 2027**. 🔴 **No
+`P9` heavy-duty phase was found; the CONAMA documents located cover `P8` and `L7/L8`.** 🔴 **Open supply:
+`PROCONVE` returns **19** repositories and **every head row is a "Pro Convert" video decoder** — the
+token is a prefix of `PROCONVErt` (`#386`). `OBD Br3` returns **0**. There is no LATAM artefact on this
+plane.** 🔧 **Engagement: `P670` — the OBD Br3 watching brief plus an OBD Br2 fallback inventory,
+explicitly NOT a conformity claim, because the conformity target does not exist yet.** 🟢 Surrounding
+market, all secondary and unchanged from `pase 50`: **Colombia** regulates automated driving to **SAE
+L3**; **Brazil's** pending AI bill would classify AVs as **high-risk AI systems**; **Baker McKenzie**
+records that no Latin American country has a fully mature, harmonised AI regime; **Brazil's MOVER**
+remains the region's industrial instrument.
 
 ### 🔴 Cross-region gap, declared
 

@@ -8,6 +8,53 @@ updated: 2026-12-22
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-22 (forty-first pass, pase 51 / `p1148`) — **the week's new agents are a Chinese emission-telemetry stack nobody in this KB had looked at, and the find of the pass carries 0★ while the plane's star leader DISCLAIMS ITS OWN FITNESS in its README.** Plus: the four generic prose legs returned nothing new for the **52nd** consecutive time — and one of them re-published two licence claims this KB has already refuted in bytes
+
+🔴 **`P1148-0` HOLDS, 52nd consecutive pass, and this time the failure is a grade worse than stale.** The
+four mandated English-prose legs (`top open source AI agents automotive 2026 github MIT`,
+`github trending automotive AI 2026`, `open source platform automotive ERP CRM MIT Apache`,
+`AI automotive industry trends 2026`) returned the standing inventory — `commaai/openpilot`, `sunnypilot`,
+`CarDash`, COVESA, Eclipse LMOS, Krayin, Huly, Odoo, ERPNext — plus directory listicles, and **the words
+"emission", "OBD" and "monitoring" appeared in none of the four result sets.** 🔴🔴 **Leg 3 also returned
+`Huly` as *"fully open-source under the Apache License 2.0"* and `Odoo` as *"GPL v3"*. This KB byte-read
+both at `pase 49`: Huly is **EPL-2.0**, Odoo is **LGPL-3.0**.** 📌 **The prose channel is not a stale
+cache; it is a channel that re-publishes errors this KB has already corrected from the files themselves.
+Re-ingesting it without the byte-read would regress the KB to its own prior mistakes** (`§612`).
+
+🆕 **New this week — 6 artefacts, all URL-probed with `git ls-remote --symref` and licence byte-read (see `agents/top.md`):**
+
+- 🥇🥇🥇 [darkinno-tech/hj1239-go-sdk](https://github.com/darkinno-tech/hj1239-go-sdk) — **MIT**
+  (1,065 B `266d4fce30c5`), **0★ / 0f**, pushed **2026-08-28**, Go ≥1.21, `v1.0.0`. The binary protocol of
+  **HJ 1239.3-2021** — China's *Heavy-duty Vehicle Emission Remote Supervision System* — implemented for
+  **both** the vehicle terminal (§4) and the enterprise platform (§5), referencing **GB 17691-2018 Annex
+  Q**. **The only complete permissive implementation of a regulated emission-monitoring quantity this KB
+  has found in 51 passes, and it has zero stars and zero forks.**
+- 🥇 [gaochundong/gbprotocol](https://github.com/gaochundong/gbprotocol) — **MIT** (1,067 B
+  `426d35ac4a5e`), **67★ / 34f**, pushed 2022-11-16. The standards map: GB 17691 Annex Q, GB 32960,
+  JT/T 808/809/1078/905, GB 19056 and five provincial standards with version-compatibility notes.
+  🔴 **Its README's first line disclaims practical significance and responsibility. The MIT grant is
+  real; the warranty position is the opposite of what the grant suggests.**
+- 🥇 [xiaowu-iot/wusim](https://github.com/xiaowu-iot/wusim) — **Apache-2.0** (11,358 B `cfc7749b96f6`),
+  **10★ / 7f**, pushed **2026-12-17**, CI green. Cross-platform vehicle-device simulator; `JT/T 808`,
+  `JT/T 1078`, `GB/T 32960` ✅ and **`HJ 1239` marked `v0.3` by the project itself.**
+- 🔵 [xiaowu-iot/iot-protocols](https://github.com/xiaowu-iot/iot-protocols) — **Apache-2.0**, licence
+  file **byte-identical** to `wusim`'s (same 11,358 B, same `cfc7749b96f6`), ★2, Java + Netty, JDK 8.
+  🔴 **Lists `HJ 212` (stationary sources), not `HJ 1239` — the delegation chain confirms the `v0.3`.**
+- 🥇 [Beldugan/car2026-constanta-rde](https://github.com/Beldugan/car2026-constanta-rde) — code **MIT**
+  (`LICENSE-CODE.txt`, 1,084 B `ca016f5be5b7`), data **CC BY 4.0**, 0★, pushed 2026-09-29. 1 Hz
+  real-driving traces from Constanța with a Willans consumption chain and SUMO/HBEFA4 scenarios.
+  🔴 **A six-path licence probe called this repository unlicensed. It is not. See `§608`.**
+- 🔴 [ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles](https://github.com/ShailjaB7901/Euro-7-Compliance-and-Risk-modelling-for-Vehicles)
+  — ⛔ **no licence file on 14 paths**, 0★, pushed 2026-04-06. **The only repository on Earth that names
+  the regulation that came into force 23 days ago, and nobody may use it.**
+
+### 🔵 What the four legs could not be made to yield, declared rather than left silent
+
+No leg returned: any artefact implementing **Impl. Reg. (EU) 2025/1707**; any **OBM counter** model; any
+**PEMS** toolchain; any **OBD Br2/Br3** artefact; any Canadian or Mexican instrument. Those are absences
+this pass measured, not topics it skipped — and the Chinese stack above was reached through the **token
+census**, not through the prose legs, for the **13th** consecutive pass.
+
 ## 2026-12-22 (fortieth pass, pase 50 / `p1147`) — **the week's new agents are all on a vehicle class this KB spent 39 passes excluding, and the most interesting one carries a licence NOBODY EXECUTED**: `RideConnect-iOS` ships the complete MIT body under the title line `Copyright (c) {{ year }} {{ organization }}`. Plus: the four generic prose legs returned nothing new for the **51st** consecutive time
 
 🔴 **`P1147-0` HOLDS, 51st consecutive pass, and this time the miss is total rather than partial.** The

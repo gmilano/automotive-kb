@@ -6,9 +6,111 @@ updated: 2026-12-22
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-12-22 (fortieth pass, pase 50 / `p1147`)** — **147 distinct `N` identifiers**, maximum **`N454`** (`N445`–`N454` added this pass, from the mandated powered-two-wheeler (L-category) braking plane). **Measured, not inherited**, by this file's own stated rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **AND THE PREVIOUS BANNER WAS NOT WRONG, IT WAS STALE, which is a different defect and the first time in twelve recurrences that this distinction can be made in arithmetic:** the banner below claims **127** for `pase 48`, and **127 + 10 (`N435`–`N444`, pase 49) + 10 (`N445`–`N454`, this pass) = 147**, the measured value. 📌 **`pase 49` added ten identifiers and did not touch the banner; the count it left behind was accurate for the pass that wrote it. So the eleven historical "recounts" were not all the same failure — some were bad arithmetic, this one was an UNWRITTEN UPDATE, and conflating them is why the counting rule took thirty-eight passes to appear.** (Prior banner, preserved verbatim below.)
+> Current trends, updated **2026-12-22 (forty-first pass, pase 51 / `p1148`)** — **157 distinct `N` identifiers**, maximum **`N464`** (`N455`–`N464` added this pass, from the mandated on-board emission monitoring (OBM) plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the second consecutive pass: 147 (`pase 50`, measured) + 10 (`N455`–`N464`) = 157.** 📌 **`pase 50` distinguished a WRONG count from a STALE one; this pass adds the third state — a count that was written by the pass that added the identifiers and is therefore correct at the moment of writing. The rule that makes all three distinguishable is the one in backticks above, and it is now on its second clean run.** (Prior banner, preserved verbatim below.)
+> *Superseded 2026-12-22 by pase 51, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-22 (fortieth pass, pase 50 / `p1147`)** — **147 distinct `N` identifiers**, maximum **`N454`** (`N445`–`N454` added this pass, from the mandated powered-two-wheeler (L-category) braking plane). **Measured, not inherited**, by this file's own stated rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **AND THE PREVIOUS BANNER WAS NOT WRONG, IT WAS STALE, which is a different defect and the first time in twelve recurrences that this distinction can be made in arithmetic:** the banner below claims **127** for `pase 48`, and **127 + 10 (`N435`–`N444`, pase 49) + 10 (`N445`–`N454`, this pass) = 147**, the measured value. 📌 **`pase 49` added ten identifiers and did not touch the banner; the count it left behind was accurate for the pass that wrote it. So the eleven historical "recounts" were not all the same failure — some were bad arithmetic, this one was an UNWRITTEN UPDATE, and conflating them is why the counting rule took thirty-eight passes to appear.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-22, kept for the record (stale by one pass, not wrong) —* Current trends, updated **2026-12-18 (thirty-eighth pass, pase 48 / `p1091`)** — **127 distinct `N` identifiers**, maximum **`N434`** (`N425`–`N434` added this pass, from the mandated alcohol-interlock facilitation plane). 🔧 **COUNTING RULE, stated here for the first time in thirty-eight passes and the reason the recount has drifted eleven times: an identifier counts when it appears as `` `N###` `` **in backticks** anywhere in this file. Reproduce with `grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l`. A bare `N1`/`N2`/`N3` is NOT an identifier — those are the **vehicle categories** M and N, which is exactly what inflated every previous naive recount (a bare-token count returns 434 on this file today, and it is wrong). Under the stated rule the previous banner's "118" was **117** — off by one, measured by re-running the rule against `HEAD:intel/trends.md`. 📌 **The drift was never an arithmetic failure; it was the absence of a written definition.** **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🏁 New on 2026-12-22 (**forty-first pass**, pase 51 / `p1148`) — ten trends (**`N455`–`N464`**) from the **mandated on-board emission monitoring (OBM)** plane. **The headline is that four regions regulate four different KINDS OF THING under one name — a flag, a number, a stream and a forward reference. The second is that the regulated quantity DOES have a conforming MIT implementation and it is on the oldest, least strict instrument, because that is the only one with a wire format. The third is a correction to this KB's own licence instrument: the adjudicator was fixed at `pase 49` and the PATH LIST was left broken, and it under-reports.**
+
+## `N455` — 🥇🥇🥇 The duty's OBJECT is a different kind of thing in each region, and the word "OBD" hides it
+
+**North America** (13 CCR **1968.1** → **1968.2**, 1996 MY) regulates a **malfunction flag**. **EMEA**
+(Reg. (EU) **2024/1257** + Impl. Reg. (EU) **2025/1707**, new M1/N1 types from **29 Nov 2026**) regulates
+a **quantified exceedance** with distance counters. **APAC** (**GB 17691-2018 Annex Q** + **HJ
+1239.1/.3-2021**, 2018) regulates a **telemetry stream**. **LATAM** (**CONAMA 492/2018** → *"OBD Br3"*,
+unissued, fallback **CONAMA 418/2009**) regulates **by reference to a document that does not exist**.
+📌 **Twentieth gate type, and the first that is a property of the duty's object rather than its subject,
+party, moment or jurisdiction.** 🔧 **"Our fleet is OBD-II compliant" discharges nothing in three of the
+four regions, and a vendor who lets a client believe otherwise has sold a false assurance.**
+
+## `N456` — 🥇🥇🥇 Open supply tracks the INTERFACE, not the duty
+
+Euro 7 OBM — newest, strictest, best-funded — has **zero** open implementations. China's eight-year-old
+remote-telemetry duty has **three**, two of them permissive, and one of those
+([`darkinno-tech/hj1239-go-sdk`](https://github.com/darkinno-tech/hj1239-go-sdk), **MIT**, 1,065 B
+`266d4fce30c5`, `v1.0.0`) implements **both** sides of HJ 1239.3-2021 — terminal §4 and platform §5.
+📌 **`51-L1`, and it is a reproduction of this KB's own "the published format is the moat" lesson on a
+new plane: an off-board protocol has a socket to write against; an on-board flag lives inside an ECU and
+offers nothing. Strictness does not create supply — a published wire format does.**
+
+## `N457` — 🥇🥇🥇 The licence PATH LIST is this KB's weak link, and it under-reports grants
+
+14 repositories byte-probed, **3 disagreements with `gh api search/repositories` (21.4 %)**, **3 of 3
+resolved to a real grant at a path no conventional list contains**: `Beldugan/car2026-constanta-rde` is
+MIT at **`LICENSE-CODE.txt`** (15th path), `cedricp/ddt4all` is GPL-3.0 at **`license.txt`** (lowercase
+**with** an extension), and `uholeschak/ediabaslib` is GPL-3.0 at **`license.md`** — **located by the
+pre-commit gate's 18-path list after 16 hand-chosen paths had failed, and the gate's finding corrected
+this file before it was committed.** 📌 **`51-L2`: `pase 49` fixed the ADJUDICATOR and
+left the ENUMERATION broken. The probe must be a case-insensitive glob, and an API/file DISAGREEMENT is
+a signal to probe harder, not a contest for one channel to win. The errors run the same direction as
+every other licence error in this KB — toward discarding a usable asset.**
+
+## `N458` — 🥇🥇 A repository can grant in its LICENSE and un-grant in its README
+
+[`gaochundong/gbprotocol`](https://github.com/gaochundong/gbprotocol) is **MIT** (1,067 B
+`426d35ac4a5e`, 67★/34f) and documents GB 17691 Annex Q, GB 32960, JT/T 808/809/1078/905, GB 19056 and
+five provincial standards — while its first README line says it is *"only for recording and study, of no
+practical significance, no responsibility accepted."* 📌 **The grant is what a lawyer reads; the
+disclaimer is what the engineer must read. A KB row that records only the licence turns a study note
+into a promise.**
+
+## `N459` — 🥇🥇 Euro 7's compliance artefact is a COUNTER, not a limit
+
+Under Impl. Reg. (EU) **2025/1707** the NOx monitoring status goes to `Error` at **≥ 2.5 ×** the
+applicable limit, a persistent warning follows at **1,400 km** on the warning-distance counter, and
+**inducement** starts on the next trip past **2,400 km**. ⚠️ Secondary sources (`G1148-2`). 📌 **The
+regulated object is therefore a piece of STATE that accumulates between services, not a measurement —
+which is why the deliverable is a counter twin and an evidence pack (`P669`) rather than a sensor model.**
+🔴 **And a 2024 study puts OBM sensor tolerance at 28 % average / 75 % maximum of the Euro 7 NOx limit:
+the trigger is 2.5 × and the instrument's own spread reaches 0.75 ×. That ratio is the whole commercial
+risk of this plane in one line.**
+
+## `N460` — 🔴🔴 A duty can be satisfied by a standard its own regulator has never issued
+
+**CONAMA 492/2018** requires IBAMA to publish **OBD Br3**, and provides that until it exists L7 and L8
+vehicles meet **OBD Br2 (CONAMA 418/2009)**. 📌 **Brazil's newest emission phase is monitored to a
+seventeen-year-old specification by the text of the instrument itself. Distinct from `pase 48`'s
+withdrawn-document finding: there the duty pointed at something that HAD existed; here it points at
+something that never has.** 🔧 **The sellable artefact is a watching brief, and refusing to call it
+conformity is the product (`P670`).**
+
+## `N461` — 🥇 The only networked duty of the four is also the oldest
+
+China has compelled real-time transmission since **2018** — ICCT records GB 17691 as the **first
+heavy-duty vehicle regulation anywhere** to require on-board remote emissions monitoring — with a
+four-tier platform (national / local / enterprise / terminal), **OBD data ≥ once per 24 h**, **engine
+data stream ≥ once per 10 s**, and a rule that the terminal must not occupy the existing OBD port.
+📌 **First plane in this KB on which APAC is ahead of the EU on a mandated-monitoring duty, and it is
+ahead by eight years.**
+
+## `N462` — 🔴 The regulator's own tool is losing stars in the month its regulation went live
+
+[`JRCSTU/CO2MPAS-TA`](https://github.com/JRCSTU/CO2MPAS-TA) — **EUPL-1.1**, the EU's own type-approving
+simulator — stood at **27★** when this KB recorded it and reads **25★** today, last pushed
+**2023-11-15**, while Euro 7 applied from **29 Nov 2026**. 📌 **A regulator can publish its compliance
+tool and still leave the market with nothing current to build on; staleness in a reference
+implementation is a market signal, not a trivia item.**
+
+## `N463` — 🥇 An honest status column is evidence, and the delegation chain can confirm it
+
+[`xiaowu-iot/wusim`](https://github.com/xiaowu-iot/wusim) (**Apache-2.0**, 11,358 B `cfc7749b96f6`,
+10★/7f, pushed 2026-12-17) marks `JT/T 808`, `JT/T 1078` and `GB/T 32960` ✅ and **`HJ 1239` at `v0.3`**;
+its codecs come from [`xiaowu-iot/iot-protocols`](https://github.com/xiaowu-iot/iot-protocols)
+(**Apache-2.0**, **byte-identical licence file, same digest**), whose description lists **`HJ 212`** —
+the *stationary-source* protocol — and not `HJ 1239`. 📌 **Reading the status column and then the
+delegation chain is what stopped a wrong row being written. Treat a self-declared `v0.3` as evidence.**
+
+## `N464` — 🔴 A vocabulary gap is not a scoping rule, and it looks identical from inside
+
+Before this pass wrote anything, the eight content files contained **`Euro 7` 97 times**, **`OBFCM` 106
+times**, **`2024/1257` 26 times** — and **`OBM` 0, `on-board monitoring` 0, `GB 17691` 0, `PEMS` 0,
+`COPERT` 0**. 📌 **`pase 50` found a blind spot caused by a consistently applied SCOPING rule, documented
+six times. This one has no such cause: the neighbouring pillars of the same regulation were worked
+repeatedly and this pillar was never NAMED. A scoping rule leaves exclusion notes behind; a vocabulary
+gap leaves nothing, which makes it the harder of the two to find and the easier to mistake for an
+absence of subject matter.** 🆕 **`G1148-10`: `GB 32960` and `JT/T 808` are still at 0 — an entire
+Chinese telematics protocol family unworked after 50 passes. Nominated for pase 52.**
 
 ## 🏍️ New on 2026-12-22 (**fortieth pass**, pase 50 / `p1147`) — ten trends (**`N445`–`N454`**) from the **mandated powered-two-wheeler (L-category) braking** plane. **The headline is that the instrument everyone cites — UN R78 — does not contain the duty, so conformity to it discharges nothing. The second is that this KB's blind spot on an entire regulated vehicle class was SELF-INFLICTED and SELF-DOCUMENTED six times. The third is the first licence error measured in this KB that runs toward MORE permissive: a complete MIT body under an unexecuted `{{ organization }}` template.**
 
