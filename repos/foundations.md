@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,49 @@ updated: 2026-12-18
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🧭 Added 2026-12-22 (**thirty-ninth pass**, pase 49 / `p1142`) — **Layer AV: the re-adjudicated permissive substrate** — every licence on this layer read from its file's TITLE LINE, because the body of a licence names its neighbours
+
+**What this layer is.** Not a new duty plane: a **re-adjudication**. `pase` 21 established the two
+working channels; this pass found that three of this shelf's long-standing substrate rows carry a
+**weak-copyleft** grant that a body-grep reports as **strong copyleft** (`49-L1`). The rows below are the
+substrate with the grant re-read correctly. 🟢 **Three repositories move from "avoid" to "usable with
+file-level reciprocity"** — `esmini`, `vehicle_signal_specification`, `vsomeip`, all **MPL-2.0**.
+
+| Repo | Licence (title-read) | HEAD | Layer role | Reciprocity in practice |
+| --- | --- | --- | --- | --- |
+| [commaai/opendbc](https://github.com/commaai/opendbc) | **MIT** | `ce427b0` | CAN message definitions for 300+ models | None |
+| [commaai/panda](https://github.com/commaai/panda) | **MIT** | `2ac5253` | CAN interface firmware + safety model | None |
+| [commaai/cereal](https://github.com/commaai/cereal) | **MIT** | `5ec72fd` | Messaging / logging schema for the openpilot family | None |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | **MPL-2.0** ⚠️ *v1 read this as AGPL* | `8967129` | The vehicle signal ontology the industry actually agrees on | **Per-file**: changed VSS files stay MPL; your code does not |
+| [COVESA/vss-tools](https://github.com/COVESA/vss-tools) | **MPL-2.0** ⚠️ *v1 read this as AGPL* | `1bc0639` | Generators/exporters that turn VSS into code | Per-file |
+| [COVESA/vsomeip](https://github.com/COVESA/vsomeip) | **MPL-2.0** ⚠️ *v1 read this as AGPL* | `ac38f68` | SOME/IP IPC — the in-vehicle service protocol | Per-file |
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | **Apache-2.0** | `593565e` | In-vehicle VSS data broker | None |
+| [eclipse-kuksa/kuksa-can-provider](https://github.com/eclipse-kuksa/kuksa-can-provider) | **Apache-2.0** | `23f81d0` | CAN → VSS feeder; the join between `opendbc` and KUKSA | None |
+| [eclipse-velocitas/velocitas-docs](https://github.com/eclipse-velocitas/velocitas-docs) | **Apache-2.0** | `d14e718` | Vehicle-app development framework (containerised in-vehicle apps) | None |
+| [eclipse-ecal/ecal](https://github.com/eclipse-ecal/ecal) | **Apache-2.0** | `78575d5` | High-throughput pub/sub middleware for recording + replay | None |
+| [eclipse-zenoh/zenoh](https://github.com/eclipse-zenoh/zenoh) | **Apache-2.0** at `main/LICENSE` | `ad7fd91` | Zero-overhead pub/sub routing, vehicle↔edge↔cloud | ⚠️ Project declares a dual EPL-2.0 **OR** Apache-2.0 grant; **only the Apache half was found at the probed paths — the EPL file was NOT located, declared not denied** |
+| [cantools/cantools](https://github.com/cantools/cantools) | **MIT** | `0110190` | DBC/ARXML parsing and CAN encode-decode | None |
+| [carla-simulator/carla](https://github.com/carla-simulator/carla) | **MIT** | `8bc8bde` | The AV simulator with the widest scenario ecosystem | None (assets differ) |
+| [esmini/esmini](https://github.com/esmini/esmini) | **MPL-2.0** ⚠️ *v1 read this as AGPL* | `28a7fbb` | ASAM OpenSCENARIO player — the scenario-conformance workhorse | Per-file |
+| [eclipse-sumo/sumo](https://github.com/eclipse-sumo/sumo) | **EPL-2.0** ⚠️ *v1 read this as GPL* | `5175ac1` | Large-scale traffic simulation | **Per-file**, with a GPL-2.0-or-later secondary option |
+| [nutonomy/nuscenes-devkit](https://github.com/nutonomy/nuscenes-devkit) | **Apache-2.0** | `b40adc4` | nuScenes devkit — code permissive, **dataset terms separate** | None (code) |
+| [waymo-research/waymo-open-dataset](https://github.com/waymo-research/waymo-open-dataset) | **Apache-2.0** | `99a4cb3` | Waymo devkit — same split: code permissive, **data non-commercial** | None (code) |
+| [fundamentalvision/BEVFormer](https://github.com/fundamentalvision/BEVFormer) | **Apache-2.0** | `66b65f3` | BEV perception backbone most 2026 stacks still fork | None |
+| [brendan-w/python-OBD](https://github.com/brendan-w/python-OBD) | **LGPL** | `a378bdd` | OBD-II in Python; the retrofit entry point | **Library-level**: dynamic linking keeps your code closed |
+| [Ircama/ELM327-emulator](https://github.com/Ircama/ELM327-emulator) | 🔴 **Creative Commons** | `84cd1c5` | OBD/ELM327 emulator — test without a car | ⚠️ **A CC licence on SOFTWARE.** CC is not drafted for code (no patent grant, no source/object distinction). **Legal review before shipping.** |
+| [iDoka/awesome-automotive-can-id](https://github.com/iDoka/awesome-automotive-can-id) | 🔴 **NO LICENCE FILE** | `07da73e` | CAN-ID reference collection (~1k★) | **No grant — not reusable.** Useful to read, not to vendor. |
+
+📌 **`49-L3`: the dataset repositories are a two-grant object and the table must say so.** `nuscenes-devkit`
+and `waymo-open-dataset` are **Apache-2.0 CODE wrapping NON-PERMISSIVE DATA**. A row that prints one
+licence for such a repo is wrong no matter which licence it prints. **Both are listed with the split
+spelled out**; every earlier single-licence row for a dataset repo on this shelf should be re-read.
+
+🔴 **Declared limit of this layer.** `gh api repos/{owner}/{repo}` returns a **byte-identical HTTP 403
+rejection with `exit 0`** for a real repository and an invented one (`§590`). **No star count, fork count,
+topic list, `pushed_at` or `license.spdx_id` in this layer came from that endpoint**; stars and `pushed`
+came from the search channel, and **blank cells are left blank rather than filled from memory.**
+
 
 ## 🍺 Added 2026-12-18 (**thirty-eighth pass**, pase 48 / `p1091`) — **Layer AU: the impaired-driving substrate.** The layer is **tiny, hobbyist and permissively licensed — and the one architecture that matches the duty has no licence at all.** The whole on-function population fits on one screen and its star ceiling is **2★**
 

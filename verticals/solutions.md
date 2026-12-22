@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,32 @@ updated: 2026-12-18
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🧭 New on 2026-12-22 (thirty-ninth pass, pase 49 / `p1142`) — the **business-application tier**: there is **no permissive automotive ERP**, the only permissive business base is a **CRM**, and the platform the search channel called Apache-2.0 is **EPL-2.0**
+
+**The mandated vertical search** (`open source platform automotive ERP CRM MIT Apache`) returned a clean
+negative that is worth more than a padded table: **no open-source platform combines automotive ERP and
+CRM under MIT or Apache.** Every row below was probed this pass; licences read from the **title line**.
+
+| Platform | Repo | Licence (title-read) | HEAD | Automotive fit | Verdict for Globant |
+| --- | --- | --- | --- | --- | --- |
+| **Odoo** | [odoo/odoo](https://github.com/odoo/odoo) | **LGPL-3.0** ⚠️ *v2 read this as AGPL* | `cb390c0` | Fleet, maintenance, inventory, repair-order modules exist | 🟢 **The realistic ERP base.** LGPL is **library-level**: custom modules can stay proprietary. *The AGPL misread would have killed this row.* |
+| **ERPNext** | [frappe/erpnext](https://github.com/frappe/erpnext) | **GPL-3.0** (`master/license.txt`, **lowercase**) | `d97a5c0` | Vendor publishes an automotive-manufacturing ERP page | 🟡 Strong copyleft. Viable as a **hosted** product, hostile to embedded redistribution. ⚠️ *v2 reported NO-LICENCE-FILE — a **false absence** from case-sensitive path probing.* |
+| **Dolibarr** | [dolibarr/dolibarr](https://github.com/dolibarr/dolibarr) | **GPL-3.0** ⚠️ *v2 read this as AGPL* | `ccd3319` | Generic ERP/CRM; dealer-scale, not OEM-scale | 🟡 Same shape as ERPNext, smaller surface |
+| **Krayin CRM** | [krayin/laravel-crm](https://github.com/krayin/laravel-crm) | **MIT** | `d8f5615` | Generic CRM; no automotive module | 🟢 **The ONLY permissive business-application base found.** It is a CRM, **not** an ERP — the dealer-CRM half of the brief and nothing more. |
+| **Huly** | [hcengineering/platform](https://github.com/hcengineering/platform) | 🔴 **EPL-2.0** — *the search channel asserted **Apache-2.0*** | `a1dd19d` | Generic work platform | 🟡 Usable, but **not the permissive base the search result advertised.** |
+
+🔴 **`§593` — THE CATEGORY ABSENCE, STATED PLAINLY.** Dealer management systems (DMS) — the system an
+automotive retail engagement actually runs on — have **no open-source entrant at all** under any licence.
+Tekion, CDK, Reynolds & Reynolds are **proprietary**. 📌 **For a dealer engagement the base layer does not
+exist and must be priced as build, not configure.** The nearest permissive starting point is **Krayin
+(MIT) + `auto-agent-protocol` (Apache-2.0)** — a CRM and a contract, not a DMS.
+
+🟢 **What IS permissive and automotive-specific** is the *vehicle* platform tier, not the *business* tier:
+**Eclipse KUKSA + Velocitas (Apache-2.0)** and **COVESA VSS (MPL-2.0)** — see Layer AV. **The permissive
+assets sit on the vehicle side of the business/vehicle line, and every engagement should be scoped
+knowing which side of that line it is on.**
+
 
 ## 🍺 New on 2026-12-18 (thirty-eighth pass, pase 48 / `p1091`) — the **alcohol-interlock compliance** category: the platform tier is a **sixth failure mode, and it is the first one that is not software at all — the platform is an INSTITUTION**
 

@@ -1,12 +1,43 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-22 (thirty-ninth pass, pase 49 / `p1142`) — **the noise census finds 2 of 7 head rows are pure homographs, and one of them is a CRYPTOCURRENCY WALLET sitting at the top of `ADAS open source`.** Series **`#367`–`#373`**, every head row read
+
+**Instrument note:** the census ran on `gh api -X GET search/repositories` (`sort=stars`), which
+**works** and discriminates — control token `zzqxwvtrashtoken49noexist` → **0**. 🥇 **An asymmetry worth
+recording: the SEARCH endpoint returns `license.spdx_id` for repositories that the `repos/{owner}/{repo}`
+endpoint refuses outright (`§590`).** That is the only licence metadata reachable from this session — and
+`§592` shows it disagrees with the file.
+
+| # | Token | Raw hits | Head row (by stars) | Verdict |
+| --- | --- | --- | --- | --- |
+| `#367` | `openpilot` | 1 544 | [commaai/openpilot](https://github.com/commaai/openpilot) ★66 490 MIT | 🟢 **CLEAN** — head row is the canonical project |
+| `#368` | `autonomous driving agent` | 539 | [huawei-noah/SMARTS](https://github.com/huawei-noah/SMARTS) ★1 136 MIT | 🟡 Relevant but **DORMANT since 2025-01-31** |
+| `#369` | `automotive AI agent` | 316 | [OpenSparX/MasterAgent](https://github.com/OpenSparX/MasterAgent) ★967 Apache-2.0 | 🔴 **FALSE POSITIVE for the industry** — on-device agents on Qualcomm NPU, not automotive. Rows 2–3 *were* automotive |
+| `#370` | `vehicle signal specification` | **28** | [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) ★454 MPL-2.0 | 🟢 **CLEANEST TOKEN OF THE PASS** — 28 hits, head row canonical, and API `spdx_id` **agrees** with the file read |
+| `#371` | `OBD2 AI` | 104 | [speed785/open-mechanic](https://github.com/speed785/open-mechanic) ★77 MIT | 🟢 Relevant |
+| `#372` | `ADAS open source` | 108 | [input-output-hk/daedalus](https://github.com/input-output-hk/daedalus) ★1 243 Apache-2.0 | 🔴🔴 **PURE NOISE — the Cardano cryptocurrency WALLET** |
+| `#373` | `software defined vehicle` | 241 | [jettbrains/-L-](https://github.com/jettbrains/-L-) ★180 GPL-3.0 | 🔴🔴 **PURE NOISE** — a repository literally named `-L-` |
+
+📌 **`49-L5`: head-row precision collapses on the tokens that read like INDUSTRY MARKETING, and holds on
+the tokens that name a TECHNICAL ARTEFACT.** The two totally-noise tokens are the two that a strategy deck
+would use — *"ADAS"*, *"software-defined vehicle"*. The cleanest token names a **specification** (`vehicle
+signal specification`, 28 hits, 1/1 precision). **Search the artefact, never the category** — this
+reproduces `pase 43`'s "search the INSTRUMENT, not the FUNCTION" from the opposite direction and extends
+it from duty planes to **market vocabulary**.
+
+⚠️ **Shared-state note:** `rotation.json` carries `noise_series_by_industry.automotive = 367`, which
+**matched** the value this pass measured from `pase 48`'s range (`#360`–`#366`). 🟢 **First pass in some
+time where the shared noise field was CORRECT for this industry.** The fleet-wide `noise_series_next`
+field remains **400** and remains untouched.
+
 
 ## 2026-12-18 (thirty-eighth pass, pase 48 / `p1091`) — **the noise census finds the FIRST REPRODUCED NOISE ROW in this KB: the Bee Movie script is the star leader of a second unrelated token, one pass later.** Series **`#360`–`#366`**, every head row read. Plus: the shared noise field is stale by **14**, up from 8
 

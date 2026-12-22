@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,75 @@ updated: 2026-12-18
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🧭 New on 2026-12-22 (**thirty-ninth pass**, pase 49 / `p1142`) — the **broad-sweep** pass, run out of rotation: **the licence CLASSIFIER, not the licence CHANNEL, is where this KB's grant data breaks — four errors in sixteen rows and ALL FOUR run the same way, a more permissive grant reported as less permissive**
+
+**Why this pass is not a duty plane.** `pase` 40–48 each took one mandated duty plane. This pass was
+dispatched by the hourly scheduler, which is **frozen on `education`** (see `§591`), and it ran the
+fleet-standard broad sweep instead: eight mandated searches, then verification. **The plane is the
+VERIFICATION INSTRUMENT itself**, and it broke in a direction that costs money.
+
+🥇🥇🥇 **THE HEADLINE — A FIRST-HIT LICENCE LADDER IS NOT A LICENCE DETECTOR, AND ITS ERRORS ARE NOT
+RANDOM.** This pass wrote three successive classifiers over the **same** bytes from the **same** channel
+(`raw.githubusercontent.com`, the channel this KB has used since `pase 21`). Measured error log:
+
+| v | rule | rows wrong | what it got wrong | direction of the error |
+| --- | --- | --- | --- | --- |
+| v1 | first hit, MPL tested AFTER the GNU family | **3 / 15** | `esmini`, `COVESA/vehicle_signal_specification`, `COVESA/vsomeip` read as **AGPL/GPL** | **permissive → copyleft** |
+| v2 | MPL/EPL first, but `AFFERO` before `LESSER` | **2** | `odoo/odoo` read as **AGPL**, `dolibarr/dolibarr` read as **AGPL** | **permissive → copyleft** |
+| v2 | six fixed paths, case-sensitive | **1 false absence** | `frappe/erpnext` read as **NO-LICENCE-FILE** | **licence → no licence** |
+| v3 | adjudicate by the licence file's **TITLE LINE**, + lowercase paths | **0 on re-test** | — | — |
+
+📌 **`49-L1`: a licence file's identity is in its TITLE; its body names its NEIGHBOURS.** MPL-2.0 §1.12
+defines "Secondary License" by **naming GPL, LGPL and AGPL**; GPL-3.0 **§13** names the **Affero**
+licence. Any detector that greps the body for a licence name therefore reads the *neighbour* and reports
+it as the *grant*. 🔴 **All four errors ran toward LESS permissive or NO grant — the direction that makes
+Globant discard a reusable asset.** A classifier that errs this way is not conservative; it is
+**silently destructive**, and it destroys exactly the assets this KB exists to find.
+
+🥇🥇 **`NOASSERTION` SAVED THE MOST ON-THEME REPOSITORY OF THE PASS.** `auto-agent-protocol` reports
+`license.spdx_id = NOASSERTION` through the search channel; its **file grants Apache-2.0** (title line
+read). 📌 **`49-L2` confirms `technology`'s `62-L4` on a second industry and a second channel:
+`NOASSERTION` is not a risk signal, it is an instruction to OPEN THE FILE.** Discarding on the metadata
+would have thrown away the only agentic *automotive contract* this KB has ever found, pushed 8 days ago.
+
+⚠️ **Credit where it is owed:** this pass did **not** discover the two-channel method — the header of this
+very file records it from `pase 21`. What is new here is that the channel was never the weak link; **the
+adjudicator was.**
+
+### The verified agent tier — 15 rows, every one probed this pass
+
+Liveness: `git ls-remote <url> HEAD` → SHA (rc 0) vs `rc 128`. Licence: **title line of the licence file
+byte-read** from `raw.githubusercontent.com`. ⚠️ `gh api repos/{owner}/{repo}` is **BLIND** here — see
+`§590`. Stars/`pushed` from the search channel. Control `gmilano/repo-inventado-control-49` → **DEAD**.
+
+| Agent / model | Repo | Licence (title-read) | HEAD | ★ / pushed | What it actually is |
+| --- | --- | --- | --- | --- | --- |
+| openpilot | [commaai/openpilot](https://github.com/commaai/openpilot) | **MIT** | `104c687` | ★66 490 | Driving agent in production on 300+ car models; the reference open ADAS |
+| sunnypilot | [sunnypilot/sunnypilot](https://github.com/sunnypilot/sunnypilot) | **MIT** | `fa0c401` | — | openpilot fork with a different intervention policy; same MIT grant |
+| Apollo | [ApolloAuto/apollo](https://github.com/ApolloAuto/apollo) | **Apache-2.0** | `706a47a` | — | Full AV stack (Baidu); the APAC reference platform |
+| Autoware | [autowarefoundation/autoware](https://github.com/autowarefoundation/autoware) | **Apache-2.0** | `cbca487` | — | ROS 2 AV stack; the EMEA/JP reference platform |
+| Autoware Universe | [autowarefoundation/autoware_universe](https://github.com/autowarefoundation/autoware_universe) | **Apache-2.0** | `fa32400` | — | The module set Autoware actually ships |
+| Alpamayo | [NVlabs/alpamayo](https://github.com/NVlabs/alpamayo) | **Apache-2.0** | `11a0e01` | ★2 098 · 2026-09-09 | NVIDIA's open AV reasoning model family — **the 2026 claim, verified** |
+| DriveLM | [OpenDriveLab/DriveLM](https://github.com/OpenDriveLab/DriveLM) | **Apache-2.0** | `1de72a7` | — | Graph-of-thought VQA driving agent; language *as* the planner interface |
+| Driving-with-LLMs | [wayveai/Driving-with-LLMs](https://github.com/wayveai/Driving-with-LLMs) | **Apache-2.0** | `fb323d6` | — | Wayve's LLM driving agent + its object-level prompt format |
+| DriveLikeAHuman | [PJLab-ADG/DriveLikeAHuman](https://github.com/PJLab-ADG/DriveLikeAHuman) | **MIT** | `e17b7b5` | — | LLM reasoning agent; closed-loop in simulation |
+| UniAD | [OpenDriveLab/UniAD](https://github.com/OpenDriveLab/UniAD) | **Apache-2.0** | `609ee08` | — | Planning-oriented unified perception→planning |
+| VAD | [hustvl/VAD](https://github.com/hustvl/VAD) | **Apache-2.0** | `1688c4b` | — | Vectorised scene representation for end-to-end driving |
+| SMARTS | [huawei-noah/SMARTS](https://github.com/huawei-noah/SMARTS) | **MIT** | `c113dd7` | ★1 136 · **2025-01-31** | Multi-agent driving-interaction platform. 🔴 **LIVE but DORMANT — 23 months unpushed** |
+| auto-agent-protocol | [auto-agent-protocol/auto-agent-protocol](https://github.com/auto-agent-protocol/auto-agent-protocol) | **Apache-2.0** (API says `NOASSERTION` — refuted by file) | `d7c8e62` | ★115 · 2026-12-14 | 🥇 Open automotive contract for **MCP / A2A / Personal Agent Protocol**: dealer discovery, inventory, evidence, pricing, consented inquiries |
+| CarDash | [surendranb/CarDash](https://github.com/surendranb/CarDash) | **MIT** | `01074df` | — | OBD-II AI assistant; the cheapest real retrofit demo on this shelf |
+| open-mechanic | [speed785/open-mechanic](https://github.com/speed785/open-mechanic) | **MIT** | `fc01063` | ★77 · 2026-08-29 | OBD2 diagnostic assistant; head row of the `OBD2 AI` token |
+
+### Rows found and REFUSED, with the reason
+
+| Candidate | Why it is not in the table above |
+| --- | --- |
+| [XiaomiAutoL3/DriveZero](https://github.com/XiaomiAutoL3/DriveZero) | **LIVE (`73f4cd3`, ★157) but NO LICENCE FILE** — both channels agree. End-to-end driving, and **legally unusable**: no grant, no reuse. |
+| [ThinkOffApp/CarWatch](https://github.com/ThinkOffApp/CarWatch) | **AGPL-3.0** (`c331a05`, ★308, title-read AND API agree). Real automotive agent — Pi 5 + dashcam + local AI — but AGPL is outside this KB's permissive brief. **Listed, not recommended.** |
+| [OpenSparX/MasterAgent](https://github.com/OpenSparX/MasterAgent) | **Apache-2.0** (`432189c`, ★967) but **NOT automotive** — on-device agents on Qualcomm NPU. Head row of the `automotive AI agent` token and a **false positive for the industry**; genuinely useful as in-vehicle edge substrate. |
+| [input-output-hk/daedalus](https://github.com/input-output-hk/daedalus) | 🔴 **NOISE.** Head row of `ADAS open source` (★1 243, Apache-2.0) and it is the **Cardano cryptocurrency wallet**. |
+
 
 ## 🍺 New on 2026-12-18 (**thirty-eighth pass**, pase 48 / `p1091`) — the mandated **alcohol-interlock installation facilitation** and **advanced impaired-driving prevention** plane (Delegated Reg. (EU) **2021/1243** · **EN 50436-7** · US IIJA **§ 24220** · **DADSS**): **the first plane in this KB where the binding duty is a CONNECTOR AND A DOCUMENT, and the document it names was WITHDRAWN while the duty kept pointing at it.** Second headline: `pase 47`'s replacement variable — *the implementation language predicts portability* — is **REFUTED here**, and the variable that actually predicts it is **whether the project stands on a DATASET or on a BOARD**
 

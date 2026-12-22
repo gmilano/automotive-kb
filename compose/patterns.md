@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,103 @@ updated: 2026-12-18
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## P656 🆕 — The licence TITLE-LINE adjudicator *(new, pase 49 — fleet-wide, and it is thirty lines of shell)*
+
+**Problem it solves.** `49-L1`: a body-grep for a licence name reads MPL-2.0 §1.12's "Secondary License"
+clause or GPL-3.0 §13's Affero reference and reports the **neighbour** as the **grant**. Measured cost on
+this shelf: **4 wrong rows out of 16, all biased toward discarding a usable asset.**
+
+**Wire it together.**
+1. **Liveness** — `git ls-remote "https://github.com/$R" HEAD`; `rc 0` + SHA = resolvable, `rc 128` = dead.
+   ⚠️ Resolvable ≠ maintained (`49-L4`): take `pushed_at` from `search/repositories`.
+2. **Fetch the grant** — try **both** branches × **six** paths, **including lowercase**:
+   `main|master` × `LICENSE|LICENSE.md|LICENSE.txt|license.txt|COPYING|COPYING.txt`.
+   *Skipping `license.txt` is what made `frappe/erpnext` look unlicensed.*
+3. **Adjudicate on the TITLE, not the body** —
+   `grep -m1 -iE '^[[:space:]]*(GNU )?(AFFERO |LESSER )?(GENERAL PUBLIC LICENSE|Apache License|MIT License|Mozilla Public License|Eclipse Public License)'`
+4. **Report every family the body NAMES**, as a separate column. A row whose title is MPL-2.0 and whose
+   body names AGPL is **correct and explainable**; a row with two *titles* is a genuine dual grant.
+5. **Control row, every run** — probe one invented repo. If it comes back anything but dead, the
+   instrument is blind and the whole census is void (`§590`).
+
+**Reusable as-is:** `scratchpad/probe3.sh` in this pass. **Do not** substitute
+`gh api repos/{owner}/{repo}` — it returns an identical 403 for real and invented repositories.
+
+## P657 🆕 — The two-grant dataset row *(new, pase 49 — fleet-wide, and it is a COLUMN, not a lookup)*
+
+**Problem.** `49-L3`: `nuscenes-devkit` and `waymo-open-dataset` are **Apache-2.0 code wrapping
+non-permissive data**. One licence column makes every such row wrong.
+
+**Recipe.** Split the column: **`code_licence`** (title-read from the repo) and **`data_terms`** (read
+from the dataset's own terms page, which is *not* in the repo). Gate on `data_terms` for anything that
+touches a client deliverable; gate on `code_licence` only for the tooling. **Concretely:** fork
+`nuscenes-devkit` (Apache-2.0) freely, ship the tooling, and **re-license nothing** — then source the
+actual frames from a commercially-cleared dataset or from **CARLA (MIT)** synthetic capture. **The devkit
+is the reusable asset; the data almost never is.**
+
+## P658 🆕 — The agentic dealer-commerce spike *(new, pase 49 — North America first, and the base layer does NOT exist)*
+
+**Problem.** `N442`: there is **no open DMS at any licence**, and the only MIT business base is a CRM.
+A dealer engagement therefore has nothing to configure.
+
+**Wire it together.**
+1. **Contract layer** — [`auto-agent-protocol`](https://github.com/auto-agent-protocol/auto-agent-protocol)
+   (**Apache-2.0**, `d7c8e62`): take its **dealer discovery, inventory, evidence, pricing and consented
+   inquiry** shapes as the integration schema. ⚠️ ★115, pushed 2026-12-14 — **implement the spec, do not
+   deploy the repo.**
+2. **Record layer** — [`krayin/laravel-crm`](https://github.com/krayin/laravel-crm) (**MIT**, `d8f5615`):
+   the only permissive base; customer and deal records live here.
+3. **Back office** — [`odoo/odoo`](https://github.com/odoo/odoo) (**LGPL-3.0**, `cb390c0`) for parts,
+   inventory and repair orders. 🟢 **LGPL is library-level: your modules stay proprietary** — the fact
+   this KB's old body-grep hid by calling Odoo "AGPL".
+4. **Agent layer** — MCP tools over 1–3, with **consent** modelled as a first-class object because the
+   protocol already names it.
+
+**Why it holds:** every grant is **MIT or LGPL or Apache-2.0** and each was title-read this pass.
+**What to quote:** build, not configure (`N442`).
+
+## P659 🆕 — The EMEA 2028 AI-Act readiness engagement on an MPL-2.0 substrate *(new, pase 49 — EMEA, and the deadline is the product)*
+
+**Problem.** `N443`: there is **no 2026 cliff edge**. The EU AI Act's **high-risk obligations for AI in
+vehicles bite in 2028**, and CLEPA is arguing against duplicating type-approval. Selling "comply now" is
+selling a date that does not exist; selling **2028 readiness** is selling the real one.
+
+**Wire it together.**
+1. **Signal model** — [`COVESA/vehicle_signal_specification`](https://github.com/COVESA/vehicle_signal_specification)
+   (**MPL-2.0**, `8967129`) + [`vss-tools`](https://github.com/COVESA/vss-tools) (**MPL-2.0**) to generate
+   the signal contract the documentation will have to reference.
+2. **In-vehicle plumbing** — [`kuksa-databroker`](https://github.com/eclipse-kuksa/kuksa-databroker) +
+   [`kuksa-can-provider`](https://github.com/eclipse-kuksa/kuksa-can-provider) (**Apache-2.0**), fed from
+   [`commaai/opendbc`](https://github.com/commaai/opendbc) (**MIT**) message definitions.
+3. **Scenario evidence** — [`esmini`](https://github.com/esmini/esmini) (**MPL-2.0**, ASAM OpenSCENARIO) +
+   [`carla`](https://github.com/carla-simulator/carla) (**MIT**) to produce the scenario runs the
+   high-risk documentation will cite.
+4. **Reciprocity discipline** — MPL-2.0 is **per-file**: keep edits to VSS/esmini files in a **separate,
+   publishable directory** from client code, and the obligation never touches the deliverable.
+
+🟢 **The whole chain is MIT + Apache-2.0 + MPL-2.0 — permissive or per-file, never viral.** 🔴 **Three of
+these rows were sitting in this KB labelled AGPL until this pass** (`§592.1`).
+
+## P660 🆕 — The "is this row even automotive?" gate *(new, pase 49 — fleet-wide, and it costs one API field)*
+
+**Problem.** `49-L5`: head-row precision **collapses on marketing vocabulary**. `ADAS open source`
+returned the **Cardano wallet** at ★1 243; `software defined vehicle` returned a repo named **`-L-`**;
+`automotive AI agent` returned a **generic on-device agent framework** at ★967. Three of this pass's
+seven head rows would have entered a table as "top automotive AI repos".
+
+**Recipe — run before any row is written.**
+1. **Pull the `description` field**, not just the name: `--jq '.items[] | .full_name + " :: " + .description'`.
+2. **Reject on the description**, not the token. If the description names no vehicle, no ECU, no CAN, no
+   driving task and no dealer process, **it is not an automotive row** however it ranked.
+3. **Prefer artefact tokens over category tokens.** `vehicle signal specification` → **28 hits, 1/1
+   precision**. `ADAS open source` → **108 hits, 0/1**. **Specification and protocol names discriminate;
+   industry nouns do not.**
+4. **Descend the head.** `automotive AI agent` row 1 was noise and **rows 2–3 were real**
+   (`ThinkOffApp/CarWatch`, `auto-agent-protocol`). **Reading only the head row loses the real finds.**
+5. **Publish the rejects with their reason** — the refused table in `agents/top.md` this pass is the
+   template. A reject with a stated cause is reusable; a silently dropped row gets re-found next pass.
+
 
 ## P651 🆕 — The EN 50436-7 type-approval documentation package *(new, pase 48 — EMEA, and it is the entire European duty)*
 

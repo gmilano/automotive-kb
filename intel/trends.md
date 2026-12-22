@@ -1,13 +1,98 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📡 Trends — Automotive
 
 > Current trends, updated **2026-12-18 (thirty-eighth pass, pase 48 / `p1091`)** — **127 distinct `N` identifiers**, maximum **`N434`** (`N425`–`N434` added this pass, from the mandated alcohol-interlock facilitation plane). 🔧 **COUNTING RULE, stated here for the first time in thirty-eight passes and the reason the recount has drifted eleven times: an identifier counts when it appears as `` `N###` `` **in backticks** anywhere in this file. Reproduce with `grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l`. A bare `N1`/`N2`/`N3` is NOT an identifier — those are the **vehicle categories** M and N, which is exactly what inflated every previous naive recount (a bare-token count returns 434 on this file today, and it is wrong). Under the stated rule the previous banner's "118" was **117** — off by one, measured by re-running the rule against `HEAD:intel/trends.md`. 📌 **The drift was never an arithmetic failure; it was the absence of a written definition.** **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🧭 New on 2026-12-22 (**thirty-ninth pass**, pase 49 / `p1142`) — ten trends (**`N435`–`N444`**) from the **broad-sweep** pass, run out of rotation. **The headline is that this KB's licence data was broken by its ADJUDICATOR, not its channel, and all four measured errors ran toward discarding usable assets. The second is that `NOASSERTION` rescued the most on-theme repository of the pass. The third is that the hourly scheduler has dispatched `education` 52 times while this industry sat 4 days stale, and the cause is a branch-policy conflict, not the planner.**
+
+## `N435` — 🥇🥇🥇 A first-hit licence ladder reads the licence's NEIGHBOURS, not its grant
+
+Three classifiers over the **same bytes from the same channel** gave three different answers.
+**MPL-2.0 §1.12** defines "Secondary License" by **naming GPL, LGPL and AGPL**; **GPL-3.0 §13** names the
+**Affero** licence. A body-grep therefore reports the cross-reference. Measured: **v1 wrong on 3/15**
+(`esmini`, `vehicle_signal_specification`, `vsomeip` → "AGPL"), **v2 wrong on 2** (`odoo` → "AGPL",
+`dolibarr` → "AGPL"). 📌 **`49-L1`: adjudicate by the TITLE LINE.** Fixed in v3; re-test clean.
+
+## `N436` — 🔴🔴 The error direction is uniform, and it is the expensive direction
+
+**Four errors, four in the same direction**: a more permissive grant reported as a less permissive one
+(×3 families), plus a real licence reported as **absent** (`frappe/erpnext`, `license.txt` lowercase,
+missed by a case-sensitive path list). 📌 **An error distribution with no mass in the opposite direction
+is not noise — it is a BIAS.** This bias makes Globant **discard reusable assets**, which is the one
+failure this KB exists to prevent. 🔴 **Any single-licence row written on this shelf before this pass by a
+body-grep should be re-read, starting with every MPL/EPL and every GNU-family row.**
+
+## `N437` — 🥇🥇 `NOASSERTION` is an instruction to open the file, confirmed on a second industry
+
+`auto-agent-protocol` → API `license.spdx_id = NOASSERTION`; **file title line = Apache License,
+Version 2.0**. 📌 **`49-L2` confirms `technology`'s `62-L4` on a different industry and a different
+channel.** Discarding on that metadata would have dropped **the only agentic automotive CONTRACT** this KB
+has found — MCP/A2A dealer discovery, inventory, evidence, pricing, consented inquiries, pushed 8 days ago.
+
+## `N438` — 🔴 `gh api repos/{owner}/{repo}` is BLIND here, and blind is worse than broken
+
+Real repo and invented repo return a **byte-identical HTTP 403 body with `exit 0`**. It does not fail
+permissive (`technology` `62`'s finding) or restrictive — **it fails IDENTICALLY**, so it carries zero
+bits. 🟢 The discriminating pair, already this KB's method since `pase 21`: `git ls-remote <url> HEAD`
+(**rc 0 + SHA** vs **rc 128**) and the licence file byte-read. 🔴 **`curl -sI https://github.com/...`
+returns `403` for the real repo AND the invented one** — so the verification step the standing ingest
+brief mandates **cannot work in this environment** and was replaced, not skipped.
+
+## `N439` — 🥇 Head-row precision collapses exactly on the marketing vocabulary
+
+`ADAS open source` → head row is the **Cardano wallet** (`input-output-hk/daedalus`, ★1 243).
+`software defined vehicle` → head row is a repo named **`-L-`**. Meanwhile `vehicle signal specification`
+→ **28 hits, head row canonical, 1/1**. 📌 **`49-L5`: search the ARTEFACT, never the CATEGORY.** The
+tokens a strategy deck would reach for are precisely the ones with no signal.
+
+## `N440` — 🥇 Liveness is not maintenance, and this KB's instrument cannot tell them apart
+
+`huawei-noah/SMARTS` resolves (`c113dd7`, rc 0) and is the head row of `autonomous driving agent`
+(★1 136, MIT) — **last push 2025-01-31, 23 months ago.** 📌 **`49-L4`: `rc 0` proves a ref EXISTS.**
+Every "LIVE" on this shelf means *resolvable*. Maintenance needs `pushed_at`, which only the **search**
+channel can supply here, and only for repositories it indexes.
+
+## `N441` — 🔴 The dataset repositories are a TWO-GRANT object and a one-licence row is always wrong
+
+`nuscenes-devkit` and `waymo-open-dataset` are **Apache-2.0 code wrapping non-permissive data**. A row
+printing a single licence for either is wrong **whichever licence it prints**. 📌 **`49-L3`: for a dataset
+repository, the code grant and the data terms are separate columns**, and the commercial decision turns on
+the one this KB was not printing.
+
+## `N442` — 🔴 There is no permissive automotive ERP, and no open DMS at any licence
+
+Measured against the mandated vertical query: **Odoo LGPL-3.0, ERPNext GPL-3.0, Dolibarr GPL-3.0, Huly
+EPL-2.0**, and the only **MIT** business base is **Krayin — a CRM, not an ERP**. Dealer management
+systems have **no open-source entrant under any licence**. 📌 **For dealer-side engagements the base layer
+does not exist: price it as BUILD, not CONFIGURE.** The permissive automotive assets are all on the
+**vehicle** side (KUKSA/Velocitas Apache-2.0, VSS MPL-2.0), never the business side.
+
+## `N443` — 🔵 The regulatory picture has no 2026 cliff edge, and the 2028 one is the planning date
+
+**EMEA**: the EU AI Act's **high-risk obligations for AI in regulated products — vehicles included — bite
+in 2028**, and CLEPA is actively arguing they should not duplicate type-approval. **North America**: a
+**state-by-state patchwork** with no federal AI statute, plus a California requirement dated
+**2026-07-01** that the Alliance for Automotive Innovation called "technically unworkable". **APAC**:
+adoption is pulled by **C-NCAP** and GSR II rather than by an AI statute. **LATAM**: Brazil's AI bill
+would classify AVs as **high-risk**, and Colombia already regulates ADS **up to SAE level 3**. 📌 **The
+sellable deadline in 2026 is 2028 EMEA readiness, not a present-day mandate.**
+
+## `N444` — 🔴🔴 The hourly scheduler ran `education` 52 times while this industry sat 4 days stale
+
+`origin/main` of `globant-kb` reads `next: 8` / `last_updated: 2026-12-19`. `education` committed
+**pase 103 at 04:55 UTC today**, 37 minutes before this pass was dispatched. **The cause is measured and
+is not the planner**: each session is assigned its own `claude/<name>` branch and forbidden to push
+elsewhere, while **the pointer the fleet reads lives on `main`**. 📌 **This pass processed `automotive`
+(index 9) — the industry the rotation's own sequence was owed, and the one `education`'s `pase 103`
+explicitly handed off — rather than re-running `education` for the 53rd time.** The deviation is declared
+in `§591`, not hidden, and the pointer decision is **escalated to the session owner, not taken here**.
+
 
 ## 🍺 New on 2026-12-18 (**thirty-eighth pass**, pase 48 / `p1091`) — ten trends (**`N425`–`N434`**) from the mandated **alcohol-interlock facilitation / impaired-driving prevention** plane. **The headline is that the binding duty on this plane is a CONNECTOR AND A PDF, and the PDF's named edition was withdrawn while the law kept citing it. The second is that two of the four regions attach the duty to an ORGANISATION rather than a vehicle, and those two are the only ones with a software deliverable. The third is that the variable predicting portability is not the implementation language — `pase 47`'s nominee — but whether the project stands on a DATASET or on a BOARD.**
 

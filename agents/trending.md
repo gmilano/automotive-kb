@@ -1,12 +1,47 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-18
+updated: 2026-12-22
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-22 (thirty-ninth pass, pase 49 / `p1142`) — **the week's genuinely new agent is a CONTRACT, not a driver**: `auto-agent-protocol` wires MCP and A2A into dealer discovery, inventory and consented inquiries, and the metadata channel calls its Apache-2.0 grant `NOASSERTION`
+
+**New this week, verified live this pass:**
+
+- 🥇 **[auto-agent-protocol/auto-agent-protocol](https://github.com/auto-agent-protocol/auto-agent-protocol)**
+  — **Apache-2.0** (title-read; API says `NOASSERTION`), `d7c8e62`, ★115, **pushed 2026-12-14**. The open
+  automotive contract for **MCP, A2A and Personal Agent Protocol**: dealer discovery, inventory, evidence,
+  pricing, consented inquiries. 📌 **This is the first automotive row on this shelf that is agentic
+  INFRASTRUCTURE rather than a driving policy** — it is the piece a retail engagement needs and the piece
+  that did not exist a month ago.
+- **[ThinkOffApp/CarWatch](https://github.com/ThinkOffApp/CarWatch)** — **AGPL-3.0**, `c331a05`, ★308,
+  pushed 2026-11-27. "Your car as a chat-room agent": Raspberry Pi 5 + dashcam + local AI. **Real,
+  automotive, and copyleft** — listed, not recommended for client code.
+- **[NVlabs/alpamayo](https://github.com/NVlabs/alpamayo)** — **Apache-2.0**, `11a0e01`, ★2 098, pushed
+  2026-09-09. NVIDIA's open AV reasoning model family. **The trade-press claim that NVIDIA released open
+  AV models in 2026 is CONFIRMED with a live repository and a read licence**, which is more than the
+  secondary sources offered.
+- **[speed785/open-mechanic](https://github.com/speed785/open-mechanic)** — **MIT**, `fc01063`, ★77,
+  pushed 2026-08-29. OBD2 diagnostic assistant; head row of the `OBD2 AI` token.
+
+**What did NOT move, said explicitly:**
+
+- 🔴 **`huawei-noah/SMARTS` is LIVE but DORMANT — last push 2025-01-31, 23 months ago.** It is still the
+  head row of `autonomous driving agent` (539 raw hits, ★1 136, MIT). 📌 **`49-L4`: liveness is not
+  maintenance, and `git ls-remote` cannot tell them apart.** A `rc 0` proves the ref exists, nothing more.
+  Every "LIVE" claim on this shelf should be read as *resolvable*, not *maintained*.
+- **The four generic prose legs returned nothing new for the 51st consecutive pass.** The broad queries
+  (`top open source AI agents automotive 2026 github MIT`, `github trending automotive AI 2026`) returned
+  **listicles whose licence claims were wrong where this pass could check them** — Huly called Apache-2.0
+  (measured EPL-2.0), several agents marked MIT "likely". ⚠️ **The prose channel is a lead generator, not
+  a source; nothing from it entered a table without a file read.**
+- **`XiaomiAutoL3/DriveZero`** (★157, pushed 2026-10-26) gained attention this quarter and **still has no
+  licence file**. Two months of visibility, zero grant.
+
 
 ## 2026-12-18 (thirty-eighth pass, pase 48 / `p1091`) — **the four generic prose legs returned nothing new for the 50th consecutive time, and this pass can finally prove it by NAME rather than by impression.** Plus: the token that names the US federal programme is an acronym collision with a hyperspectral classifier, and the token that names the binding European standard returns exactly one repository, which does not implement it
 
