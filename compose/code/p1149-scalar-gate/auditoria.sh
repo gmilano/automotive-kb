@@ -80,13 +80,13 @@ claimed=$(sed -n '9p' intel/trends.md | grep -oE '\*\*[0-9]+ distinct' | grep -o
 actual=$(grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l | tr -d ' ')
 if [ "$claimed" = "$actual" ]; then ok "C4 banner claims $claimed distinct N ids; file contains $actual"; else no "C4 banner claims $claimed but file contains $actual"; fi
 
-echo "== C4b this pass's ten N ids are all present and unique =="
+echo "== C4b this pass's eleven N ids are all present and unique =="
 miss=""
-for n in 465 466 467 468 469 470 471 472 473 474; do
+for n in 465 466 467 468 469 470 471 472 473 474 475; do
   c=$(grep -oE "\`N$n\`" intel/trends.md | wc -l | tr -d ' ')
   [ "$c" -ge 1 ] || miss="$miss N$n"
 done
-[ -z "$miss" ] && ok "C4b N465-N474 all present" || no "C4b missing:$miss"
+[ -z "$miss" ] && ok "C4b N465-N475 all present" || no "C4b missing:$miss"
 
 echo "== C5  append-only files kept their previous top section =="
 for f in agents/trending.md repos/trending.md; do
