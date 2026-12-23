@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🎯 AI agents & models — Automotive
@@ -25,6 +25,87 @@ updated: 2026-12-22
 >
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
+
+## 🪞 New on 2026-12-23 (**forty-second pass**, pase 52 / `p1149`) — the **mandated indirect vision** plane (UN R46 · FMVSS No. 111 · GB 15084-2022 · CONTRAN 759/2018): **the first plane in this KB where the duty that has an OPEN CONFORMING IMPLEMENTATION is the only one of the four expressed as a SCALAR** — and the agent tier is **measurably empty**
+
+**Why this plane, and it was nominated by this KB rather than chosen.** `pase 45` published `GB 15084` as a
+Chinese blind-spot-detection mandate, marked it **UNVERIFIED**, noted in passing that it *"is in fact the
+Chinese standard family for INDIRECT VISION DEVICES (mirrors)"*, and left a standing instruction in
+`repos/trending.md`: **"VERIFY OR DROP `GB 15084`"** (`G1085-5`). **This pass pays `G1085-5`.** The
+pre-seal whole-corpus census is in `compose/predictions_pase52.md`: `camera monitor system` 0 ·
+`mirror replacement` 0 · `rear visibility` 0 · `FMVSS 111` 0 · `ISO 16505` 0 · `rearview` 0 · `backover` 0 ·
+`fisheye` 0 · `AVM` 0 · `luminance` 0 · `bird's eye` 0. Twelve virgin tokens around five real ones.
+
+🔵 **BOUNDARY, DECLARED BEFORE THE TABLE.** `pase 42` worked **UN R159 MOIS / R158 reversing / R151 BSIS** —
+**DETECTION**, on **heavy** vehicles: a duty to *warn about* a road user. **This plane is what the driver
+SEES** — indirect vision on M/N including passenger cars. Different duty, different instrument, different
+buyer. The two are adjacent and are **not** merged here.
+
+### 🥇🥇🥇 `§615` — THE HEADLINE: FOUR REGIONS, FOUR GRAMMATICAL FORMS OF ONE DUTY, AND ONLY THE SCALAR GOT IMPLEMENTED
+
+| Region | Instrument | What the duty actually IS, grammatically | On-function open repos |
+| --- | --- | --- | --- |
+| **North America** | **FMVSS No. 111** (final rule 79 FR 19177, 2014-04-07; ≤ 10,000 lb GVWR; full compliance **1 May 2018**) | 🔢 **A SCALAR** — rear image on screen **within 2.0 s** of selecting reverse, over a **10 ft × 20 ft** zone | 🟢 **1** |
+| **EMEA** | **UN R46** (devices for indirect vision) | ⚖️ **AN EQUIVALENCE** — a CMS may **replace** Class I/III (cars) or II/IV (commercial) mirrors *if* its field of vision is **at least equivalent** to the mirror replaced | 🔴 **0** |
+| **APAC** | **GB 15084-2022** (replaces GB 15084-2013, in force **2023-07-01**, M/N + certain L) | 🧱 **A DEVICE CLASS** — performance + installation for indirect-vision devices, Classes **I–VI**, CMS defined as a camera-monitor combination | 🔴 **0** |
+| **LATAM** | **CONTRAN Resolução 759/2018** (Brazil; new projects since **Jan 2025**, all new covered cars **1 Jan 2027**) | 🎛️ **A FUNCTION, TECHNOLOGY-NEUTRAL** — a rear **detection or monitoring** system; **a beeping sensor discharges it, no camera required** | 🔴 **0** |
+
+📌 **`52-L1`, and it is a REFINEMENT of `51-L1` rather than a repeat.** `pase 51` concluded that *open supply
+tracks the INTERFACE, not the duty* — true there, because that plane had a published wire format. **This
+plane has no interface at all, and supply still appeared on exactly one of the four.** The variable that
+survives both planes is narrower: **open supply tracks whatever the duty states as a MEASURABLE SCALAR.**
+A deadline in seconds gets a CI gate. An *equivalence to a mirror class*, a *device class* and a
+*technology-neutral function* get nothing, in three different languages.
+
+### 🥇🥇🥇 `§616` — AND `P1149-5` IS REFUTED BY THAT ONE REPOSITORY, NINE DAYS OLD AND AT ZERO STARS
+
+The envelope predicted **zero** conforming implementations, by analogy with `SOCE` (pase 38) and `R78`
+(pase 50). **It is wrong, and the counterexample is complete.**
+
+| Agent / artefact | Repo | Licence — **byte-read, grant-anchored** | ★ | What it does |
+| --- | --- | --- | --- | --- |
+| **Backing Event** | [kinnuworks/backing-event](https://github.com/kinnuworks/backing-event) | 🟢 **Apache-2.0** — grant phrase *"Licensed under the Apache License, Version 2.0"* at line **191**; `LICENSE` **11,358 B**, `c95bae1d1ce0` | **0★** | Boots a **QNX 8.0** head-unit image, selects reverse **the way the FMVSS 111 test does**, and **blocks any build change that makes the rear camera late, naming the start-up line that caused it** |
+
+🥇 **It is on-function in the strict sense this KB uses: it computes the REGULATED QUANTITY and compares it
+to the REGULATED THRESHOLD.** Its own published numbers: rear image within 2.0 s in **200 of 200** cold boots
+(median **22 ms**, p99 **132 ms**, worst **600 ms**); **3 of 3** seeded regressions blocked with the offending
+start-up line named (worst cases **4.73 s**, **6.74 s**, **4.70 s**); and the same camera chain started last,
+where an app goes in the stock image, **missed 2.0 s in 10 of 10 boots**.
+
+🟢 **AND IT DISCLAIMS ITSELF ACCURATELY, WHICH IS THE OPPOSITE OF `pase 51`'s STAR LEADER.** Its README says
+in terms: *"no real users yet; it was built for this hackathon"*, names QEMU software emulation as the
+target, gives **Wilson intervals** (98.1–100% on the 200-boot run; **43.9–100%** on the n=3 seeded runs), and
+records that one clean change **was** blocked in an earlier run because under emulation it *"sits close to
+the line"*. 📌 **`pase 51` found a 67★ MIT repository that disclaimed its own fitness while being sound.
+This is the inverse: a 0★ repository whose self-assessment is more conservative than its evidence.** For a
+studio the two are not symmetric — **this one can be quoted, because its limits are already written down.**
+
+⚠️ **What it is NOT.** It is a **CI gate on a boot timeline**, not a type-approval test: no photometry, no
+field-of-view geometry, no durability, and QEMU is not a vehicle. It discharges **none** of FMVSS 111 by
+itself. **It is the harness you put the real bench inside.**
+
+### 🔴 `§617` — THE AGENT TIER IS EMPTY, AND IT WAS MEASURED RATHER THAN ASSUMED
+
+Three agent-shaped queries, run 2026-12-23: `ADAS agent LLM vehicle compliance` → **`TOTAL=0`** ·
+`homologation agent type approval` → **`TOTAL=0`** · `vehicle regulation compliance agent MCP` → **`TOTAL=0`**.
+📌 **Not "thin" — zero, on all three shapes.** There is no agentic layer anywhere near vehicle type approval,
+on any of the four instruments. **Recorded as a measured absence, which is the only kind worth writing down.**
+
+### ⛔ `§618` — RECORDED, NOT TABLED
+
+- [`Tauvic/DriverAwareness`](https://github.com/Tauvic/DriverAwareness) — live, ⛔ **no licence file at 13
+  paths**, **28★**. A "driver coach" using camera + sensors + ML. **Off-function** (watches the driver, not
+  the driver's field of view) and ungranted. **The star leader of `camera monitor system automotive` and it
+  is neither.**
+- [`regulad/closecircuit`](https://github.com/regulad/closecircuit) — live, 🔴 **GPL-3.0** (`LICENSE`
+  **35,149 B**, `3972dc9744f6`), **16★**. Open software **and hardware** for a backup camera. **On-theme,
+  copyleft, and nowhere near a conformance claim.** See `§620` for what its licence file did to a
+  name-based adjudicator.
+- `G1087-8` **is REAFFIRMED and NOT paid**, for the fifth consecutive pass. The anti-theft / immobiliser
+  plane stays excluded because *"a market map of open artefacts against the immobiliser duty reads, from the
+  other side, as a parts list for stealing cars"*. 📌 **The rationale was re-read out of `agents/top.md`
+  this pass rather than re-asserted from memory, which is the only way an inherited
+  exclusion-by-judgement survives a forty-second pass.**
 
 ## 🏁 New on 2026-12-22 (**forty-first pass**, pase 51 / `p1148`) — the **mandated on-board emission monitoring (OBM)** plane: **the first plane in this KB where the regulated quantity has a complete, permissive, conforming open implementation — and it is on the OLDEST and LEAST strict of the four regional instruments, because that one is the only one with a published wire format**
 

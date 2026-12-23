@@ -1,12 +1,84 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-23 (forty-second pass, pase 52 / `p1149`) — **the week's find is a nine-day-old, zero-star, Apache-2.0 CI gate that implements a US federal deadline, and it is the ONLY on-function artefact on a four-region plane.** Plus: the agent tier is **measurably zero on three query shapes**, and the four generic prose legs returned nothing new for the **53rd** consecutive time — this time scored by name against the corpus rather than by impression
+
+🔴 **`P1149-0` HOLDS, 53rd consecutive pass, and it was scored in code.** The four mandated English-prose
+legs (`top open source AI agents automotive 2026 github MIT`, `github trending automotive AI 2026`,
+`open source platform automotive ERP CRM MIT Apache`, `AI automotive industry trends 2026`) named **ten**
+artefacts between them. **Every one was already in this corpus**, by `grep -oiF` count run at close:
+
+| Artefact named by a prose leg | Corpus hits **before** this pass | Verdict |
+| --- | --- | --- |
+| `openpilot` | **253** | already held |
+| `Odoo` | **225** | already held |
+| `Automotive-AI` | **78** | already held |
+| `ERPNext` | **45** | already held |
+| `Huly` | **41** | already held |
+| `CarDash` | **34** | already held |
+| `Krayin` | **33** | already held |
+| `VIA-AI` | **28** | already held |
+| `OpenHands` | **7** | already held |
+| `CrewAI` | **7** | already held |
+
+📌 **Zero new adoptable artefacts, and this is the first pass to prove it with a number per name instead of
+asserting it.** 🥇 **The ERP/CRM leg also reproduced `pase 49`'s conclusion verbatim without being asked:
+"I didn't find an open source platform that is both automotive-specific and MIT or Apache licensed."**
+`ERPNext` and `Odoo` are **GPL-3.0**; the permissive options it offered (`Krayin` MIT, `Huly` Apache-2.0)
+are **not automotive**. **Twenty-second consecutive pass in which this KB's brief — a permissive automotive
+ERP — has no answer.**
+
+### 🥇🥇🥇 The genuinely new agent of the week, and it refutes this pass's own sealed prediction
+
+[`kinnuworks/backing-event`](https://github.com/kinnuworks/backing-event) — **Apache-2.0** (grant phrase
+read at line 191; `LICENSE` **11,358 B**, `c95bae1d1ce0`), **0★**, created **2026-12-14**, pushed
+**2026-12-15**, 6,536 KB, `fork=false`. **Boots a QNX 8.0 head-unit image, selects reverse the way the
+FMVSS 111 test does, and blocks any build change that pushes the rear camera past 2.0 s — naming the
+start-up line responsible.**
+
+🔴 **`P1149-5` predicted ZERO conforming implementations of the regulated quantity. This is one, and it is
+not a near-miss:** it computes the regulated quantity (time from reverse selection to first rear frame) and
+compares it to the regulated threshold (**2.0 s**, FMVSS 111). 200 of 200 cold boots inside the budget,
+median **22 ms**; three seeded regressions blocked at **4.73 s**, **6.74 s**, **4.70 s**; the stock start
+order missed the deadline in **10 of 10**.
+
+🥇 **And the reason it is the find of the week is not the code — it is that its evidence section is more
+conservative than its results.** It states *"no real users yet; it was built for this hackathon"*, names
+QEMU software emulation as the target, publishes **Wilson intervals** (98.1–100% on n=200, **43.9–100%** on
+the n=3 seeded runs), and volunteers that a clean change **was** blocked in an earlier run because under
+emulation it *"sits close to the line"*. 📌 **`pase 51`'s star leader disclaimed a fitness it actually had.
+This one at 0★ under-claims a fitness it demonstrated. Only the second is quotable in a proposal, because
+the limits are already written down and a client cannot discover them later.**
+
+### 🔴 The agent tier on this plane is ZERO, measured on three shapes
+
+| Query | `total_count` |
+| --- | --- |
+| `ADAS agent LLM vehicle compliance` | **0** |
+| `homologation agent type approval` | **0** |
+| `vehicle regulation compliance agent MCP` | **0** |
+
+📌 **Three shapes, three zeros.** There is no agentic layer anywhere near vehicle type approval on any of
+UN R46, FMVSS 111, GB 15084-2022 or CONTRAN 759/2018. **This is recorded as a measured absence and not as a
+thin result** — the distinction `pase 50` insisted on, and the reason an informed gap beats silence.
+
+### 🟢 The licence channel AGREED WITH THE BYTES ON EVERY ROW — a first for this KB, and it closes `pase 51`'s correction
+
+**13 of 13** slugs: `gh api`'s `license.spdx_id` matched the grant phrase read out of the file. **Zero
+disagreements.** 🔴 **`P1149-14` is therefore REFUTED** — it predicted **≥ 1**, on the strength of every
+prior pass that looked. 📌 **And the refutation explains `pase 51` rather than contradicting it.** `pase 51`
+measured a **21.4%** disagreement rate (3 of 14) and `§608` diagnosed it as a broken **PATH ENUMERATION**,
+not a broken field. **This pass probed 13 paths and found every existing licence file at plain `LICENSE` —
+so there was nothing for the path list to miss, and the field was right every time.** 🥇 **The channel is
+not unreliable; it is unreliable *about repositories that file their licence somewhere unusual*. That is a
+much narrower and much more useful claim, and it was bought by a refuted prediction.**
 
 ## 2026-12-22 (forty-first pass, pase 51 / `p1148`) — **the week's new agents are a Chinese emission-telemetry stack nobody in this KB had looked at, and the find of the pass carries 0★ while the plane's star leader DISCLAIMS ITS OWN FITNESS in its README.** Plus: the four generic prose legs returned nothing new for the **52nd** consecutive time — and one of them re-published two licence claims this KB has already refuted in bytes
 

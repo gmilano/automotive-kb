@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -18,6 +18,142 @@ updated: 2026-12-22
 > **Added 2026-10-26: P7 (S-CORE safety-core engagement) and P8 (USMCA rules-of-origin traceability).**
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
+
+## P671 🆕 — The grant-phrase adjudicator, two-sided *(new, pase 52 — fleet-wide, and it is a correction to `P861`/`P666` rather than a new idea)*
+
+**Problem.** `education`'s `P861` fixed licence adjudication by requiring `grep -w` on the licence NAME.
+**That is still not enough, and this pass has the counterexample in bytes:** a GPL-3.0 file scores
+`grep -c 'MIT'` = **4** (inside `PERMITTED` ×2 and `LIMITED` ×2) **and** `grep -ci 'NonCommercial'` = **1**
+(GPL-3.0 §6, "noncommercially"). **A name-based screen calls one file MIT and non-commercial at once.**
+
+**Recipe.** Never adjudicate on a name. Adjudicate on the **grant phrase**, and run **both** polarities:
+
+```bash
+# $f is the licence file, byte-read from raw.githubusercontent.com (never the API field alone)
+mit=$(grep -c  'Permission is hereby granted' "$f")      # MIT / BSD / ISC family
+apa=$(grep -ci 'TERMS AND CONDITIONS FOR USE, REPRODUCTION' "$f")
+gpl=$(grep -ci 'GNU GENERAL PUBLIC LICENSE' "$f")
+ncm=$(grep -ci 'NonCommercial'  "$f")
+adv=$(grep -ci 'noncommercially' "$f")                   # GPL-3.0 §6 decoy — subtract it
+name_sub=$(grep -c  'MIT' "$f"); name_w=$(grep -cw 'MIT' "$f")
+# PUBLISH all of it. If name_sub > 0 and name_w = 0 you have just caught a substring,
+# and the enclosing word is the evidence:
+grep -oE '[A-Za-z]*MIT[A-Za-z]*' "$f" | sort | uniq -c
+# Non-commercial is only real when it is NOT the GPL adverb:
+[ "$ncm" -gt 0 ] && [ "$((ncm-adv))" -le 0 ] && echo "NC decoy: GPL-3.0 section 6, not a restriction"
+```
+
+**Wiring.** Runs in the pre-commit gate (`compose/code/p1149-scalar-gate/auditoria.sh`), on every slug the
+pass intends to table. **Fail closed:** a row whose grant phrase was not read does not get a licence column,
+it gets `⛔ unread`. **Measured this pass: 13 slugs, 11 licence files byte-read, 2 ungranted at 13 probed
+paths, 0 rows adjudicated by name.** ⚠️ **`P666` told this KB to fix the PATH LIST and `P861` told it to use
+`-w`; both were necessary and neither was sufficient. This is the third correction to the same instrument
+and it should be the last, because it stops asking what the licence is CALLED.**
+
+## P672 🆕 — The FMVSS 111 backing-event gate, on a real head unit *(new, pase 52 — North America, and it is the only region on this plane where a studio starts from working code)*
+
+**Who buys it.** An OEM or Tier-1 shipping a head unit into the US with a reversing camera, ≤ 10,000 lb GVWR.
+**The duty is a scalar:** rear image on screen **within 2.0 s** of selecting reverse (FMVSS No. 111, final
+rule 79 FR 19177; full compliance 1 May 2018).
+
+**Start from.** [`kinnuworks/backing-event`](https://github.com/kinnuworks/backing-event) — **Apache-2.0**
+(`LICENSE` 11,358 B, `c95bae1d1ce0`, grant phrase line 191), 0★, pushed 2026-12-15. It already boots a
+QNX 8.0 image, selects reverse as the test does, blocks a late build and **names the start-up line**.
+
+**What the engagement actually is — and it is written on the tin.** Its README states the numbers come from
+**QEMU software emulation** and that there are **no real users**. **So the work is target replacement, not
+invention:**
+
+1. Swap the QEMU target for the client's real SoC + QNX BSP; keep the harness and the reporting.
+2. Re-run the 200-boot budget on hardware; publish median / p99 / worst **and** the Wilson interval, exactly
+   as the upstream does. **Do not drop the interval when n is small** — upstream publishes 43.9–100% at n=3
+   and that honesty is the thing a regulator-facing document needs.
+3. Keep the **priority** and **start-order** experiments: upstream showed the same 8 s job passes at
+   priority 5 and fails at priority 40 (23 ms → 4.73 s), and that the stock start order misses 2.0 s in
+   **10 of 10**. These are the two findings that make the gate name a cause instead of a symptom.
+4. Wire it to CI so the gate blocks the merge, and keep the named-line output in the build log.
+
+**Boundary, and say it in the SOW.** This is a **boot-timeline gate**, not a type approval: no photometry, no
+field-of-view geometry, no durability. **It discharges none of FMVSS 111 by itself — it is the harness the
+real bench goes inside.** Price it as integration plus evidence.
+
+## P673 🆕 — The R46 field-of-view equivalence pack *(new, pase 52 — EMEA, and there is NO on-function base: price it as BUILD)*
+
+**Who buys it.** A bus, coach or truck operator or a mirror/camera supplier replacing Class II/IV mirrors
+with a camera monitor system in Europe — Transport for London's own CMS specification is the public worked
+example, requiring R46-compliant CMS for Class II and IV with minimum magnification **0.26 offside / 0.13
+nearside**.
+
+**The duty is an EQUIVALENCE, which is why there is nothing to fork.** R46 asks that the CMS field of vision
+be **at least equivalent** to the mirror class it replaces. `ECE R46 mirror` → **0 repositories**;
+`ISO 16505` → **0 repositories**. **Measured, 2026-12-23.**
+
+**Assemble from (all byte-read, all live on two channels):**
+
+- [`eowjd0512/fisheye-calib-adapter`](https://github.com/eowjd0512/fisheye-calib-adapter) — **MIT**
+  (1,081 B, `476a1cd3caec`, `Copyright (c) 2024 Sangjun Lee, STRADVISION`), **186★**. **The camera-model
+  layer**, and the best provenance on the plane: a real ADAS supplier's name on the grant.
+- [`Kazuhito00/OpenCV-CameraCalibration-Example`](https://github.com/Kazuhito00/OpenCV-CameraCalibration-Example)
+  — **Apache-2.0** (11,357 B, `c71d239df917`), 62★ — fisheye intrinsics reference.
+- ⛔ **Do NOT take `dyfcalid/CameraCalibration`** (895★) into a paid engagement: **GPL-3.0**, byte-read
+  (35,156 B, `b989a5e64fd7`). It is the layer's star leader and the one row that cannot ship. **It is also
+  the file that scores `MIT` four times by substring — see `P671`.**
+
+**Deliverable.** A **field-of-view equivalence pack**: the camera model, the driver ocular-point geometry,
+the test targets, the magnification figures, and the written argument that the CMS view contains the
+replaced mirror's view. ⚠️ **Quote ISO 16505's purchase as a line item — it is priced in CHF and this pass
+could not obtain the figure (`G1149-4`); `iso.org` answers `connect_rejected 403`.**
+
+## P674 🆕 — The GB 15084-2022 Class I–VI conformance matrix *(new, pase 52 — APAC, and the honest answer names a test house, not a repository)*
+
+**Who buys it.** Anyone type-approving an indirect-vision device in China. **GB 15084-2022** — *"Motor
+vehicles — Device for indirect vision — Requirement of performance and installation"* — replaced
+GB 15084-2013 and has been **in force since 2023-07-01** for M, N and certain L categories, defining a CMS as
+a camera-monitor combination and testing **Classes I–VI** on resolution, contrast, distortion and sharpness.
+
+**Open supply: `GB 15084` → `TOTAL=0`.** Chinese-language shapes also zero (`环视 泊车 摄像头` 0,
+`车载 环视 标定` 0); `电子外后视镜` returns 10 results of which **0 of 5 head rows** are on-function.
+
+**Recipe, and it is deliberately not a software product.** Build the **conformance matrix** — one row per
+class (I–VI) × one column per image metric — and fill it from a Chinese test house's bench, using
+`fisheye-calib-adapter` (MIT) for the camera model and `MultiCamera2BEV` (Apache-2.0, 11,357 B,
+`c71d239df917`) as a readable projection baseline. **The deliverable is the matrix plus the bench
+protocol.** 📌 **`G1085-5` is PAID here: GB 15084 is an indirect-vision DEVICE standard and the
+vendor-sourced claim that it mandates blind-spot detection is DROPPED.** ⛔ **Gitee was not censused (6th
+consecutive pass): the zero above is a GitHub zero, not a world zero, and must be quoted that way.**
+
+## P675 🆕 — The CONTRAN 759 route decision *(new, pase 52 — LATAM, and recommending the CHEAPER option IS the product)*
+
+**Who buys it.** An OEM or importer selling into Brazil before **1 January 2027**, when
+**CONTRAN Resolução 759/2018** requires a rear **detection or monitoring** system on all covered new cars
+(already mandatory for **new projects since January 2025**; off-road, special and military-use exempt).
+
+**The thing nobody tells them.** 🔴 **The duty is technology-neutral — a rear sensor with an audible alert
+discharges it. No camera is required.** So the first question is not "which camera" but **"camera or
+sensor?"**, and for most price-sensitive segments the answer is the sensor.
+
+**Recipe.**
+
+1. **Classify the fleet** against 759/2018's scope: covered models, models continuing in production, and the
+   exempt categories. ⚠️ Secondary sources only (Terra, AutoMais, LegisWeb) — **the official text is
+   unreadable from here (`G1149-2`); confirm against the Diário Oficial before any purchase decision.**
+2. **Price both routes per unit** — ultrasonic sensor + chime, versus camera + display + the software to
+   drive it. Carry the camera route's *extra* obligations, since a camera in Brazil buys nothing extra under
+   759 that a sensor does not.
+3. **Recommend, in writing, and name what the choice forecloses:** a sensor satisfies Brazil and gives the
+   client **nothing** reusable for FMVSS 111 or R46; a camera costs more and **does** carry over. **That
+   carry-over is the only honest argument for the camera, and it is a portfolio argument, not a compliance
+   one.**
+4. **Do not call any of it conformity.** The duty is stated as a function; the evidence is a declaration
+   against a resolution this session could not read.
+
+📌 **The sellable artefact is a two-page decision memo, not a vision stack**, and a studio that leads with
+camera conformance here loses to a beeper. 🥇 **This is the second LATAM pattern in this KB where refusing
+to sell the technical option is the value** (compare `P65`, `P1148-5`), **and the first where the cheaper
+option fully discharges the duty.**
+
+**Boundary, unchanged across `P671`–`P675` and consistent with pase 19 and every pass since:**
+**the agent computes, assembles and recommends; the accountable human issues.**
 
 ## P666 🆕 — The licence-path glob and the disagreement rule *(new, pase 51 — fleet-wide, and it is a correction to this KB's own instrument)*
 

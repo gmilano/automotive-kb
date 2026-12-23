@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -22,6 +22,107 @@ updated: 2026-12-22
 > 🔴 **`huggingface.co` still does not resolve from this session**, so no model-weight licence was verified.
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
+
+## 🪞 Added 2026-12-23 (**forty-second pass**, pase 52 / `p1149`) — **Layer AY: the indirect-vision substrate.** The layer is **large, permissive, actively pushed — and it builds the PICTURE while every one of the four instruments regulates the PICTURE'S PROPERTIES.** Its star leader is **GPL-3.0**, and the one tool that measures the quantity North America regulates **carries no licence at all**
+
+**What this layer is.** Fisheye undistortion, camera-model conversion, homography, surround-view /
+around-view-monitor (AVM) stitching and bird's-eye-view projection — the pipeline that turns four wide-angle
+cameras into one image a driver looks at. **It is the substrate under every camera monitor system on Earth,
+and not one member of it mentions a regulation.**
+
+| Repo | Licence — **byte-read, grant-anchored** | ★ | Pushed | What it gives this plane |
+| --- | --- | --- | --- | --- |
+| [eowjd0512/fisheye-calib-adapter](https://github.com/eowjd0512/fisheye-calib-adapter) | 🟢 **MIT** — *"Permission is hereby granted"* ×1, `MIT` whole-word ×1; **1,081 B**, `476a1cd3caec`; **`Copyright (c) 2024 Sangjun Lee, STRADVISION`** | **186★** | 2025-08-26 | **The adoptable anchor of the layer.** Converts between fisheye camera models (the geometry R46 and GB 15084 both express their fields of view in). 🥇 **Its copyright line names a real commercial ADAS supplier, which is the strongest provenance on this layer.** |
+| [dyfcalid/CameraCalibration](https://github.com/dyfcalid/CameraCalibration) | 🔴 **GPL-3.0** — `GNU GENERAL PUBLIC LICENSE` ×12, **zero** grant of the MIT form; **35,156 B**, `b989a5e64fd7` | **895★** | live | Fisheye + normal intrinsic/extrinsic calibration **and surround-view stitching**. **The star leader of the layer and the one row a paid engagement cannot build on.** See `§620`. |
+| [Kazuhito00/OpenCV-CameraCalibration-Example](https://github.com/Kazuhito00/OpenCV-CameraCalibration-Example) | 🟢 **Apache-2.0** — canonical body, **11,357 B**, `c71d239df917` | **62★** | live | Three OpenCV calibration implementations incl. **fisheye**. Reference, not product. |
+| [ayushgoel24/Birds-Eye-View-from-Multiple-Vehicle-Camera-Images](https://github.com/ayushgoel24/Birds-Eye-View-from-Multiple-Vehicle-Camera-Images) | 🟢 **MIT** — *"Permission is hereby granted"* ×1; **1,067 B**, `34c9403322ef`; `Copyright (c) 2023 Ayush Goel` | **8★** | live | Multi-camera → bird's-eye view. Small, clean, correctly attributed. |
+| [zibochen6/bev-avm-jetson](https://github.com/zibochen6/bev-avm-jetson) | 🟡 **MIT in form** — *"Permission is hereby granted"* ×1; **1,062 B**, `97b1b1698e8e`; **`Copyright (c) 2025 Xi Xu`** | **5★** | 2026-07-17 | 4-fisheye AVM on **Jetson** — the only embedded-target member. ⚠️ **Grant names a third party.** See `§621`. |
+| [sroy04560/surroundings-view](https://github.com/sroy04560/surroundings-view) | 🟡 **MIT in form** — **byte-identical** to the row above, `97b1b1698e8e`; **`Copyright (c) 2025 Xi Xu`** | **4★** | 2026-09-08 | C++ **OpenCV + OpenGL** AVM pipeline rendering the stitched view on a 3D ground plane. ⚠️ **Same third-party grant.** See `§621`. |
+| [shashankag14/MultiCamera2BEV](https://github.com/shashankag14/MultiCamera2BEV) | 🟢 **Apache-2.0** — canonical body, **11,357 B**, `c71d239df917` (**byte-identical** to `Kazuhito00`'s) | **2★** | live | Classical-CV multi-camera → BEV. Useful as a readable baseline. |
+| [kcsoo1123/surround-view-homography](https://github.com/kcsoo1123/surround-view-homography) | 🟢 **MIT** — *"Permission is hereby granted"* ×1; **1,077 B**, `d868b1cb8661`; `Copyright (c) 2026 강청수 (MIRA Lab)` | **0★** | live | Matrix/homography surround-view reconstruction. **The freshest copyright line on the layer (2026).** |
+| [mkturkcan/glass2glass](https://github.com/mkturkcan/glass2glass) | ⛔ **NO LICENCE FILE** at **13** probed paths | **0★** | live | 🔴 **Glass-to-glass camera latency measurement — the ONLY tool found that measures the quantity FMVSS 111 regulates, and it cannot be adopted.** See `§622`. |
+| [EemanZafarBaig/AVM-bird-eye-view](https://github.com/EemanZafarBaig/AVM-bird-eye-view) | ⛔ **NO LICENCE FILE** at **13** probed paths | **7★** | live | 360° AVM from four fisheye cameras, Python. On-theme, ungranted. |
+
+🟢 **All ten rows are live and CONCORDANT on two independent channels** — `git ls-remote … HEAD` `rc=0`
+**and** `gh api search/repositories?q=repo:<slug>` `total_count=1` — **13 of 13 probed slugs**, with the
+invented control `gmilano/repo-inventado-control-52` firing on **both** (`rc=128`; search returns HTTP
+**422** *"resources do not exist"*). **Neither channel was trusted alone.**
+
+### 🥇🥇 `§619` — THE LAYER'S PERMISSIVE SHARE IS HIGH AND ITS REGULATORY SHARE IS ZERO
+
+**7 of 10** rows carry a permissive grant (**5 MIT**, **2 Apache-2.0**), **1** is GPL-3.0 and **2** are
+ungranted. 📌 **`P1149-7` CONFIRMED and then some** — the envelope asked for **≥ 3** permissive on-function-adjacent
+rows and the layer supplied **seven**. 🔴 **But the regulatory share is `0/10`: not one of the ten names
+`R46`, `FMVSS 111`, `GB 15084`, `ISO 16505` or any field-of-view class.** The layer builds the image; the
+four instruments regulate the image's **properties** — field of view against a mirror class, latency against
+a deadline, resolution/contrast/distortion against a device class. **Nothing here measures a property
+against a threshold.** That gap is the whole commercial opportunity on this plane and it is one layer wide.
+
+### 🥇🥇🥇 `§620` — THE SUBSTRING TRAP IS TWO-SIDED, AND BOTH SIDES ARE WRONG ON THE SAME FILE
+
+`education`'s `pase 109` opened debt **`G1147-3`**: licences adjudicated by `grep` on the **NAME** can be
+decided by a substring, because `grep -c 'MIT'` scored **4** on a `CC BY-NC-SA` file, all four inside
+`LIMITATION`. **This pass reproduces the defect in automotive on a different licence family, and sharpens
+it in both directions.** Read out of `dyfcalid/CameraCalibration`'s `LICENSE` (**35,156 B**, `b989a5e64fd7`),
+a plain **GPL-3.0**:
+
+| Probe | Result | What a name-based adjudicator would have concluded |
+| --- | --- | --- |
+| `grep -o 'MIT' \| wc -l` | **4** | 🔴 "MIT" |
+| `grep -ow 'MIT' \| wc -l` | **0** | 🟢 nothing |
+| `grep -oE '[A-Za-z]*MIT[A-Za-z]*'` | **`PERMITTED` ×2**, **`LIMITED` ×2** | — |
+| `grep -ci 'NonCommercial'` | **1** (line 271: *"allowed only occasionally and noncommercially"*, GPL-3.0 §6) | 🔴 "non-commercial, unusable" |
+| `grep -c 'Permission is hereby granted'` | **0** | 🟢 **not MIT** |
+| `grep -ci 'GNU GENERAL PUBLIC LICENSE'` | **12** | 🟢 **GPL-3.0** |
+
+🥇🥇🥇 **`52-L2` — THE CONTAMINATING TOKEN IS NOT ADJACENT VOCABULARY, IT IS THE VOCABULARY OF PERMISSION
+ITSELF.** `education` found `MIT` hiding inside `LIMITATION`, a word about limits. **Here it hides inside
+`PERMITTED` — a word that belongs to grant language.** Any screen naive enough to look for the licence's
+name is therefore most likely to misfire **precisely on the files that grant something**. 🔴 **And the
+non-commercial screen misfires on the SAME FILE IN THE OPPOSITE DIRECTION**, because GPL-3.0 §6 uses
+"noncommercially" as an adverb about distribution frequency, not as a restriction. **One file; one screen
+calls it MIT; the other calls it NonCommercial; it is neither.** 🟢 **Reproduced on a second GPL-3.0 file
+the same day** — `regulad/closecircuit`, **35,149 B**, `3972dc9744f6`: `MIT` ×4, whole-word ×0,
+`NonCommercial` ×1. **Two files, identical failure, so it is the licence TEXT and not the repository.**
+📌 **Only the GRANT PHRASE resolves it, and `P1149-16` held: every licence in this pass was adjudicated on
+the grant phrase with `-w`, and not one row was decided by a name.**
+
+### 🥇🥇 `§621` — A FORMALLY PERFECT MIT GRANT CAN NAME SOMEONE WHO IS NOT THE PUBLISHER
+
+[`zibochen6/bev-avm-jetson`](https://github.com/zibochen6/bev-avm-jetson) and
+[`sroy04560/surroundings-view`](https://github.com/sroy04560/surroundings-view) ship **byte-identical**
+`LICENSE` files — **1,062 B**, `97b1b1698e8e`, `cmp` clean — and **both read `Copyright (c) 2025 Xi Xu`**,
+which matches **neither owner's handle**.
+
+🔵 **What was checked before saying anything, because the obvious reading is wrong.** Both are
+`fork=false`; both were **created and last pushed on a single day** (2026-07-17 and 2026-09-08); both are
+≈ 18 MB. **That pattern looks like one project re-published twice — and the READMEs refute it:** 8,754 B
+(`4deb41d4b1ad`, Python/Jetson, carrying a Chinese community banner that links to `file.xi-xu.me`) against
+12,201 B (`efe1954585c5`, C++ with OpenCV **and OpenGL**). **Different implementations, different languages,
+different targets.**
+
+📌 **So the honest finding is narrower than the tempting one and more useful: this is not a cloned project,
+it is a PASTED GRANT.** At least one of these repositories copied a licence file and left another party's
+copyright line in place. **The grant is valid MIT in form; the party issuing it is not the party publishing
+the code** — and `gh api` reports both, flatly, as `MIT`. 🥇 **For a studio this is a different risk from a
+missing licence and it is invisible in every channel except the bytes: a missing licence stops you at the
+door, whereas this one lets you in on someone else's signature.** ⚠️ **Tabled with the flag, not dropped:
+the code is useful and the question — "who grants this?" — is answerable with one email.**
+
+### 🔴 `§622` — THE MEASUREMENT METHOD IS MISSING AGAIN, AND THIS TIME IT EXISTS AND IS UNGRANTED
+
+`pase 39` recorded that the AVAS plane had filtering but **no open implementation of the test procedure**
+(ISO 16254 / SAE J2889-1). **The same hole is here, one notch worse.** FMVSS 111's duty is a **latency**, and
+the only repository found that measures glass-to-glass camera latency —
+[`mkturkcan/glass2glass`](https://github.com/mkturkcan/glass2glass) — **has no licence file at 13 probed
+paths** (`LICENSE`, `LICENSE.md`, `LICENSE.txt`, `LICENCE`, `LICENCE.md`, `license`, `license.md`,
+`license.txt`, `LICENSE-CODE.txt`, `COPYING`, `COPYING.txt`, `LICENSE-APACHE`, `LICENSE-MIT`).
+📌 **`P1149-15` CONFIRMED with a twist that is worth more than the prediction: the measurement tool is not
+absent, it is UNADOPTABLE.** 🟢 **And `ISO 16505` — the CMS performance standard R46 leans on — returns
+`TOTAL=0` repositories worldwide.** The standard itself is **priced in CHF** and `iso.org` answers
+`connect_rejected 403` from here, so **the paid-standard gate recurs (pase 36: 1,385 SEK; pase 39: CHF) and
+this pass could NOT quantify it.** ⚠️ **Declared gap `G1149-4`, and no new gate type: `P1149-4` holds on the
+half it could test and is open on the half it could not.**
 
 ## 🏁 Added 2026-12-22 (**forty-first pass**, pase 51 / `p1148`) — **Layer AX: the emission-self-report substrate.** The layer **exists, is permissive and is actively pushed — and it is attached to the WRONG REGION's duty.** Every permissive member implements a **Chinese telemetry protocol**; nothing implements the European duty that came into force 23 days ago; and the layer's star order runs **opposite** to its usability for the third plane running
 

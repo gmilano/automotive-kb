@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🗺️ Market map — Automotive
@@ -9,6 +9,83 @@ updated: 2026-12-22
 > Key players, market map and opportunities **by region**. Updated 2026-11-13.
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
+
+## 🪞 What changed on 2026-12-23 — forty-second pass (pase 52 / `p1149`, the mandated **indirect vision** plane: **four regions regulate four different KINDS of object under one name — a deadline, an equivalence, a device class and a function — and the only one with open supply is the one that is a number**)
+
+**The plane.** Camera monitor systems as mirror replacements, and rear-visibility cameras: **UN R46** (EMEA),
+**FMVSS No. 111** (North America), **GB 15084-2022** (APAC), **CONTRAN Resolução 759/2018** (LATAM).
+**Chosen because this KB nominated it** — `G1085-5` left a standing *"VERIFY OR DROP `GB 15084`"* instruction
+at `pase 45`, and twelve surrounding tokens were virgin at seal (`compose/predictions_pase52.md`).
+
+### 🥇🥇🥇 `§615` — THE DUTY'S GRAMMAR, NOT ITS STRICTNESS, IS WHAT DIFFERS BY BORDER
+
+| Region | Instrument | In force | What is regulated | Open on-function repos |
+| --- | --- | --- | --- | --- |
+| **North America** | **FMVSS No. 111** (79 FR 19177, 2014-04-07) | **1 May 2018** (full) | 🔢 **A deadline**: rear image ≤ **2.0 s** after reverse, **10 ft × 20 ft** zone, ≤ 10,000 lb GVWR | 🟢 **1** |
+| **EMEA** | **UN R46** (devices for indirect vision) | in force | ⚖️ **An equivalence**: CMS may replace Class I/III (cars), II/IV (commercial) **if field of vision ≥ the mirror replaced** | 🔴 **0** |
+| **APAC** | **GB 15084-2022** (replaces GB 15084-2013) | **2023-07-01** | 🧱 **A device class**: Classes I–VI on resolution, contrast, distortion, sharpness; M/N + certain L | 🔴 **0** |
+| **LATAM** | **CONTRAN Res. 759/2018** (Brazil) | new projects **Jan 2025**; all covered new cars **1 Jan 2027** | 🎛️ **A function, technology-neutral**: rear detection **or** monitoring — **a sensor with a chime discharges it** | 🔴 **0** |
+
+🔑 **`52-L1`: open supply tracks whatever the duty states as a MEASURABLE SCALAR.** Eleven query shapes in
+five languages; the single on-function artefact on the whole plane sits on the single instrument that names
+a number. **This refines `pase 51`'s `51-L1` (supply tracks the interface) rather than repeating it — this
+plane has no interface and the result held anyway.**
+
+### 🥇🥇 `§616` — `G1085-5` IS PAID, IN THE DROP DIRECTION
+
+`pase 45` published `GB 15084` as a Chinese **blind-spot-detection mandate**, flagged it **UNVERIFIED**, and
+noted in passing that it was *"in fact the Chinese standard family for INDIRECT VISION DEVICES"*. **The aside
+was right and the headline was wrong.** GB 15084-2022 is *"Motor vehicles — Device for indirect vision —
+Requirement of performance and installation"*. 🟢 **The vendor-sourced blind-spot claim is DROPPED from this
+KB.** 📌 **Two and a half months and seven passes elapsed between flagging the claim and resolving it; the
+thing that eventually resolved it was a written instruction left in `repos/trending.md`, not a memory.**
+
+### 🔴 `§617` — WHAT THIS PASS COULD NOT READ, AND IT IS EVERY PRIMARY SOURCE
+
+| Host | Result |
+| --- | --- |
+| `unece.org` | `connect_rejected`, **HTTP 403** |
+| `eur-lex.europa.eu` | `connect_rejected`, **HTTP 403** |
+| `www.nhtsa.gov` | `connect_rejected`, **HTTP 403** |
+| `www.govinfo.gov` | `connect_rejected`, **HTTP 403** |
+| `www.iso.org` | `connect_rejected`, **HTTP 403** |
+
+**5 of 5.** 📌 **Every regulatory figure in this section therefore comes from a SEARCH SUMMARY with its
+instrument named, and not one primary document was opened — 7th consecutive pass.** `P1149-11` confirmed.
+
+⚠️ **AND ONE FIGURE IS IN CONFLICT AND IS PUBLISHED UNRESOLVED.** FMVSS 111's zone is described by some
+sources as **10 ft behind × 20 ft to each side of the centreline** and by others as **≈10 ft wide × 20 ft
+deep** directly behind the bumper; the Federal Register text is reported to write *"20-foot by 10-foot"* in
+one place. 🔴 **This pass could not resolve the orientation — `49 CFR 571.111` is behind a 403.** **The
+2.0 s and the 10,000 lb are consistent across every source; the zone's orientation is not. `G1149-3`.**
+
+### 🥇🥇 `§618` — THE MARKET NUMBERS ARE NOW SELF-REFUTING, AND THAT IS PROGRESS
+
+| Figure | Source | Note |
+| --- | --- | --- |
+| Adoption **47% today → 72% by 2030** across the value chain | **PwC** Global Automotive Outlook 2026 | 🟢 **Survey-based, names its population — USE THIS** |
+| **US$80 bn+** announced 2021–2025; **≈US$30 bn** more early 2026 | **PwC** | 🟢 investment, not market size |
+| Automotive AI **≈US$6.19 bn (2026)**, NA **37.16%** of 2025 | **Mordor Intelligence** | ⚠️ commercial research page |
+| NA **39.7%** of 2025 | **Market Research Future** | ⚠️ conflicts with the row above |
+| **Europe** US$6.37 bn (2025) → **US$7.32 bn (2026)** | **Market Data Forecast** | 🔴 **see below** |
+| **US$20.31 bn (2026) → US$60.43 bn (2032)**; elsewhere **≈US$5.8 bn (2026)** | various | ⚠️ 3.5× spread in one week |
+
+🔴 **ONE ARITHMETIC CONTRADICTION RETIRES THE WHOLE CATEGORY: Europe alone (US$7.32 bn) EXCEEDS the same
+week's GLOBAL figure (US$6.19 bn).** 📌 **Previous passes hedged market size with adjectives. This is the
+first pass to retire a number by arithmetic.** 🟢 **Use the PwC adoption figures; quote size only as a range
+with the source attached, or not at all.**
+
+### 🔵 `§619` — REGULATORY CONTEXT BEYOND THE PLANE (secondary, recorded as consistent with held material)
+
+**EU AI Act:** high-risk AI embedded in regulated products must comply by **2028**; **CLEPA** argues it must
+avoid duplicating **Reg. (EU) 2018/858** and **2019/2144** — *unchanged from `pase 51`, re-measured, still
+holds.* **North America:** the **Alliance for Automotive Innovation** pressed California to revise
+requirements it called *"technically unworkable"* that were set to take effect **1 July 2026** (Foley).
+**UNECE R155** cybersecurity remains mandatory for type-approved vehicles and reaches North American
+suppliers serving UNECE markets (RSM). **LATAM:** **Colombia** regulates automated driving up to **SAE
+level 3**; **Brazil**'s pending AI bill would class autonomous vehicles as **high-risk AI systems**;
+**Baker McKenzie** states no Latin American country yet has a fully mature, harmonised AI regime.
+⚠️ **All secondary. `CMS` in these citations is a LAW FIRM, not a camera monitor system — see `N472`.**
 
 ## 🏁 What changed on 2026-12-22 — forty-first pass (pase 51 / `p1148`, the mandated **on-board monitoring of pollutant emissions (OBM)** plane: **four regions, four DIFFERENT regulated quantities under one name — a flag, a number, a stream, and a forward reference to a document that has not been written**)
 
@@ -705,6 +782,29 @@ Euro 7 OBM readiness programme into a North American fleet: there is no duty to 
 Surrounding market: PwC's > USD 80 bn (2021-2025) + ≈ USD 30 bn (early 2026); NA revenue share quoted at
 **37.16 % / 37.2 %** and **39.7 %** for 2025 by two firms — both quoted, neither adopted (`§611`).
 
+
+### 🪞 Indirect vision / rear visibility — North America (added 2026-12-23, forty-second pass, pase 52 / `p1149`)
+
+**Instrument: FMVSS No. 111**, final rule **79 FR 19177 (2014-04-07)**, applying to vehicles **≤ 10,000 lb
+GVWR**, fully phased in **1 May 2018**. **The duty is a scalar:** the rear image must be on screen **within
+2.0 s** of the driver selecting reverse, covering a **10 ft × 20 ft** zone behind the vehicle.
+⚠️ **The zone's ORIENTATION is in conflict across sources and is published unresolved (`G1149-3`)** — see
+`§617`. The **2.0 s** and the **10,000 lb** are consistent everywhere.
+
+🟢 **The only region on this plane with open on-function code.**
+[`kinnuworks/backing-event`](https://github.com/kinnuworks/backing-event) — **Apache-2.0** (byte-read,
+`LICENSE` 11,358 B, `c95bae1d1ce0`), **0★**, created 2026-12-14 — boots a QNX 8.0 head unit, selects reverse
+as the FMVSS 111 test does, and **blocks any build change that pushes the rear camera past 2.0 s, naming the
+start-up line**. 200/200 cold boots inside budget (median 22 ms); 3/3 seeded regressions blocked; the stock
+start order missed 10/10. ⚠️ **QEMU emulation, no real users — its own README says so.**
+
+**Opportunity.** `P672` — take the gate to a real SoC and BSP, re-run the budget on hardware, keep the
+Wilson intervals and the named-line output, wire it into CI. **Integration and evidence, not research.**
+🔵 **Secondary regional context:** the Alliance for Automotive Innovation pressed California to revise
+requirements it called *"technically unworkable"* effective **1 July 2026** (Foley); NA holds **37.16%**
+(Mordor) or **39.7%** (Market Research Future) of 2025 automotive-AI revenue — **the two do not reconcile.**
+⛔ **Canada and Mexico absent from every NA query shape, 6th consecutive pass: "NA" here means the USA.**
+
 ### EMEA
 
 **2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** The **only binding
@@ -799,6 +899,32 @@ into force.** 🥇 **The one genuinely new EMEA asset is a two-grant research da
 Romania with a Willans consumption chain and SUMO/HBEFA4 scenarios, published without latitude and
 longitude for privacy.** 🔧 **Engagement: `P669` — build the counter twin and the evidence pack. There is
 no base layer; price it as BUILD.**
+
+
+### 🪞 Indirect vision / camera monitor systems — EMEA (added 2026-12-23, forty-second pass, pase 52 / `p1149`)
+
+**Instrument: UN Regulation No. 46**, devices for indirect vision. **The duty is an EQUIVALENCE, not a
+mandate:** a camera monitor system **may replace** Class I/III mirrors on passenger cars and Class II/IV on
+commercial vehicles **provided its field of vision is at least equivalent** to the mirror replaced.
+**ISO 16505** carries the performance and test procedures and **excludes Classes V and VI**, whose
+requirements stay in R46 itself. 🥇 **So EMEA's instrument is a PERMISSION where North America's is a
+MANDATE — the inverse of every plane in this KB since pase 22, where the EU wrote the duty first.**
+
+🔴 **Open supply: ZERO.** `ECE R46 mirror` → **0 repositories**; `ISO 16505` → **0 repositories**;
+`CMS mirror replacement truck` → **0**. **Measured 2026-12-23.**
+
+**Public worked example.** Transport for London's CMS specification (Oct 2022) requires R46-compliant camera
+monitor systems for **Class II and IV** fields of vision with minimum magnification **0.26 offside / 0.13
+nearside** — **a real, citable procurement requirement**, and the closest thing to a buyable spec on this
+plane.
+
+**Opportunity.** `P673` — the **field-of-view equivalence pack**: camera model (from
+[`eowjd0512/fisheye-calib-adapter`](https://github.com/eowjd0512/fisheye-calib-adapter), **MIT**, 186★,
+copyright held by **STRADVISION**), driver ocular-point geometry, test targets, magnification figures, and
+the written equivalence argument. ⛔ **Do not build on `dyfcalid/CameraCalibration` (895★): GPL-3.0,
+byte-read.** ⚠️ **ISO 16505 is priced in CHF and `iso.org` answers 403 — quote its purchase as a line item;
+this pass could not obtain the figure (`G1149-4`).** 🔵 EU AI Act high-risk duties for regulated products
+bite in **2028**; **CLEPA** argues against duplication with Reg. 2018/858 and 2019/2144 (secondary).
 
 ### APAC
 
@@ -900,6 +1026,35 @@ disclaims its own fitness — `§609`), `xiaowu-iot/wusim` + `iot-protocols` (**
 🔧 **Engagement: `P668` — the HJ 1239 conformance bench. It is the only region on this plane where a
 studio can start from open code rather than from a specification.** ⚠️ **Japan, Korea, Singapore and
 Australia produced nothing on this plane and are carried.**
+
+
+### 🪞 Indirect vision / camera monitor systems — APAC (added 2026-12-23, forty-second pass, pase 52 / `p1149`)
+
+**Instrument: GB 15084-2022** — *"Motor vehicles — Device for indirect vision — Requirement of performance
+and installation"* — replacing **GB 15084-2013**, **in force 2023-07-01**, covering categories **M, N and
+certain L**, defining a camera monitor system as a camera-monitor combination, and testing **Classes I–VI**
+on **resolution, contrast, distortion and sharpness**. China's CQC states that indirect-vision device
+products must comply from the implementation date, manufacturers having been free to choose either version
+before it. ⚠️ Secondary (CQC bulletin, Code of China, a 2024 journal paper, a testing firm's summary of an
+MIIT interpretation); the official SAMR text was not readable.
+
+🟢 **`G1085-5` IS PAID, IN THE DROP DIRECTION.** `pase 45` carried a vendor-sourced claim that `GB 15084`
+mandates **blind-spot detection** in China, flagged **UNVERIFIED**. **It is an indirect-vision DEVICE
+standard. The blind-spot claim is DROPPED.** 📌 Its companion vendor claim — that **Japan mandates BSD above
+3,500 kg** — was **not** tested this pass and **remains unverified and unpublished as a requirement.**
+
+🔴 **Open supply: ZERO.** `GB 15084` → **0**; `环视 泊车 摄像头` → **0**; `车载 环视 标定` → **0**;
+`电子外后视镜` → 10 results of which **0 of 5 head rows** are on-function (the leader is a 27,720★ reading
+list). ⛔ **Gitee NOT censused, 6th consecutive pass — this is a GitHub zero, not a world zero, and is
+published as such.**
+
+**Opportunity.** `P674` — the **Class I–VI conformance matrix**: one row per class × one column per image
+metric, filled from a Chinese test house bench. **The deliverable is the matrix and the bench protocol, not
+a software product.** 🔵 Secondary regional context: APAC applied-AI-in-AV put at **US$629.3 m (2024)** with
+a **26.62%** CAGR to 2035, and APAC automotive AI at **US$1.2 bn (2023)** — different definitions, not
+reconcilable. 🔴 **The APAC regulatory leg AGAIN returned non-APAC instruments (EU GSR II, and the EU AI
+Act by comparison); no Japanese, Korean or ASEAN framework surfaced on this plane — `G1149-6`, and the
+fleet-wide species is reproduced for a fourth pass.**
 
 ### LATAM
 
@@ -1012,6 +1167,40 @@ market, all secondary and unchanged from `pase 50`: **Colombia** regulates autom
 L3**; **Brazil's** pending AI bill would classify AVs as **high-risk AI systems**; **Baker McKenzie**
 records that no Latin American country has a fully mature, harmonised AI regime; **Brazil's MOVER**
 remains the region's industrial instrument.
+
+
+### 🪞 Indirect vision / rear detection — LATAM (added 2026-12-23, forty-second pass, pase 52 / `p1149`)
+
+**Instrument: CONTRAN Resolução nº 759/2018 (Brazil)** — a rear **detection or monitoring** system,
+**mandatory for new projects since January 2025** and for **all covered new cars from 1 January 2027**,
+including models continuing in production; **off-road, special-purpose and military-use vehicles exempt**.
+Related: **Res. 504/2014**, consolidated by **Res. 924/2022**, covers mirrors and camera-monitor systems on
+**school transport** vehicles. ⚠️ **Secondary only (Terra, AutoMais, LegisWeb); the official CONTRAN text
+was not readable (403 at every primary host). `G1149-2`.**
+
+🥇🥇 **THE FINDING THAT MATTERS COMMERCIALLY, AND IT CUTS AGAINST SELLING VISION WORK: the duty is
+TECHNOLOGY-NEUTRAL. A rear sensor with an audible alert discharges it. No camera is required.** Sources
+differ on whether to describe the obligation as "câmera de ré ou sensor" or as a "sistema de detecção ou
+monitoramento"; **the one thing they agree on is that a camera is not compelled.**
+
+🔴 **Open supply: effectively ZERO, measured across five shapes in two languages.** `retrovisor camera` →
+**0** · `visión indirecta vehículo` → **0** · `cámara de reversa` → **1** (a chatbot, off-function) ·
+`camera de re` → **1,788** but **0 of 3** head rows on-function (tokenisation noise — the leader is a Flutter
+object-detection demo at 847★) · `sensor de estacionamento` → **93**, head rows **Arduino coursework at
+0★–2★**. 📌 **That last one is the honest shape of the region on this plane: supply exists for the CHEAP
+route the duty actually permits, and it is student-grade.**
+
+**Opportunity.** `P675` — **the route decision, not a camera**: classify the fleet against 759/2018's scope,
+price sensor-plus-chime against camera-plus-display per unit, and **recommend in writing, naming what the
+choice forecloses** (a sensor satisfies Brazil and carries over to nothing; a camera costs more and does
+carry over to FMVSS 111 and R46 — a portfolio argument, not a compliance one). 🥇 **A studio leading with
+camera conformance here loses to a beeper, and saying so is the deliverable.**
+
+**Rest of region:** 🔴 **no indirect-vision instrument located for Mexico, Argentina, Chile, Colombia or
+Peru.** Broader context, secondary: **Colombia** regulates automated driving up to **SAE level 3**;
+**Brazil**'s pending AI bill would class autonomous vehicles as **high-risk AI systems**; **Baker McKenzie**
+states no Latin American country has a fully mature harmonised AI regime. **Declared gaps.** ⚠️ **The
+regional leg returned `CMS` the LAW FIRM as its top result again — see `N472`.**
 
 ### 🔴 Cross-region gap, declared
 

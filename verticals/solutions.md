@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -14,6 +14,78 @@ updated: 2026-12-22
 > *Superseded note —* verified 2026-11-13 (`curl -sI` on `github.com` and `api.github.com` both return **HTTP 403** through
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
+
+## 🪞 New on 2026-12-23 (forty-second pass, pase 52 / `p1149`) — the **indirect-vision conformance** category: the platform tier is a **RECURRENCE of the fourth failure mode (no platform at all)** — and this pass can finally say *why* that mode recurs, because the duty's grammar predicts it
+
+**The category.** A buyer on this plane is an OEM, a bus or truck operator, or a Tier-1 mirror/camera
+supplier who must show that a camera monitor system clears the table of the jurisdiction it ships into:
+**UN R46** (EMEA), **FMVSS No. 111** (North America), **GB 15084-2022** (APAC), **CONTRAN 759/2018** (LATAM).
+
+### 🔴 The platform tier, and `P1149-9` holds
+
+**There is no platform.** Not a thin one, not a foreign one, not a regulator's one — **none**, on any of the
+four instruments. `ECE R46 mirror` **0** · `ISO 16505` **0** · `GB 15084` **0** · `CMS mirror replacement
+truck` **0** · `retrovisor camera` **0**. 📌 **`P1149-9` predicted a RECURRENCE rather than a ninth new
+failure mode, and that is what this is:** the **fourth** mode, first recorded at `pase 39` on the AVAS
+plane — *"there is no platform at all, and the plane's whole population would fit in one repository"*.
+**Eight modes stands. No ninth.**
+
+🥇🥇 **What is new is not the mode, it is the EXPLANATION — and `pase 39` could not have had it.** `pase 39`
+recorded the empty tier as a fact about a small plane. **This pass has four instruments side by side and
+the emptiness tracks their GRAMMAR, not their size:**
+
+| Instrument | Duty's grammatical form | Platform | On-function repos |
+| --- | --- | --- | --- |
+| FMVSS No. 111 | 🔢 a **scalar** (2.0 s, 10 ft × 20 ft) | 🔴 none | 🟢 **1** |
+| UN R46 | ⚖️ an **equivalence** to a mirror class | 🔴 none | 🔴 **0** |
+| GB 15084-2022 | 🧱 a **device class** (I–VI) | 🔴 none | 🔴 **0** |
+| CONTRAN 759/2018 | 🎛️ a **technology-neutral function** | 🔴 none | 🔴 **0** |
+
+📌 **A platform needs a stable thing to be a platform FOR.** A scalar gives you one (a timer, a budget, a
+gate) and it got a repository within nine days of someone caring. An *equivalence to a mirror class* gives
+you a geometry problem whose answer changes with every vehicle; a *device class* gives you a test house; a
+*technology-neutral function* gives you a choice between a camera and a beeper. **None of those three is a
+product boundary, which is why none of them has a platform.** 🥇 **This is the first time in this KB that an
+empty platform tier has been explained by a property of the LAW rather than by the size of the market.**
+
+### 🟡 What a studio actually sells here, by region — and one of the four is NOT a compliance sale
+
+- **North America** — 🟢 **The only region where the sale is a GATE.** `kinnuworks/backing-event`
+  (**Apache-2.0**, 0★) already blocks a build whose rear camera misses **2.0 s** and names the start-up line
+  that did it. **The deliverable is that gate wired into a real head unit and a real bench, with the QEMU
+  caveat removed** — its own README says the numbers come from software emulation, so replacing the target
+  *is* the engagement. **Price it as integration plus evidence, not as research.**
+- **EMEA** — 🔵 **The sale is GEOMETRY AND A DOCUMENT.** R46 asks that the CMS field of vision be *at least
+  equivalent* to the mirror class it replaces (Class I/III on cars, II/IV on commercial vehicles), and
+  **ISO 16505 — which carries the performance and test procedure — returns zero repositories and is priced
+  in CHF behind a host this session cannot reach.** The buyable artefact is a **field-of-view equivalence
+  pack**: camera model (start from `eowjd0512/fisheye-calib-adapter`, **MIT**, 186★, copyright held by a
+  real ADAS supplier), the ocular-point geometry, the test targets, and the argument. ⚠️ **Quote the
+  standard's purchase as a line item; this pass could not price it (`G1149-4`).**
+- **APAC** — 🔵 **The sale is a TEST MATRIX against a device class.** GB 15084-2022 has been in force since
+  **2023-07-01** and tests Classes **I–VI** on resolution, contrast, distortion and sharpness. **Zero open
+  artefacts on GitHub** — and ⛔ **Gitee was not censused**, so that zero is a GitHub zero. **The honest
+  pitch is a conformance matrix plus a bench, built with a Chinese test house, not a software product.**
+- **LATAM** — 🔴 **AND HERE THE HONEST ANSWER IS THAT THERE MAY BE NO VISION WORK AT ALL.** CONTRAN
+  **759/2018** requires a rear **detection or monitoring** system — mandatory for new projects since
+  **January 2025** and for all covered new cars from **1 January 2027** — and **a rear sensor with an
+  audible alert satisfies it**. 📌 **A studio that walks into a Brazilian engagement selling camera
+  conformance is selling against a duty its client can discharge with a parking sensor.** 🥇 **The
+  sellable thing in LATAM is the DECISION: which of the two routes the client takes before 2027, what it
+  costs per unit, and what it forecloses.** That is a short advisory, and **saying so is worth more than a
+  camera proposal that loses on price.** ⚠️ Secondary sources only (Terra, AutoMais, LegisWeb); the
+  official CONTRAN text is unreadable from here.
+
+### 🔵 The honest sales line for this tier
+
+The client is not buying image stitching — **seven permissive repositories already stitch four fisheye
+cameras into a bird's-eye view, and `§619` shows none of them mentions a regulation.** They are buying
+**the evidence that a specific camera, in a specific vehicle, clears a specific jurisdiction's table** —
+and the awkward part is that the four jurisdictions do not even agree on **what kind of thing** is being
+regulated: a deadline, an equivalence, a device class, and a function. 🥇 **That is four different
+evidence packs from one bill of materials, and it is a document-and-bench engagement, not a research
+project.** ⚠️ **The one genuinely missing substrate is small enough to name: a licensed glass-to-glass
+latency rig. The only one found (`mkturkcan/glass2glass`) has no licence file at 13 paths (`§622`).**
 
 ## 🏁 New on 2026-12-22 (forty-first pass, pase 51 / `p1148`) — the **on-board emission monitoring (OBM) compliance** category: the platform tier is an **EIGHTH failure mode, and it is the first in which the platform EXISTS, IS PERMISSIVE, IS CURRENT — AND BELONGS TO THE REGULATOR OF A DIFFERENT CONTINENT**
 

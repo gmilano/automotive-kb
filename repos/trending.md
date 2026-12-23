@@ -1,12 +1,81 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
+
+## 2026-12-23 (forty-second pass, pase 52 / `p1149`) — **the noise census finds a THREE-WAY acronym collision whose third sense is already inside this KB's own corpus 23 times, and a new mechanism: ATTACHMENT AMBIGUITY, where the token's two readings differ by which word the first word modifies.** Series **`#389`–`#396`**, every head row read
+
+| # | Token | Total | Head row (★) | On-function? | Mechanism |
+| --- | --- | --- | --- | --- | --- |
+| `#389` | `CMS` | **306,267** | [gohugoio/hugo](https://github.com/gohugoio/hugo) (**90,836★**) | 🔴 **0 of 6** | **Three-way acronym collision** — see below |
+| `#390` | `backup camera` | **426** | [outdoorbits/little-backup-box](https://github.com/outdoorbits/little-backup-box) (**596★**) | 🔴 **0 of 6** | 🥇 **ATTACHMENT AMBIGUITY — new mechanism** |
+| `#391` | `电子外后视镜` | **10** | [Dujltqzv/Some-Many-Books](https://github.com/Dujltqzv/Some-Many-Books) (**27,720★**) | 🔴 **0 of 5** | CJK substring inside a large prose corpus |
+| `#392` | `camera de re` | **1,788** | [shaqian/flutter_realtime_detection](https://github.com/shaqian/flutter_realtime_detection) (**847★**) | 🔴 **0 of 3** | Tokenisation — `de`/`re` are stop-shaped fragments |
+| `#393` | `camera monitor system automotive` | **9** | [Tauvic/DriverAwareness](https://github.com/Tauvic/DriverAwareness) (**28★**) | 🔴 **0 of 6** | On-theme vocabulary, off-function function |
+| `#394` | `ECE R46 mirror` | **0** | — | ⚪ n/a | **Empty — the EMEA instrument has no namesake at all** |
+| `#395` | `ISO 16505` | **0** | — | ⚪ n/a | **Empty — the performance standard has no namesake** |
+| `#396` | `GB 15084` | **0** | — | ⚪ n/a | **Empty — the APAC instrument has no namesake** |
+
+### 🥇🥇🥇 `#389` — `CMS` COLLIDES THREE WAYS, AND THE THIRD SENSE WAS ALREADY IN THIS FILE'S OWN NEIGHBOURS
+
+**306,267 repositories.** All six head rows are **content management systems**:
+`gohugoio/hugo` 90,836★ (Apache-2.0) · `strapi/strapi` 73,648★ (NOASSERTION) · `TryGhost/Ghost` 56,082★
+(MIT) · `payloadcms/payload` 46,370★ (MIT) · `halo-dev/halo` 40,830★ (GPL-3.0) · `directus/directus`
+39,282★ (NOASSERTION). 📌 **`P1149-8` predicted ≥ 4 of 6 off-function. The measurement is 6 of 6.**
+
+🥇 **But the find is the third sense, and it was sealed before the search.** The pre-seal corpus census
+recorded **23** `CMS` hits **already inside this KB** — and the sampled ones are neither camera monitor
+systems nor content management systems. **They are `CMS`, the LAW FIRM**, cited in
+`intel/market.md` and `verticals/solutions.md` as a secondary source on Latin American autonomous-driving
+regulation. **So the same three letters mean the plane's subject, GitHub's most common web framework, and
+one of this KB's own regional citations.** 🔴 **And the LATAM regional leg of this very pass returned that
+law firm again as its top result** — meaning the collision is not historical, it is live and it is
+self-inflicted: **a query for this plane's own acronym retrieves this KB's own footnote.**
+
+### 🥇🥇🥇 `#390` — `backup camera`: THE TWO READINGS DIFFER BY WHICH WORD MODIFIES WHICH
+
+The head row of `backup camera` is [`outdoorbits/little-backup-box`](https://github.com/outdoorbits/little-backup-box)
+(**596★**, GPL-3.0) — *"turns a Raspberry Pi into a mobile backup and media management hub"*. It is a
+**photographer's offload box**. The rest of the head: `maam00/fujikit` 246★ (MIT, Fuji camera SDK),
+`masterflai/pmca-re-reloaded` 154★ (MIT, Sony camera toolkit), `FJRG2007/polaris` 117★ (AGPL-3.0, hosting
+control plane), `OVR92/BlinkPi` 102★ (MIT, Blink cloud backup), `dino2048/zv-e10-toolkit` 55★ (MIT, Sony
+toolkit). **0 of 6 are a reversing camera.**
+
+🥇🥇 **This is a mechanism this KB has not recorded, and it is not a homograph.** Every earlier noise class
+here turned on **one word having two senses** — `ABS` (anti-lock / abstract class), `NOx` ("no X server"),
+`PEMS` (`.pem`), a typo of a technical word. **Here both words are unambiguous and the ambiguity is
+structural:**
+
+- **`[backup] [camera]`** — a camera used for backing up a vehicle. *(the plane's sense)*
+- **`[backup of a] [camera]`** — software that backs up a camera's files. *(what GitHub returns)*
+
+📌 **The token is a compound whose head word flips. No stop-list can catch it, because neither word is
+noise and both are correctly spelled.** 🔴 **Consequence for this KB's method: the existing defence —
+census the head rows of every token — works, but the existing DIAGNOSIS ("find the homograph") would have
+come up empty here and concluded the token was clean.** 🥇 **Which is the same lesson `pase 51` learned
+about gates and `education`'s pase 109 learned about `C10`: a check that cannot fail in the way the failure
+actually arrives is not a check. The census caught it; the theory would not have.**
+
+### 🔴 `#394`–`#396` — THREE OF EIGHT TOKENS RETURN ABSOLUTE ZERO, AND THEY ARE THE THREE INSTRUMENTS
+
+`ECE R46 mirror` **0** · `ISO 16505` **0** · `GB 15084` **0**. Add the regional shapes run alongside them:
+`CMS mirror replacement truck` **0** · `retrovisor camera` **0** · `visión indirecta vehículo` **0** ·
+`环视 泊车 摄像头` **0** · `车载 环视 标定` **0** · `cámara de reversa` **1** (a chatbot) ·
+`リアカメラ 車載` **1** (VESC telemetry) · `indirect vision device` **1** (a phone MCP server).
+
+📌 **Eleven query shapes across English, Spanish, Portuguese, Chinese and Japanese, and the EMEA, APAC and
+LATAM instruments have a combined on-function open supply of ZERO.** 🥇 **The one region whose instrument
+has a namesake repository — `FMVSS 111`, `TOTAL=1` — is the one region whose duty is a NUMBER.** That is
+`52-L1` measured on the search channel rather than argued: **see `agents/top.md` `§615`.**
+
+⛔ **Not censused, 6th consecutive pass:** non-GitHub forges (**Gitee** in particular, which is where Chinese
+GB-standard tooling would most plausibly live). **The APAC zero above is a GitHub zero, not a world zero,
+and it is published as such.**
 
 ## 2026-12-22 (forty-first pass, pase 51 / `p1148`) — **the noise census finds 5 of 8 head rows are pure homographs, THREE of them by the same prefix mechanism, and the broadest token on the plane is a CHEMICAL FORMULA that collides with "no X server".** Plus: the head row of `Euro 7 emissions` is a **Real Madrid TV** channel list. Series **`#381`–`#388`**, every head row read
 

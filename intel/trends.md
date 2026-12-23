@@ -1,15 +1,133 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-12-22 (forty-first pass, pase 51 / `p1148`)** — **157 distinct `N` identifiers**, maximum **`N464`** (`N455`–`N464` added this pass, from the mandated on-board emission monitoring (OBM) plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the second consecutive pass: 147 (`pase 50`, measured) + 10 (`N455`–`N464`) = 157.** 📌 **`pase 50` distinguished a WRONG count from a STALE one; this pass adds the third state — a count that was written by the pass that added the identifiers and is therefore correct at the moment of writing. The rule that makes all three distinguishable is the one in backticks above, and it is now on its second clean run.** (Prior banner, preserved verbatim below.)
+> Current trends, updated **2026-12-23 (forty-second pass, pase 52 / `p1149`)** — **167 distinct `N` identifiers**, maximum **`N474`** (`N465`–`N474` added this pass, from the mandated indirect vision plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the third consecutive pass: 157 (`pase 51`, measured) + 10 (`N465`–`N474`) = 167.** 📌 **Three clean runs of the rule now, which is the point at which a counting convention stops being a fix and becomes a property of the file.** (Prior banner, preserved verbatim below.)
+> *Superseded 2026-12-23 by pase 52, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-22 (forty-first pass, pase 51 / `p1148`)** — **157 distinct `N` identifiers**, maximum **`N464`** (`N455`–`N464` added this pass, from the mandated on-board emission monitoring (OBM) plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the second consecutive pass: 147 (`pase 50`, measured) + 10 (`N455`–`N464`) = 157.** 📌 **`pase 50` distinguished a WRONG count from a STALE one; this pass adds the third state — a count that was written by the pass that added the identifiers and is therefore correct at the moment of writing. The rule that makes all three distinguishable is the one in backticks above, and it is now on its second clean run.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-22 by pase 51, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-22 (fortieth pass, pase 50 / `p1147`)** — **147 distinct `N` identifiers**, maximum **`N454`** (`N445`–`N454` added this pass, from the mandated powered-two-wheeler (L-category) braking plane). **Measured, not inherited**, by this file's own stated rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **AND THE PREVIOUS BANNER WAS NOT WRONG, IT WAS STALE, which is a different defect and the first time in twelve recurrences that this distinction can be made in arithmetic:** the banner below claims **127** for `pase 48`, and **127 + 10 (`N435`–`N444`, pase 49) + 10 (`N445`–`N454`, this pass) = 147**, the measured value. 📌 **`pase 49` added ten identifiers and did not touch the banner; the count it left behind was accurate for the pass that wrote it. So the eleven historical "recounts" were not all the same failure — some were bad arithmetic, this one was an UNWRITTEN UPDATE, and conflating them is why the counting rule took thirty-eight passes to appear.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-22, kept for the record (stale by one pass, not wrong) —* Current trends, updated **2026-12-18 (thirty-eighth pass, pase 48 / `p1091`)** — **127 distinct `N` identifiers**, maximum **`N434`** (`N425`–`N434` added this pass, from the mandated alcohol-interlock facilitation plane). 🔧 **COUNTING RULE, stated here for the first time in thirty-eight passes and the reason the recount has drifted eleven times: an identifier counts when it appears as `` `N###` `` **in backticks** anywhere in this file. Reproduce with `grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l`. A bare `N1`/`N2`/`N3` is NOT an identifier — those are the **vehicle categories** M and N, which is exactly what inflated every previous naive recount (a bare-token count returns 434 on this file today, and it is wrong). Under the stated rule the previous banner's "118" was **117** — off by one, measured by re-running the rule against `HEAD:intel/trends.md`. 📌 **The drift was never an arithmetic failure; it was the absence of a written definition.** **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 🪞 New on 2026-12-23 (**forty-second pass**, pase 52 / `p1149`) — ten trends (**`N465`–`N474`**) from the **mandated indirect vision** plane (UN R46 · FMVSS No. 111 · GB 15084-2022 · CONTRAN 759/2018). **The headline is that the four regions do not disagree about the THRESHOLD, they disagree about what KIND OF THING is regulated — a deadline, an equivalence, a device class and a function — and open supply appeared on exactly the one that is a number. The second is that this KB's own licence-adjudication defect is two-sided and both sides misfire on the same file. The third is that the licence metadata channel agreed with the bytes on all 13 rows, refuting a sealed prediction and explaining `pase 51` at the same time.**
+
+## `N465` — 🥇🥇🥇 Four regions, four GRAMMATICAL FORMS of one duty
+
+The plane's instruments do not differ by strictness. They differ by **what sort of object they regulate**:
+**FMVSS No. 111** states a **scalar** (rear image within **2.0 s** of reverse, over a **10 ft × 20 ft** zone,
+≤ 10,000 lb GVWR, fully phased in **1 May 2018**); **UN R46** states an **equivalence** (a CMS may replace
+Class I/III mirrors on cars or II/IV on commercial vehicles *if* its field of vision is **at least
+equivalent** to the mirror it replaces); **GB 15084-2022** states a **device class** (Classes I–VI on
+resolution, contrast, distortion, sharpness, in force **2023-07-01**); **CONTRAN 759/2018** states a
+**technology-neutral function** (a rear detection *or monitoring* system). 📌 **"Rear camera compliance"
+names one thing in a slide and four unrelated deliverables in a contract.** ⚠️ All four from search
+summaries with the instrument named; **no primary text was readable (`N470`, `G1149-1`)**.
+
+## `N466` — 🥇🥇🥇 `52-L1`: open supply tracks the SCALAR, and this refines `51-L1` rather than repeating it
+
+On-function open repositories, measured 2026-12-23: **FMVSS 111 → 1** · **UN R46 → 0** · **GB 15084 → 0** ·
+**CONTRAN 759 → 0**, across **eleven query shapes** in English, Spanish, Portuguese, Chinese and Japanese.
+`pase 51` concluded that *supply tracks the INTERFACE, not the duty* — which was true on a plane that had a
+published wire format. **This plane has no interface, and supply still landed on exactly one of four.**
+🔑 **The variable that survives both is narrower: supply appears where the duty states a MEASURABLE SCALAR.**
+A deadline in seconds is something a CI job can assert. An equivalence to a mirror class, a device class and
+a technology-neutral function are not, **and all three drew zero.**
+
+## `N467` — 🥇🥇🥇 `P1149-5` REFUTED: the regulated quantity HAS a complete permissive implementation, nine days old, at zero stars
+
+[`kinnuworks/backing-event`](https://github.com/kinnuworks/backing-event) — **Apache-2.0** (grant phrase at
+line 191; `LICENSE` **11,358 B**, `c95bae1d1ce0`), created **2026-12-14**, **0★** — boots a QNX 8.0 image,
+selects reverse **as the FMVSS 111 test does**, and blocks any build change that pushes the rear camera past
+**2.0 s**, naming the start-up line. Published numbers: **200/200** cold boots inside budget (median 22 ms);
+**3/3** seeded regressions blocked (4.73 s, 6.74 s, 4.70 s); stock start order failed **10/10**. 🟢 **And its
+evidence section is more conservative than its results** — "no real users yet", QEMU emulation named, Wilson
+intervals published (**43.9–100%** on the n=3 runs). 📌 **`pase 51` found a 67★ repo disclaiming a fitness it
+had; this is a 0★ repo under-claiming one it demonstrated. Only the second can be put in a proposal.**
+
+## `N468` — 🥇🥇🥇 `52-L2`: the licence substring trap is TWO-SIDED and both sides are wrong on the SAME file
+
+`education`'s `G1147-3` found `grep -c 'MIT'` scoring **4** on a `CC BY-NC-SA` file, all inside
+`LIMITATION`. **Reproduced here on GPL-3.0 and sharpened.** From `dyfcalid/CameraCalibration`'s `LICENSE`
+(**35,156 B**, `b989a5e64fd7`): `MIT` **4 occurrences**, **0 whole-word**, enclosing words **`PERMITTED` ×2**
+and **`LIMITED` ×2**; `NonCommercial` **1** (GPL-3.0 §6, *"allowed only occasionally and noncommercially"*);
+`Permission is hereby granted` **0**; `GNU GENERAL PUBLIC LICENSE` **12**. 🔑 **The contaminating token is
+not adjacent vocabulary — it is the vocabulary of PERMISSION: `MIT` lives inside `PERMITTED`.** So a
+name-based screen misfires *precisely on files that grant something*. 🔴 **And the non-commercial screen
+misfires on the same file in the OPPOSITE direction.** One file: one screen says MIT, the other says
+NonCommercial, **it is neither**. 🟢 Reproduced the same day on `regulad/closecircuit` (**35,149 B**,
+`3972dc9744f6`): identical counts ⇒ **a property of the licence TEXT, not of the repository.**
+
+## `N469` — 🥇🥇 A formally perfect MIT grant can name a party who is not the publisher
+
+`zibochen6/bev-avm-jetson` and `sroy04560/surroundings-view` ship **byte-identical** `LICENSE` files
+(**1,062 B**, `97b1b1698e8e`, `cmp` clean) both reading **`Copyright (c) 2025 Xi Xu`** — matching **neither
+owner**. 🔵 **The tempting reading is refuted before publishing it:** both are `fork=false`, both
+created-and-pushed in a single day, both ≈18 MB — but their READMEs are **8,754 B** (`4deb41d4b1ad`,
+Python/Jetson) and **12,201 B** (`efe1954585c5`, C++ OpenCV **+ OpenGL**). **Different code, different
+targets ⇒ not one project twice, but a PASTED GRANT.** 📌 **A missing licence stops a studio at the door;
+this one lets it in on someone else's signature, and `gh api` reports both flatly as `MIT`.** Visible only
+in the bytes.
+
+## `N470` — 🥇🥇 The licence channel agreed with the bytes on ALL 13 rows — `P1149-14` refuted, and `pase 51` explained
+
+**13 of 13** slugs: `gh api`'s `license.spdx_id` matched the grant phrase read out of the file. **Zero
+disagreements**, against a sealed prediction of **≥ 1** based on every prior pass that looked. 🔑 **The
+refutation explains `pase 51` instead of contradicting it:** `pase 51` measured **21.4%** disagreement
+(3/14) and `§608` blamed a broken **PATH ENUMERATION**. **This pass probed 13 paths and found every
+existing licence at plain `LICENSE` — nothing for the path list to miss, and the field was right every
+time.** 📌 **So the channel is not unreliable; it is unreliable *about repositories that file their licence
+somewhere unusual*.** A narrower, more useful claim, bought with a failed prediction. 🔴 **`G1147-3`'s
+retroactive audit of ~100 earlier passes is still NOT done and is not closed by this (`G1149-5`).**
+
+## `N471` — 🥇🥇 A noise mechanism this KB had not recorded: ATTACHMENT AMBIGUITY
+
+`backup camera` returns **426** repositories and **0 of 6** head rows are a reversing camera; the leader is
+`outdoorbits/little-backup-box` (**596★**), a Raspberry Pi **photo offload box**. 🔑 **Neither word is
+ambiguous and neither is misspelled — the ambiguity is structural:** `[backup][camera]` (a camera for
+backing up a vehicle) versus `[backup of a][camera]` (software that backs up a camera). **Every noise class
+this KB had recorded turned on ONE WORD having two senses** — `ABS`, `NOx`, `PEMS`, a typo. 🔴 **No stop-list
+reaches this one.** 📌 **And the methodological point is the one `pase 51` and `education`'s `C10` both
+made: the head-row census CAUGHT it, while the diagnosis "look for the homograph" would have declared the
+token clean. A check that cannot fail the way the failure arrives is not a check.**
+
+## `N472` — 🥇🥇 `CMS` collides three ways, and the third sense is this KB's own footnote
+
+`CMS` returns **306,267** repositories; **6 of 6** head rows are content management systems (`hugo` 90,836★,
+`strapi` 73,648★, `Ghost` 56,082★, `payload` 46,370★, `halo` 40,830★, `directus` 39,282★). The pre-seal
+census found **23** `CMS` hits **already in this corpus** — and they are **`CMS` the LAW FIRM**, cited as a
+secondary source on Latin American AV regulation. 🔴 **The LATAM leg of this very pass returned that same
+law firm as its top result.** 📌 **A query for the plane's own acronym retrieves this KB's own citation:
+the collision is live and self-inflicted, which is why the plane is written as "indirect vision" throughout
+and `CMS` is never used unqualified.**
+
+## `N473` — 🥇🥇 LATAM's duty is TECHNOLOGY-NEUTRAL, so the region's honest deliverable is a decision, not a camera — and `G1085-5` is PAID
+
+**Brazil, CONTRAN Resolução 759/2018:** a rear **detection or monitoring** system — mandatory for **new
+projects since January 2025** and for **all covered new cars from 1 January 2027** (models continuing in
+production included; off-road, special and military-use exempt). 🔑 **It does NOT require a camera: a rear
+sensor with an audible alert discharges it.** 📌 **A studio selling camera conformance into Brazil is
+selling against a duty the client can meet with a parking sensor — so the sellable artefact is the ROUTE
+DECISION before 2027, not the vision stack.** 🟢 **And `G1085-5` is PAID, in the DROP direction:**
+`GB 15084-2022` is *"Motor vehicles — Device for indirect vision — Requirement of performance and
+installation"*, replacing GB 15084-2013, in force **2023-07-01** for M/N and certain L, defining a CMS as a
+camera-monitor combination. **It is NOT a blind-spot-detection fitment mandate.** `pase 45`'s aside was
+right and its headline was wrong; the vendor-sourced claim is **dropped**. ⚠️ Secondary sources throughout
+(Terra, AutoMais, LegisWeb, CQC, Code of China); `G1149-2` records that no official text was readable.
+
+## `N474` — 🔴 The market dispersion got worse, and this pass can show it with ONE arithmetic contradiction instead of a list
+
+Measured this pass: **PwC** puts AI/advanced-technology adoption across the automotive value chain at
+**47% today → 72% by 2030**, with **US$80 bn+ announced 2021–2025** and **≈US$30 bn more in early 2026**.
+Market size, same week: **Mordor ≈ US$6.19 bn (2026) global**, North America **37.16%** of 2025 revenue;
+**Market Research Future** North America **39.7%** of 2025; **Market Data Forecast Europe US$6.37 bn (2025)
+→ US$7.32 bn (2026)**; elsewhere **US$20.31 bn (2026) → US$60.43 bn (2032)** and **≈US$5.8 bn (2026)**.
+🔑 **The contradiction needs no interpretation: Europe ALONE (US$7.32 bn) exceeds the same week's GLOBAL
+figure (US$6.19 bn).** 📌 **Use the ADOPTION figures, which are survey-based and name their population, and
+refuse the size figures or quote them as a range with the source attached.** 🟢 **This is the first pass to
+retire a market number by arithmetic rather than by hedging.**
 
 ## 🏁 New on 2026-12-22 (**forty-first pass**, pase 51 / `p1148`) — ten trends (**`N455`–`N464`**) from the **mandated on-board emission monitoring (OBM)** plane. **The headline is that four regions regulate four different KINDS OF THING under one name — a flag, a number, a stream and a forward reference. The second is that the regulated quantity DOES have a conforming MIT implementation and it is on the oldest, least strict instrument, because that is the only one with a wire format. The third is a correction to this KB's own licence instrument: the adjudicator was fixed at `pase 49` and the PATH LIST was left broken, and it under-reports.**
 
