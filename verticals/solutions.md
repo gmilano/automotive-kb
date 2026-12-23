@@ -15,6 +15,68 @@ updated: 2026-12-23
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 👶 New on 2026-12-23 (forty-third pass, pase 53 / `p1150`) — the **child restraint conformance** category: the platform tier is a **NINTH failure mode, and it is the first in which the duty's holder is a PRIVATE HOUSEHOLD** — so there is no enterprise to sell a platform to, and that is a property of the duty rather than of the software
+
+### 🥇🥇 `§632` — THE NINTH FAILURE MODE, NAMED
+
+The eight modes this KB has catalogued are: no platform exists · platform exists but models the wrong
+vehicle class · platform is an institution, not software · platform belongs to the regulator of another
+continent · the gated asset is an identity · the artefact is compelled by law and unreadable by licence ·
+the duty binds a party open source can never be · the duty is technology-neutral so the deliverable is a
+decision. **This plane adds the ninth: THE DUTY'S HOLDER IS NOT AN ORGANISATION.**
+
+| Instrument | Region | Who the duty binds | Is there an enterprise buyer? |
+| --- | --- | --- | --- |
+| UN R129 (i-Size) | EMEA | the **seat manufacturer**, at type approval | yes — but ~12 firms worldwide |
+| FMVSS No. 213 / 213a | North America | the **seat manufacturer**, by self-certification | yes — same ~12 firms |
+| GB 27887-2024 | APAC | the **seat manufacturer**, via CCC | yes — plus the CCC test houses |
+| CONTRAN Res. 819/2021 + CTB Art. 64 | LATAM | 🔴 **the DRIVER** | 🔴 **no** |
+
+🔴 **Platform tier measured: zero.** `child restraint approval type` **0** · `Euro NCAP child occupant
+protection` **0** · `ISOFIX anchorage vehicle` **0** · `child restraint system` **0**. **There is no
+open-source system whose domain object is a child restraint approval, and this pass states plainly that
+it does not expect one to appear**, because three of the four instruments have a combined addressable
+market of roughly a dozen manufacturers and the fourth addresses households.
+⇒ **`P1150-6` CONFIRMED.**
+
+### 🟡 What a studio actually sells here, by region — and three of the four are NOT a platform sale
+
+- **North America.** 🔴 **The deadline already passed: FMVSS No. 213a's compliance date was
+  2026-12-05, eighteen days before this pass**, set by the final rule published in the *Federal
+  Register* on **2026-09-09** (docket **NHTSA-2025-0046**, RIN **2127-AM62**, effective 2026-10-09),
+  which moved it from 2025-06-30 to align with FMVSS No. 213b. **The sale is retrospective
+  evidence-assembly, not readiness work** — plus the same rule removed the **CRABI-12MO** dummy from
+  forward-facing tests and exempted school-bus restraints from side-impact requirements subject to
+  labelling, so every existing test matrix needs re-indexing. *Secondary reporting says the date was
+  reached; the Federal Register notice is the authority and is cited above.*
+- **EMEA.** The sale is **R44 inventory and fleet exposure**, not R129 conformance. R44 seats have not
+  been type-approved since **2021-09-01** and could not be sold in the EU after **2024-09-01**, but
+  **existing seats remain legal to use for their service life, and no use-ban date exists.** 🔴 A
+  manufacturer source records that an end date for R44 **booster** use *"is being discussed by
+  regulators, but is yet to be finalized"* ⇒ **the deliverable is a watching brief with a trigger, not
+  a migration.** ⚠️ UNECE's own FAQ states R129 *does not replace* R44 — a point that predates the 2024
+  sales cutoff and is routinely quoted as if current.
+- **APAC.** The sale is a **certificate-transition calendar**. **GB 27887-2024** was issued
+  2024-09-29, took effect **2025-07-01** and abolished GB 27887-2011 on the same day; the CCC rules
+  **CCAP-C22-03:2025** took effect 2025-05-01, with old certificates convertible until
+  **2026-07-01** (non-built-in) and **2027-07-01** (built-in). 🔴 **The 2026-07-01 gate has already
+  passed.** A **new** standard, **GB/T 47246-2026** (*机动车儿童乘员用约束系统电子功能技术规范*,
+  electronic-function specification for CRS), is listed on the national platform — **recommended
+  (`GB/T`), not mandatory**, and **its scope was not verified this pass**: declared as a lead, not as a
+  finding.
+- **LATAM.** 🔴 **Not a compliance sale at all.** The duty binds the driver under **CTB Art. 64** and
+  **Res. 819/2021** (children under 10 and under 1.45 m), enforced as an *infração gravíssima* under
+  **Art. 168**. **There is no corporate obligor**, so the honest product is **public-sector or insurer
+  education and enforcement analytics**, and saying so is the deliverable.
+
+### 🔵 The honest sales line for this tier
+
+> *"On child restraints there is no platform to customise and we do not expect one — three of the four
+> instruments bind about a dozen manufacturers worldwide and the fourth binds parents. What we can
+> build is the evidence layer: injury-criterion computation on open code (`crashmetrics`, MIT), and a
+> jurisdiction-parameterised test matrix. For North America that work is already retrospective; the
+> 213a date was 5 December 2026."*
+
 ## 🪞 New on 2026-12-23 (forty-second pass, pase 52 / `p1149`) — the **indirect-vision conformance** category: the platform tier is a **RECURRENCE of the fourth failure mode (no platform at all)** — and this pass can finally say *why* that mode recurs, because the duty's grammar predicts it
 
 **The category.** A buyer on this plane is an OEM, a bus or truck operator, or a Tier-1 mirror/camera

@@ -26,6 +26,97 @@ updated: 2026-12-23
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 👶 New on 2026-12-23 (**forty-third pass**, pase 53 / `p1150`) — the **mandated child restraint / child occupant protection** plane (UN R129 i-Size · FMVSS No. 213 + 213a · GB 27887-2024 · CONTRAN Res. 819/2021): **every one of the four instruments returns EXACTLY ZERO repositories by name, and the plane's only permissive artefact was found by searching for the PHYSICS instead of the LAW** — plus the licence-name matcher is not merely wrong, it is **anti-correlated with permission**, and `curl -sI` is measured to carry **zero bits**
+
+### 🥇🥇🥇 `§623` — THE HEADLINE: FOUR INSTRUMENTS, FOUR ZEROS, AND THE ONE REPOSITORY THAT EXISTS ANSWERS TO NEITHER
+
+Measured this pass through `gh api -X GET search/repositories`, the channel this KB verified live
+(`§608`), one query per instrument:
+
+| Instrument | Region | Query as issued | `total_count` |
+| --- | --- | --- | --- |
+| UN R129 (i-Size) | EMEA | `UN R129 child restraint` | **0** |
+| FMVSS No. 213 / 213a | North America | `FMVSS 213` | **0** |
+| GB 27887-2024 | APAC | `GB 27887` | **0** |
+| CONTRAN Res. 819/2021 | LATAM | `child restraint system` | **0** |
+
+🔴 **Four instruments, four zeros — and the phrase `child restraint system` itself returns 0.**
+🥇 **The find is what happened when the query stopped naming the LAW and started naming the PHYSICS.**
+`crash dummy injury criteria` returns **1**, and that one is permissive, current and real:
+**[`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics)** — **MIT**, 5★, pushed
+**2026-11-30**, `git ls-remote` rc=0, `LICENSE` **byte-read at 1,082 B**
+(`sha256_12 170531d4de44`), grant phrase `Permission is hereby granted` present **once**.
+It computes **HIC, Nij and BrIC** — the injury criteria that *are* the regulated quantity on this
+plane — for Euro NCAP and Bharat NCAP, out of LS-DYNA output.
+📌 **So the supply is not absent, it is NAMED IN A DIFFERENT VOCABULARY.** The regulator writes
+`R129` and `213a`; the code writes `HIC` and `Nij`. **A plane can read as empty for forty-three passes
+because the KB has been asking in the regulator's words.**
+
+### 🔴 `§624` — AND THAT REPOSITORY REFUTES THIS PASS'S OWN SEALED PREDICTION, WHICH IS WHY IT IS THE HEADLINE
+
+`P1150-2` (sealed, `compose/predictions_pase53.md`) predicted **zero** permissive implementations of the
+regulated quantity and named itself, in advance, as one of three lines that should be able to lose.
+**It lost.** ⚠️ **The nuance is recorded and does NOT rescue the prediction:** `crashmetrics` targets
+**vehicle** crash CAE under NCAP protocols, not the **child-restraint sled test** of R129 Annex 7 — the
+dummy family is wrong (adult/Hybrid-III-class, not the **Q-series** the CRS instruments require) and
+nothing in it reads a CRS approval. **But the envelope's criterion was "computes or certifies the
+injury criterion", and it does, under MIT, live.** ⇒ **scored REFUTED on its letter, second
+consecutive pass in which a zero-claim on a regulated quantity has fallen to exactly one repository**
+(`pase 52`'s `P1149-5` fell the same way).
+
+### 🥇🥇🥇 `§625` — THE LICENCE-NAME MATCHER IS ANTI-CORRELATED WITH PERMISSION, NOT MERELY INFLATED
+
+`pase 52` (`§620`, `N468`) established that the `MIT` substring trap is two-sided. **This pass can put a
+SIGN on it.** Four licence files byte-read from `raw.githubusercontent.com` (HTTP 200), every count run
+against the bytes:
+
+| Repository | Licence, read from the file's own title line | `grep -c 'MIT'` | `grep -cw 'MIT'` | `LIMITED` | `PERMITTED` |
+| --- | --- | --- | --- | --- | --- |
+| [`Cluude/aaam-2024-predicting-hic`](https://github.com/Cluude/aaam-2024-predicting-hic) | **GPL-3.0** (35,149 B) | **4** | 0 | 2 | 2 |
+| [`KiddoFlux/KiddoFlux`](https://github.com/KiddoFlux/KiddoFlux) | **GNU GENERAL PUBLIC LICENSE** (35,109 B) | **4** | 0 | 2 | 2 |
+| [`fboulnois/nhtsa-car-seat-safety`](https://github.com/fboulnois/nhtsa-car-seat-safety) | **BSD 4-Clause License** (1,676 B) | **2** | 0 | 2 | 0 |
+| [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics) | **MIT License** (1,082 B) | **2** | **1** | 1 | 0 |
+
+🔴 **Read the first numeric column top to bottom: 4, 4, 2, 2. The two GPL-3.0 files score TWICE AS
+"MIT" AS THE ACTUAL MIT FILE.** The matcher does not merely over-report; **on this sample it ranks the
+licences in the exact reverse of their permissiveness**, because GPL-3.0 carries **both** `LIMITED`
+(in `INCLUDING BUT NOT LIMITED TO`) **and** `PERMITTED` (in `as permitted above` / `PERMITTED`), giving
+it two collision words where MIT has one.
+📌 **This is strictly stronger than `§620`.** "Two-sided" says the instrument errs in both directions.
+**Anti-correlated says the error has a DIRECTION THAT TRACKS THE THING BEING MEASURED** — so the more
+copyleft a licence is, the more MIT it looks. A filter built on it would preferentially select
+copyleft. 🔴 **And `grep -cw` is no remedy: it returns 0 for all three non-MIT files AND 0 for
+`crewAIInc/crewAI`, which education's `110-A3` already showed grants MIT.** ⇒ **`53-L1`: the only
+reading that survives is the GRANT PHRASE, and `Permission is hereby granted` is present exactly once
+on this plane — in the one file that really is MIT.**
+
+### 🥇🥇 `§626` — THE PLANE'S ONLY ON-THEME PERMISSIVE ARTEFACT CARRIES THE ONE BSD VARIANT GLOBANT CANNOT TREAT AS PERMISSIVE
+
+[`fboulnois/nhtsa-car-seat-safety`](https://github.com/fboulnois/nhtsa-car-seat-safety) — an R analysis
+of NHTSA's own infant and child car-seat data, `git ls-remote` rc=0, pushed **2022-06-27**, 1★ — is the
+**only** artefact found on this plane whose subject actually *is* child restraints and whose licence is
+in the BSD family. **It is BSD-4-Clause**, and the advertising clause is present in bytes at **line 16**
+of its `LICENSE`: *"All advertising materials mentioning features or use of this software must…"*.
+🔴 **The fleet prompt's shorthand is "MIT / Apache 2.0 / BSD".** BSD-4-Clause is **BSD**, is **OSI-era
+but not OSI-approved**, and is **GPL-incompatible** precisely because of that clause.
+📌 **So the shorthand that defines this KB's inclusion filter admits a licence that cannot be combined
+with the copyleft half of the automotive stack this KB has already mapped** (`vanetza`, `artery`,
+`mosaic`, `veins`). ⇒ **"BSD" is not a licence, it is a family with an incompatible member, and this
+KB's filter has been naming the family for forty-three passes.**
+
+### ⛔ `§627` — RECORDED, NOT TABLED
+
+Found, probed, and deliberately **not** promoted to the agent table, with the reason:
+`RafiKepecs/Injury-Biomechanics` (HIC calculations, **no licence file on 9 paths × 2 branches**, 0★,
+2022-01-07) · `adeleyounis/Modelling-Neuronal-Impact-Following-a-Brain-Injury` (no licence) ·
+`jtcass01/ForgetMeNot-Child-Car-Seat-Reminder` (no licence, 2019-12-11) ·
+`JohnMcLear/Child-Car-Seat-Angle-Tester` (no licence, **2016-09-17**, a Cordova app) ·
+`a-mitchell818/ZACE` (no licence, 2020-07-22) · `KiddoFlux/KiddoFlux` (**`archived: true`**, GPL-3.0,
+and it is a school-run carpool app, not a restraint artefact).
+🔴 **Six of nine rows on this plane have no licence file at all**, verified over
+`LICENSE LICENSE.md LICENSE.txt LICENCE LICENCE.md COPYING LICENSE-MIT license LICENSE.rst` on both
+`main` and `master`. **Zero of them are tabled, and none is padded into the table to reach a count.**
+
 ## 🪞 New on 2026-12-23 (**forty-second pass**, pase 52 / `p1149`) — the **mandated indirect vision** plane (UN R46 · FMVSS No. 111 · GB 15084-2022 · CONTRAN 759/2018): **the first plane in this KB where the duty that has an OPEN CONFORMING IMPLEMENTATION is the only one of the four expressed as a SCALAR** — and the agent tier is **measurably empty**
 
 **Why this plane, and it was nominated by this KB rather than chosen.** `pase 45` published `GB 15084` as a

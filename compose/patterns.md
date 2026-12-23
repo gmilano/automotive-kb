@@ -19,6 +19,138 @@ updated: 2026-12-23
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## P676 🆕 — The vocabulary-register sweep: query a plane in FOUR professions' words before declaring it empty *(new, pase 53 — fleet-wide, and it is a correction to this KB's own forty-two-pass method)*
+
+**The defect it fixes.** `§628` measured eight queries in the register of law, type approval and
+consumer rating — **all returned 0** — and two in the register of crash biomechanics, which returned
+**five repositories between them**. Every "the open tier is empty" claim this KB has published was
+produced by queries in the first register.
+
+**The recipe.** For any regulated quantity, issue the sweep in **four registers** before publishing a
+count, and publish the count **per register**:
+
+| Register | Who speaks it | Example on this plane |
+| --- | --- | --- |
+| **Instrument** | regulators, homologation | `UN R129`, `FMVSS 213`, `GB 27887` → **0, 0, 0** |
+| **Approval** | type-approval engineers, test houses | `child restraint approval type`, `anthropomorphic test device` → **0, 0** |
+| **Rating** | NCAP, consumer bodies | `Euro NCAP child occupant protection` → **0** |
+| **Physics** | the engineers who write the code | `head injury criterion HIC`, `crash dummy injury criteria` → **4, 1** |
+
+**Wiring.** `gh api -X GET search/repositories -f q='<term>' -f sort=stars -f per_page=6`, one call per
+term, 2 s apart; keep `total_count` **and** the six head rows for each. **Publish the matrix, not the
+minimum.** A plane is "empty" only when **all four registers** return 0 — and if they disagree, the
+disagreement is the finding.
+🔴 **Cost: ten API calls. This KB has been paying one call and publishing the answer as if it were ten.**
+
+## P677 🆕 — The grant-phrase-only licence gate, because the name matcher is ANTI-CORRELATED with permission *(new, pase 53 — fleet-wide, and it retires the name matcher outright rather than patching it)*
+
+**Why patching failed.** `pase 52`'s `§620` made the matcher two-sided; `education`'s `110-A3`
+prescribed `grep -w`, and `§625` measures `grep -cw 'MIT'` = **0** on three non-MIT files *and* on
+`crewAIInc/crewAI`, which does grant MIT. **`§625` then puts a sign on the error:** `grep -c 'MIT'` is
+**4** for GPL-3.0, **2** for BSD-4-Clause, **2** for MIT. ⇒ **more copyleft scores more MIT.**
+
+**The gate, in full:**
+
+```bash
+# 1. bytes, never metadata, and write to disk ONLY on 200 (see §631)
+for p in LICENSE LICENSE.md LICENSE.txt LICENCE COPYING LICENSE-MIT; do
+  for br in main master; do
+    code=$(curl -s -o /tmp/lic.$$ -w '%{http_code}' \
+      "https://raw.githubusercontent.com/$SLUG/$br/$p")
+    [ "$code" = 200 ] && { FOUND="$br:$p"; break 2; }
+  done
+done
+[ -z "$FOUND" ] && { echo "$SLUG UNGRANTED"; exit 0; }
+# 2. adjudicate on the GRANT, plus the TITLE LINE for family
+grant=$(grep -c 'Permission is hereby granted' /tmp/lic.$$)
+title=$(head -1 /tmp/lic.$$ | tr -d '\r')
+# 3. BSD family: the advertising clause disqualifies BSD-4-Clause
+adv=$(grep -ci 'All advertising materials' /tmp/lic.$$)
+echo "$SLUG grant=$grant title=[$title] advertising_clause=$adv sha256=$(sha256sum /tmp/lic.$$|cut -c1-12)"
+```
+
+**Decision table — and `advertising_clause` is the column this KB did not have:**
+
+| `grant` | `title` | `adv` | Verdict |
+| --- | --- | --- | --- |
+| ≥ 1 | `MIT License` | 0 | ✅ **permissive, buildable** |
+| 0 | `BSD 4-Clause…` | **1** | 🔴 **"BSD" but GPL-incompatible — NOT buildable alongside `vanetza`/`artery`/`veins`** |
+| 0 | `Apache License` | 0 | ✅ permissive (different grant wording — match `"Grant of Copyright License"`) |
+| 0 | `GNU GENERAL PUBLIC…` | 0 | 🔴 copyleft |
+| — | file absent on 6 paths × 2 branches | — | 🔴 **ungranted — refuse, do not infer** |
+
+🥇 **Never compute `grep -c '<licence name>'`. It is not a weak signal, it is an inverted one.**
+
+## P678 🆕 — The FMVSS 213a retrospective evidence pack *(new, pase 53 — North America, and the deadline is already 18 days behind you)*
+
+**The fact that sets the shape.** FMVSS No. 213a's compliance date was **2026-12-05**, fixed by the
+final rule at *Federal Register* **2026-09-09** (docket **NHTSA-2025-0046**, RIN **2127-AM62**,
+effective 2026-10-09), which moved it from 2025-06-30 to align with FMVSS No. 213b — after NHTSA had
+**paused enforcement** for units produced on or after 2025-06-30 pending that rule.
+🔴 **So this is not a readiness engagement. A restraint built before 2026-12-05 was never required to
+comply, and one built after must already comply.** The product is **evidence that separates the two
+populations** and re-indexes the test matrix the same rule changed.
+
+**Wiring.**
+1. **Date-of-manufacture ledger** keyed to the 2026-12-05 boundary — the single field that decides
+   whether a unit is in scope. Build on the client's MES; there is no open base (`P1150-6`).
+2. **Test-matrix re-index**, driven by two changes in the same rule: the **CRABI-12MO dummy is removed
+   from forward-facing tests**, and **school-bus restraints are exempt from side impact subject to
+   labelling requirements**. Every historical sled run tagged with dummy + configuration; runs using
+   CRABI-12MO forward-facing are flagged **superseded, not invalid**.
+3. **Injury-criterion recomputation** on [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics)
+   (**MIT**, grant phrase verified in bytes) for HIC/Nij/BrIC. ⚠️ **Stated assumption, not a claim:**
+   it is built for NCAP **vehicle** crash on adult/Hybrid-III-class dummies. **The Q-series dummy
+   channels and the R129 Annex 7 sled geometry are yours to add.** Price that as build.
+4. **Labelling conformance** for the school-bus exemption — a text/asset check, cheap, and the thing an
+   auditor asks for first.
+
+**Stop line.** Do not represent recomputed criteria as a compliance determination. FMVSS is
+**self-certification**: the manufacturer certifies, not the tool.
+
+## P679 🆕 — The R44 inventory exposure brief with a NAMED TRIGGER *(new, pase 53 — EMEA, and the honest product is a trigger, not a migration)*
+
+**Why a migration programme would be mis-sold.** No new R44 type approvals since **2021-09-01**; no EU
+sales after **2024-09-01**; 🔴 **existing seats remain legal to use for their service life and NO
+use-ban date exists.** A manufacturer safety centre records that an end date for R44 **booster** use
+*"is being discussed by regulators, but is yet to be finalized."* UNECE's own FAQ states R129 **does not
+replace** R44 — correct when written, and widely quoted as if current.
+
+**The artefact: a two-page brief plus a watcher.**
+- **Exposure table** — for a fleet, rental, taxi or childcare operator: units by approval mark
+  (`R44/04` vs `R129`), purchase date, expiry/service-life date. The approval mark is on the orange
+  label; **that label is the primary key**, not the SKU.
+- **A named trigger, not a date:** watch UNECE **WP.29/GRSP** documents for a R44 *use* end-date and the
+  EU type-approval notices. **The brief says explicitly: there is no date today.**
+- **What NOT to promise:** that R44 seats become illegal. They do not, on current instruments.
+
+🔵 **Sales line: "your exposure is inventory and resale value, not legality — here is the trigger that
+would change that, and here is who watches it."**
+
+## P680 🆕 — The *cadeirinha* enforcement-analytics engagement, and the buyer is NOT a manufacturer *(new, pase 53 — LATAM, and naming the right buyer IS the product)*
+
+**The structural fact.** On three regions this plane binds a seat manufacturer. In Brazil it binds
+**the driver**: **CTB Art. 64** plus **Res. CONTRAN 819/2021** (children under 10 **and** under 1.45 m),
+enforced as *infração gravíssima* under **Art. 168**. ⚠️ **Res. 277/2008 is REVOKED** — 819/2021
+replaced it and also revoked 639/2016. **Citing 277 in a proposal dates the proposal by five years**
+(and this pass's own sealed envelope cited it — see `N479`).
+🔴 **There is no corporate obligor, so there is no compliance product.** Exemptions matter and are
+commonly got wrong: taxis and ride-hailing **during a trip**, school transport, buses, and vehicles
+over 3.5 t are outside the obligation.
+
+**What to build instead, and for whom:**
+- **Buyer: a DETRAN / municipal transit authority, or a motor insurer.** Not an OEM.
+- **Artefact: enforcement and exposure analytics** — Art. 168 autuação series joined to child-casualty
+  data by municipality, with the four exemption classes modelled explicitly so enforcement effort is
+  not spent on out-of-scope vehicles.
+- **Base layer:** none specific exists (`#404` returns eleven repositories and not one is a car seat).
+  Stand it on the permissive general bases this KB already holds and add the Art. 64/819 rule model.
+- **Rule model as the reusable asset:** age **and** height **and** vehicle class **and** trip type, as
+  data not code — the same shape as `P665`'s region-priced engagement.
+
+**Stop line.** Do not sell this as "cadeirinha compliance software". The person who must comply is a
+parent, and software sold to a parent is a consumer product with a different economics entirely.
+
 ## P671 🆕 — The grant-phrase adjudicator, two-sided *(new, pase 52 — fleet-wide, and it is a correction to `P861`/`P666` rather than a new idea)*
 
 **Problem.** `education`'s `P861` fixed licence adjudication by requiring `grep -w` on the licence NAME.

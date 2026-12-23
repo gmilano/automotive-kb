@@ -23,6 +23,83 @@ updated: 2026-12-23
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 👶 Added 2026-12-23 (**forty-third pass**, pase 53 / `p1150`) — **Layer AZ: the injury-criterion substrate.** The layer is **the smallest this KB has ever measured — four repositories worldwide — and it is the first layer whose members were found by abandoning the regulator's vocabulary.** Its only permissive member is **nine weeks old**, and **six of the nine artefacts probed on this plane carry no licence file at all**
+
+### 🥇🥇🥇 `§628` — THE LAYER EXISTS ONLY UNDER ITS PHYSICS NAME, AND THAT IS A SEARCHABILITY FINDING, NOT A SUPPLY FINDING
+
+Eight queries, one channel (`gh api -X GET search/repositories`), all run this pass:
+
+| Query | `total_count` | Vocabulary |
+| --- | --- | --- |
+| `UN R129 child restraint` | **0** | instrument |
+| `FMVSS 213` | **0** | instrument |
+| `GB 27887` | **0** | instrument |
+| `child restraint system` | **0** | regulator's noun phrase |
+| `ISOFIX anchorage vehicle` | **0** | engineering term + context |
+| `Euro NCAP child occupant protection` | **0** | rating-scheme term |
+| `child restraint approval type` | **0** | approval term |
+| `anthropomorphic test device` | **0** | the dummy, formally |
+| `head injury criterion HIC` | **4** | 🥇 **the physics** |
+| `crash dummy injury criteria` | **1** | 🥇 **the physics** |
+
+🔴 **Every term a lawyer, a regulator or a type-approval engineer would use returns ZERO. The two terms
+a crash-CAE engineer would use return five repositories between them.**
+📌 **`53-L2`: a layer's measured size is a function of which profession's vocabulary the query speaks.**
+This KB has spent forty-two passes querying in the regulator's register, and has reported "the open tier
+is empty" on several planes. **That claim is now known to be, in part, a claim about the query.** It is
+`education`'s `G1142-4` — eleven passes of "APAC has no national instrument" that dissolved on the first
+query phrased by ministry — reproduced here on the **supply** axis rather than the regulatory one.
+
+### 🥇🥇 `§629` — THE LAYER'S FOUR MEMBERS, EVERY URL PROBED AND EVERY LICENCE BYTE-READ OR ITS ABSENCE VERIFIED
+
+Liveness by `git ls-remote` (rc=0 = alive); metadata by `search/repositories` with `q=repo:`; licence
+**bytes** from `raw.githubusercontent.com`. **Four rows, because four is what exists. Nothing padded.**
+
+| Repo | Licence (from the file's title line) | ★ | `pushed_at` | `ls-remote` | Licence bytes | What it actually computes |
+| --- | --- | --- | --- | --- | --- | --- |
+| [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics) | **MIT** | 5 | **2026-11-30** | rc=0 | **1,082 B**, `sha256_12 170531d4de44`, grant phrase ×1 | HIC, Nij, BrIC from LS-DYNA output; Euro NCAP + Bharat NCAP scoring |
+| [`fboulnois/nhtsa-car-seat-safety`](https://github.com/fboulnois/nhtsa-car-seat-safety) | **BSD-4-Clause** 🔴 advertising clause at line 16 | 1 | 2022-06-27 | rc=0 | **1,676 B**, `sha256_12 7bf433ad8e6f` | R analysis of NHTSA infant/child car-seat data |
+| [`Cluude/aaam-2024-predicting-hic`](https://github.com/Cluude/aaam-2024-predicting-hic) | **GPL-3.0** | 0 | 2024-11-12 | rc=0 | **35,149 B**, `sha256_12 3972dc9744f6` | HIC prediction, from an AAAM 2024 short communication |
+| [`RafiKepecs/Injury-Biomechanics`](https://github.com/RafiKepecs/Injury-Biomechanics) | 🔴 **none on 9 paths × 2 branches** | 0 | 2022-01-07 | rc=0 | — | HIC calculations and graphs |
+
+🔵 **Permissive share of the layer: 1 of 4 usable (MIT), 1 of 4 encumbered-but-BSD-named, 1 copyleft,
+1 ungranted.** 🔴 **Regulatory share: 0 of 4.** Not one of them reads, writes or produces a document
+that any of the four instruments would accept.
+
+### 🥇🥇🥇 `§630` — `curl -sI` CARRIES **ZERO BITS**, AND THIS IS THE COUNTEREXAMPLE `education` ASKED FOR BY NAME
+
+The fleet prompt mandates *"Verify every URL before writing it (`curl -sI`)"*. Measured this pass,
+through this session's agent proxy:
+
+| Target | `curl -sI … \| head -1` | `curl -s -o /dev/null -w '%{http_code}'` |
+| --- | --- | --- |
+| `github.com/commaai/openpilot` (**alive**, 59k★) | `HTTP/1.1 200 Connection Established` | **403** |
+| `github.com/this-owner-cannot-exist-xyz99/nope` (**fabricated**) | `HTTP/1.1 200 Connection Established` | **403** |
+
+🔴 **Identical on both readings. The channel does not distinguish a live repository from a name that was
+invented thirty seconds ago.** The `200` is the proxy's `CONNECT` reply; the `403` is the proxy refusing
+`github.com` for both.
+🥇 **`education`'s `110-L3` concluded that an instrument must declare the DIRECTION in which it errs,
+and its pass-111 nomination asked for a counterexample: an instrument whose two readings fail in the
+SAME direction. This is it, and it is the instrument the prompt mandates.** Both readings are
+**constant** across the thing being measured ⇒ there is no direction, because there is no signal.
+📌 **`53-L3`, and it supersedes the remedy rather than the conclusion: an instrument is validated by
+its DISCRIMINATION — run it on a known-true AND a known-false input and require the outputs to
+differ — not by its output on one input.** A single green probe cannot distinguish "it works" from
+"it always says that". ⇒ **`P1150-7` CONFIRMED; the criterion was written in the scorable direction
+on purpose, because `education`'s `110-P10` was lost to one written backwards.**
+
+### 🔴 `§631` — A DEFECT IN THIS PASS'S OWN HARNESS, FOUND BY A DIGEST COLLISION
+
+The licence-fetch loop wrote `curl`'s response body to disk **before** testing the status code, so five
+repositories with **no licence file** acquired a 14-byte "licence" containing the string
+`404: Not Found`. **It was caught because all five shared one digest, `sha256_12 d5558cd419c8`.**
+🔵 **No published row is affected** — the status-code test gated the `licfile` column, so all five are
+correctly recorded as having no licence. 📌 **But the detection method is the transferable part:
+identical digests across unrelated repositories mean the INSTRUMENT is speaking, not the data.** That
+check costs one `sha256sum` and it is now this layer's standing control. 🔧 **Fixed: write to disk only
+on HTTP 200.**
+
 ## 🪞 Added 2026-12-23 (**forty-second pass**, pase 52 / `p1149`) — **Layer AY: the indirect-vision substrate.** The layer is **large, permissive, actively pushed — and it builds the PICTURE while every one of the four instruments regulates the PICTURE'S PROPERTIES.** Its star leader is **GPL-3.0**, and the one tool that measures the quantity North America regulates **carries no licence at all**
 
 **What this layer is.** Fisheye undistortion, camera-model conversion, homography, surround-view /

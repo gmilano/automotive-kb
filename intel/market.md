@@ -10,6 +10,120 @@ updated: 2026-12-23
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 👶 What changed on 2026-12-23 — forty-third pass (pase 53 / `p1150`, the mandated **child restraint / child occupant protection** plane: **three regions regulate the SEAT and one regulates the PARENT — and all four instruments return exactly zero repositories by name, while the physics vocabulary returns five**)
+
+### 🥇🥇🥇 `§633` — THE DUTY'S HOLDER DIFFERS BY BORDER, AND THAT DECIDES WHETHER THERE IS A BUYER AT ALL
+
+| Region | Instrument | In force / key date | Who the duty binds | Enforcement |
+| --- | --- | --- | --- | --- |
+| **North America** | **FMVSS No. 213 + 213a** (side impact) | 🔴 **compliance date 2026-12-05 — 18 days before this pass**; final rule *FR* 2026-09-09, docket NHTSA-2025-0046, RIN 2127-AM62, effective 2026-10-09 | the **seat manufacturer**, by **self-certification** | NHTSA defect/recall authority |
+| **EMEA** | **UN R129** (i-Size); **UN R44** legacy | no new R44 approvals since **2021-09-01**; no EU sales after **2024-09-01**; 🔴 **no use-ban date exists** | the **seat manufacturer**, at **type approval** | approval withdrawal |
+| **APAC** | **GB 27887-2024** (replaced GB 27887-2011) | issued **2024-09-29**, in force **2025-07-01**; CCC rules **CCAP-C22-03:2025** from 2025-05-01; old certificates convertible to **2026-07-01** (non-built-in) / **2027-07-01** (built-in) | the **seat manufacturer**, via **CCC certification** | certificate suspension |
+| **LATAM** | **CTB Art. 64** + **Res. CONTRAN 819/2021** | in force since 2021; 🔴 **revoked Res. 277/2008 and Res. 639/2016** | 🔴 **the DRIVER** — children < 10 yrs **and** < 1.45 m | *infração gravíssima*, **CTB Art. 168** fine + licence points |
+
+📌 **Three device standards and one behavioural duty.** ⇒ **`P1150-5` CONFIRMED on its letter** (3–1,
+LATAM behavioural). 🔴 **But two of the four instruments the sealed envelope named were superseded —
+`277/2008` is revoked and `GB 27887-2011` was abolished on 2025-07-01 — and the corpus virginity check
+that selected this plane returned `0 hits` for both, because an absent token is absent whether the
+instrument is live or dead.** See `N479`. **The structure was predicted correctly and two of the
+citations were five and one years stale.**
+
+### 🥇🥇🥇 `§634` — FOUR INSTRUMENTS, FOUR ZEROS — AND THE SUPPLY APPEARS ONLY UNDER ITS PHYSICS NAME
+
+`UN R129 child restraint` **0** · `FMVSS 213` **0** · `GB 27887` **0** · `child restraint system` **0** ·
+`child restraint approval type` **0** · `ISOFIX anchorage vehicle` **0** ·
+`Euro NCAP child occupant protection` **0** · `anthropomorphic test device` **0**.
+Then `head injury criterion HIC` **4** and `crash dummy injury criteria` **1**.
+🥇 **The single usable asset on this plane — [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics),
+MIT, 5★, pushed 2026-11-30, licence byte-read at 1,082 B with the grant phrase present — is invisible to
+every query a regulator, a homologation engineer or a consumer body would write.**
+⇒ **`P1150-2` REFUTED** (it predicted zero, and named itself in advance as a line that should be able
+to lose). ⇒ **`53-L2`: a plane's measured supply is a function of which profession's vocabulary the
+query speaks.** See `P676` for the sweep that fixes it.
+
+### 🔵 `§635` — MARKET SIZE: 2.60× INSIDE ONE YEAR, AND THE CAUSE IS SCOPE, NOT MEASUREMENT
+
+For **2026**, child safety seats: **USD 2.02 bn** (Global Growth Insights) · **5.03 bn** (Global Market
+Insights, 4.7 % CAGR to 2035) · **5.14 bn** (Fundamental Business Insights) · **5.25 bn** (Fortune
+Business Insights, → 8.88 bn by 2034). Adjacent definitions: **9.8 bn** for 2025 (Dataintelo, car-seat
+*sales*, **excludes built-in seats**, → 16.4 bn by 2034) · **671 m** for *smart ISOFIX* seats
+(Marqstats) · **21.3 bn** for baby safety products (Grand View).
+🔴 **2.60× within 2026 alone; 4.85× across the set.** ⇒ **`P1150-11` CONFIRMED** (predicted > 1.5×).
+📌 **Quote the ~USD 5 bn cluster with its scope attached, or quote nothing.** Three of the four 2026
+figures agree within 4 %; the outlier is not a better or worse number, it is a different market.
+⚠️ **All of these are vendor market-research pages; none is a primary statistical source, and this pass
+reached no primary register.**
+
+### 🔵 `§636` — REGIONAL CONTEXT BEYOND THE PLANE (secondary, recorded as consistent with held material)
+
+From the four mandated regional legs, recorded because it is new to this KB's regional files even though
+it produced **no repository rows**:
+- **North America** — ~**37.2 %** of 2025 automotive-AI revenue (vendor estimate); suppliers under
+  margin pressure prioritise forecasting, scrap reduction and predictive maintenance; the **Alliance
+  for Automotive Innovation** challenged California requirements it called "technically unworkable" that
+  were to take effect **2026-07-01**.
+- **EMEA** — PwC: AI/advanced-tech adoption across the automotive value chain **47 % today → 72 % by
+  2030**; **EU AI Act 2028 deadline** for high-risk AI embedded in regulated products is the date
+  automakers plan to; **CLEPA** argues the AI Act must not duplicate existing vehicle regulation; the
+  Commission is taking industry input on an **Apply AI Strategy**.
+- **APAC** — KPMG and PwC both place the region at the centre of the next automotive cycle; named
+  players Toyota, Baidu, Hyundai, Denso, Pony.ai. ⚠️ **A claim that "over 30 % of urban transport in
+  major APAC cities could involve autonomous vehicles by 2026" appeared without a basis and is recorded
+  here as REJECTED, not carried.**
+- **LATAM** — **Colombia** regulates automated driving systems **up to SAE level 3**, the furthest along
+  in the region; **Peru** is preparing rules for electric and hybrid vehicles; **Brazil** has a pending
+  AI bill that would class autonomous vehicles as high-risk and require controlled testing spaces;
+  **no Latin American country has a fully harmonised AI regime.** Brazil's **MOVER** programme supports
+  domestic automotive R&D.
+
+### 🔴 `§637` — WHAT THIS PASS COULD NOT REACH
+
+- 🔴 **Every primary register, again.** The *Federal Register* notice, the UNECE WP.29/GRSP documents,
+  the SAMR/CCAP certificate rules and the CONTRAN resolution text were all read **through secondary
+  reporting and aggregator pages**, not fetched. Dates are attributed to their instrument above, but
+  **not one was verified against the issuing body this pass.**
+- 🔴 **`GB/T 47246-2026`** (*机动车儿童乘员用约束系统电子功能技术规范*, electronic-function
+  specification for child restraint systems) is listed on China's national standards platform. **Its
+  scope, status and relationship to GB 27887-2024 were NOT verified.** It is **recommended (`GB/T`),
+  not mandatory.** Carried as a **lead**, explicitly not as a finding.
+- 🔴 **`gh api repos/{owner}/{repo}` is still 403** (33rd consecutive pass) ⇒ `archived`, `pushed_at`
+  and `full_name` come from `search/repositories` with `q=repo:`, never from the repo endpoint.
+  ⇒ **`P1150-9` CONFIRMED.**
+- 🔴 **No AFRICA or MIDDLE EAST material.** Both sit inside **EMEA** under the fleet's closed
+  vocabulary, and every EMEA source reached this pass was European. **This is a declared gap, not
+  coverage** — `G1150-1`.
+- ⛔ **Third-party code NOT executed**, 26th pass. `crashmetrics` was read about, never run.
+- ⛔ **Zero outward actions: 0 issues, 0 PRs, 0 comments**, 43rd consecutive pass — and there was a real
+  case again (`RafiKepecs/Injury-Biomechanics`, HIC code with no licence file on 9 paths × 2 branches).
+  **Nobody watched this run live ⇒ declared and not done.**
+
+### 🎯 `§638` — SCORECARD OF THE SEALED ENVELOPE (`compose/predictions_pase53.md`, 8,505 B, `sha256_12 fe80a3d1c97d`, sealed and pushed as `10dbd4e` BEFORE the first search, re-verified byte-identical at close)
+
+**9 CONFIRMED · 3 REFUTED.**
+
+| # | Claim | Verdict | Measured |
+| --- | --- | --- | --- |
+| `P1150-1` | 4 generic legs → 0 new rows | ✅ | 16 names returned, **16 already held**, 0 new (54th) |
+| `P1150-2` | regulated quantity has no permissive implementation | 🔴 **REFUTED** | `vsk1729/crashmetrics`, MIT, live, grant phrase ×1 |
+| `P1150-3` | `ISOFIX` > 0, ≤ 300, ≥ 4/6 off-function | ✅ | total **10**, **6 of 6** off-function |
+| `P1150-4` | `LATCH` > 10,000 and 6/6 off-function | 🔴 **REFUTED** | **3,989** — threshold failed, 6/6 held |
+| `P1150-5` | 3 device standards + 1 behavioural, LATAM behavioural | ✅ | 3–1, LATAM behavioural ⚠️ two citations stale |
+| `P1150-6` | no platform exists | ✅ | 4 platform queries, all **0** |
+| `P1150-7` | `curl -sI` false-green on a fabricated slug | ✅ | **identical output** for live and fabricated, both readings |
+| `P1150-8` | `grep -c 'MIT'` > `grep -cw 'MIT'` on ≥ 1 file | ✅ | `crashmetrics` **2 > 1** |
+| `P1150-9` | `gh api repos/…` still 403 | ✅ | 403 (33rd) |
+| `P1150-10` | ≥ 1 carried row archived or > 24 mo stale | ✅ | `KiddoFlux` **archived**; `image-size` **archived**; `JohnMcLear/…` **2016** |
+| `P1150-11` | market dispersion > 1.5× | ✅ | **2.60×** in 2026, 4.85× across the set |
+| `P1150-12` | ≥ 1 slug where `ls-remote` and `q=repo:` disagree | 🔴 **REFUTED** | **8 of 8 agreed** — 0 disagreements |
+
+🥇 **Two of the three lines nominated ex ante as "should be able to lose" DID lose** (`P1150-2`,
+`P1150-12`); the third (`P1150-5`) survived but carried two stale citations. **The one unnominated loss
+(`P1150-4`) is the most instructive**, because it inverted the intuition behind its own threshold:
+`i-Size` out-collides `LATCH` 2.5× (`53-L4`).
+📌 **`P1150-4` is scored as a FAILURE and not reinterpreted.** Its off-function half was exactly right
+and its number was wrong; **splitting a prediction to keep the half that won is how `education`'s
+`110-P10` became unscorable, and this pass declines to do it.**
+
 ## 🪞 What changed on 2026-12-23 — forty-second pass (pase 52 / `p1149`, the mandated **indirect vision** plane: **four regions regulate four different KINDS of object under one name — a deadline, an equivalence, a device class and a function — and the only one with open supply is the one that is a number**)
 
 **The plane.** Camera monitor systems as mirror replacements, and rear-visibility cameras: **UN R46** (EMEA),
@@ -805,6 +919,35 @@ requirements it called *"technically unworkable"* effective **1 July 2026** (Fol
 (Mordor) or **39.7%** (Market Research Future) of 2025 automotive-AI revenue — **the two do not reconcile.**
 ⛔ **Canada and Mexico absent from every NA query shape, 6th consecutive pass: "NA" here means the USA.**
 
+### 👶 Child restraint / side-impact protection — North America (added 2026-12-23, forty-third pass, pase 53 / `p1150`)
+
+🔴 **The deadline is already behind you by eighteen days.** **FMVSS No. 213a** (child restraint
+systems — side impact protection) reached its **compliance date on 2026-12-05**, fixed by the final rule
+published in the *Federal Register* on **2026-09-09** (docket **NHTSA-2025-0046**, RIN **2127-AM62**,
+effective **2026-10-09**), which moved it from the original **2025-06-30** to align with FMVSS No. 213b.
+NHTSA had **paused enforcement** for restraints produced on or after 2025-06-30 pending that rule.
+**The same rule removed the CRABI-12MO dummy from forward-facing testing and exempted school-bus child
+restraints from the side-impact requirements subject to labelling.**
+
+🔵 **The opportunity is therefore RETROSPECTIVE, which changes the buyer and the artefact.** A restraint
+manufactured before 2026-12-05 was never required to meet 213a; one manufactured after must already
+meet it. **The sellable work is the ledger that separates the two populations, plus the test-matrix
+re-index the same rule forced** — see `compose/patterns.md` **`P678`**.
+
+🟢 **What exists to build on:** [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics) —
+**MIT**, 5★, pushed **2026-11-30**, `git ls-remote` rc=0, `LICENSE` byte-read at **1,082 B**, grant
+phrase present. Computes **HIC, Nij, BrIC** from LS-DYNA output. ⚠️ **Stated assumption:** it is built
+for **NCAP vehicle crash on adult-class dummies**, not the **Q-series** dummies and **R129 Annex 7 sled
+geometry** the CRS instruments require. **Those channels are build, not adopt.**
+🟡 Also on theme: [`fboulnois/nhtsa-car-seat-safety`](https://github.com/fboulnois/nhtsa-car-seat-safety)
+— an R analysis of NHTSA's own infant/child car-seat data, rc=0, pushed 2022-06-27. 🔴 **BSD-4-Clause:
+the advertising clause is in its `LICENSE` at line 16, so it is "BSD" by name and GPL-incompatible in
+fact.** See `§626`.
+
+🔴 **Platform tier: zero**, and self-certification means no tool can ever issue the determination — the
+manufacturer certifies. **Stop line: never present a recomputed injury criterion as a compliance
+determination.**
+
 ### EMEA
 
 **2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** The **only binding
@@ -925,6 +1068,35 @@ the written equivalence argument. ⛔ **Do not build on `dyfcalid/CameraCalibrat
 byte-read.** ⚠️ **ISO 16505 is priced in CHF and `iso.org` answers 403 — quote its purchase as a line item;
 this pass could not obtain the figure (`G1149-4`).** 🔵 EU AI Act high-risk duties for regulated products
 bite in **2028**; **CLEPA** argues against duplication with Reg. 2018/858 and 2019/2144 (secondary).
+
+### 👶 Child restraint / i-Size and the R44 legacy — EMEA (added 2026-12-23, forty-third pass, pase 53 / `p1150`)
+
+**UN R129 (i-Size)** is the enhanced child restraint regulation; **UN R44** is the legacy standard it
+sits beside. The dates that matter are about **supply, not use**:
+no new **R44** type approvals since **2021-09-01**; **R44 seats could not be sold in the EU after
+2024-09-01**; 🔴 **seats bought before that date remain legal to use for their whole service life, and
+NO use-ban date exists.**
+⚠️ A manufacturer safety centre records that an end date for **R44 booster** use *"is being discussed by
+regulators, but is yet to be finalized."* ⚠️ **UNECE's own FAQ states that R129 does not replace R44** —
+accurate for the document that wrote it, which predates the 2024 sales cutoff, and routinely quoted as
+if it were current guidance.
+
+🔵 **So the EMEA opportunity is NOT an R129 migration and should not be sold as one.** It is an
+**inventory-and-exposure brief with a named trigger** for fleets, rental operators, taxi and
+ride-hailing firms, and childcare providers — see `compose/patterns.md` **`P679`**. **The primary key
+is the orange approval label (`R44/04` vs `R129`), not the SKU.**
+
+🔴 **Open supply for this region: zero.** `UN R129 child restraint` returns **0** repositories and
+`ECE`/`ISOFIX`-shaped tokens return only noise (`#398`: `ISOFIX` = 10, **0 of 6** on-function — a
+PlayStation ISO patcher, a macOS keyboard fix, two Minecraft screenshot fixes).
+🔵 **Regulatory context (secondary):** the **EU AI Act's 2028 deadline** for high-risk AI embedded in
+regulated products is the date European automakers plan to; **CLEPA** argues the Act must avoid
+duplicating existing vehicle regulation; the Commission is taking industry input on an **Apply AI
+Strategy**. PwC puts automotive value-chain AI adoption at **47 % today → 72 % by 2030**.
+
+🔴 **Declared gap `G1150-1`: no African or Middle-East material.** Both are inside EMEA under the
+fleet's closed region vocabulary, and **every EMEA source reached this pass was European.** That is an
+informed gap, not coverage.
 
 ### APAC
 
@@ -1055,6 +1227,37 @@ a **26.62%** CAGR to 2035, and APAC automotive AI at **US$1.2 bn (2023)** — di
 reconcilable. 🔴 **The APAC regulatory leg AGAIN returned non-APAC instruments (EU GSR II, and the EU AI
 Act by comparison); no Japanese, Korean or ASEAN framework surfaced on this plane — `G1149-6`, and the
 fleet-wide species is reproduced for a fourth pass.**
+
+### 👶 Child restraint / GB 27887-2024 and CCC transition — APAC (added 2026-12-23, forty-third pass, pase 53 / `p1150`)
+
+🔴 **The edition everyone cites is dead.** **GB 27887-2011 was abolished on 2025-07-01** and replaced in
+full by **GB 27887-2024**, issued **2024-09-29** and in force **2025-07-01** (national standards
+platform, `std.samr.gov.cn`). **This pass's own sealed envelope cited the 2011 edition** — see `N479`.
+
+**The live commercial object is the certificate transition, and its first gate has passed.** CCC
+implementation rules **CCAP-C22-03:2025** took effect **2025-05-01**; existing certificates could be
+renewed or converted until **2026-07-01** for **non-built-in** child restraint systems and
+**2027-07-01** for **built-in** systems. 🔵 **So the 2027 gate is the one still sellable**, and it
+addresses built-in CRS — which is an **OEM** conversation, not a seat-maker conversation.
+⚠️ *The transition deadlines come from a certification-body advisory dated May 2025; confirm against
+CNCA/CCAP before relying on them. This pass did not reach the issuing body.*
+
+🔵 **A lead, explicitly not a finding: `GB/T 47246-2026`** —
+*机动车儿童乘员用约束系统电子功能技术规范*, an **electronic-function technical specification for child
+restraint systems**, listed on the national standards platform. **It is `GB/T`, i.e. RECOMMENDED, not
+mandatory**, and **its scope and relationship to GB 27887-2024 were not verified this pass.** If its
+scope is what its title suggests, it is the first instrument on this plane anywhere in the world that
+regulates the **electronics** in a child seat — which would make it the region's one genuine software
+opportunity. **Verify before quoting.** Carried as `G1150-2`.
+
+🔴 **Open supply: `GB 27887` returns 0 repositories.** The only artefact that touches the regulated
+quantity is [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics) (MIT), and it scores
+**Bharat NCAP** alongside Euro NCAP — **the one APAC-relevant hook in the whole plane's open supply**,
+and it is India's rating scheme, not China's mandatory standard.
+🔵 **Context (secondary):** KPMG and PwC both place ASPAC at the centre of the next automotive cycle;
+named players Toyota, Baidu, Hyundai, Denso, Pony.ai. ⚠️ **A claim that "over 30 % of urban transport in
+major APAC cities could involve autonomous vehicles by 2026" was found without any basis and is recorded
+as REJECTED, not carried.**
 
 ### LATAM
 
@@ -1201,6 +1404,40 @@ Peru.** Broader context, secondary: **Colombia** regulates automated driving up 
 **Brazil**'s pending AI bill would class autonomous vehicles as **high-risk AI systems**; **Baker McKenzie**
 states no Latin American country has a fully mature harmonised AI regime. **Declared gaps.** ⚠️ **The
 regional leg returned `CMS` the LAW FIRM as its top result again — see `N472`.**
+
+### 👶 Child restraint / *cadeirinha* — LATAM (added 2026-12-23, forty-third pass, pase 53 / `p1150`)
+
+🔴 **This is the one region on this plane where the duty does not bind a company, and that is the whole
+finding.** **CTB Art. 64** plus **Res. CONTRAN 819/2021** require a restraint for children **under 10
+years AND under 1.45 m**; failure is an *infração gravíssima* under **CTB Art. 168** — a fine and
+licence points **against the driver**. ⚠️ **Res. CONTRAN 277/2008 is REVOKED**: 819/2021 replaced it and
+also revoked **639/2016**. **This pass's own sealed envelope named 277/2008**, which is five years stale
+— see `N479`. **Citing 277 in a client proposal dates the proposal.**
+⚠️ Secondary sources disagree on 819/2021's publication date (official text **2021-03-17**; one guide
+says October 2021; another says in effect since April 2021). **The gov.br text is the authority.**
+A 2025 "new child seat law" story was clarified by **Senatran** as no change, and the Ministry of
+Transport reportedly confirmed 819/2021 remains fully in force.
+
+🔵 **Exemptions decide the engagement's scope and are commonly got wrong:** taxis and ride-hailing
+vehicles **during a trip**, school transport, buses, and vehicles over **3.5 t** are outside the
+obligation.
+
+🔴 **There is no compliance product here, and saying so is the deliverable.** The obligor is a parent.
+**The honest buyer is a DETRAN or municipal transit authority, or a motor insurer**, and the artefact is
+**enforcement and exposure analytics** — Art. 168 autuação series joined to child-casualty data by
+municipality, with the four exemption classes modelled as data. See `compose/patterns.md` **`P680`**.
+
+🔴 **Open supply: zero, and the noise is characteristic.** `cadeirinha` (`#404`) returns **11**
+repositories, **all at 0★**, and the six read are a university outreach project, an empty repo, **a site
+for a firm making pet rehabilitation wheelchairs**, **a 3-D model of a red chair**, an empty org profile
+and a PET-group app. 📌 **The only region whose duty binds a household is also the only one whose search
+token is a household diminutive — *cadeirinha* is "little chair", and little chairs came back.**
+
+🔵 **Context (secondary):** **Colombia** regulates automated driving systems **up to SAE level 3**, the
+furthest along in the region; **Peru** is preparing rules for electric and hybrid vehicles; **Brazil**
+has a pending AI bill that would class autonomous vehicles as high-risk AI and require controlled
+testing spaces; **no Latin American country has a fully harmonised AI regime.** Brazil's **MOVER**
+programme supports domestic automotive R&D.
 
 ### 🔴 Cross-region gap, declared
 

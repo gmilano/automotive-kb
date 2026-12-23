@@ -8,6 +8,40 @@ updated: 2026-12-23
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-23 (forty-third pass, pase 53 / `p1150`) — **the week's find is a nine-week-old MIT repository that computes the regulated quantity of a plane whose four instruments each return exactly zero — and it was invisible to every query phrased in the regulator's language.** Plus: the licence-name matcher is measured **anti-correlated with permission**, and the four generic prose legs returned nothing new for the **54th** consecutive time, scored by name against the corpus
+
+| # | Artefact | Licence (byte-read) | ★ | `pushed_at` | `ls-remote` | On-function for this plane? |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics) | **MIT**, 1,082 B, `sha256_12 170531d4de44`, grant phrase ×1 | 5 | **2026-11-30** | rc=0 | 🟡 **the quantity, not the test** — HIC/Nij/BrIC, but NCAP vehicle crash, not the R129 Annex 7 sled test, and the dummy family is not Q-series |
+| 2 | [`fboulnois/nhtsa-car-seat-safety`](https://github.com/fboulnois/nhtsa-car-seat-safety) | **BSD-4-Clause**, 1,676 B, 🔴 advertising clause at line 16 | 1 | 2022-06-27 | rc=0 | 🟡 **the subject, not the duty** — R analysis of NHTSA car-seat data |
+| 3 | [`Cluude/aaam-2024-predicting-hic`](https://github.com/Cluude/aaam-2024-predicting-hic) | **GPL-3.0**, 35,149 B | 0 | 2024-11-12 | rc=0 | 🟡 research code behind an AAAM 2024 communication |
+| 4 | [`RafiKepecs/Injury-Biomechanics`](https://github.com/RafiKepecs/Injury-Biomechanics) | 🔴 **none**, verified absent on 9 paths × 2 branches | 0 | 2022-01-07 | rc=0 | 🟡 HIC calculations and graphs |
+
+**Four rows, because four is what exists.** Five further artefacts were found, probed and **refused**
+with the reason recorded in `agents/top.md` `§627` — six of the nine carry no licence file at all, and
+one (`KiddoFlux/KiddoFlux`) is **`archived: true`**.
+
+### 🥇🥇🥇 The agent tier is empty, and it was MEASURED rather than assumed
+
+**Zero of the nine artefacts is an agent.** No LLM, no tool-calling loop, no planner. The plane's
+entire open population is **numerical and offline**: finite-element post-processing, an R data analysis,
+and a Cordova app that measures a seat's recline angle with a phone's accelerometer
+(`JohnMcLear/Child-Car-Seat-Angle-Tester`, **2016-09-17**, no licence).
+📌 **Forty-third pass, and the agent tier has now been measured empty on every mandated-duty plane
+where the regulated quantity is a PHYSICAL MEASUREMENT.** The duties with agents are the ones whose
+artefact is a **document or a decision**.
+
+### 🔴 The four generic legs, scored by NAME and not by impression — 54th consecutive zero
+
+`top open source AI agents automotive 2026 github MIT` · `github trending automotive AI 2026` ·
+`open source platform automotive ERP CRM MIT Apache` · `AI automotive industry trends 2026`.
+Sixteen distinct project names came back: `openpilot` (254 corpus hits) · `Automotive-AI` (80) ·
+`VIA-AI` (29) · `CarDash` (35) · `sunnypilot` (55) · `krayin` (35) · `laravel-crm` (12) · `huly` (43) ·
+`hcengineering` (21) · `erpnext` (47) · `frappe` (37) · `dolibarr` (58) · `OpenHands` (8) ·
+`browser-use` (3) · `crewAI` (8) · `dify` (9).
+🔴 **Sixteen of sixteen already held. Zero new names.** ⇒ **`P1150-1` CONFIRMED**, and the generic legs
+have now produced nothing for fifty-four consecutive passes while costing four searches each time.
+
 ## 2026-12-23 (forty-second pass, pase 52 / `p1149`) — **the week's find is a nine-day-old, zero-star, Apache-2.0 CI gate that implements a US federal deadline, and it is the ONLY on-function artefact on a four-region plane.** Plus: the agent tier is **measurably zero on three query shapes**, and the four generic prose legs returned nothing new for the **53rd** consecutive time — this time scored by name against the corpus rather than by impression
 
 🔴 **`P1149-0` HOLDS, 53rd consecutive pass, and it was scored in code.** The four mandated English-prose

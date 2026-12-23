@@ -8,6 +8,73 @@ updated: 2026-12-23
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-23 (forty-third pass, pase 53 / `p1150`) — **the noise census finds a FOURTH mechanism, MORPHEME RE-SEGMENTATION, and overturns the intuition that ordinary words collide hardest: the hyphenated regulatory term `i-Size` collides 2.5× HARDER than the everyday English word `LATCH`.** Series **`#397`–`#404`**, every head row read
+
+| # | Token | Total | Head row (★) | On-function? | Mechanism |
+| --- | --- | --- | --- | --- | --- |
+| `#397` | `UN R129 child restraint` | **0** | — | ⚪ n/a | **Empty — the EMEA instrument has no namesake at all** |
+| `#398` | `ISOFIX` | **10** | [DeadlySystem/isofix](https://github.com/DeadlySystem/isofix) (**14★**) | 🔴 **0 of 6** | 🥇 **MORPHEME RE-SEGMENTATION — new mechanism**, `ISO` + `fix` |
+| `#399` | `LATCH` | **3,989** | [neurallambda/neurallambda](https://github.com/neurallambda/neurallambda) (**292★**) | 🔴 **0 of 6** | Ordinary English noun/verb — hardware latches, concurrency, UI |
+| `#400` | `child restraint system` | **0** | — | ⚪ n/a | **Empty — the regulator's own noun phrase has no namesake** |
+| `#401` | `i-Size` | **10,086** | [image-size/image-size](https://github.com/image-size/image-size) (**2,230★**, 🔴 `archived`) | 🔴 **0 of 6** | Tokenisation — `i` + `size`; every head row is an image-dimensions library |
+| `#402` | `FMVSS 213` | **0** | — | ⚪ n/a | **Empty — the North America instrument has no namesake** |
+| `#403` | `GB 27887` | **0** | — | ⚪ n/a | **Empty — the APAC instrument has no namesake** |
+| `#404` | `cadeirinha` | **11** | [isabellaguiardefaria/Cadeirinha](https://github.com/isabellaguiardefaria/Cadeirinha) (**0★**, MIT) | 🔴 **0 of 6** | Diminutive of *cadeira* (chair) — pet wheelchairs, a 3-D chair model, university outreach |
+
+### 🥇🥇🥇 `#398` — MORPHEME RE-SEGMENTATION, AND IT IS A FOURTH MECHANISM, NOT A VARIANT OF THE OTHER THREE
+
+`ISOFIX` returns **10** repositories. The six head rows are: a **PlayStation ISO image patcher**
+(`DeadlySystem/isofix`, 14★, no licence, pushed **2016-11-18**), a **macOS keyboard-layout fix** that
+"keeps § and < in the right place on non-Apple ISO keyboards" (`spacecakes/isofix`, MIT, 5★, 2026-11-12),
+**two Minecraft isometric-screenshot fixes** (`Toriiiiiiiiii/Isofix`, `Phantazap/Isofix`), an
+**ISO 20022 blockchain payment gateway** (`gbits-io/isofix`), and a **used-car price page**.
+🔴 **Zero of six are child-restraint anchorages — the thing `ISOFIX` has meant in vehicle regulation
+since 1997.**
+
+**Why this is its own mechanism.** This KB has recorded three before:
+substring (`MIT` ⊂ `LIMITED`), acronym collision (`CMS` = camera monitor system / content management
+system / a law firm), and `N471`'s **attachment ambiguity** (`backup camera`, where the two readings
+differ by which word the first word modifies). **This is none of them.** `ISOFIX` is a single
+unhyphenated token that the domain reads as **ISOFIX**, one word, and a code search reads as
+**`ISO` + `fix`** — a different morpheme boundary. **The string is not shared with another term, it is
+CUT in a different place.** ⇒ **mechanism 4.**
+
+### 🥇🥇 `#399` vs `#401` — THE ORDINARY WORD IS THE *SMALLER* COLLISION, AND THAT KILLS AN INTUITION
+
+| Token | What it is in the domain | What it looks like to a search | Total |
+| --- | --- | --- | --- |
+| `LATCH` | the US child-restraint anchorage system | an ordinary English noun and verb | **3,989** |
+| `i-Size` | a hyphenated UNECE regulatory term, trademark-flavoured | `i` + `size` | **10,086** |
+
+🔴 **The regulatory term collides 2.53× harder than the everyday English word.** Every one of
+`i-Size`'s six head rows is an image-dimensions library — `image-size/image-size` (2,230★, MIT,
+🔴 **`archived: true`**, and its description says *"This project is now maintained on Codeberg"*),
+`Nyx0uf/qlImageSize` (1,199★), `nodeca/probe-image-size` (1,035★), `malcommac/ImageSizeFetcher`
+(436★, 🔴 **`archived`**, pushed **2018-09-15**).
+📌 **`53-L4`: collision magnitude is predicted by what a token DECOMPOSES INTO, not by how common the
+whole token is in English.** `latch` stays one word; `i-Size` becomes `size`, which is everywhere.
+🔵 **Practical consequence for this KB's own method: a hyphen or an internal capital is a WARNING that
+a token will decompose, not a reassurance that it is specific.**
+⇒ **`P1150-4` REFUTED on its threshold** (required > 10,000 for `LATCH`, measured 3,989) **and
+CONFIRMED on its off-function half** (6 of 6). **Scored as a loss.**
+⇒ **`P1150-3` CONFIRMED**: `ISOFIX` total 10 (predicted > 0 and ≤ 300), 6 of 6 off-function
+(predicted ≥ 4 of 6).
+
+### 🔴 `#404` — THE LATAM VERNACULAR RETURNS ELEVEN REPOSITORIES AND NOT ONE IS A CAR SEAT
+
+`cadeirinha` is what Brazil calls the device its law requires. All eleven are at **0★** and the six
+read are: a university outreach project, an empty repo, a **site for a firm making pet rehabilitation
+wheelchairs**, a **3-D model of a red chair**, an empty org profile, and a **PET-group app**.
+📌 **The only region whose duty binds a private household is also the only one whose search token is a
+household diminutive** — *cadeirinha* is "little chair", and little chairs are what came back.
+
+### ⚪ Four of eight tokens are EMPTY, and that is the plane's signature
+
+`#397`, `#400`, `#402`, `#403` all return **0**. **Every instrument name and the regulator's own noun
+phrase have no namesake on GitHub whatsoever.** Combined with `§628`'s finding that the physics
+vocabulary returns five repositories, the census says the supply exists and **does not describe itself
+in the language of the duty**.
+
 ## 2026-12-23 (forty-second pass, pase 52 / `p1149`) — **the noise census finds a THREE-WAY acronym collision whose third sense is already inside this KB's own corpus 23 times, and a new mechanism: ATTACHMENT AMBIGUITY, where the token's two readings differ by which word the first word modifies.** Series **`#389`–`#396`**, every head row read
 
 | # | Token | Total | Head row (★) | On-function? | Mechanism |

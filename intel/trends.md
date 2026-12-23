@@ -12,6 +12,113 @@ updated: 2026-12-23
 > *Superseded 2026-12-22, kept for the record (stale by one pass, not wrong) —* Current trends, updated **2026-12-18 (thirty-eighth pass, pase 48 / `p1091`)** — **127 distinct `N` identifiers**, maximum **`N434`** (`N425`–`N434` added this pass, from the mandated alcohol-interlock facilitation plane). 🔧 **COUNTING RULE, stated here for the first time in thirty-eight passes and the reason the recount has drifted eleven times: an identifier counts when it appears as `` `N###` `` **in backticks** anywhere in this file. Reproduce with `grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l`. A bare `N1`/`N2`/`N3` is NOT an identifier — those are the **vehicle categories** M and N, which is exactly what inflated every previous naive recount (a bare-token count returns 434 on this file today, and it is wrong). Under the stated rule the previous banner's "118" was **117** — off by one, measured by re-running the rule against `HEAD:intel/trends.md`. 📌 **The drift was never an arithmetic failure; it was the absence of a written definition.** **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
 
+## 👶 New on 2026-12-23 (**forty-third pass**, pase 53 / `p1150`) — eleven trends (**`N476`–`N486`**) from the **mandated child restraint / child occupant protection** plane (UN R129 · FMVSS No. 213 + 213a · GB 27887-2024 · CONTRAN Res. 819/2021). **The headline is that all four instruments return exactly zero repositories by name and the plane's only permissive artefact was found by querying the PHYSICS instead of the LAW. The second is that the licence-name matcher is ANTI-CORRELATED with permission — it scores GPL-3.0 twice as "MIT" as MIT. The third is that two of the four instruments this pass named from memory in its own sealed envelope had been superseded, and the corpus virginity check cannot detect that.**
+
+## `N476` — 🥇🥇🥇 Four instruments, four zeros, and the supply is hiding under its physics name
+
+`UN R129 child restraint` **0** · `FMVSS 213` **0** · `GB 27887` **0** · `child restraint system` **0** ·
+`ISOFIX anchorage vehicle` **0** · `Euro NCAP child occupant protection` **0** ·
+`child restraint approval type` **0** · `anthropomorphic test device` **0**.
+Then: `head injury criterion HIC` **4** · `crash dummy injury criteria` **1**.
+🔴 **Every term from law, type approval or consumer rating returns zero; the two terms from crash
+biomechanics return five repositories.** 📌 **`53-L2`: a layer's measured size is a function of which
+profession's vocabulary the query speaks** — and this KB has queried in the regulator's register for
+forty-two passes. See `§628`.
+
+## `N477` — 🥇🥇🥇 `53-L1`: the licence-name matcher is ANTI-CORRELATED with permission, which is strictly stronger than "two-sided"
+
+Four licence files byte-read. `grep -c 'MIT'` returns **4** for both GPL-3.0 files, **2** for
+BSD-4-Clause and **2** for the actual MIT file. **The two most copyleft licences in the set score
+highest.** GPL-3.0 carries *two* collision words (`LIMITED` **and** `PERMITTED`) where MIT carries one.
+🔴 **A shortlist filter built on this matcher would preferentially select copyleft.** `grep -cw` is not
+the remedy — it returns 0 for all three non-MIT files and also 0 for `crewAIInc/crewAI`, which
+`education`'s `110-A3` showed does grant MIT. ⇒ **only the GRANT PHRASE survives**, and
+`Permission is hereby granted` appears exactly once on this plane. Refines `N468`/`§620` by putting a
+sign on the error. See `§625`.
+
+## `N478` — 🥇🥇🥇 `curl -sI` carries ZERO BITS, and it is the instrument the fleet prompt mandates
+
+A live 59k★ repository and a slug invented thirty seconds earlier return **byte-identical** output on
+**both** readings: `head -1` = `HTTP/1.1 200 Connection Established`, `%{http_code}` = **403**.
+🥇 **This is the counterexample `education`'s pass-111 nomination asked for by name** — an instrument
+whose two readings fail in the *same* direction. There is no direction, because there is no signal.
+📌 **`53-L3`: validate an instrument by its DISCRIMINATION (known-true vs known-false, outputs must
+differ), not by its output on one input.** Supersedes `110-L3`'s remedy, keeps its conclusion.
+See `§630`.
+
+## `N479` — 🥇🥇🥇 Two of the four instruments this pass named from memory were SUPERSEDED, and the virginity check cannot see it
+
+The sealed envelope named **CONTRAN Res. 277/2008** and **GB 27887-2011**. Measured:
+**277/2008 was revoked by Res. 819/2021** (which also revoked 639/2016), and **GB 27887-2011 was
+abolished on 2025-07-01** by **GB 27887-2024**. 🔴 **The corpus virginity check that chose this plane
+returned `0 hits` for both — and `0 hits` is exactly what a DEAD instrument looks like.**
+📌 **An absent token is absent whether the instrument is current or withdrawn, so a virginity check
+measures NOVELTY TO THE KB and says nothing about VALIDITY IN THE WORLD.** This is `pase 48`'s
+withdrawn-document finding (`§`, the EN 50436-7 edition) promoted from an accident to a predictable
+property of how planes get chosen. ⇒ **`P1150-5` holds on its letter (3 device standards + 1
+behavioural duty, LATAM behavioural) while two of its four citations were stale** — the structure was
+right and the references were not.
+
+## `N480` — 🥇🥇 A new noise mechanism: MORPHEME RE-SEGMENTATION, and `ISOFIX` is the clean case
+
+`ISOFIX` returns **10** repositories and **0 of 6** head rows are child-restraint anchorages. They are:
+a **PlayStation ISO image patcher** (14★), a **macOS keyboard-layout fix** (MIT, 5★), **two Minecraft
+isometric-screenshot fixes**, and an **ISO 20022 blockchain payment gateway**. 🔴 **To a code search,
+`ISOFIX` is `ISO` + `fix` — "fix the ISO".** This is not substring collision (`MIT`⊂`LIMITED`), not
+acronym collision (`CMS`), and not `N471`'s attachment ambiguity. **The token splits at a different
+morpheme boundary than the domain intends.** ⇒ **mechanism 4, recorded as `#398`.**
+
+## `N481` — 🥇🥇 Collision magnitude is predicted by DECOMPOSITION, not by how ordinary the word is
+
+`LATCH` — an everyday English noun and verb, and the US child-restraint anchorage system — returns
+**3,989**. `i-Size` — a hyphenated, trademark-flavoured regulatory term — returns **10,086**, *2.5×
+more*. 🔴 **The domain term is the bigger collision**, because `i-Size` decomposes into `i` + `size`
+and `size` is among the commonest words in software, while `latch` stays one word.
+📌 **So the intuition "ordinary words collide more" is wrong; the predictor is what the token
+DECOMPOSES INTO.** ⇒ **`P1150-4` REFUTED by its own letter** — it required `LATCH` > 10,000 and
+measured 3,989. *The 6-of-6 off-function half held; the threshold half did not, and the prediction is
+scored as a loss rather than reinterpreted.*
+
+## `N482` — 🥇🥇 North America's deadline passed eighteen days ago, and the sale is retrospective
+
+**FMVSS No. 213a's compliance date was 2026-12-05.** The final rule (*Federal Register*
+**2026-09-09**, docket **NHTSA-2025-0046**, RIN **2127-AM62**, effective 2026-10-09) moved it from
+2025-06-30 to align with FMVSS No. 213b, after NHTSA had **paused enforcement** for restraints produced
+on or after 2025-06-30 pending that rule. The same rule **exempted school-bus restraints** from side
+impact subject to labelling and **removed the CRABI-12MO dummy** from forward-facing tests. 🔵 **A
+restraint manufactured before 2026-12-05 was never required to meet it** ⇒ the engagement is evidence
+assembly and test-matrix re-indexing, not readiness.
+
+## `N483` — 🥇 EMEA's real exposure is R44 inventory, and there is no use-ban date to plan against
+
+No new R44 type approvals since **2021-09-01**; no EU sales after **2024-09-01**; **existing seats stay
+legal for their service life.** 🔴 **No use-ban exists**, and a manufacturer safety centre records that
+an end date for R44 **booster** use *"is being discussed by regulators, but is yet to be finalized."*
+⚠️ UNECE's own FAQ says R129 **does not replace** R44 — true when written, routinely quoted as current.
+⇒ **the EMEA deliverable is a watching brief with a named trigger, not a migration programme.**
+
+## `N484` — 🔵 The market dispersion is 2.6× inside a single year, and the cause is scope
+
+For **2026**: **USD 2.02 bn** (Global Growth Insights) · **5.03 bn** (Global Market Insights) ·
+**5.14 bn** (Fundamental Business Insights) · **5.25 bn** (Fortune Business Insights). Adjacent:
+Dataintelo **USD 9.8 bn** for 2025 on a car-seat-sales definition that **excludes built-in seats**;
+Marqstats **USD 671 m** for *smart ISOFIX* seats; Grand View **USD 21.3 bn** for baby safety products.
+🔴 **2.60× inside 2026 alone, 4.85× across the set — and the spread is a DEFINITION problem, not a
+measurement one.** ⇒ **`P1150-11` CONFIRMED** (predicted > 1.5×). Quote the cluster (~USD 5 bn) with
+its scope attached, or quote nothing.
+
+## `N485` — 🔴 `git fetch` with one bad ref leaves EVERY other remote-tracking ref stale, and `git show origin/…` then lies without warning
+
+Reproduced in `globant-kb` this pass, mechanically, and it **explains `N475`**. `git fetch origin main
+claude/<branch>` where the second ref does not exist **aborts the whole fetch**; `refs/remotes/origin/main`
+stayed at `519eb1f` while `ls-remote` reported `95803be`. **`git show origin/main:rotation.json` then
+answered `next: 8, last_industry: technology` — two passes stale — with no warning.** Re-fetching
+`main` alone moved the ref and the same command returned `next: 9, last_industry: education`.
+📌 **`N475` said the cache can disagree with `ls-remote`. This names the CAUSE: a multi-ref fetch is
+atomic in its failure, so one typo'd ref silently staleizes every other ref in the same command.**
+⇒ **never read a remote file through `git show origin/…` without a single-ref fetch, or read it
+through `ls-remote` + an explicit fetch of that one ref.**
+
 ## 🪞 New on 2026-12-23 (**forty-second pass**, pase 52 / `p1149`) — ten trends (**`N465`–`N474`**) from the **mandated indirect vision** plane (UN R46 · FMVSS No. 111 · GB 15084-2022 · CONTRAN 759/2018). **The headline is that the four regions do not disagree about the THRESHOLD, they disagree about what KIND OF THING is regulated — a deadline, an equivalence, a device class and a function — and open supply appeared on exactly the one that is a number. The second is that this KB's own licence-adjudication defect is two-sided and both sides misfire on the same file. The third is that the licence metadata channel agreed with the bytes on all 13 rows, refuting a sealed prediction and explaining `pase 51` at the same time.**
 
 ## `N465` — 🥇🥇🥇 Four regions, four GRAMMATICAL FORMS of one duty
@@ -153,6 +260,30 @@ for the bytes.** 🥇 **It was caught only because a prediction had been sealed 
 unsealed pass would have read `next: 8`, believed it, and either "corrected" a pointer that was already
 right or reported a failure that had not happened.** 🟢 **The strongest argument yet for sealing numbers
 in advance: the envelope did not just score this pass, it CAUGHT A BROKEN MEASUREMENT.**
+
+## `N486` — 🥇🥇 `set -o pipefail` INVERTS every `producer | grep -q` gate: the check goes RED *because* the assertion HOLDS
+
+Found by this pass's own pre-commit audit, which came back **VERDE 29 · ROJO 12** and whose twelve reds
+were **all instrument defects, inspected before the gate was touched** (eleventh consecutive pass of the
+fleet in which that is true). Eight were a mis-measured frontmatter (the delimiter sits on lines **1 and
+5**, not 1 and 4). **The other four are a mechanism worth the ink:**
+
+```bash
+set -o pipefail
+awk 'NR>a && NR<b' file | grep -q "^### North America$"   # exits NON-ZERO when the line IS there
+```
+
+🔴 **`grep -q` stops reading at the first match; the upstream producer is then killed by `SIGPIPE` and
+exits non-zero; `pipefail` propagates that.** So the pipeline fails *precisely when the pattern is
+found*, and the gate reports the region heading as **missing** because it is **present**. Run outside
+`pipefail`, the same command returns 1 match for every region.
+
+📌 **This joins `53-L3` as a second instrument whose failure is invisible to a single reading** — but it
+is worse in one specific way: `curl -sI` is *constant*, so it merely carries no information, while this
+one is **inverted**, so it carries exactly the wrong information and a green run is the anomaly.
+🔧 **Remedy: never place `grep -q` downstream of a producer in a `pipefail` shell. Count with `grep -c`
+and test the number.** ⚠️ **And the general lesson is the uncomfortable one: a gate that goes RED is not
+self-evidently reporting a data defect. Twelve of twelve reds this pass were the gate's own.**
 
 ## 🏁 New on 2026-12-22 (**forty-first pass**, pase 51 / `p1148`) — ten trends (**`N455`–`N464`**) from the **mandated on-board emission monitoring (OBM)** plane. **The headline is that four regions regulate four different KINDS OF THING under one name — a flag, a number, a stream and a forward reference. The second is that the regulated quantity DOES have a conforming MIT implementation and it is on the oldest, least strict instrument, because that is the only one with a wire format. The third is a correction to this KB's own licence instrument: the adjudicator was fixed at `pase 49` and the PATH LIST was left broken, and it under-reports.**
 
