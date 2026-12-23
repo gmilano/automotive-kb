@@ -10,6 +10,91 @@ updated: 2026-12-23
 > Every regulatory date below names its instrument. Where sources conflict, the conflict is shown rather
 > than resolved — and where a date comes from a vendor page rather than a primary register, it says so.
 
+## 💡 What changed on 2026-12-23 — forty-fourth pass (pase 54 / `p1151`, the mandated **forward-lighting / adaptive-driving-beam (ADB) glare-control** plane: the regulated quantity is **candela at angular test points**, and the plane was virgin — `grep -ric` returned 0 for `adaptive driving beam`, `FMVSS 108`, `candela`, `R149` and `headlight` across all eight canonical files)
+
+### 🥇🥇🥇 `§645` — THE DUTY'S OWN REFERENCE STANDARD DISAGREES WITH THE DUTY, AND THE SPLIT IS INSIDE ONE JURISDICTION
+
+Every previous conformance split this KB has recorded ran **between** regions. This one runs **inside the
+United States**. FMVSS 108 defines an ADB headlamp **by reference to SAE J3069** — and then departs from
+it on three measurable points: J3069's glare limits at 60 m are **0.7 lux (oncoming) / 8.9 lux
+(preceding)** against NHTSA's proposed **0.6 / 4.0**; J3069 permits an exceedance within **125 % of the
+measured or interpolated lower-beam illuminance** and **NHTSA declined to adopt it**; **J3069 requires no
+minima inside the dimmed zone**, which NHTSA flagged as a risk of insufficient illumination, its adopted
+glare requirement covering **only the reduced-intensity area**. NHTSA separately holds that **the ECE
+requirements are "not sufficiently objective" to be incorporated into an FMVSS**. 📌 **A supplier can
+conform to the SAE standard the US rule names and still fail the US rule.** This is `§211`'s AVAS
+finding — one sound, two type approvals — **reproduced in light, and sharpened: the second approval is
+not foreign, it is the referenced standard itself.** ⚠️ `G1151-1`: **UN R149's numeric ceilings were not
+obtained**, so the US-vs-UN leg rests on NHTSA's characterisation, not on measurement.
+
+### 🥇🥇🥇 `§646` — `G1150-1` IS CLOSED IN **ONE** PASS, BECAUSE THE LESSON WAS IMPORTED INSTEAD OF REDISCOVERED
+
+`pase 53` declared **no Africa or Middle-East material**, every EMEA source European, and attributed it
+to the regional query. **Asking by country and regulator returned dated instruments at the first
+attempt** (`N494`): South Africa's **Government Gazette No. 54970 of 10 July 2026** (NRCS compulsory
+specs for **M1/N1**, lighting clause → **SANS 20037:2012 Ed. 4**) and the GCC's **GSO MY2026 MY-D2**
+regulations list (**GSO ECE 38:2010**, **GSO ECE 57:2008**; GCC certificate valid across member states
+**with national rules still applying on top**). 🥇 **`education`'s `G1142-4` needed eleven passes to
+learn that a long-standing gap is a hypothesis about the QUERY. Automotive spent one pass, because it
+read education's finding instead of repeating its mistake.** 📌 **This is the first measured instance of
+cross-industry method transfer paying off in the fleet, and it is the cheapest result in this KB.**
+
+### 🔵 `§647` — MARKET SIZE: 1.82× DISPERSION, AND ONE PUBLISHER WHOSE SUBSET EXCEEDS ITS SUPERSET
+
+2026 global automotive lighting: **USD 25.7 B** (Mordor Intelligence), **27.15 B** (360iResearch),
+**31.27 B** (MarketsandMarkets), **41.8 B** (GM Insights), **46.87 B** (Fortune Business Insights) ⇒
+**1.82×** between extremes for the same year. 🔴 **Mordor's *adaptive* lighting figure for 2026
+(USD 27.67 B) is LARGER than its own *total* lighting figure for 2026 (USD 25.7 B).** 📌 **Dispersion
+between houses is definitional and can be published as a range; a subset exceeding its superset inside
+one house is an error, and it voids BOTH of that house's numbers for quotation.** Adoption signal, same
+caveat class: **ADB penetration projected at only 21.7 % of global new-vehicle production by 2028**
+(GM Insights). Per `§580`, every figure here is description-based, ±50 %.
+
+### 🔴 `§648` — SUPPLY BY REGION, AND THE ATTRIBUTION TRAP THIS PASS REFUSED
+
+**22 repositories verified this pass** (12 agent-tier, 10 substrate). Attribution read from code,
+documentation language and example domains — **never** from a username and **never** from the absence of
+a named institution (`education` debt 10). **Attributable to LATAM: 0.** The student/prototype tier
+(`lumisynx`, `Adaptive-headlight`, `smart-headlight1-app`, `Beam-Light-Detection…`, `Pranavi771`,
+`sarwadnyawasu`) carries **South Asian** authorship signals and sits in **APAC**; `holg/eulumdat-rs`
+carries German-language signals (**EMEA**); the remainder are unattributed.
+🔴 **The trap: `swiftugandan/cutline`, the best artefact on the plane, would have closed `pase 53`'s
+Africa SUPPLY gap on the strength of its owner's login. It is published UNATTRIBUTED.** Its named markets
+are the US, Canada, the EU/UN, Taiwan and India; it carries no African code, documentation or domain
+signal. **A username is a string, not a region — and the gap stays open.**
+
+### 🎯 `§649` — SCORECARD OF THE SEALED ENVELOPE (`compose/predictions_pase54.md`, 7,214 B, `sha256_12 c01787260c5e`, sealed and pushed as `d60b150` BEFORE the first search of this pass)
+
+**11 CONFIRMED · 1 REFUTED.**
+
+| # | Claim | Verdict | Measured |
+| --- | --- | --- | --- |
+| `P1151-1` | 4 generic legs → 0 new rows | ✅ | 10 names returned, **10 already held** (`grep -ric`), 0 new — 55th |
+| `P1151-2` | (a) 0 permissive impl. in regulatory words **and** (b) ≥1 in photometric words | 🔴 **REFUTED** | **(b) won** (6 MIT bases); **(a) LOST** — `swiftugandan/cutline`, Apache-2.0, live, checks **UN R149** |
+| `P1151-3` | `ADB` > 10,000 and 6/6 off-function | ✅ | **44,547** and **6 of 6** — new record, **4.4×** `i-Size` |
+| `P1151-4` | `curl -sI` false-green on a fabricated slug | ✅ | **identical in BOTH readings** for live, fabricated and `torvalds/linux` |
+| `P1151-5` | `gh api repos/…` still refused | ✅ | refused (**34th**) |
+| `P1151-6` | country+regulator query yields ≥1 dated Africa/ME instrument, first attempt | ✅ | **ZA GG 54970 of 2026-07-10** + **GSO MY2026 MY-D2** ⇒ **`G1150-1` CLOSED** |
+| `P1151-7` | platform tier empty, 4 queries | ✅ | **5** queries run, **`total_count: 0` on all five** |
+| `P1151-8` | ≥1 file where `grep -c 'MIT'` > `grep -cw 'MIT'` | ✅ | **8 files**; and a **second carrier, `PERMITTED`**, found |
+| `P1151-9` | ≥1 row archived or > 24 mo stale | ✅ | **3 stale** (39, 86, **117** months); 0 archived |
+| `P1151-10` | market dispersion > 1.5× | ✅ | **1.82×**, plus **a subset exceeding its superset inside one house** |
+| `P1151-11` | 0 repositories attributable to LATAM | ✅ | **0 of 22**, and the tempting row refused (`§648`) |
+| `P1151-12` | ≥1 named numeric US/UN-style divergence | ✅ | **0.7/8.9 vs 0.6/4.0 lux**, the **125 %** tolerance declined, no dimmed-zone minima |
+
+🥇 **One of the three lines nominated ex ante to lose DID lose** (`P1151-2`); the other two
+(`P1151-6`, `P1151-12`) survived. 📌 **`P1151-2` is scored as a FAILURE on its whole, and not split to
+keep the half that won.** Its (b) half was right and its (a) half was wrong; **keeping the winning half
+is exactly how `education`'s `110-P10` became unscorable, and `pase 53` already refused the same
+temptation on `P1150-4`.**
+🥇🥇 **The loss is the most valuable line in this pass, because it is the THIRD IN A ROW of its shape.**
+`pase 52` lost a zero-claim to a nine-day-old Apache-2.0 repo; `pase 53` lost `P1150-2` to
+`vsk1729/crashmetrics`; this pass lost `P1151-2(a)` to `swiftugandan/cutline`. 📌 **Three consecutive
+refutations of "the regulated quantity has no permissive implementation" is no longer a run of bad luck
+— it is a mis-specified prior. From `pase 55` the default on a new plane is that a permissive
+implementation EXISTS and has not been found yet, and the burden of proof moves from the supply to the
+SEARCH.**
+
 ## 👶 What changed on 2026-12-23 — forty-third pass (pase 53 / `p1150`, the mandated **child restraint / child occupant protection** plane: **three regions regulate the SEAT and one regulates the PARENT — and all four instruments return exactly zero repositories by name, while the physics vocabulary returns five**)
 
 ### 🥇🥇🥇 `§633` — THE DUTY'S HOLDER DIFFERS BY BORDER, AND THAT DECIDES WHETHER THERE IS A BUYER AT ALL
@@ -948,6 +1033,31 @@ fact.** See `§626`.
 manufacturer certifies. **Stop line: never present a recomputed injury criterion as a compliance
 determination.**
 
+### 💡 Forward lighting / adaptive driving beam — North America (added 2026-12-23, forty-fourth pass, pase 54 / `p1151`)
+
+**The instrument.** **FMVSS 108** (49 CFR 571.108). ADB was **not permitted at all** until the final rule
+of **22 February 2022** (document **2022-02451**, RIN 2127-AL83), which defines an ADB headlamp **by
+reference to SAE J3069**. Photometry is graded at angular test points with **minima and maxima** — upper
+beam **Table XVIII**, lower beam **Table XIX** — and NHTSA based the ADB glare limits on glare limits
+**in FMVSS 108 since 1967**. Canada's **CMVSS 108** is the parallel instrument. ⚠️ All read through
+secondary reporting; **the eCFR text and the Federal Register PDF were not fetched** (`§641`).
+
+**Live enforcement.** A **Federal Register notice of 17 July 2026** (Vol. 91, No. 136) concerns **Tesla
+headlamps exceeding maximum permitted candela** in the **10°U–90°U / 90°L–90°R** zone, arguing over the
+**125 cd** limit there. 🔵 **The ceiling is being litigated against a volume OEM in 2026, which is what
+makes the evidence product sellable now rather than later.**
+
+**Supply attributable to NA: 0 of 22 rows**, read from code and documentation. **Fourth consecutive
+plane on which this region produces the governance and none of the code.**
+
+🔧 **The sellable engagement here is `P682`, and its selling point is the intra-US split**: FMVSS 108
+names **SAE J3069** and then diverges from it (glare limits **0.7 / 8.9 lux** vs proposed **0.6 / 4.0**;
+the **125 %** lower-beam tolerance **declined**; **no dimmed-zone minima** in J3069). A client's lighting
+team can hold a valid J3069 report and still be exposed. **The deliverable is a clause-level matrix plus
+an opinion on which cells one beam can satisfy at once — a document and a harness (`P683`), not a
+research project.** 📌 **Penetration is only ~21.7 % projected by 2028, so most of the fitment — and most
+of the conformance work — is still ahead.**
+
 ### EMEA
 
 **2026-12-18 (pase 48 / `p1091`) — alcohol-interlock / impaired-driving plane.** The **only binding
@@ -1097,6 +1207,45 @@ Strategy**. PwC puts automotive value-chain AI adoption at **47 % today → 72 %
 🔴 **Declared gap `G1150-1`: no African or Middle-East material.** Both are inside EMEA under the
 fleet's closed region vocabulary, and **every EMEA source reached this pass was European.** That is an
 informed gap, not coverage.
+
+### 💡 Forward lighting / ADB, and the AFRICA + MIDDLE EAST gap CLOSED — EMEA (added 2026-12-23, forty-fourth pass, pase 54 / `p1151`)
+
+**The UN instruments.** **UN R149** (Road Illumination Devices) governs ADB for UN contracting parties;
+**UN R123** covers AFS, **UN R48** installation, **UN R148** light-signalling. R149's principle is to keep
+long-range view while avoiding glare, with switch-off where adaptation would cause **discomfort,
+distraction or glare** to the driver or other road users; a **2020-era amendment extended ADB to
+L3 (motorcycle)** vehicles with a dedicated ADB class under full photometric requirements.
+🔴 **`G1151-1` — R149's NUMERIC lux ceilings were NOT obtained this pass**, across two searches. The
+US-vs-UN comparison therefore rests on **NHTSA's** statement that ECE requirements are "not sufficiently
+objective" for an FMVSS. **Declared, not coverage.**
+
+#### 🥇 AFRICA — `pase 53`'s `G1150-1` closes at the first attempt
+
+**South Africa.** **Government Gazette No. 54970, 10 July 2026** carries NRCS **compulsory
+specifications** for **M1 and N1** vehicles; the lighting clause requires lights to comply with
+**SANS 20037:2012 Edition 4** (filament lamps). The NRCS compulsory-specification series also lists
+**VC 8022** (M1) and **VC 8023** (M2/M3). ⚠️ **A retailer page cites `VC8056` for lighting; this could
+not be confirmed on an official source and is NOT carried as a finding.** ⚠️ Gazette read in excerpt.
+
+#### 🥇 MIDDLE EAST — a dated regional framework, and one lead that stays a lead
+
+**GCC.** GSO's **MY2026 MY-D2** list of motor-vehicle technical regulations is published; lamp approval
+standards include **GSO ECE 38:2010** and **GSO ECE 57:2008** (motorcycle and vehicle headlamps). **A GCC
+certificate is valid in all member states, and national regulations of member countries still apply on
+top** — a two-layer conformance structure a studio must price for explicitly.
+🔴 **Lead, not finding (`G1151-2`): one trade article reports GSO made `IEC 62909-3:2026` mandatory for
+LASER headlight assemblies entering Saudi Arabia, the UAE and Qatar from 1 October 2026.** Not confirmed
+on a GSO page; **SASO and the UAE authorities were not reached.** If true it is the newest lighting duty
+on this plane in any region — **worth one verification query next pass, and worth nothing until then.**
+
+**Supply attributable to EMEA:** `holg/eulumdat-rs` (**AGPL-3.0**, 29★, German-language signals) — the
+layer's most-adopted base and **the one a studio cannot ship**. **No African or Middle-Eastern repository
+was located**, and per `§648` the one row whose *username* suggested Africa is published **unattributed**.
+**The governance gap closed this pass; the SUPPLY gap did not.**
+
+🔧 **Engagement shape:** the two-layer GCC structure (regional certificate + national rules) and South
+Africa's SANS reference make this a **market-access mapping** product before it is a build — which
+instrument binds, in which state, against which standard edition.
 
 ### APAC
 
@@ -1258,6 +1407,33 @@ and it is India's rating scheme, not China's mandatory standard.
 named players Toyota, Baidu, Hyundai, Denso, Pony.ai. ⚠️ **A claim that "over 30 % of urban transport in
 major APAC cities could involve autonomous vehicles by 2026" was found without any basis and is recorded
 as REJECTED, not carried.**
+
+### 💡 Forward lighting / ADB — APAC (added 2026-12-23, forty-fourth pass, pase 54 / `p1151`)
+
+**Instruments reached, and how far.** `swiftugandan/cutline`'s own market list names **Taiwan's VSTD** and
+**India's AIS-198 / AIS-199** as lighting instruments it checks against — **read from a README, not from
+a register, and therefore carried as a repository CLAIM about the regulatory landscape, not as verified
+regulation.** 🔴 **No Chinese, Japanese or Korean forward-lighting instrument was reached this pass**;
+the envelope's `[MEMORY]` guesses **GB 4599 / GB 25991** were neither confirmed nor refuted, and they are
+scored as **unverified, not as findings** (`G1151-3`).
+
+**🥇 This region carries the plane's SUPPLY, and it is the prototype tier.** Of the 12 agent-tier
+artefacts, the cluster with South Asian authorship signals is the largest on the plane:
+**`manireddy1702/lumisynx`** (cooperative **V2V** ADB on dual-core ESP32-S3 — the only V2X-coupled ADB
+artefact found anywhere), **`ManojMohan-M/Adaptive-headlight`**, **`sravankumar321-droid/smart-headlight1-app`**,
+**`Killamsetty-Rahul/Beam-Light-Detection-and-Intensity-Analysis-using-Computer-Vision`**,
+**`Pranavi771/adaptive-driving-beam-system`**, **`sarwadnyawasu/Intelligent-Automotive-Safety-Adaptive-Lighting-System`**,
+**`Vishalkulkarni45/ADB`**. 🔴 **Seven artefacts, and NOT ONE has a licence file on ten probed paths.**
+📌 **The region that produces the most code on this plane produces none that can enter a paid
+engagement** — the inverse of North America, which produces the governance and no code. **State this to a
+client as a sourcing fact: the APAC prototype tier is a talent and idea signal, not a supply chain.**
+
+🔧 **Engagement shape:** two products. (1) **Market-access mapping** for Taiwan VSTD / India AIS — the
+same shape as the GCC product, and the first task is to verify the instrument numbers `cutline` asserts.
+(2) **A licensing conversation**: seven live, on-function, unlicensed repositories is the clearest
+`0 issues / 0 PRs` case this KB has recorded — **one upstream request per repo would convert prototype
+density into usable supply.** ⛔ **Zero outward actions were taken (44th consecutive pass): declared and
+not done.**
 
 ### LATAM
 
@@ -1438,6 +1614,38 @@ furthest along in the region; **Peru** is preparing rules for electric and hybri
 has a pending AI bill that would class autonomous vehicles as high-risk AI and require controlled
 testing spaces; **no Latin American country has a fully harmonised AI regime.** Brazil's **MOVER**
 programme supports domestic automotive R&D.
+
+### 💡 Forward lighting / ADB — LATAM (added 2026-12-23, forty-fourth pass, pase 54 / `p1151`)
+
+**The instrument is named, dated and specific — which is NOT this KB's usual LATAM finding.**
+**Resolução CONTRAN nº 970 of 20 June 2022** consolidated Brazil's vehicle-lighting rules, replacing the
+earlier norms with effect from **1 January 2024**. **Resolução CONTRAN nº 1.024/2026** amends Res. 970 —
+on the strength of the excerpts reached, it extends the utility-service vehicle category to the national
+hydrometeorological network and **does not change headlamp performance requirements.** Replacement LED
+lamps must carry **INMETRO** certification, and the older **Res. 227** accepts test results from
+**INMETRO-accredited** bodies. ⚠️ Read from gov.br document excerpts and a transit-news portal whose date
+metadata is internally inconsistent; **the resolution texts were not fetched** (`§641`).
+
+**Pending, and explicitly not law.** **PL 1108/25** — which would let drivers replace original halogen
+headlamps with **LED or equivalent** technology — **has committee approval in the Câmara and has not
+passed.** Current position: Brazilian law still **restricts** LED retrofits on vehicles that left the
+factory with halogen lamps. 🔵 **A retrofit-liberalisation bill plus a certification body already in the
+loop is a conformance-services opportunity with a NAMED TRIGGER — the trigger is PL 1108/25 becoming
+law, and a studio can build the offer now and hold it.**
+
+**Rest of region:** **no forward-lighting instrument was located for Mexico, Argentina, Chile, Colombia
+or Peru** this pass. Carried context from earlier passes, unchanged and secondary: **Colombia** regulates
+automated driving to **SAE level 3**; **Peru** is preparing rules for electric and hybrid vehicles;
+**Brazil's** pending AI bill would class autonomous vehicles as **high-risk AI systems**; **MOVER**
+supports domestic automotive R&D. **Declared gaps.**
+
+**Supply attributable to LATAM: 0 of 22 rows** — read from code, documentation language and example
+domains, never from the absence of a named institution. 🔴 **This is the region's eighth consecutive
+plane with zero attributable repositories**, and the sealed prediction `P1151-11` called it.
+
+🔧 **The honest engagement is the INMETRO path, not a build:** what a lamp or retrofit must show to an
+INMETRO-accredited lab, what Res. 970 requires today, and what changes the day PL 1108/25 passes.
+**Price it as a short regulatory-readiness assessment with a standing update clause.**
 
 ### 🔴 Cross-region gap, declared
 

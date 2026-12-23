@@ -8,6 +8,58 @@ updated: 2026-12-23
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-23 (forty-fourth pass, pase 54 / `p1151`) — **the week's find is a 2.5-month-old, ZERO-STAR, Apache-2.0 browser tool that checks a headlamp beam against UN R149 — and it was found under a token that returns exactly TWO results**
+
+🥇🥇🥇 **[swiftugandan/cutline](https://github.com/swiftugandan/cutline) — Apache-2.0, 0★, created
+2026-10-08, pushed 2026-10-22, JavaScript, `git ls-remote` ALIVE, licence byte-read (11,357 B,
+`Apache License` ×4, `sha256_12 cfc7749b96f6`).** It ray-traces LED projector and multi-facet reflector
+optics in the browser and **checks the beam against UN R149**; it opens **IES and EULUMDAT**
+distributions and checks them against several markets' rules; it places lamps on a vehicle model and
+checks mounting against **UN R48 and FMVSS 108**. It names **CMVSS 108**, **UN R123 (AFS)**, **UN R148**,
+Taiwan **VSTD** and India **AIS-198 / AIS-199**, colours every test point, line and zone by result, and
+exports a **candela table**.
+
+🔴 **It refutes this pass's own sealed prediction `P1151-2(a)`**, which said the plane would have **no**
+permissive implementation findable in regulatory words. It is the **third consecutive pass** in which a
+zero-claim about regulated-quantity supply has lost (`pase 52`, `pase 53`'s `P1150-2`, now this one).
+📌 **Three losses in a row is no longer a run of bad luck; it is a prior that should be inverted. From
+`pase 55`, the default expectation on a new plane is that a permissive implementation EXISTS and has not
+been found yet, and the burden moves to the search.**
+
+🥇 **How it was found is the transferable part.** The token `UN R149` returns **2 repositories in all**.
+One of them is this. **A 50 % hit rate — the highest precision this KB has recorded for any token** —
+against `ADB` at 44,547 rows with **0 of 6** on-function. ⇒ `§639`, `P681`.
+
+⚠️ **Three caveats, all measured, none inferred:** 0 stars and 2.5 months of history (no adoption signal);
+**45 repositories by the same solo author**, so bus factor 1; and ⛔ **not executed** — its UN R149
+conformance is its own claim, read from its README.
+
+🔴 **The attribution trap this pass did NOT fall into.** The owner's login reads `swiftugandan`, and
+treating that as evidence would have closed `pase 53`'s Africa **supply** gap with a single row. **It is
+not evidence.** Attribution on this shelf is read from code, documentation language and example domains;
+`cutline` carries **none** — its named markets are the US, Canada, the EU/UN, Taiwan and India. 📌 **The
+row is published as UNATTRIBUTED, and the gap it would have closed stays open.** A username is a string,
+not a region.
+
+🔴 **And a defect in this pass's own instrument, caught before publication.** A head row was first copied
+from a TRUNCATED console listing (`Killamsetty-Rahul/Beam-Light-Detection-and-I…`) and the slug
+reconstructed by guess as `…-and-Intensity-Control`. **`git ls-remote` returned DEAD.** The real name is
+`…-and-Intensity-Analysis-using-Computer-Vision`. 📌 **A truncated listing is not a slug, and a guessed
+completion is a fabricated URL that looks exactly like a finding.** It was caught only because every row
+is probed before it is written — **the same class of defect as publishing a header row as data, one
+layer down.**
+
+### The rest of the week on this plane
+
+| Repo | Licence | What it is | ★ | Pushed |
+| --- | --- | --- | --- | --- |
+| [Dcodeshogun/ADB](https://github.com/Dcodeshogun/ADB) | MIT | ADB simulation | 0 | 2026-10-31 |
+| [arvin-chamasemani/Adaptive-Driving-Beam-Simulation](https://github.com/arvin-chamasemani/Adaptive-Driving-Beam-Simulation) | MIT | ADB simulation | 0 | 2025-12-25 |
+| [manireddy1702/lumisynx](https://github.com/manireddy1702/lumisynx) | 🔴 none | Cooperative **V2V** ADB on ESP32-S3 | 1 | 2026-10-26 |
+| [rubentxo/unece-rss](https://github.com/rubentxo/unece-rss) | 🔴 none | Feed over UNECE **R53, R148, R149** — pushed the day of this pass | 0 | 2026-12-23 |
+| [richard-viney/iesna](https://github.com/richard-viney/iesna) | MIT | LM-63 parse/sample/render — pushed 7 days ago | 11 | 2026-12-16 |
+| [holg/eulumdat-rs](https://github.com/holg/eulumdat-rs) | 🔴 AGPL-3.0 | IES + EULUMDAT in Rust, most adopted on the layer | 29 | 2026-12-22 |
+
 ## 2026-12-23 (forty-third pass, pase 53 / `p1150`) — **the week's find is a nine-week-old MIT repository that computes the regulated quantity of a plane whose four instruments each return exactly zero — and it was invisible to every query phrased in the regulator's language.** Plus: the licence-name matcher is measured **anti-correlated with permission**, and the four generic prose legs returned nothing new for the **54th** consecutive time, scored by name against the corpus
 
 | # | Artefact | Licence (byte-read) | ★ | `pushed_at` | `ls-remote` | On-function for this plane? |

@@ -8,6 +8,65 @@ updated: 2026-12-23
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-23 (forty-fourth pass, pase 54 / `p1151`) — **the noise census finds a FIFTH mechanism, ECOSYSTEM CAPTURE, and measures the largest token collision in this KB's history: `ADB` at 44,547 rows with 0 of 6 on-function**
+
+| # | Token | Total | Head row (★) | On-function? | Mechanism |
+| --- | --- | --- | --- | --- | --- |
+| `#405` | `ADB` | **44,547** | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) (**66,300★**) | 🔴 **0 of 6** | **Acronym collision, at record scale** — Android Debug Bridge + adblock rule sets. **4.4× the previous record (`i-Size`, 10,086).** |
+| `#406` | `FMVSS 108` | **0** | — | ⚪ n/a | **Empty — the North America instrument has no namesake** |
+| `#407` | `UN R149` | **2** | [rubentxo/unece-rss](https://github.com/rubentxo/unece-rss) (0★) | 🟢 **1 of 2** | 🥇 **The inverse of noise: 50 % precision, the best this KB has measured** |
+| `#408` | `adaptive driving beam` | **19** | [ManojMohan-M/Adaptive-headlight](https://github.com/ManojMohan-M/Adaptive-headlight) (1★) | 🟢 **6 of 6** | **Clean — the spelled-out function has no competitor** |
+| `#409` | `candela` | **1,688** | [greearb/ath10k-ct](https://github.com/greearb/ath10k-ct) (121★) | 🔴 **0 of 6** | Company name (Candela Technologies) + given name + a web-viz toolkit |
+| `#410` | `headlamp` | **516** | [kubernetes-sigs/headlamp](https://github.com/kubernetes-sigs/headlamp) (**7,814★**) | 🔴 **0 of 6** | 🥇🥇 **ECOSYSTEM CAPTURE — mechanism 5** |
+| `#411` | `photometry` | **2,452** | [astropy/photutils](https://github.com/astropy/photutils) (316★) | 🔴 **0 of 6** | 🥇 **Owned by a DIFFERENT SCIENCE — astronomy, not illumination** |
+| `#412` | `glare` | **1,180** | [GlareDB/glaredb](https://github.com/GlareDB/glaredb) (1,018★) | 🔴 **0 of 6** | Ordinary English noun + a database + CSS card effects |
+
+### 🥇🥇🥇 `#410` — ECOSYSTEM CAPTURE, AND THE TEST THAT SEPARATES IT FROM AN ACRONYM COLLISION
+
+`headlamp` returns **516**. The head six: **kubernetes-sigs/headlamp** (7,814★, Apache-2.0, a Kubernetes
+web UI), a Kubernetes homelab guide, **headlamp-k8s/plugins**, **KubeBuddy**,
+**naval-group/headlamp-kubevirt**, **cloudnative-pg/cnpg-headlamp-plugin**. **Six of six Kubernetes.
+Zero vehicle lighting.**
+
+**The token is EXACT. The domain sense is EXACT. There is no second dictionary meaning, no shared
+spelling, no re-segmentation.** None of the four recorded mechanisms explains it. What explains it is
+that **one large project took the name, and then grew satellites that each carry the name as a
+dependency marker.** 📌 **The separating test: in substring, acronym collision, attachment ambiguity and
+morpheme re-segmentation the competing rows are MUTUALLY INDEPENDENT. Here 5 of 6 are DOWNSTREAM OF ONE
+PROJECT.** That has a practical consequence the other four lack: **ecosystem capture is partly
+reversible — collapse a dependency family to a single row and the token's apparent density drops by a
+factor of five.** An acronym collision cannot be deduplicated at all. ⇒ **mechanism 5.**
+
+### 🥇🥇 `#411` — THE "PHYSICS NAME" CHANNEL IS NOT ONE CHANNEL, AND `§634` NEEDS SPLITTING
+
+`pase 53`'s `§634` found supply "only under its physics name". **This pass shows the physics name can be
+owned by the WRONG PHYSICS.** `photometry` returns 2,452 rows and the head six are **astronomy** —
+`astropy/photutils`, `sep`, `AstroPhot`, NASA's `ExoMiner`. 🔴 **Astronomical photometry measures flux
+arriving from a star; illumination photometry measures intensity leaving a lamp. Same word, opposite
+direction, disjoint toolchains.** The supply this plane actually needed was not under `photometry` at
+all — it was under the **file formats**, `IES LM-63` and `EULUMDAT` (Layer BA, 10 bases). 📌 **"Search
+the physics name" is too coarse as a rule. The operative refinement: search the INTERCHANGE FORMAT,
+because a format name is owned by exactly one community while a quantity name is shared by every science
+that measures it.**
+
+### 🔴 `#405` — AND A POLLUTION MECHANISM WORTH NAMING: THE MARKET-REPORT REPOSITORY
+
+Among the `adaptive driving beam` results sits
+`SiliconSage24/Adaptive-Driving-Beam-ADB-Module-Market-2026-2034-USD-3.45B-Forecast-7.6-CAGR-Micro-LED-Growth`
+— **a repository whose entire name is a market-report headline.** `git ls-remote` says ALIVE; it has no
+licence file. 🔴 **It is SEO spam wearing a repository's clothes, and it carries a market figure
+(USD 3.45 B, 7.6 % CAGR) that a careless pass would cite.** 📌 **This KB does not cite it.** It is
+recorded here as a **pollution mechanism** — the repo-farm inflation of `§181` recurring in a new
+form — and as a reminder that **a number found in a repo NAME has no source behind it at all.**
+
+### 🔵 Carried forward from the census
+
+**`#406` is the cheapest true negative available on any regulated plane.** `FMVSS 108` = 0 means the
+instrument has no namesake — and because `#407` (`UN R149` = 2) **did** carry the plane's best artefact,
+**an empty designation token is not evidence that the plane is empty.** It is evidence that *that*
+designation is unused as a name. ⇒ **ask both designations, and never stop at the first zero**
+(`P681`).
+
 ## 2026-12-23 (forty-third pass, pase 53 / `p1150`) — **the noise census finds a FOURTH mechanism, MORPHEME RE-SEGMENTATION, and overturns the intuition that ordinary words collide hardest: the hyphenated regulatory term `i-Size` collides 2.5× HARDER than the everyday English word `LATCH`.** Series **`#397`–`#404`**, every head row read
 
 | # | Token | Total | Head row (★) | On-function? | Mechanism |

@@ -26,6 +26,110 @@ updated: 2026-12-23
 > 🆕 = new this pass. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried from an
 > earlier pass and labelled rather than silently refreshed. **No row is a placeholder.**
 
+## 💡 New on 2026-12-23 (**forty-fourth pass**, pase 54 / `p1151`) — the **mandated forward-lighting / adaptive-driving-beam (ADB) glare-control** plane: the first plane in this KB where **the regulation's own designation is the HIGHEST-precision token and the plain-English name of the part returns 44,547 irrelevant rows**
+
+> **Plane chosen by measuring the KB in code**, not by recall: `grep -ric` over all eight canonical files
+> returned `adaptive driving beam` = 0, `FMVSS 108` = 0, `candela` = 0, `luminous` = 0, `R123` = 0,
+> `R149` = 0, `headlight` = 0. The only hits were six **"headlamp aim"** mentions, every one of them
+> inside the roadworthiness sections and every one recording an **absence of tooling**. The plane was
+> virgin; the absence was inherited.
+> **Regulated quantity: luminous intensity in candela at defined angular test points**, with a ceiling
+> on light thrown toward oncoming and preceding vehicles.
+> **Verification this pass:** existence by `git ls-remote` (channel A), metadata by
+> `gh api -X GET search/repositories` with `q=repo:` (channel B, corroborates only — it never condemns,
+> per `education` `110-L2`), licence **bytes** from `raw.githubusercontent.com`. ⛔ **`curl -sI` was run
+> only as an INSTRUMENT TEST, never as an oracle** (`§643`).
+
+### The agent / artefact tier on this plane — **12 real rows, and the best one has 0 stars**
+
+| Repo | Licence (read from file) | What it does | ★ | Pushed | Channel A |
+| --- | --- | --- | --- | --- | --- |
+| 🆕 [swiftugandan/cutline](https://github.com/swiftugandan/cutline) | **Apache-2.0** (`apache=4`, 11,357 B) | **The find of the pass.** Browser headlamp design: ray-traces LED projector and multi-facet reflector optics and **checks the beam against UN R149**; opens **IES / EULUMDAT** distributions and checks them against several markets' rules; places lamps on a vehicle model and checks mounting against **UN R48 and FMVSS 108**. Colours "every test point, line and zone" by result; exports a **candela table**; targets settable in **cd or lx**. Also names **CMVSS 108**, **UN R123 (AFS)**, **UN R148**, Taiwan **VSTD**, India **AIS-198 / AIS-199**. | **0** | 2026-10-22 | ALIVE |
+| 🆕 [Dcodeshogun/ADB](https://github.com/Dcodeshogun/ADB) | **MIT** (grant ×1) | Adaptive driving beam simulation (Python) | 0 | 2026-10-31 | ALIVE |
+| 🆕 [arvin-chamasemani/Adaptive-Driving-Beam-Simulation](https://github.com/arvin-chamasemani/Adaptive-Driving-Beam-Simulation) | **MIT** (grant ×1) | ADB simulation (Python) | 0 | 2025-12-25 | ALIVE |
+| 🆕 [manireddy1702/lumisynx](https://github.com/manireddy1702/lumisynx) | 🔴 **no licence file on 10 paths** | LumiSynx: **cooperative V2V adaptive driving beam** on dual-core ESP32-S3 — the only V2X-coupled ADB artefact found | 1 | 2026-10-26 | ALIVE |
+| 🆕 [sravankumar321-droid/smart-headlight1-app](https://github.com/sravankumar321-droid/smart-headlight1-app) | 🔴 **no licence file** | Smart adaptive headlight system app (HTML) | 1 | 2026-03-15 | ALIVE |
+| 🆕 [ManojMohan-M/Adaptive-headlight](https://github.com/ManojMohan-M/Adaptive-headlight) | 🔴 **no licence file** | Adaptive headlight that responds to oncoming traffic | 1 | 2025-07-23 | ALIVE |
+| 🆕 [Killamsetty-Rahul/Beam-Light-Detection-and-Intensity-Analysis-using-Computer-Vision](https://github.com/Killamsetty-Rahul/Beam-Light-Detection-and-Intensity-Analysis-using-Computer-Vision) | 🔴 **no licence file** | Real-time beam-light detection and intensity analysis with OpenCV | 1 | 2025-05-11 | ALIVE |
+| 🆕 [Vishalkulkarni45/ADB](https://github.com/Vishalkulkarni45/ADB) | 🔴 **no licence file** | ADB described by its author as an automotive security system | 1 | 2023-02-16 | ALIVE |
+| 🆕 [Pranavi771/adaptive-driving-beam-system](https://github.com/Pranavi771/adaptive-driving-beam-system) | 🔴 **no licence file** | ADB system (Python) | 0 | 2026-09-19 | ALIVE |
+| 🆕 [sarwadnyawasu/Intelligent-Automotive-Safety-Adaptive-Lighting-System](https://github.com/sarwadnyawasu/Intelligent-Automotive-Safety-Adaptive-Lighting-System) | 🔴 **no licence file** | Intelligent adaptive lighting system | 0 | 2026-09-28 | ALIVE |
+| 🆕 [rubentxo/unece-rss](https://github.com/rubentxo/unece-rss) | 🔴 **no licence file** | News feed over **UNECE R53, R148, R149** — a regulation-watch artefact, not a computation. **Pushed the day of this pass.** | 0 | 2026-12-23 | ALIVE |
+| 🆕 [YeyingLab/night-enhancement](https://github.com/YeyingLab/night-enhancement) | **MIT** (`MIT`=2, `-w`=1, grant ×1) | ⚠️ **Adjacent, not on-function.** ECCV 2022 unsupervised night-image enhancement with **light-effect (glare) suppression** — it removes glare from an *image*, it does not bound glare from a *lamp*. Listed because it is the only high-adoption permissive artefact anywhere near this plane. | **468** | 2026-12-22 | ALIVE |
+
+**Licence shape of the tier: 4 permissive of 12 (1 Apache-2.0, 3 MIT), 1 adjacent MIT, and 8 with NO
+LICENCE FILE on ten probed paths.** 🔴 **Eight unlicensed artefacts cannot enter a paid engagement
+whatever their merit** — and on this plane that is 67 % of the tier.
+
+### 🥇🥇🥇 `§639` — SEARCH VOLUME IS **ANTI-CORRELATED** WITH YIELD, AND THIS PLANE PROVES IT ON ONE AXIS
+
+| Token | Total | On-function in head 6 | What the token actually indexes |
+| --- | --- | --- | --- |
+| `FMVSS 108` | **0** | ⚪ n/a | The North America instrument **has no namesake at all** |
+| `UN R149` | **2** | 🟢 **1 of 2** | **One of the two is `cutline`, the best artefact on the plane** |
+| `adaptive driving beam` | **19** | 🟢 **6 of 6** | The function, spelled out in full |
+| `candela` | **1,688** | 🔴 0 of 6 | Candela Technologies, a web-viz toolkit, an OLED utility |
+| `headlamp` | **516** | 🔴 **0 of 6** | **Kubernetes** (`§640`) |
+| `glare` | **1,180** | 🔴 0 of 6 | GlareDB, holographic CSS cards |
+| `photometry` | **2,452** | 🔴 0 of 6 | **Astronomy** — `astropy/photutils` and friends |
+| `ADB` | **44,547** | 🔴 **0 of 6** | **Android Debug Bridge** and adblock rule sets |
+
+🥇 **The ordering is monotone and it is the reverse of the intuition the assignment encodes.** The
+instrument's own designation returns **0 and 2**; the plain-English name of the part returns **516**
+with nothing on-function; the three-letter abbreviation returns **44,547** with nothing on-function.
+📌 **On a regulated plane the regulation's designation is the HIGHEST-PRECISION, LOWEST-RECALL token,
+and a zero from it is the cheapest true negative available. `UN R149` returning exactly 2 rows, one of
+which is the plane's only conforming implementation, is a 50 % hit rate — the best precision this KB has
+recorded for any token.** ⇒ **Query the designation FIRST and the plain name LAST** (`P681`).
+⚠️ **This is one plane and one axis.** It is consistent with `pase 36`'s "the licence filter and the
+relevance filter are opposed", but **volume-vs-yield is a different pair** and this is its first
+measurement. **Recorded as a one-plane result, not a law.**
+
+### 🥇🥇 `§640` — A **FIFTH** NOISE MECHANISM: **ECOSYSTEM CAPTURE**, WHERE ONE FOREIGN PROJECT AND ITS PLUGINS FLOOD AN EXACT TOKEN
+
+`headlamp` returns **516** rows. The head six are **kubernetes-sigs/headlamp** (7,814★, Apache-2.0, a
+Kubernetes web UI), a Kubernetes homelab guide, **headlamp-k8s/plugins**, **KubeBuddy**,
+**naval-group/headlamp-kubevirt** and **cloudnative-pg/cnpg-headlamp-plugin**. 🔴 **Six of six are
+Kubernetes. Zero are vehicle forward lighting — the thing a headlamp has been since 1908.**
+
+**Why this is its own mechanism, and not one of the four already recorded.** This KB holds
+**substring** (`MIT` ⊂ `LIMITED`), **acronym collision** (`CMS` = camera monitor system / content
+management system / a law firm), **attachment ambiguity** (`backup camera`, `N471`) and
+**morpheme re-segmentation** (`ISOFIX` → `ISO` + `fix`, `53-L4`). **`headlamp` is none of them: the
+token is EXACT, the domain sense is EXACT, the spelling is not shared, and there is no second
+dictionary meaning.** What displaces the domain is that **one large project took the name and then grew
+satellites that each carry it as a dependency marker** — `headlamp-k8s/plugins`,
+`cnpg-headlamp-plugin`, `headlamp-kubevirt`. 📌 **The distinguishing test: in the other four mechanisms
+the competing rows are mutually independent; here 5 of the 6 competitors are DOWNSTREAM OF THE SAME
+PROJECT.** An acronym collision cannot be deduplicated away — ecosystem capture can, by collapsing a
+dependency family to one row. ⇒ **mechanism 5, with a test that separates it from mechanism 2.**
+
+### 🔴 `§641` — WHAT THIS PASS COULD NOT REACH
+
+- 🔴 **Not one primary register was fetched.** The Federal Register ADB final rule (2022-02451), the
+  UNECE R149 consolidated text, the South African Government Gazette, the GSO MY2026 list and the
+  CONTRAN resolutions were all read **through secondary reporting and aggregator pages**. Every date
+  below names its instrument, but **no date was verified against the issuing body this pass.**
+- 🔴 **UN R149's own glare limits were NOT obtained.** Two searches returned its scope, its switch-off
+  principle and its L3 extension, but **not its numeric lux ceilings**. `§644`'s divergence is therefore
+  documented on the **US side only** (FMVSS 108 vs SAE J3069), which is a real divergence but **not the
+  US-vs-UN comparison the plane needs.** Declared gap `G1151-1`.
+- 🔴 **`IEC 62909-3:2026` for laser headlights in Saudi Arabia, the UAE and Qatar (effective 1 Oct 2026)
+  rests on ONE trade article** and could not be confirmed on a GSO page. Carried as a **lead**, not a
+  finding — `G1151-2`.
+- 🔴 **`gh api repos/{owner}/{repo}` still refused** (34th consecutive pass) ⇒ `archived`, `pushed_at`
+  and `full_name` come from `search/repositories`, never from the repo endpoint.
+- ⛔ **Third-party code NOT executed**, 27th pass. `cutline` was read about and its licence byte-read;
+  **it was never run, and its UN R149 conformance claim is therefore UNVERIFIED.**
+- 🔴 **`G1151-4`, found by this pass's own hygiene gate and NOT caused by this pass: `compose/patterns.md`
+  reuses four pattern identifiers.** `P40`, `P41`, `P42` and `P43` each head **two different patterns**
+  (lines ~5958–6114 and ~6752–6871). **Not repaired here:** renumbering another pass's published pattern
+  would rewrite history and break every inbound reference. **Declared, and the gate now separates
+  duplicates introduced by a pass (red) from inherited ones (reported).**
+- ⛔ **Zero outward actions: 0 issues, 0 PRs, 0 comments**, 44th consecutive pass — and there were eight
+  real cases again (eight artefacts with no licence file on ten paths). **Nobody watched this run live
+  ⇒ declared and not done.**
+
 ## 👶 New on 2026-12-23 (**forty-third pass**, pase 53 / `p1150`) — the **mandated child restraint / child occupant protection** plane (UN R129 i-Size · FMVSS No. 213 + 213a · GB 27887-2024 · CONTRAN Res. 819/2021): **every one of the four instruments returns EXACTLY ZERO repositories by name, and the plane's only permissive artefact was found by searching for the PHYSICS instead of the LAW** — plus the licence-name matcher is not merely wrong, it is **anti-correlated with permission**, and `curl -sI` is measured to carry **zero bits**
 
 ### 🥇🥇🥇 `§623` — THE HEADLINE: FOUR INSTRUMENTS, FOUR ZEROS, AND THE ONE REPOSITORY THAT EXISTS ANSWERS TO NEITHER

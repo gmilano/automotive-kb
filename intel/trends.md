@@ -6,11 +6,122 @@ updated: 2026-12-23
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-12-23 (forty-second pass, pase 52 / `p1149`)** — **168 distinct `N` identifiers**, maximum **`N475`** (`N465`–`N475` added this pass, from the mandated indirect vision plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the third consecutive pass: 157 (`pase 51`, measured) + 11 (`N465`–`N475`) = 168.** 📌 **Three clean runs of the rule now, which is the point at which a counting convention stops being a fix and becomes a property of the file.** (Prior banner, preserved verbatim below.)
+> Current trends, updated **2026-12-23 (forty-fourth pass, pase 54 / `p1151`)** — **`N497` is the maximum identifier** (`N487`–`N497` added this pass, from the mandated forward-lighting / adaptive-driving-beam (ADB) glare-control plane). **Measured, not inherited**, by this file's own counting rule.
+> *Superseded 2026-12-23 by pase 54, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-23 (forty-second pass, pase 52 / `p1149`)** — **168 distinct `N` identifiers**, maximum **`N475`** (`N465`–`N475` added this pass, from the mandated indirect vision plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the third consecutive pass: 157 (`pase 51`, measured) + 11 (`N465`–`N475`) = 168.** 📌 **Three clean runs of the rule now, which is the point at which a counting convention stops being a fix and becomes a property of the file.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-23 by pase 52, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-22 (forty-first pass, pase 51 / `p1148`)** — **157 distinct `N` identifiers**, maximum **`N464`** (`N455`–`N464` added this pass, from the mandated on-board emission monitoring (OBM) plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the second consecutive pass: 147 (`pase 50`, measured) + 10 (`N455`–`N464`) = 157.** 📌 **`pase 50` distinguished a WRONG count from a STALE one; this pass adds the third state — a count that was written by the pass that added the identifiers and is therefore correct at the moment of writing. The rule that makes all three distinguishable is the one in backticks above, and it is now on its second clean run.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-22 by pase 51, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-22 (fortieth pass, pase 50 / `p1147`)** — **147 distinct `N` identifiers**, maximum **`N454`** (`N445`–`N454` added this pass, from the mandated powered-two-wheeler (L-category) braking plane). **Measured, not inherited**, by this file's own stated rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **AND THE PREVIOUS BANNER WAS NOT WRONG, IT WAS STALE, which is a different defect and the first time in twelve recurrences that this distinction can be made in arithmetic:** the banner below claims **127** for `pase 48`, and **127 + 10 (`N435`–`N444`, pase 49) + 10 (`N445`–`N454`, this pass) = 147**, the measured value. 📌 **`pase 49` added ten identifiers and did not touch the banner; the count it left behind was accurate for the pass that wrote it. So the eleven historical "recounts" were not all the same failure — some were bad arithmetic, this one was an UNWRITTEN UPDATE, and conflating them is why the counting rule took thirty-eight passes to appear.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-22, kept for the record (stale by one pass, not wrong) —* Current trends, updated **2026-12-18 (thirty-eighth pass, pase 48 / `p1091`)** — **127 distinct `N` identifiers**, maximum **`N434`** (`N425`–`N434` added this pass, from the mandated alcohol-interlock facilitation plane). 🔧 **COUNTING RULE, stated here for the first time in thirty-eight passes and the reason the recount has drifted eleven times: an identifier counts when it appears as `` `N###` `` **in backticks** anywhere in this file. Reproduce with `grep -ohE '`N[0-9]{2,4}`' intel/trends.md | sort -u | wc -l`. A bare `N1`/`N2`/`N3` is NOT an identifier — those are the **vehicle categories** M and N, which is exactly what inflated every previous naive recount (a bare-token count returns 434 on this file today, and it is wrong). Under the stated rule the previous banner's "118" was **117** — off by one, measured by re-running the rule against `HEAD:intel/trends.md`. 📌 **The drift was never an arithmetic failure; it was the absence of a written definition.** **Recount paid 2026-12-18: the previous banner claimed "103 trends (N91-N103)" while the file carried 108 distinct identifiers up to `N414` — wrong count AND wrong range, eleventh recurrence of this class; see the banner-repair note in this pass's section.** Project and vendor self-reported performance figures are labelled as such. Dates name their instrument. (Prior banner, preserved: "Current trends, updated **2026-11-30 (sixth pass)** — 90 trends (N79-N90)"; the seventh pass added the circularity section below without updating this line.)
 > as such. Dates name their instrument.
+
+## 💡 New on 2026-12-23 (**forty-fourth pass**, pase 54 / `p1151`) — eleven trends (**`N487`–`N497`**) from the **mandated forward-lighting / adaptive-driving-beam (ADB) glare-control** plane
+
+## `N487` — ADB is mandated in the US, permitted since 2022, and still fitted to roughly one car in five
+
+**FMVSS 108 did not permit ADB at all until the final rule of 22 February 2022** (RIN 2127-AL83,
+published at 87 FR 9916 / document 2022-02451), which defines an ADB headlamp by reference to
+**SAE J3069**. Four years later, **GM Insights projects ADB penetration in global new-vehicle production
+at only 21.7 % by 2028.** 🔵 **The duty is permissive, not compulsory, in North America — the
+regulation legalised a technology rather than requiring one, and the fitment curve shows it.**
+⚠️ Penetration figure is a vendor projection, not a register.
+
+## `N488` — the regulated quantity is candela at angular test points, and it is bounded from BOTH sides
+
+FMVSS 108's photometry tables set **minima** (for seeing) and **maxima** (for not dazzling) at defined
+angular test points — **upper beam against Table XVIII, lower beam against Table XIX.** NHTSA's ADB glare
+limits were **based on glare limits that have been in FMVSS 108 since 1967.** 🔵 **A two-sided bound is
+what makes this plane automatable: a verdict is a comparison of a measured distribution against a table,
+not a judgement.** ⚠️ Table numbers are from a secondary photometry guide; the eCFR text was not fetched.
+
+## `N489` 🥇 — ONE BEAM, TWO CONFORMANCE ARGUMENTS — AND THE SPLIT IS INSIDE THE UNITED STATES
+
+FMVSS 108 incorporates **SAE J3069**, then departs from it on three measurable points:
+- **Glare limits.** J3069 uses **0.7 lux (oncoming)** and **8.9 lux (preceding)** at 60 m; **NHTSA had
+  proposed 0.6 and 4.0 lux.**
+- **Tolerance.** J3069 permits an ADB reading to exceed the glare limit if it stays within **125 % of the
+  measured or interpolated lower-beam illuminance**; **NHTSA declined to adopt that allowance.**
+- **Dimmed-zone minima.** **J3069 requires no minima inside the dimmed portion** of the beam; NHTSA
+  flagged this as a risk of insufficient illumination and its adopted glare requirement covers **only the
+  reduced-intensity area.**
+NHTSA also stated that **the ECE requirements are not sufficiently objective to be incorporated into an
+FMVSS.** 🔴 **So the divergence is not merely US-vs-UN: a lamp engineer can satisfy the SAE standard the
+rule names and still miss the rule.** 🔧 **This is `§211`'s AVAS finding — one sound, two type
+approvals — reproduced in light, and it is the sellable document on this plane.**
+⚠️ **`G1151-1`: UN R149's own numeric ceilings were NOT obtained this pass**, so the US-vs-UN half is
+asserted by NHTSA's characterisation, not measured.
+
+## `N490` — the enforcement edge is live, and it is about the glare ceiling
+
+A **Federal Register notice of 17 July 2026** (FR Vol. 91 No. 136) concerns **Tesla headlamps that
+exceeded the maximum permitted candela** in the **10°U-to-90°U and 90°L-to-90°R** zone, with argument
+turning on the **125 cd** limit at those points. 🔵 **The glare ceiling is not a theoretical clause — it
+is being litigated against a volume OEM in 2026.** ⚠️ Read from a fragmentary govinfo excerpt; the full
+notice was not fetched.
+
+## `N491` 🥇 — THE SUPPLY IS REAL, PERMISSIVE AND INVISIBLE TO THE REGULATORY VOCABULARY
+
+Searched in the words of type approval, the plane looks empty (`FMVSS 108` = 0 repositories). Searched
+in the words of **illumination interchange formats**, it has **ten bases, six of them MIT and live**
+(Layer BA: `iesna`, `photompy`, `photometric-viewer`, `lidrs`, `eulumdat-py`, `ies_rescale`). 🟢 **The
+candela distribution of a headlamp is just a luminaire photometric file, and that file format has an
+open toolchain.** 📌 **The missing piece is not code: it is the TEST-POINT TABLE.**
+
+## `N492` — the most-adopted base on the layer is the one a studio cannot use
+
+`holg/eulumdat-rs` (**29★**, pushed the day before this pass, IES **and** EULUMDAT) is **AGPL-3.0**;
+`cagrin/QLumEdit` (9★) is **GPL-2.0**; `didv097/LDT-IES` (10★, the LDT⇄IES bridge) has **no licence
+file at all.** The permissive bases are the smaller ones. 🔵 **On this layer adoption and licensability
+are inversely ordered — quote from `iesna`/`lidrs`/`photompy`, and keep `eulumdat-rs` out of the
+deliverable.**
+
+## `N493` — the platform tier is empty, five ways, and the commercial tier is named
+
+`headlamp aim test lane equipment`, `goniophotometer control software platform`,
+`lighting type approval management system`, `beam pattern test bench automotive` and
+`photometric laboratory LIMS lighting` each return **`total_count: 0`.** The buyers are served by
+**Radiant Vision PM-HL**, **Radiant HT** and **STS** subscription software. 🔵 **Recurrence of the
+inspection-lane gap of `pase 23`, now confirmed directly on its headlamp-aim half.**
+
+## `N494` 🥇 — AFRICA AND THE MIDDLE EAST PRODUCE DATED INSTRUMENTS THE MOMENT THE QUERY CHANGES
+
+`pase 53` declared **`G1150-1`: no Africa or Middle-East material, every EMEA source European.** Asking
+**by country and regulator** instead of by region returned, at the **first attempt**: **South Africa** —
+Government Gazette **No. 54970 of 10 July 2026**, NRCS compulsory specifications for **M1 and N1**
+vehicles, lighting clause referencing **SANS 20037:2012 Edition 4**; and the **GCC** — GSO's
+**MY2026 MY-D2** motor-vehicle technical regulations list, over standards including **GSO ECE 38:2010**
+and **GSO ECE 57:2008**, with GCC certificates valid across member states **but national rules still
+applying on top.** 🥇 **`G1150-1` is CLOSED, and it was a fact about the query, not about Africa.**
+📌 **`education`'s `G1142-4` took eleven passes to learn this; automotive spent one, because the lesson
+was imported rather than rediscovered. That transfer is the cheapest thing the fleet has ever done.**
+
+## `N495` — LATAM has a named, dated lighting instrument and a pending liberalisation
+
+**Resolução CONTRAN nº 970 of 20 June 2022** consolidated Brazil's vehicle-lighting rules, replacing
+earlier norms from **1 January 2024**; **Resolução CONTRAN nº 1.024/2026** amends it (on utility-service
+vehicles, not headlamp performance); replacement LED lamps require **INMETRO** certification, and
+**Res. 227** accepts test results from **INMETRO-accredited** bodies. **PL 1108/25**, which would let
+drivers swap original headlamps for LED equivalents, **has committee approval and is not law.** 🔵 **The
+region's instrument is real and its accreditation body is named — this is governance with
+specificity**, unlike the "regulation still being studied" characterisation of LATAM AV rules.
+
+## `N496` — the market numbers disperse 1.82×, and one house contradicts itself
+
+2026 global automotive-lighting estimates: **USD 25.7 B** (Mordor), **27.15 B** (360iResearch),
+**31.27 B** (MarketsandMarkets), **41.8 B** (GM Insights), **46.87 B** (Fortune Business Insights) ⇒
+**1.82× between the extremes for the same year.** 🔴 **And Mordor's ADAPTIVE-lighting figure for 2026
+(USD 27.67 B) EXCEEDS its own TOTAL automotive-lighting figure for 2026 (USD 25.7 B) — a subset larger
+than its superset, inside one publisher.** 📌 **Dispersion between houses is a definitional artefact and
+can be reported as a range; a subset exceeding its superset inside ONE house is an ERROR, and it means
+neither number can be used.** Per `§580` every figure here is description-based, ±50 %.
+
+## `N497` — the licence name is not the licence, and the error is worst where it is most expensive
+
+Ten licence files byte-read this pass. **`PERMITTED` is a second carrier of the `MIT` substring**, and it
+lives in the GNU family's wording: `holg/eulumdat-rs` (**AGPL-3.0**) and `cagrin/QLumEdit` (**GPL-2.0**)
+each score `grep -c 'MIT'` = **4** with `grep -cw 'MIT'` = **0**, from `LIMITED` ×2 + `PERMITTED` ×2.
+Genuine MIT files score 2 and 1. 🔴 **The naive name matcher inflates copyleft licences MORE than
+permissive ones.** And `jvbelenky/photompy` grants MIT while containing **no `MIT` word token at all**
+(`-w` = 0, grant phrase ×1) — **the `crewAI` shape from `education`, reproduced in automotive.**
+🔧 **Gate on the GRANT PHRASE; the name is evidence of nothing** (`P684`).
 
 ## 👶 New on 2026-12-23 (**forty-third pass**, pase 53 / `p1150`) — eleven trends (**`N476`–`N486`**) from the **mandated child restraint / child occupant protection** plane (UN R129 · FMVSS No. 213 + 213a · GB 27887-2024 · CONTRAN Res. 819/2021). **The headline is that all four instruments return exactly zero repositories by name and the plane's only permissive artefact was found by querying the PHYSICS instead of the LAW. The second is that the licence-name matcher is ANTI-CORRELATED with permission — it scores GPL-3.0 twice as "MIT" as MIT. The third is that two of the four instruments this pass named from memory in its own sealed envelope had been superseded, and the corpus virginity check cannot detect that.**
 

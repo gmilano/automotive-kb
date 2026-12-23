@@ -23,6 +23,78 @@ updated: 2026-12-23
 > 🆕 = added 2026-11-13. 🔄 = licence/stars re-read today. ⏸ = URL re-probed, figures carried forward.
 > ⚪ = URL live, licence/stars deliberately left blank rather than guessed.
 
+## 💡 Added 2026-12-23 (**forty-fourth pass**, pase 54 / `p1151`) — **Layer BA: the photometric-distribution substrate** (IES LM-63 / EULUMDAT), the layer that holds the regulated quantity
+
+> **This layer is the supply the regulatory vocabulary cannot see.** Searched in the words of type
+> approval (`FMVSS 108`, `UN R149`, `ADB compliance`, `headlamp photometry compliance`) the plane looks
+> almost empty. Searched in the words of **illumination engineering** — the file formats in which a
+> luminous intensity distribution is actually exchanged — it has **six permissive, live bases**.
+> **`IES LM-63`** (ANSI/IESNA, North American) and **`EULUMDAT` / `.ldt`** (European) are the two
+> interchange formats for the candela distribution of a luminaire; a headlamp beam is one.
+
+### The substrate — **10 bases, 6 of them permissive and live**
+
+| Repo | Licence (bytes read) | Language | What it gives you | ★ | Pushed |
+| --- | --- | --- | --- | --- | --- |
+| 🆕 [richard-viney/iesna](https://github.com/richard-viney/iesna) | **MIT** (`MIT`=2, `-w`=1) | TypeScript | Parse, inspect, **sample** and render the IESNA LM-63 photometric format. **Pushed 7 days before this pass** — the freshest base on the layer. | **11** | 2026-12-16 |
+| 🆕 [jvbelenky/photompy](https://github.com/jvbelenky/photompy) | **MIT** 🔴 (`MIT`=1, **`-w`=0**, grant ×1 — see `§642`) | Python | Read **and write** IES files; partial Dialux `.ldt` support. The only base that can **emit** a distribution. | 7 | 2026-10-08 |
+| 🆕 [Taman-Skira/photometric-viewer](https://github.com/Taman-Skira/photometric-viewer) | **MIT** (`MIT`=2, `-w`=1) | TypeScript | Viewer for photometric files — the rendering half, usable as a verdict display | 5 | 2026-10-29 |
+| 🆕 [sammorrell/lidrs](https://github.com/sammorrell/lidrs) | **MIT** (`MIT`=2, `-w`=1) | **Rust** | Read **and write** `.ies` across several LM-63 versions **and** EULUMDAT — the only base that spans both formats in a memory-safe language | 2 | 2026-01-20 |
+| 🆕 [123VincentB/eulumdat-py](https://github.com/123VincentB/eulumdat-py) | **MIT** (`MIT`=2, `-w`=1) | Python | EULUMDAT parsing in Python | 1 | 2026-05-08 |
+| 🆕 [lfaynshteyn/ies_rescale](https://github.com/lfaynshteyn/ies_rescale) | **MIT** (`MIT`=2, `-w`=1) | C++ | Rescale an IES distribution — the operation a beam-target study needs. ⚠️ **39 months stale** | 0 | 2023-09-14 |
+| 🆕 [holg/eulumdat-rs](https://github.com/holg/eulumdat-rs) | 🔴 **AGPL-3.0** (`MIT`=**4**, `-w`=**0** — see `§642`) | Rust | The most-adopted base on the layer: IES **and** EULUMDAT, with LM-63-2019 / 2002 / older headers. **Pushed the day before this pass.** ⛔ **AGPL — network copyleft; cannot be linked into a client deliverable without legal review.** | **29** | 2026-12-22 |
+| 🆕 [cagrin/QLumEdit](https://github.com/cagrin/QLumEdit) | 🔴 **GPL-2.0** (`MIT`=**4**, `-w`=**0**) | C++ | Qt EULUMDAT editor | 9 | 2026-10-16 |
+| 🆕 [didv097/LDT-IES](https://github.com/didv097/LDT-IES) | 🔴 **no licence file on 10 paths** | Python | LDT ⇄ IES conversion — the exact bridge the layer wants, **and it cannot be used**. ⚠️ **86 months stale** | 10 | 2019-11-04 |
+| 🆕 [dereksx/iesparser](https://github.com/dereksx/iesparser) | 🔴 **no licence file** | C++ | IES parser. ⚠️ **117 months stale — nearly ten years** | 6 | 2017-04-01 |
+
+**Licence shape: 6 MIT, 1 AGPL-3.0, 1 GPL-2.0, 2 unlicensed.** 🟢 **A studio can build on this layer
+today** — which is **not** true of the agent tier above it (4 permissive of 12).
+
+### 🥇🥇🥇 `§642` — THE SUBSTRING TRAP HAS A **SECOND CARRIER**, AND THE CARRIER IS **FAMILY-SPECIFIC**
+
+This KB held one carrier: **`MIT` ⊂ `LIMITED`**, from `INCLUDING BUT NOT LIMITED TO`, found in 16 of 16
+MIT files by `education` `pase 110`. Reading ten licence files byte-for-byte on this layer produced a
+**second**, and it changes the shape of the defect:
+
+| File | Family | `grep -c 'MIT'` | `grep -cw 'MIT'` | Where the substring hits actually are |
+| --- | --- | --- | --- | --- |
+| `holg/eulumdat-rs` | **AGPL-3.0** | **4** | **0** | `LIMITED` ×2 **+ `PERMITTED` ×2** |
+| `cagrin/QLumEdit` | **GPL-2.0** | **4** | **0** | `LIMITED` ×2 **+ `PERMITTED` ×2** |
+| `sammorrell/lidrs` | MIT | 2 | 1 | `LIMITED` ×1 + **`MIT` ×1 (the true title)** |
+| `jvbelenky/photompy` | MIT (by grant) | **1** | **0** | **`LIMITED` ×1 only — and NO true hit** |
+
+🥇 **`PERMITTED` carries `MIT` too, and it lives in the GNU family's wording, not in MIT's.** The
+consequence is the opposite of reassuring: **the naive name matcher's inflation is LARGER on copyleft
+files (4 false hits) than on genuine MIT files (1 false, 1 true).** 📌 **The error is biggest exactly
+where it is most expensive — an AGPL-3.0 network-copyleft licence scoring four hits for "MIT".** A
+studio that greps for the licence name does not merely get noise; **it gets the most noise on the files
+whose misreading would cost it the engagement.**
+
+### 🥇🥇 `§643` — THE `crewAI` SHAPE REPRODUCES IN A SECOND INDUSTRY, AND IT SETTLES THE REMEDY
+
+`education` `pase 110` found `crewAIInc/crewAI` giving `grep -cw 'MIT'` = **0** while granting MIT, and
+concluded that the word-boundary remedy prescribed one pass earlier would have **expelled a genuine
+grant**. **`jvbelenky/photompy` is the same shape, in automotive:** its `LICENSE.txt` begins
+`Copyright 2023 J. Vivian Belenky`, contains the full MIT permission grant (`Permission is hereby
+granted` ×1), and **never contains the token `MIT` as a word at all** — its single `MIT` substring is
+inside `LIMITED`. 📌 **Two industries, two instances, one conclusion: the licence NAME is not evidence
+of the licence. Without `-w` the matcher invents concessions (4 for an AGPL file); with `-w` it denies
+real ones (photompy, crewAI). Only the GRANT PHRASE discriminates, and it is what `P682` gates on.**
+⚠️ **`search/repositories` got photompy right** (`spdx_id: MIT`), so GitHub's own classifier is reading
+the grant, not the title — **channel B corroborates here and the byte-read agrees with it.**
+
+### 🔴 `§644` — DECLARED GAPS ON LAYER BA
+
+- 🔴 **No base implements a REGULATORY TEST-POINT GRID.** All ten parse, convert, rescale or render a
+  distribution; **none of them holds the angular test points and cd/lx ceilings of FMVSS 108 Table XIX,
+  UN R149 or any other instrument.** The gap between this layer and the duty is **a table of numbers and
+  a comparison**, which is why `P683` is a short build and not a research project.
+- 🔴 **`ies_rescale` (39 mo), `LDT-IES` (86 mo) and `iesparser` (117 mo) are stale**, and `LDT-IES` —
+  the one doing the LDT ⇄ IES bridge the layer most needs — **has no licence file.** The useful bridge
+  and the usable licence are **in different repositories**, as on Layer AM.
+- ⚠️ **Zero of the ten bases is attributable to LATAM**, read from code, documentation language and
+  example domains — never from the absence of a named institution.
+
 ## 👶 Added 2026-12-23 (**forty-third pass**, pase 53 / `p1150`) — **Layer AZ: the injury-criterion substrate.** The layer is **the smallest this KB has ever measured — four repositories worldwide — and it is the first layer whose members were found by abandoning the regulator's vocabulary.** Its only permissive member is **nine weeks old**, and **six of the nine artefacts probed on this plane carry no licence file at all**
 
 ### 🥇🥇🥇 `§628` — THE LAYER EXISTS ONLY UNDER ITS PHYSICS NAME, AND THAT IS A SEARCHABILITY FINDING, NOT A SUPPLY FINDING

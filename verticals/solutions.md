@@ -15,6 +15,55 @@ updated: 2026-12-23
 > this session's proxy, re-tested today, so licences and stars are read from the rendered repository page;
 > 🆕 = new this pass, 🔄 = licence/stars re-read today, ⏸ = carried forward and labelled).
 
+## 💡 New on 2026-12-23 (forty-fourth pass, pase 54 / `p1151`) — the **forward-lighting / ADB conformance** category: **the platform tier is empty, and this time the emptiness was measured five ways**
+
+> **Five platform queries, five zeros.** `headlamp aim test lane equipment` = **0**;
+> `goniophotometer control software platform` = **0**; `lighting type approval management system` = **0**;
+> `beam pattern test bench automotive` = **0**; `photometric laboratory LIMS lighting` = **0**.
+> **`total_count: 0` on all five** — not "nothing relevant in the head rows", but **no repositories at
+> all**. The envelope predicted four queries; five were run and all five returned the same.
+
+### 🔴 The category the duty creates has no open member, and the commercial tier is named
+
+The buyers on this plane — type-approval labs, OEM lighting departments, periodic-inspection lanes — are
+served entirely by **proprietary** products: **Radiant Vision Systems PM-HL** (headlamp evaluation on a
+ProMetric imaging photometer), **Radiant HT**, and **STS** goniophotometer software sold by
+subscription. 📌 **This is the inspection-lane finding of `pase 23` recurring one layer up:** that pass
+recorded "no roller brake tester, headlamp aim or emissions bench interface" among inspection equipment,
+and **three passes of lighting-specific querying have now confirmed the headlamp-aim half of it
+directly.** It is a **recurrence, not a new gate type.**
+
+### What to start from instead — and on this plane the list is genuinely short but NOT empty
+
+🟢 **`swiftugandan/cutline` (Apache-2.0) is the closest thing to a platform that exists**, and it is the
+only artefact found anywhere that pairs a beam with an instrument: it ray-traces projector and reflector
+optics, checks against **UN R149**, reads **IES / EULUMDAT**, checks mounting against **UN R48 and
+FMVSS 108**, and exports a **candela table**. ⚠️ **Three honest caveats, all measured:**
+1. **0 stars, created 2026-10-08, pushed 2026-10-22** — **2.5 months old.** There is no adoption signal
+   to lean on, and this KB's standing finding applies: **on regulated planes the ranking signal is
+   absent rather than inverted.**
+2. **Solo-author portfolio project.** The same owner holds **45 repositories**, including
+   `linefocus` (solar-collector ray tracing), `powerstudio` (IEC load flow) and `bricklab` — a family of
+   browser-based engineering tools by one author. **Bus factor 1**, and that belongs in a risk register.
+3. ⛔ **Its conformance claim is UNVERIFIED by this pass.** The code was not executed (27th consecutive
+   pass); the UN R149 check was read from its README, not reproduced.
+
+🟢 **Below it, Layer BA is genuinely usable**: `richard-viney/iesna` (MIT, TypeScript) to parse and
+sample, `sammorrell/lidrs` (MIT, Rust) to span IES and EULUMDAT, `jvbelenky/photompy` (MIT) to **write**
+a distribution back out. ⛔ **Do not reach for `holg/eulumdat-rs` (29★, the most adopted) in a client
+deliverable: it is AGPL-3.0.** On this plane **the most-adopted base and the licensable base are
+different repositories** — the layer's defining commercial fact.
+
+### 🔵 The honest sales line for this tier
+
+The client is not buying optics — their lamp supplier already has a tuned beam and the standards bodies
+have already fixed the numbers. **They are buying the evidence that one beam clears the tables of every
+jurisdiction they ship into**, and the awkward part is that **the jurisdictions do not agree even
+inside the United States**: FMVSS 108 defines an ADB headlamp by reference to **SAE J3069**, yet NHTSA
+**declined J3069's 125 % lower-beam tolerance allowance** and adopted glare limits that differ from
+J3069's own (`§645`). **That gap — one beam, two conformance arguments — is a test harness and a
+document, not a research project** (`P683`, `P684`).
+
 ## 👶 New on 2026-12-23 (forty-third pass, pase 53 / `p1150`) — the **child restraint conformance** category: the platform tier is a **NINTH failure mode, and it is the first in which the duty's holder is a PRIVATE HOUSEHOLD** — so there is no enterprise to sell a platform to, and that is a property of the duty rather than of the software
 
 ### 🥇🥇 `§632` — THE NINTH FAILURE MODE, NAMED

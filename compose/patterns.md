@@ -19,6 +19,112 @@ updated: 2026-12-23
 > P3 and P6 were revised — P3 gains the S-CORE core and the published blueprint, P6 gains a licence
 > correction and a small-model option.
 
+## P681 🆕 — The **designation-first query ladder**: ask the instrument's number before the part's name *(new, pase 54 — fleet-wide, and it inverts the assignment's own query order)*
+
+**The defect it fixes.** The assignment's generic legs query a plane by **industry + year + "AI agents"**.
+On this plane that ordering is exactly backwards. Measured, one axis, eight tokens (`§639`):
+`FMVSS 108` → **0** rows; `UN R149` → **2** rows, **one of which is the plane's only conforming
+implementation**; `adaptive driving beam` → **19** rows, **6 of 6 on-function**; `headlamp` → **516**,
+**0 of 6**; `ADB` → **44,547**, **0 of 6**.
+
+**The ladder, in order. Stop climbing when a rung yields; never stop at a zero.**
+1. **Every instrument designation, from every region** — `FMVSS 108`, `UN R149`, `UN R123`, `GSO ECE 38`,
+   `SANS 20037`, `Resolução CONTRAN 970`. Highest precision, often zero, **and a zero here is cheap and
+   true but means only that this designation is unused as a NAME.**
+2. **The function spelled out in full** — `adaptive driving beam`. This was the best
+   precision/recall trade on the plane: 19 rows, 6 of 6 on-function.
+3. **The interchange FORMAT, not the quantity** — `IES LM-63`, `EULUMDAT`, `.ldt`. This is where the
+   whole permissive substrate was (Layer BA, 10 bases). **A format name is owned by one community; a
+   quantity name is shared by every science that measures it** (`photometry` → astronomy, `#411`).
+4. **The part's plain name** — `headlamp`. Expect ecosystem capture (`§640`).
+5. **The abbreviation** — `ADB`. Expect record-scale collision; budget nothing for it.
+
+**Wiring.** `gh api -X GET search/repositories -f q='<rung>' -f per_page=6`, reading `total_count` and
+the head six; attribute on-function/off-function **by hand**, from the description. Dedupe rung 4 by
+dependency family before counting (`§640`). **Cost: eight queries, ~2 minutes.**
+📌 **Carry the zeros into the KB as findings.** `FMVSS 108` = 0 is a publishable fact about the
+namespace, and the next pass should not re-spend a query discovering it.
+
+## P682 🆕 — The **one-beam-two-arguments** conformance pack for ADB *(new, pase 54 — North America first, and the split is INSIDE the US)*
+
+**Who buys it.** An OEM or Tier-1 lighting department shipping an ADB headlamp into the US and a
+UN-contracting-party market on the same hardware.
+
+**The problem, stated in numbers** (`N489`). FMVSS 108 defines an ADB headlamp **by reference to
+SAE J3069**, and then departs from it: J3069's glare limits at 60 m are **0.7 lux oncoming / 8.9 lux
+preceding** while NHTSA had proposed **0.6 / 4.0**; J3069 allows an exceedance within **125 % of
+measured lower-beam illuminance** and **NHTSA declined that allowance**; **J3069 sets no minima in the
+dimmed zone** and NHTSA's adopted requirement covers **only the reduced-intensity area**. NHTSA states
+the **ECE requirements are "not sufficiently objective" to be incorporated into an FMVSS**.
+
+**The deliverable.** A clause-by-clause matrix — rows = test condition, columns = **J3069 / FMVSS 108 as
+adopted / UN R149** — with each cell carrying the limit, its units, and the **source paragraph**; plus a
+short opinion on which cells a single beam can satisfy simultaneously and which force a market-specific
+calibration. 🔴 **Scope boundary, declared:** `G1151-1` — **UN R149's numeric ceilings were not obtained
+by this pass**, so the third column must be filled from the purchased regulation text before the matrix
+is sold. **Quote the UN column as work, not as held knowledge.**
+
+**What it is NOT.** Not a type-approval certificate and not a test report. **The lab issues those;
+this document tells the client which labs they need and what will differ.**
+
+## P683 🆕 — The **test-point verdict harness**: wire Layer BA to a regulatory table *(new, pase 54 — the shortest real build this KB has specified)*
+
+**The gap it closes** (`N491`). Ten open bases parse, convert, rescale and render photometric
+distributions. **None holds a regulatory test-point grid.** The distance between the substrate and the
+duty is **a table of angles and ceilings plus a comparison** — days, not a research project.
+
+**Concrete wiring, named repos:**
+- **Ingest** — [`richard-viney/iesna`](https://github.com/richard-viney/iesna) (MIT, TypeScript) to parse
+  and **sample** an LM-63 distribution at arbitrary angles, or
+  [`sammorrell/lidrs`](https://github.com/sammorrell/lidrs) (MIT, Rust) when EULUMDAT `.ldt` must be read
+  in the same pipeline.
+- **Normalise / rescale** — [`lfaynshteyn/ies_rescale`](https://github.com/lfaynshteyn/ies_rescale) (MIT,
+  C++) for intensity scaling. ⚠️ **39 months stale; vendor it and pin it.**
+- **Emit** — [`jvbelenky/photompy`](https://github.com/jvbelenky/photompy) (MIT, Python) is the only base
+  that **writes** IES back out, for round-tripping a modified beam.
+- **The table you must author yourself** — a declarative grid: `{angle_h, angle_v, min_cd, max_cd,
+  instrument, paragraph}`, one file per instrument (FMVSS 108 Table XVIII/XIX, UN R149, and per `P681`
+  the GSO and SANS references).
+- **Verdict + display** — compare sampled cd against the grid; render pass/fail per point with
+  [`Taman-Skira/photometric-viewer`](https://github.com/Taman-Skira/photometric-viewer) (MIT), or read
+  [`swiftugandan/cutline`](https://github.com/swiftugandan/cutline) (Apache-2.0) for how one author
+  already colours "every test point, line and zone" and exports a candela table.
+- ⛔ **Do NOT link [`holg/eulumdat-rs`](https://github.com/holg/eulumdat-rs)** (29★, the most adopted) —
+  **AGPL-3.0**, network copyleft, and this is a client deliverable.
+- ⛔ **Do NOT depend on [`didv097/LDT-IES`](https://github.com/didv097/LDT-IES)** — it is the LDT⇄IES
+  bridge you want, 10★, **and it has no licence file on ten probed paths.** Reimplement the bridge from
+  `lidrs` instead.
+
+**Stated assumptions.** Measurement comes from the client's goniophotometer as an IES/EULUMDAT export —
+**this harness grades a distribution, it does not acquire one** (`N493`: there is no open goniophotometer
+control software, and the acquisition tier is Radiant/STS proprietary). ⛔ **`cutline` was not executed by
+this pass; its UN R149 claim is unverified.** **Boundary, unchanged: the harness computes and reports;
+the accountable human or accredited lab issues.**
+
+## P684 🆕 — The **grant-phrase licence gate with declared carrier morphemes** *(new, pase 54 — a correction to this KB's own instrument, second industry to force it)*
+
+**Why the name matcher is unfixable by patching.** `grep -c 'MIT'` counts substrings and inflates;
+`grep -cw 'MIT'` respects word boundaries and **denies real grants**. Measured on ten files this pass
+(`§642`, `§643`): **AGPL-3.0 and GPL-2.0 files each score `MIT`=4 / `-w`=0** (carriers: **`LIMITED` ×2 +
+`PERMITTED` ×2**), genuine MIT files score **2 / 1**, and **`photompy` grants MIT with `-w` = 0** because
+its file never titles itself. 🔴 **So the matcher's two settings fail in OPPOSITE directions and the
+inflation is LARGEST on copyleft — exactly where a false "MIT" is most expensive.**
+
+**The gate, in order:**
+1. `git ls-remote` — existence. **Channel A is the only oracle of liveness.**
+2. Fetch the licence **bytes** from `raw.githubusercontent.com`, trying `LICENSE`, `LICENSE.md`,
+   `LICENSE.txt`, `COPYING`, `LICENCE` × `main`/`master`. **No file on ten paths ⇒ NOT LICENSED, full
+   stop** — 8 of 12 agent-tier artefacts failed here this pass.
+3. **Decide on the GRANT, never the name:** `Permission is hereby granted` ⇒ MIT/BSD family;
+   `Apache License` + `Version 2.0` ⇒ Apache-2.0; `GNU (GENERAL|AFFERO|LESSER)` ⇒ copyleft, stop.
+4. **Record all three counts and the `sha256`** so a later pass can re-audit without re-fetching.
+5. Corroborate with `search/repositories` `spdx_id` — **it agreed with the byte-read on every file this
+   pass, photompy included.** ⚠️ **Corroboration only: channel B never condemns** (`education` `110-L2`).
+
+📌 **Carrier list, to be extended rather than rediscovered: `LIMITED`, `PERMITTED`.** Both sit in
+ALL-CAPS disclaimer text; Apache-2.0's equivalent clause is in title case, which is why it does not
+collide under a case-sensitive `grep`.
+
 ## P676 🆕 — The vocabulary-register sweep: query a plane in FOUR professions' words before declaring it empty *(new, pase 53 — fleet-wide, and it is a correction to this KB's own forty-two-pass method)*
 
 **The defect it fixes.** `§628` measured eight queries in the register of law, type approval and
