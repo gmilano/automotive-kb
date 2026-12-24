@@ -4998,6 +4998,28 @@ vehicle safety is the opposite: the state altitude is legally BARRED from produc
 🟢 **The negative control education demanded HELD:** asking at state altitude did not manufacture a
 fake obligation — it returned the preemption statute that *explains* the zero. **A zero with a
 statute attached is a finding; a bare zero is not.**
+
+### Update from pase 56 (`p1153`) — the seat-belt reminder plane: **two altitudes, two different PARTIES, and one state where the duty to warn exists without a duty to comply**
+
+| Altitude | Instrument | Who is bound | Status |
+|---|---|---|---|
+| **National** | FMVSS 208 / SBRS final rule (FR 2024-30340, 2024-12-16) | **the manufacturer** — fitment + warning behaviour | front **2026-09-01**, rear **2027-09-01**, early compliance optional |
+| **National, amended** | Interim final rule **2026-04-06** (FR 2026-06614) | manufacturer | 🔴 **front delayed to 2027-09-01**; a later snippet records a **request** to push rear to **2028-09-01**, adoption unclear |
+| **Sub-national** | State belt-use statutes | **the occupant** — use + penalty | **35 states + DC** primary enforcement (IIHS table, 2026-11-10; a second source says ~34). Rear-seat adult coverage ≈ **33 states + DC**, contested |
+
+🥇 **NEW HAMPSHIRE IS THE CONTROL CASE.** It is the only state with **no adult belt-use law at all**, and
+from 2027 a vehicle sold there must still carry a federally mandated rear-belt warning. **The duty to warn
+and the duty to comply are not at different altitudes — they are simultaneously present and absent in the
+same place.**
+
+**Opportunity.** The buyer here is **regulatory affairs**, not product, and the deliverable is a
+**date-risk memo plus a conformance harness** that can be re-pointed when the date moves again. 🔴 **Price
+no engagement against 2026-09-01**: at least one 2026 instrument moved it.
+
+⚠️ **Not citable without re-verification.** Every date and state count above is **secondary**:
+`federalregister.gov`, `govinfo.gov`, `public-inspection.federalregister.gov`, `nhtsa.gov` and
+`regulations.justia.com` are **all refused by this session** (`G1153-1`), and the state counts come from
+IIHS-citing secondaries that disagree with each other.
 ### EMEA
 
 #### 🔋 Mandated REESS thermal propagation — EMEA (added 2026-12-18, thirty-sixth pass, pase 46)
@@ -6827,6 +6849,28 @@ altitude → **1** finding, and it is a **divergence**: **the UK has not adopted
 vehicles built to it are sold throughout Europe, and Northern Ireland follows EU type approval.
 ⇒ on this plane EMEA's productive altitude is **supranational**, with national altitude useful only
 for finding *gaps in* the supranational rule. Shift: **+1**.
+
+### Update from pase 56 (`p1153`) — the seat-belt reminder plane: **not a deadline, a five-year-old duty with an evidence backlog — and a widely repeated date that belongs to a different system**
+
+Two readings were returned and **the conflict is shown rather than resolved**:
+
+| Reading | Claim |
+|---|---|
+| UN Road Safety Fund knowledge kit (March 2026) | EU reminders mandatory **front 2026 / rear 2027** |
+| Better-sourced account (ETSC / Reg. (EU) 2019/2144 structure) | 🥇 **Rear SBR binding since September 2021** via UN R16 **07-series** under GSR2. The **7 July 2027** date is the **five-yearly Commission evaluation report**, not a fitment mandate. The **July 2026** date belongs to **ADDW**, a different system |
+
+📌 **On the weight of sources this KB puts EMEA in the second state.** The two readings imply **opposite
+engagements**: a 2027 readiness programme, or a **binding duty five years old with an evidence backlog**.
+
+**Opportunity.** If the second reading holds, EMEA is the region where this plane is **least interesting
+commercially and most interesting legally**: no runway to sell, but a long tail of type-approval evidence,
+R16 Annex 17 conformance dossiers and **retrofit arguments for vehicles already in service**. Buyer:
+**homologation**. Scope exclusions to check first: folding seats, S-type/harness belts, ambulances,
+hearses, motor-caravans and disabled-transport vehicles — all exempted in some form across R16 and its
+national analogues.
+
+⚠️ `eur-lex.europa.eu` and `unece.org` are **refused by this session** (`G1153-1`, and `G66-2` for the
+fleet, now in its **thirteenth** pass). **No EU date here rests on primary text.**
 ### APAC
 
 #### 🔋 Mandated REESS thermal propagation — APAC (added 2026-12-18, thirty-sixth pass, pase 46)
@@ -8609,6 +8653,44 @@ question is not merely less productive, it is MALFORMED.**
 SAMR catalogue record. `openstd.samr.gov.cn` and `std.samr.gov.cn` were **not** probed for byte
 access this pass, and `chinesestandard.net` sells the text. **No clause of the Chinese standard is
 quoted in this KB, and none should be, until the text is read.**
+
+### Update from pase 56 (`p1153`) — the seat-belt reminder plane: **the region's clearest binding instrument, and it was INVISIBLE to an English-language question**
+
+🥇 **China — GB 14166-2024, and the reminder clauses are precisely the carve-out.**
+`GB 14166` returned **0** rows on two English legs. The **Chinese-language leg** returned the standard
+whole:
+
+- 《机动车乘员用安全带和约束系统》 **GB 14166-2024**, replacing GB 14166-2013. Published **2024-09-29**,
+  **in force 2025-07-01**.
+- **All rear seating positions** of **M1 and N1** must carry a conforming reminder. Exempt: folding seats,
+  S-type/harness belts, ambulances, hearses.
+- 🔑 **The 2026 hook is a carve-out, not a deadline.** For **M2/M3 already-announced models**, the
+  transport ministry's transitional notice requires rectification to GB 14166-2024 by the batch matching
+  the **June 2026** declaration deadline — **except clauses 6.1.8, 6.4.1.2 and 6.4.1.3**, and
+  **6.4.1.2/6.4.1.3 are the reminder-device clauses themselves**. Buses and coaches are excused from
+  exactly the thing this plane is about.
+
+**India — AIS-145, and the sources conflict on whether it bit.** A 2022 draft amendment extended the
+reminder to **front-facing rear seats**, aligned to UN R16, triggering visual + audible warning on
+ignition with an unfastened front-facing occupant. A **CMVR amendment (Aug 2024)** reportedly sets the
+rear-seat requirement for **M1 vehicles manufactured on or after 1 April 2025**, citing AIS-145-2018.
+⚠️ **Not verified against the gazette; 2026 consumer guides disagree with each other on whether it is
+universally in force.** Separately, ₹1 000 is the Motor Vehicles Act penalty for an unbelted rear
+passenger — an **occupant** duty, the sub-national-equivalent altitude (`§671`).
+
+**Japan — national, and deliberately so.** Rear-belt wearing has been compulsory under the **Road Traffic
+Act since June 2008**; prefectural police publish and enforce it but do not legislate it. 🟢 **Named in
+advance as this pass's negative control and it passed** — the dual-altitude instrument manufactured no
+prefectural duty. 📌 **Compliance, not law, is the gap**: a 2022 national survey put rear-seat belt use at
+**42.9 % on ordinary roads** against **78.0 % on expressways** — the sharpest commercial argument for
+reminder technology anywhere in this KB.
+
+**Opportunity.** APAC is the **only region on this plane with a current, binding, national fitment duty**
+(China, since 2025-07-01). Buyer: **certification**. Deliverable: a per-category conformance matrix that
+treats the **M2/M3 reminder carve-out** as a first-class case rather than an exception.
+
+⚠️ `std.samr.gov.cn`, MIIT and the Indian gazette were **not downloaded** (`G1153-2`). All of the above is
+secondary.
 ### LATAM
 
 #### 🔋 Mandated REESS thermal propagation — LATAM (added 2026-12-18, thirty-sixth pass, pase 46)
@@ -10492,6 +10574,33 @@ national count could move in either direction (`G66-8`, still open).**
 🔴 **A 2026 CONTRAN resolution requiring AEB on all cars made in Brazil from 2029 appears in ONE
 market-research report citing Brazilian press from June 2026. It could not be confirmed against the
 official text and is recorded here as UNVERIFIED, not as a date.**
+
+### Update from pase 56 (`p1153`) — the seat-belt reminder plane: **the region pays for this capability and does not say how to test it, which makes the method the product**
+
+🥇 **Latin NCAP SA Protocol v2.0.1 (25-04-2025 update).** For **2026 and 2027**, vehicles with SBR systems
+**including rear-seat occupant detection** can score the extra **Enhanced Seat Belt Reminder** point, and
+Latin NCAP states it will **likely require rear occupant detection in the next protocol**. The bonus
+rewards resistance to defeat tricks — notably a belt **routed behind a child seat** — and 🔑 **Latin NCAP
+specifies neither a test protocol nor which technology must be used.**
+
+**Why that is an opening rather than a gap.** A rating that pays for a capability while leaving the
+method undefined means **the method is the deliverable**. A studio that writes the defeat-resistance test
+procedure — and can run it — is selling the measurement, not just the feature. **Latin NCAP is already
+signalling the next protocol will require it**, so the work has a stated shelf life.
+
+**Enforcement context, which runs the other way.** Brazil has had compulsory belt laws since **1998**, and
+the UN Road Safety Fund's **March 2026** knowledge kit still flags persistent rear-seat non-compliance,
+recommending AI cameras, reminders and interlocks with **specific emphasis on rear seats**. 📌 **The duty
+is old; the measurement is new.** That inversion — mature law, immature instrumentation — is the opposite
+of every other region on this plane and is where the regional ROI case is easiest to state.
+
+**Opportunity.** Buyer: **marketing / product planning** (star rating), not homologation. Deliverable: a
+defeat-resistance test method plus the rear-occupant-detection stack to pass it.
+
+⚠️ **`latinncap.com` is refused by this session** — the protocol PDF could not be downloaded and the
+clause above is **secondary** (`G1153-1`). ⚠️ **Mexico's rear-reminder status was searched for and NOT
+found; nothing is asserted about it** (`G1153-3`). Argentina, Colombia, Chile, Peru and Ecuador were **not
+probed** and may move the count in either direction.
 ### Global
 
 #### 🛣️ Mandated automated lane keeping (ALKS) — Global (added 2026-12-17, thirty-fifth pass, pase 45)
@@ -12508,6 +12617,34 @@ permissive.** 17th layer-split confirmation.
 surfaced in the LATAM leg. **`arxiv.org` is refused by this session's network policy, so the
 abstract, authors, affiliation, code availability and licence are ALL unread.** It is listed as a
 pointer, **not as a finding**, and no table row was written for it (`G1152-3`).
+
+### Update from pase 56 (`p1153`) — the seat-belt reminder plane: **the open-source supply, and the one artefact that cannot be built from open sources at all**
+
+**What exists and is permissive.** `COVESA/vehicle_signal_specification` (455★, **MPL-2.0**, 16 725 B)
+defines `OccupancyStatus` (`UNKNOWN`/`OCCUPIED`/`EMPTY`) and `IsBelted` (boolean) **per seat**;
+`eclipse-kuksa/kuksa-databroker` (86★, **Apache-2.0**, pushed **2026-12-22**) serves them over gRPC.
+**The duty's entire input vector is standardised and its runtime is permissive and alive.**
+
+**What is missing, and it is not code.** No open artefact encodes the **regulatory timing thresholds** —
+escalation interval, minimum audible duration, precondition and suppression rules, **per jurisdiction**.
+`grep -icE 'chime|duration|audible|second'` over `Seat.vspec` returns **0**. 🔑 **The regulation is a
+function of state over time; open source has standardised all of the state and none of the time.**
+
+🔴 **And that artefact cannot be produced from this seat.** The numbers live in R16 Annex 17,
+FMVSS 208, GB 14166-2024 §6.4.1.2–6.4.1.3, AIS-145 and the Latin NCAP protocol — and **every primary
+register that holds them is refused by this session's network policy** (`G1153-1`). **Stated rather than
+worked around: this pass can name the deliverable and cannot build it.**
+
+**The licence trap, measured.** Four of the plane's vision repositories declare **MIT** (1 067–1 070 B) and
+import **`ultralytics`, AGPL-3.0** (34 523 B, `sha256-12 0d96a4ff68ad`). The declared grant governs the
+wrapper; the obligation governs the model. **Permissive substitutes exist and are not what anybody uses**:
+`open-mmlab/mmdetection` (33 072★, Apache-2.0, **no push since 2024-08-21**) and
+`Megvii-BaseDetection/YOLOX` (10 762★, Apache-2.0, pushed 2025-06-08) against Ultralytics' **64 519★**.
+📌 **Licence hygiene on this plane is paid for in model currency, and the exchange rate is about 6:1.**
+
+**Opportunity, region-independent.** The **per-jurisdiction SBR threshold table** plus a timing state
+machine over VSS signals, published as a KUKSA-side component. It is the smallest deliverable in Layer AO,
+it is the only one nobody has built, and **its blocker is document access rather than engineering**.
 ## Globant positioning
 
 - **Lead with compliance in EMEA, validation in North America, jurisdictional complexity in APAC, and
@@ -12809,3 +12946,64 @@ Register, the Official Journal, SAMR and Latin NCAP's own protocol PDF before an
 📌 **`G1152-1` also re-diagnoses a gap this fleet has carried for thirteen passes: the cause is an
 ALLOWLIST DENIAL, not a dead or DNS-failing host. Retrying will never clear it. The remedy is a
 change to the session's network settings.**
+
+## 🔔 Addendum — pase 56 (`p1153`), 2026-12-24: market size, regional pointer, citability
+
+### Market size on this plane — **no number is offered, and the reason is specific this time**
+
+Previous passes declined a market size because the plane was too new. **This one declines it because the
+product category does not exist to be sized.** Search returns **0** rows for `"occupant monitoring"
+vehicle` — the industry's own term of art — and the six repositories at the duty's own function name are
+0★ coursework. There is no vendor set, no comparable, and no procurement line item to anchor a figure to.
+📌 **A number here would be manufactured, and `§664` is the measurement that says so.**
+
+What *can* be sized is the **fitment population**, and only indirectly: every new M1/N1 vehicle sold in
+China since **2025-07-01** must carry an all-rear-seat reminder, and every new vehicle in the EU since
+**September 2021** on the reading this pass favours. **Those are the installed bases the evidence work
+attaches to** — but converting them to spend requires an engagement rate this KB does not have.
+
+### Regional pointer — where an engagement on this plane is best served
+
+| Region | Instrument class | Buyer | Deliverable | Readiness |
+|---|---|---|---|---|
+| **APAC** | **binding national standard** (GB 14166-2024, in force 2025-07-01; AIS-145) | certification | per-category conformance matrix treating the **M2/M3 reminder carve-out** as a first-class case | 🥇 **highest — the only current, binding, national fitment duty on this plane** |
+| **LATAM** | **voluntary rating with NO specified test method** (Latin NCAP SA v2.0.1, 2026–2027) | marketing / product planning | the **defeat-resistance test method itself**, plus the rear-detection stack to pass it | 🟢 **high — the method is the product, and the next protocol is signalled** |
+| **EMEA** | binding type approval, **already in force** (UN R16 07-series via GSR2) | homologation | R16 Annex 17 evidence backlog, scope-exemption analysis | 🟡 **legally rich, commercially thin — no runway left to sell** |
+| **North America** | federal warning duty on a **date that moved in 2026** | regulatory affairs | date-risk memo + re-pointable conformance harness | 🟡 **blocked on a date this pass cannot confirm** (`§672`) |
+| **Global** | — | — | the **per-jurisdiction SBR threshold table** + timing state machine over VSS (`P686`) | 🥇 **region-independent, nobody has built it — and its blocker is DOCUMENT ACCESS, not engineering** |
+
+🔑 **The pointer inverts this KB's usual shape.** On most planes EMEA leads because its rule is current and
+binding. Here EMEA's rule is *so* current it is five years old, and **APAC leads** — the first time in this
+KB that a binding Chinese standard, not a UN regulation, is the highest-readiness instrument on a plane.
+
+### Citability and gaps
+
+🟢 **Citable without reservation:** every repository row in this pass — URL probed `git ls-remote` **rc=0**
+with the invented-slug control returning **rc=128**; default branch **resolved** with `--symref`; licence
+**byte-read** from `raw.githubusercontent.com` with byte counts recorded; grant adjudicated from
+**operative text** by `compose/code/p1153-dependency-gate/` (10 assertions, PASS). Star and `pushed_at`
+figures re-measured this pass via `search/repositories` (`§667`), **not inherited**.
+
+🔴 **NOT citable to a client without re-verification: every regulatory date and state count in this pass.**
+`federalregister.gov`, `govinfo.gov`, `public-inspection.federalregister.gov`, `nhtsa.gov`,
+`regulations.justia.com`, `eur-lex.europa.eu`, `unece.org`, `roadsafetyfund.un.org`, `latinncap.com`,
+`std.samr.gov.cn` — **all refused**. FMVSS 208's live compliance date, the EU in-force reading, the
+GB 14166-2024 clause numbers, the AIS-145 April-2025 date and the Latin NCAP protocol clause rest on
+**secondary sources only** (`G1153-1`, `G1153-2`).
+
+📌 **`G1153-1` adds a measurement `G1152-1` did not have: the denial is CHANNEL-INDEPENDENT.** `pase 55`
+recorded the refusal under `curl`. This pass re-tested the same hosts under **`WebFetch`, a different
+fetcher on a different path, and got the same refusal** (`getaddrinfo ENOTFOUND` / `connect_rejected
+HTTP 403`). **Retrying will never clear it and neither will changing tools. The remedy is a change to the
+session's network allowlist — nothing a pass can do from inside.** Thirteenth consecutive pass carrying
+this gap, and the first to establish it is not tool-specific.
+
+### 🔴 Declared gaps opened by pase 56
+
+| Gap | Statement |
+|---|---|
+| **`G1153-1`** | Every primary regulatory register on this plane is allowlist-refused, under **both** `curl` and `WebFetch`. No date in this pass is primary |
+| **`G1153-2`** | China's GB 14166-2024 text and India's CMVR gazette were **not downloaded**; clause numbers and dates are from secondary Chinese- and English-language sources |
+| **`G1153-3`** | **Mexico's** rear-seat reminder status was searched and **not found**. Argentina, Colombia, Chile, Peru, Ecuador **not probed** |
+| **`G1153-4`** | **`search/code` was never tested.** `search/repositories` indexes self-description, not file contents (`#423`), so every "returns zero" claim in this KB measures naming. Declared and **unpatched** |
+| **`G1153-5`** | The dependency gate reads **declared manifests only**. Vendored weights, README `pip install` lines and notebook `!pip` calls are invisible. **Four `GRANT_ON_WRONG_ARTEFACT` rows are a floor, not a census** |

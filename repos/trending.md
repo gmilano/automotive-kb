@@ -8,6 +8,66 @@ updated: 2026-12-24
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-24 (forty-sixth pass, pase 56 / `p1153`) — **the noise census finds a SEVENTH mechanism, THE DOMAIN-SHIFTED HOMONYM, and the plane's own clearest token is topped by a VIDEO-GAME SCRIPT and a SQLITE DUMP**. Series **`#420`–`#426`**, every head row read
+
+> Measured with `gh api -X GET search/repositories` (`sort=stars`), every head row opened and read, not
+> inferred from the title. Liveness `git ls-remote`; grants byte-read.
+
+### The census rows
+
+| # | Token | Rows | What actually tops the ranking | Mechanism |
+|---|---|---|---|---|
+| `#420` | `seatbelt detection` | **171** | 🥇 `Don-No7/Hack-SQL` — **157★, a generated SQLite dump** containing the word; and `TFNRP/seatbelt` — **11★, MIT, a FiveM (GTA-V roleplay) script** with "LEO detection" | 🆕 **DOMAIN-SHIFTED HOMONYM** |
+| `#421` | `"seat belt reminder"` | **6** | All six real and all **0★**; two are the same course project (`AEP_PSS_ACU` / `ACU_AEP-PSS`) | **MIRRORED COURSEWORK** |
+| `#422` | `"SBR" automotive` | **0** | — (`SBR` = styrene-butadiene rubber, Serializer, Session Border Router) | **OVERLOADED ACRONYM** |
+| `#423` | `IsBelted` | **0** | **0 rows — yet the signal EXISTS** in `COVESA/vehicle_signal_specification` | 🆕 **REPOSITORY SEARCH IS NOT CODE SEARCH** |
+| `#424` | `"seat occupancy" detection` | **56** | Library seats (37★), classroom seats, café seats, **bus seats via IR sensors** — almost none in a car cabin | **WRONG BUILDING** |
+| `#425` | `"occupant monitoring" vehicle` | **0** | The industry's own term for the category returns **nothing** | **TERM-OF-ART VOID** |
+| `#426` | `"GB 14166"` | **0** | 0 in English; the Chinese leg returned the standard, its dates and its clause carve-out (`§673`) | **QUERY LANGUAGE** |
+
+### 🥇🥇 `#420` — THE SEVENTH MECHANISM: THE DOMAIN-SHIFTED HOMONYM
+
+The six mechanisms on record are: overloaded acronym · wrong-industry homonym · term-of-art void ·
+regulated-quantity-versus-engineering-token · the corpus inflicting noise on itself (`pase 55`) · and
+substring-of-the-domain-noun. **This is a seventh and it is distinct from all of them.**
+
+`seatbelt` is **not** ambiguous. It has no second meaning in English and no competing expansion. Yet the
+two most-starred rows on the plane's clearest token are a **SQLite dump** and a **Grand Theft Auto V
+roleplay script** — the latter MIT-licensed, 11★, live, with a real README about buckling up in a
+*simulated* car. 🔑 **The noise is not lexical. The word is correct and the DOMAIN is wrong**: game
+engines model seatbelts, and nothing in the token distinguishes a vehicle from a vehicle simulator.
+
+📌 **Why this one is expensive.** Every earlier mechanism is defeated by a better token. This one is not:
+there is no spelling of "seatbelt" that excludes FiveM. It is defeated only by **reading the head rows**,
+which is what this census does and what a row count never will. ⚠️ **Any pass that had reported
+"171 rows, top result 157★" without opening it would have published a SQLite dump as the plane's leading
+artefact.**
+
+### 🥇🥇 `#423` — REPOSITORY SEARCH IS NOT CODE SEARCH, AND THIS KB HAS BEEN CONFLATING THEM
+
+`IsBelted` returns **0 repositories**. The identifier nevertheless **exists, byte-read**, in
+`COVESA/vehicle_signal_specification` at `spec/Cabin/Seat.vspec` (`master`, 11 590 B) — a repository with
+**455★** that this very pass catalogues.
+
+🔑 **`search/repositories` indexes names, descriptions and topics — NOT file contents.** A zero from it is
+evidence about *how projects describe themselves*, and **no evidence at all** about what they contain.
+📌 **This reframes an unknown number of zeros in this KB's history**: every "the quantity returns zero"
+finding measured *naming*, not *presence*. The conclusions still stand where the claim was about
+discoverability — which is most of them — but the wording has been stronger than the instrument.
+⚠️ **`search/code` was NOT tested this pass** and is the obvious remedy; declared as `G1153-4`, unpatched.
+
+### What is genuinely new this week, by reading rather than counting
+
+| Repo | ★ | Grant | Pushed | Why it is here |
+|---|---|---|---|---|
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | 86 | **Apache-2.0** | **2026-12-22** | Pushed two days ago. The permissive VSS runtime — the place the SBR timing logic belongs |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | 455 | MPL-2.0 | 2026-12-01 | Holds `OccupancyStatus` + `IsBelted` per seat |
+| [Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) | 10 762 | **Apache-2.0** | 2025-06-08 | The permissive detector the plane's repos do **not** use |
+
+🔴 **Nothing on the duty itself trended this week, or any week.** The six repositories at the function name
+have **0★ between five of them** and the newest activity is coursework. **Stated rather than padded:
+there is no trend here to report, and the absence is the report.**
+
 ## 2026-12-24 (forty-fifth pass, pase 55 / `p1152`) — **the noise census finds a SIXTH mechanism, SUBSTRING-OF-THE-DOMAIN-NOUN, and it is the first one the corpus inflicts on ITSELF: `HIC` is unsearchable in an automotive KB because it hides inside `vehicle`, and `ISA` hides inside this KB's own editorial idiom**. Series **`#413`–`#419`**, every head row read
 
 Mechanisms recorded by this census so far: **homograph** (`pase 51`), **prefix** (`pase 51`),

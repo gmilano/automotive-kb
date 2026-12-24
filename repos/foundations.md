@@ -3960,3 +3960,79 @@ itself could not be byte-read from this session (`unece.org` refused), so the ex
 are `[MEMORY]` + secondary and MUST be read off R127 before any implementation.**
 🔑 **Everything else on this plane is either a 23 MB copyleft model or a 4,442★ framework. The grid
 is a few hundred lines of permissive Python that nobody has written.**
+
+## 🔔 Layer AO — the **occupant-state / restraint-use** substrate (added 2026-12-24, forty-sixth pass, pase 56)
+
+> The substrate for the mandated seat-belt reminder plane. Liveness `git ls-remote` **rc=0**, default
+> branch resolved with `--symref`, licences **byte-read** from `raw.githubusercontent.com`, grants
+> adjudicated from operative text by `compose/code/p1153-dependency-gate/`.
+> **This layer is not shaped like the previous fourteen**: the substrate is complete and permissive, and
+> the gap is one layer *above* it.
+
+### Tier 1 — the signal substrate, and it is already finished
+
+| Repo | ★ | Grant | Bytes | Branch | Why it is the base |
+|---|---|---|---|---|---|
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | 455 | **MPL-2.0** | 16 725 | `master` | Defines `OccupancyStatus` (`UNKNOWN`/`OCCUPIED`/`EMPTY`) and `IsBelted` (boolean) **per seat**. The duty's whole input vector |
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | 86 | **Apache-2.0** | 11 357 | `main` | The VSS runtime — gRPC broker that serves those signals live. **Permissive, pushed 2026-12-22.** This is where the timing logic belongs |
+
+📌 **Two repos, and between them the plane's entire precondition is solved.** `MPL-2.0` is file-level
+copyleft: a timing layer built *alongside* VSS modifies none of its files and triggers nothing. The
+**runtime** — the part a studio actually ships and extends — is **Apache-2.0**.
+
+### Tier 2 — the permissive detector tier, which exists and is not the one anybody uses
+
+The plane's vision supply is built on `ultralytics` (**AGPL-3.0**, 64 519★). Permissive substitutes of
+comparable standing exist and are **not** what the seat-belt repositories import:
+
+| Repo | ★ | Grant | Bytes | Pushed | Note |
+|---|---|---|---|---|---|
+| [open-mmlab/mmdetection](https://github.com/open-mmlab/mmdetection) | 33 072 | **Apache-2.0** | 11 398 | 2024-08-21 | Largest permissive detection framework. **Last push Aug 2024 — maintenance is the trade** |
+| [Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) | 10 762 | **Apache-2.0** | 11 371 | 2025-06-08 | Anchor-free YOLO, genuinely Apache-2.0, no Ultralytics lineage |
+| [ultralytics/ultralytics](https://github.com/ultralytics/ultralytics) | 64 519 | 🔴 **AGPL-3.0** | 34 523 | 2026-12-24 | Listed **as the hazard**, not as a base. `sha256-12 0d96a4ff68ad` |
+
+🔑 **The adoption gradient and the licence gradient run in opposite directions, and the gap is 6×.** The
+most-used detector is AGPL-3.0 at 64 519★; the most-used permissive one is 33 072★ and **28 months
+without a push**. The commercially live choice (`YOLOX`, pushed 2025-06) sits at **one sixth** of
+Ultralytics' adoption. **A studio on this plane pays for its licence hygiene in model currency**, and
+that price is now measured rather than asserted.
+
+### Tier 3 — the duty itself, and it is coursework
+
+| Repo | ★ | Grant | Bytes | What it is |
+|---|---|---|---|---|
+| [maimpilly/Virtual-AUTOSAR-Software-Component](https://github.com/maimpilly/Virtual-AUTOSAR-Software-Component) | 0 | **MIT** | 1 082 | Complete virtual AUTOSAR application SWC **for seat-belt reminder** |
+| [Jashan-ux/Seat-belt-reminder-system](https://github.com/Jashan-ux/Seat-belt-reminder-system) | 0 | **MIT** | 1 069 | Simplified reminder, explicitly modelled on the in-car system |
+| [robertopalos/ACU_AEP-PSS](https://github.com/robertopalos/ACU_AEP-PSS) | 0 | GPL-2.0 | 18 047 | **Requirements** for an SBR software component (ACU AEP course) |
+| [vinayagamoorthy05/STM32-Automotive-Seat-Belt-Reminder](https://github.com/vinayagamoorthy05/STM32-Automotive-Seat-Belt-Reminder) | 0 | 🔴 **UNRESOLVED** | 0 | STM32 exercise, no LICENSE |
+| [buiTannn/SeatBelt_AUTOSAR](https://github.com/buiTannn/SeatBelt_AUTOSAR) | 4 | 🔴 **UNRESOLVED** | 0 | Simulink + AUTOSAR Blockset model, no LICENSE |
+
+**Six rows at the function name, five of them 0★, two with no grant at all, and two of the six are the
+same course project under different owners.** See `§664`.
+
+### 🥇 `§669` — THE LAYER'S SHAPE, AND IT IS THE INVERSE OF EVERY LAYER SINCE AJ
+
+Layers AJ through AN each recorded a **missing substrate**: the duty's quantity had no open base, or the
+base was too heavy, or it was unlicensed. **Layer AO records the opposite.** The substrate is present,
+permissive, actively pushed, and standardised by an industry consortium — and the plane is *still* not
+served, because the missing artefact is **above** the substrate and is about four hundred lines of state
+machine.
+
+📌 **This matters for how the KB reads its own history.** "No open base" and "a finished open base with
+nothing built on it" produce the same *symptom* — zero conforming implementations — and demand opposite
+engagements. The first is a platform build; the second is a **component build on someone else's
+platform**, which is cheaper, faster and the easiest commercial case this KB has recorded in fifteen
+layers.
+
+### 🔴 `§670` — WHAT IS MISSING, AND IT IS NOT CODE
+
+No open artefact anywhere on this plane encodes the **regulatory timing thresholds themselves** — the
+escalation interval, minimum audible duration, speed/door/ignition preconditions and suppression rules,
+**per jurisdiction**. VSS holds the state and no timings (`grep` for `chime|duration|audible|second`
+over `Seat.vspec` returns **0**). The AUTOSAR coursework hard-codes one unsourced set.
+
+🔑 **The missing artefact is a licensed, citable THRESHOLD TABLE** — R16 Annex 17 / FMVSS 208 /
+GB 14166-2024 §6.4.1.2–6.4.1.3 / AIS-145 / Latin NCAP, one row per jurisdiction, machine-readable. It is
+the smallest deliverable in Layer AO and the only one that cannot be produced from open sources alone,
+**because every primary register that holds the numbers is refused by this session** (`G1153-1`). ⚠️ **It
+therefore cannot be built from this seat, and that is stated rather than worked around.**

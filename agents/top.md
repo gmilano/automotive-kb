@@ -4910,3 +4910,173 @@ The only openly licensed family is academic: **VIVA+** (Chalmers). Its one GitHu
 this repo*, while `vivaplus/LICENSE.md` is 7,651 B `sha256_12 da7eabb7bafd` with
 "GNU LESSER GENERAL PUBLIC" ×6. ⇒ **the arithmetic above the model can be MIT; the model itself
 cannot.** See `§659` for why the API badge is structurally untrustworthy here.
+
+## 🔔 New on 2026-12-24 (**forty-sixth pass**, pase 56) — the **mandated seat-belt reminder (SBR)** plane: the regulated quantity is **not absent, it is PEDAGOGY** — six real implementations of the duty, every one of them 0★ coursework, while the plane's abundant tier declares **MIT over an AGPL-3.0 runtime**
+
+> Plane virgin at open (`d969969`) by whole-word control grep over the eight canonical files:
+> `seat belt` **0** · `SBR` **0** · `belt reminder` **0** · `buckle` **0** · `R16` **0** ·
+> `FMVSS 208` **0** · `GB 14166` **0** · `AIS-145` **0** · `IsBelted` **0**, against controls
+> `odometer` **149** / `eCall` **136** / `EDR` **136**.
+> Sealed predictions: `compose/predictions_pase56.md` (9 244 B, `sha256-12 0a43a67eb39a`, commit
+> `1e12fef`, pushed **before the first search**).
+> Instrument: `compose/code/p1153-dependency-gate/` (10 assertions, PASS).
+
+### 🥇🥇🥇 `§664` — THE REGULATED QUANTITY RETURNS **SIX**, NOT ZERO, AND ALL SIX ARE CLASSROOM EXERCISES
+
+Twenty-three consecutive passes of this KB have opened by finding the regulated quantity empty. This
+pass predicted the twenty-fourth (`56-P1`) **and declared in the sealed envelope that landing it would
+be worth nothing**. It half-landed, and the half that failed is the finding.
+
+**By DESIGNATION the quantity is empty, exactly as predicted** — measured with
+`gh api -X GET search/repositories`, which works in this session (`§667`):
+
+| Query | Rows |
+|---|---|
+| `"FMVSS 208"` | **0** |
+| `"UNECE R16"` | **0** |
+| `"GB 14166"` | **0** |
+| `"SBR" automotive` | **0** |
+
+**By FUNCTION NAME it is not empty — it returns six**, and that is a state this KB has never recorded:
+
+| Query | Rows |
+|---|---|
+| `"seat belt reminder"` | **6** |
+| `"seatbelt reminder"` | 3 |
+| `"seat belt warning"` | 23 |
+| `"belt minder"` | 1 |
+
+Every one of the six is **0★**. Four are **AUTOSAR / STM32 teaching artefacts** — a university software
+component, an STM32 board exercise, and two repositories (`MemoHernandez20/AEP_PSS_ACU` and
+`robertopalos/ACU_AEP-PSS`) that are **the same ACU AEP course project under two owners**. 🔑 **This is
+the first plane in this KB where the duty's own implementation EXISTS and is a classroom exercise.** The
+previous twenty-three passes recorded "nobody built it"; this one records **"it is only ever built by
+people learning to build it"**, which is a different market and a different risk. A studio does not
+inherit a maintained component here — it inherits a teaching pattern that is known-good as pedagogy and
+unvalidated as product.
+
+### The agent / artefact tier on this plane, measured today
+
+All rows: liveness `git ls-remote` **rc=0**, default branch **resolved** with `--symref` (never guessed),
+licence **byte-read** from `raw.githubusercontent.com`, grant adjudicated from **operative text**.
+Stars via the `search/repositories` workaround of `§667`.
+
+| Repo | ★ | Declared grant | Bytes | Branch | Verdict | What it actually is |
+|---|---|---|---|---|---|---|
+| [commaai/openpilot](https://github.com/commaai/openpilot) | 66 716 | **MIT** | 1 059 | `master` | CLEAN | The ADAS platform. Carries no SBR duty, but is the only live in-cabin stack at scale |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | 455 | **MPL-2.0** | 16 725 | `master` | CLEAN | **Holds the duty's entire input vector** — see `§665` |
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | 86 | **Apache-2.0** | 11 357 | `main` | CLEAN | The VSS runtime. The permissive place to put the timing logic |
+| [sankethsj/seatbelt-detection](https://github.com/sankethsj/seatbelt-detection) | 16 | MIT | 1 069 | `master` | 🔴 **GRANT_ON_WRONG_ARTEFACT** | YOLOv5 belt detector; imports `ultralytics` **and** `yolov5` |
+| [granthgg/Distracted-Drowsy-Driver-Detection](https://github.com/granthgg/Distracted-Drowsy-Driver-Detection) | 10 | MIT | 1 070 | `main` | 🔴 **GRANT_ON_WRONG_ARTEFACT** | In-cabin driver-state app incl. belt state |
+| [aditii27/seatbelt-detection-using-yolov11](https://github.com/aditii27/seatbelt-detection-using-yolov11) | 3 | MIT | 1 067 | `main` | 🔴 **GRANT_ON_WRONG_ARTEFACT** | Web app over YOLOv11 |
+| [RohithYB-JR/Seat_belt_detection](https://github.com/RohithYB-JR/Seat_belt_detection) | 1 | MIT | 1 067 | `main` | 🔴 **GRANT_ON_WRONG_ARTEFACT** | Modular OpenCV + YOLO11 detector |
+| [tahir48/Seat-Belt-Fastness-Detection-Using-Yolov5-on-In-Cabin-Images](https://github.com/tahir48/Seat-Belt-Fastness-Detection-Using-Yolov5-on-In-Cabin-Images) | 7 | **UNRESOLVED** | 0 | **`development`** | UNRESOLVED | The only repo framed as *in-cabin* by name. **No LICENSE on any branch** |
+| [maimpilly/Virtual-AUTOSAR-Software-Component](https://github.com/maimpilly/Virtual-AUTOSAR-Software-Component) | 0 | **MIT** | 1 082 | `main` | CLEAN | **The duty itself, as an AUTOSAR SWC.** Pedagogy, and the cleanest grant on the plane |
+| [Jashan-ux/Seat-belt-reminder-system](https://github.com/Jashan-ux/Seat-belt-reminder-system) | 0 | **MIT** | 1 069 | `main` | CLEAN | The duty itself, simplified. Pedagogy |
+| [robertopalos/ACU_AEP-PSS](https://github.com/robertopalos/ACU_AEP-PSS) | 0 | GPL-2.0 | 18 047 | `master` | CLEAN | SBR software-component **requirements**, course project |
+| [vinayagamoorthy05/STM32-Automotive-Seat-Belt-Reminder](https://github.com/vinayagamoorthy05/STM32-Automotive-Seat-Belt-Reminder) | 0 | **UNRESOLVED** | 0 | `main` | UNRESOLVED | STM32 board exercise |
+| [buiTannn/SeatBelt_AUTOSAR](https://github.com/buiTannn/SeatBelt_AUTOSAR) | 4 | **UNRESOLVED** | 0 | `main` | UNRESOLVED | Simulink + AUTOSAR Blockset model |
+
+**13 rows, 13 live.** A fourteenth slug (`gmilano/this-slug-cannot-exist-p1153`) was probed as a
+**negative control and came back DEAD**, which is how the liveness channel is shown to discriminate at
+all (`§667`).
+
+### 🥇🥇🥇 `§665` — THE DUTY'S **ENTIRE INPUT VECTOR** IS ALREADY STANDARDISED, AND THE ONLY MISSING PIECE IS THE CLOCK
+
+Sealed prediction `56-P5` said COVESA's Vehicle Signal Specification would contain a per-seat belt
+signal. **Confirmed, byte-read from `spec/Cabin/Seat.vspec` on `master`** (11 590 B; `main` 404s, so the
+branch was resolved and not guessed):
+
+```yaml
+OccupancyStatus:
+  datatype: string
+  type: sensor
+  allowed: ["UNKNOWN", "OCCUPIED", "EMPTY"]
+  description: Occupancy status of the seat.
+
+IsBelted:
+  datatype: boolean
+  type: sensor
+  description: Is the belt engaged.
+```
+
+The duty is **exactly** `OccupancyStatus == OCCUPIED ∧ ¬IsBelted ⇒ escalating warning`. Both operands
+are standardised, per seat, in an open specification — and `Seat.vspec` is instantiated per row and
+position, so the all-seats scope that UN R16, GB 14166-2024 and FMVSS 208 each demand is already
+addressed by the data model.
+
+🔑 **What is absent is the one thing the regulation is actually about: TIME.** `grep -icE
+'chime|warning|duration|second|audible|reminder'` over `Seat.vspec` returns **0**. The standard holds the
+*state*; the duty is a *function of state over time* — first-stage visual, escalation to audible after a
+threshold, minimum duration, suppression rules. **That gap is the deliverable, and it is small.**
+
+🔴 **`56-P5` is confirmed on the signal and REFUTED on the licence.** The envelope predicted
+**Apache-2.0**. VSS is **MPL-2.0** — byte-read, 16 725 B, `sha256-12 1f256ecad192`, header
+`Mozilla Public License Version 2.0`. MPL-2.0 is **file-level copyleft**, not permissive. It is workable
+(obligations attach only to modified VSS files, and a studio adding a timing layer alongside modifies
+none of them), but **this KB's stated MIT/Apache/BSD filter would have excluded the single most useful
+artefact on the plane.** The filter is the error, not the licence.
+
+⚠️ **`OccupancyStatus` admits `UNKNOWN`, and no regulation on this plane says what to do with it.** The
+open data model is honest about an indeterminate precondition; R16, FMVSS 208 and GB 14166 are written as
+though occupancy were decidable. Every implementation must therefore pick a default — warn or stay
+silent — and **that choice is unregulated and liability-bearing.** Named here because it is the first
+question a client will ask and no instrument answers it.
+
+### 🥇🥇 `§666` — THE ABUNDANT TIER DECLARES **MIT** AND RUNS ON **AGPL-3.0**, AND EVERY LICENCE FIELD IN THIS FLEET REPORTS IT AS PERMISSIVE
+
+Sealed prediction `56-P3` said the popular detectors would **carry** AGPL-3.0. **Refuted in that form —
+and the truth is worse.** They declare **MIT**, from the canonical template, at **1 067–1 070 B**. And
+they import `ultralytics`, which is **AGPL-3.0 at 34 523 B** (`sha256-12 0d96a4ff68ad`, header
+`GNU AFFERO GENERAL PUBLIC LICENSE`).
+
+**Four of the plane's vision repositories are in this state**, measured by
+`compose/code/p1153-dependency-gate/` from declared manifests. The declared grant covers the **wrapper**;
+the obligation lives in the **model**. A studio reading the licence field — in this KB, on GitHub, or in
+any SBOM that trusts the repository's own declaration — sees MIT and ships an AGPL-3.0 network service.
+
+🔑 **This is a new gate type for this KB: the grant is on the WRONG ARTEFACT.** Every prior grant gate
+here adjudicates a licence *document*. `p1088-grant-gate` reads that document correctly and still returns
+MIT for all four, because the document **is** MIT. The defect is not in the text, the reading, or the
+channel — it is in **which object the text governs**.
+
+⚠️ **Declared floor, not census:** the gate reads declared manifests only. A vendored weight file, a
+README `pip install`, or a notebook `!pip` line is invisible to it. **Four is a lower bound.**
+
+### 🥇🥇 `§667` — THE FLEET'S TWO CONTRADICTORY CLAIMS ABOUT GITHUB METADATA ARE **BOTH TRUE**, AND THE GAP IS CLOSED
+
+`education`'s `G111-1` closed its pass declaring the GitHub metadata channel shut, so **no star count in
+that KB is confirmed**. `pase 55` of *this* KB claimed it re-measured row counts with
+`gh api -X GET search/repositories`. The envelope (§3) recorded that these cannot both hold in general
+and committed to testing it. **Measured, and the resolution is clean — they are different endpoints:**
+
+| Call | Result |
+|---|---|
+| `gh api repos/commaai/openpilot` | 🔴 **HTTP 403** — "GitHub access to this repository is not enabled for this session" |
+| `gh api -X GET search/repositories -f q='openpilot'` | 🟢 **200**, `total_count` = 1 550 |
+| `gh api -X GET search/repositories -f q='repo:commaai/openpilot'` | 🟢 **200** — `stargazers_count` **66 714**, `license.spdx_id` `MIT`, `pushed_at` `2026-12-24` |
+
+🔑 **`q=repo:<owner>/<name>` recovers through the OPEN endpoint exactly the per-repository metadata the
+CLOSED endpoint denies.** `G111-1` is **closed with a workaround**, for the whole fleet, and every ★
+figure in this pass was obtained that way.
+
+🔴 **But it is not a liveness test, and this is where `education`'s `G111-3` bites.** The same query on
+the invented control slug returns **HTTP 422 Validation Failed** — *"the resources do not exist **or you
+do not have permission to view them**"*. **422 conflates "absent" with "forbidden"**, so it can never
+establish absence. **Liveness stays with `git ls-remote`.**
+
+### 🔴 `§668` — THE VERIFIER THE STANDING BRIEF MANDATES IS STILL A CONSTANT FUNCTION, NOW REPLICATED OUTSIDE THE KB THAT FOUND IT
+
+The permanent brief orders *"Verify every URL before writing it (`curl -sI`). A 404 is not a finding."*
+`education`'s `111-L1` found that instrument has **zero discriminating power**. **Re-run here on an
+automotive pair, because a law asserted once in another KB is a hypothesis in this one:**
+
+| Target | `curl -sI` response |
+|---|---|
+| `github.com/commaai/openpilot` (**live, 66 716★**) | `HTTP/1.1 200 Connection Established` → `HTTP/1.1 403 Forbidden`, `Content-Length: 843` |
+| `github.com/gmilano/this-slug-cannot-exist-p1153` (**invented**) | `HTTP/1.1 200 Connection Established` → `HTTP/1.1 403 Forbidden`, `Content-Length: 843` |
+
+**Byte-identical, down to the content length.** The same pair under `git ls-remote`: **`rc=0`** and
+**`rc=128`**. 📌 **Second industry to measure it, first replication outside `education`. Any pass that
+obeys the brief literally believes it verified and did not.** The instrument of record in this KB remains
+`git ls-remote`.

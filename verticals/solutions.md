@@ -2918,3 +2918,51 @@ this hood score?" in minutes instead of the overnight run that a full headform m
 grid generator that guarantees the points being evaluated are the points the regulation names.
 ⚠️ **Stated assumption, not a claim: that the client's bottleneck is cycle time at concept stage
 rather than solver accuracy. Worth one discovery question before any proposal is written.**
+
+## 🔔 New on 2026-12-24 (forty-sixth pass, pase 56) — seat-belt reminder: **the platform tier is a SIXTH failure mode — the platform exists, is permissive, and the category it would serve has not been invented**
+
+`pase 39` (AVAS) recorded a fourth failure mode: no platform at all. `pase 55` (pedestrian impact)
+recorded a fifth: a platform too heavy to sit under an agent. **This plane produces a sixth, and it is
+the only optimistic one in the series.**
+
+### The platform tier that exists
+
+| Platform | ★ | Grant | Bytes | Pushed | What it already does |
+|---|---|---|---|---|---|
+| [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | 86 | **Apache-2.0** | 11 357 | 2026-12-22 | In-vehicle signal broker. Serves VSS signals over gRPC with per-signal access control. **Production-shaped, permissive, actively maintained** |
+| [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | 455 | MPL-2.0 | 16 725 | 2026-12-01 | The schema it serves, incl. `OccupancyStatus` + `IsBelted` per seat |
+
+**This is a real platform in the sense this file means it** — a running open system that an AI layer can
+sit on top of, like Odoo for ERP or OpenMRS for health records. It is not a research artefact and not a
+solver. It is permissive, it was pushed two days ago, and it already carries the exact two signals the
+duty consumes.
+
+### 🥇 The sixth failure mode, stated precisely
+
+> **The platform is ready. The PRODUCT CATEGORY does not exist.**
+
+Nobody sells "restraint-use compliance and reporting" as a system. Search returns **0** rows for
+`"occupant monitoring" vehicle` and **0** for `IsBelted`; the six repositories at the duty's own name are
+coursework (`§664`). The previous five failure modes were all **supply-side** — missing, too heavy,
+unlicensed, absent. **This one is demand-side**, and it is the first time this file has had to say so.
+
+🔑 **Why that is the better problem.** A missing platform is a build. A missing category on a finished
+permissive platform is a **positioning** problem: the engineering is a state machine over two
+standardised booleans, and the work is in defining the deliverable, the buyer and the evidence. **Cheapest
+entry this file has recorded.**
+
+### What a studio can actually customise here, by region
+
+| Region | What the platform layer must produce | Buyer |
+|---|---|---|
+| **EMEA** | Type-approval evidence against UN R16 07-series, **already binding since Sept 2021** — this is a *retrofit-the-evidence* job, not a readiness job | homologation |
+| **North America** | FMVSS 208 front/rear warning conformance **against a compliance date that moved at least once in 2026** (`§672`) | homologation + regulatory affairs |
+| **APAC** | GB 14166-2024 all-rear-seat conformance (in force **2025-07-01**) and the **M2/M3 carve-out** of §6.4.1.2–6.4.1.3 (`§673`) | certification |
+| **LATAM** | **Latin NCAP Enhanced SBR bonus point, 2026–2027, with NO specified test method** (`§674`) | marketing / product planning |
+
+### ⚠️ Declared on this section
+
+- **No platform on this plane is purpose-built for the duty.** KUKSA is a general signal broker; calling
+  it the SBR platform is a **positioning claim by this KB**, not a claim its maintainers make.
+- The **86★** on the platform that matters most is small. It is Eclipse-governed and recently pushed,
+  which is the argument for it — **but adoption is not evidence here and is not offered as such.**

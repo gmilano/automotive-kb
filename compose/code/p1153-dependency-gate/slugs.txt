@@ -1,0 +1,22 @@
+# pase 56 / p1153 — seat-belt reminder / occupant restraint-use plane.
+# On-plane supply, the occupant-state substrate, the permissive detector tier,
+# plus two NOISE exemplars and one CONTROL slug that MUST come back DEAD.
+COVESA/vehicle_signal_specification
+eclipse-kuksa/kuksa-databroker
+sankethsj/seatbelt-detection
+aditii27/seatbelt-detection-using-yolov11
+RohithYB-JR/Seat_belt_detection
+tahir48/Seat-Belt-Fastness-Detection-Using-Yolov5-on-In-Cabin-Images
+granthgg/Distracted-Drowsy-Driver-Detection
+maimpilly/Virtual-AUTOSAR-Software-Component
+Jashan-ux/Seat-belt-reminder-system
+vinayagamoorthy05/STM32-Automotive-Seat-Belt-Reminder
+buiTannn/SeatBelt_AUTOSAR
+robertopalos/ACU_AEP-PSS
+Megvii-BaseDetection/YOLOX
+open-mmlab/mmdetection
+ultralytics/ultralytics
+commaai/openpilot
+TFNRP/seatbelt
+Don-No7/Hack-SQL
+gmilano/this-slug-cannot-exist-p1153

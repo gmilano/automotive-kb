@@ -6,7 +6,8 @@ updated: 2026-12-24
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-12-24 (forty-fifth pass, pase 55 / `p1152`)** — **201 distinct `N` identifiers**, maximum **`N508`** (`N498`–`N508` added this pass, from the mandated pedestrian impact-protection plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written, AFTER the trends were appended and BEFORE this number was typed. 🟢 **The arithmetic reconciles for the fourth consecutive pass: 190 (measured at the opening of this pass, published in `compose/predictions_pase55.md` §0 before the first search) + 11 (`N498`–`N508`) = 201.** 🥇 **And this pass settles what `education`'s `111-L2` reformulated: the predictive variable is WROTE, not MEASURED. `p1147` and `p1148` both measured correctly and wrote nothing, and the drift came back. The number above was measured at opening, re-measured after writing, and PUBLISHED — which is the only one of the three steps that leaves evidence.** (Prior banner, preserved verbatim below.)
+> Current trends, updated **2026-12-24 (forty-sixth pass, pase 56 / `p1153`)** — **212 distinct `N` identifiers**, maximum **`N519`** (`N509`–`N519` added this pass, from the mandated seat-belt reminder (SBR) / occupant restraint-use plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written, AFTER the trends were appended and BEFORE this number was typed. 🟢 **The arithmetic reconciles for the fifth consecutive pass: 201 (measured at the opening of this pass and published in `compose/predictions_pase56.md` §0 before the first search) + 11 (`N509`–`N519`) = 212.** 🔴 **But this pass also found the invariant's blind spot on a DIFFERENT counter: `pase 55` certified that the fleet's noise counter in `globant-kb/rotation.json` reconciled EXACTLY at `412`, then spent `#413`–`#419` and never wrote it back — so the reconciliation claim was falsified by the very pass that published it. MEASURING AND PUBLISHING A NUMBER DOES NOT PROTECT A COUNTER YOU THEN SPEND. The third step is WRITE IT BACK, and this pass did (`412` → `426`).** (Prior banner, preserved verbatim below.)
+> *Superseded 2026-12-24 by pase 56, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-24 (forty-fifth pass, pase 55 / `p1152`)** — **201 distinct `N` identifiers**, maximum **`N508`** (`N498`–`N508` added this pass, from the mandated pedestrian impact-protection plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written, AFTER the trends were appended and BEFORE this number was typed. 🟢 **The arithmetic reconciles for the fourth consecutive pass: 190 (measured at the opening of this pass, published in `compose/predictions_pase55.md` §0 before the first search) + 11 (`N498`–`N508`) = 201.** 🥇 **And this pass settles what `education`'s `111-L2` reformulated: the predictive variable is WROTE, not MEASURED. `p1147` and `p1148` both measured correctly and wrote nothing, and the drift came back. The number above was measured at opening, re-measured after writing, and PUBLISHED — which is the only one of the three steps that leaves evidence.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-24 by pase 55, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-23 (forty-fourth pass, pase 54 / `p1151`)** — **`N497` is the maximum identifier** (`N487`–`N497` added this pass, from the mandated forward-lighting / adaptive-driving-beam (ADB) glare-control plane). **Measured, not inherited**, by this file's own counting rule.
 > *Superseded 2026-12-23 by pase 54, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-23 (forty-second pass, pase 52 / `p1149`)** — **168 distinct `N` identifiers**, maximum **`N475`** (`N465`–`N475` added this pass, from the mandated indirect vision plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the third consecutive pass: 157 (`pase 51`, measured) + 11 (`N465`–`N475`) = 168.** 📌 **Three clean runs of the rule now, which is the point at which a counting convention stops being a fix and becomes a property of the file.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-23 by pase 52, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-22 (forty-first pass, pase 51 / `p1148`)** — **157 distinct `N` identifiers**, maximum **`N464`** (`N455`–`N464` added this pass, from the mandated on-board emission monitoring (OBM) plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the second consecutive pass: 147 (`pase 50`, measured) + 10 (`N455`–`N464`) = 157.** 📌 **`pase 50` distinguished a WRONG count from a STALE one; this pass adds the third state — a count that was written by the pass that added the identifiers and is therefore correct at the moment of writing. The rule that makes all three distinguishable is the one in backticks above, and it is now on its second clean run.** (Prior banner, preserved verbatim below.)
@@ -7228,3 +7229,72 @@ WORKS from this session and returned stars, licence and `pushed_at` for every ro
 `gh api repos/<slug>` remains closed for non-attached repos.** ⇒ **education's `G111-1` was stated too
 broadly: the metadata channel is not shut, only one of its two endpoints is.** ★ figures in this
 pass's tables are therefore measured, not inherited.
+
+## 🔔 New on 2026-12-24 (**forty-sixth pass**, pase 56 / `p1153`) — eleven trends (**`N509`–`N519`**) from the **mandated seat-belt reminder (SBR) / occupant restraint-use** plane
+
+`N509` — **The regulated quantity can be present as PEDAGOGY, which is a third state between "built" and
+"absent".** `"seat belt reminder"` returns **six** real implementations of the duty; five are 0★ and four
+are AUTOSAR/STM32 teaching artefacts. Twenty-three prior passes of this KB recorded a binary — the
+quantity is built or it is not. **The third state demands a different engagement**: not a platform build,
+not a greenfield, but productising a pattern that is already known-good as *instruction* and wholly
+unvalidated as *product*.
+
+`N510` — **A declared permissive grant can sit on a copyleft runtime, and every licence field in this
+fleet reports the wrapper.** Four seat-belt vision repositories declare **MIT** (canonical template,
+1 067–1 070 B) and import **`ultralytics`, AGPL-3.0, 34 523 B**. The gate that reads licence *documents*
+correctly returns MIT for all four, because the document **is** MIT. 🔑 **The new gate type is not a
+better reading of the text — it is asking WHICH ARTEFACT the text governs.**
+
+`N511` — **AGPL-3.0's phrase set is a SUPERSET of GPL-3.0's, so phrase-order adjudication silently
+understates the obligation.** The AGPL-3.0 text carries the bare phrase `GNU General Public License`
+**five** times beside `GNU Affero General Public License` **ten** times. This pass's own instrument
+reported `ultralytics` as **GPL-3.0** until a control caught it. 🔴 **Fifth instance of the
+cheap-read-fails law in this KB, and the second this week where the failure runs toward the MORE
+PERMISSIVE answer.** Remedy committed in code: test AGPL first **and** exclude `affero` from the GPL
+signatures.
+
+`N512` — **A finished permissive substrate with nothing built on it produces the same symptom as a
+missing substrate, and the opposite engagement.** Layer AO's base is complete: VSS holds
+`OccupancyStatus` and `IsBelted` per seat; KUKSA serves them over gRPC under **Apache-2.0**, pushed
+2026-12-22. Both states read as "zero conforming implementations". One is a platform build; the other is a
+**component build on someone else's platform** — the cheapest entry in fifteen layers.
+
+`N513` — **The missing artefact on a mature plane is a THRESHOLD TABLE, not code.** No open artefact
+encodes the escalation interval, minimum audible duration or suppression rules per jurisdiction. VSS
+holds the state and **zero** timings. 🔑 **The regulation is a function of state over time; open source
+has standardised the state and none of the time.**
+
+`N514` — **Two altitudes of the same jurisdiction can bind DIFFERENT PARTIES, which makes the fleet's
+regional question under-specified in a second way.** National altitude in the US binds the
+**manufacturer** to warn (FMVSS 208); state altitude binds the **occupant** to comply (35 states + DC
+primary enforcement). Summing them sums duties on incommensurable parties. **Generalises `111-L3` from a
+resolution claim to a party claim.**
+
+`N515` — **The duty to warn and the duty to comply can be simultaneously present and absent in one
+place.** From 2027 a vehicle sold in **New Hampshire** must carry a federally mandated rear-belt warning,
+in the only state with **no adult belt-use law at all**. The cleanest control case this KB has found for
+the altitude law.
+
+`N516` — **A standard can be invisible in English and complete in Chinese.** `GB 14166` returned **0** on
+two English legs; the Chinese-language leg returned GB 14166-2024 (in force **2025-07-01**), its
+all-rear-seat M1/N1 scope, and the **M2/M3 transitional carve-out of clauses 6.1.8, 6.4.1.2, 6.4.1.3** —
+**6.4.1.2/6.4.1.3 being the reminder clauses themselves**. Closes the fleet's `G66-9` for `zh`, with a
+result the English legs could not have produced.
+
+`N517` — **`search/repositories` indexes self-description, not contents, and this KB has been reporting
+the two as one.** `IsBelted` returns **0 repositories** while existing, byte-read, in a **455★**
+repository this pass catalogues. 🔑 **Every "the quantity returns zero" finding in this KB measured
+NAMING.** Where the claim was about discoverability it stands; where it was about presence it was
+stronger than the instrument.
+
+`N518` — **A rating that pays for a capability without specifying its test method is an opening, because
+the method becomes the deliverable.** Latin NCAP SA Protocol v2.0.1 awards the **Enhanced SBR** point for
+2026–2027 to rear-seat occupant detection resistant to defeat tricks, and **specifies neither protocol nor
+technology**. Contrast: Brazil's belt law dates from **1998** and rear-seat compliance is still flagged as
+deficient in March 2026. **The duty is old; the measurement is new.**
+
+`N519` — **The noise on a token can be domain-shifted rather than lexical, and no better token defeats
+it.** `seatbelt` has no second English meaning, yet the top two rows of `seatbelt detection` are a
+**SQLite dump** (157★) and a **GTA-V roleplay script** (11★, MIT). Game engines model seatbelts and the
+token cannot separate a vehicle from a vehicle simulator. **Defeated only by reading head rows — never by
+a row count.**

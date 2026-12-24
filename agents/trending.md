@@ -8,6 +8,129 @@ updated: 2026-12-24
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-24 (forty-sixth pass, pase 56 / `p1153`) — **the regulated quantity is not ABSENT, it is PEDAGOGY: six real implementations of the duty, every one 0★ coursework — and the plane's abundant tier declares MIT over an AGPL-3.0 runtime, which no licence field in this fleet reports**
+
+**Plane:** the mandated **seat-belt reminder (SBR) / occupant restraint-use** plane — UN R16 Annex 17,
+EU GSR2 (Reg. (EU) 2019/2144), FMVSS 208/209, GB 14166-2024, AIS-145, Latin NCAP Enhanced SBR.
+**Virgin at open** (`seat belt` 0 · `SBR` 0 · `R16` 0 · `FMVSS 208` 0 · `GB 14166` 0 · `AIS-145` 0 ·
+`IsBelted` 0, against controls `odometer` 149 / `eCall` 136).
+**Envelope:** `compose/predictions_pase56.md`, 9 244 B, `sha256-12 0a43a67eb39a`, commit `1e12fef`,
+pushed **before the first search**, never annotated.
+**Instrument:** `compose/code/p1153-dependency-gate/` — 10 assertions, PASS.
+
+### 🎯 Scorecard — and this pass was wrong in three places, which is where it earned
+
+| # | Prediction | Outcome |
+|---|---|---|
+| `56-P1` | Regulated quantity returns **zero** | 🟡 **HALF.** Zero by *designation* (`FMVSS 208` 0, `UNECE R16` 0, `GB 14166` 0). **SIX by function name.** Declared worth nothing in advance; the half that **failed** produced `§664` |
+| `56-P2` | Supply is on the **enforcement** side (police/CCTV), **> 200** rows | 🔴 **REFUTED, BOTH LIMBS.** `seatbelt detection` returned **171**, not >200. And the supply is **in-cabin** (`...on-In-Cabin-Images`, dash-cam, driver-state apps). **The prediction this pass said it was buying, and it lost** → `#420` |
+| `56-P3` | Popular detectors **carry** AGPL-3.0 | 🔴 **REFUTED IN FORM, CONFIRMED IN SUBSTANCE — and the truth is worse.** They declare **MIT** (1 067–1 070 B) and **import** AGPL-3.0. New gate type → `§666` |
+| `56-P4` | Dual altitude **splits** North America; both altitudes ≥ 1 instrument, different KINDS | 🟢 **CONFIRMED, and sharper than written** → `§671` |
+| `56-P5` | VSS has a per-seat belt signal, **Apache-2.0** | 🟡 **SPLIT.** Signal **confirmed byte-read**; licence **refuted** — VSS is **MPL-2.0**, 16 725 B → `§665` |
+| `56-P6` | LATAM ≥ 1 dated instrument | 🟢 **CONFIRMED** — Latin NCAP SA Protocol v2.0.1, Enhanced SBR bonus for **2026–2027** → `§674` |
+| `56-P7` | Platform tier **empty again** | 🔴 **REFUTED.** The platform exists, is Apache-2.0 and was pushed 2026-12-22. **Sixth failure mode: the platform is ready and the product CATEGORY does not exist** |
+
+**3 refuted · 2 split · 2 confirmed.** 🥇 **The rule `education`'s `p1149` could not meet — "expect at
+least two to fall" — is met here with room: three fell outright and two fell by half.** And the
+meta-conclusion reproduces for a **sixth consecutive KB**: the value sat where the envelope was wrong.
+`56-P2` and `56-P7`, the two the envelope was most confident about, were the two that were simply false.
+
+### 🥇🥇🥇 `§671` — THE TWO ALTITUDES DO NOT DIFFER IN RESOLUTION, THEY BIND **DIFFERENT PARTIES**
+
+`education`'s nomination #1 asked for each regional leg to be run twice — once at national altitude, once
+at the altitude the region legislates at — and for **both counts to be published**. Run on North America:
+
+| Altitude | What it returns | **Who is bound** |
+|---|---|---|
+| **National** | FMVSS 208 / SBRS final rule (2024-12-16): front **2026-09-01**, rear **2027-09-01**, optional early compliance | **the MANUFACTURER** — fitment + warning behaviour |
+| **Sub-national (state)** | **35 states + DC** primary enforcement (IIHS table as of 2026-11-10; a second source says ~34). Rear-seat adult coverage ≈ **33 states + DC** (contested). **New Hampshire has no adult belt law at all.** NJ rear-seat primary bill introduced Jan 2026, **still in committee 2026-11-07** | **the OCCUPANT** — use + penalty |
+
+🔑 **`111-L3` was published as "the low altitude rescues a zero". That is too weak. The two altitudes
+regulate different legal objects**: one compels the vehicle to *warn*, the other compels the person to
+*comply*. Counting them together — which the fleet's regional question does — sums duties on
+incommensurable parties.
+
+🥇 **And the plane hands over a clean control case: NEW HAMPSHIRE.** From 2027 a vehicle sold there must
+carry a federally mandated rear-seat belt warning, in a state where **no adult is required to wear the
+belt**. The duty to warn and the duty to comply are not merely at different altitudes — **they can be
+fully present and fully absent in the same place at the same time.**
+
+🟢 **NEGATIVE CONTROL PASSES — JAPAN.** `education` named Japan in advance as the overfitting test: if the
+"correct" altitude manufactures a binding sub-national obligation for Japan, the instrument is
+overfitted. **It does not.** Japan's rear-belt duty is **national** (Road Traffic Act, in force **June
+2008**); prefectural police *publish and enforce* it — the Kyoto Prefectural Police notice is signage, not
+law. **The instrument found no prefectural instrument because there is none.** 📌 It is a
+**discriminating** instrument, not a generous one, and that is now measured rather than hoped for.
+
+⚠️ **Mine declared in the envelope and still open:** the state-level counts come from IIHS-citing
+secondaries that **disagree with each other** (35+DC vs ~34; 33+DC vs "17 states with no rear mandate").
+`nhtsa.gov` and the IIHS tables are **refused by this session** (`G1153-1`), so **no state count here is
+citable to a client without re-verification.**
+
+### 🥇🥇 `§672` — THE US COMPLIANCE DATE MOVED IN 2026, AND THIS PASS CANNOT TELL YOU TO WHERE
+
+Three mutually inconsistent accounts were returned, and **this KB shows the conflict rather than
+resolving it**:
+
+| Source class | Front seat | Rear seat |
+|---|---|---|
+| Final rule, 2024-12-16 (FMVSS 208, RIN via FR 2024-30340) | **2026-09-01** | **2027-09-01** |
+| Interim final rule, **2026-04-06** (FR 2026-06614) | **delayed to 2027-09-01** | *snippet ambiguous* |
+| A later FR snippet | — | **request to delay to 2028-09-01**, adoption unclear |
+
+🔴 **Not resolvable from this seat.** `federalregister.gov`, `govinfo.gov`, `public-inspection.federalregister.gov`,
+`nhtsa.gov` and `regulations.justia.com` are **all refused**. ⚠️ **Any engagement that prices a 2026-09-01
+front-seat date is pricing a date that at least one 2026 instrument moved.** Confirm in the Federal
+Register before quoting.
+
+### 🥇🥇 `§673` — CHINA'S STANDARD WAS INVISIBLE IN ENGLISH AND COMPLETE IN CHINESE — `G66-9` CLOSES FOR `zh`
+
+`GB 14166` returned **nothing** on two separate English-language legs. The **same plane queried in
+Chinese** returned the standard, its dates, its clause numbers and its carve-out:
+
+- **GB 14166-2024** 《机动车乘员用安全带和约束系统》 replaces GB 14166-2013. Published **2024-09-29**, in
+  force **2025-07-01**.
+- **All rear seating positions** of **M1 and N1** must carry a conforming reminder. Exempt: folding
+  seats, S-type/harness belts, ambulances, hearses.
+- 🥇 **The 2026 hook, and it is a carve-out:** for **M2/M3** already-announced models, the transport
+  ministry's transitional notice requires rectification to GB 14166-2024 by the batch matching the **June
+  2026** declaration deadline — **except clauses 6.1.8, 6.4.1.2 and 6.4.1.3**. **6.4.1.2 and 6.4.1.3 are
+  the reminder-device clauses.** The duty's scope boundary sits at the vehicle category, and the reminder
+  is precisely what buses and coaches are excused from.
+
+🔑 **`education`'s `G66-9` (non-English query languages never tested, APAC therefore understated) is
+CLOSED for `zh` — and closed with a result the English legs could not have produced.** 📌 This is not
+"search harder": two English legs returned **zero** on a standard that has been in force for eighteen
+months. ⚠️ `std.samr.gov.cn` and MIIT were **not** downloaded — the above is from secondary
+Chinese-language sources (`G1153-2`).
+
+### `§674` — LATAM PAYS FOR THIS CAPABILITY AND DOES NOT SAY HOW TO TEST IT
+
+Latin NCAP **SA Protocol v2.0.1** (25-04-2025 update): for **2026 and 2027**, cars with SBR systems
+**with occupant detection in the rear seats** can score the extra **Enhanced Seat Belt Reminder** point,
+and Latin NCAP states it will **likely require rear occupant detection in the next protocol**. The bonus
+rewards resistance to defeat tricks — belt routed behind a child seat — and **Latin NCAP does not specify
+a test protocol or which technology must be used.**
+
+🔑 **A rating that pays for a capability while specifying neither the method nor the technology is an
+opening, not a gap**: the method is the deliverable. 📌 **Contrast with the region's enforcement
+reality** — Brazil has had compulsory belt laws since 1998 and the UN Road Safety Fund's March 2026
+knowledge kit still flags persistent rear-seat non-compliance. **The duty is old; the measurement is
+new.** ⚠️ Mexico's rear-reminder status **was not found** and is not asserted (`G1153-3`).
+
+### `§675` — EMEA IS NOT A DEADLINE, IT IS A BACKLOG, AND A WIDELY REPEATED DATE IS WRONG
+
+A UN knowledge kit (March 2026) describes EU reminders as mandatory **front 2026 / rear 2027**. A second,
+better-sourced account says rear SBR has been required **since September 2021** through UN R16 07-series
+under GSR2, and that the **7 July 2027** date in Reg. (EU) 2019/2144 is a **five-yearly Commission
+evaluation deadline, not a fitment mandate** — while the **July 2026** date belongs to **ADDW**, a
+different system.
+
+🔴 **The conflict is shown, not resolved** (`eur-lex.europa.eu` refused). But the two readings imply
+**opposite engagements**: a 2027 readiness programme, or a **five-year-old binding duty with an evidence
+backlog**. 📌 On the weight of sources this pass puts EMEA in the second state — **which makes it the
+region where the plane is least interesting commercially and most interesting legally.**
+
 ## 2026-12-24 (forty-fifth pass, pase 55 / `p1152`) — **`pase 54` told this pass to invert its prior and expect permissive supply to EXIST. It does — abundantly — but NOT on the regulated quantity, and the two findings are not in conflict: regulatory tokens found the zero, engineering-workflow tokens found the supply**
 
 🥇🥇🥇 **[`ManojMalavkar/Crash-Analyst_mAgent`](https://github.com/ManojMalavkar/Crash-Analyst_mAgent) — MIT, 2★, pushed 2026-09-14, `git ls-remote` ALIVE (`rc=0`), licence byte-read (1,070 B, `sha256_12 4264f4ab5a4c`, operative grant phrase "Permission is hereby granted, free of charge" ×1).** It

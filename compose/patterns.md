@@ -7382,3 +7382,90 @@ cannot ship as a fixed altitude table. Step 1 must be answered per domain, and t
 answer it is to ask "which body is empowered to legislate THIS, and is any other body preempted?"
 before asking what the rule says.**
 
+
+## P67 🆕 — The seat-belt reminder timing layer on a permissive VSS runtime (Global, and every component is licence-verified at the byte)
+
+**The problem.** UN R16 Annex 17, FMVSS 208, GB 14166-2024 §6.4.1.2–6.4.1.3, AIS-145 and Latin NCAP all
+require the same function: *if a seat is occupied and its belt is unfastened, warn, and escalate.* No open
+artefact implements it conformantly. The six repositories at the duty's own name are 0★ coursework
+(`§664`).
+
+**Why it is buildable anyway — the inputs are already standardised.** From
+`COVESA/vehicle_signal_specification`, `spec/Cabin/Seat.vspec` (`master`, 11 590 B, byte-read):
+
+```yaml
+OccupancyStatus:  { datatype: string,  type: sensor, allowed: ["UNKNOWN","OCCUPIED","EMPTY"] }
+IsBelted:         { datatype: boolean, type: sensor }
+```
+
+Instantiated **per row and position**, which is exactly the all-seats scope every instrument demands.
+
+### The stack
+
+| Layer | Component | ★ | Grant | Bytes | Role |
+|---|---|---|---|---|---|
+| Schema | [COVESA/vehicle_signal_specification](https://github.com/COVESA/vehicle_signal_specification) | 455 | **MPL-2.0** | 16 725 | Defines the two operands, per seat |
+| Runtime | [eclipse-kuksa/kuksa-databroker](https://github.com/eclipse-kuksa/kuksa-databroker) | 86 | **Apache-2.0** | 11 357 | Serves them over gRPC with per-signal access control |
+| Reference logic | [maimpilly/Virtual-AUTOSAR-Software-Component](https://github.com/maimpilly/Virtual-AUTOSAR-Software-Component) | 0 | **MIT** | 1 082 | The duty as an AUTOSAR SWC — **read it as a specification, not a dependency** |
+| Requirements | [robertopalos/ACU_AEP-PSS](https://github.com/robertopalos/ACU_AEP-PSS) | 0 | GPL-2.0 | 18 047 | SBR software-component requirements. **GPL-2.0 — read, do not vendor** |
+| Detection (**only if** the belt signal is unavailable) | [Megvii-BaseDetection/YOLOX](https://github.com/Megvii-BaseDetection/YOLOX) | 10 762 | **Apache-2.0** | 11 371 | Permissive detector. **Not** `ultralytics` — see `§666` |
+
+### Wiring
+
+1. **Subscribe** to `Vehicle.Cabin.Seat.Row{N}.Pos{M}.OccupancyStatus` and `...IsBelted` on the KUKSA
+   databroker. No model, no camera, no inference — **on a vehicle that already reports these, the whole
+   detection problem is a subscription.**
+2. **Evaluate** `OccupancyStatus == OCCUPIED ∧ ¬IsBelted` per seat.
+3. **Escalate** on a per-jurisdiction timing table (`P686` — *this is the part that does not exist yet*):
+   first-stage visual → audible after the interval → minimum duration → suppression on speed, door and
+   ignition preconditions.
+4. **Emit** a conformance trace per seat per trip: the evidence artefact homologation actually buys.
+5. **Decide `UNKNOWN` explicitly and in writing.** `OccupancyStatus` admits it; **no regulation on this
+   plane says what to do with it** (`§665`). Warn-on-unknown is defensible and annoying; silent-on-unknown
+   is quiet and liability-bearing. **Pick one, record why, and surface it as a configuration item** — a
+   client will ask inside the first hour.
+
+### Assumptions, stated
+
+- **The vehicle reports both signals.** If it reports occupancy but not belt state, step 1 collapses and
+  the vision tier enters — at which point read `§666` before importing anything.
+- **MPL-2.0 is file-level copyleft.** A timing layer built *alongside* VSS modifies none of its files and
+  triggers no obligation. **Do not patch `Seat.vspec` in place** — extend with an overlay.
+- **The AUTOSAR components are pedagogy.** They are MIT and they are correct as illustrations. **Vendoring
+  a 0★ coursework SWC into a safety path is not what this pattern says.**
+- 🔴 **Step 3 is blocked on document access, not engineering** (`G1153-1`).
+
+## P686 🆕 — The per-jurisdiction SBR threshold table (fleet-level method, and the honest version is that this pass could not build it)
+
+**What it is.** One machine-readable row per jurisdiction: escalation interval, minimum audible duration,
+speed/door/ignition preconditions, suppression rules, scope exemptions, and a citation to the clause that
+sets each number — UN R16 Annex 17 · FMVSS 208 · GB 14166-2024 §6.4.1.2–6.4.1.3 · AIS-145 · Latin NCAP
+SA v2.0.1.
+
+**Why it is the highest-value artefact on the plane.** It is the only missing piece between a finished
+permissive substrate and a conformant implementation (`§670`), it is region-independent, it is small, and
+**nobody has it** — not as open source, not as a product, not inside VSS (`grep` for
+`chime|duration|audible|second` over `Seat.vspec` returns **0**).
+
+**Why this pass did not build it.** 🔴 **Every primary register holding the numbers is allowlist-refused
+from this session, under both `curl` and `WebFetch`** (`G1153-1`). Writing the table from secondary
+sources would produce a **citable-looking artefact whose numbers nobody checked** — the precise failure
+mode this KB has spent eleven passes learning to name. **It is specified here and left unbuilt, on
+purpose.**
+
+### Falsifiable, for whoever has the access
+
+Build the table for **two** jurisdictions from primary text and compare the escalation intervals.
+
+- **If the intervals differ**, the table is load-bearing: a single implementation cannot satisfy both and
+  the timing layer must be **parameterised per market** — which makes `P67` step 3 a product, not a
+  constant.
+- **If they agree**, the duty is globally uniform in its numbers and differs only in scope and date, in
+  which case the table collapses to a **scope matrix** and `P67` ships one hard-coded timing profile.
+
+📌 **Control, named in advance:** check **GB 14166-2024 against UN R16**. China's standard is widely
+described as R16-aligned, so if *those two* disagree on an interval, alignment claims on this plane cannot
+be trusted anywhere and every "transposed from R16" sentence in this KB needs auditing.
+
+⚠️ **Mine declared:** the author of this pattern never read a single one of those five documents. Every
+clause number above came from a secondary source and **the clause numbers themselves may be wrong.**
