@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🧩 Composition patterns — Automotive
@@ -7276,4 +7276,109 @@ classify autonomous vehicles as **high-risk AI systems**. Declared gaps.
 
 **Boundary, unchanged across P62–P65 and consistent with pase 19 and education's pass 19:**
 **the agent computes, assembles and recommends; the accountable human issues.**
+
+
+## P66 🆕 — The concept-stage pedestrian head-protection surrogate (Global, and every component is named and licence-verified)
+
+**The problem.** A full R127 / GTR 9 headform matrix is dozens of impact points, each an explicit FE
+run. At concept stage, when the hood surface is still moving, nobody can afford that cycle — so the
+pedestrian box gets guessed, and in **LATAM it is `worst-box-wins`**, meaning one bad guess caps the
+vehicle's whole star rating (`N502`).
+
+**The wiring. Every repo below was `ls-remote`-probed (`rc=0`) and had its licence byte-read this
+pass; digests are in `repos/foundations.md` Layer AN.**
+
+```
+   hood surface mesh (client CAD)
+        │
+        ▼
+ [1] TEST-POINT GRID GENERATOR          ← 🔴 DOES NOT EXIST. Build this. See §663.
+        │   WAD contours, bonnet leading-edge + side reference lines,
+        │   100 mm cells, child/adult zone assignment
+        ▼
+ [2] DOE DRIVER  ──────────────────▶ OpenCourant (AGPL-3.0, 481★)
+        │   HoussemMouradi/OpenRadioss2PhysicsNeMo (MIT)        ← separate PROCESS
+        │   varies thickness + impact position
+        ▼
+ [3] RESULT BRIDGE   Vortex-CAE/Vortex-Radioss (MPL-2.0, 40★)
+        │   ANIM ──▶ d3plot                                     ← FILE boundary
+        ▼
+ [4] SURROGATE       NVIDIA/physicsnemo (Apache-2.0, 4,442★)
+        │   examples/structural_mechanics/crash
+        ▼
+ [5] INJURY SCORING  vsk1729/crashmetrics (MIT, 5★)
+        │   HIC15 per point; Euro NCAP AND Bharat NCAP scoring
+        ▼
+ [6] ORCHESTRATION   ManojMalavkar/Crash-Analyst_mAgent (MIT, 2★)
+            ANSAApiAgent · PyDynaAgent · ModelCheckAgent · HPCOrchestrator
+```
+
+🔑 **The licence boundary is the whole reason this composes.** `OpenCourant` is **AGPL-3.0**, so it is
+never linked and never embedded: it runs as a **separate process** and the permissive layer reads its
+**ANIM / `d3plot` output files** (`N503`). ⇒ **the client's deliverable — stages [1], [4], [5], [6] —
+stays MIT/Apache-2.0 and carries no network copyleft.** 📌 **This is a cleaner boundary than the one
+`education` recommended for its copyleft ERP problem (LTI 1.3 / xAPI out of a GPL tree), because here
+the interchange format is the engine's OWN NATIVE OUTPUT rather than an interoperability bolt-on.**
+
+🥇 **Stage [1] is the billable gap and it is small.** `pedestrian impact test points` → **0** repos.
+`bonnet leading edge reference line` → **0**. `WAD1000 WAD2100` → **0**. It is **pure computational
+geometry on a surface mesh**: no solver licence, no human body model, no paid standard, no
+proprietary data — the regulation's text is public. **A few hundred lines of permissive Python that
+nobody has written.** ⚠️ **Read the WAD figures off R127 itself before implementing: this pass could
+NOT byte-read the regulation (`G1152-1`), so the 1000/1500/1700/2100 mm contours and the 100 mm cell
+size are `[MEMORY]` + secondary.**
+
+🟢 **Stages [2]–[4] are already built and two days old** —
+`OpenRadioss2PhysicsNeMo` (MIT, pushed 2026-12-22) does exactly this for a **bumper beam**, with a
+**131-run** dataset on Hugging Face. ⇒ **the port is "swap the bumper-beam deck for a hood deck and
+the pole for a headform", not a research project.**
+
+⚠️ **Stated assumptions, not claims.** (a) The client's bottleneck is **cycle time at concept stage**,
+not solver accuracy — ask this in discovery before proposing. (b) ANSA and META are **commercial**;
+stage [6] assumes the client already licenses them. (c) **Nothing here was executed** (`G66-7`).
+(d) A surrogate trained on bumper-beam DOE is **not** evidence for a hood; the retraining is real work.
+🔴 **And the hard boundary: a surrogate is NEVER the approval dossier.** In EMEA/APAC this plane is a
+**binding type approval** — only physical tests at an accredited facility approve a vehicle. The
+surrogate's job is to make the physical test **pass the first time**.
+
+## P685 🆕 — The dual-altitude regulatory census (fleet-level method, falsifiable, with its instrument committed)
+
+**The defect it fixes.** The standing brief asks for one regional leg per region
+(`AI {industry} {region} {year} adoption regulation players`). **`education` measured that this
+returns a FALSE ZERO whenever the region does not legislate at the altitude the question assumes**
+(`111-L3`). This pass converts that observation into a protocol and tests it in a second industry.
+
+**The recipe.**
+
+1. For each of the canonical five regions, ask the plane's regulatory question **twice**: once at the
+   altitude the brief implies (region-as-bloc, or nation), once at **the altitude at which that region
+   actually legislates this legal domain**.
+2. Record **both counts**, never only the larger.
+3. **Attach the reason to every zero.** A zero with a statute, a missing legislature or a named
+   non-binding instrument beside it is a finding; a bare zero is an unfinished measurement (`N500`).
+4. Name a **negative control** in advance — a case where the "correct" altitude must NOT produce an
+   obligation — and report whether it held.
+5. Commit the counts as **code with assertions**, so the claim is falsifiable later:
+   `compose/code/p1152-altitude-gate/altitude_gate.py` + `altitude_gate_test.py`
+   (8 assertions, **PASS**; run with `python3 -I`, which strips the script's own directory from
+   `sys.path`, so the test reinserts it from `__file__`).
+
+**Measured result, automotive pedestrian impact protection:**
+
+| Region | Brief's altitude | Actual altitude | Shift | Why the low count is what it is |
+|---|---|---|---|---|
+| **North America** | state → **0** | federal → **2** | **+2** | 49 U.S.C. §30103(b)(1) **preempts** state standards |
+| **EMEA** | national → **1** | supranational → **2** | **+1** | UN/EU legislates; national altitude finds *divergence* (UK has not adopted GSR2) |
+| **APAC** | bloc → **0** | national → **2** | **+2** | **no APAC-wide legislature exists** — the bloc question is malformed |
+| **LATAM** | bloc → **1** | national → **1** | **+0** | the honest negative result: altitude bought nothing here |
+
+**Verdict: `STRUCTURAL`** (moved in 3 of 4). **Negative control: HELD** — state altitude produced no
+fake US obligation, it produced the preemption statute.
+
+🥇 **But the remedy is NOT "ask lower", which is what `111-L3` as written implies.** Education found US
+*education* at **state** altitude; automotive *safety* is **federal with states barred**. ⇒ **the
+productive altitude is a property of the (region × legal DOMAIN) pair** (`N499`). 🔑 **So the protocol
+cannot ship as a fixed altitude table. Step 1 must be answered per domain, and the cheapest way to
+answer it is to ask "which body is empowered to legislate THIS, and is any other body preempted?"
+before asking what the rule says.**
 

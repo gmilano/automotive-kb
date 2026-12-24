@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏗️ Foundational repos — Automotive
@@ -3904,3 +3904,59 @@ procedure**: the microphone geometry, the run-up, the window, the pass criterion
 itself is priced in CHF and `unece.org` is DNS-dead from here (`§215`), so the gate on this layer
 is the **paid-standard** gate recorded at pase 36 (1 385 SEK for the eCall encoding) — a
 **recurrence**, not a seventeenth gate type. **Sixteen types stands.**
+
+## 🚶 Layer AN — the **explicit crash-solver & injury-evidence** substrate (added 2026-12-24, forty-fifth pass, pase 55)
+
+The substrate under the pedestrian impact-protection plane (`agents/top.md` `§660`–`§662`). Unlike
+most layers in this file, **this one is not thin — it is large, industrial and almost entirely
+copyleft.** Every licence below was **byte-read** from `raw.githubusercontent.com` and adjudicated
+on **operative grant text**; every URL probed with **`git ls-remote`** (`rc=0` = live).
+
+| Repo | Licence (byte-read) | Bytes | `sha256_12` | ★ | Pushed | `rc` | Role in the layer |
+|---|---|---|---|---|---|---|---|
+| [`OpenCourant/OpenCourant`](https://github.com/OpenCourant/OpenCourant) | **AGPL-3.0** | 34,283 | `ad858d53cae0` | **481** | 2026-11-19 | 0 | 🥇 **the solver.** Explicit FE for crash, impact and explosion. Material laws, element formulations, contact interfaces, ALE and SPH, SMP + MPI, Linux x86-64/arm64 + Windows, regression-gated releases, SIF and multi-arch containers |
+| [`gabrielrussell/OpenRadioss`](https://github.com/gabrielrussell/OpenRadioss) | **AGPL-3.0** | 34,283 | `ad858d53cae0` | 58 | 2026-10-01 | 0 | the same code base under its **discontinued** name — **byte-identical licence digest** to the row above |
+| [`alekssadowski95/OpenRadioss-WebGUI`](https://github.com/alekssadowski95/OpenRadioss-WebGUI) | **AGPL-3.0** | 34,523 | `8486a10c4393` | 33 | 2025-07-23 | 0 | browser front end + interactive 3D viewer over the solver |
+| [`Vortex-CAE/Vortex-Radioss`](https://github.com/Vortex-CAE/Vortex-Radioss) | **MPL-2.0** | 16,725 | `1f256ecad192` | 40 | 2026-06-12 | 0 | 🥇 **the format bridge.** Python library for Radioss/OpenCourant result files; converts **ANIM → `d3plot`** |
+| [`NVIDIA/physicsnemo`](https://github.com/NVIDIA/physicsnemo) | **Apache-2.0** | 11,439 | `f61860412788` | **4,442** | **2026-12-23** | 0 | 🥇 **the physics-AI framework**, and it ships a `structural_mechanics/crash` example — the surrogate-model layer |
+| [`HoussemMouradi/OpenRadioss2PhysicsNeMo`](https://github.com/HoussemMouradi/OpenRadioss2PhysicsNeMo) | **MIT** | 1,072 | `e5f773453034` | 28 | **2026-12-22** | 0 | the wiring between the two rows above, with a **131-run** dataset published on Hugging Face |
+| [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics) | **MIT** | 1,082 | `170531d4de44` | 5 | 2026-11-30 | 0 | **Euro NCAP + Bharat NCAP** scoring, HIC/Nij/BrIC, `*MAT_024` readers |
+| [`awoimbee/d3plot-reader`](https://github.com/awoimbee/d3plot-reader) | **MIT** | 837 | `450dbcf64df8` | 0 | 2025-11-16 | 0 | `d3plot` reader in Rust with Python bindings |
+| [`Mohamedelrefaie/CarCrashNet`](https://github.com/Mohamedelrefaie/CarCrashNet) | 🔴 **none**, verified absent on **8 paths** (`main`+`master` × 4 filenames) | — | — | 41 | 2026-08-03 | 0 | large-scale dataset + hierarchical neural solver for data-driven structural crash simulation. ⛔ **41★ and no licence — unusable as a base** |
+| [`pmquang87/vtk_to_d3plot_converter`](https://github.com/pmquang87/vtk_to_d3plot_converter) | 🔴 **none** on 8 paths | — | — | 0 | 2026-10-11 | 0 | VTK time series → `d3plot`, built on `lasso-python` |
+| [`XinWang-HNU/lsdyna_Keywords_parser`](https://github.com/XinWang-HNU/lsdyna_Keywords_parser) | 🔴 **API claims `CC0-1.0`; NO licence file on 8 paths** | — | — | 0 | 2023-04-10 | 0 | Python parser for 3D objects in LS-DYNA key files. **See `§659`** |
+
+**Eleven rows, every one a real repository, nine with a licence established in bytes and two
+(plus one disputed) with the absence established on eight paths each.**
+
+### 🥇 The layer's shape, and the one law it confirms for the third industry running
+
+📌 **Every AGPL row in the table is an ENGINE and every MIT row is a WRAPPER.** The solver, its GUI
+and the data-driven solver are copyleft or unlicensed; the bridges, readers and scoring libraries are
+MIT. 🥇 **`education` published this as `111-L4` (permissive = horizontal, copyleft = vertical) and
+this KB's `intel/trends.md` already held it for diagnostics-vs-V2X. Third industry, same shape.**
+
+🔑 **And on this layer the escape hatch is already built, which is what makes it buildable:** the
+boundary between the copyleft engine and the permissive layer is a **published file format** — ANIM
+and `d3plot`. The AGPL solver runs as a **separate process**, writes a result file, and the MIT layer
+**reads the file**. ⇒ **no linking, no derived work, no AGPL network clause on the client's product.**
+📌 **This is the cleanest copyleft boundary in this KB**, and it beats education's recommendation
+(LTI 1.3 / xAPI out of a GPL tree) because here the format is the solver's *native output*, not an
+interoperability bolt-on.
+
+### 🔴 `§663` — the substrate that is missing, and it is a geometry problem
+
+**There is no open implementation of the R127 / GTR 9 bonnet TEST-POINT GRID.** Measured:
+`pedestrian impact test points` → **0**; `bonnet leading edge reference line` → **0**;
+`WAD1000 WAD2100` → **0**; `vehicle hood surface mesh grid` → **0**; `wrap around distance` → **6,
+and 0 of 6 on-function** (see `repos/trending.md` `#414`).
+
+📌 **This is the most tractable absence this KB has recorded.** The grid is **pure computational
+geometry on a surface mesh** — wrap-around-distance contours at 1000/1500/1700/2100 mm, the bonnet
+leading-edge and side reference lines, the 100 mm cell layout, child/adult zone assignment. It needs
+**no proprietary data, no solver licence, no human body model and no paid standard to build** — only
+the regulation's text, which is public. ⚠️ **Caveat stated rather than buried: the regulation text
+itself could not be byte-read from this session (`unece.org` refused), so the exact figures above
+are `[MEMORY]` + secondary and MUST be read off R127 before any implementation.**
+🔑 **Everything else on this plane is either a 23 MB copyleft model or a 4,442★ framework. The grid
+is a few hundred lines of permissive Python that nobody has written.**

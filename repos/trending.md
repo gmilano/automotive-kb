@@ -1,13 +1,76 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Trending repos — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-24 (forty-fifth pass, pase 55 / `p1152`) — **the noise census finds a SIXTH mechanism, SUBSTRING-OF-THE-DOMAIN-NOUN, and it is the first one the corpus inflicts on ITSELF: `HIC` is unsearchable in an automotive KB because it hides inside `vehicle`, and `ISA` hides inside this KB's own editorial idiom**. Series **`#413`–`#419`**, every head row read
+
+Mechanisms recorded by this census so far: **homograph** (`pase 51`), **prefix** (`pase 51`),
+**domain collision** (`pase 50`), **attachment ambiguity** (`pase 52`), **morpheme re-segmentation**
+(`pase 53`), **ecosystem capture** (`pase 54`). 🥇 **This pass adds the sixth — and unlike all six
+predecessors, its collisions are not with English at large but with the CORPUS ITSELF.**
+
+| # | Token | Rows | On-function | Mechanism | Head row actually read |
+|---|---|---|---|---|---|
+| `#413` | **`HIC`** *(in-corpus)* | **3,962** case-insensitive / **16** word-bounded | **16 of 3,962** = **0.4 %** | 🥇 **SUBSTRING-OF-THE-DOMAIN-NOUN** | carriers: **`vehicle` 1,790**, **`which` 1,437**, **`vehicles` 555** |
+| `#414` | `wrap around distance` | **6** | **0 of 6** | 🥇 **COMPOSITIONAL EVERYDAY-WORD** | `vict0rsch/pytorch-fid-wrapper` (Apache-2.0, 17★) — a *wrapper* around Fréchet Inception Distance |
+| `#415` | `PIPER child model` | **1** | **0 of 1** | **ecosystem capture** (2nd instance) | `BradleyRL/teacompano-voices` — offline **Piper ONNX** Spanish child *voice* models |
+| `#416` | `headform impact` | **1** | **0 of 1** | **domain adjacency** | `darios93/helmet-imu-dtw` — head angular velocity from a **helmet**-mounted IMU |
+| `#417` | `head injury criterion HIC` | **4** | **2 of 4** | **acronym homograph** | `ethansmiller/HIC_Design_RLC_Circuit_analysis_-_Emergency_Room_Modeling_Using_Python` — an **RLC circuit** / emergency-room model |
+| `#418` | **`ISA`** *(in-corpus)* | **601** case-insensitive / **101** word-bounded | **101 of 601** = **16.8 %** | 🥇 **SUBSTRING-OF-THE-EDITORIAL-IDIOM** | carriers: **`disagree` 63**, **`customisable` 50**, **`organisation` 44**, **`disagreement` 42**, **`nuisance` 21** |
+| `#419` | `OpenRadioss` | **86** | n/a — the *canonical slug* is dead while the *token* is alive | **rename / discontinuation** | `OpenCourant/OpenCourant` (AGPL-3.0, **481★**) — the renamed continuation |
+
+### 🥇 `#413` and `#418` are the same mechanism at two different altitudes, and that is the finding
+
+**`HIC`** — the regulated quantity of this entire pass — returns **3,962** case-insensitive matches
+in this KB's own eight canonical files and only **16** word-bounded ones. The phantoms are not
+exotic: **`vehicle` (1,790)**, **`which` (1,437)**, **`vehicles` (555)**. 📌 **The token is
+unsearchable in an automotive corpus precisely BECAUSE the corpus is automotive — `HIC` is a
+substring of the domain's single most common noun.**
+
+**`ISA`** — Intelligent Speed Assistance, a mandated EU instrument — behaves the same way one layer
+up: **601 → 101**, and its carriers are **`disagree`, `disagreement`, `customisable`, `organisation`,
+`nuisance`**. 🥇 **Those are not automotive words. They are THIS FILE'S HOUSE STYLE** — a KB whose
+standing rule is *"where sources conflict, the conflict is shown rather than resolved"* writes
+`disagree` and `disagreement` constantly, and a KB about customising open platforms writes
+`customisable`. ⇒ **`#418` is a collision with the DOCUMENT'S OWN EDITORIAL IDIOM, not with its
+subject matter.**
+
+🔑 **For the fleet, and it is cheap to apply: any `grep` for a three-letter instrument acronym in any
+KB of this fleet is wrong by one to three orders of magnitude unless it is word-bounded.** `-w` or
+`\b` is not a refinement here; without it the number is not a measurement at all.
+📌 **This is the measured, general form of education's `110-A2`** (which found `grep -w 'MIT'` still
+wrong as a *licence* test): the word boundary is necessary for counting and still insufficient for
+adjudicating. **Necessary, not sufficient — both halves now have a measurement behind them.**
+
+### 🔵 `#414` — why a three-word regulatory term collides harder than a one-word one
+
+**`wrap around distance`** is the R127 measurement that defines where the headform test points sit —
+the contour measured along the vehicle's frontal profile. Every one of its **6** GitHub rows is
+software: a **wrapper** around an ML metric, a **signed distance field** around a knee tendon, a
+**k-d tree** wrapped in Flask, a toroidal **wrap-around L1** metric, a distance field wrapped around
+3D models. 📌 **Each of the three words is individually unambiguous; the COMPOUND is what collides,
+because `wrap`, `around` and `distance` are three of the highest-frequency nouns in software
+English.** ⇒ **distinct from a homograph (one token, two senses) and from `pase 53`'s morpheme
+re-segmentation (one token, two parses). This is a compound whose parts are clean and whose
+composition is not.** 🔵 **Contrast measured in the same breath: `intelligent speed assistance`
+spelled out returns 59 real repositories while `ISA speed limiter vehicle` returns 0** — the long
+unambiguous phrase is the precise instrument, the acronym is the trap.
+
+### 🔴 `#419` — a dead slug is not a dead project, and this is the second industry to prove it
+
+`OpenRadioss/OpenRadioss`, `openradioss/openradioss`, `Altair-Engineering/OpenRadioss` and
+`altair/OpenRadioss` **all return `git ls-remote rc=128`** — four guessed slugs, four misses — while
+the token `OpenRadioss` returns **86** repositories and the project is alive under a new name with
+**481★**. 📌 **`G111-3` replicating: the census still guesses slugs, and a guessed slug that fails is
+indistinguishable from an absent project unless the token is also counted.** 🟢 **Declared and NOT
+patched this pass; what WAS done is that no guessed URL was written — the four dead slugs appear
+nowhere in this KB except in this row, as controls.**
 ## 2026-12-23 (forty-fourth pass, pase 54 / `p1151`) — **the noise census finds a FIFTH mechanism, ECOSYSTEM CAPTURE, and measures the largest token collision in this KB's history: `ADB` at 44,547 rows with 0 of 6 on-function**
 
 | # | Token | Total | Head row (★) | On-function? | Mechanism |

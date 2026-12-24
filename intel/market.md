@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🗺️ Market map — Automotive
@@ -4955,6 +4955,49 @@ for Automotive Innovation pressing California to revise requirements **effective
 "technically unworkable" — **the same California instrument pase 38 could not name, still unnamed
 (carried forward).**
 
+
+### Update from pase 55 (`p1152`) — the pedestrian impact-protection plane: **the US regulates this by STAR RATING, not by STANDARD**
+
+🥇 **`§650` — THE LARGEST MARKET ON EARTH HAS NO IN-FORCE PEDESTRIAN HEAD-PROTECTION STANDARD, AND
+THE PROPOSAL TO CREATE ONE HAS BEEN PENDING SINCE 2024.** Measured this pass:
+
+| Instrument | Designation | Status | Date |
+|---|---|---|---|
+| Proposed FMVSS | **FMVSS No. 228** | **NPRM — NOT FINAL** | FR **2024-09-19**, doc **2024-20653**, docket **NHTSA-2024-0057** |
+| Consumer rating | **NCAP** crashworthiness pedestrian protection | **FINAL, in force** | final decision **Nov 2024**, applies from **MY2026** |
+
+📌 **The NPRM would adopt UN GTR No. 9 by incorporation by reference.** Comments closed
+**2024-11-18**. Proposed compliance date: **the first day of September two years following
+publication of any final rule**, with optional early compliance. ⚠️ **As of 2026-08-28 a
+safety-advocacy source reports no final rule, no timeline and no public explanation for the delay**
+— eight months after comments closed. 🔴 **SECONDARY SOURCE. `nhtsa.gov`, `federalregister.gov` and
+`public-inspection.federalregister.gov` are ALL refused by this session's network policy
+(`connect_rejected, HTTP 403`), so the NPRM PDF could not be byte-read (`G1152-1`).**
+
+🥇 **`§651` — THE COMMERCIAL CONSEQUENCE, AND IT INVERTS WHO BUYS.** Where a plane is governed by a
+**binding type-approval standard**, the buyer of a compliance tool is the **homologation**
+department and the deliverable is an approval dossier. Where it is governed by a **voluntary
+consumer rating**, the buyer is **marketing and product planning** and the deliverable is a **star
+score forecast**. 📌 **North America is the second kind.** The pitch is not "prove conformity"; it
+is **"tell me, at concept stage, what star rating this hood will score, before the tooling is
+cut."** That is a different sale, a different stakeholder and a different cadence — and it is the
+one engagement shape this KB had not previously distinguished on any plane.
+
+🔵 **Dual-altitude measurement (`55-P4`, the protocol education's `111-L3` nominated).** North
+America was asked at **both** altitudes this pass:
+
+| Altitude | Instruments found | Reading |
+|---|---|---|
+| **State** | **0** | 🟢 **an INFORMED zero** — **49 U.S.C. §30103(b)(1)** expressly preempts any state standard on the same aspect of performance unless identical to the federal one |
+| **Federal** | **2** | FMVSS 228 (proposed) + NCAP (final) |
+
+📌 **This is the designed counter-case to `education`'s finding.** Education measured that US
+education legislates at **state** altitude, so a national question returned a false zero. **US
+vehicle safety is the opposite: the state altitude is legally BARRED from producing anything.**
+⇒ **the productive altitude is a property of the (region × legal domain) PAIR, not of the region.**
+🟢 **The negative control education demanded HELD:** asking at state altitude did not manufacture a
+fake obligation — it returned the preemption statute that *explains* the zero. **A zero with a
+statute attached is a finding; a bare zero is not.**
 ### EMEA
 
 #### 🔋 Mandated REESS thermal propagation — EMEA (added 2026-12-18, thirty-sixth pass, pase 46)
@@ -6744,6 +6787,46 @@ guidance not duplicate existing type approval. Market estimates for automotive A
 than 3× (**~USD 6.2 bn in 2026 → 18.2 bn by 2031** against **~USD 18.8 bn in 2025 → ~75 bn by
 2032**) — **recorded as dispersion, not as a figure.**
 
+
+### Update from pase 55 (`p1152`) — the pedestrian impact-protection plane: **the only region where this plane is BINDING and CURRENT**
+
+🥇 **`§652` — EMEA IS THE REFERENCE JURISDICTION ON THIS PLANE, AND IT IS THE ONE THE OTHER THREE
+TRANSPOSE FROM.** Measured this pass:
+
+| Instrument | What it does | Status |
+|---|---|---|
+| **UN R127**, **04 series of amendments** | the pedestrian impact-protection type approval itself | adopted into EU law by **Regulation (EU) 2025/460**, March 2025 |
+| **Regulation (EU) 2019/2144** (**GSR2**) | the framework that makes R127 bite on new vehicles | in force, phased |
+| **UN R131** (AEBS, M2/M3/N2/N3) | also reaches pedestrian impact, on heavy vehicles | in force |
+
+📌 **GTR No. 9 is the global technical regulation; UN R127 is its UN-regulation vehicle; and
+R127 goes FURTHER than GTR 9** — a compliance guide read this pass states that a full R127
+programme adds **legform and pelvis tests that the US proposal does not carry over**. ⇒ **An OEM
+that clears FMVSS 228 as proposed has NOT cleared R127.** That delta is a billable gap analysis.
+
+⚠️ **Conflicting GSR2 dates, shown rather than resolved** (this file's standing rule): one trade
+source places the phase-two obligation for all new M1/N1 at **2026-07-07** and cyclist detection at
+**2026-09-01**; another places "additional pedestrian and cyclist AEB" in a **July 2026 phase
+three**. **Both are secondary.** 🔴 **`eur-lex.europa.eu` is refused by this session's network
+policy — `connect_rejected, HTTP 403` — so NO EU date in this section could be confirmed against
+the Official Journal (`G66-2`, now in its 13th pass and RE-DIAGNOSED below).**
+
+🥇 **`§653` — `G66-2` IS NOT WHAT THIS KB AND `education` HAVE BEEN CALLING IT.** For twelve passes
+the EU primary-source gap has been recorded as EUR-Lex being unreachable or "DNS-dead" (and this
+KB's `§215` says the same of `unece.org`). **Measured this pass: the proxy returns
+`connect_rejected, HTTP 403 — this session's network settings don't allow this host`.** ⇒ **It is
+an ALLOWLIST DENIAL, not a dead host and not a DNS failure.** 📌 **The difference is operational,
+not pedantic: a dead host might come back and is worth retrying; a policy denial will NEVER heal by
+retrying, at any hour, on any pass, and the remedy is a change to the session's network settings —
+not a different query, not a different URL, not more patience.** 🔑 **For the whole fleet: stop
+spending passes re-probing EUR-Lex, UNECE and the Federal Register. They are refused by
+configuration. Ask for the allowlist.**
+
+🔵 **Dual-altitude (`55-P4`).** Supranational altitude (UN/EU) → **2** instruments. National
+altitude → **1** finding, and it is a **divergence**: **the UK has not adopted GSR2**, though
+vehicles built to it are sold throughout Europe, and Northern Ireland follows EU type approval.
+⇒ on this plane EMEA's productive altitude is **supranational**, with national altitude useful only
+for finding *gaps in* the supranational rule. Shift: **+1**.
 ### APAC
 
 #### 🔋 Mandated REESS thermal propagation — APAC (added 2026-12-18, thirty-sixth pass, pase 46)
@@ -8487,6 +8570,45 @@ were a **USD 1.2 bn (2023)** vendor estimate and a 2028 outlook, neither reconci
 global bases above. Named players: Toyota, Honda, Hyundai, Denso, Baidu, Pony.ai. ⚠️ **Korea was
 not searched on this plane (`G1082-11`) — not "absent", not searched.**
 
+
+### Update from pase 55 (`p1152`) — the pedestrian impact-protection plane: **binding, national, and invisible to a regional question**
+
+🥇 **`§654` — CHINA MADE THIS PLANE MANDATORY AND THE KB HAD NEVER RECORDED IT.** Measured this
+pass:
+
+| Instrument | Designation | Status | Scope |
+|---|---|---|---|
+| China | **GB 24550-2024** — 《汽车对行人的碰撞保护》 *(Protection of motor vehicle for pedestrians in the event of a collision)* | **in force (现行)**, issued **2024-05-28** | **M1 and N1** |
+| India | **AIS-100** — protection of pedestrians and other vulnerable road users | implemented **in phases** | passenger vehicles |
+
+📌 **The Chinese instrument's significance is a STATUS CHANGE, not a new rule: `GB 24550-2024`
+replaces `GB/T 24550-2009` in full, and the `/T` is the whole story — it marks a RECOMMENDED
+standard. China moved pedestrian impact protection from recommended to MANDATORY.** A
+Library of Congress report predating the 2024 version records the 2009 text as a recommended
+standard being upgraded, and says the new version would reference the UNECE work. ⚠️ **Dates
+conflict and are shown, not resolved: the SAMR record and a standards reseller both give
+implementation 2025-01-01, while one regulatory newsletter states the mandatory standard comes
+into force 2026-06-01 "for foreign stakeholders".** 🔴 **Which date attaches to which approval
+class could not be resolved from the sources reachable here.**
+
+🔵 **India**: pedestrian protection is named alongside whiplash and child-restraint norms in a
+phased tightening, with **Bharat NCAP** as the rating layer. 🟢 **`vsk1729/crashmetrics` (MIT,
+verified in bytes this pass) scores BOTH Euro NCAP and Bharat NCAP** — the only artefact on this
+plane that already speaks an APAC rating dialect.
+
+🥇 **`§655` — THE APAC LEG AT BLOC ALTITUDE RETURNED ZERO AUTOMOTIVE INSTRUMENTS, AND THE ZERO IS
+STRUCTURAL.** Asked as a region, APAC returned only **general AI-governance** material — China's
+algorithm and generative-AI rules, Japan's AI Promotion Act (June 2025), Korea/Vietnam/Taiwan
+statutes — and **nothing on vehicle pedestrian protection**. 📌 **This is not a thin result, it is
+a category error: there is no APAC-wide legislature, so the bloc has NO altitude at which a vehicle
+standard could exist.** Asked by country, the same plane returned **two binding national
+standards**. Shift: **+2**. ⇒ **`55-P4` confirmed in its sharpest form here: for APAC the regional
+question is not merely less productive, it is MALFORMED.**
+
+🔴 **Declared gap `G1152-2`:** `GB 24550-2024` was read only through secondary aggregators and the
+SAMR catalogue record. `openstd.samr.gov.cn` and `std.samr.gov.cn` were **not** probed for byte
+access this pass, and `chinesestandard.net` sells the text. **No clause of the Chinese standard is
+quoted in this KB, and none should be, until the text is read.**
 ### LATAM
 
 #### 🔋 Mandated REESS thermal propagation — LATAM (added 2026-12-18, thirty-sixth pass, pase 46)
@@ -10336,6 +10458,40 @@ scaling AI in the region's automakers.
 any of the nine on-plane hits or the six substrate bases. **Stated as a measurement of the census I
 ran, not as a claim about the region's capability.**
 
+
+### Update from pase 55 (`p1152`) — the pedestrian impact-protection plane: **a voluntary rating in force and a binding rule that never arrived**
+
+🥇 **`§656` — LATAM'S PEDESTRIAN PROTECTION IS REAL, CURRENT AND NOT LAW.** Measured this pass:
+
+| Instrument | What it is | Status |
+|---|---|---|
+| **Latin NCAP 2026–2029 protocol** | pedestrian / VRU passive-safety assessment, requirements **raised** vs the prior protocol | **in force 2026-01-01**, runs to **end 2029** |
+| **CONTRAN Resolution No. 717/2017** (Brazil) | placed pedestrian protection on a **schedule of technical studies** | **NOT a binding requirement** |
+
+📌 **Nine years after CONTRAN put pedestrian protection on a studies timetable, the studies are
+still the instrument.** The thing that actually moves a LATAM OEM's hood design is a **voluntary,
+independent star rating**, not a type approval. 🔵 A Portuguese-language explainer read this pass
+states the 2026 protocol also requires **AEB to detect pedestrians at night and cyclists**;
+⚠️ secondary, and it should be checked against Latin NCAP's own protocol PDF.
+
+🔵 **Latin NCAP's scoring shape is itself the commercial lever, and it is unusual:** the assessment
+is a set of boxes and **the weakest area sets the final rating** — the worst-scoring area defines
+the car's grade. ⇒ **pedestrian protection cannot be traded off against occupant performance the
+way a weighted-sum rating would allow.** 📌 **For an OEM one bad box caps the whole star count, so
+the marginal value of fixing the pedestrian box is discontinuous — and that is exactly the
+calculation a concept-stage surrogate model is for (`P66`).**
+
+🔵 **Dual-altitude (`55-P4`).** LATAM was asked at bloc altitude (**1**: Latin NCAP) and at national
+altitude (**1**: CONTRAN 717/2017). **Shift: +0 — the only region of the four where altitude
+changed nothing.** 📌 **Recorded because it is the honest negative result inside a confirmed
+protocol: the altitude correction is worth running everywhere, and in one region of four it buys
+nothing.** ⚠️ **Mine declared, inherited from `education`'s nomination and NOT cleared: only Brazil
+was probed at national altitude. Argentina, Colombia, Chile, Peru and Mexico were NOT, so the LATAM
+national count could move in either direction (`G66-8`, still open).**
+
+🔴 **A 2026 CONTRAN resolution requiring AEB on all cars made in Brazil from 2029 appears in ONE
+market-research report citing Brazilian press from June 2026. It could not be confirmed against the
+official text and is recorded here as UNVERIFIED, not as a date.**
 ### Global
 
 #### 🛣️ Mandated automated lane keeping (ALKS) — Global (added 2026-12-17, thirty-fifth pass, pase 45)
@@ -12276,6 +12432,82 @@ in this pass is a zero of OPEN supply.**
 `NOASSERTION`, 758★ and 380★). Two file reads; each is directly a table row, and given `§194` either
 could be another non-commercial surprise.
 
+
+### Update from pase 55 (`p1152`) — the pedestrian impact-protection plane: **the open-source supply, and the layer where it stops**
+
+🥇 **`§657` — THE SOLVER LAYER OF CRASH SIMULATION IS OPEN, LARGE AND COPYLEFT; THE PERMISSIVE
+LAYER IS EVERYTHING WRAPPED AROUND IT.** Every licence below was **byte-read** from
+`raw.githubusercontent.com` and adjudicated on **operative grant text**, never on the token `MIT`
+(`110-L1`) and never on byte size against canonical (`111-G3`). Every URL was probed with
+**`git ls-remote`**, never with `curl -sI` (`111-L1`).
+
+| Layer | Repo | Licence (byte-read) | Bytes | `sha256_12` | ★ | Pushed |
+|---|---|---|---|---|---|---|
+| **Solver** | [`OpenCourant/OpenCourant`](https://github.com/OpenCourant/OpenCourant) | **AGPL-3.0** | 34,283 | `ad858d53cae0` | 481 | 2026-11-19 |
+| **Solver (predecessor name)** | [`gabrielrussell/OpenRadioss`](https://github.com/gabrielrussell/OpenRadioss) | **AGPL-3.0** | 34,283 | `ad858d53cae0` | 58 | 2026-10-01 |
+| **Solver GUI** | [`alekssadowski95/OpenRadioss-WebGUI`](https://github.com/alekssadowski95/OpenRadioss-WebGUI) | **AGPL-3.0** | 34,523 | `8486a10c4393` | 33 | 2025-07-23 |
+| **Results I/O** | [`Vortex-CAE/Vortex-Radioss`](https://github.com/Vortex-CAE/Vortex-Radioss) | **MPL-2.0** | 16,725 | `1f256ecad192` | 40 | 2026-06-12 |
+| **Physics-AI framework** | [`NVIDIA/physicsnemo`](https://github.com/NVIDIA/physicsnemo) | **Apache-2.0** | 11,439 | `f61860412788` | **4,442** | **2026-12-23** |
+| **Solver→ML bridge** | [`HoussemMouradi/OpenRadioss2PhysicsNeMo`](https://github.com/HoussemMouradi/OpenRadioss2PhysicsNeMo) | **MIT** | 1,072 | `e5f773453034` | 28 | **2026-12-22** |
+| **Agent orchestration** | [`ManojMalavkar/Crash-Analyst_mAgent`](https://github.com/ManojMalavkar/Crash-Analyst_mAgent) | **MIT** | 1,070 | `4264f4ab5a4c` | 2 | 2026-09-14 |
+| **Injury arithmetic** | [`vsk1729/crashmetrics`](https://github.com/vsk1729/crashmetrics) | **MIT** | 1,082 | `170531d4de44` | 5 | 2026-11-30 |
+| **Results I/O** | [`awoimbee/d3plot-reader`](https://github.com/awoimbee/d3plot-reader) | **MIT** | 837 | `450dbcf64df8` | 0 | 2025-11-16 |
+
+📌 **Read the licence column against the layer column: every AGPL row is an ENGINE and every MIT row
+is a WRAPPER.** 🥇 **This is the third consecutive industry in which that split reproduces** —
+`education` published it as `111-L4` (permissive = horizontal, copyleft = vertical), and this KB's
+own `intel/trends.md` already recorded it for diagnostics vs V2X. **Three industries, one shape:
+what is permissive is the integration surface; what is copyleft is the domain asset.**
+🔑 **Planning consequence, unchanged and now thrice-confirmed: build the permissive layer ON TOP of
+a copyleft engine and cross the boundary by FILE FORMAT and PROCESS, never by linking.** On this
+plane the boundary is already standardised — the `d3plot` / ANIM result file — so the AGPL solver
+runs as a **separate process** and the permissive layer reads its **output files**.
+
+🥇 **`§658` — "OPENRADIOSS" IS DISCONTINUED, AND ANY ENGAGEMENT CITING IT IS CITING A DEAD PROJECT.**
+Not inferred — **stated by both projects in their own READMEs**, read this pass:
+`OpenRadioss2PhysicsNeMo` says *"OpenRadioss has been discontinued. OpenCourant is the community
+continuation of the project"*, and `OpenCourant`'s README says it *"is the community continuation of
+OpenRadioss, carrying forward a code base with decades of engineering behind it — licensed under the
+GNU AGPL v3"*. 🟢 **Corroborated in bytes BEFORE the READMEs were read: the two AGPL-3.0 licence
+files are byte-identical — same 34,283 B, same `sha256_12 ad858d53cae0`.**
+🔴 **And the canonical upstream slug is GONE: `OpenRadioss/OpenRadioss`, `openradioss/openradioss`,
+`Altair-Engineering/OpenRadioss` and `altair/OpenRadioss` ALL return `ls-remote rc=128`.** 📌 **Four
+guessed slugs, four misses — this is `G111-3` (the census guesses slugs) replicating in a second
+industry, and it is why NONE of those four URLs appears anywhere in this KB.** 🔑 **The rule that
+saved it: a dead `ls-remote` is NOT evidence of absence — the token `OpenRadioss` returns 86
+repositories. Absence of a slug and absence of a project are different measurements.**
+
+🥇 **`§659` — GITHUB'S OWN LICENCE FIELD IS WRONG TWICE ON THIS PLANE, BOTH TIMES TOWARD PERMISSION.**
+
+1. [`LegenDaVinci/vivaplus-50m-cockpit-frontal`](https://github.com/LegenDaVinci/vivaplus-50m-cockpit-frontal)
+   — **API reports `Apache-2.0`. The payload is `LGPL-3.0`.** Root `LICENSE` is genuinely
+   Apache-2.0 (11,357 B, `sha256_12 c71d239df917`) but covers **only the work added in this repo**;
+   the vendored **VIVA+ v2.0.1 human body model** carries `vivaplus/LICENSE.md` = **LGPL-3.0**
+   (7,651 B, `sha256_12 da7eabb7bafd`, "GNU LESSER GENERAL PUBLIC" ×6). The repo is 23,866 KB — the
+   model is really in there.
+2. [`XinWang-HNU/lsdyna_Keywords_parser`](https://github.com/XinWang-HNU/lsdyna_Keywords_parser)
+   — **API reports `CC0-1.0`. No licence file exists** at `main` or `master` × `LICENSE`,
+   `LICENSE.md`, `LICENSE.txt`, `COPYING` — eight paths, all 404.
+
+📌 **The mechanism is the same both times: GitHub adjudicates the ROOT licence file and attributes it
+to the WHOLE repository.** ⇒ **For any repo that VENDORS a copyleft asset, the API's permissive badge
+is structurally wrong, and it is wrong in the direction that gets a client sued.** 🔑 **This is the
+second industry to measure it — `education` found exactly this on `Flowise` (`Apache-2.0` root,
+commercial licence under `packages/server/src/enterprise/`). It is now a LAW of the fleet's method,
+not an anecdote: never accept `license.spdx_id` for a repository that ships someone else's model,
+dataset or solver.**
+
+🔵 **`55-P5` CONFIRMED — there is no permissive human body model.** `THUMS human body model`,
+`GHBMC` and `open human body model finite element` each return **0** repositories. The only openly
+licensed family is academic (**VIVA+**, Chalmers), and it is **LGPL-3.0**. ⇒ **the permissive tier
+on this plane is confined to post-processing arithmetic and orchestration; the MODEL is never
+permissive.** 17th layer-split confirmation.
+
+🔴 **Unverified but on-plane, recorded without a licence claim:** `arxiv.org/abs/2612.13080`,
+*"False-Green-Aware AI Triage for Pedestrian Head-Protection CAE in Early Vehicle Design"*,
+surfaced in the LATAM leg. **`arxiv.org` is refused by this session's network policy, so the
+abstract, authors, affiliation, code availability and licence are ALL unread.** It is listed as a
+pointer, **not as a finding**, and no table row was written for it (`G1152-3`).
 ## Globant positioning
 
 - **Lead with compliance in EMEA, validation in North America, jurisdictional complexity in APAC, and
@@ -12534,3 +12766,46 @@ Stated explicitly, because an informed gap is information and silence looks exac
 Market-size numbers come from commercial research marketing pages and are estimates. Regulatory dates should be
 confirmed against primary sources (Official Journal, EUR-Lex, UNECE, Federal Register, Diário Oficial, DOF) before
 client use — the ⚠️ and 🔴 markers above flag the ones this pass could not verify.*
+
+---
+
+## 🚶 Addendum — pase 55 (`p1152`), 2026-12-24: market size, regional pointer, citability
+
+### Market size on this plane — **no number is offered, and that is the finding**
+
+🔴 **This pass located NO market-size figure specific to pedestrian impact-protection compliance
+tooling.** The automotive-AI figures that surfaced are the usual irreconcilable set — **USD 20.31 bn
+in 2026 → USD 60.43 bn by 2032** from one commercial source against **~USD 5.8 bn in 2026** from
+another, **an order-of-magnitude disagreement for the same year** — and none of them decomposes to
+this plane. 🟢 **PwC's investment figures are the most usable number in the sweep because they count
+announcements rather than modelling a market: over USD 80 bn in automotive AI announced 2021–2025,
+with nearly USD 30 bn more committed in early 2026.** ⚠️ Still a consultancy count, still not this
+plane. 📌 **This file's standing rule holds: use ranges and name the source, or use no number. The
+adoption and regulation facts in this addendum are far more trustworthy than any market size in it.**
+
+### Regional pointer — where an engagement on this plane is best served
+
+| Region | Instrument class | Buyer | Deliverable | Readiness |
+|---|---|---|---|---|
+| **EMEA** | binding type approval (UN R127 04-series, Reg (EU) 2025/460) | homologation | approval dossier + GTR 9 ↔ R127 delta analysis | 🟢 **highest — the rule is current, binding and transposed from** |
+| **APAC** | binding national standards (GB 24550-2024; AIS-100) | homologation / certification | per-country conformance matrix | 🟢 **high, but China's text is unread (`G1152-2`)** |
+| **North America** | voluntary rating (NCAP MY2026); **FMVSS 228 proposed, not final** | marketing / product planning | concept-stage star forecast | 🟡 **high commercially, with a pending-rule watch item** |
+| **LATAM** | voluntary rating (Latin NCAP 2026–2029) | marketing / product planning | star forecast, **`worst-box-wins` sensitivity** | 🟡 **discontinuous value makes the ROI case easiest to state here** |
+| **Global** | — | — | the **test-point grid generator** (`§663`, `P66` stage [1]) | 🥇 **region-independent, and nobody has built it** |
+
+### Citability and gaps
+
+🟢 **Citable without reservation:** every repository row in this pass (URL `ls-remote`-probed `rc=0`,
+licence byte-read from `raw.githubusercontent.com`, digest recorded), and every GitHub row count
+(`gh api -X GET search/repositories`, re-measured this pass, not inherited).
+
+🔴 **NOT citable to a client without re-verification:** **every regulatory date in this addendum.**
+`nhtsa.gov`, `federalregister.gov`, `eur-lex.europa.eu`, `unece.org`, `globalautoregs.com` and
+`arxiv.org` are **all refused by this session's network policy** (`connect_rejected, HTTP 403`), so
+FMVSS 228's status, the EU 2025/460 adoption, the GB 24550-2024 implementation date and the Latin
+NCAP protocol dates rest on **secondary sources only** (`G1152-1`). ⚠️ **Confirm against the Federal
+Register, the Official Journal, SAMR and Latin NCAP's own protocol PDF before any client use.**
+
+📌 **`G1152-1` also re-diagnoses a gap this fleet has carried for thirteen passes: the cause is an
+ALLOWLIST DENIAL, not a dead or DNS-failing host. Retrying will never clear it. The remedy is a
+change to the session's network settings.**

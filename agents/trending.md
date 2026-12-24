@@ -1,13 +1,113 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📈 Trending AI agents & models — Automotive
 
 > **APPEND-ONLY.** Newest dated section on top; history preserved below. Never rewrite earlier sections.
 
+## 2026-12-24 (forty-fifth pass, pase 55 / `p1152`) — **`pase 54` told this pass to invert its prior and expect permissive supply to EXIST. It does — abundantly — but NOT on the regulated quantity, and the two findings are not in conflict: regulatory tokens found the zero, engineering-workflow tokens found the supply**
+
+🥇🥇🥇 **[`ManojMalavkar/Crash-Analyst_mAgent`](https://github.com/ManojMalavkar/Crash-Analyst_mAgent) — MIT, 2★, pushed 2026-09-14, `git ls-remote` ALIVE (`rc=0`), licence byte-read (1,070 B, `sha256_12 4264f4ab5a4c`, operative grant phrase "Permission is hereby granted, free of charge" ×1).** It
+is a **multi-agent** CAE safety platform — the README titles it *SafetyAgent* — automating the whole
+crash workflow: **ANSA pre-processing → LS-DYNA solve → META post-processing → HPC orchestration**,
+with named sub-agents (`ANSAApiAgent`, `PyDynaAgent`, `ModelCheckAgent`, `HPCOrchestrator`).
+📌 **It is the first artefact in this KB that is an agent system sitting on the crash-CAE toolchain
+rather than on a vehicle, a bench or a register.**
+
+🥇🥇 **The week's second find is two days old and it is the one with legs.**
+[`HoussemMouradi/OpenRadioss2PhysicsNeMo`](https://github.com/HoussemMouradi/OpenRadioss2PhysicsNeMo)
+— **MIT** (1,072 B, `sha256_12 e5f773453034`), **28★**, pushed **2026-12-22**. It runs an open
+explicit crash solver across a design of experiments (**shell thickness × rigid-pole impact
+position** on a bumper beam), converts results with `Vortex-Radioss` (**MPL-2.0**), and trains
+**NVIDIA PhysicsNeMo**'s `structural_mechanics/crash` example on them — publishing a **131-run**
+dataset on Hugging Face. ⇒ **the "AI surrogate over an open crash solver" pattern is not a proposal
+in this KB any more; it is a working, permissive, two-day-old repository (`P66`).**
+
+### 🔑 Scoring `pase 54`'s instruction to this pass, because it was addressed to `pase 55` by name
+
+`pase 54` wrote: *"From `pase 55`, the default expectation on a new plane is that a permissive
+implementation EXISTS and has not been found yet, and the burden moves to the search."*
+🟢 **Obeyed, and it paid — but it needs splitting in two to survive, and here is the measurement that
+splits it:**
+
+| What was asked for | Tokens that found it | Result |
+|---|---|---|
+| **The PLANE's permissive supply** | `crash simulation post processing`, `LS-DYNA python parser`, `d3plot reader`, `Euro NCAP scoring`, `OpenRadioss` | 🟢 **RICH** — 5 permissive repos, incl. a 4,442★ Apache-2.0 framework |
+| **The REGULATED QUANTITY's implementation** | `UN R127`, `ECE R127`, `GTR 9 pedestrian`, `GB 24550`, `AIS-100 pedestrian`, `pedestrian headform` | 🔴 **ZERO on all six** |
+
+📌 **So `pase 54`'s inverted prior is correct about the PLANE and wrong about the QUANTITY, and the
+discriminator is the VOCABULARY of the query, not the plane's maturity.** 🥇 **Reformulated for
+`pase 56` and the fleet: a plane's permissive supply is found in ENGINEERING-WORKFLOW nouns (the file
+format, the solver, the tool chain); its regulated quantity is found — or proven absent — in
+REGULATORY designations. Searching only one vocabulary guarantees one of the two errors: regulatory
+words alone manufacture a false "empty plane", workflow words alone manufacture a false "solved
+plane".** 🔵 **This pass ran both and reports both, which is why the two results above can sit in one
+table without contradicting each other.** ⇒ `§660`, `§661`.
+
+### 🥇 A one-byte measurement that corrects this KB's own published record
+
+Three `Apache-2.0` files were byte-read side by side this pass:
+
+| Repo | Bytes | `sha256_12` |
+|---|---|---|
+| [`swiftugandan/cutline`](https://github.com/swiftugandan/cutline) (published at `pase 54`) | **11,358** | `cfc7749b96f6` |
+| [`LegenDaVinci/vivaplus-50m-cockpit-frontal`](https://github.com/LegenDaVinci/vivaplus-50m-cockpit-frontal) | **11,357** | `c71d239df917` |
+| [`NVIDIA/physicsnemo`](https://github.com/NVIDIA/physicsnemo) | 11,439 | `f61860412788` |
+
+🔴 **`pase 54` published `cutline`'s Apache licence as `11,357 B` with digest `cfc7749b96f6`. The
+digest is RIGHT and the byte count is WRONG by one — the file is 11,358 B.** 🟢 **Corrected here
+rather than left standing, and the correction is only possible because the row carried BOTH numbers.**
+🔑 **Rule extracted: when a published row's size and digest disagree, the digest is the survivor —
+it is the only field of the two that cannot be off by one and still look plausible.**
+
+🥇 **And the first two rows are a clean experiment in why size is not identity.** `cutline` and
+`vivaplus` differ by **exactly one line — a single leading blank line** (`diff` = `1d0`, one changed
+line in the whole file) — and that one byte gives them **completely different digests**.
+📌 **Fifth instance of `110-L3` / `111-G3`: byte size is not evidence of a modified licence, and now
+also — digest INEQUALITY is not evidence of a different licence.** 🔵 **The converse still holds and
+was also measured: `OpenCourant` and `gabrielrussell/OpenRadioss` share digest `ad858d53cae0` at
+34,283 B, and that identity turned out to be real — the READMEs confirm one is the renamed
+continuation of the other (`§658`).** ⇒ **digest equality is strong evidence; digest difference is
+almost none.**
+
+### The rest of the week on this plane
+
+| Repo | Licence (byte-read) | What it is | ★ | Pushed |
+| --- | --- | --- | --- | --- |
+| [NVIDIA/physicsnemo](https://github.com/NVIDIA/physicsnemo) | **Apache-2.0** | Physics-AI framework with a `structural_mechanics/crash` example | **4,442** | **2026-12-23** |
+| [OpenCourant/OpenCourant](https://github.com/OpenCourant/OpenCourant) | 🔴 **AGPL-3.0** | the open explicit crash solver — **community continuation of the discontinued OpenRadioss** | 481 | 2026-11-19 |
+| [Mohamedelrefaie/CarCrashNet](https://github.com/Mohamedelrefaie/CarCrashNet) | 🔴 **none on 8 paths** | large-scale dataset + hierarchical neural solver for crash simulation | 41 | 2026-08-03 |
+| [Vortex-CAE/Vortex-Radioss](https://github.com/Vortex-CAE/Vortex-Radioss) | **MPL-2.0** | ANIM → `d3plot` conversion for Radioss/OpenCourant results | 40 | 2026-06-12 |
+| [alekssadowski95/OpenRadioss-WebGUI](https://github.com/alekssadowski95/OpenRadioss-WebGUI) | 🔴 **AGPL-3.0** | browser GUI + 3D viewer over the solver | 33 | 2025-07-23 |
+| [LegenDaVinci/vivaplus-50m-cockpit-frontal](https://github.com/LegenDaVinci/vivaplus-50m-cockpit-frontal) | ⚠️ **root Apache-2.0, payload LGPL-3.0** | VIVA+ 50M human body model in a generic cockpit, prepared for DOE/ML | 0 | 2026-12-20 |
+| [awoimbee/d3plot-reader](https://github.com/awoimbee/d3plot-reader) | **MIT** | `d3plot` reader in Rust with Python bindings | 0 | 2025-11-16 |
+| [pmquang87/vtk_to_d3plot_converter](https://github.com/pmquang87/vtk_to_d3plot_converter) | 🔴 **none on 8 paths** | VTK series → `d3plot`, on `lasso-python` | 0 | 2026-10-11 |
+
+⚠️ **Caveats, measured not inferred:** ⛔ **nothing in this table was EXECUTED** (`G66-7`, 27th pass);
+**`Crash-Analyst_mAgent` at 2★ and `OpenRadioss2PhysicsNeMo` at 28★ carry no adoption signal**; and
+both depend on **commercial** pre/post-processors (**ANSA**, **META**) or an **NVIDIA** framework, so
+neither is a fully open stack. 🔴 **`arxiv.org/abs/2612.13080` ("False-Green-Aware AI Triage for
+Pedestrian Head-Protection CAE") is directly on-plane and is NOT listed as a finding: `arxiv.org` is
+refused by this session's network policy, so its licence, code availability and authorship are all
+unread (`G1152-3`).**
+
+### 🔴 The four generic prose legs: nothing new for the 55th consecutive time, scored by name
+
+| Leg | Returned | New to corpus |
+|---|---|---|
+| `top open source AI agents automotive 2026 github MIT` | Automotive-AI, VIA-AI, OpenHands, CrewAI, browser-use | **0** |
+| `github trending automotive AI 2026` | openpilot, CarDash, VIA-AI, Automotive-AI, drivingbench | **0** |
+| `open source platform automotive ERP CRM MIT Apache` | ERPNext (GPL-3.0), Odoo (GPL-3.0), Huly (Apache-2.0), Krayin (MIT), Tekion, **Dealer Inspire** | **1 name, and it is commercial SaaS — not an open-source finding** |
+| `AI automotive industry trends 2026` | PwC $80 bn / $30 bn, "AI-defined vehicle", edge AI, tariffs | **0 repositories** |
+
+📌 **11 of 12 named returns were already in this corpus, measured with `grep -ril` and not by
+impression.** 🥇 **And the ERP/CRM leg reproduced `education`'s `111-L4` in a third industry without
+being asked to: every permissive return was HORIZONTAL (Huly Apache-2.0, Krayin MIT) and every
+vertical one was COPYLEFT (ERPNext GPL-3.0, Odoo GPL-3.0). The automotive dealer-management tier has
+no permissive open member, exactly as education found for vertical education ERP.**
 ## 2026-12-23 (forty-fourth pass, pase 54 / `p1151`) — **the week's find is a 2.5-month-old, ZERO-STAR, Apache-2.0 browser tool that checks a headlamp beam against UN R149 — and it was found under a token that returns exactly TWO results**
 
 🥇🥇🥇 **[swiftugandan/cutline](https://github.com/swiftugandan/cutline) — Apache-2.0, 0★, created

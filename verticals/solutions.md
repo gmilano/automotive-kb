@@ -1,7 +1,7 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 🏭 Vertical platforms — Automotive
@@ -2865,3 +2865,56 @@ and the awkward part is that **the jurisdictions disagree**: the only conforming
 implementation passes the US tables by using a **5 % total** pitch glide, which is **40.8 %** of a
 one-third-octave half-band and **below** the rate UN R138 para 6.2.3 asks for (`§211`). **That
 gap — one sound, two type approvals — is a document and a test harness, not a research project.**
+
+## 🚶 New on 2026-12-24 (forty-fifth pass, pase 55) — pedestrian impact protection: **the platform tier is a 481★ AGPL SOLVER, which is a fifth failure mode — not "empty", but "too heavy to sit under an agent"**
+
+This KB has now met four shapes of platform tier on a mandated plane: **empty** (PTI station,
+`pase 34`), **present but on the wrong side of the duty** (eCall, `pase 36`), **the simulator tier
+masquerading as the evidence tier** (AEB, `pase 35`), and **present, permissive and one definition
+short of the product** (SOCE, `pase 38`). 🥇 **Pedestrian impact protection is a fifth: the platform
+exists, is industrial-grade, is 481★ — and is an `AGPL-3.0` finite-element solver that no agent can
+sit *inside*.**
+
+| Platform | Repo | Licence (byte-read) | ★ | Customisable with AI on top? |
+|---|---|---|---|---|
+| **OpenCourant** (explicit crash solver) | [`OpenCourant/OpenCourant`](https://github.com/OpenCourant/OpenCourant) | **AGPL-3.0** (34,283 B, `ad858d53cae0`) | **481** | ⚠️ **only ACROSS a process + file boundary** |
+| **OpenRadioss-WebGUI** (solver front end) | [`alekssadowski95/OpenRadioss-WebGUI`](https://github.com/alekssadowski95/OpenRadioss-WebGUI) | **AGPL-3.0** (34,523 B, `8486a10c4393`) | 33 | ⚠️ same constraint, and it is already a UI |
+| **PhysicsNeMo** (physics-AI framework) | [`NVIDIA/physicsnemo`](https://github.com/NVIDIA/physicsnemo) | **Apache-2.0** (11,439 B, `f61860412788`) | **4,442** | 🟢 **yes — this is the permissive platform** |
+
+📌 **The honest reading: the "platform" a studio should build on here is NOT the solver. It is
+`PhysicsNeMo`** — Apache-2.0, 4,442★, pushed **yesterday (2026-12-23)**, and it already ships a
+`structural_mechanics/crash` example. **The solver becomes a DATA GENERATOR that runs behind a
+process boundary, and the Apache-2.0 framework is the thing the client's engineers actually touch.**
+
+🥇 **The wiring already exists and is nine weeks old at most.**
+[`HoussemMouradi/OpenRadioss2PhysicsNeMo`](https://github.com/HoussemMouradi/OpenRadioss2PhysicsNeMo)
+(**MIT**, 1,072 B, `e5f773453034`, 28★, pushed **2026-12-22**) runs the solver across a design of
+experiments — varying **shell thickness and rigid-pole impact position** on a bumper beam — converts
+the results with `Vortex-Radioss` (**MPL-2.0**) and trains the PhysicsNeMo crash example on them. **A
+pre-generated 131-run dataset is published on Hugging Face.** ⇒ **the reference implementation of
+"AI on top of an open crash platform" is already written, permissively licensed, and two days old.**
+
+### 🥇 The category the duty actually creates, and nobody occupies it
+
+**The duty creates a "pedestrian protection homologation evidence platform": take a vehicle's
+frontal surface, generate the R127 / GTR 9 test-point grid, run or predict HIC at each point, and
+produce the dossier or the star forecast.** Measured: `pedestrian protection homologation` → **0**
+repositories; `homologation compliance matrix` → **1**. 🔴 **No open member. No commercial open
+member. No partial member.**
+
+🔵 **And the buyer differs by region, which this KB had not distinguished before (`§651`).** In
+**EMEA and APAC** the plane is a **binding type approval** (UN R127 04-series via Reg (EU) 2025/460;
+GB 24550-2024; AIS-100), so the buyer is **homologation** and the deliverable is an **approval
+dossier**. In **North America and LATAM** the plane is a **voluntary star rating** (NCAP from MY2026;
+Latin NCAP 2026–2029 protocol from 2026-01-01), so the buyer is **marketing and product planning**
+and the deliverable is a **rating forecast at concept stage**. 📌 **Same physics, same HIC, two
+entirely different sales — and in LATAM the rating is `worst-box-wins`, so one bad pedestrian score
+caps the whole star count and the value of fixing it is discontinuous.**
+
+🔵 **The honest sales line for this tier.** The client is not buying a solver — they already own
+LS-DYNA or Abaqus and a CAE team that outperforms anything open source at raw simulation. **They are
+buying the thing that sits between the mesh and the decision: a surrogate that answers "what will
+this hood score?" in minutes instead of the overnight run that a full headform matrix costs**, and a
+grid generator that guarantees the points being evaluated are the points the regulation names.
+⚠️ **Stated assumption, not a claim: that the client's bottleneck is cycle time at concept stage
+rather than solver accuracy. Worth one discovery question before any proposal is written.**

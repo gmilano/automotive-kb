@@ -1,12 +1,13 @@
 ---
 industry: automotive
 region: Global
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # 📡 Trends — Automotive
 
-> Current trends, updated **2026-12-23 (forty-fourth pass, pase 54 / `p1151`)** — **`N497` is the maximum identifier** (`N487`–`N497` added this pass, from the mandated forward-lighting / adaptive-driving-beam (ADB) glare-control plane). **Measured, not inherited**, by this file's own counting rule.
+> Current trends, updated **2026-12-24 (forty-fifth pass, pase 55 / `p1152`)** — **201 distinct `N` identifiers**, maximum **`N508`** (`N498`–`N508` added this pass, from the mandated pedestrian impact-protection plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written, AFTER the trends were appended and BEFORE this number was typed. 🟢 **The arithmetic reconciles for the fourth consecutive pass: 190 (measured at the opening of this pass, published in `compose/predictions_pase55.md` §0 before the first search) + 11 (`N498`–`N508`) = 201.** 🥇 **And this pass settles what `education`'s `111-L2` reformulated: the predictive variable is WROTE, not MEASURED. `p1147` and `p1148` both measured correctly and wrote nothing, and the drift came back. The number above was measured at opening, re-measured after writing, and PUBLISHED — which is the only one of the three steps that leaves evidence.** (Prior banner, preserved verbatim below.)
+> *Superseded 2026-12-24 by pase 55, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-23 (forty-fourth pass, pase 54 / `p1151`)** — **`N497` is the maximum identifier** (`N487`–`N497` added this pass, from the mandated forward-lighting / adaptive-driving-beam (ADB) glare-control plane). **Measured, not inherited**, by this file's own counting rule.
 > *Superseded 2026-12-23 by pase 54, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-23 (forty-second pass, pase 52 / `p1149`)** — **168 distinct `N` identifiers**, maximum **`N475`** (`N465`–`N475` added this pass, from the mandated indirect vision plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the third consecutive pass: 157 (`pase 51`, measured) + 11 (`N465`–`N475`) = 168.** 📌 **Three clean runs of the rule now, which is the point at which a counting convention stops being a fix and becomes a property of the file.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-23 by pase 52, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-22 (forty-first pass, pase 51 / `p1148`)** — **157 distinct `N` identifiers**, maximum **`N464`** (`N455`–`N464` added this pass, from the mandated on-board emission monitoring (OBM) plane). **Measured, not inherited**, by this file's own counting rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **The arithmetic reconciles for the second consecutive pass: 147 (`pase 50`, measured) + 10 (`N455`–`N464`) = 157.** 📌 **`pase 50` distinguished a WRONG count from a STALE one; this pass adds the third state — a count that was written by the pass that added the identifiers and is therefore correct at the moment of writing. The rule that makes all three distinguishable is the one in backticks above, and it is now on its second clean run.** (Prior banner, preserved verbatim below.)
 > *Superseded 2026-12-22 by pase 51, kept for the record (correct for the pass that wrote it) —* Current trends, updated **2026-12-22 (fortieth pass, pase 50 / `p1147`)** — **147 distinct `N` identifiers**, maximum **`N454`** (`N445`–`N454` added this pass, from the mandated powered-two-wheeler (L-category) braking plane). **Measured, not inherited**, by this file's own stated rule — `grep -ohE '\`N[0-9]{2,4}\`' intel/trends.md | sort -u | wc -l` — run against the file as written. 🟢 **AND THE PREVIOUS BANNER WAS NOT WRONG, IT WAS STALE, which is a different defect and the first time in twelve recurrences that this distinction can be made in arithmetic:** the banner below claims **127** for `pase 48`, and **127 + 10 (`N435`–`N444`, pase 49) + 10 (`N445`–`N454`, this pass) = 147**, the measured value. 📌 **`pase 49` added ten identifiers and did not touch the banner; the count it left behind was accurate for the pass that wrote it. So the eleven historical "recounts" were not all the same failure — some were bad arithmetic, this one was an UNWRITTEN UPDATE, and conflating them is why the counting rule took thirty-eight passes to appear.** (Prior banner, preserved verbatim below.)
@@ -7118,3 +7119,112 @@ sharp**: the **diagnostics / ECU-tooling layer is permissive nearly throughout**
 GPL-2.0, `mosaic` EPL-2.0, `veins` GPL-2.0, `OpenCDA` academic-only). 🟢 **So licence risk in automotive
 is predictable by layer, and it is a planning input: diagnostics and bench work can be quoted as
 build-on-open-source; V2X work must be quoted with legal review in the SOW.**
+
+## 🚶 2026-12-24 (forty-fifth pass, pase 55 / `p1152`) — the mandated pedestrian impact-protection plane
+
+**`N498`** — **The regulated quantity of this plane returns zero on all six of its designations**
+(`UN R127`, `ECE R127`, `GTR 9 pedestrian`, `GB 24550`, `AIS-100 pedestrian`, `FMVSS 108 pedestrian`),
+while `pedestrian detection` returns **3,532**. ⇒ **open source has poured thousands of repositories
+into SEEING the pedestrian and zero into SURVIVING THE IMPACT WITH one.** The first is commoditised
+sensing; the second is an unserved compliance problem on four continents.
+
+**`N499`** — 🥇 **The productive legislative altitude is a property of the (region × legal domain)
+PAIR, not of the region.** `education`'s `111-L3` found US *education* legislates at **state**
+altitude, so a national question returned a false zero. **US vehicle safety is the inverse: the state
+altitude is expressly PREEMPTED by 49 U.S.C. §30103(b)(1).** Ran both altitudes in all four regions
+(`compose/code/p1152-altitude-gate/`, 8 assertions, PASS): shift **+2** North America (state 0 →
+federal 2), **+1** EMEA (national 1 → supranational 2), **+2** APAC (bloc 0 → national 2), **+0**
+LATAM. ⇒ **`111-L3` is STRUCTURAL — it moved in 3 of 4 regions in a second industry — but its
+remedy is NOT "ask lower". It is "ask at the altitude where THIS domain is legislated", which for
+automotive safety is HIGHER, not lower.**
+
+**`N500`** — 🥇 **An informed zero and a bare zero are different data.** Asking North America at state
+altitude returned **0 instruments AND the preemption statute that explains why 0 is the correct
+answer**. 📌 **The negative control `education` demanded held: the altitude correction did not
+manufacture a fake obligation.** ⇒ **a zero carrying a statute is a finding; a zero carrying nothing
+is an unfinished measurement.**
+
+**`N501`** — 🥇 **The instrument CLASS splits the world in two, and it inverts who signs the cheque.**
+**EMEA and APAC** govern this plane by **binding type approval** (UN R127 04-series via Reg (EU)
+2025/460; GB 24550-2024 in force; AIS-100 phased) ⇒ buyer is **homologation**, deliverable is an
+**approval dossier**. **North America and LATAM** govern it by **voluntary consumer rating** (NCAP
+from MY2026; Latin NCAP 2026–2029 from 2026-01-01) ⇒ buyer is **marketing / product planning**,
+deliverable is a **star-rating forecast at concept stage**. 📌 **Both Americas on one side, Eurasia on
+the other — a split this KB has not seen on any previous plane.**
+
+**`N502`** — **Latin NCAP's rating is `worst-box-wins`**: the weakest assessed area sets the final
+grade. ⇒ **pedestrian protection cannot be averaged away against occupant performance, so the
+marginal value of fixing the pedestrian box is DISCONTINUOUS.** That is precisely the calculation a
+concept-stage surrogate is for.
+
+**`N503`** — 🥇 **Permissive = wrapper, copyleft = engine. Third consecutive industry.** Every
+`AGPL-3.0` row on this plane is an **engine** (`OpenCourant` 481★, `OpenRadioss-WebGUI`) and every
+`MIT` row is a **wrapper** (`crashmetrics`, `d3plot-reader`, `OpenRadioss2PhysicsNeMo`,
+`Crash-Analyst_mAgent`). 🔑 **And here the copyleft boundary is already standardised: ANIM /
+`d3plot` result FILES. The AGPL solver runs as a separate process and the permissive layer reads its
+output — no linking, no derived work.** Cleanest copyleft escape hatch in this KB.
+
+**`N504`** — 🥇 **GitHub's `license.spdx_id` is structurally wrong for any repo that VENDORS a
+copyleft asset, and it errs toward permission.** Two instances measured this pass:
+`vivaplus-50m-cockpit-frontal` (API `Apache-2.0`; payload **LGPL-3.0**, `da7eabb7bafd`, 23,866 KB of
+vendored model) and `lsdyna_Keywords_parser` (API `CC0-1.0`; **no licence file on 8 paths**). 📌
+**Second industry to measure it — `education` found the same on `Flowise`.** ⇒ **never accept the API
+licence field for a repository that ships someone else's model, dataset or solver.**
+
+**`N505`** — 🥇 **There is no permissive human body model, and there will not be one soon.**
+`THUMS human body model` → 0, `GHBMC` → 0, `open human body model finite element` → 0. The only
+openly licensed family is academic (**VIVA+**, Chalmers) and it is **LGPL-3.0**. ⇒ **the arithmetic
+above the model can be MIT; the model never is.** 17th layer-split confirmation.
+
+**`N506`** — 🔴 **"OpenRadioss" is DISCONTINUED** — stated in both projects' READMEs — and
+**OpenCourant** is its community continuation (byte-identical AGPL-3.0 licence, `ad858d53cae0`, at
+34,283 B). ⚠️ **Any engagement, proposal or KB citing OpenRadioss is citing a dead project name.**
+
+**`N507`** — 🥇 **A plane's permissive supply and its regulated quantity live in DIFFERENT
+VOCABULARIES.** Engineering-workflow nouns (`crash simulation post processing`, `d3plot reader`,
+`LS-DYNA python parser`, `Euro NCAP scoring`) found **5 permissive repos incl. a 4,442★ Apache-2.0
+framework**; regulatory designations found **six zeros**. ⇒ **searching one vocabulary guarantees one
+of two errors: regulatory words alone manufacture a false "empty plane"; workflow words alone
+manufacture a false "solved plane".** 📌 **This refines, rather than rejects, `pase 54`'s instruction
+to invert the prior on permissive supply: the inverted prior is right about the PLANE and wrong about
+the QUANTITY.**
+
+**`N508`** — 🥇 **Three-letter instrument acronyms are uncountable in this fleet without a word
+boundary.** `HIC` → **3,962 → 16** (carriers `vehicle` 1,790, `which` 1,437); `ISA` → **601 → 101**
+(carriers `disagree` 63, `customisable` 50, `organisation` 44 — **this KB's own house style**). ⇒
+**word-bounding is NECESSARY for counting and still INSUFFICIENT for adjudicating** (education's
+`110-A2` proved the second half; this pass measures the first).
+
+### 🔴 Declared gaps opened this pass
+
+- **`G1152-1`** — **PRIMARY REGULATORY REGISTERS ARE REFUSED BY NETWORK POLICY, NOT DEAD.** `nhtsa.gov`,
+  `federalregister.gov`, `public-inspection.federalregister.gov`, `unece.org`, `wiki.unece.org`,
+  `eur-lex.europa.eu`, `globalautoregs.com` and `arxiv.org` all return
+  `connect_rejected, HTTP 403 — this session's network settings don't allow this host`.
+  🥇 **This RE-DIAGNOSES `G66-2` (13th pass) and this KB's `§215`, both of which recorded the cause as
+  a dead or DNS-failing host. It is an ALLOWLIST DENIAL.** 🔑 **Operational consequence: retrying will
+  never work, on any pass, at any hour. Every regulatory date in this KB is structurally SECONDARY
+  from this environment, and the remedy is a network-settings change — not a better query.**
+- **`G1152-2`** — `GB 24550-2024` read only via aggregators and the SAMR catalogue record; no clause
+  quoted and none should be until the text is read. Its 2025-01-01 vs 2026-06-01 date conflict is
+  unresolved.
+- **`G1152-3`** — `arxiv.org/abs/2612.13080` (*"False-Green-Aware AI Triage for Pedestrian
+  Head-Protection CAE in Early Vehicle Design"*) is directly on-plane and entirely unread.
+- **`G1152-4`** — `intel/market.md` carries **TWO** `## Opportunities by region` anchors (lines 894
+  and 3442); only the second has all five canonical regions. Declared, **not** restructured — a
+  12,700-line reorganisation is not a safe side effect of a content pass.
+
+### 🟢 Gaps carried, with status
+
+**`G66-7`** (nothing EXECUTED — 27th pass): still open and still the largest. Everything on this plane
+was catalogued by bytes and metadata; **no solver was run, no HIC computed, no model loaded.**
+**`G66-4`** (Gitee/GitLab/Codeberg uncensused, 6th pass): still open — and on THIS plane it likely
+matters more than usual, because `GB 24550-2024` is Chinese and Chinese automotive code
+disproportionately lives on Gitee. **`G66-8`** (Africa, Canada, and Argentina/Colombia/Peru
+unprobed): LATAM was probed at national altitude for **Brazil only**. **`G111-3`** (census guesses
+slugs): **replicated** — four guessed `OpenRadioss` slugs, four `rc=128`; declared, not patched.
+**`G111-1`** (GitHub metadata channel): 🟢 **PARTIALLY LIFTED — `gh api -X GET search/repositories`
+WORKS from this session and returned stars, licence and `pushed_at` for every row in this pass.
+`gh api repos/<slug>` remains closed for non-attached repos.** ⇒ **education's `G111-1` was stated too
+broadly: the metadata channel is not shut, only one of its two endpoints is.** ★ figures in this
+pass's tables are therefore measured, not inherited.
